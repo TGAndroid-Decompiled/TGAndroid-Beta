@@ -1,38 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class dm {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.view.MotionEvent;
+import android.widget.TextView;
+public final class dm extends LinkMovementMethod {
+    public final byte a;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((cm) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public dm(byte b) {
+        this.a = b;
     }
 
-    public final void b(int i) {
-        cm cmVar = (cm) this.a.remove(i);
-        HashMap hashMap = this.b;
-        fm fmVar = (fm) hashMap.get(cmVar.c);
-        if (fmVar != null) {
-            ArrayList arrayList = fmVar.b;
-            arrayList.remove(cmVar);
-            fmVar.a();
-            if (arrayList.isEmpty()) {
-                hashMap.remove(cmVar.c);
-                this.c.remove(fmVar);
-            }
-            wl wlVar = cmVar.f;
-            if (wlVar != null) {
-                wlVar.n(cmVar);
-                return;
-            }
-            return;
+    @Override
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                try {
+                    boolean onTouchEvent = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return false;
+                }
+            case 1:
+                try {
+                    boolean onTouchEvent2 = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent2;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return false;
+                }
+            case 2:
+                try {
+                    return super.onTouchEvent(textView, spannable, motionEvent);
+                } catch (Exception e3) {
+                    fd4.g(e3, true);
+                    return false;
+                }
+            default:
+                try {
+                    boolean onTouchEvent3 = super.onTouchEvent(textView, spannable, motionEvent);
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        Selection.removeSelection(spannable);
+                    }
+                    return onTouchEvent3;
+                } catch (Exception e4) {
+                    fd4.g(e4, true);
+                    return false;
+                }
         }
-        xi4.l("!!!");
     }
 }

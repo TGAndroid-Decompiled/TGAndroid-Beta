@@ -1,46 +1,42 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class qm9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final rm9 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+public final class qm9 extends dbc {
+    public static final int b = 0;
 
-    public qm9(rm9 rm9Var, byte b) {
-        this.a = b;
-        this.b = rm9Var;
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        rm9 rm9Var = this.b;
-        switch (b) {
-            case 0:
-                if (rm9Var.h != null) {
-                    rm9Var.h = null;
-                    rm9Var.e = 0.0f;
-                    rm9Var.g();
-                    rm9Var.n.e();
-                    si3 si3Var = rm9Var.a;
-                    if (si3Var != null) {
-                        si3Var.onPause();
-                        rm9Var.a.onFragmentDestroy();
-                        rm9Var.removeAllViews();
-                        rm9Var.a = null;
-                        jn7.e().k(272, new Object[0]);
-                    }
-                    rm9Var.d(false);
-                    return;
-                }
-                return;
-            default:
-                if (rm9Var.h != null) {
-                    rm9Var.h = null;
-                    rm9Var.d(true);
-                    return;
-                }
-                return;
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        rm9 rm9Var = (rm9) view;
+        rm9Var.set((TL_iv.RichMessage) ebcVar.H);
+        rm9Var.setTranslationLoading(ebcVar.e);
+    }
+
+    @Override
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        if (ebcVar.d == ebcVar2.d && ebcVar.H == ebcVar2.H && ebcVar.e == ebcVar2.e) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        rm9 rm9Var = new rm9(i, wqbVar, context);
+        rm9Var.setPadding(hm.L(20.0f), 0, hm.L(20.0f), hm.L(16.0f));
+        return rm9Var;
+    }
+
+    @Override
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        if (ebcVar.d == ebcVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

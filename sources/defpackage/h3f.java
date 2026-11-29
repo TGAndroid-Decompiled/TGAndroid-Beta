@@ -1,28 +1,22 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
 public abstract class h3f {
-    public static String a(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i = 0; i < attributeCount; i++) {
-            if (xmlPullParser.getAttributeName(i).equals(str)) {
-                return xmlPullParser.getAttributeValue(i);
+    public static final Object a(Task task, hs5 hs5Var) {
+        if (task.isComplete()) {
+            Exception exception = task.getException();
+            if (exception == null) {
+                if (!task.isCanceled()) {
+                    return task.getResult();
+                }
+                throw new CancellationException("Task " + task + " was cancelled normally.");
             }
+            throw exception;
         }
-        return null;
-    }
-
-    public static boolean b(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str)) {
-            return true;
-        }
-        return false;
+        xb1 xb1Var = new xb1(1, hte.a(hs5Var));
+        xb1Var.s();
+        task.addOnCompleteListener(up3.b, new n33(xb1Var));
+        return xb1Var.q();
     }
 }

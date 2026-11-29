@@ -1,44 +1,21 @@
 package defpackage;
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-public final class j8b implements View.OnApplyWindowInsetsListener {
-    public final k8b a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class j8b implements RequestDelegate {
+    public final long a;
+    public final t16 b;
+    public final z8b c;
 
-    public j8b(k8b k8bVar) {
-        this.a = k8bVar;
+    public j8b(z8b z8bVar, long j, t16 t16Var) {
+        this.c = z8bVar;
+        this.a = j;
+        this.b = t16Var;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        k8b k8bVar = this.a;
-        h8b h8bVar = k8bVar.b;
-        Rect rect = k8bVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        }
-        h8bVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        h8bVar.requestLayout();
-        if (i5 >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
-        }
-        return windowInsets.consumeSystemWindowInsets();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hm.c3(new o39(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

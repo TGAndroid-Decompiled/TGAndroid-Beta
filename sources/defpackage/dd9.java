@@ -1,25 +1,63 @@
 package defpackage;
-public final class dd9 {
-    public static final dd9 a;
-    public static final dd9 b;
-    public static final dd9 c;
-    public static final dd9[] d;
 
-    static {
-        ?? r0 = new Enum("BY_PRICE", 0);
-        a = r0;
-        ?? r1 = new Enum("BY_DATE", 1);
-        b = r1;
-        ?? r3 = new Enum("BY_NUMBER", 2);
-        c = r3;
-        d = new dd9[]{r0, r1, r3};
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class dd9 implements TextureView.SurfaceTextureListener {
+    public final tm0 a;
+    public final hd9 b;
+
+    public dd9(hd9 hd9Var, tm0 tm0Var) {
+        this.b = hd9Var;
+        this.a = tm0Var;
     }
 
-    public static dd9 valueOf(String str) {
-        return (dd9) Enum.valueOf(dd9.class, str);
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            hd9 hd9Var = this.b;
+            if (hd9Var.d == null) {
+                fd9 fd9Var = new fd9(hd9Var, surfaceTexture, this.a);
+                hd9Var.d = fd9Var;
+                fd9Var.n = i;
+                fd9Var.r = i2;
+                hd9Var.i();
+                hd9Var.post(new cd9(this, (byte) 1));
+                wz7 wz7Var = hd9Var.c;
+                if (wz7Var.v) {
+                    wz7Var.f.f(new uz7(wz7Var, wz7Var.w, (byte) 0));
+                    wz7Var.w = null;
+                    wz7Var.v = false;
+                }
+            }
+        }
     }
 
-    public static dd9[] values() {
-        return (dd9[]) d.clone();
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        hd9 hd9Var = this.b;
+        if (hd9Var.d != null && !hd9Var.E) {
+            wz7 wz7Var = hd9Var.c;
+            wz7Var.f.f(new vn7(wz7Var, new cd9(this, (byte) 2), (byte) 16));
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        hd9 hd9Var = this.b;
+        fd9 fd9Var = hd9Var.d;
+        if (fd9Var == null) {
+            return;
+        }
+        fd9Var.n = i;
+        fd9Var.r = i2;
+        hd9Var.i();
+        fd9 fd9Var2 = hd9Var.d;
+        fd9Var2.postRunnable(fd9Var2.x);
+        hd9Var.d.postRunnable(new cd9(this, (byte) 0));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

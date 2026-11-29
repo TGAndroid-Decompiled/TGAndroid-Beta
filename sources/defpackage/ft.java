@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.ui.o;
-public final class ft implements Runnable {
-    public final byte a;
-    public final o b;
-    public final String c;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ft implements n7b {
+    public final View a;
+    public final TLRPC.StickerSetCovered b;
+    public final ht c;
 
-    public ft(o oVar, String str, byte b) {
-        this.a = b;
-        this.b = oVar;
-        this.c = str;
+    public ft(ht htVar, View view, TLRPC.StickerSetCovered stickerSetCovered) {
+        this.c = htVar;
+        this.a = view;
+        this.b = stickerSetCovered;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                xs0 xs0Var = oVar.i0.c0;
-                if (TextUtils.isEmpty(str)) {
-                    str = "about:blank";
-                }
-                xs0Var.setText(str);
-                xs0 xs0Var2 = oVar.i0.c0;
-                xs0Var2.setSelection(xs0Var2.getText().length());
-                hl.E3(oVar.i0.c0);
-                return;
-            default:
-                m01.o(oVar.M, str, false, null);
-                return;
+    public final void a() {
+        jy8 jy8Var = ((et) this.a).f;
+        if (jy8Var != null) {
+            jy8Var.a(true, true);
         }
+        zj6 zj6Var = this.c.a;
+        TLRPC.StickerSetCovered stickerSetCovered = this.b;
+        zj6Var.k(stickerSetCovered.set.id, stickerSetCovered);
     }
 }

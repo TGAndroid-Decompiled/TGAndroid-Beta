@@ -1,137 +1,201 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-public final class zw7 extends a44 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public int w;
-    public int x;
-    public final wab y;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+public final class zw7 extends ca9 {
+    public final byte a;
+    public final Object b;
 
-    public zw7(wab wabVar, Context context, v34 v34Var) {
-        super(context, v34Var);
-        this.y = wabVar;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    public zw7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.y.a2) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        int measuredWidth;
-        float measuredWidth2;
-        int measuredHeight;
-        float measuredHeight2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        wab wabVar = this.y;
-        h44 h44Var = wabVar.t0;
-        if (h44Var != null && !h44Var.r && h44Var.n) {
-            i = h44Var.getStickyX();
-            i2 = wabVar.t0.getStickyY();
-        } else {
-            i = 0;
-            i2 = 0;
-        }
-        if (i != 0) {
-            this.w = i;
-        }
-        if (i2 != 0) {
-            this.x = i2;
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = qu6.z((float) min, 150.0f, f, 1.0f);
-                invalidate();
-            }
-        } else if (f != 0.0f) {
-            this.r = bp1.x((float) min, 150.0f, f, 0.0f);
-            invalidate();
-        }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = qu6.z((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        } else if (f2 != 0.0f) {
-            this.s = bp1.x((float) min, 150.0f, f2, 0.0f);
-            invalidate();
-        }
-        float f3 = this.s;
-        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
-        Paint paint = this.h;
-        if (i3 != 0) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            int i4 = this.x;
-            if (i4 == 1) {
-                measuredHeight = hl.L(64.0f);
-            } else if (i4 == 2) {
-                measuredHeight2 = getMeasuredHeight() / 2.0f;
-                float f4 = measuredHeight2;
-                canvas2 = canvas;
-                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
-            } else {
-                measuredHeight = getMeasuredHeight() - hl.L(64.0f);
-            }
-            measuredHeight2 = measuredHeight;
-            float f42 = measuredHeight2;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f5 = this.r;
-        if (f5 != 0.0f) {
-            paint.setAlpha((int) (f5 * 255.0f));
-            int i5 = this.w;
-            if (i5 == 1) {
-                measuredWidth = hl.L(8.0f);
-            } else if (i5 == 2) {
-                measuredWidth2 = getMeasuredWidth() / 2.0f;
-                float f6 = measuredWidth2;
-                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
-            } else {
-                measuredWidth = getMeasuredWidth() - hl.L(8.0f);
-            }
-            measuredWidth2 = measuredWidth;
-            float f62 = measuredWidth2;
-            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ax7) obj).f();
+                return;
+            case 1:
+                u99 u99Var = (u99) obj;
+                u99Var.M0(true);
+                if (u99Var.r2) {
+                    u99Var.r1 = -1;
+                    if (u99Var.U1 == null) {
+                        u99Var.F1.setEmpty();
+                    }
+                }
+                u99Var.invalidate();
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                recyclerView.v0.f = true;
+                boolean z = f21.a;
+                recyclerView.d.h("notifyDataSetChanged()");
+                recyclerView.p0(true);
+                if (!recyclerView.d.g()) {
+                    recyclerView.requestLayout();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        wab wabVar = this.y;
-        zw7 zw7Var = wabVar.B0;
-        if (wabVar.B1 <= 0) {
-            wabVar.B1 = zw7Var.getMeasuredWidth();
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((ax7) this.b).l(i + 1, i2);
+                return;
+            default:
+                return;
         }
-        if (wabVar.C1 <= 0) {
-            wabVar.C1 = zw7Var.getMeasuredHeight();
+    }
+
+    @Override
+    public final void c(int i, int i2, Object obj) {
+        switch (this.a) {
+            case 2:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                recyclerView.l(null);
+                ia iaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) iaVar.d;
+                if (i2 >= 1) {
+                    boolean z = f21.a;
+                    StringBuilder p = ht2.p("onItemRangeChanged(", i, ", ", i2, ", ");
+                    p.append(obj);
+                    p.append(")");
+                    iaVar.h(p.toString());
+                    arrayList.add(iaVar.i(obj, 4, i, i2));
+                    iaVar.b |= 4;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.c(i, i2, obj);
+                return;
         }
-        wabVar.G0();
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ax7) obj).p(i + 1, i2);
+                return;
+            case 1:
+                u99 u99Var = (u99) obj;
+                u99Var.M0(true);
+                View view = u99Var.q1;
+                if (view != null && view.getAlpha() == 0.0f) {
+                    u99Var.r1 = -1;
+                    u99Var.j1();
+                    return;
+                }
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ia iaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) iaVar.d;
+                if (i2 >= 1) {
+                    boolean z = f21.a;
+                    iaVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
+                    arrayList.add(iaVar.i(null, 1, i, i2));
+                    iaVar.b = iaVar.b | 1;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ax7) obj).l(i + 1, i2 + 2);
+                return;
+            case 1:
+            default:
+                return;
+            case 2:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ia iaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) iaVar.d;
+                if (i != i2) {
+                    boolean z = f21.a;
+                    iaVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
+                    arrayList.add(iaVar.i(null, 8, i, i2));
+                    iaVar.b = iaVar.b | 8;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ax7) obj).q(i + 1, i2);
+                return;
+            case 1:
+                ((u99) obj).M0(true);
+                return;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.l(null);
+                ia iaVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) iaVar.d;
+                if (i2 >= 1) {
+                    boolean z = f21.a;
+                    iaVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
+                    arrayList.add(iaVar.i(null, 2, i, i2));
+                    iaVar.b = iaVar.b | 2;
+                    if (arrayList.size() == 1) {
+                        g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    public final void g() {
+        int[] iArr = RecyclerView.R0;
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        if (recyclerView.I && recyclerView.H) {
+            z99 z99Var = recyclerView.n;
+            WeakHashMap weakHashMap = lkc.a;
+            recyclerView.postOnAnimation(z99Var);
+            return;
+        }
+        recyclerView.requestLayout();
     }
 }

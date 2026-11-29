@@ -1,36 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 public final class ti8 {
-    public int a;
-    public ArrayList b;
-    public String c;
-    public final byte[] d;
-    public boolean e;
-    public int f = 10;
+    public static final ti8 c;
+    public final String a;
+    public final si8 b;
 
-    public ti8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
-        this.a = tL_messages_votesList.count;
-        this.b = tL_messages_votesList.votes;
-        this.c = tL_messages_votesList.next_offset;
-        this.d = bArr;
+    static {
+        new ti8("");
+        c = new ti8("preload");
     }
 
-    public final int a() {
-        if (this.b.size() <= 15) {
-            return 0;
+    public ti8(String str) {
+        si8 si8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            si8Var = new si8();
+        } else {
+            si8Var = null;
         }
-        if (this.e) {
-            return 1;
-        }
-        return 2;
+        this.b = si8Var;
     }
 
-    public final int b() {
-        if (this.e) {
-            return Math.min(this.f, this.b.size());
-        }
-        return this.b.size();
+    public final synchronized LogSessionId a() {
+        si8 si8Var;
+        si8Var = this.b;
+        si8Var.getClass();
+        return si8Var.a;
     }
 }

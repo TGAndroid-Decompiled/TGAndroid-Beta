@@ -1,198 +1,216 @@
 package defpackage;
-public final class lj2 implements xt6, wt6 {
-    public final xt6 a;
-    public wt6 b;
-    public kj2[] c = new kj2[0];
-    public long d;
-    public boolean e;
+
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
+import android.view.animation.LinearInterpolator;
+public final class lj2 extends Drawable implements Animatable {
+    public static final LinearInterpolator h = new LinearInterpolator();
+    public static final aa4 n = new aa4();
+    public static final int[] r = {-16777216};
+    public final jj2 a;
+    public float b;
+    public final Resources c;
+    public final ValueAnimator d;
+    public float e;
     public boolean f;
-    public long h;
-    public long n;
-    public long r;
-    public nj2 s;
 
-    public lj2(xt6 xt6Var, boolean z, long j, long j2, int i) {
-        long j3;
-        this.a = xt6Var;
-        if (z) {
-            j3 = j;
-        } else {
-            j3 = -9223372036854775807L;
-        }
-        this.d = j3;
-        this.h = -9223372036854775807L;
-        this.n = j;
-        this.r = j2;
+    public lj2(Context context) {
+        context.getClass();
+        this.c = context.getResources();
+        jj2 jj2Var = new jj2();
+        this.a = jj2Var;
+        jj2Var.i = r;
+        jj2Var.a(0);
+        jj2Var.h = 2.5f;
+        jj2Var.b.setStrokeWidth(2.5f);
+        invalidateSelf();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new hj2(this, jj2Var, (byte) 0));
+        ofFloat.setRepeatCount(-1);
+        ofFloat.setRepeatMode(1);
+        ofFloat.setInterpolator(h);
+        ofFloat.addListener(new ij2(this, jj2Var));
+        this.d = ofFloat;
     }
 
-    @Override
-    public final void a(xt6 xt6Var) {
-        if (this.s != null) {
+    public static void b(float f, jj2 jj2Var) {
+        if (f > 0.75f) {
+            float f2 = (f - 0.75f) / 0.25f;
+            int[] iArr = jj2Var.i;
+            int i = jj2Var.j;
+            int i2 = iArr[i];
+            int i3 = iArr[(i + 1) % iArr.length];
+            int i4 = (i2 >> 24) & 255;
+            int i5 = (i2 >> 16) & 255;
+            int i6 = (i2 >> 8) & 255;
+            int i7 = i2 & 255;
+            jj2Var.u = ((i4 + ((int) ((((i3 >> 24) & 255) - i4) * f2))) << 24) | ((i5 + ((int) ((((i3 >> 16) & 255) - i5) * f2))) << 16) | ((i6 + ((int) ((((i3 >> 8) & 255) - i6) * f2))) << 8) | (i7 + ((int) (f2 * ((i3 & 255) - i7))));
             return;
         }
-        wt6 wt6Var = this.b;
-        wt6Var.getClass();
-        wt6Var.a(this);
+        jj2Var.u = jj2Var.i[jj2Var.j];
     }
 
-    public final boolean b() {
-        if (this.d != -9223372036854775807L && !this.e) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long c(defpackage.e74[] r18, boolean[] r19, defpackage.at9[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lj2.c(e74[], boolean[], at9[], boolean[], long):long");
-    }
-
-    @Override
-    public final void d() {
-        this.f = true;
-        this.a.d();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override
-    public final void f(i8a i8aVar) {
-        xt6 xt6Var = (xt6) i8aVar;
-        wt6 wt6Var = this.b;
-        wt6Var.getClass();
-        wt6Var.f(this);
-    }
-
-    @Override
-    public final long h() {
-        long h = this.a.h();
-        if (h != Long.MIN_VALUE) {
-            long j = this.r;
-            if (j == Long.MIN_VALUE || h < j) {
-                return h;
-            }
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override
-    public final long j(long j, az9 az9Var) {
-        long j2;
-        long j3 = this.n;
-        if (j == j3) {
-            return j3;
-        }
-        long j4 = gcc.j(az9Var.a, 0L, j - j3);
-        long j5 = az9Var.b;
-        long j6 = this.r;
-        if (j6 == Long.MIN_VALUE) {
-            j2 = Long.MAX_VALUE;
+    public final void a(float f, jj2 jj2Var, boolean z) {
+        float f2;
+        if (this.f) {
+            b(f, jj2Var);
+            float f3 = jj2Var.k;
+            float f4 = jj2Var.l;
+            jj2Var.e = (((f4 - 0.01f) - f3) * f) + f3;
+            jj2Var.f = f4;
+            float f5 = jj2Var.m;
+            jj2Var.g = te4.A((float) (Math.floor(jj2Var.m / 0.8f) + 1.0d), f5, f, f5);
+        } else if (f == 1.0f && !z) {
         } else {
-            j2 = j6 - j;
+            float f6 = jj2Var.m;
+            int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+            float f7 = jj2Var.k;
+            aa4 aa4Var = n;
+            if (i < 0) {
+                f2 = (aa4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
+            } else {
+                float f8 = f7 + 0.79f;
+                f7 = f8 - (((1.0f - aa4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
+                f2 = f8;
+            }
+            jj2Var.e = f7;
+            jj2Var.f = f2;
+            jj2Var.g = (0.20999998f * f) + f6;
+            this.b = (f + this.e) * 216.0f;
         }
-        long j7 = gcc.j(j5, 0L, j2);
-        if (j4 != az9Var.a || j7 != az9Var.b) {
-            az9Var = new az9(j4, j7);
-        }
-        return this.a.j(j, az9Var);
     }
 
     @Override
-    public final void l() {
-        nj2 nj2Var = this.s;
-        if (nj2Var == null) {
-            this.a.l();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.save();
+        canvas.rotate(this.b, bounds.exactCenterX(), bounds.exactCenterY());
+        jj2 jj2Var = this.a;
+        Paint paint = jj2Var.b;
+        RectF rectF = jj2Var.a;
+        float f = jj2Var.q;
+        float f2 = (jj2Var.h / 2.0f) + f;
+        if (f <= 0.0f) {
+            f2 = (Math.min(bounds.width(), bounds.height()) / 2.0f) - Math.max((jj2Var.r * jj2Var.p) / 2.0f, jj2Var.h / 2.0f);
+        }
+        rectF.set(bounds.centerX() - f2, bounds.centerY() - f2, bounds.centerX() + f2, bounds.centerY() + f2);
+        float f3 = jj2Var.e;
+        float f4 = jj2Var.g;
+        float f5 = (f3 + f4) * 360.0f;
+        float f6 = ((jj2Var.f + f4) * 360.0f) - f5;
+        paint.setColor(jj2Var.u);
+        paint.setAlpha(jj2Var.t);
+        float f7 = jj2Var.h / 2.0f;
+        rectF.inset(f7, f7);
+        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, jj2Var.d);
+        float f8 = -f7;
+        rectF.inset(f8, f8);
+        canvas.drawArc(rectF, f5, f6, false, paint);
+        Paint paint2 = jj2Var.c;
+        if (jj2Var.n) {
+            Path path = jj2Var.o;
+            if (path == null) {
+                Path path2 = new Path();
+                jj2Var.o = path2;
+                path2.setFillType(Path.FillType.EVEN_ODD);
+            } else {
+                path.reset();
+            }
+            jj2Var.o.moveTo(0.0f, 0.0f);
+            jj2Var.o.lineTo(jj2Var.r * jj2Var.p, 0.0f);
+            Path path3 = jj2Var.o;
+            float f9 = jj2Var.p;
+            path3.lineTo((jj2Var.r * f9) / 2.0f, jj2Var.s * f9);
+            jj2Var.o.offset((rectF.centerX() + (Math.min(rectF.width(), rectF.height()) / 2.0f)) - ((jj2Var.r * jj2Var.p) / 2.0f), (jj2Var.h / 2.0f) + rectF.centerY());
+            jj2Var.o.close();
+            paint2.setColor(jj2Var.u);
+            paint2.setAlpha(jj2Var.t);
+            canvas.save();
+            canvas.rotate(f5 + f6, rectF.centerX(), rectF.centerY());
+            canvas.drawPath(jj2Var.o, paint2);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.a.t;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final boolean isRunning() {
+        return this.d.isRunning();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.t = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.b.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override
+    public final void start() {
+        ValueAnimator valueAnimator = this.d;
+        valueAnimator.cancel();
+        jj2 jj2Var = this.a;
+        float f = jj2Var.e;
+        jj2Var.k = f;
+        float f2 = jj2Var.f;
+        jj2Var.l = f2;
+        jj2Var.m = jj2Var.g;
+        if (f2 != f) {
+            this.f = true;
+            valueAnimator.setDuration(666L);
+            valueAnimator.start();
             return;
         }
-        throw nj2Var;
+        jj2Var.a(0);
+        jj2Var.k = 0.0f;
+        jj2Var.l = 0.0f;
+        jj2Var.m = 0.0f;
+        jj2Var.e = 0.0f;
+        jj2Var.f = 0.0f;
+        jj2Var.g = 0.0f;
+        valueAnimator.setDuration(1332L);
+        valueAnimator.start();
     }
 
     @Override
-    public final long m(long j) {
-        kj2[] kj2VarArr;
-        this.d = -9223372036854775807L;
-        for (kj2 kj2Var : this.c) {
-            if (kj2Var != null) {
-                kj2Var.c = false;
-            }
+    public final void stop() {
+        this.d.cancel();
+        this.b = 0.0f;
+        jj2 jj2Var = this.a;
+        if (jj2Var.n) {
+            jj2Var.n = false;
         }
-        long m = this.a.m(j);
-        long j2 = this.n;
-        long j3 = this.r;
-        long max = Math.max(m, j2);
-        if (j3 != Long.MIN_VALUE) {
-            return Math.min(max, j3);
-        }
-        return max;
-    }
-
-    @Override
-    public final void n(long j) {
-        this.a.n(j);
-    }
-
-    @Override
-    public final long p() {
-        if (b()) {
-            this.e = true;
-            long j = this.d;
-            this.d = -9223372036854775807L;
-            this.h = j;
-            long p = p();
-            if (p != -9223372036854775807L) {
-                return p;
-            }
-            return j;
-        }
-        long p2 = this.a.p();
-        if (p2 != -9223372036854775807L) {
-            long j2 = this.n;
-            long j3 = this.r;
-            long max = Math.max(p2, j2);
-            if (j3 != Long.MIN_VALUE) {
-                max = Math.min(max, j3);
-            }
-            if (max != this.h) {
-                this.h = max;
-                return max;
-            }
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override
-    public final void q(wt6 wt6Var, long j) {
-        this.b = wt6Var;
-        this.a.q(this, j);
-    }
-
-    @Override
-    public final u1c r() {
-        return this.a.r();
-    }
-
-    @Override
-    public final boolean s(xa6 xa6Var) {
-        return this.a.s(xa6Var);
-    }
-
-    @Override
-    public final long t() {
-        long t = this.a.t();
-        if (t != Long.MIN_VALUE) {
-            long j = this.r;
-            if (j == Long.MIN_VALUE || t < j) {
-                return t;
-            }
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override
-    public final void u(long j) {
-        this.a.u(j);
+        jj2Var.a(0);
+        jj2Var.k = 0.0f;
+        jj2Var.l = 0.0f;
+        jj2Var.m = 0.0f;
+        jj2Var.e = 0.0f;
+        jj2Var.f = 0.0f;
+        jj2Var.g = 0.0f;
+        invalidateSelf();
     }
 }

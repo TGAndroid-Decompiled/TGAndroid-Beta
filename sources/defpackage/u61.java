@@ -1,7 +1,10 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class u61 {
-    public long a;
-    public final ArrayList b = new ArrayList();
+    public final long a;
+    public int b;
+
+    public u61(long j, int i) {
+        this.a = j;
+        this.b = i;
+    }
 }

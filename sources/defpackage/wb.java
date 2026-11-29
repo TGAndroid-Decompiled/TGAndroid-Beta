@@ -6,45 +6,45 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.e;
-public final class wb extends l9c {
+public final class wb extends ncc {
     public final byte Q;
     public final Object R;
 
-    public wb(KeyEvent.Callback callback, d79 d79Var, Context context, int i, icc iccVar, vnb vnbVar, byte b) {
-        super(d79Var, context, i, 0, false, iccVar, vnbVar);
+    public wb(KeyEvent.Callback callback, u99 u99Var, Context context, int i, kfc kfcVar, wqb wqbVar, byte b) {
+        super(u99Var, context, i, 0, false, kfcVar, wqbVar);
         this.Q = b;
         this.R = callback;
     }
 
     @Override
-    public final void t(f89 f89Var, int i) {
-        h96 h96Var;
-        m96 m96Var;
+    public final void t(xa9 xa9Var, int i) {
+        hb6 hb6Var;
+        mb6 mb6Var;
         switch (this.Q) {
             case 2:
-                super.t(f89Var, i);
-                c58 c58Var = (c58) this.R;
-                if (c58Var.E) {
-                    View view = f89Var.a;
-                    if ((view instanceof h96) && (m96Var = (h96Var = (h96) view).L) != null && m96Var.a == c58Var.y) {
-                        h96Var.a();
-                        c58Var.E = false;
+                super.t(xa9Var, i);
+                k78 k78Var = (k78) this.R;
+                if (k78Var.E) {
+                    View view = xa9Var.a;
+                    if ((view instanceof hb6) && (mb6Var = (hb6Var = (hb6) view).L) != null && mb6Var.a == k78Var.y) {
+                        hb6Var.a();
+                        k78Var.E = false;
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                super.t(f89Var, i);
+                super.t(xa9Var, i);
                 return;
         }
     }
 
     @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        vnb vnbVar;
-        vnb vnbVar2;
-        vnb vnbVar3;
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        wqb wqbVar;
+        wqb wqbVar2;
+        wqb wqbVar3;
         byte b = this.Q;
         Object obj = this.R;
         switch (b) {
@@ -52,85 +52,85 @@ public final class wb extends l9c {
                 cc ccVar = (cc) obj;
                 if (i == 42) {
                     Activity parentActivity = ccVar.getParentActivity();
-                    int i2 = aob.L6;
-                    vnbVar = ((e) ccVar).resourceProvider;
-                    mf5 mf5Var = new mf5(parentActivity, i2, 21, 0, false, vnbVar);
-                    mf5Var.setHeight(25);
-                    return new f89(mf5Var);
+                    int i2 = brb.L6;
+                    wqbVar = ((e) ccVar).resourceProvider;
+                    fh5 fh5Var = new fh5(parentActivity, i2, 21, 0, false, wqbVar);
+                    fh5Var.setHeight(25);
+                    return new xa9(fh5Var);
                 }
                 return super.x(viewGroup, i);
             case 1:
-                ng1 ng1Var = (ng1) obj;
+                nh1 nh1Var = (nh1) obj;
                 if (i == 42) {
-                    mf5 mf5Var2 = new mf5(ng1Var.getParentActivity(), aob.L6, 21, 0, false, ng1.C0(ng1Var));
-                    mf5Var2.setHeight(25);
-                    return new f89(mf5Var2);
+                    fh5 fh5Var2 = new fh5(nh1Var.getParentActivity(), brb.L6, 21, 0, false, nh1.C0(nh1Var));
+                    fh5Var2.setHeight(25);
+                    return new xa9(fh5Var2);
                 }
                 return super.x(viewGroup, i);
             case 2:
             default:
                 return super.x(viewGroup, i);
             case 3:
-                md9 md9Var = (md9) obj;
+                gg9 gg9Var = (gg9) obj;
                 if (i == 0) {
-                    return new f89(new mf5(md9Var.getContext(), aob.L6, 13, 12, 4, false, false, md9Var.J0));
+                    return new xa9(new fh5(gg9Var.getContext(), brb.L6, 13, 12, 4, false, false, gg9Var.J0));
                 }
                 if (i == 42) {
-                    return new f89(new mf5(md9Var.getContext(), aob.L6, 13, 12, 4, false, true, md9Var.J0));
+                    return new xa9(new fh5(gg9Var.getContext(), brb.L6, 13, 12, 4, false, true, gg9Var.J0));
                 }
                 return super.x(viewGroup, i);
             case 4:
-                nza nzaVar = (nza) obj;
+                h2b h2bVar = (h2b) obj;
                 if (i == 42) {
-                    Activity parentActivity2 = nzaVar.getParentActivity();
-                    int i3 = aob.L6;
-                    vnbVar2 = ((e) nzaVar).resourceProvider;
-                    mf5 mf5Var3 = new mf5(parentActivity2, i3, 21, 0, false, vnbVar2);
-                    mf5Var3.setHeight(25);
-                    return new f89(mf5Var3);
+                    Activity parentActivity2 = h2bVar.getParentActivity();
+                    int i3 = brb.L6;
+                    wqbVar2 = ((e) h2bVar).resourceProvider;
+                    fh5 fh5Var3 = new fh5(parentActivity2, i3, 21, 0, false, wqbVar2);
+                    fh5Var3.setHeight(25);
+                    return new xa9(fh5Var3);
                 }
                 return super.x(viewGroup, i);
             case 5:
-                thb thbVar = (thb) obj;
+                tkb tkbVar = (tkb) obj;
                 if (i == 42) {
-                    Activity parentActivity3 = thbVar.getParentActivity();
-                    int i4 = aob.L6;
-                    vnbVar3 = ((e) thbVar).resourceProvider;
-                    mf5 mf5Var4 = new mf5(parentActivity3, i4, 21, 0, false, vnbVar3);
-                    mf5Var4.setHeight(25);
-                    return new f89(mf5Var4);
+                    Activity parentActivity3 = tkbVar.getParentActivity();
+                    int i4 = brb.L6;
+                    wqbVar3 = ((e) tkbVar).resourceProvider;
+                    fh5 fh5Var4 = new fh5(parentActivity3, i4, 21, 0, false, wqbVar3);
+                    fh5Var4.setHeight(25);
+                    return new xa9(fh5Var4);
                 }
                 return super.x(viewGroup, i);
         }
     }
 
     @Override
-    public final void y(f89 f89Var) {
-        h96 h96Var;
-        m96 m96Var;
+    public final void y(xa9 xa9Var) {
+        hb6 hb6Var;
+        mb6 mb6Var;
         switch (this.Q) {
             case 2:
-                super.y(f89Var);
-                c58 c58Var = (c58) this.R;
-                if (c58Var.E) {
-                    View view = f89Var.a;
-                    if ((view instanceof h96) && (m96Var = (h96Var = (h96) view).L) != null && m96Var.a == c58Var.y) {
-                        h96Var.a();
-                        c58Var.E = false;
+                super.y(xa9Var);
+                k78 k78Var = (k78) this.R;
+                if (k78Var.E) {
+                    View view = xa9Var.a;
+                    if ((view instanceof hb6) && (mb6Var = (hb6Var = (hb6) view).L) != null && mb6Var.a == k78Var.y) {
+                        hb6Var.a();
+                        k78Var.E = false;
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                super.y(f89Var);
+                super.y(xa9Var);
                 return;
         }
     }
 
-    public wb(m15 m15Var, d79 d79Var, Activity activity, int i, int i2, icc iccVar, vnb vnbVar, byte b) {
-        super(d79Var, activity, i, i2, true, iccVar, vnbVar);
+    public wb(e35 e35Var, u99 u99Var, Activity activity, int i, int i2, kfc kfcVar, wqb wqbVar, byte b) {
+        super(u99Var, activity, i, i2, true, kfcVar, wqbVar);
         this.Q = b;
-        this.R = m15Var;
+        this.R = e35Var;
     }
 }

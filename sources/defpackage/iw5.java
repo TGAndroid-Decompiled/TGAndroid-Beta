@@ -1,56 +1,92 @@
 package defpackage;
 
-import android.app.Activity;
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class iw5 extends zu1 {
-    public boolean Jd;
-    public final boolean Kd;
-    public final long Ld;
-    public final jw5 Md;
+import java.util.Iterator;
+public final class iw5 extends xcc {
+    public int b;
+    public Object c;
+    public final byte d;
+    public final Iterator e;
+    public final Object f;
 
-    public iw5(jw5 jw5Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.Md = jw5Var;
-        this.Kd = z;
-        this.Ld = j;
-        this.Jd = false;
+    public iw5(vda vdaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = vdaVar;
+        this.e = vdaVar.a.iterator();
     }
 
-    public final void Hd(long j, TLRPC.Chat chat) {
+    @Override
+    public final boolean hasNext() {
         boolean z;
-        if (!hl.C1(getParentActivity())) {
-            return;
-        }
-        Activity parentActivity = getParentActivity();
-        int i = this.currentAccount;
-        long j2 = -j;
-        TLRPC.User f = getUserConfig().f();
-        if (chat.admin_rights != null) {
+        Object next;
+        if (this.b != 4) {
             z = true;
         } else {
             z = false;
         }
-        sjb.c(parentActivity, i, j2, f, null, z, chat.creator, this.Md.J0);
+        kze.p(z);
+        int F = um8.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((bm8) obj2).apply(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((vda) obj2).b.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Jd && this.Kd) {
-            this.Jd = true;
-            uc7 messagesController = getMessagesController();
-            long j = this.Ld;
-            TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-            if (xc2.h(M0)) {
-                v21 K = d31.b0(this).K(2131623990, ob6.M0(2131748825, null), ob6.M0(2131748824, null), new ue2(this, j, M0, (byte) 25));
-                K.s = false;
-                K.k(true);
-                return;
-            }
-            v21 Q = d31.b0(this).Q(2131623990, 36, ob6.M0(2131748825, null));
-            Q.s = false;
-            Q.k(true);
+    public final Object next() {
+        if (hasNext()) {
+            this.b = 2;
+            Object obj = this.c;
+            this.c = null;
+            return obj;
         }
+        no5.n();
+        return null;
+    }
+
+    public iw5(Iterator it, bm8 bm8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = bm8Var;
+    }
+
+    public iw5() {
+        super((byte) 0);
+        this.b = 2;
     }
 }

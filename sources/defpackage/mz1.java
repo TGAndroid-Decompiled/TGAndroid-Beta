@@ -1,65 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class mz1 extends jc0 {
-    public final byte e;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class mz1 extends t34 {
+    public final ChatActivityEnterView V2;
 
-    public mz1(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public mz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, wqb wqbVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, wqbVar, z3, z4);
+        this.V2 = chatActivityEnterView;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (si5.c) {
-                    si5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate();
-                    return;
-                }
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int h;
-        switch (this.e) {
-            case 0:
-                int i3 = this.a.n;
-                if (i3 == 0) {
-                    h = 0;
-                } else {
-                    h = bp1.h(i3, 1, 20, 24);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.L(h), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (si5.c) {
-                    si5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    return;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        ChatActivityEnterView chatActivityEnterView = this.V2;
+        if (chatActivityEnterView.W0 != null && chatActivityEnterView.d4 == 0) {
+            chatActivityEnterView.O3.o(f);
         }
     }
 }

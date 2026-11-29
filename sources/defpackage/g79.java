@@ -1,32 +1,17 @@
 package defpackage;
+
+import org.telegram.messenger.ImageReceiver;
 public final class g79 {
-    public float a;
-    public float b;
+    public ImageReceiver a;
+    public int b;
     public float c;
     public float d;
     public float e;
-    public boolean f;
-
-    public final void a(float f, float f2, float f3, float f4) {
-        boolean z;
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        if (this.b <= f4 + 0.5f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.f = z;
-        this.e = 0.0f;
-    }
-
-    public final float b() {
-        if (this.f) {
-            return this.c;
-        }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
-    }
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public boolean k;
+    public float l;
 }

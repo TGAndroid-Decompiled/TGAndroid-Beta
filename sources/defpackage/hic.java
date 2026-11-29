@@ -1,135 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class hic extends vic {
-    public boolean W;
-    public final Path a0;
-    public final iic b0;
+import java.nio.ByteBuffer;
+public final class hic extends wd3 {
+    public final mic d;
 
-    public hic(iic iicVar, Context context) {
-        super(context, null);
-        this.b0 = iicVar;
-        this.a0 = new Path();
+    public hic(mic micVar, Context context) {
+        super(context);
+        this.d = micVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            Path path = this.a0;
-            path.rewind();
-            float N = hl.N(24.0f);
-            RectF rectF = hl.P;
-            rectF.set(0.0f, hl.m, getWidth(), getHeight());
-            path.addRoundRect(rectF, N, N, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(path);
-        }
-        super.dispatchDraw(canvas);
-        if (this.W) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean f(MotionEvent motionEvent) {
-        e b0 = ((fj6) this.b0).b0();
-        if (!(b0 instanceof ej6)) {
-            return false;
-        }
-        return ((ej6) b0).W(motionEvent, false);
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override
-    public final boolean i(MotionEvent motionEvent) {
-        e b0 = ((fj6) this.b0).b0();
-        if (b0 instanceof ej6) {
-            return ((ej6) b0).W(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.W == z) {
-            return;
-        }
-        this.W = z;
-        invalidate();
-    }
-
-    @Override
-    public final void t(View view, View view2, int i, int i2) {
-        this.b0.Y();
-    }
-
-    @Override
-    public final void v() {
-        uj3 uj3Var;
-        iic iicVar = this.b0;
-        fj6 fj6Var = (fj6) iicVar;
-        if (fj6Var.I != null) {
-            fj6Var.t0(fj6Var.c.getCurrentPosition(), true);
-            fj6Var.u0(false, 0.0f);
-        }
-        fj6Var.c0();
-        hic hicVar = fj6Var.c;
-        if (hicVar != null) {
-            int currentPosition = hicVar.getCurrentPosition();
-            fj6Var.h0(true);
-            if (currentPosition != 3) {
-                fj6Var.a0(3);
+    public final rb3 b(Context context) {
+        c40 c40Var = new c40(context, (byte) 2);
+        ?? obj = new Object();
+        obj.f = this.d;
+        ?? obj2 = new Object();
+        obj2.e = new float[0];
+        obj2.b = (byte) 3;
+        obj2.d = new float[513];
+        obj2.a = new float[1024];
+        obj2.c = new float[1024];
+        int[] iArr = new int[1024];
+        obj2.h = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = (int[]) obj2.h;
+                iArr2[i3 + i2] = iArr2[i3] + i;
             }
-            Integer num = fj6Var.L;
-            if (num != null && currentPosition == 0 && (uj3Var = fj6Var.M) != null) {
-                uj3Var.Q4(num.intValue());
-                fj6Var.L = null;
-            }
+            i2 <<= 1;
+            i >>= 1;
         }
-        iicVar.Y();
-    }
-
-    @Override
-    public final void x(boolean z) {
-        iic iicVar = this.b0;
-        fj6 fj6Var = (fj6) iicVar;
-        boolean z2 = !z;
-        if (fj6Var.I != null) {
-            float positionAnimated = fj6Var.c.getPositionAnimated();
-            fj6Var.u0(z2, positionAnimated);
-            if (!z) {
-                fj6Var.t0(Math.round(positionAnimated), true);
-            }
+        obj2.f = new float[1024];
+        obj2.g = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            ((float[]) obj2.f)[i4] = (float) Math.sin(d);
+            ((float[]) obj2.g)[i4] = (float) Math.cos(d);
         }
-        fj6Var.i0();
-        fj6Var.c0();
-        fj6Var.b.invalidate();
-        iicVar.Y();
-        iicVar.checkSystemBarColors();
+        obj.c = obj2;
+        obj.d = new float[1024];
+        obj.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
+        obj.e = allocateDirect;
+        allocateDirect.position(0);
+        c40Var.d = new oz6(new p30[]{new bnb(obj)});
+        return c40Var.b();
     }
 }

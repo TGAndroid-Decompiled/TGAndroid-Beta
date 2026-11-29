@@ -1,68 +1,64 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
-public final class w57 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
+public final class w57 extends dm1 {
+    public final TextPaint A2;
+    public final y57 B2;
+    public final xm0 z2;
 
-    public w57(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    public w57(y57 y57Var, Context context, a67 a67Var) {
+        super(a67Var, context, false);
+        this.B2 = y57Var;
+        this.z2 = new xm0(y57Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(hm.o());
+        textPaint.setTextSize(hm.L(Math.max(16, rha.S0) - 2));
+        textPaint.setColor(-1);
     }
 
-    public final CharSequence a(Context context, vnb vnbVar) {
-        int L;
-        int L2;
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && hl.p == this.d) {
-            if (this.b != aob.v0(i, vnbVar)) {
-                Drawable drawable = this.c;
-                int v0 = aob.v0(i, vnbVar);
-                this.b = v0;
-                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+    @Override
+    public final Paint Q(String str) {
+        float f;
+        float f2;
+        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
+            if ("paintChatActionBackground".equals(str)) {
+                cz7 cz7Var = this.B2.h;
+                cz7Var.x0 = true;
+                boolean z = cz7Var.D0;
+                xm0 xm0Var = this.z2;
+                if (xm0Var.r != z) {
+                    xm0Var.r = z;
+                    if (xm0Var.i == 10) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setSaturation(1.6f);
+                        if (xm0Var.r) {
+                            f = 0.97f;
+                        } else {
+                            f = 0.92f;
+                        }
+                        hm.l2(colorMatrix, f);
+                        if (xm0Var.r) {
+                            f2 = 0.12f;
+                        } else {
+                            f2 = -0.06f;
+                        }
+                        hm.h(colorMatrix, f2);
+                        xm0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                        xm0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                    }
+                }
+                Paint c = xm0Var.c(1.0f);
+                if (c != null) {
+                    return c;
+                }
             }
-            return this.a;
-        } else if (context == null) {
-            return null;
-        } else {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-            this.d = hl.p;
-            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-            this.c = mutate;
-            int v02 = aob.v0(i, vnbVar);
-            this.b = v02;
-            mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-            int i2 = this.g;
-            if (i2 <= 0) {
-                L = this.c.getIntrinsicWidth();
-            } else {
-                L = hl.L(i2);
-            }
-            int i3 = this.h;
-            if (i3 <= 0) {
-                L2 = this.c.getIntrinsicHeight();
-            } else {
-                L2 = hl.L(i3);
-            }
-            int L3 = hl.L(this.i);
-            this.c.setBounds(0, L3, L, L2 + L3);
-            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-            spannableStringBuilder2.setSpan(new mf3(hl.L(2.0f)), 1, 2, 33);
-            this.a = spannableStringBuilder2;
-            return spannableStringBuilder2;
+            return super.Q(str);
         }
+        return this.A2;
     }
 }

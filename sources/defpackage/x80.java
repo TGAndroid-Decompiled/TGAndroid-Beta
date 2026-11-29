@@ -1,56 +1,60 @@
 package defpackage;
-public final class x80 extends lz2 {
-    public final long a;
+public final class x80 {
+    public final int a;
     public final long b;
-    public final String c;
-    public final String d;
 
-    public x80(String str, String str2, long j, long j2) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
-        this.d = str2;
+    public x80(int i, long j) {
+        if (i != 0) {
+            this.a = i;
+            this.b = j;
+            return;
+        }
+        w3d.j("Null status");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof lz2) {
-            x80 x80Var = (x80) ((lz2) obj);
-            if (this.a == x80Var.a && this.b == x80Var.b && this.c.equals(x80Var.c)) {
-                String str = x80Var.d;
-                String str2 = this.d;
-                if (str2 != null ? str2.equals(str) : str == null) {
+        if (obj != this) {
+            if (obj instanceof x80) {
+                x80 x80Var = (x80) obj;
+                if (um8.c(this.a, x80Var.a) && this.b == x80Var.b) {
                     return true;
                 }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        int hashCode;
-        long j = this.a;
-        long j2 = this.b;
-        int hashCode2 = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
-        String str = this.d;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return hashCode2 ^ hashCode;
+        long j = this.b;
+        return ((um8.F(this.a) ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
-        sb.append(this.a);
-        sb.append(", size=");
-        sb.append(this.b);
-        sb.append(", name=");
-        sb.append(this.c);
-        sb.append(", uuid=");
-        return c00.k(sb, this.d, "}");
+        String str;
+        StringBuilder sb = new StringBuilder("BackendResponse{status=");
+        int i = this.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = "null";
+                    } else {
+                        str = "INVALID_PAYLOAD";
+                    }
+                } else {
+                    str = "FATAL_ERROR";
+                }
+            } else {
+                str = "TRANSIENT_ERROR";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append(", nextRequestWaitMillis=");
+        return ow6.p(sb, this.b, "}");
     }
 }

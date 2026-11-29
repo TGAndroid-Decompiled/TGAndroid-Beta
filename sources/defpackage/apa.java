@@ -1,39 +1,86 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class apa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final bpa g;
+import android.net.Uri;
+public final class apa extends cvb {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final iaf o;
+    public final dv6 p;
+    public final xu6 q;
 
-    public apa(bpa bpaVar) {
-        this.g = bpaVar;
+    static {
+        qu6 qu6Var = new qu6();
+        qu6Var.a = "SinglePeriodTimeline";
+        qu6Var.b = Uri.EMPTY;
+        qu6Var.a();
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        bpa bpaVar = this.g;
-        RectF rectF2 = bpaVar.a;
-        o3d o3dVar = Utilities.c;
-        this.e = j + 2000 + o3dVar.nextInt(1000);
-        if (z) {
-            rectF = bpaVar.b;
-        } else {
-            rectF = rectF2;
+    public apa(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, iaf iafVar, dv6 dv6Var, xu6 xu6Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = iafVar;
+        dv6Var.getClass();
+        this.p = dv6Var;
+        this.q = xu6Var;
+    }
+
+    @Override
+    public final int b(Object obj) {
+        if (r != obj) {
+            return -1;
         }
-        float abs = Math.abs(((int) o3dVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) o3dVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        o3dVar.nextInt(50);
-        this.f = 0.0f;
+        return 0;
+    }
+
+    @Override
+    public final zub f(int i, zub zubVar, boolean z) {
+        Object obj;
+        kze.j(i, 1);
+        if (z) {
+            obj = r;
+        } else {
+            obj = null;
+        }
+        Object obj2 = obj;
+        ea eaVar = ea.c;
+        zubVar.h(null, obj2, 0, this.h, -this.j, false);
+        return zubVar;
+    }
+
+    @Override
+    public final int h() {
+        return 1;
+    }
+
+    @Override
+    public final Object l(int i) {
+        kze.j(i, 1);
+        return r;
+    }
+
+    @Override
+    public final defpackage.bvb m(int r25, defpackage.bvb r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.apa.m(int, bvb, long):bvb");
+    }
+
+    @Override
+    public final int o() {
+        return 1;
     }
 }

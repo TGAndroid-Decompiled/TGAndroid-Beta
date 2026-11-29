@@ -1,179 +1,157 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.content.Context;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class ps0 implements b7c, qd3, fd, NativeLifecycleLock.NativePointerCallable, s69, ic7, bs9, sgb {
+import android.animation.AnimatorSet;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.utils.twidget.z;
+public final class ps0 implements Runnable {
     public final byte a;
     public final long b;
     public final Object c;
     public final Object d;
+    public final Object e;
 
-    public ps0(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
+    public ps0(FirebaseMessaging firebaseMessaging, long j) {
+        this.a = (byte) 1;
+        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new qs7("firebase-iid-executor"));
+        this.d = firebaseMessaging;
         this.b = j;
-        this.d = obj2;
+        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
+        this.c = newWakeLock;
+        newWakeLock.setReferenceCounted(false);
     }
 
-    @Override
-    public final boolean C(View view) {
+    public final boolean a() {
+        NetworkInfo networkInfo;
+        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null && networkInfo.isConnected()) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        hl.c3(new us0((cr8) this.c, this.b, tL_chatAdminRights, str, z, (uj3) this.d));
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        boolean z;
-        String str = (String) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((be6) this.d).a;
-        Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
+    public final boolean b() {
         try {
-            if (rawQuery.getCount() > 0) {
-                z = true;
+            if (((FirebaseMessaging) this.d).a() == null) {
+                Log.e("FirebaseMessaging", "Token retrieval failed: null");
+                return false;
+            } else if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Token successfully retrieved");
+                return true;
             } else {
-                z = false;
+                return true;
             }
-            rawQuery.close();
-            long j = this.b;
-            if (!z) {
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("log_source", str);
-                contentValues.put("reason", Integer.valueOf(b));
-                contentValues.put("events_dropped_count", Long.valueOf(j));
-                sQLiteDatabase.insert("log_event_dropped", null, contentValues);
-                return null;
+        } catch (IOException e) {
+            String message = e.getMessage();
+            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
+                if (e.getMessage() == null) {
+                    Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
+                    return false;
+                }
+                throw e;
             }
-            sQLiteDatabase.execSQL(ik8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
-            return null;
-        } catch (Throwable th) {
-            rawQuery.close();
-            throw th;
+            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
+            return false;
+        } catch (SecurityException unused) {
+            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
+            return false;
         }
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$0;
-        lambda$addTrack$0 = ((MediaStream) this.c).lambda$addTrack$0(this.b, (AudioTrack) this.d, j);
-        return lambda$addTrack$0;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        ProfileActivity profileActivity = (ProfileActivity) this.c;
-        Context context = (Context) this.d;
-        RectF rectF = ProfileActivity.Z6;
-        profileActivity.y2(context, this.b, view, i, f, f2);
-    }
-
-    @Override
-    public final void f(vw8 vw8Var) {
-        ((az2) vw8Var.get()).d((String) this.c, this.b, (oa0) this.d);
-    }
-
-    @Override
-    public final Object g() {
-        ba0 ba0Var = (ba0) this.c;
-        ds9 ds9Var = (ds9) ba0Var.c;
-        long e = ((pj2) ba0Var.g).e() + this.b;
-        ds9Var.getClass();
-        ds9Var.c(new i02(e, (ta0) this.d));
-        return null;
-    }
-
-    @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((at0) this.c).o0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        int i2 = 0;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 2:
-                y13 y13Var = (y13) obj2;
-                c51 c51Var = (c51) obj;
-                if (!c51Var.R) {
-                    c51Var.setLoading(true);
-                    TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-                    getgroupcallstreamrtmpurl.peer = uc7.s1(y13Var.a).j1(j);
-                    getgroupcallstreamrtmpurl.revoke = true;
-                    ConnectionsManager.getInstance(y13Var.a).sendRequest(getgroupcallstreamrtmpurl, new w13(y13Var, c51Var, (byte) 0));
+    public final void run() {
+        String str;
+        switch (this.a) {
+            case 0:
+                rs0 rs0Var = (rs0) this.e;
+                if (rs0Var.y == ((AnimatorSet) this.c)) {
+                    ss0 ss0Var = rs0Var.d;
+                    y3d y3dVar = ss0Var.w;
+                    if (y3dVar != null && !y3dVar.e()) {
+                        z zVar = ss0Var.w.e;
+                        if (zVar == null) {
+                            str = null;
+                        } else {
+                            str = zVar.U;
+                        }
+                        if (str == null && System.currentTimeMillis() - this.b < 250) {
+                            hm.d3(this, 16L);
+                            return;
+                        }
+                    }
+                    ((bu6) this.d).run();
                     return;
                 }
                 return;
-            case 3:
-                e eVar = (e) obj2;
-                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                jn1 jn1Var = new jn1(eVar, this.b, twoStepVerificationActivity, (qs0) obj, (byte) 3);
-                twoStepVerificationActivity.a0 = (byte) 1;
-                twoStepVerificationActivity.c0 = jn1Var;
-                twoStepVerificationActivity.x0(new p15(eVar, twoStepVerificationActivity, (byte) 0));
-                return;
-            case 4:
-                j95 j95Var = (j95) obj2;
-                e eVar2 = (e) j95Var.b2.N().getFragmentStack().get(j95Var.b2.N().getFragmentStack().size() - 1);
-                uc7.s1(j95Var.n1.a).k(j95Var.a1(), (TLRPC.User) obj, null, eVar2, false, new kt(j95Var, j, (byte) 16), null);
-                return;
-            case 9:
-                wua wuaVar = (wua) obj2;
-                l01 g = idVar.g(-1, true, true);
-                g.d();
-                TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
-                deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(wuaVar.a).sendRequest(deletestargift, new p87(wuaVar, g, this.b, (byte) 16));
-                return;
             default:
-                r9b r9bVar = (r9b) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                r9bVar.d.put(Long.valueOf(j), arrayList);
-                int size = arrayList.size();
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    r9bVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+                nba t = nba.t();
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
+                if (t.v(firebaseMessaging.b)) {
+                    wakeLock.acquire();
                 }
-                r9bVar.j(true);
-                r9bVar.f(true);
-                r9bVar.g(true);
-                idVar.dismiss();
-                r9bVar.y.M = true;
-                return;
+                try {
+                    try {
+                        synchronized (firebaseMessaging) {
+                            firebaseMessaging.k = true;
+                        }
+                        if (!firebaseMessaging.i.e()) {
+                            firebaseMessaging.f(false);
+                            if (!nba.t().v(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else if (nba.t().u(firebaseMessaging.b) && !a()) {
+                            qjb qjbVar = new qjb();
+                            qjbVar.c = this;
+                            qjbVar.a();
+                            if (!nba.t().v(firebaseMessaging.b)) {
+                                return;
+                            }
+                        } else {
+                            if (b()) {
+                                firebaseMessaging.f(false);
+                            } else {
+                                firebaseMessaging.i(this.b);
+                            }
+                            if (!nba.t().v(firebaseMessaging.b)) {
+                                return;
+                            }
+                        }
+                    } catch (IOException e) {
+                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
+                        firebaseMessaging.f(false);
+                        if (!nba.t().v(firebaseMessaging.b)) {
+                            return;
+                        }
+                    }
+                    wakeLock.release();
+                    return;
+                } catch (Throwable th) {
+                    if (nba.t().v(firebaseMessaging.b)) {
+                        wakeLock.release();
+                    }
+                    throw th;
+                }
         }
     }
 
-    public ps0(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public ps0(rs0 rs0Var, AnimatorSet animatorSet, long j, bu6 bu6Var) {
+        this.a = (byte) 0;
+        this.e = rs0Var;
+        this.c = animatorSet;
         this.b = j;
-    }
-
-    @Override
-    public final void u(View view, float f, float f2) {
+        this.d = bu6Var;
     }
 }

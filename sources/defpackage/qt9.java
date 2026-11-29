@@ -1,51 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.Map;
-public final class qt9 implements ut9 {
-    public final po a;
-    public boolean b;
-    public Bundle c;
-    public final tgb d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qt9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final wt9 b;
 
-    public qt9(po poVar, shc shcVar) {
-        poVar.getClass();
-        this.a = poVar;
-        this.d = new tgb(new ad4(shcVar, (byte) 3));
-    }
-
-    public final void a() {
-        if (!this.b) {
-            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-            Bundle bundle = new Bundle();
-            Bundle bundle2 = this.c;
-            if (bundle2 != null) {
-                bundle.putAll(bundle2);
-            }
-            if (c != null) {
-                bundle.putAll(c);
-            }
-            this.c = bundle;
-            this.b = true;
-            rt9 rt9Var = (rt9) this.d.getValue();
-        }
+    public qt9(wt9 wt9Var, byte b) {
+        this.a = b;
+        this.b = wt9Var;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wt9 wt9Var = this.b;
+        switch (b) {
+            case 0:
+                wt9Var.Y = null;
+                return;
+            case 1:
+                wt9Var.V = null;
+                return;
+            default:
+                wt9Var.p0 = null;
+                return;
         }
-        for (Map.Entry entry : ((rt9) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((ot9) entry.getValue()).e.c();
-            if (!ur5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
     }
 }

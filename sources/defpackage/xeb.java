@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public interface xeb {
-    boolean a();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xeb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zeb b;
 
-    void d(TextWatcher textWatcher);
+    public xeb(zeb zebVar, byte b) {
+        this.a = b;
+        this.b = zebVar;
+    }
 
-    EditTextBoldCursor getEditField();
-
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zeb zebVar = this.b;
+        switch (b) {
+            case 0:
+                lfb lfbVar = zebVar.y0;
+                lfbVar.Y = 0.0f;
+                lfbVar.V();
+                return;
+            default:
+                lfb lfbVar2 = zebVar.y0;
+                lfbVar2.X = 0.0f;
+                lfbVar2.a0 = 0.0f;
+                lfbVar2.V();
+                return;
+        }
+    }
 }

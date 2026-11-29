@@ -1,33 +1,47 @@
 package defpackage;
 
-import java.io.File;
-public final class l83 extends az5 implements ur4 {
-    public final byte b;
-    public final Object c;
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
+import org.telegram.ui.DataSettingsActivity;
+public final class l83 implements DialogInterface.OnClickListener {
+    public final DataSettingsActivity a;
+    public final SharedPreferences b;
+    public final int c;
 
-    public l83(Object obj, byte b) {
-        super(1);
-        this.b = b;
-        this.c = obj;
+    public l83(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        switch (this.b) {
-            case 0:
-                Throwable th = (Throwable) obj;
-                o83 o83Var = (o83) this.c;
-                if (th != null) {
-                    o83Var.h.H(new sh4(th));
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        i2 = -1;
+                    } else {
+                        i2 = 2;
+                    }
+                } else {
+                    i2 = 1;
                 }
-                if (o83Var.j.b != qf5.d) {
-                    ((ed4) o83Var.j.getValue()).close();
-                }
-                return g9c.a;
-            default:
-                File file = (File) obj;
-                file.getClass();
-                return new bj7(((xw2) this.c).a, file);
+            }
+        } else {
+            i2 = 0;
+        }
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.V = true;
+        }
+        s30 s30Var = dataSettingsActivity.a;
+        if (s30Var != null) {
+            s30Var.g(this.c);
         }
     }
 }

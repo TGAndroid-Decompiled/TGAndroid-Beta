@@ -1,63 +1,54 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class sj2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class sj2 {
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public sj2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = 255;
-        paint.setColor(-1);
-        paint.setStrokeWidth(hl.L(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = hl.L(8.0f);
+    public sj2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            v46 v46Var = (v46) entry.getValue();
+            List list = (List) this.a.get(v46Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(v46Var, list);
+            }
+            list.add((tj2) entry.getKey());
+        }
     }
 
-    public int a() {
-        return aob.w0(null, aob.fg, false);
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj2.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.L(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.L(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public sj2() {
-        this(2.0f);
+    public static void a(List list, f56 f56Var, v46 v46Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                tj2 tj2Var = (tj2) list.get(size);
+                Method method = tj2Var.b;
+                try {
+                    byte b = tj2Var.a;
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b == 2) {
+                                method.invoke(obj, f56Var, v46Var);
+                            }
+                        } else {
+                            method.invoke(obj, f56Var);
+                        }
+                    } else {
+                        method.invoke(obj, null);
+                    }
+                } catch (IllegalAccessException e) {
+                    okb.i(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    okb.h("Failed to call observer method", e2.getCause());
+                    return;
+                }
+            }
+        }
     }
 }

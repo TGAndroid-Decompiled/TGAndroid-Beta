@@ -1,12 +1,39 @@
 package defpackage;
 
-import android.text.util.Linkify;
-public final class ik implements Linkify.MatchFilter {
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class ik extends EditTextBoldCursor implements tqb {
+    public boolean N1;
+    public int O1;
+    public wqb P1;
+    public int Q1;
+
+    public final void A(int i, wqb wqbVar) {
+        this.N1 = true;
+        this.O1 = i;
+        this.P1 = wqbVar;
+        int v0 = brb.v0(i, wqbVar);
+        this.Q1 = v0;
+        setCursorColor(v0);
+    }
+
     @Override
-    public final boolean acceptMatch(CharSequence charSequence, int i, int i2) {
-        if (i == 0 || charSequence.charAt(i - 1) != '@') {
-            return true;
+    public final void addColorKeys(HashSet hashSet) {
+        if (this.N1) {
+            hashSet.add(Integer.valueOf(this.O1));
         }
-        return false;
+    }
+
+    @Override
+    public final void updateColors() {
+        int v0;
+        try {
+            if (this.N1 && (v0 = brb.v0(this.O1, this.P1)) != this.Q1) {
+                this.Q1 = v0;
+                setCursorColor(v0);
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
     }
 }

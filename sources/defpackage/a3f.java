@@ -1,34 +1,21 @@
 package defpackage;
-public final class a3f implements vw8 {
-    public final byte a;
-    public final f5c b;
 
-    public a3f(f5c f5cVar, byte b) {
-        this.a = b;
-        this.b = f5cVar;
-    }
-
-    @Override
-    public final Object get() {
-        byte b = this.a;
-        f5c f5cVar = this.b;
-        switch (b) {
-            case 0:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), z3f.y);
-            case 1:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), sg7.x);
-            case 2:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), uif.y);
-            case 3:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), z6f.E);
-            case 4:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), qf5.E);
-            case 5:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), rj2.E);
-            case 6:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("json"), sae.y);
-            default:
-                return f5cVar.a("FIREBASE_ML_SDK", new n34("proto"), sg7.E);
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
+public abstract class a3f {
+    public static boolean a(Context context) {
+        ApplicationInfo applicationInfo;
+        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
+        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
+            ActivityInfo activityInfo = resolveInfo.activityInfo;
+            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
+                context.startActivity(putExtra);
+                return true;
+            }
         }
+        return false;
     }
 }

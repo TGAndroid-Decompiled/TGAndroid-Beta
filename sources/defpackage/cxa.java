@@ -1,42 +1,40 @@
 package defpackage;
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class cxa {
-    public final long a;
-    public final int b;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
+public final class cxa extends zwa {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public cxa(long j, int i) {
-        this.a = j;
-        this.b = i;
+    public cxa(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        h2b.e1(imageReceiver, stargiftattributemodel.document, 160);
     }
 
-    public static cxa a(int i, long j) {
-        return new cxa(j, i);
-    }
-
-    public static cxa b(r47 r47Var) {
-        if (r47Var == null) {
-            return null;
+    @Override
+    public final void a() {
+        if (this.c) {
+            this.d.K();
         }
-        TLRPC.Message message = r47Var.k;
-        if (message != null && ((message.isThreadMessage || r47Var.k3()) && r47Var.k.fwd_from != null)) {
-            return new cxa(r47Var.Z0(), r47Var.k.fwd_from.saved_from_msg_id);
-        }
-        return new cxa(r47.B0(r47Var.k), r47Var.e1());
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof cxa) {
-            cxa cxaVar = (cxa) obj;
-            if (cxaVar.a == this.a && cxaVar.b == this.b) {
-                return true;
-            }
+    @Override
+    public final boolean b() {
+        if (this.d.y() != null) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
+    public cxa(df0 df0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = df0Var.getImageReceiver();
     }
 }

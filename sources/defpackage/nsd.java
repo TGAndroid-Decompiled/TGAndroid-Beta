@@ -1,25 +1,19 @@
 package defpackage;
-public final class nsd extends krd {
-    @Override
-    public final void a(long j, Object obj) {
-        ((wed) ((dpd) k4e.l(j, obj))).a = false;
+
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class nsd extends ave {
+    public final TaskCompletionSource b;
+
+    public nsd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void b(mnd mndVar, mnd mndVar2, long j) {
-        dpd dpdVar = (dpd) k4e.l(j, mndVar);
-        dpd dpdVar2 = (dpd) k4e.l(j, mndVar2);
-        int size = dpdVar.size();
-        int size2 = dpdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((wed) dpdVar).a) {
-                dpdVar = dpdVar.f(size2 + size);
-            }
-            dpdVar.addAll(dpdVar2);
-        }
-        if (size > 0) {
-            dpdVar2 = dpdVar;
-        }
-        k4e.d(j, mndVar, dpdVar2);
+    public final void t(xde xdeVar) {
+        g3f.a(xdeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

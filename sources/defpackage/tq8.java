@@ -1,119 +1,70 @@
 package defpackage;
+public final class tq8 implements cw4 {
+    public static final tq8 a;
+    private static final hba descriptor;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class tq8 implements md2 {
-    public final int a;
-    public final TLRPC.ChatParticipant b;
-    public final boolean c;
-    public final boolean[] d;
-    public final ProfileActivity e;
-
-    public tq8(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
-        this.e = profileActivity;
-        this.a = i;
-        this.b = chatParticipant;
-        this.c = z;
-        this.d = zArr;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        gj8 gj8Var = new gj8("com.google.firebase.sessions.ProcessData", obj, 2);
+        gj8Var.j("pid", false);
+        gj8Var.j("uuid", false);
+        descriptor = gj8Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.e;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, user, i);
+    public final dz5[] a() {
+        return new dz5[]{et5.a, bgb.a};
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatFull chatFull;
-        boolean z;
-        TLRPC.ChatParticipant tL_chatParticipant;
-        TLRPC.ChannelParticipant tL_channelParticipant;
+    public final void b(c40 c40Var, Object obj) {
+        vq8 vq8Var = (vq8) obj;
+        vq8Var.getClass();
+        hba hbaVar = descriptor;
+        c40 a2 = c40Var.a(hbaVar);
+        int i = vq8Var.a;
+        a2.c(hbaVar, 0);
+        a2.d(i);
+        String str = vq8Var.b;
+        str.getClass();
+        a2.c(hbaVar, 1);
+        a2.k(str);
+        a2.l(hbaVar);
+    }
+
+    @Override
+    public final Object c(hof hofVar) {
+        hba hbaVar = descriptor;
+        hof a2 = hofVar.a(hbaVar);
+        String str = null;
+        boolean z = true;
+        int i = 0;
         int i2 = 0;
-        TLRPC.ChatParticipant chatParticipant = this.b;
-        ProfileActivity profileActivity = this.e;
-        int i3 = this.a;
-        if (i3 == 0) {
-            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                if (i == 1) {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                    tL_channelParticipant.flags |= 4;
-                } else {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                }
-                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
-                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
-                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-                channelParticipant.peer.user_id = chatParticipant.user_id;
-                channelParticipant.date = chatParticipant.date;
-                channelParticipant.banned_rights = tL_chatBannedRights;
-                channelParticipant.admin_rights = tL_chatAdminRights;
-                channelParticipant.rank = str;
-            } else if (chatParticipant != null) {
-                if (i == 1) {
-                    tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
-                } else {
-                    tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                }
-                tL_chatParticipant.user_id = chatParticipant.user_id;
-                tL_chatParticipant.date = chatParticipant.date;
-                tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
-                int indexOf = profileActivity.v2.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    profileActivity.v2.participants.participants.set(indexOf, tL_chatParticipant);
-                }
-            }
-            if (i == 1 && !this.c) {
-                this.d[0] = true;
-            }
-        } else if (i3 == 1 && i == 0 && profileActivity.F2.megagroup && (chatFull = profileActivity.v2) != null && chatFull.participants != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 < profileActivity.v2.participants.participants.size()) {
-                    if (r47.B1(((TLRPC.TL_chatChannelParticipant) profileActivity.v2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
-                        TLRPC.ChatFull chatFull2 = profileActivity.v2;
-                        chatFull2.participants_count--;
-                        chatFull2.participants.participants.remove(i4);
-                        z = true;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    z = false;
-                    break;
-                }
-            }
-            TLRPC.ChatFull chatFull3 = profileActivity.v2;
-            if (chatFull3 != null && chatFull3.participants != null) {
-                while (true) {
-                    if (i2 >= profileActivity.v2.participants.participants.size()) {
-                        break;
-                    } else if (profileActivity.v2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
-                        profileActivity.v2.participants.participants.remove(i2);
-                        z = true;
-                        break;
+        while (z) {
+            int b = a2.b(hbaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b == 1) {
+                        str = a2.n(hbaVar, 1);
+                        i |= 2;
                     } else {
-                        i2++;
+                        throw new uy5(b);
                     }
+                } else {
+                    i2 = a2.e(hbaVar, 0);
+                    i |= 1;
                 }
-            }
-            if (z) {
-                profileActivity.c4(true);
-                profileActivity.f4();
-                profileActivity.d.f();
+            } else {
+                z = false;
             }
         }
+        a2.o(hbaVar);
+        return new vq8(i, i2, str);
+    }
+
+    @Override
+    public final hba d() {
+        return descriptor;
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class syd implements zq7 {
-    public static final syd a = new Object();
-
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+public abstract class syd {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-        throw new ClassCastException();
+        qj4.k(um8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

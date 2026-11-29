@@ -1,84 +1,57 @@
 package defpackage;
-
-import android.media.AudioTrack;
-import android.os.Handler;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class es6 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final iu6 a;
+    public final long b;
+    public final boolean c;
+    public final int d;
+    public final byte e;
+    public final int f;
+    public final long h;
+    public final int n;
 
-    public es6(TLObject tLObject, uc7 uc7Var, r2a r2aVar) {
-        this.a = (byte) 22;
-        this.d = tLObject;
-        this.c = uc7Var;
-        this.b = r2aVar;
-    }
-
-    private final void a() {
-        AudioTrack audioTrack = (AudioTrack) this.c;
-        Handler handler = (Handler) this.b;
-        e86 e86Var = (e86) this.d;
-        try {
-            audioTrack.flush();
-            audioTrack.release();
-            if (handler.getLooper().getThread().isAlive()) {
-                handler.post(new pz(e86Var, (byte) 3));
-            }
-            synchronized (l40.s) {
-                int i = l40.u - 1;
-                l40.u = i;
-                if (i == 0) {
-                    ScheduledExecutorService scheduledExecutorService = l40.t;
-                    scheduledExecutorService.getClass();
-                    scheduledExecutorService.shutdown();
-                    l40.t = null;
-                }
-            }
-        } catch (Throwable th) {
-            if (handler.getLooper().getThread().isAlive()) {
-                handler.post(new pz(e86Var, (byte) 3));
-            }
-            synchronized (l40.s) {
-                int i2 = l40.u - 1;
-                l40.u = i2;
-                if (i2 == 0) {
-                    ScheduledExecutorService scheduledExecutorService2 = l40.t;
-                    scheduledExecutorService2.getClass();
-                    scheduledExecutorService2.shutdown();
-                    l40.t = null;
-                }
-                throw th;
-            }
-        }
+    public es6(iu6 iu6Var, long j, boolean z, int i, int i2, int i3, long j2, int i4) {
+        this.a = iu6Var;
+        this.b = j;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = i4;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.es6.run():void");
-    }
-
-    public es6(Object obj, TLObject tLObject, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = tLObject;
-        this.b = obj2;
-    }
-
-    public es6(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
-    }
-
-    public es6(TLRPC.TL_error tL_error, pcc pccVar, pcc pccVar2) {
-        this.a = (byte) 20;
-        this.b = tL_error;
-        this.c = pccVar;
-        this.d = pccVar2;
+        boolean z;
+        int i;
+        long j = this.b;
+        boolean B = fh3.B(j);
+        boolean z2 = this.c;
+        int i2 = this.d;
+        byte b = this.e;
+        if (z2 && ((i2 == -1 || (i2 == 0 && b == 2)) && !B)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        iu6 iu6Var = this.a;
+        long j2 = this.h;
+        if (z || (this.f == 1 && !B)) {
+            iu6Var.f0(b, this.n, j, j2, false);
+        }
+        if (!z) {
+            if (!z2) {
+                iu6Var.L1(b, i2, j, j2);
+            }
+            op7 notificationCenter = iu6Var.getNotificationCenter();
+            Long valueOf = Long.valueOf(j);
+            Long valueOf2 = Long.valueOf(j2);
+            if (z2 && i2 == -1) {
+                i = 0;
+            } else {
+                i = i2;
+            }
+            notificationCenter.k(op7.W, valueOf, valueOf2, Integer.valueOf(i), Boolean.valueOf(z2), Integer.valueOf(b));
+        }
     }
 }

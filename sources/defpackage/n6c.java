@@ -1,204 +1,76 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.TreeSet;
-public final class n6c {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final long d;
-    public final long e;
-    public final r6c f;
-    public final String[] g;
-    public final String h;
-    public final String i;
-    public final n6c j;
-    public final HashMap k;
-    public final HashMap l;
-    public ArrayList m;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+public final class n6c extends jo {
+    public final Paint s;
+    public final k86 w;
+    public final p6c x;
 
-    public n6c(String str, String str2, long j, long j2, r6c r6cVar, String[] strArr, String str3, String str4, n6c n6cVar) {
-        boolean z;
-        this.a = str;
-        this.b = str2;
-        this.i = str4;
-        this.f = r6cVar;
-        this.g = strArr;
-        if (str2 != null) {
-            z = true;
+    public n6c(p6c p6cVar, Context context) {
+        super(context, false, false, false);
+        this.x = p6cVar;
+        this.s = new Paint(1);
+        this.w = new k86();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        RectF rectF;
+        if (nd6.a0) {
+            rectF = hm.P;
+            rectF.set(getWidth() - d(), (getHeight() - hm.L(18.0f)) / 2.0f, getWidth(), (hm.L(18.0f) + getHeight()) / 2.0f);
         } else {
-            z = false;
+            rectF = hm.P;
+            rectF.set(0.0f, (getHeight() - hm.L(18.0f)) / 2.0f, d(), (hm.L(18.0f) + getHeight()) / 2.0f);
         }
-        this.c = z;
-        this.d = j;
-        this.e = j2;
-        str3.getClass();
-        this.h = str3;
-        this.j = n6cVar;
-        this.k = new HashMap();
-        this.l = new HashMap();
-    }
-
-    public static n6c a(String str) {
-        return new n6c(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
-    }
-
-    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
-        if (!treeMap.containsKey(str)) {
-            l43 l43Var = new l43();
-            l43Var.a = new SpannableStringBuilder();
-            l43Var.b = null;
-            treeMap.put(str, l43Var);
+        s6c s6cVar = this.x.n;
+        int i = brb.Gj;
+        String[] strArr = s6c.R1;
+        int p1 = brb.p1(0.1175f, brb.v0(i, s6cVar.J0));
+        Paint paint = this.s;
+        paint.setColor(p1);
+        canvas.drawRoundRect(rectF, hm.L(4.0f), hm.L(4.0f), paint);
+        if (this.w.g(canvas)) {
+            invalidate();
         }
-        CharSequence charSequence = ((l43) treeMap.get(str)).a;
-        charSequence.getClass();
-        return (SpannableStringBuilder) charSequence;
+        super.onDraw(canvas);
     }
 
-    public final n6c b(int i) {
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            return (n6c) arrayList.get(i);
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final int c() {
-        ArrayList arrayList = this.m;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
-    }
-
-    public final void d(TreeSet treeSet, boolean z) {
-        boolean z2;
-        String str = this.a;
-        boolean equals = "p".equals(str);
-        boolean equals2 = "div".equals(str);
-        if (z || equals || (equals2 && this.i != null)) {
-            long j = this.d;
-            if (j != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j));
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        RectF rectF;
+        s6c s6cVar = this.x.n;
+        int action = motionEvent.getAction();
+        k86 k86Var = this.w;
+        if (action == 0) {
+            String[] strArr = s6c.R1;
+            o86 o86Var = new o86(null, s6cVar.J0, motionEvent.getX(), motionEvent.getY(), 0);
+            o86Var.d(brb.p1(0.1175f, brb.v0(brb.Gj, s6cVar.J0)));
+            d86 b = o86Var.b();
+            if (nd6.a0) {
+                rectF = hm.P;
+                rectF.set(getWidth() - d(), (getHeight() - hm.L(18.0f)) / 2.0f, getWidth(), (hm.L(18.0f) + getHeight()) / 2.0f);
+            } else {
+                rectF = hm.P;
+                rectF.set(0.0f, (getHeight() - hm.L(18.0f)) / 2.0f, d(), (hm.L(18.0f) + getHeight()) / 2.0f);
             }
-            long j2 = this.e;
-            if (j2 != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j2));
-            }
-        }
-        if (this.m != null) {
-            for (int i = 0; i < this.m.size(); i++) {
-                n6c n6cVar = (n6c) this.m.get(i);
-                if (!z && !equals) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                n6cVar.d(treeSet, z2);
-            }
-        }
-    }
-
-    public final boolean f(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-9223372036854775807L) ? 1 : (j2 == (-9223372036854775807L) ? 0 : -1));
-        long j3 = this.e;
-        if (i != 0 || j3 != -9223372036854775807L) {
-            if (j2 > j || j3 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L || j >= j3) {
-                    if (j2 <= j && j < j3) {
-                        return true;
-                    }
-                    return false;
-                }
-                return true;
-            }
+            b.addRect(rectF, Path.Direction.CW);
+            k86Var.a(o86Var, null);
+            invalidate();
             return true;
         }
-        return true;
-    }
-
-    public final void g(long j, String str, ArrayList arrayList) {
-        String str2;
-        String str3 = this.h;
-        if (!"".equals(str3)) {
-            str = str3;
-        }
-        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
-            arrayList.add(new Pair(str, str2));
-            return;
-        }
-        for (int i = 0; i < c(); i++) {
-            b(i).g(j, str, arrayList);
-        }
-    }
-
-    public final void h(long r21, java.util.Map r23, java.util.HashMap r24, java.lang.String r25, java.util.TreeMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n6c.h(long, java.util.Map, java.util.HashMap, java.lang.String, java.util.TreeMap):void");
-    }
-
-    public final void i(long j, boolean z, String str, TreeMap treeMap) {
-        String str2;
-        boolean z2;
-        HashMap hashMap = this.k;
-        hashMap.clear();
-        HashMap hashMap2 = this.l;
-        hashMap2.clear();
-        String str3 = this.a;
-        if (!"metadata".equals(str3)) {
-            String str4 = this.h;
-            if ("".equals(str4)) {
-                str2 = str;
-            } else {
-                str2 = str4;
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (motionEvent.getAction() == 1) {
+                performClick();
             }
-            if (this.c && z) {
-                SpannableStringBuilder e = e(str2, treeMap);
-                String str5 = this.b;
-                str5.getClass();
-                e.append((CharSequence) str5);
-            } else if ("br".equals(str3) && z) {
-                e(str2, treeMap).append('\n');
-            } else if (f(j)) {
-                for (Map.Entry entry : treeMap.entrySet()) {
-                    CharSequence charSequence = ((l43) entry.getValue()).a;
-                    charSequence.getClass();
-                    hashMap.put((String) entry.getKey(), Integer.valueOf(charSequence.length()));
-                }
-                boolean equals = "p".equals(str3);
-                for (int i = 0; i < c(); i++) {
-                    n6c b = b(i);
-                    if (!z && !equals) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    b.i(j, z2, str2, treeMap);
-                }
-                if (equals) {
-                    SpannableStringBuilder e2 = e(str2, treeMap);
-                    int length = e2.length() - 1;
-                    while (true) {
-                        if (length < 0) {
-                            break;
-                        } else if (e2.charAt(length) == ' ') {
-                            length--;
-                        } else if (e2.charAt(length) != '\n') {
-                            e2.append('\n');
-                        }
-                    }
-                }
-                for (Map.Entry entry2 : treeMap.entrySet()) {
-                    CharSequence charSequence2 = ((l43) entry2.getValue()).a;
-                    charSequence2.getClass();
-                    hashMap2.put((String) entry2.getKey(), Integer.valueOf(charSequence2.length()));
-                }
-            }
+            k86Var.e(true);
+            invalidate();
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

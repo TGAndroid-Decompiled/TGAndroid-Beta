@@ -1,35 +1,127 @@
 package defpackage;
 
-import j$.util.function.BiConsumer$CC;
-import java.util.List;
-import java.util.function.BiConsumer;
-public final class ny2 implements BiConsumer {
-    public final byte a;
-    public final ny0 b;
-
-    public ny2(ny0 ny0Var, byte b) {
-        this.a = b;
-        this.b = ny0Var;
-    }
-
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        ny0 ny0Var = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ((ry2) ny0Var).W1.addAll((List) obj2);
-                return;
-            default:
-                String str2 = (String) obj;
-                ((t2a) ny0Var).f2.addAll((List) obj2);
-                return;
+import android.os.Build;
+import android.text.Html;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.StrikethroughSpan;
+import android.text.style.StyleSpan;
+import android.text.style.URLSpan;
+import android.text.style.UnderlineSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class ny2 {
+    public static SpannableStringBuilder a(String str) {
+        Spanned fromHtml;
+        boolean z;
+        try {
+            if (Build.VERSION.SDK_INT >= 24) {
+                fromHtml = Html.fromHtml("<inject>" + str + "</inject>", 63, null, new ly2(new yk2((byte) 16)));
+            } else {
+                fromHtml = Html.fromHtml("<inject>" + str + "</inject>", null, new ly2(new yk2((byte) 16)));
+            }
+            if (fromHtml == null) {
+                return null;
+            }
+            Object[] spans = fromHtml.getSpans(0, fromHtml.length(), Object.class);
+            ArrayList arrayList = new ArrayList(spans.length);
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            for (Object obj : spans) {
+                int spanStart = fromHtml.getSpanStart(obj);
+                int spanEnd = fromHtml.getSpanEnd(obj);
+                if (obj instanceof StyleSpan) {
+                    int style = ((StyleSpan) obj).getStyle();
+                    if ((style & 1) > 0) {
+                        TLRPC.TL_messageEntityBold tL_messageEntityBold = new TLRPC.TL_messageEntityBold();
+                        tL_messageEntityBold.offset = spanStart;
+                        tL_messageEntityBold.length = spanEnd - spanStart;
+                        arrayList.add(tL_messageEntityBold);
+                    }
+                    if ((style & 2) > 0) {
+                        TLRPC.TL_messageEntityItalic tL_messageEntityItalic = new TLRPC.TL_messageEntityItalic();
+                        tL_messageEntityItalic.offset = spanStart;
+                        tL_messageEntityItalic.length = spanEnd - spanStart;
+                        arrayList.add(tL_messageEntityItalic);
+                    }
+                } else if (obj instanceof UnderlineSpan) {
+                    TLRPC.TL_messageEntityUnderline tL_messageEntityUnderline = new TLRPC.TL_messageEntityUnderline();
+                    tL_messageEntityUnderline.offset = spanStart;
+                    tL_messageEntityUnderline.length = spanEnd - spanStart;
+                    arrayList.add(tL_messageEntityUnderline);
+                } else if (obj instanceof StrikethroughSpan) {
+                    TLRPC.TL_messageEntityStrike tL_messageEntityStrike = new TLRPC.TL_messageEntityStrike();
+                    tL_messageEntityStrike.offset = spanStart;
+                    tL_messageEntityStrike.length = spanEnd - spanStart;
+                    arrayList.add(tL_messageEntityStrike);
+                } else if (obj instanceof my2) {
+                    my2 my2Var = (my2) obj;
+                    byte b = my2Var.a;
+                    if (b == 0) {
+                        TLRPC.TL_messageEntitySpoiler tL_messageEntitySpoiler = new TLRPC.TL_messageEntitySpoiler();
+                        tL_messageEntitySpoiler.offset = spanStart;
+                        tL_messageEntitySpoiler.length = spanEnd - spanStart;
+                        arrayList.add(tL_messageEntitySpoiler);
+                    } else if (b == 1) {
+                        if (!TextUtils.isEmpty(my2Var.b)) {
+                            arrayList2.add(my2Var);
+                        } else {
+                            TLRPC.TL_messageEntityPre tL_messageEntityPre = new TLRPC.TL_messageEntityPre();
+                            tL_messageEntityPre.offset = spanStart;
+                            tL_messageEntityPre.length = spanEnd - spanStart;
+                            arrayList.add(tL_messageEntityPre);
+                        }
+                    } else if (b == 2 || b == 3) {
+                        arrayList3.add(my2Var);
+                    }
+                } else if (obj instanceof hn) {
+                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+                    hn hnVar = (hn) obj;
+                    tL_messageEntityCustomEmoji.document_id = hnVar.documentId;
+                    tL_messageEntityCustomEmoji.document = hnVar.document;
+                    tL_messageEntityCustomEmoji.offset = spanStart;
+                    tL_messageEntityCustomEmoji.length = spanEnd - spanStart;
+                    arrayList.add(tL_messageEntityCustomEmoji);
+                }
+            }
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
+            iu6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
+            for (Object obj2 : spans) {
+                if (obj2 instanceof URLSpan) {
+                    int spanStart2 = fromHtml.getSpanStart(obj2);
+                    int spanEnd2 = fromHtml.getSpanEnd(obj2);
+                    String charSequence = fromHtml.subSequence(spanStart2, spanEnd2).toString();
+                    String url = ((URLSpan) obj2).getURL();
+                    if (charSequence.equals(url)) {
+                        spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
+                    } else {
+                        spannableStringBuilder.setSpan(new kbc(url, null), spanStart2, spanEnd2, 33);
+                    }
+                }
+            }
+            iu6.a(null, spannableStringBuilder, arrayList);
+            for (int i = 0; i < arrayList2.size(); i++) {
+                my2 my2Var2 = (my2) arrayList2.get(i);
+                int spanStart3 = fromHtml.getSpanStart(my2Var2);
+                int spanEnd3 = fromHtml.getSpanEnd(my2Var2);
+                spannableStringBuilder.setSpan(new ql2(my2Var2.b, spannableStringBuilder.subSequence(spanStart3, spanEnd3).toString(), true), spanStart3, spanEnd3, 33);
+            }
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                my2 my2Var3 = (my2) arrayList3.get(i2);
+                int spanStart4 = fromHtml.getSpanStart(my2Var3);
+                int spanEnd4 = fromHtml.getSpanEnd(my2Var3);
+                if (my2Var3.a == 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                g49.e(spannableStringBuilder, spanStart4, spanEnd4, z);
+            }
+            return spannableStringBuilder;
+        } catch (Exception e) {
+            fd4.e("Html.fromHtml", e);
+            return null;
         }
-    }
-
-    public final BiConsumer andThen(BiConsumer biConsumer) {
-        byte b = this.a;
-        return BiConsumer$CC.$default$andThen(this, biConsumer);
     }
 }

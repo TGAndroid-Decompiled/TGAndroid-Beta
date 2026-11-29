@@ -1,17 +1,10 @@
 package defpackage;
-public final class h7e implements zq7 {
+public final class h7e implements et7 {
     public static final h7e a = new Object();
-
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)));
-    }
+    public static final vb4 b = new vb4("identifiedLanguage", b10.n(yqb.o(kgd.class, new dfd(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ((ft7) obj2).a(b, ((hve) obj).a);
     }
 }

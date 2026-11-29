@@ -3,74 +3,83 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-public final class m3c extends in {
-    public final Paint s;
-    public final m66 w;
-    public final o3c x;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class m3c extends FrameLayout {
+    public final df0 a;
+    public final Paint b;
+    public final RectF c;
+    public final mn d;
+    public l3c e;
+    public String f;
+    public wm h;
+    public int n;
+    public boolean r;
+    public final o3c s;
 
     public m3c(o3c o3cVar, Context context) {
-        super(context, false, false, false);
-        this.x = o3cVar;
-        this.s = new Paint(1);
-        this.w = new m66();
+        super(context);
+        this.s = o3cVar;
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new mn(this, 0L, 260L, r53.h);
+        setWillNotDraw(false);
+        s1f.a(this);
+        df0 df0Var = new df0(context);
+        this.a = df0Var;
+        addView(df0Var, dve.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    }
+
+    public final void a(boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m3c.a(boolean):void");
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ob6.a0) {
-            rectF = hl.P;
-            rectF.set(getWidth() - d(), (getHeight() - hl.L(18.0f)) / 2.0f, getWidth(), (hl.L(18.0f) + getHeight()) / 2.0f);
+        float f;
+        o3c o3cVar = this.s;
+        TextPaint textPaint = o3cVar.l0;
+        wqb wqbVar = o3cVar.e;
+        if (this.r) {
+            f = 1.0f;
         } else {
-            rectF = hl.P;
-            rectF.set(0.0f, (getHeight() - hl.L(18.0f)) / 2.0f, d(), (hl.L(18.0f) + getHeight()) / 2.0f);
+            f = 0.0f;
         }
-        r3c r3cVar = this.x.n;
-        int i = aob.Gj;
-        String[] strArr = r3c.R1;
-        int p1 = aob.p1(0.1175f, aob.v0(i, r3cVar.J0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, hl.L(4.0f), hl.L(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
+        float e = this.d.e(false, f);
+        int v0 = brb.v0(brb.tk, wqbVar);
+        float width = getWidth() - hm.L(3.0f);
+        int height = getHeight();
+        RectF rectF = this.c;
+        rectF.set(hm.L(3.0f), (getHeight() - hm.L(28.0f)) / 2.0f, width, (hm.L(28.0f) + height) / 2.0f);
+        int f2 = co2.f(e, brb.v0(brb.O5, wqbVar), v0);
+        Paint paint = this.b;
+        paint.setColor(f2);
+        canvas.drawRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), paint);
+        int f3 = co2.f(e, brb.v0(brb.G6, wqbVar), brb.v0(brb.wk, wqbVar));
+        wm wmVar = this.h;
+        if (wmVar != null && this.n != f3) {
+            this.n = f3;
+            wmVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
         }
-        super.onDraw(canvas);
+        if (this.f != null) {
+            textPaint.setColor(f3);
+            canvas.drawText(this.f, hm.L(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+        }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        r3c r3cVar = this.x.n;
-        int action = motionEvent.getAction();
-        m66 m66Var = this.w;
-        if (action == 0) {
-            String[] strArr = r3c.R1;
-            q66 q66Var = new q66(null, r3cVar.J0, motionEvent.getX(), motionEvent.getY(), 0);
-            q66Var.d(aob.p1(0.1175f, aob.v0(aob.Gj, r3cVar.J0)));
-            f66 b = q66Var.b();
-            if (ob6.a0) {
-                rectF = hl.P;
-                rectF.set(getWidth() - d(), (getHeight() - hl.L(18.0f)) / 2.0f, getWidth(), (hl.L(18.0f) + getHeight()) / 2.0f);
-            } else {
-                rectF = hl.P;
-                rectF.set(0.0f, (getHeight() - hl.L(18.0f)) / 2.0f, d(), (hl.L(18.0f) + getHeight()) / 2.0f);
-            }
-            b.addRect(rectF, Path.Direction.CW);
-            m66Var.a(q66Var, null);
-            invalidate();
-            return true;
+    public final void onMeasure(int i, int i2) {
+        int L;
+        if (this.f == null) {
+            L = hm.L(44.0f);
+        } else {
+            L = hm.L(15.0f) + hm.L(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (motionEvent.getAction() == 1) {
-                performClick();
-            }
-            m66Var.e(true);
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(L, 1073741824), i2);
     }
 }

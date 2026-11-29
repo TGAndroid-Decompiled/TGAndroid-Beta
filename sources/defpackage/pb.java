@@ -26,23 +26,23 @@ public final class pb implements Runnable {
                 } else {
                     i = 2131754307;
                 }
-                m01.u(parentActivity, ob6.M0(i, null));
+                m11.u(parentActivity, nd6.M0(i, null));
                 return;
             case 1:
                 ub ubVar = ccVar.W;
                 int i2 = ccVar.b0.end_date;
                 if (i2 != 0) {
-                    str = e3a.f((i2 - ccVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = w5a.f((i2 - ccVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 ubVar.g(str, true);
                 if (ccVar.b0.end_date != 0 && ccVar.e0) {
-                    hl.d3(ccVar.Y, 1000L);
+                    hm.d3(ccVar.Y, 1000L);
                     return;
                 }
                 return;
             default:
                 TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = ccVar.getMessagesController().o1(ccVar.S);
+                updatestarrefprogram.bot = ccVar.getMessagesController().p1(ccVar.S);
                 TL_payments.starRefProgram starrefprogram = ccVar.b0;
                 updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
                 int i3 = starrefprogram.duration_months;
@@ -55,9 +55,9 @@ public final class pb implements Runnable {
                     updatestarrefprogram.flags = i4 & (-2);
                     starrefprogram.duration_months = i3 & (-2);
                 }
-                id idVar = new id(3, null, ccVar.getParentActivity());
-                idVar.q(150L);
-                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, idVar, (byte) 1));
+                ie ieVar = new ie(3, null, ccVar.getParentActivity());
+                ieVar.q(150L);
+                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, ieVar, (byte) 1));
                 return;
         }
     }

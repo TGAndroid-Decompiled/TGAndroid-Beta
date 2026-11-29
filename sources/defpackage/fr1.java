@@ -1,127 +1,120 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class fr1 extends b27 {
-    public boolean V;
-    public final zu1 W;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class fr1 extends AnimatorListenerAdapter {
+    public final byte a = 1;
+    public final boolean b;
+    public int c;
+    public final Object d;
+    public final kp7 e;
 
-    public fr1(zu1 zu1Var, Context context, long j, long j2, zu1 zu1Var2, vnb vnbVar) {
-        super(context, j, j2, zu1Var2, vnbVar);
-        this.W = zu1Var;
-        this.V = true;
+    public fr1(zla zlaVar, boolean z, int i, uka ukaVar) {
+        this.e = zlaVar;
+        this.b = z;
+        this.c = i;
+        this.d = ukaVar;
     }
 
     @Override
-    public final boolean a() {
-        zu1 zu1Var = this.W;
-        if (zu1Var.T.getVisibility() == 0 && !zu1Var.C3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void j() {
-        this.W.ad();
-    }
-
-    @Override
-    public final void k(TLRPC.BotInlineResult botInlineResult) {
-        zu1 zu1Var = this.W;
-        if (zu1Var.getParentActivity() != null && botInlineResult.content != null) {
-            if (!botInlineResult.type.equals("video") && !botInlineResult.type.equals("web_player_video")) {
-                zu1Var.Pa(0, botInlineResult.content.url, null, null, false);
-                return;
-            }
-            int[] g1 = r47.g1(botInlineResult);
-            lp1 lp1Var = zu1Var.gb;
-            String str = botInlineResult.title;
-            if (str == null) {
-                str = "";
-            }
-            String str2 = str;
-            String str3 = botInlineResult.description;
-            String str4 = botInlineResult.content.url;
-            iv3.J0(zu1Var, null, lp1Var, str2, str3, str4, str4, g1[0], g1[1], -1, zu1Var.Y7());
-        }
-    }
-
-    @Override
-    public final void l(boolean z) {
-        String str;
-        zu1 zu1Var = this.W;
-        nr1 nr1Var = zu1Var.a0;
-        if (nr1Var != null) {
-            r17 adapter = getAdapter();
-            TLRPC.User user = adapter.x0;
-            if (user != null) {
-                str = user.bot_inline_placeholder;
-            } else {
-                String str2 = adapter.r0;
-                if (str2 != null && str2.equals("gif")) {
-                    str = ob6.M0(2131745492, null);
-                } else {
-                    str = null;
-                }
-            }
-            nr1Var.setCaption(str);
-            ax1 ax1Var = zu1Var.a0.E2;
-            if (ax1Var != null) {
+    public final void onAnimationEnd(Animator animator) {
+        a aVar;
+        View m;
+        int i;
+        aa9 adapter;
+        byte b = this.a;
+        Object obj = this.d;
+        boolean z = this.b;
+        kp7 kp7Var = this.e;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = (zv1) kp7Var;
+                zv1Var.g6 = true;
+                ((e) zv1Var).fragmentBeginToShow = true;
+                zv1Var.ta = null;
                 if (z) {
-                    ax1Var.e = true;
-                    ax1Var.b = System.currentTimeMillis();
-                    ax1Var.invalidateSelf();
-                    return;
+                    zv1Var.Ia = false;
                 }
-                ax1Var.e = false;
-            }
+                aVar = ((e) zv1Var).actionBar;
+                aVar.invalidate();
+                zv1Var.m1.invalidate();
+                hm.d3(new zo1(this, (byte) 5), 32L);
+                ((Runnable) obj).run();
+                return;
+            default:
+                int i2 = this.c;
+                zla zlaVar = (zla) kp7Var;
+                int[] iArr = zlaVar.p1;
+                uka[] ukaVarArr = zlaVar.n0;
+                zlaVar.r1 = false;
+                if (z) {
+                    int i3 = zlaVar.t1;
+                    iArr[i2] = i3;
+                    if (i2 == 0) {
+                        rha.A(i3);
+                    } else if (zlaVar.W(((uka) obj).F) >= 5) {
+                        rha.E(zlaVar.t1);
+                    }
+                }
+                for (int i4 = 0; i4 < ukaVarArr.length; i4++) {
+                    uka ukaVar = ukaVarArr[i4];
+                    if (ukaVar != null && ukaVar.h != null && (((i = ukaVar.F) == 0 || zla.j0(i)) && (adapter = ukaVarArr[i4].h.getAdapter()) != null)) {
+                        int b2 = adapter.b();
+                        if (i4 == 0) {
+                            zlaVar.w1[0].g(false);
+                        }
+                        if (z) {
+                            ukaVarArr[i4].x.x1(iArr[i2]);
+                            ukaVarArr[i4].h.c0();
+                            if (adapter.b() == b2) {
+                                hm.V3(ukaVarArr[i4].h);
+                            } else {
+                                adapter.f();
+                            }
+                        }
+                        ukaVarArr[i4].n.setVisibility(8);
+                    }
+                }
+                if (zlaVar.s >= 0) {
+                    for (int i5 = 0; i5 < ukaVarArr.length; i5++) {
+                        uka ukaVar2 = ukaVarArr[i5];
+                        if (ukaVar2.F == zlaVar.s1) {
+                            if (z && (m = ukaVar2.r.m(zlaVar.s)) != null) {
+                                zlaVar.w = m.getTop();
+                            }
+                            uka ukaVar3 = ukaVarArr[i5];
+                            ukaVar3.x.g1(zlaVar.s, (-ukaVar3.h.getPaddingTop()) + zlaVar.w);
+                        }
+                    }
+                } else {
+                    zlaVar.e1();
+                }
+                super.onAnimationEnd(animator);
+                return;
         }
     }
 
     @Override
-    public final void m() {
-        zu1 zu1Var = this.W;
-        if (zu1Var.r5 && ((getAdapter().S == null || zu1Var.s5 || zu1Var.t5) && zu1Var.h != null && getAdapter().S != null)) {
-            SharedPreferences e1 = uc7.e1();
-            if (!e1.getBoolean("secretbot", false)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zu1Var.Ba, zu1Var.getParentActivity());
-                String M0 = ob6.M0(2131689472, null);
-                id idVar = alertDialog$Builder.a;
-                idVar.S = M0;
-                idVar.U = ob6.M0(2131745422, null);
-                alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                zu1Var.showDialog(idVar);
-                e1.edit().putBoolean("secretbot", true).commit();
-            }
+    public final void onAnimationStart(Animator animator) {
+        int i;
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                i = ((e) ((zv1) this.e)).currentAccount;
+                this.c = op7.f(i).p(null, this.c, true);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        zu1Var.ad();
     }
 
-    @Override
-    public final void n(boolean z) {
-        boolean z2;
-        if (this.V != z) {
-            zu1 zu1Var = this.W;
-            zeb zebVar = zu1Var.s1;
-            if (!zu1Var.isInPreviewMode() && z) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            hl.P3(zebVar, z2, false);
-            this.V = z;
-        }
+    public fr1(zv1 zv1Var, boolean z, Runnable runnable) {
+        this.e = zv1Var;
+        this.b = z;
+        this.d = runnable;
     }
 }

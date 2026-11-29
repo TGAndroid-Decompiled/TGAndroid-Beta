@@ -1,43 +1,22 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class e82 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final f82 b;
+import android.content.Context;
+import android.view.View;
+public final class e82 extends w66 {
+    public final r32 r;
 
-    public e82(f82 f82Var, byte b) {
-        this.a = b;
-        this.b = f82Var;
+    public e82(r32 r32Var, Context context) {
+        super(context);
+        this.r = r32Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.R = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public final int k(int i, View view) {
+        return mk9.f(8.0f, ((i82) this.r.V).s.getPaddingTop() - hm.m, super.k(i, view));
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f82 f82Var = this.b;
-        switch (b) {
-            case 0:
-                if (f82Var.R == animator) {
-                    f82Var.getSubtitleTextView().setVisibility(4);
-                    f82Var.R = null;
-                    return;
-                }
-                return;
-            default:
-                f82Var.R = null;
-                return;
-        }
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

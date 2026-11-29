@@ -1,25 +1,67 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class gyb implements Runnable {
-    public final byte a;
-    public final qyb b;
-    public final long c;
-    public final ArrayList d;
-    public final boolean e;
-    public final long f;
-
-    public gyb(qyb qybVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
-        this.a = b;
-        this.b = qybVar;
-        this.c = j;
-        this.d = arrayList;
-        this.e = z;
-        this.f = j2;
+public enum gyb extends szb {
+    public gyb() {
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gyb.run():void");
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        kyb kybVar = szb.d0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        nxb nxbVar = szb.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                cxbVar.m(this);
+                                                cxbVar.k();
+                                                cxbVar.c = nxbVar;
+                                                return;
+                                            default:
+                                                il1Var.q();
+                                                cxbVar.c = kybVar;
+                                                return;
+                                        }
+                                    } else {
+                                        cxbVar.c = szb.c0;
+                                        return;
+                                    }
+                                } else {
+                                    il1Var.q();
+                                    cxbVar.c = kybVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            cxbVar.l(this);
+                            cxbVar.k();
+                            cxbVar.c = nxbVar;
+                            return;
+                        }
+                    }
+                    cxbVar.m(this);
+                    cxbVar.i.v(d);
+                    cxbVar.c = kybVar;
+                    return;
+                }
+                cxbVar.c = szb.b0;
+                return;
+            }
+            return;
+        }
+        cxbVar.m(this);
+        cxbVar.i.v((char) 65533);
+        cxbVar.c = kybVar;
     }
 }

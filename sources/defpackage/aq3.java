@@ -1,40 +1,100 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-public final class aq3 implements Runnable {
-    public final byte a;
-    public final fq3 b;
-    public final File c;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+public final class aq3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    public aq3(fq3 fq3Var, File file, byte b) {
-        this.a = b;
-        this.b = fq3Var;
-        this.c = file;
+    public aq3(String str) {
+        setName(str);
+        start();
+    }
+
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    if (((zp3) this.c.get(size)).b == runnable) {
+                        this.c.remove(size);
+                    }
+                }
+                return;
+            }
+            this.a.removeCallbacks(runnable);
+        }
+    }
+
+    public final Handler b() {
+        try {
+            this.d.await();
+        } catch (Exception e) {
+            fd4.g(e, false);
+        }
+        return this.a;
+    }
+
+    public final void c(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        d(runnable, 0L);
+    }
+
+    public final boolean d(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            if (j <= 0) {
+                return handler.post(runnable);
+            }
+            return handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                arrayList.add(new zp3(0, max, runnable));
+                return true;
+            }
+            return this.a.postAtTime(runnable, max);
+        }
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        File file = this.c;
-        fq3 fq3Var = this.b;
-        switch (b) {
-            case 0:
-                if (fq3Var.c && fq3Var.r != null) {
-                    MediaController.g0(file.getAbsolutePath(), fq3Var.getContext(), 1, null, null, new bq3(fq3Var, (byte) 1));
-                    return;
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new Object());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                zp3 zp3Var = (zp3) this.c.get(i);
+                boolean z = zp3Var.a;
+                if (!z) {
+                    handler.postAtTime(zp3Var.b, zp3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(zp3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, zp3Var.c);
                 }
-                return;
-            case 1:
-                fq3Var.r.c(file);
-                if (fq3Var.c && fq3Var.r != null) {
-                    hl.c3(new aq3(fq3Var, file, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                MediaController.g0(file.getAbsolutePath(), fq3Var.getContext(), 0, null, null, new bq3(fq3Var, (byte) 2));
-                return;
+            }
+            this.c = null;
+            this.a = handler;
         }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

@@ -1,17 +1,6 @@
 package defpackage;
-public final class rie implements zq7 {
-    public static final rie a = new Object();
-
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class rie {
+    public static String a(int i) {
+        return te4.n(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

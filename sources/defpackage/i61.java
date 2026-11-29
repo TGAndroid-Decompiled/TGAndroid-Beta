@@ -1,100 +1,156 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class i61 implements pcc {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+public class i61 extends FilterInputStream {
+    public final byte a = 1;
+    public long b;
+    public long c;
 
-    public i61(int i, c1 c1Var, lb7 lb7Var) {
-        this.a = (byte) 6;
-        this.b = i;
-        this.c = c1Var;
-        this.d = lb7Var;
+    public i61(InputStream inputStream) {
+        super(inputStream);
+        this.c = -1L;
+        this.b = 1048577L;
+    }
+
+    private final synchronized void a(int i) {
+        ((FilterInputStream) this).in.mark(i);
+        this.c = this.b;
+    }
+
+    private final synchronized void b(int i) {
+        this.c = this.b;
+        super.mark(i);
+    }
+
+    private final synchronized void c() {
+        if (((FilterInputStream) this).in.markSupported()) {
+            if (this.c != -1) {
+                ((FilterInputStream) this).in.reset();
+                this.b = this.c;
+            } else {
+                throw new IOException("Mark not set");
+            }
+        } else {
+            throw new IOException("Mark not supported");
+        }
+    }
+
+    private final synchronized void d() {
+        super.reset();
+        this.b = this.c;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final int available() {
         switch (this.a) {
             case 0:
-                float f = this.b;
-                ((p) this.c).a(Float.valueOf((ete.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
-                return;
-            case 1:
-                e eVar = (e) this.c;
-                TLRPC.Chat chat = (TLRPC.Chat) this.d;
-                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
-                eVar.showDialog(new kn2(eVar.getContext(), chat, -chat2.id, new zo2(eVar, this.b, chat2, chat, (byte) 0)));
-                return;
-            case 2:
-                qn4 qn4Var = (qn4) this.c;
-                int i = this.b;
-                qn4Var.v2 = ((Boolean) obj).booleanValue();
-                qn4Var.dismiss();
-                ((pcc) this.d).a(Integer.valueOf(i));
-                return;
-            case 3:
-                eu8 eu8Var = (eu8) this.c;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = eu8Var.a;
-                zwa zwaVar = eu8Var.e;
-                zwaVar.a(i2, arrayList);
-                ((au8) this.d).f(true);
-                eu8Var.f(true);
-                eu8Var.o();
-                TL_stars.TL_starGiftCollection c = zwaVar.c(i2);
-                if (c != null) {
-                    if (arrayList.size() > 1) {
-                        v21 R = d31.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), hl.S2(ob6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
-                        R.s = false;
-                        R.j();
-                        return;
-                    } else if (arrayList.size() == 1) {
-                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        v21 R2 = d31.b0(eVar2).R(savedStarGift.gift.getDocument(), hl.S2(ob6.a0(null, null, 2131750354, wua.u1(savedStarGift.gift), c.title)));
-                        R2.s = false;
-                        R2.j();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 4:
-                hl.c3(new y36((TLRPC.UserFull) obj, (yt0) this.c, this.b, (TLRPC.User) this.d, (byte) 27));
-                return;
-            case 5:
-                Utilities.i.c(new l77((k3b) this.c, this.b, (List) obj, new ArrayList(), (ea8) this.d, (byte) 27));
-                return;
-            case 6:
-                hl.c3(new efa(this.b, (c1) this.c, (SparseIntArray) obj, (lb7) this.d, (byte) 9));
+                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
+            default:
+                return super.available();
+        }
+    }
+
+    @Override
+    public final synchronized void mark(int i) {
+        switch (this.a) {
+            case 0:
+                a(i);
                 return;
             default:
-                ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();
-                ((Runnable) this.d).run();
+                b(i);
                 return;
         }
     }
 
-    public i61(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override
+    public int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                if (j == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
+                if (read != -1) {
+                    this.b -= read;
+                }
+                return read;
+            default:
+                long j2 = this.b;
+                int read2 = super.read(bArr, i, i2);
+                if (read2 > 0) {
+                    this.b = j2 + read2;
+                }
+                return read2;
+        }
     }
 
-    public i61(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    @Override
+    public final synchronized void reset() {
+        switch (this.a) {
+            case 0:
+                c();
+                return;
+            default:
+                d();
+                return;
+        }
+    }
+
+    @Override
+    public long skip(long j) {
+        switch (this.a) {
+            case 0:
+                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
+                this.b -= skip;
+                return skip;
+            default:
+                long j2 = this.b;
+                long skip2 = super.skip(j);
+                this.b = j2 + skip2;
+                return skip2;
+        }
+    }
+
+    public i61(InputStream inputStream, long j) {
+        super(inputStream);
+        this.b = j;
+    }
+
+    public i61(FilterInputStream filterInputStream) {
+        this(filterInputStream, 0L);
+    }
+
+    @Override
+    public int read() {
+        switch (this.a) {
+            case 0:
+                if (this.b != 0) {
+                    int read = ((FilterInputStream) this).in.read();
+                    if (read != -1) {
+                        this.b--;
+                    }
+                    return read;
+                }
+                return -1;
+            default:
+                int read2 = super.read();
+                if (read2 >= 0) {
+                    this.b++;
+                }
+                return read2;
+        }
+    }
+
+    @Override
+    public final int read(byte[] bArr) {
+        switch (this.a) {
+            case 1:
+                return read(bArr, 0, bArr.length);
+            default:
+                return super.read(bArr);
+        }
     }
 }

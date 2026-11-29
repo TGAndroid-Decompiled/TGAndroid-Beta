@@ -1,7 +1,8 @@
 package defpackage;
-public final class ay7 extends hk0 {
-    @Override
-    public final void a(zpd zpdVar) {
-        zpdVar.n(this);
-    }
+
+import android.graphics.fonts.Font;
+public final class ay7 {
+    public Font a;
+    public String b;
+    public String c;
 }

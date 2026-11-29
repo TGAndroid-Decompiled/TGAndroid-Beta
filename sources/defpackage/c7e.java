@@ -1,17 +1,17 @@
 package defpackage;
+public final class c7e implements et7 {
+    public static final c7e a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public final class c7e implements ie9 {
-    public final Status a;
-    public final int b;
-
-    public c7e(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

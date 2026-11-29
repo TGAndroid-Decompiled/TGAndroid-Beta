@@ -1,18 +1,35 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-public final class v68 {
-    public final String a;
-    public final long b;
-    public final List c;
-    public final List d;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
+public final class v68 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final SessionDescription d;
 
-    public v68(String str, long j, ArrayList arrayList, List list) {
-        this.a = str;
-        this.b = j;
-        this.c = DesugarCollections.unmodifiableList(arrayList);
-        this.d = DesugarCollections.unmodifiableList(list);
+    public v68(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
+                return;
+            default:
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
+                return;
+        }
     }
 }

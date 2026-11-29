@@ -1,45 +1,23 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public class wy6 {
-    public final String a;
-    public final int b;
-    public final int c;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.HashMap;
+public final class wy6 {
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final vz6 a;
+    public sy6 b;
 
-    public wy6(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof wy6)) {
-            return false;
-        }
-        wy6 wy6Var = (wy6) obj;
-        int i = wy6Var.c;
-        String str = wy6Var.a;
-        int i2 = wy6Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
+    public wy6(Context context, String str, oi8 oi8Var, bc9 bc9Var, bc9 bc9Var2, bc9 bc9Var3, bnf bnfVar, Bundle bundle, Bundle bundle2, xk0 xk0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (!hashMap.containsKey(str)) {
+                hashMap.put(str, this);
+            } else {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
             }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
         }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        this.a = new vz6(this, context, str, oi8Var, bc9Var, bc9Var2, bc9Var3, bnfVar, bundle, bundle2, xk0Var);
     }
 }

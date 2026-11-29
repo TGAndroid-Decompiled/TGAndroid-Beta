@@ -1,13 +1,17 @@
 package defpackage;
 
-import android.view.View;
-public final class a95 extends tb5 {
+import org.telegram.ui.LaunchActivity;
+public final class a95 extends tv8 {
+    public final db5 t1;
+
+    public a95(db5 db5Var, LaunchActivity launchActivity, w95 w95Var, la5 la5Var, z85 z85Var) {
+        super(launchActivity, w95Var, la5Var, z85Var);
+        this.t1 = db5Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (hl.O1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.L(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
-        }
+    public final void invalidate() {
+        super.invalidate();
+        this.t1.b.invalidate();
     }
 }

@@ -1,46 +1,59 @@
 package defpackage;
-
-import android.content.SharedPreferences;
-public final class fyb implements Runnable {
-    public final byte a;
-    public final qyb b;
-
-    public fyb(qyb qybVar, byte b) {
-        this.a = b;
-        this.b = qybVar;
+public enum fyb extends szb {
+    public fyb() {
+        super("AfterAttributeName", 35);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qyb qybVar = this.b;
-        switch (b) {
-            case 0:
-                jn7 f = jn7.f(qybVar.currentAccount);
-                int i = uc7.s5;
-                f.k(2, 512);
-                return;
-            default:
-                qybVar.a.b();
-                qybVar.b.b();
-                qybVar.d.clear();
-                SharedPreferences.Editor edit = qybVar.getUserConfig().j().edit();
-                for (String str : qybVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        eyb eybVar = szb.Y;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"' && d != '\'') {
+                    if (d != '/') {
+                        nxb nxbVar = szb.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                switch (d) {
+                                    case '<':
+                                        break;
+                                    case '=':
+                                        cxbVar.c = szb.a0;
+                                        return;
+                                    case '>':
+                                        cxbVar.k();
+                                        cxbVar.c = nxbVar;
+                                        return;
+                                    default:
+                                        cxbVar.i.A();
+                                        il1Var.q();
+                                        cxbVar.c = eybVar;
+                                        return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            cxbVar.l(this);
+                            cxbVar.c = nxbVar;
+                            return;
+                        }
+                    } else {
+                        cxbVar.c = szb.f0;
+                        return;
                     }
                 }
-                edit.apply();
+                cxbVar.m(this);
+                cxbVar.i.A();
+                cxbVar.i.u(d);
+                cxbVar.c = eybVar;
                 return;
+            }
+            return;
         }
+        cxbVar.m(this);
+        cxbVar.i.u((char) 65533);
+        cxbVar.c = eybVar;
     }
 }

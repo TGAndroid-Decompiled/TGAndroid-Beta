@@ -1,18 +1,17 @@
 package defpackage;
-public final class kue {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class kue implements et7 {
+    public static final kue a = new Object();
 
-    public kue(yte yteVar) {
-        this.a = yteVar.a;
-        this.b = yteVar.b;
-        this.c = yteVar.c;
-        this.d = yteVar.d;
-        this.e = yteVar.e;
-        this.f = yteVar.f;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

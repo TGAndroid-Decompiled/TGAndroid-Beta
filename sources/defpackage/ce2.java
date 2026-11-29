@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ce2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final tqb b;
-    public final float c;
-    public final boolean d;
-    public final oe2 e;
+import org.telegram.tgnet.TLRPC;
+public final class ce2 {
+    public TLRPC.GroupCallParticipant a;
+    public boolean b;
+    public float c;
 
-    public ce2(oe2 oe2Var, tqb tqbVar, float f, boolean z) {
-        this.e = oe2Var;
-        this.b = tqbVar;
-        this.c = f;
-        this.d = z;
+    public ce2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
+        this.a = groupCallParticipant;
+        this.b = z;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        oe2 oe2Var = this.e;
-        oe2Var.L1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public final void a(int i, int i2, be2 be2Var) {
+        float f = i / i2;
+        if (this.c != f) {
+            this.c = f;
+            if (!db5.u5 && be2Var.f.size() % 2 == 1) {
+                be2Var.D();
+            }
         }
-        this.b.setRadius(this.c * floatValue);
-        if (!this.a && oe2Var.L1 > 0.5f) {
-            this.a = true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ce2.class == obj.getClass()) {
+            ce2 ce2Var = (ce2) obj;
+            if (this.b == ce2Var.b && s67.B1(this.a.peer) == s67.B1(ce2Var.a.peer)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

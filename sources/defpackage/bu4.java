@@ -1,10 +1,6 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class bu4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public RecyclerView d;
-    public int e;
+import android.widget.LinearLayout;
+public abstract class bu4 extends LinearLayout {
+    public static final float a = 1.0f;
 }

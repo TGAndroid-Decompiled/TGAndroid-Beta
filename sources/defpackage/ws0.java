@@ -1,51 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class ws0 extends lu7 {
-    public final byte M;
-    public final Object N;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import org.json.JSONObject;
+public final class ws0 implements SensorEventListener {
+    public long a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public final xs0 e;
 
-    public ws0(byte b, Context context, Object obj) {
-        super(context, null);
-        this.M = b;
-        this.N = obj;
+    public ws0(xs0 xs0Var) {
+        this.e = xs0Var;
+    }
+
+    public final void a() {
+        if (this.b != null) {
+            xs0 xs0Var = this.e;
+            if (xs0Var.k != null) {
+                this.a = System.currentTimeMillis();
+                float[] fArr = this.c;
+                if (fArr == null) {
+                    fArr = new float[9];
+                    this.c = fArr;
+                }
+                float[] fArr2 = this.d;
+                if (fArr2 == null) {
+                    fArr2 = new float[4];
+                    this.d = fArr2;
+                }
+                float[] fArr3 = this.b;
+                if (fArr3.length > 4) {
+                    System.arraycopy(fArr3, 0, fArr2, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.c, this.d);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(fArr, fArr3);
+                }
+                float[] fArr4 = new float[3];
+                SensorManager.getOrientation(this.c, fArr4);
+                try {
+                    JSONObject jSONObject = new JSONObject();
+                    jSONObject.put("absolute", false);
+                    jSONObject.put("alpha", -fArr4[0]);
+                    jSONObject.put("beta", -fArr4[1]);
+                    jSONObject.put("gamma", fArr4[2]);
+                    mw0 mw0Var = xs0Var.k;
+                    mw0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                } catch (Exception unused) {
+                }
+            }
+        }
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 0:
-                at0 at0Var = (at0) obj;
-                xs0 xs0Var = at0Var.a0;
-                if (xs0Var != null && !xs0Var.isFocusable()) {
-                    at0Var.a0.setFocusable(true);
-                    at0Var.a0.setFocusableInTouchMode(true);
-                    int B1 = at0Var.e.B1(1);
-                    if (B1 >= 0 && B1 < at0Var.e.g3.E.size()) {
-                        at0Var.e.E0();
-                        at0Var.e.A0(B1);
-                    }
-                    at0Var.a0.requestFocus();
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                ij1 ij1Var = (ij1) obj;
-                q9c q9cVar = ij1Var.X0;
-                xs0 xs0Var2 = ij1Var.O0;
-                if (xs0Var2 != null && !xs0Var2.isFocusable()) {
-                    xs0Var2.setFocusable(true);
-                    xs0Var2.setFocusableInTouchMode(true);
-                    int B12 = q9cVar.B1(3);
-                    if (B12 >= 0 && B12 < q9cVar.g3.E.size()) {
-                        q9cVar.E0();
-                        q9cVar.A0(B12);
-                    }
-                    xs0Var2.requestFocus();
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        xs0 xs0Var = this.e;
+        vs0 vs0Var = xs0Var.s;
+        if (vs0Var != null) {
+            hm.r(vs0Var);
+            xs0Var.s = null;
         }
+        if (!xs0Var.l && xs0Var.k != null) {
+            long currentTimeMillis = System.currentTimeMillis() - this.a;
+            long j = xs0Var.j;
+            if (currentTimeMillis < j) {
+                vs0 vs0Var2 = new vs0(this, (byte) 0);
+                xs0Var.s = vs0Var2;
+                hm.d3(vs0Var2, j - currentTimeMillis);
+                return;
+            }
+            if (sensorEvent.sensor.getType() == 15) {
+                this.b = sensorEvent.values;
+            }
+            a();
+        }
+    }
+
+    @Override
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

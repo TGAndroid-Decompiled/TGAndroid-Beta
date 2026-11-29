@@ -1,6 +1,17 @@
 package defpackage;
-public final class d8e extends j8e {
-    public d8e() {
-        super("Protocol message tag had invalid wire type.");
+public final class d8e implements et7 {
+    public static final d8e a = new Object();
+
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

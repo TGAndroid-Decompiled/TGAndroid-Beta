@@ -20,7 +20,7 @@ public class ClippingImageView extends View {
     public final RectF H;
     public final RectF I;
     public final Matrix J;
-    public final Path K;
+    private Path K;
     public boolean L;
     public float M;
     public boolean N;
@@ -37,7 +37,7 @@ public class ClippingImageView extends View {
     public int n;
     public final RectF r;
     public final Paint s;
-    public mn5 w;
+    public hp5 w;
     public final Matrix x;
     public boolean y;
 
@@ -61,14 +61,14 @@ public class ClippingImageView extends View {
     }
 
     public Bitmap getBitmap() {
-        mn5 mn5Var = this.w;
-        if (mn5Var != null) {
-            return mn5Var.c;
+        hp5 hp5Var = this.w;
+        if (hp5Var != null) {
+            return hp5Var.c;
         }
         return null;
     }
 
-    public mn5 getBitmapHolder() {
+    public hp5 getBitmapHolder() {
         return this.w;
     }
 
@@ -121,7 +121,7 @@ public class ClippingImageView extends View {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        mn5 mn5Var;
+        hp5 hp5Var;
         Bitmap bitmap;
         int i;
         int i2;
@@ -130,7 +130,7 @@ public class ClippingImageView extends View {
         float height2;
         boolean z;
         float[] fArr;
-        if (getVisibility() == 0 && (mn5Var = this.w) != null && (bitmap = mn5Var.c) != null && !bitmap.isRecycled()) {
+        if (getVisibility() == 0 && (hp5Var = this.w) != null && (bitmap = hp5Var.c) != null && !bitmap.isRecycled()) {
             float scaleY = getScaleY();
             canvas.save();
             boolean z2 = this.y;
@@ -157,7 +157,7 @@ public class ClippingImageView extends View {
                 rectF.set(0.0f, 0.0f, f, i2);
                 int i4 = this.e;
                 int i5 = this.f;
-                Typeface typeface = hl.a;
+                Typeface typeface = hm.a;
                 if (i4 != 90 && i4 != 270) {
                     height = rectF2.width() / rectF.width();
                     width = rectF2.height();
@@ -222,11 +222,10 @@ public class ClippingImageView extends View {
                     fArr[i6 + 1] = f3;
                     i3++;
                 }
-                Path path = this.K;
-                path.reset();
-                path.addRoundRect(rectF2, fArr, Path.Direction.CW);
-                path.close();
-                canvas.drawPath(path, this.G);
+                this.K.reset();
+                this.K.addRoundRect(rectF2, fArr, Path.Direction.CW);
+                this.K.close();
+                canvas.drawPath(this.K, this.G);
             } else {
                 int i7 = this.e;
                 RectF rectF3 = this.r;
@@ -269,7 +268,7 @@ public class ClippingImageView extends View {
                 try {
                     canvas.drawBitmap(this.w.c, matrix2, this.s);
                 } catch (Exception e) {
-                    cc4.g(e, true);
+                    fd4.g(e, true);
                 }
             }
             canvas.restore();
@@ -372,20 +371,20 @@ public class ClippingImageView extends View {
         invalidate();
     }
 
-    public void setImageBitmap(mn5 mn5Var) {
+    public void setImageBitmap(hp5 hp5Var) {
         Bitmap bitmap;
         int i;
         Bitmap bitmap2;
-        mn5 mn5Var2 = this.w;
-        if (mn5Var2 != null) {
-            mn5Var2.a();
+        hp5 hp5Var2 = this.w;
+        if (hp5Var2 != null) {
+            hp5Var2.a();
             this.F = null;
         }
-        if (mn5Var != null && ((bitmap2 = mn5Var.c) == null || bitmap2.isRecycled())) {
-            mn5Var = null;
+        if (hp5Var != null && ((bitmap2 = hp5Var.c) == null || bitmap2.isRecycled())) {
+            hp5Var = null;
         }
-        this.w = mn5Var;
-        if (mn5Var != null && (bitmap = mn5Var.c) != null) {
+        this.w = hp5Var;
+        if (hp5Var != null && (bitmap = hp5Var.c) != null) {
             int i2 = 0;
             if (bitmap != null) {
                 i = bitmap.getWidth();
@@ -393,7 +392,7 @@ public class ClippingImageView extends View {
                 i = 0;
             }
             float f = i;
-            Bitmap bitmap3 = mn5Var.c;
+            Bitmap bitmap3 = hp5Var.c;
             if (bitmap3 != null) {
                 i2 = bitmap3.getHeight();
             }

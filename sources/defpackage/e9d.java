@@ -1,39 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class e9d {
-    public Boolean a;
-    public boolean b;
-    public final hg0 c;
-    public final int d;
-    public final Bundle e;
-    public final hg0 f;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
+public final class e9d implements gh0 {
+    public final WeakReference a;
+    public final ap b;
+    public final boolean c;
 
-    public e9d(hg0 hg0Var, int i, Bundle bundle) {
-        this.f = hg0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = hg0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
+    public e9d(j9d j9dVar, ap apVar, boolean z) {
+        this.a = new WeakReference(j9dVar);
+        this.b = apVar;
+        this.c = z;
     }
 
-    public abstract boolean a();
-
-    public abstract void b(ws2 ws2Var);
-
-    public final void c() {
-        d();
-        hg0 hg0Var = this.c;
-        synchronized (hg0Var.q) {
-            hg0Var.q.remove(this);
+    @Override
+    public final void a(cu2 cu2Var) {
+        boolean z;
+        j9d j9dVar = (j9d) this.a.get();
+        if (j9dVar == null) {
+            return;
         }
-    }
-
-    public final void d() {
-        synchronized (this) {
-            this.a = null;
+        ReentrantLock reentrantLock = j9dVar.b;
+        if (Looper.myLooper() == j9dVar.a.o.h) {
+            z = true;
+        } else {
+            z = false;
+        }
+        hze.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
+        reentrantLock.lock();
+        try {
+            if (j9dVar.i(0)) {
+                if (!cu2Var.c()) {
+                    j9dVar.e(cu2Var, this.b, this.c);
+                }
+                if (j9dVar.j()) {
+                    j9dVar.b();
+                }
+            }
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

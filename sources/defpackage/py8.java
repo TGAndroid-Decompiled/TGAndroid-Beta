@@ -1,33 +1,88 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class py8 {
-    public static final py8 a;
-    public static final py8[] b;
+import java.io.IOException;
+public final class py8 implements tv9 {
+    public final int a;
+    public final boolean b;
+    public final ry8 c;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("UNMETERED_ONLY", 1);
-        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
-        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
-        Enum r7 = new Enum("NEVER", 4);
-        Enum r9 = new Enum("UNRECOGNIZED", 5);
-        b = new py8[]{r0, r1, r3, r5, r7, r9};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(-1, r9);
+    public py8(ry8 ry8Var, int i, boolean z) {
+        this.c = ry8Var;
+        this.a = i;
+        this.b = z;
     }
 
-    public static py8 valueOf(String str) {
-        return (py8) Enum.valueOf(py8.class, str);
+    @Override
+    public final int a() {
+        if (this.b) {
+            return 4;
+        }
+        return 0;
     }
 
-    public static py8[] values() {
-        return (py8[]) b.clone();
+    @Override
+    public final void g() {
+        int i = this.a;
+        ry8 ry8Var = this.c;
+        ry8Var.M[i].C();
+        oz6 oz6Var = ry8Var.y;
+        int v3 = ry8Var.d.v3(ry8Var.W);
+        IOException iOException = (IOException) oz6Var.d;
+        if (iOException == null) {
+            mc6 mc6Var = (mc6) oz6Var.c;
+            if (mc6Var != null) {
+                if (v3 == Integer.MIN_VALUE) {
+                    v3 = mc6Var.a;
+                }
+                IOException iOException2 = mc6Var.e;
+                if (iOException2 != null && mc6Var.f > v3) {
+                    throw iOException2;
+                }
+                return;
+            }
+            return;
+        }
+        throw iOException;
+    }
+
+    @Override
+    public final boolean i() {
+        ry8 ry8Var = this.c;
+        if (!ry8Var.C() && ry8Var.M[this.a].A(ry8Var.j0)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int m(long j) {
+        ry8 ry8Var = this.c;
+        if (ry8Var.C()) {
+            return 0;
+        }
+        int i = this.a;
+        ry8Var.v(i);
+        rv9 rv9Var = ry8Var.M[i];
+        int x = rv9Var.x(j, ry8Var.j0);
+        rv9Var.L(x);
+        if (x == 0) {
+            ry8Var.x(i);
+        }
+        return x;
+    }
+
+    @Override
+    public final int p(pk4 pk4Var, ab3 ab3Var, int i) {
+        ry8 ry8Var = this.c;
+        if (ry8Var.C()) {
+            return -3;
+        }
+        int i2 = this.a;
+        ry8Var.v(i2);
+        int F = ry8Var.M[i2].F(pk4Var, ab3Var, i, ry8Var.j0);
+        if (F == -3) {
+            ry8Var.x(i2);
+        }
+        return F;
     }
 }

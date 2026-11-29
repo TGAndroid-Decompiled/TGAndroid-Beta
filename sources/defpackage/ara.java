@@ -1,93 +1,236 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-public final class ara extends sua {
-    public final float[] H0;
-    public final Path I0;
-    public final float[] J0;
-    public final gra K0;
+import android.graphics.Matrix;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
+public final class ara implements zqa {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    public ara(gra graVar, Context context, vnb vnbVar, uoa uoaVar, y00 y00Var, y00 y00Var2, y00 y00Var3, y00 y00Var4, y00 y00Var5, y00 y00Var6) {
-        super(context, vnbVar, uoaVar, y00Var, null, y00Var2, y00Var3, y00Var4, y00Var5, y00Var6);
-        this.K0 = graVar;
-        this.H0 = new float[3];
-        this.I0 = new Path();
-        this.J0 = new float[8];
+    public ara(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
     }
 
     @Override
-    public final void d(yta ytaVar) {
-        super.d(ytaVar);
-        this.K0.d1(true);
+    public final void a(int i, ByteBuffer byteBuffer) {
+        bra braVar = (bra) this.h;
+        byteBuffer.asShortBuffer().get((short[]) this.e, braVar.j * braVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.I0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void b(int i, ByteBuffer byteBuffer) {
+        int i2 = ((bra) this.h).b;
+        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
     }
 
     @Override
-    public final int getFinalHeight() {
-        return hl.L(315.0f);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return hl.L(315.0f);
-    }
-
-    @Override
-    public final void k(int i) {
-        gb0[] gb0VarArr;
-        gra graVar = this.K0;
-        ImageView imageView = graVar.i2;
-        ImageView imageView2 = graVar.h2;
-        if (imageView2 != null && aob.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < ((bra) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
         }
-        if (imageView != null && aob.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (gb0 gb0Var : graVar.U1) {
-            Drawable background = gb0Var.getBackground();
-            in inVar = (in) gb0Var.d;
-            if (aob.F1(background, i, false)) {
-                gb0Var.invalidate();
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        bra braVar = (bra) this.h;
+        int i3 = braVar.h / i2;
+        int i4 = braVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
             }
-            int f = vm2.f(0.33f, i, -1);
-            float[] fArr = this.H0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (inVar.getSizeableBackground() instanceof jua) {
-                ((jua) inVar.getSizeableBackground()).b.setColor(HSVToColor);
-                inVar.invalidate();
-            } else if (aob.F1(inVar.getSizeableBackground(), HSVToColor, false)) {
-                inVar.invalidate();
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
+    }
+
+    @Override
+    public final int e(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override
+    public final void f() {
+        this.c = this.a;
+    }
+
+    @Override
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override
+    public final Object g() {
+        return (short[]) this.e;
+    }
+
+    @Override
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((bra) this.h).k, i);
+    }
+
+    @Override
+    public final boolean j() {
+        int i = this.a;
+        if (i != 0 && ((bra) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            bra braVar = (bra) this.h;
+            int i3 = braVar.b;
+            if (i2 < i3) {
+                short[] sArr = (short[]) this.g;
+                int i4 = (i * i3) + i2;
+                short s = sArr[i4];
+                short s2 = sArr[i4 + i3];
+                int i5 = braVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (braVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                ((short[]) this.f)[(braVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
+                i2++;
+            } else {
+                return;
             }
         }
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float L = hl.L(12.0f);
-        float[] fArr = this.J0;
-        fArr[3] = L;
-        fArr[2] = L;
-        fArr[1] = L;
-        fArr[0] = L;
-        Path path = this.I0;
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
+        }
+    }
+
+    @Override
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((bra) this.h).l, i);
+    }
+
+    @Override
+    public final int o() {
+        return 2;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((bra) this.h).j, i);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((bra) this.h).b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return sArr;
+        }
+        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((bra) this.h).b;
+        int i5 = 255;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        ArrayList arrayList = (ArrayList) this.g;
+        ((Matrix) this.f).set((Matrix) te4.l(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        ArrayList arrayList = (ArrayList) this.g;
+        ((BitSet) this.e).set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public ara(bra braVar) {
+        this.h = braVar;
+        int i = braVar.h;
+        this.d = new short[i];
+        int i2 = i * braVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

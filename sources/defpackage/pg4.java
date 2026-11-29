@@ -1,65 +1,108 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
-public final class pg4 extends View implements snb {
-    public final hn a;
-    public jl0 b;
-    public String c;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+public class pg4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public wqb s;
+    public String w;
 
-    public pg4(Activity activity) {
-        super(activity);
-        hn hnVar = new hn(true, false, false);
-        this.a = hnVar;
-        hnVar.u(-1);
-        hnVar.b = 17;
-        hnVar.x(hl.o());
-        hnVar.w(hl.L(14.0f));
-        hnVar.setCallback(this);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        hn hnVar = this.a;
-        int N = (int) (hl.N(30.0f) + hnVar.c());
-        int width = (getWidth() - N) / 2;
-        int i = N + width;
-        jl0 jl0Var = this.b;
-        if (jl0Var != null) {
-            jl0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    public pg4(int i) {
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(hm.o());
+        paint.setStyle(Paint.Style.FILL);
+        if (i < 0) {
+            f = 12.0f;
+        } else {
+            f = i;
         }
-        hnVar.draw(canvas);
+        textPaint.setTextSize(hm.L(f));
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        jl0 jl0Var = this.b;
-        if (jl0Var != null) {
-            jl0Var.updateColors();
-            invalidate();
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, hm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        a();
+        if (this.n) {
+            this.f = brb.v0(this.r, this.s);
         }
-        return true;
+        int i7 = this.f;
+        if (i7 == 0) {
+            i7 = paint.getColor();
+        }
+        Paint paint2 = this.b;
+        paint2.setColor(i7);
+        if (hm.B(i7) > 0.721f) {
+            i6 = -16777216;
+        } else {
+            i6 = -1;
+        }
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i6);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float L = f + hm.L(2.0f);
+        float L2 = (i4 - this.e) + hm.L(1.0f);
+        RectF rectF = hm.P;
+        rectF.set(L, L2, this.d + L, this.e + L2);
+        float L3 = hm.L(4.4f);
+        float L4 = hm.L(-4.0f);
+        if (this.h == 8) {
+            f2 = -3.66f;
+        } else {
+            f2 = -2.33f;
+        }
+        rectF.inset(L4, hm.L(f2));
+        canvas.drawRoundRect(rectF, L3, L3, paint2);
+        canvas.save();
+        canvas.translate(L, L2);
+        this.c.draw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (hm.L(10.0f) + this.d);
+    }
+
+    public pg4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(hm.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(hm.L(10.0f));
     }
 }

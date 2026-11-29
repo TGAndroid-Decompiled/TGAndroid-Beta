@@ -1,32 +1,40 @@
 package defpackage;
-
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-public final class hzb extends v79 {
-    public final byte a;
-    public final tzb b;
-
-    public hzb(tzb tzbVar, byte b) {
-        this.a = b;
-        this.b = tzbVar;
+public enum hzb extends szb {
+    public hzb() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        tq3 tq3Var;
-        byte b = this.a;
-        tzb tzbVar = this.b;
-        switch (b) {
-            case 0:
-                tzbVar.z0();
-                return;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (tq3Var = tzbVar.i1) != null) {
-                    tq3Var.f(i, i2);
-                    tzbVar.y0();
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    nxb nxbVar = szb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            cxbVar.m(this);
+                            cxbVar.j();
+                            return;
+                        }
+                        cxbVar.l(this);
+                        cxbVar.j();
+                        cxbVar.c = nxbVar;
+                        return;
+                    }
+                    cxbVar.m(this);
+                    cxbVar.j();
+                    cxbVar.c = nxbVar;
                     return;
                 }
+                cxbVar.m(this);
+                cxbVar.c = szb.B0;
                 return;
+            }
+            cxbVar.m(this);
+            cxbVar.c = szb.A0;
+            return;
         }
+        cxbVar.c = szb.z0;
     }
 }

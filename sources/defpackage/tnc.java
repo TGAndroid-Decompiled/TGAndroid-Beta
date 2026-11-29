@@ -1,41 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class tnc extends View {
-    public final byte a;
-    public final vnc b;
+import android.app.Activity;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class tnc implements vx5, fe {
+    public final TLRPC.User a;
+    public final TLRPC.Chat b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final Activity h;
+    public final e n;
+    public final k5 r;
 
-    public tnc(vnc vncVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = vncVar;
+    public tnc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
+        this.a = user;
+        this.b = chat;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.h = activity;
+        this.n = eVar;
+        this.r = k5Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        int i = -1;
-        vnc vncVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = hl.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!vncVar.h0) {
-                    i = vncVar.i0;
-                }
-                vncVar.j(canvas, rectF, i, 1.0f);
-                return;
-            default:
-                RectF rectF2 = hl.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                if (!vncVar.h0) {
-                    i = vncVar.i0;
-                }
-                vncVar.e(canvas, rectF2, i, 1.0f);
-                return;
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.d;
+        Activity activity = this.h;
+        k5 k5Var = this.r;
+        TLRPC.Chat chat = this.b;
+        String str = this.c;
+        if (z4 && z2) {
+            db5.T0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+            return;
         }
+        TLRPC.User user = this.a;
+        boolean z5 = this.e;
+        boolean z6 = this.f;
+        e eVar = this.n;
+        if (!z && str != null) {
+            znc zncVar = new znc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
+            if (eVar != null) {
+                eVar.showDialog(zncVar);
+                return;
+            }
+            return;
+        }
+        aoc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        final TLRPC.User user = this.a;
+        final TLRPC.Chat chat = this.b;
+        final String str = this.c;
+        final boolean z = this.d;
+        final boolean z2 = this.e;
+        final boolean z3 = this.f;
+        final Activity activity = this.h;
+        final e eVar = this.n;
+        final k5 k5Var = this.r;
+        if (sharedInstance != null) {
+            VoIPService.getSharedInstance().hangUp(new Runnable() {
+                @Override
+                public final void run() {
+                    aoc.a = 0L;
+                    aoc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                }
+            });
+        } else {
+            aoc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+        }
+    }
+
+    public tnc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
+        this.d = z;
+        this.h = activity;
+        this.r = k5Var;
+        this.b = chat;
+        this.c = str;
+        this.a = user;
+        this.e = z2;
+        this.f = z3;
+        this.n = eVar;
     }
 }

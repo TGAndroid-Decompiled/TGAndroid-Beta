@@ -1,25 +1,27 @@
 package defpackage;
-public abstract class cda {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
+public final class cda {
+    public final String a;
 
-    public cda(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
+    public cda(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public abstract void a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof cda) && pt5.a(this.a, ((cda) obj).a)) {
+            return true;
+        }
+        return false;
+    }
 
-    public abstract void b(float f, float f2);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 
-    public cda() {
-        this.b = true;
-        this.c = true;
-        a();
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

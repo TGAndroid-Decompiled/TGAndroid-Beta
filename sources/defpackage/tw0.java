@@ -1,22 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class tw0 extends zo0 {
-    public final xw0 s;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+public final class tw0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final wx0 b;
+    public final int c;
+    public final int d;
 
-    public tw0(xw0 xw0Var, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.s = xw0Var;
+    public tw0(wx0 wx0Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = wx0Var;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.f0 && hl.O1() && !hl.E && !hl.N1()) {
-            Point point = hl.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        wx0 wx0Var = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = wx0Var.R;
+                paint.setColor(co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                wx0Var.F();
+                wx0Var.f.invalidate();
+                cx cxVar = wx0Var.Z0;
+                if (cxVar != null) {
+                    if (hm.B(paint.getColor()) <= 0.721f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    cxVar.b(z, false);
+                    wx0Var.Z0.setBackgroundColor(paint.getColor());
+                }
+                wx0Var.K();
+                return;
+            default:
+                wx0Var.T = co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                wx0Var.i();
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

@@ -1,12 +1,71 @@
 package defpackage;
-public abstract class rid {
-    public static final a94 a;
-    public static final a94[] b;
 
-    static {
-        a94 a94Var = new a94("auth_api_credentials_begin_sign_in", 9L);
-        a94 a94Var2 = new a94("auth_api_credentials_sign_out", 2L);
-        a = a94Var2;
-        b = new a94[]{a94Var, a94Var2, new a94("auth_api_credentials_authorize", 1L), new a94("auth_api_credentials_revoke_access", 1L), new a94("auth_api_credentials_save_password", 4L), new a94("auth_api_credentials_get_sign_in_intent", 6L), new a94("auth_api_credentials_save_account_linking_token", 3L), new a94("auth_api_credentials_get_phone_number_hint_intent", 3L)};
+import android.text.TextUtils;
+import android.util.Log;
+import java.net.UnknownHostException;
+public abstract class rid {
+    public static final Object a = new Object();
+
+    public static String a(String str, Throwable th) {
+        String replace;
+        if (th == null) {
+            replace = null;
+        } else {
+            synchronized (a) {
+                Throwable th2 = th;
+                while (true) {
+                    if (th2 != null) {
+                        if (th2 instanceof UnknownHostException) {
+                            replace = "UnknownHostException (no network)";
+                            break;
+                        }
+                        th2 = th2.getCause();
+                    } else {
+                        replace = Log.getStackTraceString(th).trim().replace("\t", "    ");
+                        break;
+                    }
+                }
+            }
+        }
+        if (!TextUtils.isEmpty(replace)) {
+            return str + "\n  " + replace.replace("\n", "\n  ") + '\n';
+        }
+        return str;
+    }
+
+    public static void b(String str, String str2) {
+        synchronized (a) {
+            Log.d(str, a(str2, null));
+        }
+    }
+
+    public static void c(String str, String str2) {
+        synchronized (a) {
+            Log.e(str, a(str2, null));
+        }
+    }
+
+    public static void d(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.e(str, a(str2, th));
+        }
+    }
+
+    public static void e(String str, String str2) {
+        synchronized (a) {
+            Log.i(str, a(str2, null));
+        }
+    }
+
+    public static void f(String str, String str2) {
+        synchronized (a) {
+            Log.w(str, a(str2, null));
+        }
+    }
+
+    public static void g(String str, String str2, Throwable th) {
+        synchronized (a) {
+            Log.w(str, a(str2, th));
+        }
     }
 }

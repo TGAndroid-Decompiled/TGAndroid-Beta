@@ -3,7 +3,7 @@ package org.telegram.ui.Components;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
-public final class k extends m74 {
+public final class k extends p84 {
     public final l o;
 
     public k(l lVar, l lVar2) {
@@ -14,7 +14,7 @@ public final class k extends m74 {
     @Override
     public final int g(float f, float f2) {
         l lVar = this.o;
-        ChatActivityEnterView chatActivityEnterView = lVar.U0;
+        ChatActivityEnterView chatActivityEnterView = lVar.W0;
         if (chatActivityEnterView.j5 && chatActivityEnterView.C2 != null && chatActivityEnterView.G4.contains(f, f2)) {
             return 2;
         }
@@ -26,7 +26,7 @@ public final class k extends m74 {
 
     @Override
     public final void h(ArrayList arrayList) {
-        ChatActivityEnterView chatActivityEnterView = this.o.U0;
+        ChatActivityEnterView chatActivityEnterView = this.o.W0;
         if (chatActivityEnterView.j5) {
             arrayList.add(2);
         }
@@ -45,7 +45,7 @@ public final class k extends m74 {
         int i2;
         int i3;
         l lVar = this.o;
-        ChatActivityEnterView chatActivityEnterView = lVar.U0;
+        ChatActivityEnterView chatActivityEnterView = lVar.W0;
         if (i == 2) {
             Rect rect = chatActivityEnterView.I4;
             RectF rectF = chatActivityEnterView.G4;
@@ -56,7 +56,7 @@ public final class k extends m74 {
             } else {
                 i3 = 2131754926;
             }
-            v4Var.o(ob6.M0(i3, null));
+            v4Var.o(nd6.M0(i3, null));
         } else if (i == 4) {
             Rect rect2 = chatActivityEnterView.I4;
             RectF rectF2 = lVar.K;
@@ -67,7 +67,7 @@ public final class k extends m74 {
             } else {
                 i2 = 2131754931;
             }
-            v4Var.o(ob6.M0(i2, null));
+            v4Var.o(nd6.M0(i2, null));
         }
     }
 }

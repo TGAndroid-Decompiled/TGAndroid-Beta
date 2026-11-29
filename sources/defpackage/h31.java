@@ -1,49 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.ArrayMap;
-import android.util.Log;
-import java.util.ArrayDeque;
-public final class h31 implements Parcelable {
-    public static final Parcelable.Creator<h31> CREATOR = new g31((byte) 0);
-    public final Bundle a;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.widget.TextView;
+public class h31 extends q21 {
+    public final df0 a;
+    public final TextView b;
 
-    public h31(Object obj) {
-        ArrayMap arrayMap = v31.a;
-        String i = v31.i(obj.getClass());
-        if (Log.isLoggable("CarApp.Bun", 3)) {
-            Log.d("CarApp.Bun", "Bundling ".concat(i));
-        }
-        this.a = v31.o(obj, i, new t31(null, "", new ArrayDeque()));
-    }
-
-    public final Object a() {
-        ArrayMap arrayMap = v31.a;
-        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
-        Bundle bundle = this.a;
-        if (isLoggable) {
-            String str = (String) v31.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-            if (str == null) {
-                str = "unknown";
-            }
-            Log.d("CarApp.Bun", "Unbundling ".concat(str));
-        }
-        return v31.f(bundle, new t31(null, "", new ArrayDeque()));
+    public h31(Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        df0 df0Var = new df0(getContext());
+        this.a = df0Var;
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        addView(df0Var, dve.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        textView.setGravity(8388611);
+        textView.setPadding(0, hm.L(8.0f), 0, hm.L(8.0f));
+        asb.X(textView, brb.yj, wqbVar);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(Typeface.SANS_SERIF);
+        addView(textView, dve.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public h31(Bundle bundle) {
-        this.a = bundle;
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

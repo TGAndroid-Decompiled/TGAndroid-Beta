@@ -1,31 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class eg6 implements Runnable {
-    public final byte a;
-    public final fg6 b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class eg6 {
+    public static final int c = 0;
+    public final String a;
+    public final List b;
 
-    public eg6(fg6 fg6Var, byte b) {
-        this.a = b;
-        this.b = fg6Var;
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fg6 fg6Var = this.b;
-        switch (b) {
-            case 0:
-                e29 e29Var = fg6Var.h;
-                e29Var.getAnimatedDrawable().I(0, false, false);
-                e29Var.d();
-                EditTextBoldCursor editTextBoldCursor = fg6Var.b;
-                editTextBoldCursor.requestFocus();
-                hl.E3(editTextBoldCursor);
-                return;
-            default:
-                fg6Var.b.requestFocus();
-                return;
-        }
+    public eg6(String str, List list) {
+        this.a = str;
+        this.b = list;
     }
 }

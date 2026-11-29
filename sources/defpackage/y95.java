@@ -1,26 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-public final class y95 implements Runnable {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class y95 implements DialogInterface.OnShowListener {
     public final byte a;
-    public final GroupCallMessage b;
+    public final ie b;
+    public final EditTextBoldCursor c;
+    public final Object d;
 
-    public y95(GroupCallMessage groupCallMessage, byte b) {
+    public y95(Object obj, ie ieVar, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = groupCallMessage;
+        this.d = obj;
+        this.b = ieVar;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final void run() {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        ie ieVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                groupCallMessage.notifyStateUpdate();
+                ((ea5) obj).b.l1(null, ieVar, editTextBoldCursor, true);
                 return;
             default:
-                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                ((z95) obj).r1.b.l1(null, ieVar, editTextBoldCursor, true);
                 return;
         }
     }

@@ -1,60 +1,60 @@
 package defpackage;
 
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-public final class fjd extends c4 implements Parcelable {
-    public static final Parcelable.Creator<fjd> CREATOR = new ced((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public fjd(String str, String str2, String str3) {
-        xve.h(str);
-        this.a = str;
-        xve.h(str2);
-        this.b = str2;
-        xve.h(str3);
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
+public abstract class fjd extends Binder implements IInterface {
+    @Override
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        }
+        qvd qvdVar = (qvd) this;
+        if (i != 1) {
+            boolean z = false;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            return false;
+                        }
+                        String stringFlagValue = qvdVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+                        parcel2.writeNoException();
+                        parcel2.writeString(stringFlagValue);
+                        return true;
+                    }
+                    long longFlagValue = qvdVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+                    parcel2.writeNoException();
+                    parcel2.writeLong(longFlagValue);
+                    return true;
+                }
+                int intFlagValue = qvdVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+                parcel2.writeNoException();
+                parcel2.writeInt(intFlagValue);
+                return true;
+            }
+            String readString = parcel.readString();
+            int i3 = ood.a;
+            if (parcel.readInt() != 0) {
+                z = true;
+            }
+            boolean booleanFlagValue = qvdVar.getBooleanFlagValue(readString, z, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
             return true;
         }
-        if (!(obj instanceof fjd)) {
-            return false;
-        }
-        fjd fjdVar = (fjd) obj;
-        if (this.a.equals(fjdVar.a) && vue.a(fjdVar.b, this.b) && vue.a(fjdVar.c, this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return c00.k(xnb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+        qvdVar.init(gt7.T(parcel.readStrongBinder()));
+        parcel2.writeNoException();
+        return true;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.l(parcel, 3, this.b);
-        bye.l(parcel, 4, this.c);
-        bye.s(parcel, r);
+    public IBinder asBinder() {
+        return this;
     }
 }

@@ -1,95 +1,155 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class qm2 extends FrameLayout {
-    public final TextView a;
-    public final nm2 b;
-    public final EditTextBoldCursor c;
-    public byte d;
-    public boolean e;
-    public final sm2 f;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
+public final class qm2 {
+    public int a;
+    public final mn b;
+    public final ImageReceiver c;
+    public pm2 d;
+    public TextureView e;
+    public boolean f;
+    public gm2 h;
+    public boolean m;
+    public zab n;
+    public ValueAnimator o;
+    public final rm2 p;
+    public volatile long g = -1;
+    public boolean i = false;
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public float l = 1.0f;
 
-    public qm2(sm2 sm2Var, Context context) {
-        super(context);
-        this.f = sm2Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(-1711276033);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        addView(textView, tre.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
-        nm2 nm2Var = new nm2(sm2Var, context);
-        this.b = nm2Var;
-        addView(nm2Var, tre.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.c = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        editTextBoldCursor.setBackground(aob.b0(hl.L(10.0f), 436207615));
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setTextColor(-1);
-        editTextBoldCursor.setGravity(17);
-        editTextBoldCursor.setSingleLine();
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setImeActionLabel(ob6.M0(2131751319, null), 6);
-        editTextBoldCursor.setInputType(2);
-        editTextBoldCursor.setTypeface(hl.o());
-        editTextBoldCursor.addTextChangedListener(new ry(this));
-        editTextBoldCursor.setOnFocusChangeListener(new ts0(this, (byte) 2));
-        editTextBoldCursor.setOnEditorActionListener(new mh((byte) 2));
-        addView(editTextBoldCursor, tre.e(72, 36, 85));
+    public qm2(rm2 rm2Var) {
+        this.p = rm2Var;
+        this.b = new mn(rm2Var, 0L, 1200L, r53.g);
+        this.c = new ImageReceiver(rm2Var);
     }
 
-    public final void a(int i) {
-        this.d = i;
-        this.b.c = i;
-        TextView textView = this.a;
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    textView.setText(ob6.M0(2131747394, null).toUpperCase());
-                }
-            } else {
-                textView.setText(ob6.M0(2131747393, null).toUpperCase());
-            }
-        } else {
-            textView.setText(ob6.M0(2131747391, null).toUpperCase());
+    public final void a(zab zabVar) {
+        String str;
+        float f;
+        pm2 pm2Var = this.d;
+        if (pm2Var != null) {
+            pm2Var.pause();
+            this.d.release(null);
+            this.d = null;
         }
-        b();
-    }
-
-    public final void b() {
-        this.e = true;
-        nm2 nm2Var = this.b;
-        nm2Var.d = vm2.o(nm2Var.e.p1, 255);
-        nm2Var.a();
-        nm2Var.invalidate();
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        int selectionStart = editTextBoldCursor.getSelectionStart();
-        int selectionEnd = editTextBoldCursor.getSelectionEnd();
-        byte b = this.d;
-        sm2 sm2Var = this.f;
-        if (b != 0) {
-            if (b != 1) {
-                if (b == 2) {
-                    editTextBoldCursor.setText(String.valueOf(Color.blue(sm2Var.p1)));
-                }
-            } else {
-                editTextBoldCursor.setText(String.valueOf(Color.green(sm2Var.p1)));
-            }
-        } else {
-            editTextBoldCursor.setText(String.valueOf(Color.red(sm2Var.p1)));
+        TextureView textureView = this.e;
+        if (textureView != null) {
+            hm.B2(textureView);
+            this.e = null;
         }
-        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
-        this.e = false;
+        this.f = false;
+        this.n = zabVar;
+        StringBuilder sb = new StringBuilder();
+        Point point = hm.q;
+        sb.append((int) Math.ceil(point.x / hm.p));
+        sb.append("_");
+        sb.append((int) Math.ceil(point.y / hm.p));
+        if (zabVar != null && zabVar.K) {
+            str = "_g";
+        } else {
+            str = "";
+        }
+        String k = b10.k(sb, str, "_exif");
+        zab zabVar2 = this.n;
+        rm2 rm2Var = this.p;
+        ImageReceiver imageReceiver = this.c;
+        if (zabVar2 == null) {
+            imageReceiver.f();
+        } else if (zabVar2.K) {
+            Bitmap bitmap = zabVar2.M0;
+            if (bitmap != null) {
+                imageReceiver.f0(bitmap);
+            } else {
+                Bitmap bitmap2 = zabVar2.b1;
+                if (bitmap2 != null) {
+                    imageReceiver.f0(bitmap2);
+                } else {
+                    String str2 = zabVar2.N;
+                    if (str2 != null) {
+                        imageReceiver.e0(str2, k, null, null, 0L);
+                    } else {
+                        imageReceiver.f();
+                    }
+                }
+            }
+            TextureView textureView2 = new TextureView(rm2Var.getContext());
+            this.e = textureView2;
+            rm2Var.addView(textureView2);
+            pm2 pm2Var2 = new pm2(this, (byte) 0);
+            this.d = pm2Var2;
+            pm2Var2.allowMultipleInstances(true);
+            this.d.with(this.e);
+            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
+            pm2 pm2Var3 = this.d;
+            if (!rm2Var.w0) {
+                zab zabVar3 = this.n;
+                if (!zabVar3.Y && rm2Var.o0) {
+                    f = zabVar3.P;
+                    pm2Var3.setVolume(f);
+                    if (!rm2Var.o0 && !rm2Var.r0) {
+                        this.d.pause();
+                    } else {
+                        this.d.play();
+                    }
+                }
+            }
+            f = 0.0f;
+            pm2Var3.setVolume(f);
+            if (!rm2Var.o0) {
+            }
+            this.d.play();
+        } else {
+            imageReceiver.e0(zabVar2.L.getAbsolutePath(), k, null, null, 0L);
+        }
+        rm2Var.invalidate();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(52.0f), 1073741824));
+    public final void b(gm2 gm2Var, boolean z) {
+        gm2 gm2Var2 = this.h;
+        if (gm2Var != null) {
+            this.h = gm2Var;
+        }
+        ValueAnimator valueAnimator = this.o;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o = null;
+        }
+        RectF rectF = this.k;
+        rm2 rm2Var = this.p;
+        if (z) {
+            boolean z2 = this.i;
+            RectF rectF2 = this.j;
+            if (!z2) {
+                rm2Var.k(rectF2, gm2Var);
+            } else {
+                hm.X1(rectF2, rectF, this.l, rectF2);
+            }
+            if (gm2Var == null) {
+                rm2Var.k(rectF, gm2Var2);
+            } else {
+                rm2Var.j(rectF, gm2Var);
+            }
+            this.l = 0.0f;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.o = ofFloat;
+            ofFloat.addUpdateListener(new cf0(this, (byte) 3));
+            this.o.addListener(new wh2(this, (byte) 1));
+            this.o.setInterpolator(r53.h);
+            this.o.setDuration(360L);
+            this.o.start();
+        } else {
+            rm2Var.j(rectF, gm2Var);
+            this.l = 1.0f;
+        }
+        rm2Var.invalidate();
+        this.i = true;
     }
 }

@@ -1,48 +1,32 @@
 package defpackage;
-
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.HashMap;
 public final class zf5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+    public final y4c a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-    public zf5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / hl.r;
-        textPaint.setTypeface(hl.o());
-        textPaint.setColor(-1);
-        int o = xea.o();
-        if (o != 0) {
-            if (o != 1) {
-                f = 0.75f;
-                this.b = 0.75f;
-            } else {
-                f = 0.5f;
-                this.b = 0.5f;
+    public zf5(y4c y4cVar) {
+        this.a = y4cVar;
+    }
+
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                boolean z = this.m;
+                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
             }
-        } else {
-            f = 0.25f;
-            this.b = 0.25f;
         }
-        textPaint.setTextSize(hl.L(f * 24.0f));
-        paint.setColor(-1);
     }
 }

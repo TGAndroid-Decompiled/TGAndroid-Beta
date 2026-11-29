@@ -1,81 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class o19 extends Drawable {
-    public final View a;
-    public final Paint b;
-    public final Path c;
-    public int d;
-    public boolean e;
-    public final mm f;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class o19 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final g29 c;
 
-    public o19(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = 255;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(hl.L(1.0f));
-        this.f = new mm(view, 0L, 350L, k43.h);
-        float N = hl.N(4.66f);
-        float N2 = hl.N(2.16f);
-        path.rewind();
-        path.moveTo(N / 2.0f, 0.0f);
-        float f = (-N) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + N2;
-        path.lineTo(f2, -N2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, N2);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float d = this.f.d(this.e);
-        float N = hl.N(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(N, N);
-        canvas.rotate(45.0f);
-        canvas.scale(hl.R1(-1.0f, 1.0f, d), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -N;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(hl.R1(-1.0f, 1.0f, d), 1.0f);
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public o19(g29 g29Var, Context context) {
+        super(context);
+        this.c = g29Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(g29Var.y);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(hm.o());
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(16);
+        addView(textView, dve.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTypeface(hm.o());
+        textView2.setGravity(17);
+        textView2.setPadding(hm.L(10.0f), 0, hm.L(10.0f), 0);
+        textView2.setText(nd6.M0(2131743499, null));
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        gradientDrawable.setColor(620756991);
+        gradientDrawable.setCornerRadius(hm.L(13.0f));
+        textView2.setBackground(gradientDrawable);
+        textView2.setOnClickListener(new uo8(this, (byte) 7));
+        addView(textView2, dve.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
     }
 }

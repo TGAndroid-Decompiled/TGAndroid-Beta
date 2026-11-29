@@ -1,18 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.NativeInstance;
-public final class vp9 implements Runnable {
-    public final byte a;
-    public final NativeInstance b;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class vp9 extends ViewOutlineProvider {
+    public final byte a = 1;
+    public float b;
 
-    public vp9(NativeInstance nativeInstance, byte b) {
-        this.a = b;
-        this.b = nativeInstance;
+    public vp9(int i) {
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.stopGroup();
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), hm.N(this.b));
+                return;
+            default:
+                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
+                return;
+        }
+    }
+
+    public vp9(float f) {
+        this.b = f;
     }
 }

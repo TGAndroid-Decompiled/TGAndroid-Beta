@@ -1,39 +1,40 @@
 package defpackage;
-public final class cgb {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
-    }
+import java.nio.charset.Charset;
+import java.nio.charset.UnsupportedCharsetException;
+public abstract class cgb {
+    public static final Charset a = Charset.defaultCharset();
+    public static final Charset b;
+    public static final Charset c;
+    public static final boolean d;
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cgb.a():float");
-    }
-
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
+    static {
+        Charset charset;
+        Charset charset2;
+        boolean z;
+        Charset charset3 = null;
+        try {
+            charset = Charset.forName("SJIS");
+        } catch (UnsupportedCharsetException unused) {
+            charset = null;
         }
-        if (i == i2) {
-            return (char) 0;
+        b = charset;
+        try {
+            charset2 = Charset.forName("GB2312");
+        } catch (UnsupportedCharsetException unused2) {
+            charset2 = null;
         }
-        return this.b.charAt(i);
-    }
-
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
-                return;
-            }
+        c = charset2;
+        try {
+            charset3 = Charset.forName("EUC_JP");
+        } catch (UnsupportedCharsetException unused3) {
         }
+        Charset charset4 = b;
+        if ((charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        d = z;
     }
 }

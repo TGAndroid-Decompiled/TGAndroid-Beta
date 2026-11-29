@@ -1,55 +1,84 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ah0 extends s93 {
-    public long r;
-    public int s;
-    public byte w;
+import org.telegram.ui.ActionBar.e;
+public final class ah0 implements r21 {
+    public final byte a;
+    public final e b;
 
-    @Override
-    public final void clear() {
-        super.clear();
-        this.s = 0;
+    public ah0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public final boolean e(s93 s93Var) {
-        ByteBuffer byteBuffer;
-        yve.f(!s93Var.getFlag(1073741824));
-        yve.f(!s93Var.hasSupplementalData());
-        yve.f(!s93Var.isEndOfStream());
-        if (f()) {
-            if (this.s < this.w) {
-                ByteBuffer byteBuffer2 = s93Var.c;
-                if (byteBuffer2 != null && (byteBuffer = this.c) != null) {
-                    if (byteBuffer2.remaining() + byteBuffer.position() > 3072000) {
-                        return false;
-                    }
-                }
-            } else {
-                return false;
-            }
-        }
-        int i = this.s;
-        this.s = i + 1;
-        if (i == 0) {
-            this.e = s93Var.e;
-            if (s93Var.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        ByteBuffer byteBuffer3 = s93Var.c;
-        if (byteBuffer3 != null) {
-            c(byteBuffer3.remaining());
-            this.c.put(byteBuffer3);
-        }
-        this.r = s93Var.e;
+    @Override
+    public final boolean a() {
+        byte b = this.a;
         return true;
     }
 
-    public final boolean f() {
-        if (this.s > 0) {
-            return true;
+    @Override
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void c(v31 v31Var) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return hm.n;
+                }
+                return 0;
+            default:
+                return eVar.getBottomInset();
         }
+    }
+
+    @Override
+    public final boolean f(int i) {
+        byte b = this.a;
         return false;
+    }
+
+    @Override
+    public final void g(v31 v31Var) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(v31 v31Var) {
+    }
+
+    private final void l(v31 v31Var) {
+    }
+
+    private final void m(v31 v31Var) {
+    }
+
+    private final void n(v31 v31Var) {
     }
 }

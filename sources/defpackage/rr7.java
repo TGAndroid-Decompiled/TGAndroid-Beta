@@ -1,35 +1,32 @@
 package defpackage;
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-public final class rr7 implements OnBackAnimationCallback {
-    public final ur4 a;
-    public final ur4 b;
-    public final sr4 c;
-    public final sr4 d;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class rr7 implements ToDoubleFunction {
+    public final byte a;
 
-    public rr7(ur4 ur4Var, ur4 ur4Var2, sr4 sr4Var, sr4 sr4Var2) {
-        this.a = ur4Var;
-        this.b = ur4Var2;
-        this.c = sr4Var;
-        this.d = sr4Var2;
+    public rr7(byte b) {
+        this.a = b;
     }
 
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new hd0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new hd0(backEvent));
+    @Override
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return bua.a1((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return bua.a1((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return bua.a1((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((djc) obj).a;
+        }
     }
 }

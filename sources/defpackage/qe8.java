@@ -1,23 +1,13 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Bitmap;
-public final class qe8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public pe8[] f;
-    public pe8[] g;
-    public pe8[] h;
-    public pe8[] i;
-    public Bitmap j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public Bitmap o;
-    public int p;
-    public Bitmap q;
-    public String r;
+import org.telegram.ui.PhotoViewer;
+public final class qe8 extends hn6 {
+    public final PhotoViewer L;
+
+    public qe8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, dq6 dq6Var) {
+        super(context, i, bitmap, bitmap2, i2, dq6Var);
+        this.L = photoViewer;
+    }
 }

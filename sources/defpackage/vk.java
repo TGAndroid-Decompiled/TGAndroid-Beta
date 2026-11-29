@@ -1,29 +1,22 @@
 package defpackage;
+public interface vk {
+    void i(hv6 hv6Var);
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-public final class vk extends AnimatorListenerAdapter {
-    public final byte a;
-    public final View b;
+    void j(xa3 xa3Var);
 
-    public vk(View view, byte b) {
-        this.a = b;
-        this.b = view;
-    }
+    void k(uk ukVar, int i, long j);
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setTranslationX(0.0f);
-                return;
-            case 1:
-                hl.B2(this.b);
-                return;
-            default:
-                hl.B2(this.b);
-                return;
-        }
-    }
+    void n(ijc ijcVar);
+
+    void onRenderedFirstFrame(uk ukVar);
+
+    void onSeekStarted(uk ukVar);
+
+    void s(i74 i74Var);
+
+    void u(uk ukVar, hv6 hv6Var);
+
+    void w(uk ukVar, int i);
+
+    void y(v74 v74Var, si2 si2Var);
 }

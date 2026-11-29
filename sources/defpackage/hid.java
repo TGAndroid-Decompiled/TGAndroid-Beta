@@ -1,43 +1,30 @@
 package defpackage;
-
-import java.io.ByteArrayOutputStream;
-import java.util.zip.CRC32;
 public abstract class hid {
-    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public static long a(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static void b(long j, byte[] bArr, int i) {
-        bArr[i] = (byte) (j >>> 24);
-        bArr[i + 1] = (byte) (j >>> 16);
-        bArr[i + 2] = (byte) (j >>> 8);
-        bArr[i + 3] = (byte) j;
-    }
-
-    public static boolean c(int i, String str, byte[] bArr) {
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (bArr[i + i2] != str.charAt(i2)) {
-                return false;
+    public static String a(int i, byte[] bArr) {
+        int i2;
+        int length = bArr.length;
+        int i3 = length << 1;
+        if (i > 0) {
+            i2 = length / i;
+        } else {
+            i2 = 0;
+        }
+        char[] cArr = new char[i3 + i2];
+        int i4 = 0;
+        for (int i5 = 0; i5 < length; i5++) {
+            if (i > 0 && i5 % i == 0 && i4 > 0) {
+                cArr[i4] = '-';
+                i4++;
             }
+            int i6 = i4 + 1;
+            byte b = bArr[i5];
+            char[] cArr2 = a;
+            cArr[i4] = cArr2[(b & 240) >>> 4];
+            i4 += 2;
+            cArr[i6] = cArr2[b & 15];
         }
-        return true;
-    }
-
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
-        byte[] bArr2 = new byte[8];
-        b(bArr.length, bArr2, 0);
-        for (int i = 0; i < 4; i++) {
-            bArr2[i + 4] = (byte) str.charAt(i);
-        }
-        byteArrayOutputStream.write(bArr2, 0, 8);
-        byteArrayOutputStream.write(bArr, 0, bArr.length);
-        crc32.reset();
-        crc32.update(bArr2, 4, 4);
-        crc32.update(bArr, 0, bArr.length);
-        byte[] bArr3 = new byte[4];
-        b(crc32.getValue(), bArr3, 0);
-        byteArrayOutputStream.write(bArr3, 0, 4);
+        return new String(cArr);
     }
 }

@@ -1,27 +1,26 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class me0 extends o46 {
-    public final vnb q;
-    public final Paint r;
-    public int s;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class me0 implements Parcelable {
+    public static final Parcelable.Creator<me0> CREATOR = new g41((byte) 5);
+    public final ArrayList a;
+    public final ArrayList b;
 
-    public me0(nk1 nk1Var, vnb vnbVar) {
-        super(nk1Var, false, null);
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = 0;
-        this.q = vnbVar;
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public me0(Parcel parcel) {
+        this.a = parcel.createStringArrayList();
+        this.b = parcel.createTypedArrayList(le0.CREATOR);
     }
 
     @Override
-    public final void a() {
-        super.a();
-        this.s = vm2.f(0.3f, aob.v0(aob.d6, this.q), this.m);
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeTypedList(this.b);
     }
 }

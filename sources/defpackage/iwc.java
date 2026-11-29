@@ -1,57 +1,79 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class iwc implements zy9 {
-    public final go9 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
+public final class iwc implements kfc {
+    public final byte a;
+    public final mwc b;
+    public final l11 c;
+    public final c d;
 
-    public iwc(go9 go9Var, int i, long j, long j2) {
-        this.a = go9Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / go9Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public iwc(mwc mwcVar, l11 l11Var, c cVar, byte b) {
+        this.a = b;
+        this.b = mwcVar;
+        this.c = l11Var;
+        this.d = cVar;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final yy9 e(long j) {
-        go9 go9Var = this.a;
-        long j2 = (go9Var.b * j) / (this.b * 1000000);
-        long j3 = this.d - 1;
-        long j4 = gcc.j(j2, 0L, j3);
-        int i = go9Var.c;
-        long j5 = this.c;
-        long i2 = i(j4);
-        bz9 bz9Var = new bz9(i2, (i * j4) + j5);
-        if (i2 < j && j4 != j3) {
-            long j6 = j4 + 1;
-            return new yy9(bz9Var, new bz9(i(j6), (i * j6) + j5));
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.d;
+        l11 l11Var = this.c;
+        mwc mwcVar = this.b;
+        switch (b) {
+            case 0:
+                v45 v45Var = (v45) obj;
+                String str2 = (String) obj2;
+                l11Var.c(false);
+                if (v45Var == null) {
+                    d41 b0 = d41.b0(mwcVar);
+                    if (str2 != null) {
+                        str = str2;
+                    }
+                    b0.f0(str, false);
+                    return;
+                }
+                vwc vwcVar = new vwc();
+                vwcVar.h = true;
+                ArrayList arrayList = vwcVar.a;
+                arrayList.clear();
+                if (!v45Var.d()) {
+                    arrayList.addAll(v45Var.f());
+                }
+                vwcVar.a0();
+                vwcVar.f = new xmc(mwcVar, cVar, (byte) 25);
+                mwcVar.presentFragment(vwcVar);
+                return;
+            default:
+                s45 s45Var = (s45) obj;
+                String str3 = (String) obj2;
+                l11Var.c(false);
+                if (s45Var == null) {
+                    d41 b02 = d41.b0(mwcVar);
+                    if (str3 != null) {
+                        str = str3;
+                    }
+                    b02.f0(str, false);
+                    return;
+                } else if (mwcVar.f) {
+                    s45Var.close();
+                    return;
+                } else {
+                    mwcVar.e.add(s45Var);
+                    vwc vwcVar2 = new vwc();
+                    v45 v45Var2 = s45Var.b;
+                    ArrayList arrayList2 = vwcVar2.a;
+                    arrayList2.clear();
+                    if (!v45Var2.d()) {
+                        arrayList2.addAll(v45Var2.f());
+                    }
+                    vwcVar2.a0();
+                    vwcVar2.f = new c9c(mwcVar, cVar, s45Var, (byte) 28);
+                    mwcVar.presentFragment(vwcVar2);
+                    return;
+                }
         }
-        return new yy9(bz9Var, bz9Var);
-    }
-
-    @Override
-    public final long h() {
-        return this.e;
-    }
-
-    public final long i(long j) {
-        long j2 = this.a.b;
-        String str = gcc.a;
-        return gcc.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
     }
 }

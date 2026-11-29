@@ -1,193 +1,190 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.ui.Components.FragmentContextView;
-public class xj3 extends pm implements snb {
-    public FragmentContextView E;
-    public boolean F;
-    public boolean G;
-    public jl0 s;
-    public final Path w;
-    public final RectF x;
-    public int y;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class xj3 implements qe5 {
+    public final ie a;
+    public final bl3 b;
 
-    public xj3(Context context) {
-        super(context);
-        this.w = new Path();
-        this.x = new RectF();
-        this.y = 24;
-        setOrientation(1);
-        updateColors();
+    public xj3(bl3 bl3Var, ie ieVar) {
+        this.b = bl3Var;
+        this.a = ieVar;
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        boolean z;
-        int currentStyle;
-        FragmentContextView fragmentContextView;
-        Canvas canvas2 = canvas;
-        if (getMetadata().c.a != 0.0f) {
-            jl0 jl0Var = this.s;
-            if (jl0Var != null) {
-                jl0Var.draw(canvas2);
+    public final void a(re5 re5Var, final long j) {
+        final e[] eVarArr = {re5Var, null};
+        rfc rfcVar = new rfc(this) {
+            public final xj3 b;
+
+            {
+                this.b = this;
             }
-            FragmentContextView fragmentContextView2 = this.E;
-            b76 b76Var = this.c;
-            View view = null;
-            if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
-                int entriesCount = getEntriesCount();
-                for (int i = 0; i < entriesCount; i++) {
-                    y66 i2 = b76Var.i(i);
-                    float paddingTop = getPaddingTop() + i2.b().top;
-                    View view2 = ((om) i2.a).a;
-                    float c = i2.c();
-                    if (c > 0.0f && (fragmentContextView = this.E) != null && (fragmentContextView == view2 || fragmentContextView.getParent() == view2)) {
-                        cb1 capsuleBlobDrawable = this.E.getCapsuleBlobDrawable();
-                        int L = hl.L(1.0f) + ((int) capsuleBlobDrawable.d());
-                        int i3 = -L;
-                        capsuleBlobDrawable.setBounds(getPaddingLeft() - L, i3, (getMeasuredWidth() - getPaddingRight()) + L, hl.L(36.0f) + (L << 1) + i3);
-                        capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
-                        canvas2.save();
-                        canvas2.translate(0.0f, paddingTop);
-                        capsuleBlobDrawable.draw(canvas2);
-                        canvas2.restore();
-                        view = view2;
-                    }
+
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                xj3 xj3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        bl3 bl3Var = xj3Var.b;
+                        Boolean bool = bl3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", bl3Var.H.has_username.booleanValue());
+                            gj1 gj1Var = new gj1(bundle);
+                            gj1Var.v0 = new q92(runnable, (byte) 18);
+                            bl3Var.presentFragment(gj1Var);
+                            eVarArr2[1] = gj1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        bl3 bl3Var2 = xj3Var.b;
+                        bl3Var2.m5(bl3Var2.getMessagesController().N0(Long.valueOf(j2)), runnable, new ye3(xj3Var, eVarArr2, (byte) 6));
+                        return;
                 }
             }
-            View view3 = view;
-            canvas2.save();
-            canvas2.clipPath(this.w);
-            int entriesCount2 = getEntriesCount();
-            int i4 = 0;
-            while (i4 < entriesCount2) {
-                y66 i5 = b76Var.i(i4);
-                float paddingTop2 = getPaddingTop() + i5.b().top;
-                View view4 = ((om) i5.a).a;
-                float min = Math.min(1.0f, i5.c.a) * i5.c();
-                if (min > 0.0f && view3 != view4) {
-                    int alpha = aob.j0.getAlpha();
-                    aob.j0.setAlpha((int) (alpha * min));
-                    float f = 1.0f - min;
-                    canvas2.drawLine(getPaddingLeft() + (hl.L(16.0f) * f), paddingTop2, getWidth() - ((hl.L(16.0f) * f) + getPaddingRight()), paddingTop2, aob.j0);
-                    aob.j0.setAlpha(alpha);
+        };
+        rfc rfcVar2 = new rfc(this) {
+            public final xj3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                xj3 xj3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        bl3 bl3Var = xj3Var.b;
+                        Boolean bool = bl3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", bl3Var.H.has_username.booleanValue());
+                            gj1 gj1Var = new gj1(bundle);
+                            gj1Var.v0 = new q92(runnable, (byte) 18);
+                            bl3Var.presentFragment(gj1Var);
+                            eVarArr2[1] = gj1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        bl3 bl3Var2 = xj3Var.b;
+                        bl3Var2.m5(bl3Var2.getMessagesController().N0(Long.valueOf(j2)), runnable, new ye3(xj3Var, eVarArr2, (byte) 6));
+                        return;
                 }
-                i4++;
-                canvas2 = canvas;
             }
-            if (view3 != null) {
-                z = true;
-            } else {
-                z = false;
+        };
+        ie ieVar = this.a;
+        Utilities.u(0, rfcVar, rfcVar2, new q7c(this, ieVar, j, (byte) 2), new rfc(this) {
+            public final xj3 b;
+
+            {
+                this.b = this;
             }
-            this.F = z;
-            this.G = false;
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            if (view3 != null) {
-                this.G = true;
-                this.F = false;
-                super.dispatchDraw(canvas);
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                xj3 xj3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        bl3 bl3Var = xj3Var.b;
+                        if (bl3Var.H.bot_admin_rights != null) {
+                            TLRPC.User Y1 = bl3Var.getMessagesController().Y1(Long.valueOf(bl3Var.I));
+                            ye7 messagesController = bl3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = bl3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.e5(j, Y1, tL_chatAdminRights, null, false, bl3Var, z2, true, null, runnable, new te(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        bl3 bl3Var2 = xj3Var.b;
+                        if (bl3Var2.H.user_admin_rights != null) {
+                            ye7 messagesController2 = bl3Var2.getMessagesController();
+                            long j2 = j;
+                            bl3Var2.getMessagesController().e5(j2, aec.h(bl3Var2.getAccountInstance().a).f(), we2.p0(messagesController2.N0(Long.valueOf(j2)).admin_rights, bl3Var2.H.user_admin_rights), null, false, bl3Var2, false, true, null, runnable2, new te(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
             }
-        }
-    }
+        }, new rfc(this) {
+            public final xj3 b;
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        jl0 jl0Var;
-        if (!super.dispatchTouchEvent(motionEvent)) {
-            if (motionEvent.getAction() != 0 || (jl0Var = this.s) == null || !jl0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                return false;
+            {
+                this.b = this;
             }
-            return true;
-        }
-        return true;
-    }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        FragmentContextView fragmentContextView = this.E;
-        if (fragmentContextView != null && (fragmentContextView == view || fragmentContextView.getParent() == view)) {
-            if (this.F) {
-                return false;
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                xj3 xj3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        bl3 bl3Var = xj3Var.b;
+                        if (bl3Var.H.bot_admin_rights != null) {
+                            TLRPC.User Y1 = bl3Var.getMessagesController().Y1(Long.valueOf(bl3Var.I));
+                            ye7 messagesController = bl3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = bl3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.e5(j, Y1, tL_chatAdminRights, null, false, bl3Var, z2, true, null, runnable, new te(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        bl3 bl3Var2 = xj3Var.b;
+                        if (bl3Var2.H.user_admin_rights != null) {
+                            ye7 messagesController2 = bl3Var2.getMessagesController();
+                            long j2 = j;
+                            bl3Var2.getMessagesController().e5(j2, aec.h(bl3Var2.getAccountInstance().a).f(), we2.p0(messagesController2.N0(Long.valueOf(j2)).admin_rights, bl3Var2.H.user_admin_rights), null, false, bl3Var2, false, true, null, runnable2, new te(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
             }
-        } else if (this.G) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void f() {
-        k();
-        invalidate();
-    }
-
-    public final void k() {
-        float f = getMetadata().g.a;
-        float f2 = getMetadata().c.a;
-        RectF rectF = this.x;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(hl.L(this.y), Math.min(rectF.width(), rectF.height()) / 2.0f);
-        Path path = this.w;
-        path.rewind();
-        path.addRoundRect(rectF, min, min, Path.Direction.CW);
-        jl0 jl0Var = this.s;
-        if (jl0Var != null) {
-            jl0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(hl.L(4.0f), hl.L(14.0f), getMeasuredWidth() - hl.L(4.0f), ((getPaddingBottom() + getPaddingTop()) + ((int) f)) - hl.L(14.0f));
-            this.s.r(Math.min(hl.L(this.y), f / 2.0f));
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    public void setBlurredBackground(jl0 jl0Var) {
-        this.s = jl0Var;
-    }
-
-    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
-        this.E = fragmentContextView;
-        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
-    }
-
-    public void setDefaultRadiusDp(int i) {
-        this.y = i;
-    }
-
-    @Override
-    public final void updateColors() {
-        jl0 jl0Var = this.s;
-        if (jl0Var != null) {
-            jl0Var.updateColors();
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable)) {
-            FragmentContextView fragmentContextView = this.E;
-            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        }, new s7c(this, ieVar, j, eVarArr, (byte) 3));
     }
 }

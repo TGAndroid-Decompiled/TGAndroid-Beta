@@ -1,61 +1,50 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class ut7 {
-    public int a;
-    public int b;
+import java.util.ListIterator;
+public final class ut7 extends x06 implements us4 {
+    public final byte b;
+    public final au7 c;
 
-    public ut7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public ut7(au7 au7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = au7Var;
     }
 
-    public static String a(int i) {
-        String str;
-        String str2;
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        ob6 D0 = ob6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
+    @Override
+    public final Object invoke() {
+        ?? r3;
+        byte b = this.b;
+        icc iccVar = icc.a;
+        au7 au7Var = this.c;
+        switch (b) {
+            case 0:
+                au7Var.a();
+                return iccVar;
+            case 1:
+                er4 er4Var = au7Var.c;
+                if (er4Var == null) {
+                    lt ltVar = au7Var.b;
+                    ListIterator listIterator = ltVar.listIterator(ltVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            r3 = listIterator.previous();
+                            if (((er4) r3).a) {
+                            }
+                        } else {
+                            r3 = 0;
+                        }
                     }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = ob6.c0;
-                    if (z) {
-                        str = "HH:mm";
-                    } else {
-                        str = "h:mm a";
-                    }
-                    if (z) {
-                        str2 = "HH:mm";
-                    } else {
-                        str2 = "h:mm a";
-                    }
-                    D0.c = ob6.k(str, str2, locale);
+                    er4Var = r3;
                 }
-            }
+                au7Var.c = null;
+                if (er4Var != null) {
+                    er4Var.a();
+                }
+                return iccVar;
+            default:
+                au7Var.a();
+                return iccVar;
         }
-        String format = D0.c.format(calendar.getTime());
-        if (i > 1440) {
-            return ob6.a0(null, null, 2131752729, format);
-        }
-        return format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
     }
 }

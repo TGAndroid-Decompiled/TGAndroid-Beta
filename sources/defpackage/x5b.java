@@ -1,103 +1,68 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
-public final class x5b extends v5b {
-    public final ArrayList C;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+public abstract class x5b extends View {
+    public final Paint a;
+    private final Path b;
 
-    public x5b(int i, ArrayList arrayList) {
-        super(i, 0L, 3, -1, null);
-        this.C = new ArrayList();
-        F(arrayList);
+    public x5b(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
-    public final void F(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = this.i;
-        arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            i = this.c;
-            if (i2 >= size) {
-                break;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float L = hm.L(10.0f);
+        float f = L * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = hm.P;
+        float f2 = L + measuredWidth;
+        rectF.set(L, L, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int L2 = hm.L(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = L2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if ((i3 == 0 && i % 2 == 0) || (i3 != 0 && i % 2 != 0)) {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
+                } else {
+                    canvas2 = canvas;
+                }
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
             }
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (storyItem != null) {
-                storyItem.messageId = arrayList2.size();
-                r47 r47Var = new r47(i, storyItem);
-                r47Var.r0(false);
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(Integer.valueOf(arrayList2.size()));
-                this.C.add(arrayList3);
-                arrayList2.add(r47Var);
-                i3++;
-            }
-            i2++;
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
         }
-        if (i3 > 0) {
-            jn7.f(i).k(jn7.A5, this);
-        }
-    }
-
-    @Override
-    public final r47 f(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return (r47) arrayList.get(i);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override
-    public final ArrayList h() {
-        return new ArrayList(this.C);
-    }
-
-    @Override
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final boolean q(int i, List list, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void x() {
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

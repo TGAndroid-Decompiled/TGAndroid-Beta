@@ -1,17 +1,20 @@
 package defpackage;
-public final class x4f extends cac {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
+public interface x4f {
+    boolean a(Object obj);
 
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
+    void b(Object obj);
 
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, uid uidVar);
+
+    void d(Object obj, ptd ptdVar);
+
+    void e(nve nveVar, nve nveVar2);
+
+    boolean f(nve nveVar, nve nveVar2);
+
+    int g(nve nveVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

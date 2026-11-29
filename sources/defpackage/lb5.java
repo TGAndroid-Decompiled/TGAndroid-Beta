@@ -1,47 +1,100 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class lb5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final mb5 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class lb5 extends FrameLayout implements tqb {
+    public df0 a;
+    public yoa b;
+    public yoa c;
+    public ImageView d;
+    public rc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public lb5(mb5 mb5Var, byte b) {
-        this.a = b;
-        this.b = mb5Var;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        brb.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mb5 mb5Var = this.b;
-        switch (b) {
-            case 0:
-                mb5Var.O0 = null;
-                mb5Var.E.F = false;
-                ka5 ka5Var = mb5Var.F;
-                if (ka5Var != null) {
-                    if (ka5Var.getParent() != null) {
-                        mb5Var.removeView(mb5Var.F);
-                        mb5Var.F.e();
-                    }
-                    mb5Var.F = null;
-                    return;
-                }
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                mb5Var.K0 = null;
-                mb5Var.J0 = 0.0f;
-                mb5Var.invalidate();
-                return;
-            default:
-                mb5Var.C0 = null;
-                mb5Var.z0 = 1.0f;
-                mb5Var.s0 = 0.0f;
-                mb5Var.t0 = 0.0f;
-                mb5Var.invalidate();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float L;
+        int i;
+        if (this.r) {
+            if (nd6.a0) {
+                L = 0.0f;
+            } else {
+                L = hm.L(68.0f);
+            }
+            float f = L;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (nd6.a0) {
+                i = hm.L(68.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(58.0f), 1073741824));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0;
+        try {
+            this.h.setColor(brb.w0(null, brb.Xg, false));
+            if (this.d != null && this.c != null && (w0 = brb.w0(null, this.n, false)) != this.s) {
+                this.s = w0;
+                a(this.n, w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

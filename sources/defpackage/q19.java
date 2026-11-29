@@ -1,75 +1,97 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class q19 extends MetricAffectingSpan implements LineHeightSpan {
-    public r19 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class q19 extends View {
+    public final wm a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        int i5;
-        int i6;
-        r19 r19Var = this.a;
-        if (r19Var.b) {
-            int i7 = 2;
-            if (r19Var.f) {
-                i5 = 7;
-            } else {
-                i5 = 2;
-            }
-            if (i <= r19Var.c) {
-                int i8 = fontMetricsInt.ascent;
-                if (r19Var.n) {
-                    i6 = 2;
-                } else {
-                    i6 = 0;
-                }
-                fontMetricsInt.ascent = i8 - hl.L(i6 + i5);
-                int i9 = fontMetricsInt.top;
-                if (!this.a.n) {
-                    i7 = 0;
-                }
-                fontMetricsInt.top = i9 - hl.L(i7 + i5);
-            }
-            if (i2 >= this.a.d) {
-                float f = i5;
-                fontMetricsInt.descent = hl.L(f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = hl.L(f) + fontMetricsInt.bottom;
-            }
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        float f;
-        if (textPaint == null) {
+    public q19(g29 g29Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        int i2;
+        if (document != null) {
+            this.a = wm.l(g29Var.a, 5, document);
+            this.b = null;
             return;
         }
-        if (this.a.a) {
-            f = 16.0f;
+        this.a = null;
+        if (i == 0) {
+            i2 = 2131231067;
         } else {
-            f = xea.S0 - 2;
+            i2 = 2131232131;
         }
-        textPaint.setTextSize(hl.L(f));
+        Drawable mutate = context.getDrawable(i2).mutate();
+        this.b = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wm wmVar = this.a;
+        if (wmVar != null) {
+            wmVar.b(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        wm wmVar = this.a;
+        if (wmVar != null) {
+            wmVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
         float f;
-        float f2;
-        if (this.a.a) {
-            f = 16.0f;
+        if (this.d) {
+            f = 1.0f;
         } else {
-            f = xea.S0 - 2;
+            f = 0.0f;
         }
-        textPaint.setTextSize(hl.L(f));
-        if (this.a.a) {
-            f2 = 1.1f;
-        } else {
-            f2 = 1.0f;
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = te4.A(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
         }
-        textPaint.setTextScaleX(f2);
+        float interpolation = (1.0f - (r53.g.getInterpolation(this.c) * 0.15f)) * hm.L(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            s19.b(canvas, drawable);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

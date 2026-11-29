@@ -1,32 +1,20 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class h15 extends c4 {
-    public static final Parcelable.Creator<h15> CREATOR = new m9d((byte) 16);
-    public final boolean a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class h15 implements f15 {
+    public final Paint a = new Paint(1);
+    public int b;
 
-    public h15(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof h15) || this.a != ((h15) obj).a) {
-            return false;
+    public final void a(int i) {
+        if (this.b != i) {
+            this.b = i;
+            this.a.setColor(i);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.drawRect(f, f2, f3, f4, this.a);
     }
 }

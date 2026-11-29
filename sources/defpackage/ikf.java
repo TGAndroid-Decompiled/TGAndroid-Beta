@@ -1,10 +1,22 @@
 package defpackage;
 
-import java.util.List;
-public interface ikf extends List {
-    Object b(int i);
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class ikf extends AbstractOwnableSynchronizer implements Runnable {
+    public final i9c a;
 
-    ikf zzd();
+    public ikf(i9c i9cVar) {
+        this.a = i9cVar;
+    }
 
-    List zzh();
+    public static void a(ikf ikfVar, Thread thread) {
+        ikfVar.setExclusiveOwnerThread(thread);
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override
+    public final void run() {
+    }
 }

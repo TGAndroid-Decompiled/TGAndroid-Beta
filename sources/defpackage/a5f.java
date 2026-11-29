@@ -1,126 +1,67 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import java.io.File;
+import java.util.List;
 public abstract class a5f {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final cac c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
-
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a5f.<clinit>():void");
-    }
-
-    public static byte a(long j, byte[] bArr) {
-        return c.j(f + j, bArr);
-    }
-
-    public static int b(long j, Object obj) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static void c(long j, Object obj, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void d(long j, Object obj, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static void e(byte[] bArr, long j, byte b2) {
-        c.l(f + j, bArr, b2);
-    }
-
-    public static int f(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+    public static jp4 e(jp4[] jp4VarArr, int i) {
+        int i2;
+        boolean z;
+        int i3;
+        if ((i & 1) == 0) {
+            i2 = 400;
+        } else {
+            i2 = 700;
         }
-        return -1;
-    }
-
-    public static long g(long j, Object obj) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static void h(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int b3 = b(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        c(j2, obj, (b3 & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void i(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
+        if ((i & 2) != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public static void j(Object obj, long j, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        c(j2, obj, (b(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static boolean k(Class cls) {
-        if (!aje.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static Object l(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static Field m() {
-        Field field;
-        Field field2;
-        if (aje.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-            } catch (Throwable unused) {
-                field2 = null;
+        jp4 jp4Var = null;
+        int i4 = Integer.MAX_VALUE;
+        for (jp4 jp4Var2 : jp4VarArr) {
+            int abs = Math.abs(jp4Var2.c - i2) << 1;
+            if (jp4Var2.d == z) {
+                i3 = 0;
+            } else {
+                i3 = 1;
             }
-            if (field2 != null) {
-                return field2;
+            int i5 = abs + i3;
+            if (jp4Var == null || i4 > i5) {
+                jp4Var = jp4Var2;
+                i4 = i5;
             }
         }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
+        return jp4Var;
+    }
+
+    public abstract Typeface a(Context context, fp4 fp4Var, Resources resources, int i);
+
+    public abstract Typeface b(Context context, jp4[] jp4VarArr, int i);
+
+    public Typeface c(Context context, List list, int i) {
+        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    }
+
+    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        File c = d5f.c(context);
+        Typeface typeface = null;
+        if (c == null) {
             return null;
         }
-        return field;
-    }
-
-    public static byte n(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) (((~j) & 3) << 3)));
-    }
-
-    public static byte o(long j, Object obj) {
-        return (byte) (b((-4) & j, obj) >>> ((int) ((j & 3) << 3)));
+        try {
+            if (d5f.a(c, resources, i)) {
+                typeface = Typeface.createFromFile(c.getPath());
+            }
+        } catch (RuntimeException unused) {
+        } catch (Throwable th) {
+            c.delete();
+            throw th;
+        }
+        c.delete();
+        return typeface;
     }
 }

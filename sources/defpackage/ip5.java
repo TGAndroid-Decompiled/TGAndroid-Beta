@@ -1,8 +1,6 @@
 package defpackage;
-public final class ip5 {
-    public final hp5 a;
 
-    public ip5(hp5 hp5Var) {
-        this.a = hp5Var;
-    }
+import org.telegram.messenger.ImageReceiver;
+public abstract class ip5 {
+    public abstract void a(ImageReceiver imageReceiver);
 }

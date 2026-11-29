@@ -1,57 +1,44 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class hj7 extends r3 {
-    public final r3 e;
-    public final kj4 f;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class hj7 extends ej7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public hj7(r3 r3Var, kj4 kj4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = kj4Var;
+    public hj7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final void b() {
-        this.e.b();
+    public final void close() {
+        a3.g(this);
     }
 
     @Override
-    public final Map d() {
-        return new sk6(this.e.a(), new bm6(this, (byte) 14));
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        j9c j9cVar = new j9c(Executors.callable(runnable, null));
+        return new fj7(j9cVar, this.b.schedule(j9cVar, j, timeUnit));
     }
 
     @Override
-    public final Collection e() {
-        return new q3(this, (byte) 0);
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        gj7 gj7Var = new gj7(runnable);
+        return new fj7(gj7Var, this.b.scheduleAtFixedRate(gj7Var, j, j2, timeUnit));
     }
 
     @Override
-    public final Set f() {
-        return this.e.j();
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        gj7 gj7Var = new gj7(runnable);
+        return new fj7(gj7Var, this.b.scheduleWithFixedDelay(gj7Var, j, j2, timeUnit));
     }
 
     @Override
-    public final Iterator h() {
-        return new nu5(this.e.g().iterator(), new pk6(this.f));
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        return ose.b((List) this.e.i(obj), new nk6(this.f, obj));
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l();
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        j9c j9cVar = new j9c(callable);
+        return new fj7(j9cVar, this.b.schedule(j9cVar, j, timeUnit));
     }
 }

@@ -1,32 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class wwe extends c4 {
-    public static final Parcelable.Creator<wwe> CREATOR = new ime((byte) 26);
-    public final String a;
-    public final hhf b;
-    public final int c;
-    public final byte[] d;
-
-    static {
-        ArrayList arrayList = new ArrayList();
-        n4f[] n4fVarArr = (n4f[]) arrayList.toArray(new n4f[arrayList.size()]);
-    }
-
-    public wwe(java.lang.String r8, defpackage.hhf r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wwe.<init>(java.lang.String, hhf, int, byte[]):void");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 1, this.a);
-        bye.k(parcel, 3, this.b, i);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        bye.c(parcel, 5, this.d);
-        bye.s(parcel, r);
+import android.content.Context;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+public abstract class wwe {
+    public static int a(Context context) {
+        boolean z;
+        int i;
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
+            z = true;
+        } else {
+            z = false;
+        }
+        TypedValue typedValue = new TypedValue();
+        Resources resources = context.getResources();
+        if (z) {
+            i = 2131165335;
+        } else {
+            i = 2131165334;
+        }
+        resources.getValue(i, typedValue, true);
+        int i2 = typedValue.type;
+        if (i2 == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
+        } else if (i2 == 6) {
+            int i3 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i3, i3);
+        } else {
+            return -2;
+        }
+        return (int) fraction;
     }
 }

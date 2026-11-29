@@ -1,24 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class a63 {
-    public final ko4 a;
-    public final po5 b;
-    public final nz9 c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.os.Handler;
+public final class a63 extends ContentObserver {
+    public final byte a;
+    public final Object b;
 
-    public a63(ko4 ko4Var, ArrayList arrayList, nz9 nz9Var, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = ko4Var;
-        this.b = po5.q(arrayList);
-        this.c = nz9Var;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+    public a63(gib gibVar) {
+        super(new Handler());
+        this.a = (byte) 0;
+        this.b = gibVar;
+    }
+
+    @Override
+    public final boolean deliverSelfNotifications() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.deliverSelfNotifications();
+        }
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        Cursor cursor;
+        switch (this.a) {
+            case 0:
+                gib gibVar = (gib) this.b;
+                if (gibVar.b && (cursor = gibVar.c) != null && !cursor.isClosed()) {
+                    gibVar.a = gibVar.c.requery();
+                    return;
+                }
+                return;
+            case 1:
+                hm.c3(new qi4(this, (byte) 14));
+                return;
+            default:
+                rdd rddVar = (rdd) this.b;
+                synchronized (rddVar.d) {
+                    rddVar.e = null;
+                }
+                ((rdd) this.b).b();
+                return;
+        }
+    }
+
+    public a63(Object obj, byte b) {
+        super(null);
+        this.a = b;
+        this.b = obj;
     }
 }

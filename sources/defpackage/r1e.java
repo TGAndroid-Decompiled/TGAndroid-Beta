@@ -1,17 +1,9 @@
 package defpackage;
-public final class r1e implements zq7 {
-    public static final r1e a = new Object();
-
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+public abstract class r1e {
+    public static final Object a(Object obj) {
+        if (obj instanceof er2) {
+            return w0f.a(((er2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

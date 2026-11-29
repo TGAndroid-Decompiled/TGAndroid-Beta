@@ -1,76 +1,94 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class wsa implements Runnable {
-    public final byte a = 0;
-    public final wua b;
-    public final TLRPC.TL_error c;
-    public final TwoStepVerificationActivity d;
-    public final TLObject e;
+import android.graphics.Color;
+public final class wsa {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
     public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public wsa(wua wuaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
-        this.b = wuaVar;
-        this.e = tLObject;
-        this.d = twoStepVerificationActivity;
+    public wsa(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
         this.f = z;
-        this.c = tL_error;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override
-    public final void run() {
-        String str;
-        byte b = this.a;
-        boolean z = this.f;
-        TLObject tLObject = this.e;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        wua wuaVar = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TL_account.tmpPassword) {
-                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
-                    yac.h(wuaVar.a).y = tmppassword;
-                    yac.h(wuaVar.a).u(false);
-                    wuaVar.D1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
-                    return;
-                }
-                wuaVar.Q1(tL_error, twoStepVerificationActivity, z);
-                return;
-            default:
-                if (tL_error == null && twoStepVerificationActivity != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    twoStepVerificationActivity.J = password;
-                    TwoStepVerificationActivity.e0(password);
-                    TLRPC.TL_inputCheckPasswordSRP d0 = twoStepVerificationActivity.d0();
-                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-                    gettmppassword.password = d0;
-                    gettmppassword.period = 600;
-                    ConnectionsManager.getInstance(wuaVar.a).sendRequest(gettmppassword, new qsa(wuaVar, twoStepVerificationActivity, z, (byte) 0));
-                    return;
-                }
-                if (twoStepVerificationActivity != null) {
-                    twoStepVerificationActivity.s0();
-                }
-                if (tL_error != null) {
-                    str = tL_error.text;
-                } else {
-                    str = "NULL_ERROR";
-                }
-                d31.c0(str);
-                return;
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        bq1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            if (parseInt != 1 && parseInt != -1) {
+                return false;
+            }
+            return true;
+        } catch (NumberFormatException e) {
+            rid.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
         }
     }
 
-    public wsa(wua wuaVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
-        this.b = wuaVar;
-        this.c = tL_error;
-        this.d = twoStepVerificationActivity;
-        this.e = tLObject;
-        this.f = z;
+    public static Integer c(String str) {
+        long parseLong;
+        boolean z;
+        try {
+            if (str.startsWith("&H")) {
+                parseLong = Long.parseLong(str.substring(2), 16);
+            } else {
+                parseLong = Long.parseLong(str);
+            }
+            if (parseLong <= 4294967295L) {
+                z = true;
+            } else {
+                z = false;
+            }
+            kze.f(z);
+            int b = ite.b(((parseLong >> 24) & 255) ^ 255);
+            int b2 = ite.b((parseLong >> 16) & 255);
+            return Integer.valueOf(Color.argb(b, ite.b(parseLong & 255), ite.b((parseLong >> 8) & 255), b2));
+        } catch (IllegalArgumentException e) {
+            rid.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
+        }
     }
 }

@@ -1,10 +1,39 @@
 package defpackage;
-public final class bh9 {
-    public final ah9[] a;
-    public final zg9 b;
 
-    public bh9(ah9[] ah9VarArr, zg9 zg9Var) {
-        this.a = ah9VarArr;
-        this.b = zg9Var;
+import java.io.Serializable;
+public final class bh9 implements Serializable {
+    public final Object a;
+
+    public static final Throwable a(Object obj) {
+        if (obj instanceof ah9) {
+            return ((ah9) obj).a;
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof bh9) {
+            if (!pt5.a(this.a, ((bh9) obj).a)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof ah9) {
+            return ((ah9) obj).toString();
+        }
+        return "Success(" + obj + ')';
     }
 }

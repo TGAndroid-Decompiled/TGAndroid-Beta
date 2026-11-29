@@ -1,43 +1,85 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class mkb implements fd {
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+public final class mkb implements Vector.TLDeserializer {
     public final byte a;
-    public final okb b;
 
-    public mkb(okb okbVar, byte b) {
+    public mkb(byte b) {
         this.a = b;
-        this.b = okbVar;
     }
 
     @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        okb okbVar = this.b;
-        switch (b) {
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
             case 0:
-                okbVar.a();
-                return;
+                return TL_feed.FeedItem.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(okbVar.getContext());
-                String M0 = ob6.M0(2131743631, null);
-                id idVar2 = alertDialog$Builder.a;
-                idVar2.U = M0;
-                idVar2.S = ob6.M0(2131689472, null);
-                alertDialog$Builder.j(ob6.M0(2131751617, null), new mkb(okbVar, (byte) 2));
-                alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-                alertDialog$Builder.o();
-                return;
+                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_iv.pageTableRow.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_iv.pageTableCell.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_keyboard.KeyboardInlineButton.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stars.TL_StarGiftAuctionAcquiredGift.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_stars.TL_StarGiftActiveAuctionState.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_payments.connectedBotStarRef.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_payments.starRefProgram.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.PhoneConnection.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.GroupCallParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_phone.groupCallDonor.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_phone.TL_groupCallStreamChannel.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stars.TL_starsGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_stars.TL_starsGiveawayOption.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_stars.TL_starsTopupOption.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stars.SavedStarGift.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stars.TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stars.StarsSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_stars.StarsTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_stars.TL_AuctionBidLevel.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
             default:
-                id idVar3 = new id(3, null, okbVar.getContext());
-                idVar3.j0 = false;
-                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
-                deleteaccount.reason = "Decline ToS update";
-                ConnectionsManager.getInstance(okbVar.d).sendRequest(deleteaccount, new isa(okbVar, idVar3, (byte) 12));
-                idVar3.show();
-                return;
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

@@ -1,111 +1,124 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.q;
-public final class yo9 implements Runnable {
-    public final byte a = 1;
-    public final jp9 b;
-    public final fp9 c;
-    public final long d;
-    public final File e;
-    public final boolean f;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
+public final class yo9 implements ui9 {
+    public final cp9 a;
 
-    public yo9(jp9 jp9Var, fp9 fp9Var, long j, File file, boolean z) {
-        this.b = jp9Var;
-        this.c = fp9Var;
-        this.d = j;
-        this.e = file;
-        this.f = z;
+    public yo9(cp9 cp9Var) {
+        this.a = cp9Var;
     }
 
-    private final void a() {
-        jp9 jp9Var = this.b;
-        fp9 fp9Var = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        synchronized (jp9Var.g) {
-            if (!jp9Var.H && !fp9Var.d && !fp9Var.e) {
-                fp9Var.e = true;
-                ((hkb) jp9Var.e).b(fp9Var.a, file.length(), file);
-                jp9Var.i.post(new yo9(jp9Var, fp9Var, j, file, z));
+    @Override
+    public final boolean E(vi9 vi9Var) {
+        vi9 vi9Var2 = this.a.f;
+        vi9Var2.O();
+        vi9Var2.setSelection(vi9Var2.length());
+        return true;
+    }
+
+    @Override
+    public final void K(CharSequence charSequence) {
+        zo9 zo9Var = this.a.E;
+        if (zo9Var != null) {
+            rk9 rk9Var = (rk9) zo9Var;
+            if (charSequence != null && charSequence.length() > 0) {
+                rk9Var.a.w4(charSequence.toString());
             }
         }
     }
 
     @Override
-    public final void run() {
-        gkb gkbVar;
-        gkb gkbVar2;
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            default:
-                jp9 jp9Var = this.b;
-                fp9 fp9Var = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = jp9Var.a0;
-                if (i != 10 && i != 9) {
-                    jp9Var.x(8);
-                    jp9Var.m.b("output completed: generation=" + fp9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
-                    jp9Var.m("completed");
-                    kj4 kj4Var = jp9Var.d;
-                    long j2 = fp9Var.a;
-                    q qVar = (q) kj4Var.b;
-                    wq5 wq5Var = qVar.W;
-                    if (wq5Var != null) {
-                        qVar.W = null;
-                        qVar.m0 = true;
-                        hkb hkbVar = qVar.U;
-                        if (hkbVar == null) {
-                            gkbVar2 = null;
-                        } else {
-                            synchronized (hkbVar) {
-                                fkb fkbVar = (fkb) hkbVar.c.get(Long.valueOf(j2));
-                                if (fkbVar != null && !fkbVar.e) {
-                                    gkbVar = new gkb(Math.max(fkbVar.c, file.length()), fkbVar.f, fkbVar.g, fkbVar.h, fkbVar.i);
-                                } else {
-                                    gkbVar = new gkb(file.length(), null, null, null, null);
-                                }
-                            }
-                            gkbVar2 = gkbVar;
-                        }
-                        oec i2 = qVar.i(file, j, gkbVar2);
-                        i2.t = !z;
-                        no6 no6Var = new no6(0, file.getAbsolutePath(), 0, true, 0, 0);
-                        no6Var.x = wq5Var.c;
-                        no6Var.y = wq5Var.d;
-                        qVar.f.G(no6Var, i2, wq5Var.a, wq5Var.b, false, wq5Var.e);
-                        hkb hkbVar2 = qVar.U;
-                        if (hkbVar2 != null) {
-                            hkbVar2.d(false);
-                        }
-                        qVar.U = null;
-                        MediaController.z().b0(false);
-                        if (qVar.b0) {
-                            qVar.b0 = false;
-                            qVar.Q = null;
-                        }
-                    }
-                    if (jp9Var.G) {
-                        jp9Var.s();
+    public final void M(Editable editable) {
+        cp9 cp9Var = this.a;
+        if (cp9Var.y != null) {
+            cp9Var.v();
+            zo9 zo9Var = cp9Var.E;
+            if (zo9Var != null) {
+                hl9 hl9Var = ((rk9) zo9Var).a;
+                uj9 uj9Var = hl9Var.R3;
+                if (uj9Var != null) {
+                    uj9Var.g();
+                }
+                hl9Var.p3.onContentChanged();
+            }
+            TL_iv.PageBlock pageBlock = cp9Var.y.b;
+            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                cp9Var.invalidate();
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                cp9Var.invalidate();
+                int measuredWidth = cp9Var.getMeasuredWidth();
+                if (measuredWidth > 0) {
+                    if (cp9Var.e(measuredWidth, cp9Var.getPaddingBottom() + cp9Var.h.getMeasuredHeight() + cp9Var.b.getMeasuredHeight() + cp9Var.getPaddingTop()) == cp9Var.P) {
                         return;
                     }
-                    return;
                 }
-                return;
+                cp9Var.requestLayout();
+            }
         }
     }
 
-    public yo9(jp9 jp9Var, fp9 fp9Var, File file, long j, boolean z) {
-        this.b = jp9Var;
-        this.c = fp9Var;
-        this.e = file;
-        this.d = j;
-        this.f = z;
+    @Override
+    public final void P(vi9 vi9Var) {
+        ml0 ml0Var;
+        cp9 cp9Var = this.a;
+        zo9 zo9Var = cp9Var.E;
+        if (zo9Var != null && (ml0Var = cp9Var.y) != null) {
+            ((rk9) zo9Var).a.V3(ml0Var);
+        }
+    }
+
+    @Override
+    public final boolean S(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final void e(vi9 vi9Var) {
+        zo9 zo9Var = this.a.E;
+        if (zo9Var != null) {
+            hl9 hl9Var = ((rk9) zo9Var).a;
+            hl9Var.k4(vi9Var);
+            hl9Var.p3.k(vi9Var, true);
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        cp9 cp9Var = this.a;
+        zo9 zo9Var = cp9Var.E;
+        if (zo9Var != null && cp9Var.y != null) {
+            return ((rk9) zo9Var).a.X4();
+        }
+        return false;
+    }
+
+    @Override
+    public final void m(int i, int i2) {
+        uj9 uj9Var;
+        cp9 cp9Var = this.a;
+        zo9 zo9Var = cp9Var.E;
+        if (zo9Var != null && cp9Var.y != null && (uj9Var = ((rk9) zo9Var).a.R3) != null) {
+            uj9Var.f(i, i2);
+        }
+    }
+
+    @Override
+    public final void q(vi9 vi9Var, int i, int i2) {
+        zo9 zo9Var;
+        cpb textSelectionHelper;
+        cp9 cp9Var = this.a;
+        if (!cp9Var.n && i != i2 && (zo9Var = cp9Var.E) != null && (textSelectionHelper = ((rk9) zo9Var).a.getTextSelectionHelper()) != null) {
+            vi9Var.post(new h01(this, vi9Var, i2, textSelectionHelper, i, (byte) 7));
+        }
+    }
+
+    @Override
+    public final boolean v(vi9 vi9Var) {
+        return false;
+    }
+
+    @Override
+    public final void F() {
     }
 }

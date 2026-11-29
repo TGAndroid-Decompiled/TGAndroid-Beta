@@ -1,13 +1,10 @@
 package defpackage;
-public final class oa4 extends hk0 {
-    public char g;
-    public int h;
-    public int i;
-    public String j;
-    public String k;
 
-    @Override
-    public final void a(zpd zpdVar) {
-        zpdVar.f(this);
-    }
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class oa4 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
 }

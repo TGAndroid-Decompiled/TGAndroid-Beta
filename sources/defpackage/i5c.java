@@ -1,4 +1,8 @@
 package defpackage;
-public interface i5c {
-    void d(Exception exc);
+
+import org.telegram.tgnet.tl.TL_wallet;
+public final class i5c extends TL_wallet.walletTransactionPeerAddress {
+    public i5c(String str) {
+        this.address = str;
+    }
 }

@@ -1,31 +1,51 @@
 package defpackage;
+public final class ub6 implements Runnable {
+    public final byte a;
+    public final wb6 b;
 
-import android.util.SparseArray;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-public final class ub6 {
-    public SparseArray a;
+    public ub6(wb6 wb6Var, byte b) {
+        this.a = b;
+        this.b = wb6Var;
+    }
 
-    public final void a(HashMap hashMap) {
-        if (this.a == null) {
-            this.a = new SparseArray(hashMap.size());
-            ArrayList arrayList = new ArrayList(hashMap.entrySet());
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new nm((byte) 6)));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                Map.Entry entry = (Map.Entry) obj;
-                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
-        }
-        for (Map.Entry entry2 : hashMap.entrySet()) {
-            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wb6 wb6Var = this.b;
+        switch (b) {
+            case 0:
+                wb6Var.u();
+                op7.f(wb6Var.e).k(176, Long.valueOf(wb6Var.s.id));
+                wb6Var.E(true);
+                return;
+            case 1:
+                wb6Var.A();
+                return;
+            case 2:
+                wb6Var.B();
+                return;
+            case 3:
+                op7.f(wb6Var.e).k(176, Long.valueOf(wb6Var.j()));
+                return;
+            case 4:
+            case 7:
+                wb6Var.G();
+                return;
+            case 5:
+                wb6Var.B();
+                return;
+            case 6:
+                if (!wb6Var.w) {
+                    wb6Var.x();
+                    return;
+                }
+                return;
+            case 8:
+                wb6Var.A();
+                return;
+            default:
+                wb6Var.f();
+                return;
         }
     }
 }

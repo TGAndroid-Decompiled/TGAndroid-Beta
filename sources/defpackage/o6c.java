@@ -1,12 +1,10 @@
 package defpackage;
-public final class o6c {
-    public final float a;
-    public final int b;
-    public final int c;
 
-    public o6c(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class o6c extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (hm.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class h3e implements et7 {
+    public static final h3e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h3e extends c4 {
-    public static final Parcelable.Creator<h3e> CREATOR = new g3e((byte) 8);
-    public final String a;
-
-    public h3e(String str) {
-        this.a = str;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

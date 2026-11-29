@@ -1,22 +1,35 @@
 package defpackage;
-public final class lx1 implements qs3 {
-    public boolean a = false;
-    public final float b;
-    public final wla c;
 
-    public lx1(float f, wla wlaVar) {
-        this.b = f;
-        this.c = wlaVar;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class lx1 implements rfc {
+    public final byte a;
+    public final ChatActivityEnterView b;
+
+    public lx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void a(vpa vpaVar, float f, float f2) {
-        if (!this.a && f >= this.b) {
-            this.a = true;
-            try {
-                this.c.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.f8;
+                chatActivityEnterView.x0((Canvas) obj, false);
+                return;
+            case 1:
+                chatActivityEnterView.E1((TL_iv.RichMessage) obj);
+                return;
+            default:
+                CharSequence charSequence = (CharSequence) obj;
+                int i2 = ChatActivityEnterView.f8;
+                chatActivityEnterView.F0.setText(charSequence);
+                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
+                return;
         }
     }
 }

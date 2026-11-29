@@ -1,23 +1,32 @@
 package defpackage;
+public final class eb2 implements Runnable {
+    public final byte a;
+    public final rb2 b;
 
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class eb2 extends ClickableSpan {
-    public final TLRPC.User a;
-    public final fb2 b;
-
-    public eb2(fb2 fb2Var, TLRPC.User user) {
-        this.b = fb2Var;
-        this.a = user;
+    public eb2(rb2 rb2Var, byte b) {
+        this.a = b;
+        this.b = rb2Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        wb2 wb2Var = this.b.a;
-        rb2 rb2Var = wb2Var.eb;
-        if (rb2Var != null) {
-            rb2Var.W(wb2Var, this.a, 0.0f, 0.0f);
+    public final void run() {
+        byte b = this.a;
+        rb2 rb2Var = this.b;
+        switch (b) {
+            case 0:
+                ie ieVar = rb2Var.r;
+                if (ieVar != null) {
+                    ieVar.setOnCancelListener(new dt0(rb2Var, (byte) 6));
+                    rb2Var.showDialog(rb2Var.r);
+                    return;
+                }
+                return;
+            case 1:
+                rb2Var.getMessagesController().f3(0, rb2Var.F, true);
+                return;
+            default:
+                rb2Var.getMessagesController().f3(0, rb2Var.F, true);
+                return;
         }
     }
 }

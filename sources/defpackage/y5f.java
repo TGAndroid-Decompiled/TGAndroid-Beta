@@ -1,23 +1,17 @@
 package defpackage;
+public final class y5f implements et7 {
+    public static final y5f a = new Object();
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
-public abstract class y5f {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = tpd.b;
-            }
-        } else if (collection instanceof mod) {
-            obj = ((mod) collection).s;
-        } else {
-            return false;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return comparator.equals(obj);
+        throw new ClassCastException();
     }
 }

@@ -1,10 +1,11 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.lang.ref.ReferenceQueue;
-import java.util.HashSet;
-import java.util.Set;
 public final class pi2 {
-    public final ReferenceQueue a = new ReferenceQueue();
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+    public final long a;
+    public final jb9 b = new jb9(0, false);
+    public final jb9 c = new jb9(0, false);
+    public jb9 d;
+
+    public pi2(long j) {
+        this.a = j;
+    }
 }

@@ -1,49 +1,63 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.webrtc.DtmfSender;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class wr3 implements NativeLifecycleLock.NativePointerCallable, fd, NativeLifecycleLock.NativeCallable {
-    public final int a;
-    public final int b;
-    public final Object c;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
+public abstract class wr3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
 
-    public wr3(int i, int i2, Object obj) {
-        this.c = obj;
-        this.a = i;
-        this.b = i2;
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else if (i6 > i2) {
+                i3 = i5 - 1;
+            } else {
+                return i5;
+            }
+        }
+        return ~i4;
     }
 
-    @Override
-    public final Object call() {
-        Boolean lambda$startRtcEventLog$39;
-        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
-        return lambda$startRtcEventLog$39;
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            int i5 = (jArr[i4] > j ? 1 : (jArr[i4] == j ? 0 : -1));
+            if (i5 < 0) {
+                i3 = i4 + 1;
+            } else if (i5 > 0) {
+                i2 = i4 - 1;
+            } else {
+                return i4;
+            }
+        }
+        return ~i3;
     }
 
-    @Override
-    public final void w(id idVar, int i) {
-        l01 g = idVar.g(-1, true, true);
-        g.d();
-        TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
-        tL_resolveStarGiftOffer.offer_msg_id = this.a;
-        int i2 = this.b;
-        ConnectionsManager.getInstance(i2).sendRequestTyped(tL_resolveStarGiftOffer, new f(i2, (e) this.c, g, idVar));
+    public static synchronized long c() {
+        synchronized (wr3.class) {
+            if (b != 0 && SystemClock.elapsedRealtime() - b <= 60000) {
+                return (long) a;
+            }
+            return tb3.d(a.b).b();
+        }
     }
 
-    public wr3(int i, int i2, e eVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = eVar;
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$insertDtmf$1;
-        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
-        return lambda$insertDtmf$1;
+    public static boolean d() {
+        if (c() >= 3000000) {
+            return true;
+        }
+        return false;
     }
 }

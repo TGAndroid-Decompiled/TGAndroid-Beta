@@ -1,48 +1,53 @@
 package defpackage;
-public final class orb {
-    public static final nrb Companion = new Object();
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public orb(int i, long j, long j2, long j3) {
-        if (1 == (i & 1)) {
-            this.a = j;
-            this.b = (i & 2) == 0 ? j * 1000 : j2;
-            if ((i & 4) == 0) {
-                this.c = j / 1000;
-                return;
-            } else {
-                this.c = j3;
-                return;
-            }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class orb extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
+
+    public orb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float L = hm.L(5.0f);
+        float L2 = hm.L(20.0f) - L;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, L, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * L2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * L2), L, paint);
+            d += 1.0471975511965976d;
         }
-        sve.a(i, 1, mrb.a.d());
-        throw null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if ((obj instanceof orb) && this.a == ((orb) obj).a) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(nd6.M0(2131751948, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public orb(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(62.0f), 1073741824));
     }
 }

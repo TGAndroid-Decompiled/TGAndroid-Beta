@@ -1,34 +1,18 @@
 package defpackage;
-public final class vcf extends ljf {
-    private static final vcf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
+public enum vcf implements tpd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-    static {
-        vcf vcfVar = new vcf();
-        zzb = vcfVar;
-        ljf.e(vcf.class, vcfVar);
+    vcf(int i) {
+        this.a = i;
     }
 
     @Override
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kjf(zzb);
-                }
-                return new vcf();
-            }
-            return new ilf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        return (byte) 1;
+    public final int zza() {
+        return this.a;
     }
 }

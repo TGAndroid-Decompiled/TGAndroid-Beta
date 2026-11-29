@@ -1,16 +1,15 @@
 package defpackage;
+public final class bd4 implements Runnable {
+    public final byte a;
+    public final cd4 b;
 
-import java.util.LinkedHashSet;
-public final class bd4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final s8a a;
-    public final ur4 b;
-    public final sr4 c;
+    public bd4(cd4 cd4Var, byte b) {
+        this.a = b;
+        this.b = cd4Var;
+    }
 
-    public bd4(s8a s8aVar, ur4 ur4Var, sr4 sr4Var) {
-        this.a = s8aVar;
-        this.b = ur4Var;
-        this.c = sr4Var;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bd4.run():void");
     }
 }

@@ -1,41 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum pd9 implements Parcelable {
-    RESIDENT_KEY_DISCOURAGED("discouraged"),
-    RESIDENT_KEY_PREFERRED("preferred"),
-    RESIDENT_KEY_REQUIRED("required");
-    
-    public static final Parcelable.Creator<pd9> CREATOR = new ced((byte) 5);
-    public final String a;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+public final class pd9 implements Iterable {
+    public final z86 a;
 
-    pd9(String str) {
-        this.a = str;
+    public pd9(od9 od9Var, Interpolator interpolator, long j) {
+        this.a = new z86(new do4(this, od9Var, false, (byte) 23), interpolator, j);
     }
 
-    public static pd9 a(String str) {
-        pd9[] values;
-        for (pd9 pd9Var : values()) {
-            if (str.equals(pd9Var.a)) {
-                return pd9Var;
-            }
+    public final void h(Object obj, boolean z) {
+        List list;
+        if (obj != null) {
+            list = Collections.singletonList(obj);
+        } else {
+            list = null;
         }
-        throw new Exception(qd4.y("Resident key requirement ", str, " not supported"));
+        this.a.m(list, z);
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

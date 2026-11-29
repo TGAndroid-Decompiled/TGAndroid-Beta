@@ -1,79 +1,34 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class xh0 implements Runnable {
-    public final byte a;
-    public final id[] b;
+import j$.util.Objects;
+public final class xh0 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
 
-    public xh0(id[] idVarArr, byte b) {
-        this.a = b;
-        this.b = idVarArr;
+    public xh0(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        id[] idVarArr = this.b;
-        switch (b) {
-            case 0:
-                id idVar = new id(3, null, a.b);
-                idVarArr[0] = idVar;
-                idVar.q(500L);
-                return;
-            case 1:
-                id idVar2 = idVarArr[0];
-                if (idVar2 != null) {
-                    idVar2.dismiss();
-                    return;
-                }
-                return;
-            case 2:
-                try {
-                    idVarArr[0].dismiss();
-                } catch (Throwable unused) {
-                }
-                idVarArr[0] = null;
-                return;
-            case 3:
-                try {
-                    idVarArr[0].dismiss();
-                } catch (Throwable unused2) {
-                }
-                idVarArr[0] = null;
-                return;
-            case 4:
-                hl.c3(new xh0(idVarArr, (byte) 6));
-                return;
-            case 5:
-                hl.c3(new xh0(idVarArr, (byte) 7));
-                return;
-            case 6:
-                idVarArr[0].dismiss();
-                return;
-            case 7:
-                idVarArr[0].dismiss();
-                return;
-            case 8:
-                id idVar3 = idVarArr[0];
-                if (idVar3 != null) {
-                    idVar3.dismiss();
-                    return;
-                }
-                return;
-            case 9:
-                try {
-                    idVarArr[0].dismiss();
-                } catch (Throwable unused3) {
-                }
-                idVarArr[0] = null;
-                return;
-            default:
-                try {
-                    idVarArr[0].dismiss();
-                } catch (Throwable unused4) {
-                }
-                idVarArr[0] = null;
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof xh0)) {
+            return false;
+        }
+        xh0 xh0Var = (xh0) obj;
+        if (this.c == xh0Var.c && this.d == xh0Var.d && Objects.equals(this.a, xh0Var.a) && Objects.equals(this.b, xh0Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
     }
 }

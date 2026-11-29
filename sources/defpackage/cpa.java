@@ -1,20 +1,20 @@
 package defpackage;
-public abstract class cpa implements tf7 {
-    @Override
-    public final ko4 a() {
-        return null;
+public final class cpa extends gy2 {
+    public cm7 a;
+    public boolean b;
+    public Object c;
+    public final epa d;
+    public int e;
+
+    public cpa(epa epaVar, fy2 fy2Var) {
+        super(fy2Var);
+        this.d = epaVar;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
-    }
-
-    @Override
-    public final void b(lt6 lt6Var) {
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.e(null, this);
     }
 }

@@ -1,38 +1,40 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class j41 implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final KeyEvent.Callback b;
-    public final Object c;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
+public final class j41 {
+    public final SharedMemory a;
 
-    public j41(byte b, KeyEvent.Callback callback, Object obj) {
-        this.a = b;
-        this.b = callback;
-        this.c = obj;
+    public j41(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.c;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) callback;
-                k41 k41Var = (k41) obj;
-                if (view != null) {
-                    view.clearFocus();
-                }
-                k41Var.requestFocus();
-                hl.E3(k41Var);
-                return;
-            default:
-                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((nx0) callback, (Integer) obj, dialogInterface);
-                return;
+    public static j41 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new j41(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            rid.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
+            }
+            return null;
+        }
+    }
+
+    public static byte[] b(android.os.Bundle r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j41.b(android.os.Bundle):byte[]");
     }
 }

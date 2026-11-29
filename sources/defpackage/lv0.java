@@ -1,21 +1,84 @@
 package defpackage;
 
-import android.webkit.WebView;
-public final class lv0 implements WebView.FindListener {
-    public final nv0 a;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class lv0 implements tk7, vk3 {
+    public final qw0 a;
+    public final boolean[] b;
+    public final String c;
+    public final TL_keyboard.TL_buttonTypeRequestPeer d;
+    public final ow0 e;
 
-    public lv0(nv0 nv0Var) {
-        this.a = nv0Var;
+    public lv0(qw0 qw0Var, boolean[] zArr, String str, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, ow0 ow0Var) {
+        this.a = qw0Var;
+        this.b = zArr;
+        this.c = str;
+        this.d = tL_buttonTypeRequestPeer;
+        this.e = ow0Var;
     }
 
     @Override
-    public final void onFindResultReceived(int i, int i2, boolean z) {
-        nv0 nv0Var = this.a;
-        nv0Var.H = i;
-        nv0Var.I = i2;
-        Runnable runnable = nv0Var.J;
-        if (runnable != null) {
-            runnable.run();
+    public final boolean E() {
+        return false;
+    }
+
+    @Override
+    public final void a(ArrayList arrayList) {
+        if (!arrayList.isEmpty()) {
+            this.b[0] = true;
+            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+            qw0 qw0Var = this.a;
+            ye7.t1(qw0Var.N);
+            tL_messages_sendBotRequestedPeer.peer = ye7.o1(qw0Var.V);
+            String str = this.c;
+            tL_messages_sendBotRequestedPeer.webapp_req_id = str;
+            tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                tL_messages_sendBotRequestedPeer.requested_peers.add(ye7.t1(qw0Var.N).k1(((Long) obj).longValue()));
+            }
+            ConnectionsManager.getInstance(qw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new lc((byte) 0), new dv0(qw0Var, this.e, str, (byte) 2));
         }
+    }
+
+    @Override
+    public final boolean q(bl3 bl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, u2c u2cVar) {
+        if (!arrayList.isEmpty()) {
+            this.b[0] = true;
+            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
+            qw0 qw0Var = this.a;
+            ye7.t1(qw0Var.N);
+            tL_messages_sendBotRequestedPeer.peer = ye7.o1(qw0Var.V);
+            String str = this.c;
+            tL_messages_sendBotRequestedPeer.webapp_req_id = str;
+            tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
+            HashSet hashSet = new HashSet();
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                hashSet.add(Long.valueOf(((mh7) obj).a));
+            }
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                tL_messages_sendBotRequestedPeer.requested_peers.add(ye7.t1(qw0Var.N).k1(((Long) it.next()).longValue()));
+            }
+            ConnectionsManager.getInstance(qw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new lc((byte) 0), new dv0(qw0Var, this.e, str, (byte) 1));
+        }
+        bl3Var.finishFragment();
+        return true;
+    }
+
+    @Override
+    public final boolean s(bl3 bl3Var) {
+        return false;
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class gpd implements zq7 {
-    public static final gpd a = new Object();
+public final class gpd {
+    public final l1e a;
+    public final u64 b;
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public gpd(l1e l1eVar, u64 u64Var) {
+        this.a = l1eVar;
+        this.b = u64Var;
     }
 }

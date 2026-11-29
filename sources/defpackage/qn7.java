@@ -1,46 +1,24 @@
 package defpackage;
+public final class qn7 implements Runnable {
+    public final byte a;
+    public final xn7 b;
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-public final class qn7 extends fo7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
-
-    @Override
-    public final void b(q31 q31Var) {
-        Context context = (Context) q31Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) q31Var.c).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                pn7.a(bigContentTitle, jpe.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                on7.a(bigContentTitle, jpe.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            pn7.c(bigContentTitle, false);
-            pn7.b(bigContentTitle, null);
-        }
+    public qn7(xn7 xn7Var, byte b) {
+        this.a = b;
+        this.b = xn7Var;
     }
 
     @Override
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    public final void run() {
+        byte b = this.a;
+        xn7 xn7Var = this.b;
+        switch (b) {
+            case 0:
+                hm.t1(xn7Var.l1);
+                return;
+            default:
+                hm.E3(xn7Var.m1.getEditText());
+                return;
+        }
     }
 }

@@ -1,43 +1,35 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
-public abstract class fo5 extends to5 {
-    public static fo5 g(HashMap hashMap) {
-        int i;
-        Set entrySet = hashMap.entrySet();
-        if (entrySet != null) {
-            i = entrySet.size();
-        } else {
-            i = 4;
-        }
-        ?? lpVar = new lp(i);
-        lpVar.G(entrySet);
-        return lpVar.D();
+import java.util.Arrays;
+public final class fo5 {
+    public static final fo5 b;
+    public final float a;
+
+    static {
+        ?? obj = new Object();
+        obj.a = 0.5f;
+        b = new fo5(obj);
     }
 
-    @Override
-    public final jo5 f() {
-        i99 i99Var = ((i99) this).n;
-        bp5 bp5Var = i99Var.b;
-        if (bp5Var == null) {
-            m99 d = i99Var.d();
-            i99Var.b = d;
-            return d;
-        }
-        return bp5Var;
+    public fo5(bm4 bm4Var) {
+        this.a = bm4Var.a;
     }
 
-    @Override
-    public final Collection values() {
-        i99 i99Var = ((i99) this).n;
-        bp5 bp5Var = i99Var.b;
-        if (bp5Var == null) {
-            m99 d = i99Var.d();
-            i99Var.b = d;
-            return d;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return bp5Var;
+        if (!(obj instanceof fo5)) {
+            return false;
+        }
+        fo5 fo5Var = (fo5) obj;
+        if (fo5.class.equals(fo5.class) && Float.compare(this.a, fo5Var.a) == 0 && fye.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{fo5.class, Float.valueOf(this.a), null});
     }
 }

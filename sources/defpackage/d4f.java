@@ -1,3 +1,3 @@
 package defpackage;
-public final class d4f {
+public interface d4f {
 }

@@ -1,15 +1,11 @@
 package defpackage;
+public abstract class zrd {
+    public static final da4 a;
+    public static final da4[] b;
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class zrd extends PhantomReference {
-    public final Set a;
-    public final tv b;
-
-    public zrd(pi2 pi2Var, ReferenceQueue referenceQueue, Set set, tv tvVar) {
-        super(pi2Var, referenceQueue);
-        this.a = set;
-        this.b = tvVar;
+    static {
+        da4 da4Var = new da4("register", -1, 1L, true);
+        a = da4Var;
+        b = new da4[]{da4Var, new da4("unregister", -1, 1L, true)};
     }
 }

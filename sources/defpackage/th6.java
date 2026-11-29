@@ -1,182 +1,480 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.Wallet.c;
-public final class th6 extends e {
-    public t20 a;
-    public d79 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
+import android.content.ClipboardManager;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import java.util.Timer;
+import org.telegram.tgnet.TLRPC;
+public final class th6 extends ypa {
+    public boolean E;
+    public int F;
+    public int G;
+    public String H;
+    public String I;
+    public String J;
+    public String K;
+    public String L;
+    public Bundle M;
+    public boolean N;
+    public Timer O;
+    public final Object P;
+    public int Q;
+    public double R;
+    public boolean S;
+    public Bundle T;
+    public TLRPC.TL_auth_sentCode U;
+    public final rh6 V;
+    public final rh6 W;
+    public final byte a;
+    public float a0;
+    public final qw7 b;
+    public final rj6 b0;
+    public final l7 c;
+    public final tg6 d;
+    public final TextView e;
+    public final TextView f;
+    public final t49 h;
+    public final TextView n;
+    public final TextView r;
+    public final TextView s;
+    public final si6 w;
+    public boolean x;
+    public boolean y;
 
-    public final void Y(int i) {
-        Integer num = null;
-        if (i == this.c) {
-            int i2 = 0;
-            for (int i3 = 3; i3 >= 0; i3--) {
-                if (!yac.h(i3).o()) {
-                    i2++;
-                    if (num == null) {
-                        num = Integer.valueOf(i3);
+    public th6(defpackage.rj6 r33, android.content.Context r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.th6.<init>(rj6, android.content.Context, int):void");
+    }
+
+    public static String s(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) <= ' ') {
+            i++;
+        }
+        if (i <= 0 && length >= str.length()) {
+            return str;
+        }
+        return str.substring(i, length);
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final boolean c(boolean z) {
+        rj6 rj6Var = this.b0;
+        rj6Var.y1(true, true);
+        int i = this.G;
+        if (i != 0) {
+            rj6Var.J1(i, true, null, true);
+            return false;
+        }
+        this.M = null;
+        this.S = false;
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        this.S = false;
+    }
+
+    @Override
+    public final void g() {
+        hm.r(this.V);
+    }
+
+    @Override
+    public String getHeaderName() {
+        return nd6.M0(2131747988, "NewPassword");
+    }
+
+    @Override
+    public final void h(String str) {
+        if (this.S) {
+            return;
+        }
+        String obj = this.c.getText().toString();
+        if (obj.length() == 0) {
+            r(false);
+        } else if (!o(obj)) {
+            r(true);
+        } else {
+            this.S = true;
+            TLRPC.TL_auth_signIn tL_auth_signIn = new TLRPC.TL_auth_signIn();
+            tL_auth_signIn.phone_number = this.H;
+            tL_auth_signIn.phone_code = obj;
+            tL_auth_signIn.phone_code_hash = this.I;
+            tL_auth_signIn.flags |= 1;
+            rj6 rj6Var = this.b0;
+            rj6Var.B1(rj6Var.getConnectionsManager().sendRequest(tL_auth_signIn, new nh6(this, tL_auth_signIn, (byte) 0), 10), true);
+            rj6Var.K1(true, true);
+        }
+    }
+
+    @Override
+    public final void i() {
+        p(true);
+    }
+
+    @Override
+    public final void j() {
+        hm.d3(new rh6(this, (byte) 3), rj6.A0);
+    }
+
+    @Override
+    public final void k(Bundle bundle) {
+        Bundle bundle2 = bundle.getBundle("recoveryview_word" + ((int) this.a));
+        this.M = bundle2;
+        if (bundle2 != null) {
+            m(bundle2, true);
+        }
+    }
+
+    @Override
+    public final void l(Bundle bundle) {
+        if (this.M != null) {
+            bundle.putBundle("recoveryview_word" + ((int) this.a), this.M);
+        }
+    }
+
+    @Override
+    public final void m(Bundle bundle, boolean z) {
+        boolean z2;
+        int i;
+        int i2;
+        int i3;
+        si6 si6Var = this.w;
+        if (bundle == null) {
+            if (this.T != null && this.U != null) {
+                asb.X(si6Var, brb.I6, null);
+                int i4 = this.F;
+                if (i4 == 17) {
+                    i3 = 2131745745;
+                } else if (i4 == 16) {
+                    i3 = 2131745743;
+                } else if (i4 == 3) {
+                    i3 = 2131745742;
+                } else {
+                    i3 = 2131745744;
+                }
+                si6Var.setText(hm.E2(nd6.M0(i3, null), true, hm.L(1.0f), hm.L(1.0f)));
+                return;
+            }
+            return;
+        }
+        l7 l7Var = this.c;
+        l7Var.setText("");
+        this.M = bundle;
+        this.L = null;
+        this.F = bundle.getInt("nextType");
+        this.G = bundle.getInt("prevType", 0);
+        this.J = bundle.getString("ephone");
+        if (this.M.containsKey("beginning")) {
+            this.L = this.M.getString("beginning");
+        }
+        this.H = bundle.getString("phoneFormated");
+        this.I = bundle.getString("phoneHash");
+        this.K = this.M.getString("phone");
+        this.Q = bundle.getInt("timeout");
+        int i5 = this.G;
+        tg6 tg6Var = this.d;
+        if (i5 == 17) {
+            tg6Var.setVisibility(0);
+            tg6Var.setText(hm.E2(nd6.M0(2131753715, null), true, hm.L(-1.0f), hm.L(1.0f)));
+        } else if (i5 == 16) {
+            tg6Var.setVisibility(0);
+            tg6Var.setText(hm.E2(nd6.M0(2131753714, null), true, hm.L(-1.0f), hm.L(1.0f)));
+        } else if (i5 != 1 && i5 != 2 && i5 != 4 && i5 != 3 && i5 != 15) {
+            tg6Var.setVisibility(8);
+        } else {
+            tg6Var.setVisibility(0);
+            tg6Var.setText(hm.E2(nd6.M0(2131753716, null), true, hm.L(-1.0f), hm.L(1.0f)));
+        }
+        this.T = null;
+        this.U = null;
+        this.S = false;
+        this.N = false;
+        rj6 rj6Var = this.b0;
+        rj6Var.r0 = false;
+        si6Var.invalidate();
+        if (this.a == 16) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        String str = "+" + o98.f().e(o98.h(this.K, false));
+        String str2 = this.L;
+        TextView textView = this.r;
+        if (str2 == null) {
+            if (!z2) {
+                i2 = 2131745647;
+            } else {
+                i2 = 2131745655;
+            }
+            mk9.r(null, null, i2, new Object[]{str}, textView);
+        } else {
+            if (!z2) {
+                i = 2131745651;
+            } else {
+                i = 2131745659;
+            }
+            mk9.r(null, null, i, new Object[]{str, str2}, textView);
+        }
+        rj6Var.M1(l7Var);
+        l7Var.requestFocus();
+        t49 t49Var = this.h;
+        if (t49Var.getAnimatedDrawable() != null) {
+            t49Var.getAnimatedDrawable().I(0, false, false);
+        }
+        hm.d3(new z76(t49Var, (byte) 10), 500L);
+        p(false);
+        n(false);
+        this.R = System.currentTimeMillis();
+        int i6 = brb.y6;
+        asb.X(si6Var, i6, null);
+        int i7 = this.F;
+        if (i7 != 2 && i7 != 4 && i7 != 3) {
+            si6Var.setVisibility(8);
+        } else if (this.O != null) {
+        } else {
+            asb.X(si6Var, i6, null);
+            si6Var.setTag(2131296388, Integer.valueOf(i6));
+            Timer timer = new Timer();
+            this.O = timer;
+            timer.schedule(new by3(this, (byte) 1), 0L, 1000L);
+        }
+    }
+
+    public final void n(boolean z) {
+        float f;
+        this.y = z;
+        float f2 = 0.0f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.b.a(f);
+        float f3 = (f * 0.1f) + 0.9f;
+        float f4 = -5.0f;
+        ViewPropertyAnimator translationY = this.e.animate().scaleX(f3).scaleY(f3).alpha(f).translationY((1.0f - f) * hm.L(-5.0f));
+        r53 r53Var = r53.h;
+        um8.t(translationY, r53Var, 290L);
+        if (this.x && !this.y) {
+            f2 = 1.0f;
+        }
+        float f5 = (0.1f * f2) + 0.9f;
+        ViewPropertyAnimator alpha = this.f.animate().scaleX(f5).scaleY(f5).alpha(f2);
+        float f6 = 1.0f - f2;
+        if (this.y) {
+            f4 = 5.0f;
+        }
+        alpha.translationY(f6 * hm.L(f4)).setInterpolator(r53Var).setDuration(290L).start();
+    }
+
+    public final boolean o(String str) {
+        if (this.L != null) {
+            String lowerCase = s(str).toLowerCase();
+            String lowerCase2 = this.L.toLowerCase();
+            int min = Math.min(lowerCase.length(), lowerCase2.length());
+            if (min <= 0) {
+                return true;
+            }
+            return TextUtils.equals(lowerCase.substring(0, min), lowerCase2.substring(0, min));
+        }
+        return true;
+    }
+
+    public final void p(boolean z) {
+        boolean z2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        rh6 rh6Var = this.V;
+        hm.r(rh6Var);
+        ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
+        if (TextUtils.isEmpty(this.c.getText()) && clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (this.x != z2) {
+            this.x = z2;
+            float f7 = -5.0f;
+            TextView textView = this.s;
+            float f8 = 0.9f;
+            float f9 = 0.7f;
+            TextView textView2 = this.f;
+            float f10 = 0.0f;
+            float f11 = 1.0f;
+            if (z) {
+                ViewPropertyAnimator animate = textView.animate();
+                if (z2) {
+                    f4 = 1.0f;
+                } else {
+                    f4 = 0.0f;
+                }
+                ViewPropertyAnimator alpha = animate.alpha(f4);
+                if (z2) {
+                    f5 = 1.0f;
+                } else {
+                    f5 = 0.7f;
+                }
+                ViewPropertyAnimator scaleX = alpha.scaleX(f5);
+                if (z2) {
+                    f9 = 1.0f;
+                }
+                ViewPropertyAnimator scaleY = scaleX.scaleY(f9);
+                r53 r53Var = r53.h;
+                scaleY.setInterpolator(r53Var).setDuration(300L).start();
+                ViewPropertyAnimator animate2 = textView2.animate();
+                if (this.x && !this.y) {
+                    f6 = 1.0f;
+                } else {
+                    f6 = 0.9f;
+                }
+                ViewPropertyAnimator scaleX2 = animate2.scaleX(f6);
+                if (this.x && !this.y) {
+                    f8 = 1.0f;
+                }
+                ViewPropertyAnimator scaleY2 = scaleX2.scaleY(f8);
+                if (!this.x || this.y) {
+                    f11 = 0.0f;
+                }
+                ViewPropertyAnimator alpha2 = scaleY2.alpha(f11);
+                if (!this.x || this.y) {
+                    if (this.y) {
+                        f7 = 5.0f;
                     }
+                    f10 = hm.L(f7);
+                }
+                alpha2.translationY(f10).setInterpolator(r53Var).setDuration(300L).start();
+            } else {
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                textView.setAlpha(f);
+                if (z2) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.7f;
+                }
+                textView.setScaleX(f2);
+                if (z2) {
+                    f9 = 1.0f;
+                }
+                textView.setScaleY(f9);
+                if (this.x && !this.y) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.9f;
+                }
+                textView2.setScaleX(f3);
+                if (this.x && !this.y) {
+                    f8 = 1.0f;
+                }
+                textView2.setScaleY(f8);
+                if (!this.x || this.y) {
+                    f11 = 0.0f;
+                }
+                textView2.setAlpha(f11);
+                if (!this.x || this.y) {
+                    if (this.y) {
+                        f7 = 5.0f;
+                    }
+                    f10 = hm.L(f7);
+                }
+                textView2.setTranslationY(f10);
+            }
+        }
+        hm.d3(rh6Var, 5000L);
+    }
+
+    public final void q() {
+        si6 si6Var = this.w;
+        int i = brb.y6;
+        asb.X(si6Var, i, null);
+        this.w.setTag(2131296388, Integer.valueOf(i));
+        try {
+            synchronized (this.P) {
+                Timer timer = this.O;
+                if (timer != null) {
+                    timer.cancel();
+                    this.O = null;
                 }
             }
-            if (!yac.n()) {
-                i2--;
-            }
-            if (i2 > 0 && num != null) {
-                presentFragment(new qh6(num.intValue()));
-            } else if (!yac.n()) {
-                showDialog(new l46(7, this.currentAccount, null, getParentActivity(), this));
-            }
-        } else if (i == this.d) {
-            presentFragment(PasscodeActivity.m0());
-        } else if (i == this.e) {
-            presentFragment(new z61());
-        } else if (i == this.f) {
-            presentFragment(new v8(3));
-        } else if (i == this.h) {
-            showDialog(jj.R(this, null));
-        } else if (i == this.r && getParentActivity() != null) {
-            id idVar = new id(3, null, getParentActivity());
-            idVar.q(500L);
-            int i4 = this.currentAccount;
-            z56 z56Var = new z56(this, idVar, (byte) 25);
-            c[] cVarArr = c.T;
-            if (!uc7.s1(i4).l4.v0.f) {
-                z56Var.run();
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    public final void r(boolean z) {
+        boolean z2;
+        int i;
+        int i2;
+        l7 l7Var = this.c;
+        if (this.b0.getParentActivity() == null) {
+            return;
+        }
+        try {
+            l7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        if (this.a == 16) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        TextView textView = this.e;
+        if (z) {
+            if (!z2) {
+                i2 = 2131745652;
             } else {
-                hl.c3(new hl3(i4, z56Var, (byte) 11));
+                i2 = 2131745660;
             }
-        }
-    }
-
-    public final void Z(defpackage.id r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.th6.Z(id):void");
-    }
-
-    public final void a0() {
-        uc7.s1(this.currentAccount).J3(1);
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(aob.m6));
-        hashSet.add(Integer.valueOf(aob.z6));
-        hashSet.add(Integer.valueOf(aob.G6));
-        hashSet.add(Integer.valueOf(aob.B6));
-        hashSet.add(Integer.valueOf(aob.b7));
-        hashSet.add(Integer.valueOf(aob.L6));
-        hashSet.add(Integer.valueOf(aob.p7));
-        hashSet.add(Integer.valueOf(aob.d7));
-        hashSet.add(Integer.valueOf(aob.i6));
-        hashSet.add(Integer.valueOf(aob.t8));
-        hashSet.add(Integer.valueOf(aob.A8));
-        hashSet.add(Integer.valueOf(aob.v8));
-        hashSet.add(Integer.valueOf(aob.s8));
-        hashSet.add(Integer.valueOf(aob.d6));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231243);
-        this.simpleActionBar.setTitle(ob6.M0(2131748495, null));
-        wk5 wk5Var = this.parentLayout;
-        if (wk5Var != null && ((ActionBarLayout) wk5Var).T0) {
-            this.simpleActionBar.setOccupyStatusBar(false);
-        }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new zl5(this, (byte) 7));
-        this.a = new t20(this, context, (byte) 7);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        d79 d79Var = new d79(context, null);
-        this.b = d79Var;
-        d79Var.setVerticalScrollBarEnabled(false);
-        this.b.setLayoutManager(new x46(1, false));
-        frameLayout.addView(this.b, tre.e(-1, -1, 51));
-        this.b.setAdapter(this.a);
-        this.b.setOnItemClickListener(new sh6(this));
-        this.b.s1();
-        this.b.setSectionsDrawBackground(true);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final d79 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        return new ArrayList();
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onDialogDismiss(Dialog dialog) {
-        lq3.q(this.currentAccount).g();
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        this.w = 1;
-        if (yac.c() < 4) {
-            int i = this.w;
-            this.w = i + 1;
-            this.c = i;
+            textView.setText(nd6.M0(i2, null));
+        } else if (TextUtils.isEmpty(l7Var.getText())) {
+            textView.setText("");
         } else {
-            this.c = -1;
+            if (!z2) {
+                i = 2131745650;
+            } else {
+                i = 2131745658;
+            }
+            textView.setText(nd6.M0(i, null));
         }
-        if (xea.r.length() <= 0) {
-            int i2 = this.w;
-            this.w = i2 + 1;
-            this.d = i2;
-        } else {
-            this.d = -1;
+        if (!this.y && !this.E) {
+            hm.A3(this.a0, l7Var, null);
+            hm.A3(this.a0, textView, null);
         }
-        int i3 = this.w;
-        this.e = i3;
-        this.f = i3 + 1;
-        this.h = i3 + 2;
-        this.n = i3 + 3;
-        this.r = i3 + 4;
-        this.w = i3 + 6;
-        this.s = i3 + 5;
-        return true;
+        rh6 rh6Var = this.W;
+        hm.r(rh6Var);
+        n(true);
+        hm.d3(rh6Var, 10000L);
+        this.a0 = -this.a0;
     }
 
     @Override
-    public final void onResume() {
-        super.onResume();
-        t20 t20Var = this.a;
-        if (t20Var != null) {
-            t20Var.f();
-        }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void updateColors() {
+        int i = brb.G6;
+        rj6 rj6Var = this.b0;
+        this.n.setTextColor(rj6Var.getThemedColor(i));
+        this.r.setTextColor(rj6Var.getThemedColor(brb.D6));
+        int themedColor = rj6Var.getThemedColor(i);
+        l7 l7Var = this.c;
+        l7Var.setTextColor(themedColor);
+        l7Var.setCursorColor(rj6Var.getThemedColor(brb.l6));
+        l7Var.setHintTextColor(rj6Var.getThemedColor(brb.H6));
+        this.b.f();
     }
 }

@@ -1,17 +1,23 @@
 package defpackage;
-public final class ace implements zq7 {
-    public static final ace a = new Object();
+public enum ace {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(z2e.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
+        z2e z2eVar = z2e.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    ace(Class cls) {
+        this.a = cls;
     }
 }

@@ -1,36 +1,49 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class i93 implements DialogInterface.OnClickListener {
+import java.io.File;
+public final class i93 extends yib implements kt4 {
     public final byte a;
-    public final int b;
+    public byte b;
+    public Object c;
+    public Object d;
+    public final Object e;
 
-    public i93(int i, byte b) {
+    public i93(Object obj, fy2 fy2Var, byte b) {
+        super(2, fy2Var);
         this.a = b;
-        this.b = i;
+        this.e = obj;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        switch (b) {
             case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    xea.v(-1);
-                    return;
-                } else {
-                    xea.v(i2);
-                    return;
-                }
+                i93 i93Var = new i93((w93) obj2, fy2Var, (byte) 0);
+                i93Var.c = obj;
+                return i93Var;
             default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    xea.v(-1);
-                    return;
-                } else {
-                    xea.v(i3);
-                    return;
-                }
+                i93 i93Var2 = new i93((File) obj2, fy2Var, (byte) 1);
+                i93Var2.c = obj;
+                return i93Var2;
         }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        icc iccVar = icc.a;
+        switch (b) {
+            case 0:
+                return ((i93) create((qn4) obj, (fy2) obj2)).invokeSuspend(iccVar);
+            default:
+                return ((i93) create((gr8) obj, (fy2) obj2)).invokeSuspend(iccVar);
+        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

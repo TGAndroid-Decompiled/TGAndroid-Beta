@@ -1,17 +1,35 @@
 package defpackage;
-public final class jxe implements zq7 {
-    public static final jxe a = new Object();
+public final class jxe extends dae {
+    private static final jxe zzb;
+    private int zzd;
+    private int zzf;
+    private bbe zze = pie.e;
+    private String zzg = "";
 
     static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)));
+        jxe jxeVar = new jxe();
+        zzb = jxeVar;
+        dae.k(jxe.class, jxeVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new f8e(zzb);
+                }
+                return new jxe();
+            }
+            return new vie(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

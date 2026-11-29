@@ -1,51 +1,29 @@
 package defpackage;
-public final class id9 implements Runnable {
+public final class id9 {
+    public static final id9 c = new id9(0, false);
     public final byte a;
-    public final ld9 b;
+    public final boolean b;
 
-    public id9(ld9 ld9Var, byte b) {
-        this.a = b;
-        this.b = ld9Var;
+    public id9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ld9 ld9Var = this.b;
-        switch (b) {
-            case 0:
-                ed9 ed9Var = ld9Var.c;
-                if (!ed9Var.k.isEmpty()) {
-                    ed9Var.k.clear();
-                    ed9Var.p();
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && id9.class == obj.getClass()) {
+                id9 id9Var = (id9) obj;
+                if (this.a == id9Var.a && this.b == id9Var.b) {
+                    return true;
                 }
-                return;
-            case 1:
-                ed9 ed9Var2 = ld9Var.c;
-                if (!ed9Var2.l.isEmpty()) {
-                    ed9Var2.l.clear();
-                    ed9Var2.p();
-                    return;
-                }
-                return;
-            case 2:
-                ed9 ed9Var3 = ld9Var.c;
-                if (!ed9Var3.m.isEmpty()) {
-                    ed9Var3.m.clear();
-                    ed9Var3.p();
-                    return;
-                }
-                return;
-            case 3:
-                ld9Var.c.t(dd9.a);
-                return;
-            case 4:
-                ld9Var.c.t(dd9.b);
-                return;
-            default:
-                ld9Var.c.t(dd9.c);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

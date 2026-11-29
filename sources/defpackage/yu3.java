@@ -1,25 +1,24 @@
 package defpackage;
+public final class yu3 extends io {
+    public final byte e0;
+    public final gv3 f0;
 
-import org.webrtc.EglThread;
-public final class yu3 implements Runnable {
-    public final byte a;
-    public final EglThread b;
-
-    public yu3(EglThread eglThread, byte b) {
-        this.a = b;
-        this.b = eglThread;
+    public yu3(gv3 gv3Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = gv3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        EglThread eglThread = this.b;
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        gv3 gv3Var = this.f0;
         switch (b) {
             case 0:
-                EglThread.c(eglThread);
+                gv3Var.invalidate();
                 return;
             default:
-                EglThread.d(eglThread);
+                gv3Var.invalidate();
                 return;
         }
     }

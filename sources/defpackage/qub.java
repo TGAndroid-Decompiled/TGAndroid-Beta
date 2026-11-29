@@ -1,34 +1,48 @@
 package defpackage;
-public enum qub extends rwb {
-    public qub() {
-        super("ScriptDataEscapedDash", 22);
-    }
+public final class qub {
+    public static final pub Companion = new Object();
+    public final long a;
+    public final long b;
+    public final long c;
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.j()) {
-            bubVar.l(this);
-            bubVar.c = rwb.a;
-            return;
-        }
-        char d = ik1Var.d();
-        pub pubVar = rwb.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    bubVar.f(d);
-                    bubVar.c = pubVar;
-                    return;
-                }
-                bubVar.c = rwb.O;
+    public qub(int i, long j, long j2, long j3) {
+        if (1 == (i & 1)) {
+            this.a = j;
+            this.b = (i & 2) == 0 ? j * 1000 : j2;
+            if ((i & 4) == 0) {
+                this.c = j / 1000;
+                return;
+            } else {
+                this.c = j3;
                 return;
             }
-            bubVar.f(d);
-            bubVar.c = rwb.N;
-            return;
         }
-        bubVar.m(this);
-        bubVar.f((char) 65533);
-        bubVar.c = pubVar;
+        fze.a(i, 1, oub.a.d());
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof qub) && this.a == ((qub) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public qub(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

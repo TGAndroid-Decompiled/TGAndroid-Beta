@@ -1,61 +1,36 @@
 package defpackage;
-public final class lbb extends nbb {
-    public final byte g;
-    public final Object h;
 
-    public lbb(Object obj, byte b) {
-        this.g = b;
-        this.h = obj;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class lbb implements Runnable {
+    public final byte a;
+    public final pbb b;
+
+    public lbb(pbb pbbVar, byte b) {
+        this.a = b;
+        this.b = pbbVar;
     }
 
     @Override
-    public final void e() {
-        byte b = this.g;
-        Object obj = this.h;
+    public final void run() {
+        byte b = this.a;
+        pbb pbbVar = this.b;
         switch (b) {
             case 0:
-                iq8 iq8Var = (iq8) obj;
-                iq8Var.R = false;
-                iq8Var.invalidate();
+                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
+                getwebpagepreview.message = pbbVar.T1.d.getText().toString();
+                pbbVar.d2 = ConnectionsManager.getInstance(pbbVar.a).sendRequest(getwebpagepreview, new qs9(pbbVar, (byte) 13));
                 return;
             case 1:
-                o68 w = ((lcb) obj).w();
-                if (w != null) {
-                    w.c0(true);
-                    return;
-                }
+                pbbVar.d1();
                 return;
             default:
-                de0 de0Var = (de0) obj;
-                de0Var.post(new s8b(de0Var, (byte) 6));
-                return;
-        }
-    }
-
-    @Override
-    public final void f(boolean z) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                iq8 iq8Var = (iq8) obj;
-                iq8Var.R = true;
-                iq8Var.invalidate();
-                return;
-            case 1:
-                o68 w = ((lcb) obj).w();
-                if (w != null) {
-                    w.c0(false);
-                }
-                u58 u58Var = this.f;
-                if (u58Var != null) {
-                    u58Var.setTranslationX(0.0f);
-                    this.f.setTranslationY(0.0f);
+                iv3 iv3Var = pbbVar.T1;
+                if (pbbVar.isShowing()) {
+                    iv3Var.d.requestFocus();
+                    hm.E3(iv3Var.d);
                     return;
                 }
-                return;
-            default:
-                ((de0) obj).setVisibility(0);
                 return;
         }
     }

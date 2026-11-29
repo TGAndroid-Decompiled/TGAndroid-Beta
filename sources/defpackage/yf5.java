@@ -1,124 +1,164 @@
 package defpackage;
+public final class yf5 implements fw3 {
+    public final h2a a;
+    public final boolean b;
+    public final boolean c;
+    public long g;
+    public String i;
+    public y4c j;
+    public xf5 k;
+    public boolean l;
+    public boolean n;
+    public final boolean[] h = new boolean[3];
+    public final dm7 d = new dm7(7);
+    public final dm7 e = new dm7(8);
+    public final dm7 f = new dm7(6);
+    public long m = -9223372036854775807L;
+    public final n08 o = new n08();
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class yf5 {
-    public boolean a;
-    public float b;
-    public float c;
-    public int d;
-    public StaticLayout e;
-    public Bitmap f;
-    public int g;
-    public int h;
-    public int i;
-    public long j;
-    public float k;
-    public float l;
-    public final zf5 m;
-
-    public yf5(zf5 zf5Var) {
-        this.m = zf5Var;
+    public yf5(h2a h2aVar, boolean z, boolean z2) {
+        this.a = h2aVar;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a(int i, boolean z) {
-        float f;
-        ArrayList arrayList;
-        zf5 zf5Var = this.m;
-        ArrayList arrayList2 = zf5Var.g;
-        HashMap hashMap = zf5Var.c;
-        RectF rectF = zf5Var.d;
-        o3d o3dVar = Utilities.c;
-        this.j = Math.abs(o3dVar.nextLong() % 2250) + 2250;
-        this.k = (Math.abs(o3dVar.nextFloat()) * 0.45f) + 0.6f;
-        String str = ped.a[Math.abs(((int) o3dVar.nextLong()) % 49)];
-        if (str.length() > 7) {
-            this.k *= 0.6f;
-        } else if (str.length() > 5) {
-            this.k *= 0.75f;
+    public final void a(int r26, int r27, long r28, long r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf5.a(int, int, long, long):void");
+    }
+
+    @Override
+    public final void b(n08 n08Var) {
+        int i;
+        int i2;
+        this.j.getClass();
+        String str = ifc.a;
+        int i3 = n08Var.b;
+        int i4 = n08Var.c;
+        byte[] bArr = n08Var.a;
+        this.g += n08Var.a();
+        this.j.e(n08Var.a(), n08Var);
+        while (true) {
+            int b = bjd.b(bArr, i3, i4, this.h);
+            if (b == i4) {
+                c(i3, i4, bArr);
+                return;
+            }
+            int i5 = bArr[b + 3] & 31;
+            if (b > 0 && bArr[b - 1] == 0) {
+                b--;
+                i = 4;
+            } else {
+                i = 3;
+            }
+            int i6 = b;
+            int i7 = i;
+            int i8 = i6 - i3;
+            if (i8 > 0) {
+                c(i3, i6, bArr);
+            }
+            int i9 = i4 - i6;
+            long j = this.g - i9;
+            if (i8 < 0) {
+                i2 = -i8;
+            } else {
+                i2 = 0;
+            }
+            a(i9, i2, j, this.m);
+            i(j, i5, this.m);
+            i3 = i6 + i7;
         }
-        StaticLayout staticLayout = new StaticLayout(str, zf5Var.a, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.e = staticLayout;
-        if (staticLayout.getLineCount() <= 0) {
-            this.i = 0;
-            this.h = 0;
-            this.g = 0;
+    }
+
+    public final void c(int r17, int r18, byte[] r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf5.c(int, int, byte[]):void");
+    }
+
+    @Override
+    public final void d() {
+        this.g = 0L;
+        this.n = false;
+        this.m = -9223372036854775807L;
+        bjd.a(this.h);
+        this.d.c();
+        this.e.c();
+        this.f.c();
+        this.a.d.d(0);
+        xf5 xf5Var = this.k;
+        if (xf5Var != null) {
+            xf5Var.k = false;
+            xf5Var.o = false;
+            wf5 wf5Var = xf5Var.n;
+            wf5Var.b = false;
+            wf5Var.a = false;
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.j.getClass();
+        String str = ifc.a;
+        this.a.d.d(0);
+        a(0, 0, this.g, this.m);
+        i(this.g, 9, this.m);
+        a(0, 0, this.g, this.m);
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        boolean z;
+        this.m = j;
+        boolean z2 = this.n;
+        if ((i & 2) != 0) {
+            z = true;
         } else {
-            this.g = (int) this.e.getLineLeft(0);
-            this.h = (int) this.e.getLineWidth(0);
-            this.i = this.e.getHeight();
+            z = false;
         }
-        Bitmap bitmap = (Bitmap) hashMap.get(str);
-        this.f = bitmap;
-        if (bitmap == null) {
-            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(this.f);
-            canvas.translate(-this.g, 0.0f);
-            this.e.draw(canvas);
-            hashMap.put(str, this.f);
+        this.n = z2 | z;
+    }
+
+    @Override
+    public final void h(j94 j94Var, m9c m9cVar) {
+        m9cVar.a();
+        m9cVar.b();
+        this.i = m9cVar.e;
+        m9cVar.b();
+        y4c e0 = j94Var.e0(m9cVar.d, 2);
+        this.j = e0;
+        this.k = new xf5(e0, this.b, this.c);
+        this.a.b(j94Var, m9cVar);
+    }
+
+    public final void i(long j, int i, long j2) {
+        if (!this.l || this.k.c) {
+            this.d.d(i);
+            this.e.d(i);
         }
-        float f2 = this.h / 4.0f;
-        float f3 = rectF.left + f2;
-        float f4 = rectF.right - f2;
-        if (i % 2 == 0) {
-            f4 = rectF.centerX() - (this.h / 2.0f);
-        } else {
-            f3 = rectF.centerX() + (this.h / 2.0f);
-        }
-        float f5 = f4 - f3;
-        float abs = Math.abs(((int) o3dVar.nextLong()) % f5) + f3;
-        float abs2 = Math.abs(((int) o3dVar.nextLong()) % rectF.height()) + rectF.top;
-        int i2 = 0;
-        float f6 = 0.0f;
-        while (i2 < 10) {
-            o3d o3dVar2 = Utilities.c;
-            float abs3 = Math.abs(((int) o3dVar2.nextLong()) % f5) + f3;
-            float abs4 = Math.abs(((int) o3dVar2.nextLong()) % rectF.height()) + rectF.top;
-            float f7 = 2.1474836E9f;
-            int i3 = 0;
-            while (i3 < arrayList2.size()) {
-                yf5 yf5Var = (yf5) arrayList2.get(i3);
-                if (!yf5Var.a) {
-                    arrayList = arrayList2;
-                } else {
-                    arrayList = arrayList2;
-                    float min = Math.min(Math.abs(((((this.k / zf5Var.b) * yf5Var.h) * 1.1f) + yf5Var.b) - abs3), Math.abs(yf5Var.b - abs3));
-                    float f8 = yf5Var.c - abs4;
-                    float f9 = (f8 * f8) + (min * min);
-                    if (f9 < f7) {
-                        f7 = f9;
-                    }
+        this.f.d(i);
+        xf5 xf5Var = this.k;
+        boolean z = this.n;
+        xf5Var.i = i;
+        xf5Var.l = j2;
+        xf5Var.j = j;
+        xf5Var.s = z;
+        if (!xf5Var.b || i != 1) {
+            if (xf5Var.c) {
+                if (i != 5 && i != 1 && i != 2) {
+                    return;
                 }
-                i3++;
-                arrayList2 = arrayList;
+            } else {
+                return;
             }
-            ArrayList arrayList3 = arrayList2;
-            if (f7 > f6) {
-                abs2 = abs4;
-                f6 = f7;
-                abs = abs3;
-            }
-            i2++;
-            arrayList2 = arrayList3;
         }
-        this.b = abs;
-        this.c = abs2;
-        rectF.centerX();
-        rectF.centerY();
-        o3d o3dVar3 = Utilities.c;
-        this.d = (int) (((o3dVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
-        if (z) {
-            f = Math.abs((o3dVar3.nextFloat() % 1.0f) * 0.9f);
-        } else {
-            f = 0.0f;
-        }
-        this.l = f;
-        this.a = true;
+        wf5 wf5Var = xf5Var.m;
+        xf5Var.m = xf5Var.n;
+        xf5Var.n = wf5Var;
+        wf5Var.b = false;
+        wf5Var.a = false;
+        xf5Var.h = 0;
+        xf5Var.k = true;
+    }
+
+    @Override
+    public final void e() {
     }
 }

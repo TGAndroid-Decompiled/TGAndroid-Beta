@@ -1,32 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class xad implements SuccessContinuation, fme, OnFailureListener {
-    public static final xad a = new Object();
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+public abstract class xad {
+    public final byte a;
 
-    @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public xad(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = up9.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
-        }
-        return Tasks.forResult(bundle);
-    }
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(nmb nmbVar, boolean z);
+
+    public abstract void d(u9d u9dVar);
 }

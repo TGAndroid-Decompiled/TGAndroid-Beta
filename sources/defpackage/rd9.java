@@ -1,3 +1,133 @@
 package defpackage;
-public final class rd9 extends ao {
+
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class rd9 implements v53 {
+    public final ArrayList a;
+
+    public rd9(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new ArrayList();
+                return;
+            default:
+                this.a = new ArrayList();
+                return;
+        }
+    }
+
+    @Override
+    public final long a(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j < ((w53) arrayList.get(0)).b) {
+                return ((w53) arrayList.get(0)).b;
+            }
+            for (int i = 1; i < arrayList.size(); i++) {
+                long j2 = ((w53) arrayList.get(i)).b;
+                if (j < j2) {
+                    long j3 = ((w53) arrayList.get(i - 1)).d;
+                    if (j3 != -9223372036854775807L && j3 > j && j3 < j2) {
+                        return j3;
+                    }
+                    return j2;
+                }
+            }
+            long j4 = ((w53) nte.b(arrayList)).d;
+            if (j4 != -9223372036854775807L && j < j4) {
+                return j4;
+            }
+            return Long.MIN_VALUE;
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final boolean b(defpackage.w53 r10, long r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd9.b(w53, long):boolean");
+    }
+
+    @Override
+    public final kq5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            iq5 iq5Var = kq5.b;
+            return bc9.e;
+        }
+        w53 w53Var = (w53) this.a.get(f - 1);
+        long j2 = w53Var.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            iq5 iq5Var2 = kq5.b;
+            return bc9.e;
+        }
+        return w53Var.a;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty() || j < ((w53) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((w53) arrayList.get(i)).b;
+            int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+            if (i2 == 0) {
+                return j2;
+            }
+            if (i2 < 0) {
+                w53 w53Var = (w53) arrayList.get(i - 1);
+                long j3 = w53Var.d;
+                if (j3 != -9223372036854775807L && j3 <= j) {
+                    return j3;
+                }
+                return w53Var.b;
+            }
+        }
+        w53 w53Var2 = (w53) nte.b(arrayList);
+        long j4 = w53Var2.d;
+        if (j4 != -9223372036854775807L && j >= j4) {
+            return j4;
+        }
+        return w53Var2.b;
+    }
+
+    @Override
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.a;
+        long j2 = ((w53) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i < arrayList.size()) {
+                if (j < ((w53) arrayList.get(i)).b) {
+                    return i;
+                }
+                i++;
+            } else {
+                return arrayList.size();
+            }
+        }
+    }
+
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
+    }
 }

@@ -1,46 +1,484 @@
 package defpackage;
-public final class d4d extends e4d {
-    public final transient int r;
-    public final transient int s;
-    public final e4d w;
 
-    public d4d(e4d e4dVar, int i, int i2) {
-        super((byte) 0);
-        this.w = e4dVar;
-        this.r = i;
-        this.s = i2;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import org.telegram.utils.twidget.p;
+import org.telegram.utils.twidget.z;
+public final class d4d {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public byte H;
+    public int I;
+    public float J;
+    public float K;
+    public int L;
+    public long M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public int R;
+    public final c4d a;
+    public final float b;
+    public final Handler c = new Handler(Looper.getMainLooper());
+    public final Paint d;
+    public final Matrix e;
+    public final float[] f;
+    public final float[] g;
+    private final Path h;
+    public final RectF i;
+    public final float[] j;
+    public final b4d k;
+    public final b4d l;
+    public final p m;
+    public final b4d n;
+    public i4d o;
+    public y3d p;
+    public boolean q;
+    public boolean r;
+    public long s;
+    public long t;
+    public float u;
+    public float v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+
+    public d4d(c4d c4dVar, float f) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.e = new Matrix();
+        this.f = new float[9];
+        this.g = new float[7];
+        this.h = new Path();
+        this.i = new RectF();
+        this.j = new float[8];
+        this.k = new Runnable(this) {
+            public final d4d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                y3d y3dVar;
+                byte b = r2;
+                d4d d4dVar = this.b;
+                switch (b) {
+                    case 0:
+                        d4dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (d4dVar.w && d4dVar.x) {
+                            d4dVar.a(d4dVar.m.f(SystemClock.uptimeMillis()));
+                            d4dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (d4dVar.o != null && (y3dVar = d4dVar.p) != null) {
+                            i4d d = y3dVar.d();
+                            i4d i4dVar = d4dVar.o;
+                            if (d == i4dVar) {
+                                i4dVar.a.f();
+                                d4dVar.a.f();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.l = new Runnable(this) {
+            public final d4d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                y3d y3dVar;
+                byte b = r2;
+                d4d d4dVar = this.b;
+                switch (b) {
+                    case 0:
+                        d4dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (d4dVar.w && d4dVar.x) {
+                            d4dVar.a(d4dVar.m.f(SystemClock.uptimeMillis()));
+                            d4dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (d4dVar.o != null && (y3dVar = d4dVar.p) != null) {
+                            i4d d = y3dVar.d();
+                            i4d i4dVar = d4dVar.o;
+                            if (d == i4dVar) {
+                                i4dVar.a.f();
+                                d4dVar.a.f();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.m = new Object();
+        this.n = new Runnable(this) {
+            public final d4d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                y3d y3dVar;
+                byte b = r2;
+                d4d d4dVar = this.b;
+                switch (b) {
+                    case 0:
+                        d4dVar.l(false, false, false);
+                        return;
+                    case 1:
+                        if (d4dVar.w && d4dVar.x) {
+                            d4dVar.a(d4dVar.m.f(SystemClock.uptimeMillis()));
+                            d4dVar.p();
+                            return;
+                        }
+                        return;
+                    default:
+                        if (d4dVar.o != null && (y3dVar = d4dVar.p) != null) {
+                            i4d d = y3dVar.d();
+                            i4d i4dVar = d4dVar.o;
+                            if (d == i4dVar) {
+                                i4dVar.a.f();
+                                d4dVar.a.f();
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                }
+            }
+        };
+        this.L = -1;
+        this.a = c4dVar;
+        this.b = f;
+        paint.setTextSize(f * 14.0f);
+        paint.setColor(-8355712);
     }
 
-    @Override
-    public final Object get(int i) {
-        i3f.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static int k(MotionEvent motionEvent) {
+        int i;
+        int i2;
+        int i3;
+        int metaState = motionEvent.getMetaState();
+        int i4 = 0;
+        if ((metaState & 2) != 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        if ((metaState & 4096) != 0) {
+            i2 = 2;
+        } else {
+            i2 = 0;
+        }
+        int i5 = i | i2;
+        if ((65536 & metaState) != 0) {
+            i3 = 4;
+        } else {
+            i3 = 0;
+        }
+        int i6 = i5 | i3;
+        if ((metaState & 1) != 0) {
+            i4 = 8;
+        }
+        return i6 | i4;
     }
 
-    @Override
-    public final int i() {
-        return this.w.j() + this.r + this.s;
+    public final void a(int i) {
+        if (i != -1) {
+            this.L = i;
+            if ((i & 32) != 0 && !this.A) {
+                this.A = true;
+                y3d y3dVar = this.p;
+                float f = this.P;
+                float f2 = this.Q;
+                boolean z = this.E;
+                int i2 = this.I;
+                byte b = this.H;
+                z zVar = y3dVar.e;
+                if (zVar != null) {
+                    zVar.i(3, f, f2, 0, true, z, i2, b);
+                }
+            }
+            int i3 = i & 3;
+            c4d c4dVar = this.a;
+            if (i3 == 2) {
+                h();
+                if (((i >> 6) & 7) == 1 && !this.D) {
+                    this.D = true;
+                    c4dVar.d();
+                }
+            } else if (i3 == 1 && o() && !this.C) {
+                if (this.B) {
+                    c4dVar.b(true);
+                } else {
+                    i();
+                }
+            }
+        }
     }
 
-    @Override
-    public final int j() {
-        return this.w.j() + this.r;
+    public final void b(y3d y3dVar) {
+        if (this.p != y3dVar) {
+            r();
+            this.p = y3dVar;
+            if (y3dVar == null) {
+                return;
+            }
+            y3dVar.g = this;
+            y3dVar.l(this.q);
+        }
     }
 
-    @Override
-    public final Object[] k() {
-        return this.w.k();
+    public final boolean c(android.graphics.Canvas r26, int r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d4d.c(android.graphics.Canvas, int):boolean");
     }
 
-    @Override
-    public final int size() {
-        return this.s;
+    public final void d() {
+        if (!this.F) {
+            return;
+        }
+        this.F = false;
+        y3d y3dVar = this.p;
+        if (y3dVar != null && !this.r) {
+            float f = this.J;
+            float f2 = this.K;
+            z zVar = y3dVar.e;
+            if (zVar != null) {
+                long j = zVar.v;
+                if (!zVar.A && j != 0) {
+                    zVar.c.e(j, 1, f, f2, 0);
+                }
+            }
+        }
+        this.a.setCursor("auto");
     }
 
-    @Override
-    public final e4d subList(int i, int i2) {
-        i3f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void e() {
+        b4d b4dVar = this.k;
+        Handler handler = this.c;
+        handler.removeCallbacks(b4dVar);
+        handler.removeCallbacks(this.l);
+        this.w = false;
+        this.x = false;
+    }
+
+    public final void f() {
+        y3d y3dVar;
+        if (this.G) {
+            this.G = false;
+            this.A = true;
+        }
+        if (this.w && !this.A && (y3dVar = this.p) != null) {
+            this.A = true;
+            float f = this.P;
+            float f2 = this.Q;
+            boolean z = this.E;
+            int i = this.I;
+            byte b = this.H;
+            z zVar = y3dVar.e;
+            if (zVar != null) {
+                zVar.i(3, f, f2, 0, true, z, i, b);
+            }
+        }
+    }
+
+    public final void g() {
+        if (this.G) {
+            this.G = false;
+            y3d y3dVar = this.p;
+            if (y3dVar != null) {
+                float f = this.N;
+                float f2 = this.O;
+                boolean z = this.E;
+                int i = this.I;
+                byte b = this.H;
+                z zVar = y3dVar.e;
+                if (zVar != null) {
+                    zVar.i(0, f, f2, 0, true, z, i, b);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        if (!this.C) {
+            this.C = true;
+            if (this.B) {
+                this.a.b(false);
+            }
+        }
+    }
+
+    public final void i() {
+        if (!this.B && !this.C) {
+            this.B = true;
+            this.a.b(true);
+        }
+    }
+
+    public final float j(float f) {
+        int i;
+        if (nd6.a0 && (i = this.R) > 0) {
+            return (i / this.b) - f;
+        }
+        return f;
+    }
+
+    public final void l(boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        boolean z5;
+        if (this.w && !this.x) {
+            this.c.removeCallbacks(this.k);
+            this.x = true;
+            int b = this.m.b(this.M, j(this.N), this.O, z, z2, z3, this.E, this.H);
+            boolean z6 = false;
+            if ((b & 2048) != 0) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            if (z && !z4) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            this.y = z5;
+            if (z3 && !z4) {
+                z6 = true;
+            }
+            this.z = z6;
+            a(b);
+            if (this.P != this.N || this.Q != this.O) {
+                a(this.m.d(SystemClock.uptimeMillis(), j(this.P), this.Q));
+            }
+            if (!this.y && !this.z && !this.E) {
+                h();
+            } else {
+                i();
+                if ((this.y || this.E) && !this.C) {
+                    this.a.b(true);
+                }
+            }
+            p();
+        }
+    }
+
+    public final void m(MotionEvent motionEvent, boolean z) {
+        y3d y3dVar;
+        z zVar;
+        float f = this.b;
+        int actionMasked = motionEvent.getActionMasked();
+        if (z && actionMasked != 10 && (y3dVar = this.p) != null && !this.r && (zVar = y3dVar.e) != null && zVar.I) {
+            this.F = true;
+            this.J = motionEvent.getX() / f;
+            float y = motionEvent.getY() / f;
+            this.K = y;
+            y3d y3dVar2 = this.p;
+            float f2 = this.J;
+            int k = k(motionEvent);
+            z zVar2 = y3dVar2.e;
+            if (zVar2 != null) {
+                long j = zVar2.v;
+                if (!zVar2.A && j != 0) {
+                    zVar2.c.e(j, 0, f2, y, k);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        d();
+    }
+
+    public final boolean n(android.view.MotionEvent r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d4d.n(android.view.MotionEvent):boolean");
+    }
+
+    public final boolean o() {
+        int i = this.L;
+        int i2 = (i >> 2) & 7;
+        if ((i & 3) == 1) {
+            if (i2 == 4 || i2 == 5 || i2 == 3) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void p() {
+        Handler handler = this.c;
+        b4d b4dVar = this.l;
+        handler.removeCallbacks(b4dVar);
+        double c = this.m.c();
+        if (this.w && c >= 0.0d) {
+            handler.postDelayed(b4dVar, Math.max(0L, ((long) Math.ceil(c)) - SystemClock.uptimeMillis()));
+        }
+    }
+
+    public final void q(boolean z) {
+        if (this.q != z) {
+            this.q = z;
+            y3d y3dVar = this.p;
+            if (y3dVar != null && !this.r) {
+                y3dVar.l(z);
+            }
+        }
+    }
+
+    public final void r() {
+        if (this.p == null) {
+            return;
+        }
+        if (this.r) {
+            this.r = false;
+            this.p = null;
+            return;
+        }
+        f();
+        d();
+        this.p.l(false);
+        y3d y3dVar = this.p;
+        if (y3dVar.g == this) {
+            y3dVar.g = null;
+        }
+        this.p = null;
+        this.c.removeCallbacks(this.n);
+        this.o = null;
+        e();
+        this.m.e();
     }
 }

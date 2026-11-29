@@ -1,186 +1,400 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.os.SystemClock;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ld5 extends c79 {
-    public final Context c;
-    public final nd5 d;
+public final class ld5 {
+    public t49 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public kd5 g;
+    public TLRPC.GroupCallParticipant h;
+    public boolean k;
+    public final jd5 i = new Runnable(this) {
+        public final ld5 b;
 
-    public ld5(nd5 nd5Var, Context context) {
-        this.d = nd5Var;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(f89 f89Var) {
-        if (f89Var.f == 0) {
-            return true;
+        {
+            this.b = this;
         }
-        return false;
-    }
 
-    @Override
-    public final int b() {
-        return this.d.H;
-    }
-
-    @Override
-    public final int d(int i) {
-        nd5 nd5Var = this.d;
-        if ((i < nd5Var.F || i >= nd5Var.G) && i != nd5Var.K) {
-            if (i != nd5Var.E && i != nd5Var.I) {
-                if (i != nd5Var.y && i != nd5Var.L) {
-                    if (i == nd5Var.J) {
-                        return 5;
-                    }
-                    return 0;
-                }
-                return 1;
-            }
-            return 4;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(f89 f89Var, int i) {
-        int i2;
-        boolean z;
-        long j;
-        int i3;
-        int i4;
-        nd5 nd5Var = this.d;
-        boolean z2 = nd5Var.O;
-        int i5 = f89Var.f;
-        View view = f89Var.a;
-        boolean z3 = true;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 != 4) {
-                    if (i5 == 5) {
-                        kd5 kd5Var = (kd5) view;
-                        if (nd5Var.K <= 0) {
-                            z3 = false;
-                        }
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = nd5Var.r;
-                        kd5Var.b = z3;
-                        xt3 xt3Var = kd5Var.a;
-                        jd5 jd5Var = kd5Var.f;
-                        xt3Var.removeTextChangedListener(jd5Var);
-                        if (tL_messages_stickerSet == null) {
-                            xt3Var.setText("");
-                        } else {
-                            String str = tL_messages_stickerSet.set.short_name;
-                            xt3Var.setText(str);
-                            xt3Var.setSelection(str.length());
-                        }
-                        xt3Var.addTextChangedListener(jd5Var);
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            ld5 ld5Var = this.b;
+            switch (b) {
+                case 0:
+                    ld5Var.b.N(0, null);
+                    q49 q49Var = ld5Var.a;
+                    q49Var.N(0, null);
+                    t49 t49Var = ld5Var.c;
+                    if (t49Var != null) {
+                        t49Var.setAnimation(q49Var);
                         return;
                     }
                     return;
-                } else if (i == nd5Var.I) {
-                    ((mf5) view).setText(ob6.M0(2131754427, null));
+                case 1:
+                    q49 q49Var2 = ld5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    q49Var2.K(i2);
+                    q49Var2.N(i2 - 1, ld5Var.i);
+                    q49Var2.H(i);
+                    t49 t49Var2 = ld5Var.c;
+                    if (t49Var2 != null) {
+                        t49Var2.setAnimation(q49Var2);
+                        ld5Var.c.d();
+                        return;
+                    }
                     return;
-                } else {
-                    mf5 mf5Var = (mf5) view;
-                    if (z2) {
-                        i4 = 2131752095;
+                case 2:
+                    ld5Var.e = false;
+                    kd5 kd5Var = ld5Var.g;
+                    if (kd5Var != null) {
+                        kd5Var.a();
+                    }
+                    ld5Var.d = false;
+                    return;
+                default:
+                    ld5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final jd5 j = new Runnable(this) {
+        public final ld5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            ld5 ld5Var = this.b;
+            switch (b) {
+                case 0:
+                    ld5Var.b.N(0, null);
+                    q49 q49Var = ld5Var.a;
+                    q49Var.N(0, null);
+                    t49 t49Var = ld5Var.c;
+                    if (t49Var != null) {
+                        t49Var.setAnimation(q49Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    q49 q49Var2 = ld5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    q49Var2.K(i2);
+                    q49Var2.N(i2 - 1, ld5Var.i);
+                    q49Var2.H(i);
+                    t49 t49Var2 = ld5Var.c;
+                    if (t49Var2 != null) {
+                        t49Var2.setAnimation(q49Var2);
+                        ld5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    ld5Var.e = false;
+                    kd5 kd5Var = ld5Var.g;
+                    if (kd5Var != null) {
+                        kd5Var.a();
+                    }
+                    ld5Var.d = false;
+                    return;
+                default:
+                    ld5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final jd5 l = new Runnable(this) {
+        public final ld5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            ld5 ld5Var = this.b;
+            switch (b) {
+                case 0:
+                    ld5Var.b.N(0, null);
+                    q49 q49Var = ld5Var.a;
+                    q49Var.N(0, null);
+                    t49 t49Var = ld5Var.c;
+                    if (t49Var != null) {
+                        t49Var.setAnimation(q49Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    q49 q49Var2 = ld5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    q49Var2.K(i2);
+                    q49Var2.N(i2 - 1, ld5Var.i);
+                    q49Var2.H(i);
+                    t49 t49Var2 = ld5Var.c;
+                    if (t49Var2 != null) {
+                        t49Var2.setAnimation(q49Var2);
+                        ld5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    ld5Var.e = false;
+                    kd5 kd5Var = ld5Var.g;
+                    if (kd5Var != null) {
+                        kd5Var.a();
+                    }
+                    ld5Var.d = false;
+                    return;
+                default:
+                    ld5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final jd5 m = new Runnable(this) {
+        public final ld5 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            int i = 0;
+            ld5 ld5Var = this.b;
+            switch (b) {
+                case 0:
+                    ld5Var.b.N(0, null);
+                    q49 q49Var = ld5Var.a;
+                    q49Var.N(0, null);
+                    t49 t49Var = ld5Var.c;
+                    if (t49Var != null) {
+                        t49Var.setAnimation(q49Var);
+                        return;
+                    }
+                    return;
+                case 1:
+                    q49 q49Var2 = ld5Var.b;
+                    int nextInt = Utilities.b.nextInt(100);
+                    int i2 = 120;
+                    if (nextInt >= 32) {
+                        int i3 = 240;
+                        if (nextInt >= 64) {
+                            i2 = 420;
+                            if (nextInt >= 97) {
+                                i3 = 540;
+                                if (nextInt != 98) {
+                                    i2 = 720;
+                                }
+                            }
+                            i = i3;
+                        }
+                        i = i2;
+                        i2 = i3;
+                    }
+                    q49Var2.K(i2);
+                    q49Var2.N(i2 - 1, ld5Var.i);
+                    q49Var2.H(i);
+                    t49 t49Var2 = ld5Var.c;
+                    if (t49Var2 != null) {
+                        t49Var2.setAnimation(q49Var2);
+                        ld5Var.c.d();
+                        return;
+                    }
+                    return;
+                case 2:
+                    ld5Var.e = false;
+                    kd5 kd5Var = ld5Var.g;
+                    if (kd5Var != null) {
+                        kd5Var.a();
+                    }
+                    ld5Var.d = false;
+                    return;
+                default:
+                    ld5Var.c(true);
+                    return;
+            }
+        }
+    };
+    public final q49 a = new q49(2131624327, hm.L(24.0f), hm.L(24.0f), true, null);
+    public final q49 b = new q49(2131624045, hm.L(15.0f), hm.L(15.0f), true, null);
+
+    public final void a(double d) {
+        if (d > 1.5d) {
+            boolean z = this.d;
+            jd5 jd5Var = this.l;
+            if (z) {
+                hm.r(jd5Var);
+            }
+            if (!this.e) {
+                this.e = true;
+                kd5 kd5Var = this.g;
+                if (kd5Var != null) {
+                    kd5Var.a();
+                }
+            }
+            hm.d3(jd5Var, 500L);
+            this.d = true;
+        }
+    }
+
+    public final void b() {
+        this.g = null;
+        this.e = false;
+        hm.r(this.l);
+        hm.r(this.j);
+        hm.r(this.m);
+        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void c(boolean z) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        q49 q49Var;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        int i;
+        boolean K;
+        if (this.c != null && (groupCallParticipant = this.h) != null && (q49Var = this.a) != null) {
+            if (groupCallParticipant.muted_by_you && !groupCallParticipant.self) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
+            if (elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500) {
+                z3 = groupCallParticipant2.hasVoiceDelayed;
+            } else {
+                z3 = groupCallParticipant2.hasVoice;
+            }
+            if (!groupCallParticipant2.self ? !((!groupCallParticipant2.muted || (this.e && z3)) && !z2) : !(VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3))) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
+            if (((groupCallParticipant3.muted && !this.e) || z2) && !groupCallParticipant3.can_self_unmute && groupCallParticipant3.raise_hand_rating != 0) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            if (z5) {
+                long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                long j = this.h.lastRaiseHandDate;
+                long j2 = elapsedRealtime2 - j;
+                if (j != 0 && j2 <= 5000) {
+                    hm.d3(this.m, 5000 - j2);
+                }
+                K = q49Var.K(136);
+            } else {
+                this.c.setAnimation(q49Var);
+                q49Var.N(0, null);
+                if (z4) {
+                    if (this.f) {
+                        K = q49Var.K(36);
                     } else {
-                        i4 = 2131752080;
+                        i = 99;
                     }
-                    mf5Var.setText(ob6.M0(i4, null));
-                    return;
-                }
-            } else if (i == nd5Var.y) {
-                if (z2) {
-                    i3 = 2131752094;
                 } else {
-                    i3 = 2131752079;
+                    i = 69;
                 }
-                String M0 = ob6.M0(i3, null);
-                int indexOf = M0.indexOf("@stickers");
-                if (indexOf != -1) {
-                    try {
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-                        spannableStringBuilder.setSpan(new vi(this, (byte) 1), indexOf, indexOf + 9, 18);
-                        ((ilb) view).setText(spannableStringBuilder);
-                        return;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        ((ilb) view).setText(M0);
-                        return;
+                K = q49Var.K(i);
+            }
+            if (z) {
+                if (K) {
+                    if (z5) {
+                        q49Var.H(99);
+                        q49Var.K(136);
+                    } else if (z4 && this.f && !z5) {
+                        q49Var.H(0);
+                        q49Var.K(36);
+                    } else if (z4) {
+                        q49Var.H(69);
+                        q49Var.K(99);
+                    } else {
+                        q49Var.H(36);
+                        q49Var.K(69);
                     }
-                }
-                ((ilb) view).setText(M0);
-                return;
-            } else if (i == nd5Var.L) {
-                ((ilb) view).setText(ob6.M0(2131754422, null));
-                return;
-            } else {
-                return;
-            }
-        }
-        q3b q3bVar = (q3b) view;
-        if (i != nd5Var.K) {
-            i2 = ((e) nd5Var).currentAccount;
-            ArrayList t0 = ls6.d0(i2).t0(nd5Var.d0());
-            int i6 = i - nd5Var.F;
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
-            if (i6 != t0.size() - 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            q3bVar.d(tL_messages_stickerSet3, z, false);
-            q3bVar.setDeleteAction(null);
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = nd5Var.r;
-            if (tL_messages_stickerSet4 != null) {
-                j = tL_messages_stickerSet4.set.id;
-            } else if (nd5Var.c0(nd5Var.w) != null) {
-                j = nd5Var.c0(nd5Var.w).id;
-            } else {
-                j = 0;
-            }
-            if (tL_messages_stickerSet2.set.id != j) {
-                z3 = false;
-            }
-            q3bVar.b(z3, false);
-            return;
-        }
-        q3bVar.b(false, false);
-        q3bVar.d(nd5Var.r, false, false);
-        q3bVar.setDeleteAction(new sa5(this, (byte) 6));
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        View q3bVar;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 5) {
-                    q3bVar = new mf5(context);
-                    yob.h(aob.d6, null, q3bVar);
-                } else {
-                    nd5 nd5Var = this.d;
-                    kd5 kd5Var = new kd5(nd5Var, context);
-                    nd5Var.P = kd5Var;
-                    q3bVar = kd5Var;
+                    this.c.d();
+                    this.c.invalidate();
                 }
             } else {
-                q3bVar = new ilb(context);
+                q49Var.I(q49Var.f - 1, false, true);
+                this.c.invalidate();
             }
-        } else {
-            q3bVar = new q3b(context, 3);
-            yob.h(aob.d6, null, q3bVar);
+            this.c.setAnimation(q49Var);
+            this.f = z5;
+            if (this.k != z2) {
+                this.k = z2;
+                kd5 kd5Var = this.g;
+                if (kd5Var != null) {
+                    kd5Var.a();
+                }
+            }
         }
-        q3bVar.setLayoutParams(new r79(-1, -2));
-        return new f89(q3bVar);
     }
 }

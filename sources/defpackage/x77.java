@@ -1,42 +1,68 @@
 package defpackage;
 
-import org.telegram.messenger.voip.OpusDred;
-public final class x77 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final Runnable[] c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
+public final class x77 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    public x77(boolean[] zArr, Runnable[] runnableArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = runnableArr;
+    public x77(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable[] runnableArr = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 1:
-                OpusDred.f(zArr, runnableArr);
-                return;
-            default:
-                zArr[0] = true;
-                Runnable runnable2 = runnableArr[0];
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
+    public final CharSequence a(Context context, wqb wqbVar) {
+        int L;
+        int L2;
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && hm.p == this.d) {
+            if (this.b != brb.v0(i, wqbVar)) {
+                Drawable drawable = this.c;
+                int v0 = brb.v0(i, wqbVar);
+                this.b = v0;
+                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
+        } else if (context == null) {
+            return null;
+        } else {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+            this.d = hm.p;
+            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+            this.c = mutate;
+            int v02 = brb.v0(i, wqbVar);
+            this.b = v02;
+            mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+            int i2 = this.g;
+            if (i2 <= 0) {
+                L = this.c.getIntrinsicWidth();
+            } else {
+                L = hm.L(i2);
+            }
+            int i3 = this.h;
+            if (i3 <= 0) {
+                L2 = this.c.getIntrinsicHeight();
+            } else {
+                L2 = hm.L(i3);
+            }
+            int L3 = hm.L(this.i);
+            this.c.setBounds(0, L3, L, L2 + L3);
+            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+            spannableStringBuilder2.setSpan(new vg3(hm.L(2.0f)), 1, 2, 33);
+            this.a = spannableStringBuilder2;
+            return spannableStringBuilder2;
         }
     }
 }

@@ -1,29 +1,56 @@
 package defpackage;
-public final class yp5 implements Runnable {
-    public final byte a;
-    public final bq5 b;
 
-    public yp5(bq5 bq5Var, byte b) {
-        this.a = b;
-        this.b = bq5Var;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class yp5 implements v96 {
+    public static final yp5 b = new yp5(null);
+    public static final g46 c = new g46(yp5.class, (byte) 0);
+    public final Object a;
+
+    public yp5(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        bq5 bq5Var = this.b;
-        switch (b) {
-            case 0:
-                v01 v01Var = bq5Var.A;
-                if (v01Var != null) {
-                    bq5Var.a.g(v01Var);
-                    bq5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                bq5Var.a(null, true, null);
-                return;
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            Logger a = c.a();
+            Level level = Level.SEVERE;
+            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override
+    public final Object get() {
+        return this.a;
     }
 }

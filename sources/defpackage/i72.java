@@ -1,25 +1,33 @@
 package defpackage;
-public final class i72 implements Runnable {
-    public final byte a;
-    public final zt3 b;
 
-    public i72(zt3 zt3Var, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class i72 implements s52, fe {
+    public final byte a;
+    public final rfc b;
+
+    public i72(rfc rfcVar, byte b) {
         this.a = b;
-        this.b = zt3Var;
+        this.b = rfcVar;
     }
 
     @Override
-    public final void run() {
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new sj8(messageMedia));
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
         byte b = this.a;
-        zt3 zt3Var = this.b;
+        rfc rfcVar = this.b;
         switch (b) {
-            case 0:
-                yt3 yt3Var = zt3Var.d;
-                yt3Var.requestFocus();
-                hl.E3(yt3Var);
+            case 1:
+                if (rfcVar != null) {
+                    rfcVar.a(Boolean.FALSE);
+                    return;
+                }
                 return;
             default:
-                hl.t1(zt3Var.d);
+                rfcVar.a(ieVar.g(i, true, true));
                 return;
         }
     }

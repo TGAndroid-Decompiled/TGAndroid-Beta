@@ -1,45 +1,47 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class xgc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xgc extends c4 {
+    public static final Parcelable.Creator<xgc> CREATOR = new jz6((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    @Override
-    public final void onGlobalLayout() {
-        boolean z;
-        int i;
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                if (view.isShown() && view.getWindowVisibility() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (booleanValue != z) {
-                    if (z) {
-                        i = 16;
-                    } else {
-                        i = 32;
-                    }
-                    ihc.h(i, view);
-                    entry.setValue(Boolean.valueOf(z));
-                }
-            }
+    public xgc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof xgc)) {
+            return false;
+        }
+        xgc xgcVar = (xgc) obj;
+        if (this.a == xgcVar.a && pt5.a(this.b, xgcVar.b) && this.c == xgcVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ht2.j(this.a * 31, 31, this.b) + this.c;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.l(parcel, 2, this.b);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        m1f.s(parcel, r);
     }
 }

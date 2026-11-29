@@ -1,55 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class k77 implements Runnable {
-    public final byte a;
-    public final uc7 b;
-    public final ArrayList c;
+import android.view.View;
+public final class k77 implements i99 {
+    public final n77 a;
 
-    public k77(uc7 uc7Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = uc7Var;
-        this.c = arrayList;
+    public k77(n77 n77Var) {
+        this.a = n77Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        uc7 uc7Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new k77(uc7Var, arrayList, (byte) 2));
-                return;
-            case 1:
-                hl.c3(new k77(uc7Var, arrayList, (byte) 3));
-                return;
-            case 2:
-                uc7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 3:
-                uc7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 4:
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    uc7Var.getNotificationCenter().k(80, arrayList.get(i));
+    public final void d(int i, View view) {
+        n77 n77Var = this.a;
+        if (n77Var.a == 1 && n77Var.r.f.size() > 1) {
+            int e1 = ((s67) n77Var.r.f.get(i)).e1();
+            boolean z = n77Var.r.g.get(e1, false);
+            boolean z2 = !z;
+            if (n77Var.r.g.size() != 1 || !z) {
+                u67 u67Var = n77Var.r;
+                if (z) {
+                    u67Var.g.delete(e1);
+                } else {
+                    u67Var.g.put(e1, z2);
                 }
-                return;
-            case 5:
-                break;
-            case 6:
-                uc7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 7:
-                hl.c3(new k77(uc7Var, arrayList, (byte) 8));
-                return;
-            default:
-                uc7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            uc7Var.n4(uc7Var.j1(-((Long) arrayList.get(i2)).longValue()), 0L);
+                if (view instanceof bd2) {
+                    ((bd2) view).o3(z2, z2, true);
+                }
+                n77Var.l(true);
+            }
         }
     }
 }

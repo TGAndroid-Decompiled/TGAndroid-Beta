@@ -1,33 +1,39 @@
 package defpackage;
+public final class cd9 implements Runnable {
+    public final byte a;
+    public final dd9 b;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-public final class cd9 extends b8 {
-    public final int W;
-    public long a0;
-    public ad9 b0;
-
-    public cd9(int i, vnb vnbVar, Context context) {
-        super(0, vnbVar, context, false, false);
-        this.W = i;
-        setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-        int i2 = aob.E8;
-        int i3 = aob.F8;
-        c(i2, i3);
-        g(aob.v0(i3, vnbVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(hl.L(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new xc(this, (byte) 16));
+    public cd9(dd9 dd9Var, byte b) {
+        this.a = b;
+        this.b = dd9Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = hl.L(250.0f);
+    public final void run() {
+        byte b = this.a;
+        dd9 dd9Var = this.b;
+        switch (b) {
+            case 0:
+                fd9 fd9Var = dd9Var.b.d;
+                if (fd9Var != null) {
+                    fd9Var.postRunnable(fd9Var.x);
+                    return;
+                }
+                return;
+            case 1:
+                fd9 fd9Var2 = dd9Var.b.d;
+                if (fd9Var2 != null) {
+                    fd9Var2.postRunnable(fd9Var2.x);
+                    return;
+                }
+                return;
+            default:
+                hd9 hd9Var = dd9Var.b;
+                fd9 fd9Var3 = hd9Var.d;
+                fd9Var3.getClass();
+                fd9Var3.postRunnable(new ed9(fd9Var3, (byte) 1));
+                hd9Var.d = null;
+                return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

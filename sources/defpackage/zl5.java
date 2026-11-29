@@ -1,15 +1,25 @@
 package defpackage;
-public final class zl5 extends d6 {
-    public final byte a;
-    public final Object b;
 
-    public zl5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+public final class zl5 implements am5 {
+    public IBinder a;
+
+    public final void a(int i, Bundle bundle) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            ase.a(obtain, bundle);
+            this.a.transact(3001, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void b(int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl5.b(int):void");
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

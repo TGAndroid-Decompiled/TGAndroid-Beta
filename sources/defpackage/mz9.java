@@ -1,16 +1,30 @@
 package defpackage;
-public final class mz9 extends nz9 {
-    public final long d;
-    public final long e;
 
-    public mz9(n29 n29Var, long j, long j2, long j3, long j4) {
-        super(n29Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+import androidx.appcompat.widget.SearchView;
+public final class mz9 implements Runnable {
+    public final byte a;
+    public final SearchView b;
+
+    public mz9(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
     }
 
     @Override
-    public final nz9 a() {
-        return new mz9(this.a, this.b, 0L, this.d, this.e);
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                return;
+            default:
+                c63 c63Var = searchView.i0;
+                if (c63Var instanceof gib) {
+                    c63Var.b(null);
+                    return;
+                }
+                return;
+        }
     }
 }

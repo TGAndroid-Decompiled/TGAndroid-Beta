@@ -1,27 +1,35 @@
 package defpackage;
+public final class xdf extends umf {
+    private static final xdf zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class xdf extends c4 {
-    public static final Parcelable.Creator<xdf> CREATOR = new t4f((byte) 18);
-    public final int a;
-    public final ArrayList b;
-    public final qqe c;
-
-    public xdf(int i, ArrayList arrayList, qqe qqeVar) {
-        this.a = i;
-        this.b = arrayList;
-        this.c = qqeVar;
+    static {
+        xdf xdfVar = new xdf();
+        zzb = xdfVar;
+        umf.e(xdf.class, xdfVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        bye.p(parcel, 2, this.b);
-        bye.k(parcel, 3, this.c, i);
-        bye.s(parcel, r);
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new tmf(zzb);
+                }
+                return new xdf();
+            }
+            return new rof(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+        }
+        return (byte) 1;
     }
 }

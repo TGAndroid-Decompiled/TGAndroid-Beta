@@ -1,29 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
+import org.telegram.ui.Dictation.DictationAsr;
 public final class on1 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final boolean[] b;
 
-    public on1(g92 g92Var, TLRPC.TL_error tL_error, TLObject tLObject) {
-        this.a = (byte) 17;
-        this.b = g92Var;
-        this.c = tL_error;
-        this.d = tLObject;
+    public on1(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.on1.run():void");
-    }
-
-    public on1(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                return;
+            case 1:
+                un3[] un3VarArr = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 2:
+                un3[] un3VarArr2 = DictationAsr.a;
+                zArr[0] = true;
+                return;
+            case 3:
+                zArr[0] = true;
+                return;
+            case 4:
+                zArr[0] = true;
+                return;
+            case 5:
+                zArr[0] = true;
+                return;
+            case 6:
+                zArr[0] = true;
+                return;
+            case 7:
+                if (!zArr[0]) {
+                    SharedPreferences f1 = ye7.f1();
+                    f1.edit().putInt("showchattagsinfo", f1.getInt("showchattagsinfo", 3) - 1).apply();
+                    zArr[0] = true;
+                    return;
+                }
+                return;
+            default:
+                zArr[0] = true;
+                return;
+        }
     }
 }

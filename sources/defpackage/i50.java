@@ -1,10 +1,23 @@
 package defpackage;
-public final class i50 implements zq7 {
-    public static final i50 a = new Object();
-    public static final sa4 b = sa4.c("logRequest");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ((ar7) obj2).a(b, ((y70) ((bh0) obj)).a);
+import android.media.AudioTrack;
+import android.media.AudioTrack$StreamEventCallback;
+public final class i50 extends AudioTrack$StreamEventCallback {
+    public final j50 a;
+
+    public i50(j50 j50Var) {
+        this.a = j50Var;
+    }
+
+    public final void onDataRequest(AudioTrack audioTrack, int i) {
+        this.a.c.i.e(-1, new w00((byte) 4));
+    }
+
+    public final void onPresentationEnded(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new w00((byte) 5));
+    }
+
+    public final void onTearDown(AudioTrack audioTrack) {
+        this.a.c.i.e(-1, new w00((byte) 4));
     }
 }

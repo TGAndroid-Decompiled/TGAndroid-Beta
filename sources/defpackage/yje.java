@@ -1,50 +1,17 @@
 package defpackage;
+public final class yje implements et7 {
+    public static final yje a = new Object();
 
-import java.util.Arrays;
-public final class yje extends jke {
-    public final String a;
-
-    public yje(String str) {
-        this.a = str;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)));
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        jke jkeVar = (jke) obj;
-        int zza = jkeVar.zza();
-        int c = jke.c((byte) 96);
-        if (c != zza) {
-            return c - jkeVar.zza();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        String str = ((yje) jkeVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() != length) {
-            return str2.length() - str.length();
-        }
-        return str2.compareTo(str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yje.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((yje) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(jke.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return c00.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override
-    public final int zza() {
-        return jke.c((byte) 96);
+        throw new ClassCastException();
     }
 }

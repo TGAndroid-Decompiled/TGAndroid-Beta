@@ -1,17 +1,16 @@
 package defpackage;
-public final class ipd implements zq7 {
-    public static final ipd a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ipd implements b1e, IInterface {
+    public final IBinder a;
+
+    public ipd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

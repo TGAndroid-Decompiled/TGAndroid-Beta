@@ -1,61 +1,86 @@
 package defpackage;
 
-import android.content.LocusId;
-import android.os.Build;
 import android.text.TextUtils;
-public final class yd6 {
-    public final String a;
-    public final LocusId b;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class yd6 implements pfc, fe {
+    public final byte a;
+    public final se6 b;
 
-    public yd6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = sr.c(str);
-                return;
-            } else {
-                this.b = null;
-                return;
-            }
-        }
-        lq5.j("id cannot be empty");
-        throw null;
+    public yd6(se6 se6Var, byte b) {
+        this.a = b;
+        this.b = se6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || yd6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((yd6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
+    @Override
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        se6 se6Var = this.b;
+        ebc ebcVar = (ebc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        int i = ebcVar.d;
+        if (i != 1 && ebcVar.c != se6Var.f) {
+            if (i == 2) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(se6Var.getParentActivity());
+                alertDialog$Builder.a.S = nd6.M0(2131752643, null);
+                alertDialog$Builder.a.U = nd6.M0(2131752644, null);
+                alertDialog$Builder.j(nd6.M0(2131746016, null), new yd6(se6Var, (byte) 3));
+                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                se6Var.showDialog(alertDialog$Builder.a);
             }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
+        } else if (se6Var.x != null && ebcVar.c != se6Var.f) {
+            se6Var.x = null;
+            se6Var.a.g3.O(true);
         } else {
-            hashCode = str.hashCode();
+            te6 te6Var = new te6(8);
+            TLRPC.GeoPoint geoPoint = se6Var.x;
+            if (geoPoint != null) {
+                TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
+                tL_channelLocation.address = se6Var.y;
+                TLRPC.GeoPoint geoPoint2 = se6Var.x;
+                tL_channelLocation.geo_point = geoPoint2;
+                te6Var.I0 = tL_channelLocation;
+                geoPoint = geoPoint2;
+            }
+            te6Var.M0 = new z44(se6Var, te6Var, (byte) 21);
+            if (geoPoint == null && !TextUtils.isEmpty(se6Var.y)) {
+                ie ieVar = new ie(3, null, se6Var.getParentActivity());
+                ieVar.j0 = false;
+                ieVar.q(200L);
+                Utilities.g.c(new wd6(se6Var, te6Var, ieVar));
+                return;
+            }
+            se6Var.presentFragment(te6Var);
         }
-        return 31 + hashCode;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
+    @Override
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        se6 se6Var = this.b;
+        switch (b) {
+            case 1:
+                se6Var.b0();
+                return;
+            case 2:
+                se6Var.finishFragment();
+                return;
+            default:
+                se6Var.b.b(true);
+                TLRPC.UserFull Z1 = se6Var.getMessagesController().Z1(se6Var.getUserConfig().e());
+                TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+                if (Z1 != null) {
+                    Z1.business_location = null;
+                    Z1.flags2 &= -3;
+                }
+                se6Var.getConnectionsManager().sendRequest(updatebusinesslocation, new fe6(se6Var, (byte) 1));
+                return;
+        }
     }
 }

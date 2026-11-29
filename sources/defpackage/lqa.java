@@ -1,31 +1,97 @@
 package defpackage;
-public abstract class lqa {
-    public static final int a = 0;
 
-    static {
-        Object ge9Var;
-        Object ge9Var2;
-        Exception exc = new Exception();
-        String simpleName = s3d.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            ge9Var = qf0.class.getCanonicalName();
-        } catch (Throwable th) {
-            ge9Var = new ge9(th);
+import java.util.Map;
+public final class lqa implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final kqa c;
+
+    public lqa(kqa kqaVar, Comparable comparable, Object obj) {
+        this.c = kqaVar;
+        this.a = comparable;
+        this.b = obj;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((lqa) obj).a);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
+            }
+            return false;
         }
-        if (he9.a(ge9Var) != null) {
-            ge9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
+        return true;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
         }
-        String str = (String) ge9Var;
-        try {
-            ge9Var2 = lqa.class.getCanonicalName();
-        } catch (Throwable th2) {
-            ge9Var2 = new ge9(th2);
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
         }
-        if (he9.a(ge9Var2) != null) {
-            ge9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
-        String str2 = (String) ge9Var2;
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

@@ -1,76 +1,82 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class vda extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final kea c;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+public final class vda extends AbstractSet {
+    public final wq5 a;
+    public final wq5 b;
 
-    public vda(kea keaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = keaVar;
-        this.b = z;
+    public vda(wq5 wq5Var, wq5 wq5Var2) {
+        this.a = wq5Var;
+        this.b = wq5Var2;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        kea keaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = keaVar.O1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                if (animator.equals(keaVar.y1)) {
-                    keaVar.y1 = null;
-                    return;
-                }
-                return;
-        }
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        kea keaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = keaVar.O1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        keaVar.N1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = keaVar.q1;
-                if (animator.equals(keaVar.y1)) {
-                    if (!z) {
-                        keaVar.m1.setVisibility(4);
-                        FrameLayout frameLayout2 = keaVar.X1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        keaVar.p1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    keaVar.y1 = null;
-                    return;
-                }
-                return;
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.a.contains(obj) && this.b.contains(obj)) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new iw5(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.contains(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 }

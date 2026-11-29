@@ -1,8 +1,13 @@
 package defpackage;
-public final class ha3 {
-    public final ja3 a;
 
-    public ha3(ja3 ja3Var, s00 s00Var) {
-        this.a = ja3Var;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class ha3 extends FrameLayout {
+    public TextView a;
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

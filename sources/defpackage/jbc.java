@@ -1,9 +1,15 @@
 package defpackage;
-public final class jbc {
-    public final long a;
-    public final long b = System.currentTimeMillis();
 
-    public jbc(long j) {
-        this.a = j;
+import android.text.TextPaint;
+public final class jbc extends ibc {
+    public jbc(String str) {
+        super(str.replace((char) 8238, ' '), (spb) null);
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setTypeface(hm.o());
+        textPaint.setUnderlineText(false);
     }
 }

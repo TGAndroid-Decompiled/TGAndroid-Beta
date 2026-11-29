@@ -1,181 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
-public final class z38 extends FrameLayout implements snb {
-    public final TextView a;
-    public pkb b;
-    public final ul c;
-    public final a48 d;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
+public final class z38 extends df0 implements qr3 {
+    public RectF H;
+    public RadialProgress2 I;
+    public TLRPC.TL_wallPaper J;
+    public int K;
+    public LinearGradient L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public Paint R;
+    public lj7 S;
+    public int T;
+    public ptb U;
+    public int V;
 
-    public z38(a48 a48Var, Context context) {
-        super(context);
-        int i;
-        int i2;
-        this.d = a48Var;
-        int i3 = aob.d6;
-        h48 h48Var = a48Var.q0;
-        yob.h(i3, h48Var.getResourceProvider(), this);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextSize(1, 16.0f);
-        yob.X(textView, aob.G6, h48Var.getResourceProvider());
-        boolean z = a48Var.n0;
-        boolean z2 = h48Var.a;
-        if (z) {
-            if (z2) {
-                i2 = 2131752278;
+    @Override
+    public final void A(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            if (z) {
+                this.I.setIcon(4, false, true);
             } else {
-                i2 = 2131743385;
+                v(tL_wallPaper2, true, z);
             }
-            textView.setText(ob6.M0(i2, null));
-        } else {
-            if (z2) {
-                i = 2131752291;
-            } else {
-                i = 2131743388;
-            }
-            textView.setText(ob6.M0(i, null));
         }
-        addView(textView, tre.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
-        this.c = new ul(hl.L(24.0f), 13, this, false);
-    }
-
-    public final int a() {
-        int i;
-        lc7 lc7Var;
-        kc7 d;
-        int i2;
-        vnb vnbVar;
-        vnb vnbVar2;
-        vnb vnbVar3;
-        vnb vnbVar4;
-        a48 a48Var = this.d;
-        h48 h48Var = a48Var.q0;
-        int i3 = a48Var.h;
-        if (i3 < 0) {
-            int i4 = aob.s8;
-            if (hl.B(h48Var.getThemedColor(i4)) > 0.8f) {
-                int i5 = aob.n6;
-                vnbVar4 = ((e) h48Var).resourceProvider;
-                return aob.v0(i5, vnbVar4);
-            } else if (hl.B(h48Var.getThemedColor(i4)) < 0.2f) {
-                int i6 = aob.A8;
-                vnbVar3 = ((e) h48Var).resourceProvider;
-                return aob.p1(0.5f, aob.v0(i6, vnbVar3));
-            } else {
-                int i7 = aob.d6;
-                vnbVar = ((e) h48Var).resourceProvider;
-                int v0 = aob.v0(i7, vnbVar);
-                vnbVar2 = ((e) h48Var).resourceProvider;
-                return aob.v(v0, aob.p1(0.7f, h48.z0(aob.v0(i4, vnbVar2))));
-            }
-        } else if (i3 < 7) {
-            return h48Var.getThemedColor(aob.r8[i3]);
-        } else {
-            if (a48Var.n0) {
-                i2 = ((e) h48Var).currentAccount;
-                lc7Var = uc7.s1(i2).F3;
-            } else {
-                i = ((e) h48Var).currentAccount;
-                lc7Var = uc7.s1(i).G3;
-            }
-            if (lc7Var != null && (d = lc7Var.d(a48Var.h)) != null) {
-                return d.f();
-            }
-            return h48Var.getThemedColor(aob.r8[0]);
-        }
-    }
-
-    public final void b(boolean z) {
-        int i;
-        a48 a48Var = this.d;
-        long j = a48Var.n;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        ul ulVar = this.c;
-        if (i2 != 0) {
-            ulVar.j(j, z);
-            this.b = null;
-            return;
-        }
-        ulVar.g(null, z);
-        if (this.b == null) {
-            if (a48Var.q0.a) {
-                i = 2131752277;
-            } else {
-                i = 2131743384;
-            }
-            this.b = new pkb(ob6.M0(i, null), 16.0f, null);
-        }
-    }
-
-    public final void c() {
-        int width;
-        int width2;
-        boolean z = ob6.a0;
-        ul ulVar = this.c;
-        if (z) {
-            width = hl.L(21.0f);
-        } else {
-            width = (getWidth() - ulVar.s) - hl.L(21.0f);
-        }
-        int height = getHeight();
-        int i = ulVar.s;
-        int i2 = ulVar.s;
-        int i3 = (height - i) / 2;
-        if (ob6.a0) {
-            width2 = hl.L(21.0f) + i2;
-        } else {
-            width2 = getWidth() - hl.L(21.0f);
-        }
-        ulVar.setBounds(width, i3, width2, (getHeight() + i2) / 2);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        c();
-        Integer valueOf = Integer.valueOf(a());
-        ul ulVar = this.c;
-        ulVar.k(valueOf);
-        pkb pkbVar = this.b;
-        if (pkbVar != null) {
-            pkbVar.c((getMeasuredWidth() - this.b.j()) - hl.L(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.q0.getThemedColor(aob.q6), canvas);
-        } else {
-            ulVar.draw(canvas);
+    public final void N(String str) {
+        this.I.o(true, 1.0f);
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            v(tL_wallPaper2, false, true);
+        }
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.T;
+    }
+
+    @Override
+    public final void h(long j, long j2) {
+        RadialProgress2 radialProgress2 = this.I;
+        radialProgress2.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if (((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) && radialProgress2.i.q != 10) {
+            v(tL_wallPaper2, false, true);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.c.a();
+        w(false);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
+    public final void onDraw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z38.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(50.0f), 1073741824));
+        setMeasuredDimension(hm.L(100.0f), hm.L(100.0f));
+    }
+
+    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
+        z38 z38Var;
+        this.J = tL_wallPaper;
+        if (tL_wallPaper != null) {
+            z38Var = this;
+            z38Var.i(1, 0L, ep5.c(ad4.w(tL_wallPaper.document.thumbs, hm.L(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
+        } else {
+            z38Var = this;
+            z38Var.setImageDrawable(null);
+        }
+        z38Var.w(false);
+    }
+
+    public final void v(Object obj, boolean z, boolean z2) {
+        File J;
+        String str;
+        int i = this.K;
+        RadialProgress2 radialProgress2 = this.I;
+        if (!(obj instanceof TLRPC.TL_wallPaper)) {
+            if (obj instanceof pq6) {
+                pq6 pq6Var = (pq6) obj;
+                TLRPC.Photo photo = pq6Var.K;
+                if (photo != null) {
+                    TLRPC.PhotoSize w = ad4.w(photo.sizes, this.V, true, null, false);
+                    ad4.G(i);
+                    J = ad4.J(w, null, true, true);
+                    str = ad4.r(null, w);
+                } else {
+                    J = dp5.w(pq6Var.C);
+                    str = J.getName();
+                }
+                if (TextUtils.isEmpty(str)) {
+                    return;
+                }
+            } else {
+                radialProgress2.setIcon(6, z, z2);
+                return;
+            }
+        } else {
+            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
+            String r = ad4.r(null, tL_wallPaper.document);
+            if (TextUtils.isEmpty(r)) {
+                return;
+            }
+            ad4.G(i);
+            J = ad4.J(tL_wallPaper.document, null, true, true);
+            str = r;
+        }
+        if (J.exists()) {
+            sr3.q(i).v(this);
+            radialProgress2.o(z2, 1.0f);
+            radialProgress2.setIcon(6, z, z2);
+            return;
+        }
+        sr3.q(i).a(str, null, this);
+        ad4.G(i).S(str);
+        Float s = dp5.z().s(str);
+        if (s != null) {
+            radialProgress2.o(z2, s.floatValue());
+        } else {
+            radialProgress2.o(z2, 0.0f);
+        }
+        radialProgress2.setIcon(10, z, z2);
+    }
+
+    public final void w(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if ((tL_wallPaper2 == null && tL_wallPaper == null) || (tL_wallPaper != null && tL_wallPaper2 != null && tL_wallPaper2.id == tL_wallPaper.id)) {
+            v(tL_wallPaper, false, z);
+        } else {
+            this.I.setIcon(4, false, z);
+        }
+        super.invalidate();
     }
 
     @Override
-    public final void updateColors() {
-        h48 h48Var = this.d.q0;
-        setBackgroundColor(h48Var.getThemedColor(aob.d6));
-        this.a.setTextColor(h48Var.getThemedColor(aob.G6));
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void l(long j, long j2) {
     }
 }

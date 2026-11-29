@@ -1,9 +1,11 @@
 package defpackage;
-public final class u95 extends f89 {
-    public final v95 v;
 
-    public u95(v95 v95Var) {
-        super(v95Var);
-        this.v = v95Var;
+import org.telegram.ui.LaunchActivity;
+public final class u95 extends mq8 {
+    public final db5 F;
+
+    public u95(db5 db5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.F = db5Var;
     }
 }

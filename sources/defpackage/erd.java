@@ -1,59 +1,45 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class erd implements prd {
-    public static final j26 b = new j26(erd.class, (byte) 3);
-    public final Object a;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class erd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    public erd(Object obj) {
-        this.a = obj;
-    }
-
-    @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", qd4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if ((0 - 0) + length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw vsd.a();
             }
+            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+        } catch (vsd e) {
+            throw new IllegalArgumentException(e);
         }
-        p3d.h("Executor was null.");
     }
 
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public static vqd a(Object obj, Object obj2) {
+        vqd vqdVar = (vqd) ((ihd) obj);
+        tqd tqdVar = (tqd) vqdVar.a(5);
+        tqdVar.a(vqdVar);
+        ihd ihdVar = (ihd) obj2;
+        if (tqdVar.a.getClass().isInstance(ihdVar)) {
+            tqdVar.a((vqd) ihdVar);
+            return tqdVar.c();
+        }
+        no5.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

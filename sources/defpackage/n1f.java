@@ -1,17 +1,15 @@
 package defpackage;
-public final class n1f implements zq7 {
-    public static final n1f a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class n1f {
+    public static jv9 a(byte[] bArr, Parcelable.Creator creator) {
+        hze.h(creator);
+        Parcel obtain = Parcel.obtain();
+        obtain.unmarshall(bArr, 0, bArr.length);
+        obtain.setDataPosition(0);
+        jv9 jv9Var = (jv9) creator.createFromParcel(obtain);
+        obtain.recycle();
+        return jv9Var;
     }
 }

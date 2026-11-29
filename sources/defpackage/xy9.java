@@ -1,249 +1,224 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-public final class xy9 {
-    public static Paint N;
-    public static Paint O;
-    public long A;
-    public mm B;
-    public Paint C;
-    public float D;
-    public int E;
-    public int F;
-    public float[] G;
-    public float[] H;
-    public float[] I;
-    public boolean J;
-    public float K;
-    public float L;
-    public wy9 M;
-    public int a;
-    public int b;
-    public float c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public wb2 k;
-    public byte[] l;
-    public r47 m;
-    public wb2 n;
-    public boolean o;
-    public int p;
-    public int q;
-    public int r;
-    public float s;
-    public float t;
-    public boolean u;
-    public mm v;
-    public float w;
-    public Path x;
-    public Path y;
-    public boolean z;
+import android.location.Location;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SecretMediaViewer;
+import org.telegram.ui.SessionsActivity;
+public final class xy9 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public final void a(Path path, float f, float f2) {
-        float N2 = hl.N(2.0f);
-        int D = ik8.D(14.0f, this.h, 2);
-        float f3 = f2 * this.w;
-        RectF rectF = hl.P;
-        float f4 = N2 / 2.0f;
-        rectF.set((hl.N(1.0f) + f) - f4, ((-f3) - f4) + hl.L(7.0f) + D, hl.N(1.0f) + f + f4, f3 + f4 + hl.L(7.0f) + D);
-        path.addRoundRect(rectF, N2, N2, Path.Direction.CW);
+    public xy9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final float[] b(int i) {
-        int i2;
-        byte[] bArr = this.l;
-        if (bArr != null && i > 0) {
-            float[] fArr = new float[i];
-            int i3 = 5;
-            int length = (bArr.length << 3) / 5;
-            float f = length / i;
-            float f2 = 0.0f;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            loop0: while (i4 < length) {
-                if (i4 == i5) {
-                    int i7 = i5;
-                    int i8 = 0;
-                    while (i5 == i7) {
-                        f2 += f;
-                        i7 = (int) f2;
-                        i8++;
-                    }
-                    int i9 = i4 * 5;
-                    int i10 = i9 / 8;
-                    int i11 = i9 - (i10 << 3);
-                    int i12 = 5 - (8 - i11);
-                    byte min = (byte) ((this.l[i10] >> i11) & ((2 << (Math.min(i3, i2) - 1)) - 1));
-                    if (i12 > 0) {
-                        int i13 = i10 + 1;
-                        byte[] bArr2 = this.l;
-                        if (i13 < bArr2.length) {
-                            min = (byte) (((byte) (min << i12)) | (bArr2[i13] & ((2 << (4 - i2)) - 1)));
-                        }
-                    }
-                    int i14 = 0;
-                    while (i14 < i8) {
-                        if (i6 >= i) {
-                            break loop0;
-                        }
-                        fArr[i6] = Math.max(0.0f, (min * 7) / 31.0f);
-                        i14++;
-                        i6++;
-                    }
-                    i5 = i7;
-                }
-                i4++;
-                i3 = 5;
-            }
-            return fArr;
-        }
-        return null;
-    }
-
-    public final void c(android.graphics.Canvas r21, defpackage.wb2 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy9.c(android.graphics.Canvas, wb2):void");
-    }
-
-    public final void d(Canvas canvas, float f) {
-        boolean z;
-        int i;
-        float f2;
-        Paint paint;
-        Paint paint2;
-        mm mmVar = this.B;
-        float N2 = hl.N(2.0f);
-        r47 r47Var = this.m;
-        if (r47Var != null && r47Var.k.media_unread && !r47Var.N3() && this.c <= 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.u = z;
-        Paint paint3 = N;
-        if (z) {
-            i = this.q;
-        } else if (this.o) {
-            i = this.r;
-        } else {
-            i = this.p;
-        }
-        paint3.setColor(i);
-        O.setColor(this.q);
-        mmVar.a = this.n;
-        boolean H = MediaController.z().H(this.m);
-        if (this.z && !H) {
-            f2 = 1.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        float e = mmVar.e(false, f2);
-        Paint paint4 = N;
-        paint4.setColor(vm2.f(e, paint4.getColor(), this.p));
-        float f3 = 1.0f - e;
-        O.setAlpha((int) (paint.getAlpha() * f3 * f));
-        N.setAlpha((int) (paint2.getAlpha() * f));
-        canvas.drawRect(0.0f, 0.0f, this.g + N2, this.h, N);
-        if (e < 1.0f) {
-            canvas.drawRect(0.0f, 0.0f, (this.g + N2) * this.c * f3, this.h, O);
-        }
-        if (e > 0.0f) {
-            if (this.C == null || Math.abs(this.D - this.g) > hl.L(8.0f) || this.E != this.p || this.F != this.q) {
-                Paint paint5 = this.C;
-                if (paint5 == null) {
-                    paint5 = new Paint(1);
-                    this.C = paint5;
-                }
-                this.E = this.p;
-                this.F = this.q;
-                float f4 = this.g;
-                this.D = f4;
-                int i2 = this.E;
-                paint5.setShader(new LinearGradient(0.0f, 0.0f, f4, 0.0f, new int[]{i2, this.F, i2}, new float[]{0.0f, 0.2f, 0.4f}, Shader.TileMode.CLAMP));
-            }
-            this.C.setAlpha((int) (e * 255.0f * f));
-            canvas.save();
-            float pow = ((((float) Math.pow(((float) (SystemClock.elapsedRealtime() - this.A)) / 270.0f, 0.75d)) % 1.6f) - 0.6f) * this.D;
-            canvas.translate(pow, 0.0f);
-            canvas.drawRect(-pow, 0.0f, (this.g + 5) - pow, this.h, this.C);
-            canvas.restore();
-            wb2 wb2Var = this.n;
-            if (wb2Var != null) {
-                wb2Var.invalidate();
-            }
-        }
-    }
-
-    public final void e() {
-        f(false, 0.0f);
-    }
-
-    public final void f(boolean z, float f) {
-        float f2;
-        int i;
-        if (!this.k.N2()) {
-            this.c = 1.0f;
-            return;
-        }
-        boolean z2 = this.u;
-        if (z2) {
-            f2 = 1.0f;
-        } else {
-            f2 = f;
-        }
-        this.c = f2;
-        if (z2) {
-            i = this.g;
-        } else {
-            i = this.a;
-        }
-        if (z && i != 0 && f == 0.0f) {
-            this.t = 0.0f;
-        } else if (!z) {
-            this.t = 1.0f;
-        }
-        int ceil = (int) Math.ceil(this.g * f);
-        this.a = ceil;
-        if (ceil < 0) {
-            this.a = 0;
-            return;
-        }
-        int i2 = this.g;
-        if (ceil > i2) {
-            this.a = i2;
-        }
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        this.g = i;
-        this.h = i2;
-        float[] fArr = this.G;
-        if (fArr == null || fArr.length != ((int) (i / hl.N(3.0f)))) {
-            this.G = b((int) (this.g / hl.N(3.0f)));
-        }
-        if (i3 != i4) {
-            if (this.i == i3 && this.j == i4) {
+    @Override
+    public final void run() {
+        int f;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((iz9) obj).f.setVisibility(8);
                 return;
-            }
-            this.i = i3;
-            this.j = i4;
-            this.H = b((int) (i3 / hl.N(3.0f)));
-            this.I = b((int) (this.j / hl.N(3.0f)));
-            return;
+            case 1:
+                ((hk3) obj).q();
+                return;
+            case 2:
+                p0a p0aVar = (p0a) obj;
+                ArrayList arrayList = p0aVar.f;
+                if (!arrayList.isEmpty()) {
+                    p0aVar.getMessagesController().Y3(arrayList, null, null, false, 0);
+                    arrayList.clear();
+                    return;
+                }
+                return;
+            case 3:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((gg8) obj).c;
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
+                return;
+            case 4:
+                d1a d1aVar = (d1a) ((dr8) obj).b;
+                d1aVar.R = true;
+                d1aVar.O.invalidate();
+                return;
+            case 5:
+                ((g1a) obj).k();
+                return;
+            case 6:
+                bd2 bd2Var = ((q1a) obj).n;
+                if (bd2Var != null) {
+                    bd2Var.invalidate();
+                    return;
+                }
+                return;
+            case 7:
+                v1a v1aVar = (v1a) obj;
+                v1aVar.q = false;
+                v1aVar.b.run();
+                return;
+            case 8:
+                hm.P3(((x2a) obj).c, true, true);
+                return;
+            case 9:
+                ncc nccVar = ((u4a) obj).d2;
+                if (nccVar != null) {
+                    nccVar.O(true);
+                    return;
+                }
+                return;
+            case 10:
+                ((n4a) obj).a();
+                return;
+            case 11:
+                ((n5a) obj).f();
+                return;
+            case 12:
+                new jn8(((n6a) obj).d.L.f, 14, false).show();
+                return;
+            case 13:
+                int i2 = r6a.c0;
+                new jn8(((r6a) obj).L.f, 14, false).show();
+                return;
+            case 14:
+                hm.E3(((z6a) obj).m1);
+                return;
+            case 15:
+                hm.c3((i8a) obj);
+                return;
+            case 16:
+                ((a7b) obj).a(null);
+                return;
+            case 17:
+                jaa jaaVar = (jaa) obj;
+                jaaVar.getNotificationCenter().a(jaaVar, 139);
+                jaaVar.getNotificationCenter().a(jaaVar, 141);
+                jaaVar.getNotificationCenter().a(jaaVar, 140);
+                jaaVar.getNotificationCenter().a(jaaVar, 145);
+                jaaVar.getNotificationCenter().a(jaaVar, 146);
+                jaaVar.getNotificationCenter().a(jaaVar, 147);
+                jaaVar.getNotificationCenter().a(jaaVar, 137);
+                jaaVar.getNotificationCenter().a(jaaVar, 136);
+                jaaVar.getNotificationCenter().a(jaaVar, 143);
+                jaaVar.getNotificationCenter().a(jaaVar, 144);
+                return;
+            case 18:
+                eq eqVar = (eq) obj;
+                faa faaVar = (faa) eqVar.a;
+                Location location = (Location) eqVar.f;
+                if (location != null) {
+                    faaVar.O(location);
+                } else {
+                    faaVar.L();
+                }
+                eqVar.c();
+                return;
+            case 19:
+                ((SessionsActivity) obj).m0();
+                return;
+            case 20:
+                ((jga) obj).b.X0(1);
+                return;
+            case 21:
+                ((ex3) obj).setVisibility(8);
+                return;
+            case 22:
+                mha mhaVar = (mha) obj;
+                ex3[] ex3VarArr = mhaVar.a;
+                if (mhaVar.b != 1) {
+                    for (ex3 ex3Var : ex3VarArr) {
+                        yoa yoaVar = (yoa) ex3Var.e;
+                        yoaVar.setAlpha(1.0f);
+                        yoaVar.setScaleX(1.0f);
+                        yoaVar.setScaleY(1.0f);
+                        ((yoa) ex3Var.f).setAlpha(0.0f);
+                    }
+                    mhaVar.F = false;
+                    hm.d3(mhaVar.H, 4000L);
+                    return;
+                }
+                mhaVar.F = !mhaVar.F;
+                int length = ex3VarArr.length;
+                while (i < length) {
+                    ex3 ex3Var2 = ex3VarArr[i];
+                    yoa yoaVar2 = (yoa) ex3Var2.f;
+                    ((yoa) ex3Var2.e).setPivotX(0.0f);
+                    yoaVar2.setPivotX(0.0f);
+                    boolean z = mhaVar.F;
+                    yoa yoaVar3 = (yoa) ex3Var2.e;
+                    if (z) {
+                        yoaVar3.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                        yoaVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    } else {
+                        yoaVar3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                        yoaVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    }
+                    i++;
+                }
+                hm.d3(mhaVar.H, 4000L);
+                return;
+            case 23:
+                zla zlaVar = ((wia) obj).H;
+                if (zlaVar.F1) {
+                    zlaVar.l1(false);
+                    return;
+                }
+                return;
+            case 24:
+                ((eka) obj).a.z1(false);
+                return;
+            case 25:
+                e eVar = ((lka) obj).f.y1;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
+                    return;
+                }
+                return;
+            case 26:
+                ((xy9) obj).run();
+                return;
+            case 27:
+                kla klaVar = (kla) obj;
+                ArrayList arrayList2 = klaVar.f;
+                if (klaVar.h) {
+                    klaVar.h = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        if (((fw9) arrayList2.get(i)).b) {
+                            arrayList3.add(Long.valueOf(((fw9) arrayList2.get(i)).a));
+                        }
+                        i++;
+                    }
+                    gw9 G1 = klaVar.y.y1.getMessagesController().G1();
+                    ArrayList d = gw9.d(G1.j);
+                    int i3 = G1.a;
+                    if (aec.h(i3).p()) {
+                        f = ye7.t1(i3).m4.q2.f();
+                    } else {
+                        f = ye7.t1(i3).m4.p2.f();
+                    }
+                    if (arrayList3.size() <= f && !gw9.j(d, arrayList3)) {
+                        G1.o(arrayList3);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 28:
+                ((lla) obj).F();
+                return;
+            default:
+                ((dma) obj).h();
+                return;
         }
-        this.I = null;
-        this.H = null;
     }
 }

@@ -1,8 +1,20 @@
 package defpackage;
 
-import java.util.List;
-public interface xm7 {
-    void a(int i);
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class xm7 extends FrameLayout {
+    public final FrameLayout a;
 
-    List b();
+    public xm7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, dve.e(-1, -2, 80));
+    }
+
+    public FrameLayout getContent() {
+        return this.a;
+    }
 }

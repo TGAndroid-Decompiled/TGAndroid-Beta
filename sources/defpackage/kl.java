@@ -1,103 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Picture;
-import android.text.TextUtils;
-public abstract class kl extends k66 implements s84 {
-    public final t84 Q0;
-    public Picture R0;
-    public float S0;
-    public int T0;
-    public Paint U0;
+import android.view.View;
+public final class kl implements yt3 {
+    public final byte a = 0;
+    public final float b;
+    public final Object c;
+    public final Object d;
 
-    public kl(Context context) {
-        super(context);
-        this.Q0 = new t84(0, this, k43.h, 320L, 1.0f);
-        this.T0 = 0;
+    public kl(float f, View view, Runnable runnable) {
+        this.c = runnable;
+        this.d = view;
+        this.b = f;
     }
 
     @Override
-    public int getLayerType() {
-        return this.T0;
-    }
-
-    public final void n(Canvas canvas, float f, float f2) {
-        if (f >= 1.0f && f2 == 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.save();
-        canvas.translate(0.0f, f2);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    public final boolean o(CharSequence charSequence, boolean z) {
-        CharSequence text = getText();
-        if (TextUtils.equals(text, charSequence)) {
-            return l(charSequence, false);
-        }
-        t84 t84Var = this.Q0;
-        if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
-            Picture picture = new Picture();
-            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
-            picture.endRecording();
-            t84Var.c(0.0f);
-            this.R0 = picture;
-            this.S0 = getTranslationX();
-            super.setLayerType(0, null);
-            t84Var.a(1.0f);
-        } else {
-            t84Var.c(1.0f);
-            if (this.R0 != null) {
-                this.R0 = null;
-                super.setLayerType(this.T0, this.U0);
-            }
-            invalidate();
-        }
-        invalidate();
-        return l(charSequence, false);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.R0 == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        float f = this.Q0.f;
-        int L = hl.L(6.0f);
-        canvas.save();
-        canvas.translate(this.S0 - getTranslationX(), (-L) * f);
-        float f2 = 1.0f - f;
-        canvas.saveLayerAlpha(0.0f, 0.0f, this.R0.getWidth(), this.R0.getHeight(), (int) (255.0f * f2));
-        canvas.drawPicture(this.R0);
-        canvas.restore();
-        canvas.restore();
-        n(canvas, f, L * f2);
-    }
-
-    @Override
-    public final void setLayerType(int i, Paint paint) {
-        this.T0 = i;
-        this.U0 = paint;
-        if (this.R0 == null) {
-            super.setLayerType(i, paint);
+    public final void a(qsa qsaVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        Object obj = this.d;
+        float f3 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) obj2;
+                View view = (View) obj;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                view.setTranslationX(f3);
+                view.setTag(2131296665, null);
+                view.setTag(2131296666, null);
+                return;
+            default:
+                kv4 kv4Var = (kv4) obj2;
+                hv4 hv4Var = (hv4) obj;
+                jv4 jv4Var = kv4Var.l1;
+                if (!z) {
+                    jv4Var.setTranslationY(f3);
+                    jv4Var.L = false;
+                    kv4Var.n1 = null;
+                    kv4Var.o1 = null;
+                    if (hv4Var != null) {
+                        hv4Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void v0(float f, int i) {
-        if (f == 1.0f) {
-            if (this.R0 != null) {
-                this.R0 = null;
-                super.setLayerType(this.T0, this.U0);
-            }
-            invalidate();
-        }
+    public kl(kv4 kv4Var, float f, hv4 hv4Var) {
+        this.c = kv4Var;
+        this.b = f;
+        this.d = hv4Var;
     }
 }

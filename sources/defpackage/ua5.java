@@ -1,17 +1,13 @@
 package defpackage;
 
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VoIPService;
-public final class ua5 extends FrameLayout {
+import android.view.View;
+public final class ua5 extends nd5 {
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && xc2.W(sharedInstance.getChat())) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ob6.M0(2131743119, null)));
+    public final void onMeasure(int i, int i2) {
+        if (hm.O1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hm.L(420.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
         } else {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ob6.M0(2131743002, null)));
+            super.onMeasure(i, i2);
         }
     }
 }

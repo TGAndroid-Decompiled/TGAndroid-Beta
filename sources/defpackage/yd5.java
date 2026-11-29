@@ -1,70 +1,46 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-public final class yd5 {
-    public static final byte[] e = {0, 0, 1};
-    public byte[] a;
-    public int b;
-    public int c;
-    public boolean d;
+import android.view.View;
+public final class yd5 implements ur4, fe, st7 {
+    public final byte a;
+    public final le5 b;
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (!this.d) {
-            return;
-        }
-        int i3 = i2 - i;
-        byte[] bArr2 = this.a;
-        int length = bArr2.length;
-        int i4 = this.b + i3;
-        if (length < i4) {
-            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-            this.a = bArr2;
-        }
-        System.arraycopy(bArr, i, bArr2, this.b, i3);
-        this.b += i3;
+    public yd5(le5 le5Var, byte b) {
+        this.a = b;
+        this.b = le5Var;
     }
 
-    public final int b() {
-        int i;
-        int i2;
-        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
-            byte[] bArr = this.a;
-            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-            this.c = i2;
-            return i3;
+    @Override
+    public final t5d R(View view, t5d t5dVar) {
+        int i = hm.H0(t5dVar, false).d;
+        le5 le5Var = this.b;
+        le5Var.n0 = i;
+        d91 d91Var = le5Var.G;
+        if (d91Var != null) {
+            d91Var.setPadding(0, 0, 0, i);
         }
-        this.d = true;
-        return 0;
+        le5Var.l0();
+        le5Var.j0();
+        return t5d.b;
     }
 
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        if (!this.d && (i = this.c) < (i2 = this.b)) {
-            byte[] bArr = this.a;
-            int i4 = bArr[i] & 255;
-            if (i4 == 254) {
-                if (i + 4 > i2) {
-                    this.d = true;
-                    return null;
-                }
-                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
-                i3 = 4;
-            } else {
-                i3 = 1;
-            }
-            int i5 = (i3 + i4 + 3) & (-4);
-            if (i + i5 > i2) {
-                this.d = true;
-                return null;
-            }
-            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
-            this.c += i5;
-            return str;
+    @Override
+    public final void a(int i) {
+        le5 le5Var = this.b;
+        le5Var.b.a(Math.min(i, le5Var.d0));
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        le5 le5Var = this.b;
+        switch (b) {
+            case 1:
+                le5Var.s0();
+                return;
+            default:
+                le5Var.finishFragment();
+                return;
         }
-        this.d = true;
-        return null;
     }
 }

@@ -1,49 +1,22 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.Locale;
 public final class mna {
-    public final long a;
-    public final long b;
-    public final int c;
+    public static final mna a;
+    public static final mna b;
+    public static final mna[] c;
 
-    public mna(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("RECORDING", 1);
+        b = r1;
+        c = new mna[]{r0, r1};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && mna.class == obj.getClass()) {
-            mna mnaVar = (mna) obj;
-            if (this.a == mnaVar.a && this.b == mnaVar.b && this.c == mnaVar.c) {
-                return true;
-            }
-        }
-        return false;
+    public static mna valueOf(String str) {
+        return (mna) Enum.valueOf(mna.class, str);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = gcc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = ik8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    public static mna[] values() {
+        return (mna[]) c.clone();
     }
 }

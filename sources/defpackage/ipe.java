@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class ipe {
-    public static volatile ipe a;
-    public static volatile ipe b;
-    public static final ipe c;
+public final class ipe implements et7 {
+    public static final ipe a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (ipe.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

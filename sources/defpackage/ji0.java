@@ -1,29 +1,21 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ji0 extends wl5 {
-    public final byte[] b;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ji0 extends c4 {
+    public static final Parcelable.Creator<ji0> CREATOR = new b9d((byte) 18);
+    public final PendingIntent a;
 
-    public ji0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
+    public ji0(PendingIntent pendingIntent) {
+        hze.h(pendingIntent);
+        this.a = pendingIntent;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ji0.class == obj.getClass()) {
-                ji0 ji0Var = (ji0) obj;
-                if (this.a.equals(ji0Var.a) && Arrays.equals(this.b, ji0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + bs2.j(527, 31, this.a);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.s(parcel, r);
     }
 }

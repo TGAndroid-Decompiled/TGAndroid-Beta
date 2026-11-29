@@ -1,4 +1,3 @@
 package defpackage;
-public interface tm8 {
-    void f(um4 um4Var);
+public final class tm8 extends zv4 {
 }

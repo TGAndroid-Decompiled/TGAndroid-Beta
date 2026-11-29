@@ -1,44 +1,65 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class sm6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+public final class sm6 extends AbstractMap {
+    public final Map a;
+    public final rm6 b;
 
-    public sm6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public sm6(Map map, rm6 rm6Var) {
+        map.getClass();
+        this.a = map;
+        this.b = rm6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == sm6.class) {
-                sm6 sm6Var = (sm6) obj;
-                if (TextUtils.equals(this.a, sm6Var.a) && this.b == sm6Var.b && this.c == sm6Var.c) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void clear() {
+        this.a.clear();
     }
 
-    public final int hashCode() {
-        int i;
-        int j = bs2.j(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
-        } else {
-            i = 1237;
+    @Override
+    public final boolean containsKey(Object obj) {
+        return this.a.containsKey(obj);
+    }
+
+    @Override
+    public final Set entrySet() {
+        return new c3(this, (byte) 1);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Map map = this.a;
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            return null;
         }
-        int i3 = (j + i) * 31;
-        if (this.c) {
-            i2 = 1231;
+        return this.b.e(obj, obj2);
+    }
+
+    @Override
+    public final Set keySet() {
+        return this.a.keySet();
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        Map map = this.a;
+        if (map.containsKey(obj)) {
+            return this.b.e(obj, map.remove(obj));
         }
-        return i3 + i2;
+        return null;
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override
+    public final Collection values() {
+        return new q3((AbstractMap) this, (byte) 3);
     }
 }

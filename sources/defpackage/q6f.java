@@ -1,17 +1,24 @@
 package defpackage;
-public abstract class q6f {
-    public static o3f a;
 
-    public static synchronized w5f a(b5f b5fVar) {
-        w5f w5fVar;
-        synchronized (q6f.class) {
-            o3f o3fVar = a;
-            if (o3fVar == null) {
-                o3fVar = new o3f((byte) 1);
-                a = o3fVar;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+public abstract class q6f {
+    public static boolean a() {
+        try {
+            Class cls = Integer.TYPE;
+            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
+                return true;
             }
-            w5fVar = (w5f) o3fVar.c(b5fVar);
+            return false;
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return true;
         }
-        return w5fVar;
+    }
+
+    public static boolean b() {
+        return !TextUtils.isEmpty(hm.j1("ro.miui.ui.version.name"));
     }
 }

@@ -1,64 +1,87 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class kr6 implements RequestDelegate {
+public final class kr6 implements Runnable {
     public final byte a;
-    public final ls6 b;
-    public final byte c;
+    public final iu6 b;
+    public final TLRPC.TL_messages_stickerSet c;
 
-    public kr6(ls6 ls6Var, int i, byte b) {
+    public kr6(iu6 iu6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
         this.a = b;
-        this.b = ls6Var;
-        this.c = i;
+        this.b = iu6Var;
+        this.c = tL_messages_stickerSet;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ArrayList<TLRPC.Document> arrayList = null;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        String str = "";
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
+        iu6 iu6Var = this.b;
+        switch (b) {
             case 0:
-                ls6 ls6Var = this.b;
-                Long[] lArr = ls6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b = this.c;
-                lArr[b] = valueOf;
-                if (tLObject instanceof TL_account.TL_emojiStatusesNotModified) {
-                    ls6Var.I0[b] = false;
-                    return;
-                } else if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                    TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                    ls6Var.E0[b] = tL_emojiStatuses.hash;
-                    ls6Var.F0[b] = tL_emojiStatuses.statuses;
-                    ls6Var.getMessagesStorage().a.c(new sb4(ls6Var, b, tL_emojiStatuses, (byte) 7));
-                    hl.c3(new ip6(ls6Var, (byte) 2));
-                    return;
-                } else {
-                    return;
-                }
-            case 1:
-                if (tLObject instanceof TLRPC.TL_messages_savedGifs) {
-                    arrayList = ((TLRPC.TL_messages_savedGifs) tLObject).gifs;
-                }
-                this.b.z1(this.c, arrayList, true, 0, true);
+                iu6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                iu6Var.getNotificationCenter().k(65, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                 return;
-            default:
-                byte b2 = this.c;
-                if (b2 != 3 && b2 != 7) {
-                    if (b2 == 2) {
-                        if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                            arrayList = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                        }
-                    } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                        arrayList = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                    arrayList = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+            case 1:
+                zj6 zj6Var = iu6Var.I[4];
+                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
+                    zj6Var.k(document.id, document);
                 }
-                this.b.z1(b2, arrayList, false, 0, true);
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = iu6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    executeFast.requery();
+                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
+                    executeFast.bindInteger(2, 6);
+                    executeFast.bindString(3, "");
+                    executeFast.bindString(4, "");
+                    executeFast.bindString(5, "");
+                    executeFast.bindInteger(6, 0);
+                    executeFast.bindInteger(7, 0);
+                    executeFast.bindInteger(8, 0);
+                    executeFast.bindInteger(9, 0);
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
+                    executeFast.bindByteBuffer(10, nativeByteBuffer);
+                    executeFast.step();
+                    nativeByteBuffer.reuse();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            case 3:
+                try {
+                    SQLitePreparedStatement executeFast2 = iu6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.requery();
+                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
+                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
+                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
+                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
+                    executeFast2.bindLong(4, System.currentTimeMillis());
+                    String str2 = tL_messages_stickerSet.set.short_name;
+                    if (str2 != null) {
+                        str = str2.toLowerCase();
+                    }
+                    executeFast2.bindString(5, str);
+                    executeFast2.step();
+                    nativeByteBuffer2.reuse();
+                    executeFast2.dispose();
+                    return;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
+                }
+            default:
+                iu6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                iu6Var.getNotificationCenter().k(65, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                 return;
         }
     }

@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class a33 extends q23 {
-    public final Context e;
-    public h23 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final q13 i;
-
-    public a33(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new q13(this, new Handler(Looper.getMainLooper()), (byte) 3);
+import android.os.Bundle;
+import org.json.JSONObject;
+public final class a33 extends j23 {
+    public a33(String str, Bundle bundle) {
+        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+        if (str.length() != 0) {
+            try {
+                new JSONObject(str);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        no5.i("registrationResponseJson must not be empty, and must be a valid JSON");
+        throw null;
     }
 }

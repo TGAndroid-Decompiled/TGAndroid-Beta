@@ -1,68 +1,69 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public final class fy5 implements ps3 {
-    public final byte a;
-    public final FrameLayout b;
-    public final boolean c;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+public final class fy5 extends my0 {
+    public static final int t1 = 0;
+    public int l1;
+    public final String m1;
+    public final e n1;
+    public final TLRPC.ChatInvite o1;
+    public final TLRPC.Chat p1;
+    public final TextView q1;
+    public final RadialProgressView r1;
+    public d41 s1;
 
-    public fy5(FrameLayout frameLayout, boolean z, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+    public fy5(android.content.Context r33, org.telegram.tgnet.TLObject r34, java.lang.String r35, org.telegram.ui.ActionBar.e r36, defpackage.wqb r37) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fy5.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, wqb):void");
+    }
+
+    public static CharSequence E0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
+        String str = chatInvite.participants.get(i).first_name;
+        if (str == null) {
+            str = "";
+        }
+        return TextUtils.ellipsize(str.trim(), textView.getPaint(), hm.L(120.0f), TextUtils.TruncateAt.END);
+    }
+
+    public static void F0(Context context, e eVar, d41 d41Var, boolean z) {
+        String M0;
+        if (context == null) {
+            if (eVar != null) {
+                eVar.getContext();
+                return;
+            }
+            return;
+        }
+        if (d41Var == null) {
+            d41Var = d41.b0(eVar);
+        }
+        s31 s31Var = new s31(context, eVar.getResourceProvider());
+        s31Var.a.f(2131624287, 28, 28, null);
+        s31Var.b.setText(nd6.M0(2131745856, null));
+        if (z) {
+            M0 = nd6.M0(2131745866, null);
+        } else {
+            M0 = nd6.M0(2131745862, null);
+        }
+        s31Var.c.setText(M0);
+        d41Var.b(s31Var, 2750).j();
     }
 
     @Override
-    public final void a(vpa vpaVar, boolean z, float f, float f2) {
-        byte b = this.a;
-        int i = 8;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                wy5 wy5Var = (wy5) frameLayout;
-                zv7 zv7Var = wy5Var.f1;
-                if (vpaVar == wy5Var.p1) {
-                    wy5Var.p1 = null;
-                    if (!z2) {
-                        zv7Var.setVisibility(8);
-                    }
-                    zv7Var.setMaskProvider(null);
-                    return;
-                }
-                return;
-            case 1:
-                wy5 wy5Var2 = (wy5) frameLayout;
-                sy5 sy5Var = wy5Var2.q1;
-                if (vpaVar == wy5Var2.w1) {
-                    wy5Var2.w1 = null;
-                    if (!z2) {
-                        sy5Var.setVisibility(8);
-                        a78.e(wy5Var2.z1).g();
-                        sy5Var.getAdapter().f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                b27 b27Var = (b27) frameLayout;
-                if (!z) {
-                    b27Var.L = null;
-                    if (!z2) {
-                        i = 0;
-                    }
-                    b27Var.setVisibility(i);
-                    if (b27Var.O && z2) {
-                        b27Var.O = false;
-                        b27Var.b.setLayoutManager(b27Var.getNeededLayoutManager());
-                        b27Var.J = true;
-                        b27Var.o(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void q0() {
+        int v0;
+        super.q0();
+        try {
+            if (this.H0 == this.l1 && (v0 = brb.v0(brb.d6, this.J0)) != this.H0) {
+                K(v0);
+                this.l1 = this.H0;
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 }

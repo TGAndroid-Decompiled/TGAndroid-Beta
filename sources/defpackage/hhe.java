@@ -1,17 +1,20 @@
 package defpackage;
-public final class hhe implements zq7 {
-    public static final hhe a = new Object();
-
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+public abstract class hhe {
+    public static final void a(sy2 sy2Var, Throwable th) {
+        try {
+            el elVar = (el) sy2Var.get(jh5.b);
+            if (elVar != null) {
+                elVar.c(th);
+            } else {
+                che.a(sy2Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                une.a(runtimeException, th);
+                th = runtimeException;
+            }
+            che.a(sy2Var, th);
         }
-        throw new ClassCastException();
     }
 }

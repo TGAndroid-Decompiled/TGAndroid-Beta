@@ -1,26 +1,7 @@
 package org.telegram.ui.Components;
-
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.ThemeEditorView;
-public final class e0 extends EditTextBoldCursor {
-    public final g0 N1;
-
-    public e0(g0 g0Var, Context context) {
-        super(context);
-        this.N1 = g0Var;
-    }
-
+public final class e0 extends zk2 {
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-        float rawX = obtain.getRawX();
-        float rawY = obtain.getRawY();
-        ThemeEditorView.EditorAlert editorAlert = this.N1.c;
-        int i = ThemeEditorView.EditorAlert.G1;
-        obtain.setLocation(rawX, rawY - editorAlert.b.getTranslationY());
-        editorAlert.m1.dispatchTouchEvent(obtain);
-        obtain.recycle();
-        return super.dispatchTouchEvent(motionEvent);
+    public final int a() {
+        return -6182737;
     }
 }

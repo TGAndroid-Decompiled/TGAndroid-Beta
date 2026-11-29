@@ -1,17 +1,18 @@
 package defpackage;
-public final class apd implements zq7 {
-    public static final apd a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class apd {
+    public static final int a = 0;
 
     static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)));
+        apd.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

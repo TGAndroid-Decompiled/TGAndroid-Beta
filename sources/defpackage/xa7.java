@@ -1,32 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class xa7 implements ef7 {
-    public final uc7 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
-    public final TLRPC.InputPeer e;
-    public final long f;
+public final class xa7 implements Runnable {
+    public final byte a;
+    public final ye7 b;
+    public final TLRPC.TL_error c;
+    public final long d;
 
-    public xa7(uc7 uc7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.a = uc7Var;
-        this.b = j;
-        this.c = i;
-        this.d = z;
-        this.e = inputPeer;
-        this.f = j2;
+    public xa7(ye7 ye7Var, TLRPC.TL_error tL_error, long j, byte b) {
+        this.a = b;
+        this.b = ye7Var;
+        this.c = tL_error;
+        this.d = j;
     }
 
     @Override
-    public final void a(int i) {
-        uc7 uc7Var = this.a;
-        long e = uc7Var.getUserConfig().e();
-        long j = this.b;
-        if (j == e) {
-            uc7Var.F1().b();
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        ye7 ye7Var = this.b;
+        switch (b) {
+            case 0:
+                ye7Var.D(j, tL_error.text);
+                op7.f(ye7Var.currentAccount).k(337, Long.valueOf(j));
+                return;
+            default:
+                ye7Var.D(j, tL_error.text);
+                ye7Var.l1.remove(Long.valueOf(j));
+                return;
         }
-        uc7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
-        uc7Var.H(1);
     }
 }

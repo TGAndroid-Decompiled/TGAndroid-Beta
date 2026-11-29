@@ -1,21 +1,37 @@
 package defpackage;
-public final class g83 extends ax2 {
-    public o83 a;
-    public i0b b;
-    public boolean c;
-    public Object d;
-    public final o83 e;
-    public int f;
 
-    public g83(o83 o83Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.e = o83Var;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+public final class g83 extends yib implements kt4 {
+    public Iterator a;
+    public ima b;
+    public Object c;
+    public byte d;
+    public Object e;
+    public final List f;
+    public final ArrayList h;
+
+    public g83(List list, ArrayList arrayList, fy2 fy2Var) {
+        super(2, fy2Var);
+        this.f = list;
+        this.h = arrayList;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.g(false, this);
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        g83 g83Var = new g83(this.f, this.h, fy2Var);
+        g83Var.e = obj;
+        return g83Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((g83) create(obj, (fy2) obj2)).invokeSuspend(icc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g83.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

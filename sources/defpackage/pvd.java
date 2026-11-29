@@ -1,23 +1,15 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class pvd extends c4 {
-    public static final Parcelable.Creator<pvd> CREATOR = new hud((byte) 3);
-    public final int a;
-    public final idd b;
-
-    public pvd(int i, idd iddVar) {
-        this.a = i;
-        this.b = iddVar;
-    }
-
+import dalvik.system.PathClassLoader;
+public final class pvd extends PathClassLoader {
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.k(parcel, 3, this.b, i);
-        bye.s(parcel, r);
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
+        }
+        return super.loadClass(str, z);
     }
 }

@@ -1,61 +1,33 @@
 package defpackage;
+public final class ir5 extends kq5 {
+    public final tq5 c;
 
-import java.util.Iterator;
-public final class ir5 implements Iterable {
-    public static final ir5 d = new ir5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
-
-    public ir5(int i, int i2, int i3) {
-        if (i3 != 0) {
-            if (i3 != Integer.MIN_VALUE) {
-                this.a = i;
-                this.b = gwe.a(i, i2, i3);
-                this.c = i3;
-                return;
-            }
-            lq5.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        lq5.j("Step must be non-zero.");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ir5) {
-            if (!isEmpty() || !((ir5) obj).isEmpty()) {
-                ir5 ir5Var = (ir5) obj;
-                if (this.a == ir5Var.a && this.b == ir5Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        if (this.a > this.b) {
-            return true;
-        }
-        return false;
+    public ir5(tq5 tq5Var) {
+        this.c = tq5Var;
     }
 
     @Override
-    public final Iterator iterator() {
-        return new hr5(this.a, this.b, this.c);
+    public final Object get(int i) {
+        tq5 tq5Var = this.c;
+        switch (tq5Var.d) {
+            case 0:
+                bt7 bt7Var = ((hc9) tq5Var.e).e;
+                kze.j(i, bt7Var.c);
+                return new at7(bt7Var, i);
+            default:
+                bt7 bt7Var2 = ((hc9) tq5Var.e).e;
+                kze.j(i, bt7Var2.c);
+                return bt7Var2.a[i];
+        }
     }
 
-    public final String toString() {
-        return this.a + ".." + this.b;
+    @Override
+    public final boolean m() {
+        return this.c.m();
+    }
+
+    @Override
+    public final int size() {
+        return this.c.size();
     }
 }

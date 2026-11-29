@@ -1,64 +1,93 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class xfa implements Runnable {
+import android.view.View;
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
+public final class xfa implements View.OnClickListener {
     public final byte a;
-    public final id[] b;
-    public final int c;
-    public final int d;
+    public final dha b;
 
-    public xfa(id[] idVarArr, int i, int i2, byte b) {
+    public xfa(dha dhaVar, byte b) {
         this.a = b;
-        this.b = idVarArr;
-        this.c = i;
-        this.d = i2;
+        this.b = dhaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        id[] idVarArr = this.b;
+        dha dhaVar = this.b;
         switch (b) {
             case 0:
-                id idVar = idVarArr[0];
-                if (idVar != null) {
-                    idVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
+                dhaVar.Q0(true);
+                return;
+            case 1:
+                vh2 vh2Var = dhaVar.Z1;
+                vh2Var.a(!vh2Var.a.q, true);
+                dhaVar.W0();
+                return;
+            case 2:
+                m8 m8Var = dhaVar.E2;
+                if (m8Var != null && m8Var.isShowing()) {
+                    dhaVar.E2.d(true);
+                }
+                dhaVar.Q0(false);
+                return;
+            case 3:
+                m8 m8Var2 = dhaVar.E2;
+                if (m8Var2 != null && m8Var2.isShowing()) {
+                    dhaVar.E2.d(true);
+                }
+                dhaVar.Q0(true);
+                return;
+            case 4:
+                String[] strArr = dhaVar.j2;
+                if (dhaVar.P1.m() == 0) {
+                    if (dhaVar.i2 || strArr[0] != null) {
+                        dhaVar.dismiss();
+                        PhotoViewer.r0().z(true, false);
+                        if (strArr[0] == null && dhaVar.g2) {
+                            dhaVar.h2 = true;
+                            Toast.makeText(dhaVar.getContext(), nd6.M0(2131748501, null), 0).show();
+                            return;
                         }
-                    });
-                    idVarArr[0].show();
+                        dhaVar.getContext();
+                        dhaVar.G0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                String[] strArr2 = dhaVar.j2;
+                if (dhaVar.P1.m() == 0) {
+                    if (dhaVar.i2 || strArr2[0] != null) {
+                        dhaVar.dismiss();
+                        if (strArr2[0] == null && dhaVar.g2) {
+                            dhaVar.h2 = true;
+                            Toast.makeText(dhaVar.getContext(), nd6.M0(2131748501, null), 0).show();
+                            return;
+                        }
+                        dhaVar.getContext();
+                        dhaVar.G0();
+                        return;
+                    }
                     return;
                 }
                 return;
             default:
-                id idVar2 = idVarArr[0];
-                if (idVar2 != null) {
-                    idVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (r3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    return;
-                            }
+                String[] strArr3 = dhaVar.j2;
+                if (dhaVar.P1.m() == 0) {
+                    if (dhaVar.i2 || strArr3[0] != null) {
+                        dhaVar.dismiss();
+                        if (strArr3[0] == null && dhaVar.g2) {
+                            dhaVar.h2 = true;
+                            Toast.makeText(dhaVar.getContext(), nd6.M0(2131748501, null), 0).show();
+                            return;
                         }
-                    });
-                    idVarArr[0].show();
+                        dhaVar.getContext();
+                        dhaVar.G0();
+                        return;
+                    }
                     return;
                 }
                 return;

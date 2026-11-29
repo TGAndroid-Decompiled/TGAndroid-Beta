@@ -1,17 +1,12 @@
 package defpackage;
-public final class kde implements zq7 {
-    public static final kde a = new Object();
+
+import java.nio.charset.Charset;
+public abstract class kde {
+    public static final Object a;
 
     static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

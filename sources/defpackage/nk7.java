@@ -1,16 +1,15 @@
 package defpackage;
+public final class nk7 implements rfc {
+    public final byte a;
+    public final Object b;
 
-import java.io.IOException;
-public final class nk7 extends Exception {
-    public final int a;
-
-    public nk7(String str) {
-        super(str);
-        this.a = 13;
+    public nk7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public nk7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+    @Override
+    public final void a(java.lang.Object r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk7.a(java.lang.Object):void");
     }
 }

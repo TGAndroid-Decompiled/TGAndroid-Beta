@@ -1,68 +1,56 @@
 package defpackage;
-
-import android.view.View;
-import java.util.List;
 public final class v46 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+    private static final v46[] $VALUES;
+    public static final t46 Companion;
+    public static final v46 ON_ANY;
+    public static final v46 ON_CREATE;
+    public static final v46 ON_DESTROY;
+    public static final v46 ON_PAUSE;
+    public static final v46 ON_RESUME;
+    public static final v46 ON_START;
+    public static final v46 ON_STOP;
 
-    public final void a(View view) {
-        int b;
-        int size = this.k.size();
-        View view2 = null;
-        int i = Integer.MAX_VALUE;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((f89) this.k.get(i2)).a;
-            r79 r79Var = (r79) view3.getLayoutParams();
-            if (view3 != view && !r79Var.a.j() && (b = (r79Var.b() - this.d) * this.e) >= 0 && b < i) {
-                view2 = view3;
-                if (b == 0) {
-                    break;
-                }
-                i = b;
-            }
-        }
-        if (view2 == null) {
-            this.d = -1;
-        } else {
-            this.d = ((r79) view2.getLayoutParams()).b();
-        }
+    static {
+        ?? r0 = new Enum("ON_CREATE", 0);
+        ON_CREATE = r0;
+        ?? r1 = new Enum("ON_START", 1);
+        ON_START = r1;
+        ?? r3 = new Enum("ON_RESUME", 2);
+        ON_RESUME = r3;
+        ?? r5 = new Enum("ON_PAUSE", 3);
+        ON_PAUSE = r5;
+        ?? r7 = new Enum("ON_STOP", 4);
+        ON_STOP = r7;
+        ?? r9 = new Enum("ON_DESTROY", 5);
+        ON_DESTROY = r9;
+        ?? r11 = new Enum("ON_ANY", 6);
+        ON_ANY = r11;
+        $VALUES = new v46[]{r0, r1, r3, r5, r7, r9, r11};
+        Companion = new Object();
     }
 
-    public final boolean b(c89 c89Var) {
-        int i = this.d;
-        if (i >= 0 && i < c89Var.b()) {
-            return true;
-        }
-        return false;
+    public static v46 valueOf(String str) {
+        return (v46) Enum.valueOf(v46.class, str);
     }
 
-    public final View c(oh2 oh2Var) {
-        List list = this.k;
-        if (list != null) {
-            int size = list.size();
-            for (int i = 0; i < size; i++) {
-                View view = ((f89) this.k.get(i)).a;
-                r79 r79Var = (r79) view.getLayoutParams();
-                if (!r79Var.a.j() && this.d == r79Var.b()) {
-                    a(view);
-                    return view;
-                }
-            }
-            return null;
+    public static v46[] values() {
+        return (v46[]) $VALUES.clone();
+    }
+
+    public final w46 a() {
+        switch (u46.a[ordinal()]) {
+            case 1:
+            case 2:
+                return w46.c;
+            case 3:
+            case 4:
+                return w46.d;
+            case 5:
+                return w46.e;
+            case 6:
+                return w46.a;
+            default:
+                throw new IllegalArgumentException(this + " has no target state");
         }
-        View view2 = oh2Var.k(this.d, Long.MAX_VALUE).a;
-        this.d += this.e;
-        return view2;
     }
 }

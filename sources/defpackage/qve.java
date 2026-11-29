@@ -1,31 +1,50 @@
 package defpackage;
+public final class qve implements d2f {
+    public static final qve b = new qve((byte) 0);
+    public final byte a;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class qve {
-    public static final awe a = new Object();
-    public static final owe b = new Object();
+    public qve(byte b2) {
+        this.a = b2;
+    }
 
-    public abstract void a(ese eseVar, ese eseVar2, long j);
-
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) a5f.l(obj, j);
-        if (list instanceof vve) {
-            unmodifiableList = ((vve) list).zze();
-        } else if (!awe.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof p0f) && (list instanceof bue)) {
-                bue bueVar = (bue) list;
-                if (bueVar.zza()) {
-                    bueVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
+    @Override
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return nve.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        a5f.d(j, obj, unmodifiableList);
+    }
+
+    @Override
+    public final s4f zzb(Class cls) {
+        String str;
+        String str2;
+        switch (this.a) {
+            case 0:
+                if (!nve.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    if (name.length() != 0) {
+                        str2 = "Unsupported message type: ".concat(name);
+                    } else {
+                        str2 = new String("Unsupported message type: ");
+                    }
+                    throw new IllegalArgumentException(str2);
+                }
+                try {
+                    return (s4f) nve.f(cls.asSubclass(nve.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    if (name2.length() != 0) {
+                        str = "Unable to get message info for ".concat(name2);
+                    } else {
+                        str = new String("Unable to get message info for ");
+                    }
+                    throw new RuntimeException(str, e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

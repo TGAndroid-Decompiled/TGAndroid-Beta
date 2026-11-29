@@ -1,17 +1,6 @@
 package defpackage;
-public final class gpe implements zq7 {
-    public static final gpe a = new Object();
-
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class gpe {
+    public static final java.lang.Object a(defpackage.qn4 r8, defpackage.gr8 r9, boolean r10, defpackage.gy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gpe.a(qn4, gr8, boolean, gy2):java.lang.Object");
     }
 }

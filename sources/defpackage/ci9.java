@@ -1,100 +1,90 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ci9 implements rj9 {
-    public final p07 a;
-    public final mk0 b;
-    public final pi9 c;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public final class ci9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public ci9(pi9 pi9Var, p07 p07Var, mk0 mk0Var) {
-        this.c = pi9Var;
-        this.a = p07Var;
-        this.b = mk0Var;
+    public ci9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final void a() {
-        p07 p07Var = this.a;
-        p07Var.a = (byte) 3;
-        pi9 pi9Var = this.c;
-        pi9Var.h4.remove(p07Var);
-        pi9Var.s4(this.b, p07Var);
-        pi9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            p07 p07Var = this.a;
-            p07Var.j = i;
-            p07Var.k = i2;
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
         }
-        View D1 = this.c.D1(this.b);
-        if (D1 instanceof mj9) {
-            D1.requestLayout();
-            D1.invalidate();
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-    }
-
-    @Override
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        p07 p07Var = this.a;
-        p07Var.g = photo;
-        p07Var.a = (byte) 2;
-        TLRPC.PhotoSize w = xb4.w(photo.sizes, hl.Y0(false), false, null, false);
-        if (w != null && (i = w.w) > 0 && (i2 = w.h) > 0) {
-            p07Var.j = i;
-            p07Var.k = i2;
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new ci9(2131231563, nd6.M0(2131753991, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new ci9(2131231564, nd6.M0(2131753990, null), "##", "/h2"));
+            d.add(new ci9(2131231565, nd6.M0(2131753989, null), "###", "/h3"));
+            d.add(new ci9(2131231566, nd6.M0(2131753988, null), "####", "/h4"));
+            d.add(new ci9(2131231567, nd6.M0(2131753987, null), "#####", "/h5"));
+            d.add(new ci9(2131231568, nd6.M0(2131753986, null), "######", "/h6"));
+            d.add(new ci9(2131231585, nd6.M0(2131753957, null), "|", "/quote"));
+            d.add(new ci9(2131231584, nd6.M0(2131753958, null), "/pullquote"));
+            d.add(new ci9(2131231556, nd6.M0(2131754016, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new ci9(2131231559, nd6.M0(2131753993, null), "/footer"));
+            d.add(new ci9(2131231569, nd6.M0(2131754012, null), "-", "/list"));
+            d.add(new ci9(2131231581, nd6.M0(2131754009, null), "1."));
+            d.add(new ci9(2131231602, nd6.M0(2131753965, null), "[]", "/todo", "/checklist"));
+            d.add(new ci9(2131231557, nd6.M0(2131754007, null), ">", "/toggle", "/details"));
+            d.add(new ci9(2131231553, nd6.M0(2131745706, null), "/button"));
+            d.add(new ci9(2131231589, nd6.M0(2131754008, null), "/table"));
+            d.add(new ci9(2131231574, nd6.M0(2131754010, null), "/math", "/latex", "/expression"));
+            d.add(new ci9(2131231558, nd6.M0(2131754014, null), "---"));
+            d.add(new ci9(2131231575, nd6.M0(2131754013, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new ci9(2131231575, nd6.M0(2131754006, null), "/video", "/vid", "/media"));
+            d.add(new ci9(2131231551, nd6.M0(2131754015, null), "/audio", "/music", "/media"));
+            d.add(new ci9(2131231573, nd6.M0(2131754011, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
         }
-        mk0 mk0Var = this.b;
-        TL_iv.PageBlock K3 = pi9.K3(mk0Var, p07Var);
-        if (K3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) K3).photo_id = photo.id;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ci9 ci9Var = (ci9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = ci9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : ci9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    }
+                }
+            }
+            arrayList.add(ci9Var);
         }
-        pi9 pi9Var = this.c;
-        pi9Var.h4.remove(p07Var);
-        pi9Var.p4(mk0Var);
-        pi9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-        p07 p07Var = this.a;
-        p07Var.h = document;
-        p07Var.a = (byte) 2;
-        mk0 mk0Var = this.b;
-        TL_iv.PageBlock K3 = pi9.K3(mk0Var, p07Var);
-        if (K3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) K3).video_id = document.id;
-        }
-        pi9 pi9Var = this.c;
-        pi9Var.h4.remove(p07Var);
-        pi9Var.p4(mk0Var);
-        pi9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void g(float f) {
-        this.a.f = f;
-        mk0 mk0Var = this.b;
-        pi9 pi9Var = this.c;
-        View D1 = pi9Var.D1(mk0Var);
-        if (D1 instanceof mj9) {
-            D1.requestLayout();
-            D1.invalidate();
-        }
-        pi9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
+        return arrayList;
     }
 }

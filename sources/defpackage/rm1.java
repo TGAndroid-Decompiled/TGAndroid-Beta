@@ -1,51 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
-public final class rm1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final byte c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import android.content.DialogInterface;
+public final class rm1 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final zv1 b;
 
-    public rm1(zu1 zu1Var, int i, int i2, CharacterStyle characterStyle, wb2 wb2Var) {
-        this.d = zu1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = wb2Var;
+    public rm1(zv1 zv1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                zu1 zu1Var = (zu1) obj3;
-                zu1Var.lc = i;
-                zu1Var.mc = b2;
-                zu1Var.nc = (CharacterStyle) obj2;
-                ((wb2) obj).invalidate();
+                zv1Var.qc(false);
                 return;
             default:
-                xqc xqcVar = (xqc) obj;
-                hl.c3(new b6c((zqc) obj3, new wqc(((Context) obj2).getApplicationContext(), i, b2, xqcVar), xqcVar, (byte) 22));
+                zv1Var.qc(false);
                 return;
         }
-    }
-
-    public rm1(zqc zqcVar, Context context, int i, int i2, xqc xqcVar) {
-        this.d = zqcVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = xqcVar;
     }
 }

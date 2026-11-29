@@ -1,23 +1,36 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class epa extends cpa {
-    public final long a;
-    public final long b;
-    public final List c;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class epa implements it5 {
+    public final cm7 a = new cm7();
+    public final jcd b = new jcd((byte) 7);
+    public final e29 c = new e29(new yib(2, null), (byte) 7);
 
-    public epa(long j, long j2, List list) {
-        this.a = j;
-        this.b = j2;
-        this.c = DesugarCollections.unmodifiableList(list);
+    public epa(String str) {
     }
 
     @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SCTE-35 SpliceInsertCommand { programSplicePts=");
-        sb.append(this.a);
-        sb.append(", programSplicePlaybackPositionUs= ");
-        return qu6.p(sb, this.b, " }");
+    public final Object a(v93 v93Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
+    }
+
+    @Override
+    public final Object b(fy2 fy2Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.ws4 r7, defpackage.fy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.epa.c(ws4, fy2):java.lang.Object");
+    }
+
+    @Override
+    public final pn4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.kt4 r6, defpackage.fy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.epa.e(kt4, fy2):java.lang.Object");
     }
 }

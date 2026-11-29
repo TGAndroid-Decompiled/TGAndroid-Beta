@@ -1,16 +1,15 @@
 package defpackage;
-public final class esd extends u3d {
-    public hg0 b;
-    public final int c;
+public final class esd {
+    public static final esd a;
+    public static final esd[] b;
 
-    public esd(hg0 hg0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = hg0Var;
-        this.c = i;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new esd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.esd.d(int, android.os.Parcel, android.os.Parcel):boolean");
+    public static esd[] values() {
+        return (esd[]) b.clone();
     }
 }

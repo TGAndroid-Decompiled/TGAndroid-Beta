@@ -1,63 +1,43 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.util.SparseArray;
-public final class ow {
-    public TextPaint a;
-    public final SparseArray b = new SparseArray();
-    public final SparseArray c = new SparseArray();
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public final SparseArray f = new SparseArray();
-    public final SparseArray g = new SparseArray();
-    public final SparseArray h = new SparseArray();
-    public final SparseArray i = new SparseArray();
-    public final SparseArray j = new SparseArray();
-    public final SparseArray k = new SparseArray();
-    public final SparseArray l = new SparseArray();
-    public final SparseArray m = new SparseArray();
-    public final SparseArray n = new SparseArray();
-    public final SparseArray o = new SparseArray();
-    public final SparseArray p = new SparseArray();
-    public final SparseArray q = new SparseArray();
-    public final SparseArray r = new SparseArray();
-    public final SparseArray s = new SparseArray();
-    public final SparseArray t = new SparseArray();
-    public final SparseArray u = new SparseArray();
-    public final SparseArray v = new SparseArray();
-    public final SparseArray w = new SparseArray();
-    public final SparseArray x = new SparseArray();
-    public final SparseArray y = new SparseArray();
-    public final SparseArray z = new SparseArray();
-    public final SparseArray A = new SparseArray();
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.o;
+public final class ow extends View {
+    public final pw a;
 
-    public static void a(xi5 xi5Var, SparseArray sparseArray) {
-        for (int i = 0; i < sparseArray.size(); i++) {
-            int keyAt = sparseArray.keyAt(i);
-            TextPaint textPaint = (TextPaint) sparseArray.valueAt(i);
-            if (textPaint != null) {
-                if ((keyAt & 8) == 0 && (keyAt & 512) == 0) {
-                    textPaint.setColor(aob.w0(null, aob.G6, false));
-                } else {
-                    textPaint.setColor(aob.w0(null, aob.J6, false));
-                }
-            }
-        }
+    public ow(pw pwVar, Activity activity) {
+        super(activity);
+        this.a = pwVar;
     }
 
-    public static void b(int i, TextPaint textPaint, Typeface typeface, Typeface typeface2, Typeface typeface3, Typeface typeface4) {
-        if ((i & 1) != 0) {
-            if ((i & 2) != 0) {
-                textPaint.setTypeface(typeface2);
-            } else {
-                textPaint.setTypeface(typeface3);
-            }
-        } else if ((i & 2) != 0) {
-            textPaint.setTypeface(typeface4);
-        } else if ((i & 4) != 0) {
-        } else {
-            textPaint.setTypeface(typeface);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float L;
+        pw pwVar = this.a;
+        if (pwVar.e == null) {
+            return;
         }
+        int b = pwVar.c.b();
+        int L2 = hm.L(4.0f) + mk9.y(6.0f, b - 1, hm.L(7.0f) * b);
+        float f = pwVar.x + pwVar.w;
+        if (L2 < getMeasuredWidth()) {
+            L = (getMeasuredWidth() - L2) / 2.0f;
+        } else {
+            int L3 = hm.L(13.0f);
+            int measuredWidth = ((getMeasuredWidth() - hm.L(8.0f)) / 2) / L3;
+            L = hm.L(4.0f) - (Utilities.i(f - measuredWidth, Math.max(0, (b - (measuredWidth << 1)) - 1), 0.0f) * L3);
+        }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        for (int i = 0; i < pwVar.e.items.size(); i++) {
+            float max = Math.max(0.0f, 1.0f - Math.abs(i - f));
+            float L4 = (hm.L(1.0f) * max) + hm.L(2.0f);
+            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
+            canvas.drawCircle(hm.L(4.0f) + L + (hm.L(13.0f) * i), getMeasuredHeight() / 2.0f, L4, o.D1);
+        }
+        canvas.restore();
     }
 }

@@ -1,92 +1,46 @@
 package defpackage;
+public final class wed extends cfd {
+    public final transient int r;
+    public final transient int s;
+    public final cfd w;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class wed extends AbstractList implements dpd {
-    public boolean a = true;
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        return super.add(obj);
+    public wed(cfd cfdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = cfdVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+    public final Object get(int i) {
+        ecf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public void clear() {
-        h();
-        super.clear();
+    public final Object[] r() {
+        return this.w.r();
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        p3d.a();
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
     @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public final int size() {
+        return this.s;
     }
 
     @Override
-    public final boolean remove(Object obj) {
-        h();
-        return super.remove(obj);
+    public final int t() {
+        return this.w.s() + this.r + this.s;
     }
 
     @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
-    }
-
-    @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final cfd subList(int i, int i2) {
+        ecf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

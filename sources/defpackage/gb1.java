@@ -1,23 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class gb1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public boolean d;
+import android.animation.ValueAnimator;
+public final class gb1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final nb1 b;
 
-    public gb1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public gb1(nb1 nb1Var, byte b) {
+        this.a = b;
+        this.b = nb1Var;
     }
 
-    public final void a(String str) {
-        if (this.d) {
-            return;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nb1 nb1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nb1Var.a0 = floatValue;
+                nb1Var.b.setAlpha(1.0f - floatValue);
+                if (nb1Var.Y == 3) {
+                    nb1Var.c.setAlpha(1.0f - nb1Var.a0);
+                }
+                nb1Var.w.setAlpha(1.0f - nb1Var.a0);
+                nb1Var.y = (nb1Var.a0 * 0.25f) + 0.5f;
+                nb1Var.fragmentView.invalidate();
+                return;
+            default:
+                nb1Var.w.invalidate();
+                return;
         }
-        this.d = true;
-        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

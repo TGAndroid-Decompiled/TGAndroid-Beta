@@ -1,8 +1,12 @@
 package defpackage;
-public interface lr7 {
-    zy9 C();
+public final class lr7 {
+    public final long a;
+    public final long b;
+    public final boolean c;
 
-    long p(cb3 cb3Var);
-
-    void p0(long j);
+    public lr7(long j, long j2, boolean z) {
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+    }
 }

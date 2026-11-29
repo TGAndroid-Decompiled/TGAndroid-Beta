@@ -1,100 +1,118 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.Context;
 import android.graphics.drawable.Drawable;
-public final class kj3 extends Drawable {
-    public final byte a;
-    public Paint b;
-    public RectF c;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.ui.PhotoViewer;
+public final class kj3 extends a02 {
+    public final Object A0;
+    public final byte z0 = 0;
 
-    public kj3(byte b) {
-        this.a = b;
-        switch (b) {
+    public kj3(ml9 ml9Var, Context context, wqb wqbVar) {
+        super(2131232711, wqbVar, context, true);
+        this.A0 = ml9Var;
+    }
+
+    @Override
+    public final boolean b() {
+        switch (this.z0) {
+            case 0:
+            case 1:
+                return false;
             case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                return;
+                return ((qj9) this.A0).i0();
             default:
-                return;
+                return super.b();
         }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
+    public final boolean d() {
+        byte b = this.z0;
+        Object obj = this.A0;
+        switch (b) {
             case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - hl.L(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, hl.L(14.0f), hl.L(14.0f), this.b);
-                return;
             case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, hl.L(30.0f), hl.L(30.0f));
-                canvas.drawRoundRect(rectF2, hl.N(8.0f), hl.N(8.0f), this.b);
-                return;
+                return true;
+            case 2:
+                if (!((qj9) obj).M0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
+            case 3:
+                if (!((ml9) obj).a0 && this.w <= 0) {
+                    return false;
+                }
+                return true;
             default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                return;
+                return true;
         }
     }
 
     @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
+    public final int getFillColor() {
+        byte b = this.z0;
+        Object obj = this.A0;
+        switch (b) {
             case 1:
+                int i = brb.qg;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return ((PhotoViewer) obj).y0(i);
+            case 4:
+                return brb.v0(brb.S5, ((dha) obj).J0);
             default:
-                return -3;
+                return super.getFillColor();
         }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
+    public final boolean j() {
+        switch (this.z0) {
             case 0:
-                this.b.setAlpha(i);
-                return;
             case 1:
-                this.b.setAlpha(i);
-                return;
+            case 4:
+                return true;
+            case 2:
+            case 3:
             default:
-                this.b.setAlpha(i);
-                return;
+                return super.j();
         }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.z0) {
             case 0:
-            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(nd6.G(((bl3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
                 return;
             default:
-                this.b.setColorFilter(colorFilter);
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 return;
         }
     }
 
-    private final void a(ColorFilter colorFilter) {
+    public kj3(qj9 qj9Var, Context context, int i, wqb wqbVar) {
+        super(i, wqbVar, context, true);
+        this.A0 = qj9Var;
     }
 
-    private final void b(ColorFilter colorFilter) {
+    public kj3(dha dhaVar, Context context, wqb wqbVar) {
+        super(2131232711, wqbVar, context, false);
+        this.A0 = dhaVar;
     }
 
-    public kj3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+    public kj3(bl3 bl3Var, Context context, wqb wqbVar) {
+        super(2131232711, wqbVar, context, false);
+        this.A0 = bl3Var;
+    }
+
+    public kj3(PhotoViewer photoViewer, Context context, wqb wqbVar) {
+        super(2131232711, wqbVar, context, false);
+        this.A0 = photoViewer;
     }
 }

@@ -1,8 +1,20 @@
 package defpackage;
 
-import android.view.View;
+import android.os.Build;
+import android.widget.EdgeEffect;
 public abstract class ane {
-    public abstract View b(int i);
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return ou3.b(edgeEffect);
+        }
+        return 0.0f;
+    }
 
-    public abstract boolean c();
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return ou3.c(edgeEffect, f, f2);
+        }
+        nu3.a(edgeEffect, f, f2);
+        return f;
+    }
 }

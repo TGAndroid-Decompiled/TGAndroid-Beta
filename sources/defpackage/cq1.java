@@ -1,59 +1,47 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-public final class cq1 extends l01 {
-    public final byte d;
-    public final int e;
-    public final wb2 f;
-    public final zu1 g;
-    public final Object h;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
+import org.telegram.ui.Components.RadialProgressView;
+public final class cq1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final zv1 d;
 
-    public cq1(zu1 zu1Var, int i, Object obj, wb2 wb2Var, byte b) {
-        this.d = b;
-        this.g = zu1Var;
-        this.e = i;
-        this.h = obj;
-        this.f = wb2Var;
+    public cq1(zv1 zv1Var, boolean z, boolean z2, boolean z3) {
+        this.d = zv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
     }
 
     @Override
-    public final void c(boolean z) {
-        switch (this.d) {
-            case 0:
-                if (!z) {
-                    hl.d3(new zd(this, this.e, (byte) 14), 240L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    hl.d3(new zd(this, this.e, (byte) 17), 240L);
-                    return;
-                }
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        zv1 zv1Var = this.d;
+        zv1Var.b3 = null;
+        ImageView imageView = zv1Var.Y2;
+        int i3 = 4;
+        if (this.a) {
+            i = 0;
+        } else {
+            i = 4;
         }
-    }
-
-    @Override
-    public final void d() {
-        byte b = this.d;
-        wb2 wb2Var = this.f;
-        Object obj = this.h;
-        int i = this.e;
-        zu1 zu1Var = this.g;
-        switch (b) {
-            case 0:
-                zu1Var.lc = i;
-                zu1Var.mc = 1;
-                zu1Var.nc = (CharacterStyle) obj;
-                wb2Var.invalidate();
-                return;
-            default:
-                zu1Var.lc = i;
-                zu1Var.mc = 3;
-                zu1Var.oc = (String) obj;
-                wb2Var.invalidate();
-                return;
+        imageView.setVisibility(i);
+        ImageView imageView2 = zv1Var.a3;
+        if (this.b) {
+            i2 = 0;
+        } else {
+            i2 = 4;
         }
+        imageView2.setVisibility(i2);
+        RadialProgressView radialProgressView = zv1Var.Z2;
+        if (this.c) {
+            i3 = 0;
+        }
+        radialProgressView.setVisibility(i3);
     }
 }

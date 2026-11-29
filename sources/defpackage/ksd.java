@@ -1,8 +1,6 @@
 package defpackage;
-public abstract class ksd {
-    public void a() {
-    }
+public @interface ksd {
+    int zza();
 
-    public void b(int i, int i2) {
-    }
+    esd zzb() default esd.a;
 }

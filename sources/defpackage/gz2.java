@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class gz2 {
+public interface gz2 {
+    void o(long j);
 }

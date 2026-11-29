@@ -1,31 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class gq1 extends FrameLayout {
-    public final zu1 a;
+import android.view.ViewTreeObserver;
+public final class gq1 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a = 1;
+    public boolean b;
+    public final Object c;
+    public final Object d;
 
-    public gq1(zu1 zu1Var, Activity activity) {
-        super(activity);
-        this.a = zu1Var;
+    public gq1(db5 db5Var, ce2 ce2Var, boolean z) {
+        this.d = db5Var;
+        this.c = ce2Var;
+        this.b = z;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.M5(true);
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = (zv1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                qr1 qr1Var = zv1Var.p1;
+                if (qr1Var != null) {
+                    qr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return zv1Var.O6();
+            default:
+                db5 db5Var = (db5) obj2;
+                la5 la5Var = db5Var.J1;
+                la5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                db5Var.i4 = null;
+                ce2 ce2Var = (ce2) obj;
+                db5Var.T3.h(ce2Var);
+                if (db5Var.l2) {
+                    db5Var.l2 = false;
+                    db5Var.E0(true);
+                    if (this.b && ce2Var != null) {
+                        la5Var.x0(0);
+                    }
+                    db5Var.l2 = true;
+                } else {
+                    db5Var.E0(true);
+                }
+                db5Var.b.requestLayout();
+                return false;
         }
-        return super.dispatchKeyEvent(keyEvent);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), hl.L(300.0f));
-        if (min == 0) {
-            min = hl.L(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
+    public gq1(zv1 zv1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = zv1Var;
+        this.c = viewTreeObserver;
     }
 }

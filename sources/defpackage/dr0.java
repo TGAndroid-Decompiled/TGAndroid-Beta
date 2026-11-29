@@ -2,145 +2,153 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class dr0 extends LinearLayout {
-    public final byte a = 3;
-    public final Object b;
-    public final View c;
-    public final Object d;
-    public final Object e;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class dr0 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public ColorFilter f;
 
-    public dr0(int i, vnb vnbVar, Context context) {
-        super(context);
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setClipChildren(false);
-        frameLayout.setClipToPadding(false);
-        uya uyaVar = new uya(context, 70, 0);
-        frameLayout.addView(uyaVar, tre.c(-1.0f, -1));
-        it4 it4Var = new it4(context, 1, 2);
-        this.c = it4Var;
-        ys4 ys4Var = it4Var.b;
-        ys4Var.z = aob.Wk;
-        ys4Var.A = aob.Xk;
-        ys4Var.b();
-        it4Var.setStarParticlesView(uyaVar);
-        frameLayout.addView(it4Var, tre.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-        it4Var.setPaused(false);
-        cza czaVar = new cza(i, vnbVar, context);
-        this.d = czaVar;
-        iye.a(czaVar);
-        czaVar.setOnClickListener(new kla(this, (byte) 7));
-        frameLayout.addView(czaVar, tre.d(-2, -2.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, tre.c(150.0f, -1));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        bs2.t(textView, 1, 20.0f);
-        int i2 = aob.j5;
-        yob.X(textView, i2, vnbVar);
-        textView.setGravity(17);
-        addView(textView, tre.t(-2, -2, 1, 0, 2, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 14.0f);
-        yob.X(textView2, i2, vnbVar);
-        textView2.setGravity(17);
-        addView(textView2, tre.t(-2, -2, 1, 0, 9, 0, 18));
+    public dr0(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new Paint();
+        this.e = 255;
+        Drawable e = b10.e(context, 2131232164);
+        this.a = e;
+        e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
+        paint.setShader(new RadialGradient(400.0f, 213.0f, 500.0f, -4811527, -9674273, Shader.TileMode.CLAMP));
+        paint2.setColor(-1);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 2:
-                mm mmVar = (mm) this.e;
-                super.dispatchDraw(canvas);
-                Paint paint = (Paint) this.d;
-                paint.setColor(aob.v0(aob.a7, (vnb) this.b));
-                d79 d79Var = (d79) this.c;
-                float f = 1.0f;
-                if (d79Var != null) {
-                    if (!d79Var.canScrollVertically(1)) {
-                        f = 0.0f;
-                    }
-                    paint.setAlpha((int) (mmVar.e(false, f) * 255.0f));
-                } else {
-                    paint.setAlpha((int) (mmVar.e(false, 1.0f) * 255.0f));
-                }
-                canvas.drawRect(0.0f, 0.0f, getWidth(), hl.e1(), paint);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth > 0 && intrinsicHeight > 0) {
+            drawable.setAlpha(Math.round(this.e * f4));
+            drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+            canvas.save();
+            canvas.translate(f, f2);
+            canvas.scale(f3 / intrinsicWidth, f3 / intrinsicHeight);
+            canvas.translate((-intrinsicWidth) / 2.0f, (-intrinsicHeight) / 2.0f);
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public dr0(Context context) {
-        super(context);
-        setOrientation(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.d = frameLayout;
-        addView(frameLayout, tre.r(-1, -2, 1));
-        frameLayout.setClipChildren(false);
-        setClipChildren(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 22.0f);
-        textView.setTypeface(hl.o());
-        textView.setGravity(1);
-        addView(textView, tre.q(-2, -2, 0.0f, 1, 16, 20, 16, 0));
-        p66 p66Var = new p66(context, null);
-        this.c = p66Var;
-        p66Var.setTextSize(1, 14.0f);
-        p66Var.setLineSpacing(hl.L(2.0f), 1.0f);
-        p66Var.setGravity(1);
-        addView(p66Var, tre.q(-1, -2, 0.0f, 1, 24, 7, 24, 0));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.e = frameLayout2;
-        addView(frameLayout2, tre.r(-1, -2, 1));
-        frameLayout2.setClipChildren(false);
+    public final void b(Canvas canvas, Rect rect, float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = rect.left;
+        float f8 = rect.top;
+        canvas.drawLine((f3 * f) + f7, (f4 * f2) + f8, (f5 * f) + f7, (f6 * f2) + f8, this.c);
     }
 
-    public dr0(Context context, vnb vnbVar) {
-        super(context);
-        setPadding(hl.L(24.0f), hl.L(21.0f), hl.L(24.0f), hl.L(21.0f));
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        int i = aob.y6;
-        yob.X(textView, i, vnbVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        textView.setTextAlignment(4);
-        addView(textView, tre.k(0.0f, 0.0f, 0.0f, 19.0f, -1, -2));
-        ub ubVar = new ub(context, true, vnbVar, (byte) 2);
-        this.c = ubVar;
-        ubVar.setMinWidth(hl.L(200.0f));
-        ubVar.i(ob6.M0(2131746444, null), false, true);
-        addView(ubVar, tre.r(-2, 44, 17));
-        u8 u8Var = new u8(context, vnbVar);
-        this.d = u8Var;
-        yob.X(u8Var, i, vnbVar);
-        u8Var.setText(ob6.M0(2131746430, null));
-        u8Var.setTextSize(1, 14.0f);
-        u8Var.setTextAlignment(4);
-        u8Var.setGravity(17);
-        u8Var.setTypeface(hl.o());
-        addView(u8Var, tre.t(165, -2, 17, 0, 17, 0, 12));
-        c51 c51Var = new c51(vnbVar, context, false);
-        this.e = c51Var;
-        c51Var.setMinWidth(hl.L(200.0f));
-        addView(c51Var, tre.r(-2, 44, 17));
+    @Override
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.e != 0) {
+            ColorFilter colorFilter = this.f;
+            if (colorFilter != null) {
+                Paint paint = this.d;
+                paint.setColorFilter(colorFilter);
+                i = canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, paint);
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                i = -1;
+            }
+            float width = bounds.width() / 800.0f;
+            float height = bounds.height() / 427.0f;
+            int i2 = this.e;
+            Canvas canvas3 = canvas2;
+            Paint paint2 = this.b;
+            paint2.setAlpha(i2);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            canvas3.drawRect(0.0f, 0.0f, 800.0f, 427.0f, paint2);
+            canvas3.restore();
+            int i3 = this.e;
+            Paint paint3 = this.c;
+            paint3.setAlpha(i3);
+            paint3.setStrokeWidth(Math.min(width, height) * 16.4f);
+            b(canvas3, bounds, width, height, 449.809f, 246.04f, 483.703f, 212.418f);
+            b(canvas3, bounds, width, height, 483.703f, 212.418f, 451.291f, 179.901f);
+            b(canvas3, bounds, width, height, 350.197f, 246.04f, 316.302f, 212.418f);
+            b(canvas3, bounds, width, height, 316.302f, 212.418f, 348.716f, 179.901f);
+            b(canvas3, bounds, width, height, 379.613f, 278.0f, 420.657f, 146.0f);
+            canvas3.save();
+            canvas3.translate(bounds.left, bounds.top);
+            canvas3.scale(width, height);
+            a(299.339f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(500.651f, 60.9305f, 56.0f, 0.1629f, canvas3);
+            a(579.018f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(220.979f, 225.477f, 56.0f, 0.2239f, canvas3);
+            a(548.102f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(400.0f, 382.172f, 52.0f, 0.123f, canvas3);
+            a(251.891f, 359.18f, 52.0f, 0.1816f, canvas3);
+            a(698.424f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(572.549f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(650.19f, 61.1149f, 42.0f, 0.0764f, canvas3);
+            a(399.994f, 18.0016f, 42.0f, 0.1231f, canvas3);
+            a(149.799f, 61.1149f, 42.0f, 0.0753f, canvas3);
+            a(227.44f, 125.064f, 42.0f, 0.2409f, canvas3);
+            a(101.565f, 175.361f, 42.0f, 0.12f, canvas3);
+            a(167.057f, 316.916f, 42.0f, 0.15f, canvas3);
+            a(114.502f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(678.299f, 408.888f, 42.0f, 0.075f, canvas3);
+            a(655.947f, 316.916f, 42.0f, 0.15f, canvas3);
+            canvas3.restore();
+            if (i >= 0) {
+                canvas3.restoreToCount(i);
+            }
+        }
     }
 
-    public dr0(Context context, vnb vnbVar, d79 d79Var) {
-        super(context);
-        this.d = new Paint(1);
-        this.e = new mm(this);
-        this.b = vnbVar;
-        this.c = d79Var;
+    @Override
+    public final int getIntrinsicHeight() {
+        return hm.L(427.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return hm.L(800.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        int max = Math.max(0, Math.min(255, i));
+        if (this.e != max) {
+            this.e = max;
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        if (this.f != colorFilter) {
+            this.f = colorFilter;
+            invalidateSelf();
+        }
     }
 }

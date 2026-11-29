@@ -1,19 +1,15 @@
 package defpackage;
+public final class h7a implements kfc {
+    public final byte a;
+    public final s7a b;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class h7a implements RequestDelegate {
-    public final TLRPC.TL_messages_startHistoryImport a;
-    public final i7a b;
-
-    public h7a(i7a i7aVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
-        this.b = i7aVar;
-        this.a = tL_messages_startHistoryImport;
+    public h7a(s7a s7aVar, byte b) {
+        this.a = b;
+        this.b = s7aVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        hl.c3(new jr9(this, tL_error, this.a, (byte) 8));
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h7a.a(java.lang.Object, java.lang.Object):void");
     }
 }

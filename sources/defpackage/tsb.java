@@ -1,125 +1,321 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class tsb {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.util.SparseIntArray;
+public final class tsb implements wqb {
+    public wqb a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final Paint c = new Paint(3);
+    public final Paint d = new Paint(3);
+    public final Paint e;
+    public final TextPaint f;
+    public final TextPaint g;
+    public final TextPaint h;
+    public Bitmap i;
+    public BitmapShader j;
+    public Matrix k;
+    public final stb l;
+    public final stb m;
 
-    public tsb(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new Object());
+    public tsb(stb stbVar) {
+        this.m = stbVar;
+        this.l = stbVar;
+        Paint paint = new Paint(3);
+        this.e = paint;
+        TextPaint textPaint = new TextPaint();
+        this.f = textPaint;
+        TextPaint textPaint2 = new TextPaint();
+        this.g = textPaint2;
+        TextPaint textPaint3 = new TextPaint();
+        this.h = textPaint3;
+        textPaint.setTextSize(hm.L(Math.max(16, rha.S0) - 2));
+        textPaint2.setTextSize(hm.L(Math.max(16, rha.S0) - 2));
+        textPaint3.setTextSize(hm.L(15.0f));
+        textPaint3.setTypeface(hm.o());
+        paint.setColor(352321536);
+    }
+
+    @Override
+    public final boolean a() {
+        ktb ktbVar = this.m.r1;
+        if (ktbVar != null) {
+            return ktbVar.a();
+        }
+        ktb ktbVar2 = this.l.r1;
+        if (ktbVar2 != null) {
+            return ktbVar2.a();
+        }
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            return wqbVar.a();
+        }
+        return brb.I.o();
+    }
+
+    @Override
+    public final void b(float f, float f2, int i, int i2) {
+        BitmapShader bitmapShader;
+        Bitmap bitmap = this.i;
+        if (bitmap != null && (bitmapShader = this.j) != null) {
+            brb.r(bitmap, bitmapShader, this.k, i, i2, f, f2);
+        } else {
+            brb.q(f, f2, i, i2);
         }
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        ssb ssbVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            ssb ssbVar2 = (ssb) arrayList.get(i2);
-            paint.setAlpha((int) (ssbVar2.f * 255.0f * f2));
-            canvas.drawPoint(ssbVar2.a, ssbVar2.b, paint);
-        }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (!arrayList2.isEmpty()) {
-                arrayList2.remove(i);
-                ssbVar = (ssb) arrayList2.get(i);
-            } else {
-                ssbVar = new Object();
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                ssbVar.a = hl.R1(this.g, centerX, f3);
-                ssbVar.b = hl.R1(this.h, centerY, f3);
-            } else {
-                ssbVar.a = centerX;
-                ssbVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            ssbVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double d4 = nextInt;
-            ssb ssbVar3 = ssbVar;
-            ssbVar3.d = (float) ik8.d(d4, d2, Math.sin(nextInt) * d3);
-            ssbVar3.f = 1.0f;
-            ssbVar3.h = 0.0f;
-            if (this.b) {
-                ssbVar3.g = secureRandom.nextInt(200) + 600;
-                ssbVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                ssbVar3.g = secureRandom.nextInt(100) + 400;
-                ssbVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(ssbVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
-        }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            ssb ssbVar4 = (ssb) arrayList.get(i4);
-            float f4 = ssbVar4.h;
-            float f5 = ssbVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(ssbVar4);
+    @Override
+    public final ColorFilter c() {
+        return brb.v3;
+    }
+
+    @Override
+    public final Paint d(String str) {
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1490966183:
+                if (str.equals("paintChatActionText2")) {
+                    c = 0;
+                    break;
                 }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                ssbVar4.f = 1.0f - hl.F.getInterpolation(f4 / f5);
-                float f6 = ssbVar4.a;
-                float f7 = ssbVar4.c;
-                float f8 = ssbVar4.e;
-                float f9 = (float) min;
-                ssbVar4.a = qu6.d(f7 * f8, f9, 200.0f, f6);
-                ssbVar4.b = (((ssbVar4.d * f8) * f9) / 200.0f) + ssbVar4.b;
-                ssbVar4.h += f9;
-            }
-            i4++;
+                break;
+            case 561929466:
+                if (str.equals("paintChatActionBackground")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case 1712385955:
+                if (str.equals("paintChatBotButton")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 1790254137:
+                if (str.equals("paintChatActionBackgroundDarken")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 1897339317:
+                if (str.equals("paintChatActionBackgroundSelected")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 2030114297:
+                if (str.equals("paintChatActionText")) {
+                    c = 5;
+                    break;
+                }
+                break;
         }
-        this.a = elapsedRealtime;
+        switch (c) {
+            case 0:
+                return this.g;
+            case 1:
+                return this.c;
+            case 2:
+                return this.h;
+            case 3:
+                return this.e;
+            case 4:
+                return this.d;
+            case 5:
+                return this.f;
+            default:
+                wqb wqbVar = this.a;
+                if (wqbVar != null) {
+                    return wqbVar.d(str);
+                }
+                return brb.T0(str);
+        }
     }
 
-    public tsb() {
-        this(40);
+    @Override
+    public final boolean e() {
+        return rha.D0;
+    }
+
+    @Override
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override
+    public final boolean g() {
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            return wqbVar.g();
+        }
+        return brb.b1();
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            return wqbVar.getDrawable(str);
+        }
+        return brb.P0(str);
+    }
+
+    @Override
+    public final int h(int i) {
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            return wqbVar.h(i);
+        }
+        return brb.w0(null, i, false);
+    }
+
+    @Override
+    public final int j(int i) {
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            return wqbVar.j(i);
+        }
+        return h(i);
+    }
+
+    public final void k(Drawable drawable, Drawable drawable2, Float f) {
+        Bitmap bitmap;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        int i = brb.cd;
+        int h = h(i);
+        int h2 = h(brb.dd);
+        if (drawable == null) {
+            drawable = drawable2;
+        }
+        boolean z = drawable instanceof lj7;
+        TextPaint textPaint = this.g;
+        TextPaint textPaint2 = this.f;
+        if ((z || (drawable instanceof BitmapDrawable)) && rha.o() != 0 && ga6.e(32)) {
+            if (z) {
+                bitmap = ((lj7) drawable).k;
+            } else if (drawable instanceof BitmapDrawable) {
+                bitmap = ((BitmapDrawable) drawable).getBitmap();
+            } else {
+                bitmap = null;
+            }
+            if (this.i != bitmap) {
+                this.i = bitmap;
+                Bitmap bitmap2 = this.i;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.j = new BitmapShader(bitmap2, tileMode, tileMode);
+                if (this.k == null) {
+                    this.k = new Matrix();
+                }
+            }
+            textPaint2.setColor(-1);
+            textPaint.setColor(-1);
+            textPaint2.linkColor = -1;
+            this.h.setColor(-1);
+        } else {
+            this.i = null;
+            this.j = null;
+            int i2 = brb.Zc;
+            textPaint2.setColor(h(i2));
+            textPaint.setColor(h(i2));
+            textPaint2.linkColor = h(brb.ad);
+        }
+        Paint paint = this.c;
+        paint.setColor(h);
+        Paint paint2 = this.d;
+        paint2.setColor(h2);
+        if (this.j != null && (this.b.indexOfKey(i) < 0 || z || (drawable instanceof BitmapDrawable))) {
+            ColorMatrix colorMatrix = new ColorMatrix();
+            if (z) {
+                float f6 = -0.06f;
+                if (((lj7) drawable).q >= 0.0f) {
+                    colorMatrix.setSaturation(1.6f);
+                    if (a()) {
+                        f5 = 0.97f;
+                    } else {
+                        f5 = 0.92f;
+                    }
+                    hm.l2(colorMatrix, f5);
+                    if (a()) {
+                        f6 = 0.12f;
+                    }
+                    hm.h(colorMatrix, f6);
+                } else {
+                    colorMatrix.setSaturation(1.1f);
+                    if (a()) {
+                        f4 = 0.4f;
+                    } else {
+                        f4 = 0.8f;
+                    }
+                    hm.l2(colorMatrix, f4);
+                    if (a()) {
+                        f6 = 0.08f;
+                    }
+                    hm.h(colorMatrix, f6);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                if (a()) {
+                    f2 = 0.9f;
+                } else {
+                    f2 = 0.84f;
+                }
+                hm.l2(colorMatrix, f2);
+                if (a()) {
+                    f3 = -0.04f;
+                } else {
+                    f3 = 0.06f;
+                }
+                hm.h(colorMatrix, f3);
+            }
+            if (z) {
+                float f7 = ((lj7) drawable).q;
+                if (f != null) {
+                    f7 = f.floatValue();
+                }
+                if (f7 >= 0.0f) {
+                    colorMatrix.setSaturation(1.8f);
+                    hm.l2(colorMatrix, 0.97f);
+                    hm.h(colorMatrix, 0.03f);
+                } else {
+                    colorMatrix.setSaturation(0.5f);
+                    hm.l2(colorMatrix, 0.35f);
+                    hm.h(colorMatrix, 0.03f);
+                }
+            } else {
+                colorMatrix.setSaturation(1.6f);
+                hm.l2(colorMatrix, 0.97f);
+                hm.h(colorMatrix, 0.06f);
+            }
+            paint.setShader(this.j);
+            paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+            paint.setAlpha(255);
+            paint2.setShader(this.j);
+            ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+            hm.l2(colorMatrix2, 0.85f);
+            paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
+            paint2.setAlpha(255);
+            return;
+        }
+        paint.setColorFilter(null);
+        paint.setShader(null);
+        paint2.setColorFilter(null);
+        paint2.setShader(null);
+    }
+
+    @Override
+    public final void i(int i, int i2) {
     }
 }

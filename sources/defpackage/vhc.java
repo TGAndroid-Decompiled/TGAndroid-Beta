@@ -1,8 +1,4 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class vhc {
-    public thc b;
-    public final ArrayList a = new ArrayList();
-    public final uhc c = new Object();
+public interface vhc {
+    public static final bc9 a = kq5.u(new dmf((byte) 28));
 }

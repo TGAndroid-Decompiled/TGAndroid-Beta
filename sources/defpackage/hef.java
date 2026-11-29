@@ -1,25 +1,28 @@
 package defpackage;
-public final class hef extends ljf {
+public final class hef extends umf {
     private static final hef zzb;
     private int zzd;
-    private tjf zze;
-    private tjf zzf;
-    private wef zzg;
+    private String zze = "";
+    private String zzf = "";
 
     static {
         hef hefVar = new hef();
         zzb = hefVar;
-        ljf.e(hef.class, hefVar);
+        umf.e(hef.class, hefVar);
     }
 
-    public hef() {
-        hlf hlfVar = hlf.d;
-        this.zze = hlfVar;
-        this.zzf = hlfVar;
+    public static fef l() {
+        return (fef) zzb.j();
+    }
+
+    public static void m(hef hefVar, String str) {
+        str.getClass();
+        hefVar.zzd |= 1;
+        hefVar.zze = str;
     }
 
     @Override
-    public final Object h(int i, ljf ljfVar) {
+    public final Object h(int i, umf umfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -30,11 +33,11 @@ public final class hef extends ljf {
                         }
                         return zzb;
                     }
-                    return new kjf(zzb);
+                    return new tmf(zzb);
                 }
                 return new hef();
             }
-            return new ilf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", fff.class, "zzf", taf.class, "zzg"});
+            return new rof(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

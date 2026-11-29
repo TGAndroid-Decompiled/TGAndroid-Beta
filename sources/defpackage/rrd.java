@@ -1,42 +1,10 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class rrd extends d05 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof sxd) {
-            return (sxd) queryLocalInterface;
-        }
-        return new sxd(iBinder);
-    }
-
-    @Override
-    public final a94[] f() {
-        return fmd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
-    }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class rrd extends y8f {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(urd.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(urd.class, urd.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(asd.class, urd.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(asd.class, mrd.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(asd.class, Object.class, "a");
 }

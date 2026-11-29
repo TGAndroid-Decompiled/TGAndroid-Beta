@@ -1,7 +1,7 @@
 package defpackage;
-public final class jqb extends r47 {
+public final class jqb extends hl0 {
     @Override
-    public final boolean j5() {
-        return false;
+    public final void a(ntd ntdVar) {
+        ntdVar.p(this);
     }
 }

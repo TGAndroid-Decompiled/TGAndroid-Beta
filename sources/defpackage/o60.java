@@ -1,19 +1,25 @@
 package defpackage;
-public final class o60 implements zq7 {
+public final class o60 implements et7 {
     public static final o60 a = new Object();
-    public static final sa4 b = sa4.c("rolloutVariant");
-    public static final sa4 c = sa4.c("parameterKey");
-    public static final sa4 d = sa4.c("parameterValue");
-    public static final sa4 e = sa4.c("templateVersion");
+    public static final vb4 b = vb4.c("requestTimeMs");
+    public static final vb4 c = vb4.c("requestUptimeMs");
+    public static final vb4 d = vb4.c("clientInfo");
+    public static final vb4 e = vb4.c("logSource");
+    public static final vb4 f = vb4.c("logSourceName");
+    public static final vb4 g = vb4.c("logEvent");
+    public static final vb4 h = vb4.c("qosTier");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        wz2 wz2Var = (wz2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ((i90) wz2Var).a);
-        i90 i90Var = (i90) wz2Var;
-        ar7Var.a(c, i90Var.b);
-        ar7Var.a(d, i90Var.c);
-        ar7Var.g(e, i90Var.d);
+        dg6 dg6Var = (dg6) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.g(b, ((db0) dg6Var).a);
+        db0 db0Var = (db0) dg6Var;
+        ft7Var.g(c, db0Var.b);
+        ft7Var.a(d, db0Var.c);
+        ft7Var.a(e, db0Var.d);
+        ft7Var.a(f, db0Var.e);
+        ft7Var.a(g, db0Var.f);
+        ft7Var.a(h, e19.a);
     }
 }

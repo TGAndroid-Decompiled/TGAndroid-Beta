@@ -1,20 +1,52 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class b44 extends wp5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class b44 implements ListIterator {
+    public static final b44 a = new Object();
 
     @Override
-    public final yi6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(di5.a(a));
-        }
-        return null;
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final char c() {
-        return '&';
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int nextIndex() {
+        return 0;
+    }
+
+    @Override
+    public final Object previous() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final int previousIndex() {
+        return -1;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

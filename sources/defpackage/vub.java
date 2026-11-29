@@ -1,11 +1,14 @@
 package defpackage;
-public enum vub extends rwb {
-    public vub() {
-        super("ScriptDataDoubleEscapeStart", 27);
+public final class vub {
+    public long a;
+    public final long b;
+
+    public vub(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        rwb.a(bubVar, ik1Var, rwb.S, rwb.L);
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
     }
 }

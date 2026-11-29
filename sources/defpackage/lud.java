@@ -1,10 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 public abstract class lud {
-    public static final hx5 a(hx5 hx5Var) {
-        hx5Var.getClass();
-        if (hx5Var.d().c()) {
-            return hx5Var;
-        }
-        return new bq7(hx5Var);
+    public static Drawable a(Context context, int i) {
+        return pg9.d().g(context, i);
     }
 }

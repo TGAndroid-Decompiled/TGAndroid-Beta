@@ -1,126 +1,126 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
 import android.view.View;
+import android.widget.ScrollView;
 import android.widget.TextView;
-public final class qac extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final k43 h = new k43(0.0f, 0.5f, 0.5f, 1.0f);
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class qac extends ScrollView {
+    public final int[] a;
+    public final Rect b;
+    public boolean c;
+    public final rac d;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                i2 = (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') ? 3 : 3;
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            qac qacVar = new qac();
-            qacVar.a = textView;
-            qacVar.n = false;
-            spannableStringBuilder.setSpan(qacVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        if (spannableStringBuilder == null) {
-            return str;
-        }
-        return spannableStringBuilder;
-    }
-
-    public final void b(dl1 dl1Var) {
-        this.a = dl1Var;
-        this.n = false;
+    public qac(rac racVar, Context context) {
+        super(context);
+        this.d = racVar;
+        this.a = new int[2];
+        this.b = new Rect();
+        this.c = true;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        float f4;
-        float x;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        if (this.r) {
-            f2 = textPaint.getFontMetrics().ascent;
-        } else {
-            f2 = textPaint.getFontMetrics().top;
-        }
-        float f5 = -f2;
-        float f6 = textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top;
-        if (this.n) {
-            f3 = 0.05f;
-        } else {
-            f3 = 0.0365f;
-        }
-        float f7 = f6 * f3;
-        float f8 = f5 - f7;
-        if (this.e) {
-            if (System.currentTimeMillis() - this.f > 1000) {
-                this.e = false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = false;
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        a aVar;
+        boolean z;
+        boolean z2;
+        Integer num;
+        float f;
+        a aVar2;
+        super.onScrollChanged(i, i2, i3, i4);
+        rac racVar = this.d;
+        TextView textView = racVar.c;
+        if (textView != null) {
+            int[] iArr = this.a;
+            textView.getLocationOnScreen(iArr);
+            int measuredHeight = racVar.c.getMeasuredHeight() + iArr[1];
+            aVar = ((e) racVar).actionBar;
+            if (measuredHeight < aVar.getBottom()) {
+                z = true;
+            } else {
+                z = false;
             }
-        } else {
-            float f9 = this.d + 0.053333335f;
-            this.d = f9;
-            if (f9 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
+            if (racVar.c.getTag() == null) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f10 = measureText / 2.0f;
-            float f11 = (i7 * measureText) + f + f10;
-            if (i7 == this.b) {
-                f11 = hl.R1(f11, bs2.i(measureText, i7 + 1, f, f10), this.d);
-                float f12 = this.d;
-                if (f12 < 0.5f) {
-                    x = f12 / 0.5f;
+            if (z != z2) {
+                TextView textView2 = racVar.c;
+                if (z) {
+                    num = null;
                 } else {
-                    x = qd4.x(f12, 0.5f, 0.5f, 1.0f);
+                    num = 1;
                 }
-                f4 = hl.R1(f8, f8 - f10, this.h.getInterpolation(x));
-            } else {
-                if (i7 == this.c) {
-                    f11 = hl.R1(f11, bs2.i(measureText, i7 - 1, f, f10), this.d);
+                textView2.setTag(num);
+                AnimatorSet animatorSet = racVar.L;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    racVar.L = null;
                 }
-                f4 = f8;
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                racVar.L = animatorSet2;
+                b91 b91Var = racVar.E;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = {f};
+                Property property = View.ALPHA;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(b91Var, property, fArr);
+                aVar2 = ((e) racVar).actionBar;
+                yoa titleTextView = aVar2.getTitleTextView();
+                if (z) {
+                    f2 = 1.0f;
+                }
+                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
+                racVar.L.setDuration(150L);
+                racVar.L.addListener(new ocb(this, (byte) 12));
+                racVar.L.start();
             }
-            canvas.drawCircle(f11, f4, f7, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
         }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    public final void requestChildFocus(View view, View view2) {
+        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
+            scrollToDescendant(view2);
+        }
+        super.requestChildFocus(view, view2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        this.c = true;
+        super.requestLayout();
+    }
+
+    @Override
+    public final void scrollToDescendant(View view) {
+        Rect rect = this.b;
+        view.getDrawingRect(rect);
+        offsetDescendantRectToMyCoords(view, rect);
+        rect.bottom = hm.L(120.0f) + rect.bottom;
+        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
+        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
+            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
+        }
+        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
+            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
+        }
     }
 }

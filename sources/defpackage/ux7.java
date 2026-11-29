@@ -1,195 +1,409 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.util.SparseBooleanArray;
-import java.util.ArrayList;
-import java.util.concurrent.TimeoutException;
-public final class ux7 {
-    public byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+public final class ux7 extends FrameLayout implements kp7 {
+    public static final List x = Arrays.asList(new rx7(0, 1, 20, 0), new rx7(0, 2, 20, 40), new rx7(1, 0, 0, 20), new rx7(1, 2, 60, 40), new rx7(2, 0, 40, 20), new rx7(2, 1, 40, 60));
+    public int a;
+    public final t49 b;
+    public final ImageView c;
+    public final ImageView d;
+    public final View e;
+    public final tx7 f;
+    public sx7 h;
+    public int n;
+    public int r;
+    public int s;
+    public String w;
 
-    public ux7(Bitmap bitmap) {
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        this.a = (byte) 16;
-        ArrayList arrayList2 = new ArrayList();
-        this.d = arrayList2;
-        if (!bitmap.isRecycled()) {
-            arrayList2.add(lyc.h);
-            this.b = bitmap;
-            arrayList.add(ujb.d);
-            arrayList.add(ujb.e);
-            arrayList.add(ujb.f);
-            arrayList.add(ujb.g);
-            arrayList.add(ujb.h);
-            arrayList.add(ujb.i);
+    public ux7(Context context) {
+        super(context);
+        this.a = 0;
+        setWillNotDraw(false);
+        View view = new View(context);
+        this.e = view;
+        view.setOnClickListener(new View.OnClickListener(this) {
+            public final ux7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ux7 ux7Var = this.b;
+                switch (b) {
+                    case 0:
+                        ux7Var.h.a();
+                        return;
+                    case 1:
+                        ux7Var.d((ux7Var.a + 1) % 3, true);
+                        return;
+                    case 2:
+                        ux7Var.h.b();
+                        return;
+                    case 3:
+                        ux7Var.h.t();
+                        return;
+                    default:
+                        ux7Var.h.D();
+                        return;
+                }
+            }
+        });
+        addView(view, dve.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
+        ?? imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.f(2131624134, 24, 24, null);
+        q49 animatedDrawable = imageView.getAnimatedDrawable();
+        animatedDrawable.h = true;
+        animatedDrawable.K(20);
+        animatedDrawable.H(20);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView.setOnClickListener(new View.OnClickListener(this) {
+            public final ux7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ux7 ux7Var = this.b;
+                switch (b) {
+                    case 0:
+                        ux7Var.h.a();
+                        return;
+                    case 1:
+                        ux7Var.d((ux7Var.a + 1) % 3, true);
+                        return;
+                    case 2:
+                        ux7Var.h.b();
+                        return;
+                    case 3:
+                        ux7Var.h.t();
+                        return;
+                    default:
+                        ux7Var.h.D();
+                        return;
+                }
+            }
+        });
+        imageView.setPadding(hm.L(2.0f), hm.L(2.0f), hm.L(2.0f), hm.L(2.0f));
+        addView((View) imageView, dve.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(2131232405);
+        imageView2.setPadding(hm.L(1.0f), hm.L(1.0f), hm.L(1.0f), hm.L(1.0f));
+        imageView2.setOnClickListener(new View.OnClickListener(this) {
+            public final ux7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ux7 ux7Var = this.b;
+                switch (b) {
+                    case 0:
+                        ux7Var.h.a();
+                        return;
+                    case 1:
+                        ux7Var.d((ux7Var.a + 1) % 3, true);
+                        return;
+                    case 2:
+                        ux7Var.h.b();
+                        return;
+                    case 3:
+                        ux7Var.h.t();
+                        return;
+                    default:
+                        ux7Var.h.D();
+                        return;
+                }
+            }
+        });
+        addView(imageView2, dve.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setImageResource(2131232048);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView3.setBackground(brb.f0(1090519039, 1, -1));
+        imageView3.setOnClickListener(new View.OnClickListener(this) {
+            public final ux7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ux7 ux7Var = this.b;
+                switch (b) {
+                    case 0:
+                        ux7Var.h.a();
+                        return;
+                    case 1:
+                        ux7Var.d((ux7Var.a + 1) % 3, true);
+                        return;
+                    case 2:
+                        ux7Var.h.b();
+                        return;
+                    case 3:
+                        ux7Var.h.t();
+                        return;
+                    default:
+                        ux7Var.h.D();
+                        return;
+                }
+            }
+        });
+        imageView3.setPadding(hm.L(2.0f), hm.L(2.0f), hm.L(2.0f), hm.L(2.0f));
+        addView(imageView3, dve.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
+        tx7 tx7Var = new tx7(context);
+        this.f = tx7Var;
+        tx7Var.setCurrent(true);
+        tx7Var.setOnClickListener(new View.OnClickListener(this) {
+            public final ux7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ux7 ux7Var = this.b;
+                switch (b) {
+                    case 0:
+                        ux7Var.h.a();
+                        return;
+                    case 1:
+                        ux7Var.d((ux7Var.a + 1) % 3, true);
+                        return;
+                    case 2:
+                        ux7Var.h.b();
+                        return;
+                    case 3:
+                        ux7Var.h.t();
+                        return;
+                    default:
+                        ux7Var.h.D();
+                        return;
+                }
+            }
+        });
+        addView(tx7Var, dve.p(-2, -2, 0.0f, 21));
+    }
+
+    public final void a(int i) {
+        if (i == 0) {
+            i = 2131232048;
+        }
+        if (this.s != i) {
+            this.s = i;
+            hm.L3(this.d, i);
+        }
+    }
+
+    public final void b(RectF rectF) {
+        tx7 tx7Var = this.f;
+        rectF.set(hm.L(8.0f) + tx7Var.getLeft(), tx7Var.getTop(), hm.L(8.0f) + tx7Var.getRight(), tx7Var.getBottom());
+    }
+
+    public final void c(View view) {
+        if (view.getVisibility() != 8) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            int i = this.r + layoutParams.leftMargin;
+            this.r = i;
+            view.layout(i, (getMeasuredHeight() - layoutParams.height) / 2, this.r + layoutParams.width, (getMeasuredHeight() + layoutParams.height) / 2);
+            this.r = layoutParams.width + layoutParams.rightMargin + this.r;
+        }
+    }
+
+    public final void d(int i, boolean z) {
+        int i2 = this.a;
+        this.a = i;
+        List list = x;
+        t49 t49Var = this.b;
+        if (i2 == i) {
+            q49 animatedDrawable = t49Var.getAnimatedDrawable();
+            rx7 rx7Var = (rx7) list.get(0);
+            Iterator it = list.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                }
+                rx7 rx7Var2 = (rx7) it.next();
+                if (this.a == rx7Var2.b) {
+                    rx7Var = rx7Var2;
+                    break;
+                }
+            }
+            animatedDrawable.H(rx7Var.d);
+            animatedDrawable.K(rx7Var.d);
+            if (z) {
+                this.h.c(i);
+                return;
+            }
             return;
         }
-        lq5.j("Bitmap is not valid");
-        throw null;
-    }
-
-    public final lyc a() {
-        double d;
-        Bitmap createScaledBitmap;
-        tx7[] tx7VarArr;
-        ArrayList arrayList;
-        lyc lycVar;
-        int i;
-        float f;
-        float f2;
-        float f3;
-        ArrayList arrayList2 = (ArrayList) this.d;
-        Bitmap bitmap = (Bitmap) this.b;
-        int height = bitmap.getHeight() * bitmap.getWidth();
-        if (height > 12544) {
-            d = Math.sqrt(12544.0d / height);
-        } else {
-            d = -1.0d;
-        }
-        int i2 = 0;
-        if (d <= 0.0d) {
-            createScaledBitmap = bitmap;
-        } else {
-            createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * d), (int) Math.ceil(bitmap.getHeight() * d), false);
-        }
-        int width = createScaledBitmap.getWidth();
-        int height2 = createScaledBitmap.getHeight();
-        int[] iArr = new int[width * height2];
-        createScaledBitmap.getPixels(iArr, 0, width, 0, 0, width, height2);
-        byte b = this.a;
-        if (arrayList2.isEmpty()) {
-            tx7VarArr = null;
-        } else {
-            tx7VarArr = (tx7[]) arrayList2.toArray(new tx7[arrayList2.size()]);
-        }
-        am2 am2Var = new am2(iArr, b, tx7VarArr);
-        if (createScaledBitmap != bitmap) {
-            createScaledBitmap.recycle();
-        }
-        ArrayList arrayList3 = (ArrayList) this.c;
-        lyc lycVar2 = new lyc((ArrayList) am2Var.d, arrayList3);
-        SparseBooleanArray sparseBooleanArray = (SparseBooleanArray) lycVar2.d;
-        int size = arrayList3.size();
-        int i3 = 0;
-        while (i3 < size) {
-            ujb ujbVar = (ujb) arrayList3.get(i3);
-            float[] fArr = ujbVar.c;
-            float[] fArr2 = ujbVar.a;
-            int length = fArr.length;
-            float f4 = 0.0f;
-            float f5 = 0.0f;
-            for (int i4 = i2; i4 < length; i4++) {
-                float f6 = fArr[i4];
-                if (f6 > 0.0f) {
-                    f5 += f6;
-                }
+        rx7 rx7Var3 = (rx7) list.get(0);
+        Iterator it2 = list.iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                break;
             }
-            if (f5 != 0.0f) {
-                int length2 = fArr.length;
-                for (int i5 = i2; i5 < length2; i5++) {
-                    float f7 = fArr[i5];
-                    if (f7 > 0.0f) {
-                        fArr[i5] = f7 / f5;
-                    }
-                }
+            rx7 rx7Var4 = (rx7) it2.next();
+            if (i2 == rx7Var4.a && this.a == rx7Var4.b) {
+                rx7Var3 = rx7Var4;
+                break;
             }
-            qs qsVar = (qs) lycVar2.c;
-            ArrayList arrayList4 = (ArrayList) lycVar2.b;
-            int size2 = arrayList4.size();
-            int i6 = i2;
-            float f8 = 0.0f;
-            vx7 vx7Var = null;
-            while (i6 < size2) {
-                vx7 vx7Var2 = (vx7) arrayList4.get(i6);
-                float[] b2 = vx7Var2.b();
-                float f9 = b2[1];
-                float f10 = f4;
-                float[] fArr3 = ujbVar.b;
-                if (f9 >= fArr2[i6] && f9 <= fArr2[2]) {
-                    float f11 = b2[2];
-                    if (f11 >= fArr3[i6] && f11 <= fArr3[2] && !sparseBooleanArray.get(vx7Var2.d)) {
-                        float[] b3 = vx7Var2.b();
-                        arrayList = arrayList3;
-                        vx7 vx7Var3 = (vx7) lycVar2.e;
-                        if (vx7Var3 != null) {
-                            i = vx7Var3.e;
-                        } else {
-                            i = 1;
-                        }
-                        lycVar = lycVar2;
-                        float[] fArr4 = ujbVar.c;
-                        float f12 = fArr4[i6];
-                        if (f12 > f10) {
-                            f = (1.0f - Math.abs(b3[1] - fArr2[1])) * f12;
-                        } else {
-                            f = f10;
-                        }
-                        float f13 = fArr4[1];
-                        if (f13 > f10) {
-                            f2 = (1.0f - Math.abs(b3[2] - fArr3[1])) * f13;
-                        } else {
-                            f2 = f10;
-                        }
-                        float f14 = fArr4[2];
-                        if (f14 > f10) {
-                            f3 = (vx7Var2.e / i) * f14;
-                        } else {
-                            f3 = f10;
-                        }
-                        float f15 = f + f2 + f3;
-                        if (vx7Var == null || f15 > f8) {
-                            vx7Var = vx7Var2;
-                            f8 = f15;
-                        }
-                        i6++;
-                        f4 = f10;
-                        arrayList3 = arrayList;
-                        lycVar2 = lycVar;
-                    }
-                }
-                arrayList = arrayList3;
-                lycVar = lycVar2;
-                i6++;
-                f4 = f10;
-                arrayList3 = arrayList;
-                lycVar2 = lycVar;
-            }
-            ArrayList arrayList5 = arrayList3;
-            lyc lycVar3 = lycVar2;
-            if (vx7Var != null) {
-                sparseBooleanArray.append(vx7Var.d, true);
-            }
-            qsVar.put(ujbVar, vx7Var);
-            i3++;
-            i2 = i6;
-            arrayList3 = arrayList5;
-            lycVar2 = lycVar3;
         }
-        lyc lycVar4 = lycVar2;
-        sparseBooleanArray.clear();
-        return lycVar4;
-    }
-
-    public final void b(Throwable th) {
-        boolean z = th instanceof TimeoutException;
-        cnd cndVar = (cnd) this.d;
+        q49 animatedDrawable2 = t49Var.getAnimatedDrawable();
+        animatedDrawable2.H(rx7Var3.c);
+        animatedDrawable2.K(rx7Var3.d);
+        animatedDrawable2.start();
         if (z) {
-            cndVar.E(102, 28, hod.p);
-            old.i("BillingClientTesting", "Asynchronous call to Billing Override Service timed out.", th);
-        } else {
-            cndVar.E(95, 28, hod.p);
-            old.i("BillingClientTesting", "An error occurred while retrieving billing override.", th);
+            this.h.c(i);
         }
-        ((Runnable) this.c).run();
     }
 
-    public ux7(cnd cndVar, int i, pt2 pt2Var, Runnable runnable) {
-        this.a = i;
-        this.b = pt2Var;
-        this.c = runnable;
-        this.d = cndVar;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        String str;
+        if (i == op7.F5 && (str = this.w) != null) {
+            setTypeface(str);
+            this.w = null;
+        }
+    }
+
+    public final void e(int i, boolean z) {
+        int i2;
+        if (this.n == i) {
+            return;
+        }
+        this.n = i;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    i2 = 2131232293;
+                } else {
+                    i2 = 2131232296;
+                }
+            } else {
+                i2 = 2131232295;
+            }
+        } else {
+            i2 = 2131232294;
+        }
+        ImageView imageView = this.c;
+        if (z) {
+            hm.L3(imageView, i2);
+        } else {
+            imageView.setImageResource(i2);
+        }
+    }
+
+    public View getColorClickableView() {
+        return this.e;
+    }
+
+    public h02 getEmojiButton() {
+        return null;
+    }
+
+    public tx7 getTypefaceCell() {
+        return this.f;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.e().b(this, op7.F5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.e().n(this, op7.F5);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.r = getPaddingLeft();
+        c(this.e);
+        c(this.b);
+        c(this.c);
+        c(this.d);
+        int measuredWidth = getMeasuredWidth() - getPaddingRight();
+        tx7 tx7Var = this.f;
+        tx7Var.layout(measuredWidth - tx7Var.getMeasuredWidth(), (getMeasuredHeight() - tx7Var.getMeasuredHeight()) / 2, getMeasuredWidth() - getPaddingRight(), (tx7Var.getMeasuredHeight() + getMeasuredHeight()) / 2);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            tx7 tx7Var = this.f;
+            if (childAt == tx7Var) {
+                tx7Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+            } else {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, 1073741824), View.MeasureSpec.makeMeasureSpec(layoutParams.height, 1073741824));
+                paddingLeft -= (childAt.getMeasuredWidth() + layoutParams.leftMargin) + layoutParams.rightMargin;
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    public void setAlignment(int i) {
+        d(i, false);
+    }
+
+    public void setDelegate(sx7 sx7Var) {
+        this.h = sx7Var;
+    }
+
+    public void setOutlineType(int i) {
+        e(i, false);
+    }
+
+    public void setTypeface(String str) {
+        this.w = str;
+        tx7 tx7Var = this.f;
+        if (tx7Var != null) {
+            for (dy7 dy7Var : dy7.a()) {
+                if (dy7Var.a.equals(str)) {
+                    tx7Var.setTypeface(dy7Var.b());
+                    String str2 = dy7Var.c;
+                    if (str2 == null) {
+                        str2 = nd6.N0(dy7Var.b);
+                    }
+                    tx7Var.setText(str2);
+                    return;
+                }
+            }
+        }
+    }
+
+    public void setTypefaceListView(fy7 fy7Var) {
     }
 }

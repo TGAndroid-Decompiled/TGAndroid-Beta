@@ -1,23 +1,29 @@
 package defpackage;
 
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-public final class g1e extends c4 {
-    public static final Parcelable.Creator<g1e> CREATOR = new hud((byte) 27);
-    public final int a;
-    public final qde b;
-
-    public g1e(int i, qde qdeVar) {
-        this.a = i;
-        this.b = qdeVar;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.k(parcel, 3, this.b, i);
-        bye.s(parcel, r);
+public final class g1e extends e7d implements zde {
+    public final cvd Z(gt7 gt7Var, que queVar) {
+        cvd e7dVar;
+        Parcel R = R();
+        int i = vod.a;
+        R.writeStrongBinder(gt7Var);
+        R.writeInt(1);
+        queVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            e7dVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            if (queryLocalInterface instanceof cvd) {
+                e7dVar = (cvd) queryLocalInterface;
+            } else {
+                e7dVar = new e7d(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+            }
+        }
+        T.recycle();
+        return e7dVar;
     }
 }

@@ -1,42 +1,64 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
 public abstract class usd {
-    public static gme a;
-
-    public static zm9 a(Bitmap bitmap) {
-        try {
-            gme gmeVar = a;
-            xve.i(gmeVar, "IBitmapDescriptorFactory is not initialized");
-            nae naeVar = (nae) gmeVar;
-            Parcel R = naeVar.R();
-            jld.b(R, bitmap);
-            Parcel Q = naeVar.Q(R, 6);
-            al5 T = br7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new zm9(T);
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return null;
+    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.b == l2Var) {
+                u2Var.b = l2Var2;
+                return true;
+            }
+            return false;
         }
     }
 
-    public static zm9 b(int i) {
-        try {
-            gme gmeVar = a;
-            xve.i(gmeVar, "IBitmapDescriptorFactory is not initialized");
-            nae naeVar = (nae) gmeVar;
-            Parcel R = naeVar.R();
-            R.writeInt(i);
-            Parcel Q = naeVar.Q(R, 1);
-            al5 T = br7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new zm9(T);
-        } catch (RemoteException e) {
-            p3d.i(e);
-            return null;
+    public boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a == obj) {
+                u2Var.a = obj2;
+                return true;
+            }
+            return false;
         }
+    }
+
+    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c == t2Var) {
+                u2Var.c = t2Var2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public l2 d(u2 u2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (u2Var) {
+            l2Var = u2Var.b;
+            if (l2Var != l2Var2) {
+                u2Var.b = l2Var2;
+            }
+        }
+        return l2Var;
+    }
+
+    public t2 e(u2 u2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (u2Var) {
+            t2Var = u2Var.c;
+            if (t2Var != t2Var2) {
+                u2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    public void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    public void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
     }
 }

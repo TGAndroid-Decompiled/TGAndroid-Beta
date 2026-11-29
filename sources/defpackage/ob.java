@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ob implements pcc {
+public final class ob implements rfc {
     public final byte a;
     public final cc b;
 
@@ -16,7 +16,7 @@ public final class ob implements pcc {
         cc ccVar = this.b;
         switch (b) {
             case 0:
-                hl.c3(new ve2(ccVar, (TLRPC.UserFull) obj, (byte) 22));
+                hm.c3(new bg2(ccVar, (TLRPC.UserFull) obj, (byte) 22));
                 return;
             case 1:
                 ccVar.b0.commission_permille = ((Integer) obj).intValue();

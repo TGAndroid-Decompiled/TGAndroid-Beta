@@ -1,6 +1,11 @@
 package defpackage;
-public interface y27 {
-    void f(f27 f27Var, boolean z);
 
-    boolean z0(f27 f27Var);
+import android.graphics.Canvas;
+public final class y27 extends sc0 {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.Q.getRealCount() > 1) {
+            super.onDraw(canvas);
+        }
+    }
 }

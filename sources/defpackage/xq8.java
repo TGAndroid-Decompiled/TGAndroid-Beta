@@ -1,75 +1,87 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class xq8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final ProfileActivity c;
+import android.content.Context;
+import android.os.Process;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class xq8 {
+    public final Context a;
+    public final tjb b;
+    public final int c;
+    public final tjb d;
+    public final tjb e;
+    public boolean f;
 
-    public xq8(ProfileActivity profileActivity, boolean z, byte b) {
-        this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+    public xq8(Context context, xfc xfcVar) {
+        context.getClass();
+        xfcVar.getClass();
+        this.a = context;
+        this.b = new tjb(new us4(this) {
+            public final xq8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                xq8 xq8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((zq8) xq8Var.e.getValue()).a;
+                    default:
+                        return t4.f(xq8Var.a);
+                }
+            }
+        });
+        this.c = Process.myPid();
+        this.d = new tjb(new mr2(xfcVar, (byte) 2));
+        this.e = new tjb(new us4(this) {
+            public final xq8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                xq8 xq8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((zq8) xq8Var.e.getValue()).a;
+                    default:
+                        return t4.f(xq8Var.a);
+                }
+            }
+        });
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
+    public final String a() {
+        return (String) this.b.getValue();
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        vb5 vb5Var;
-        byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.g4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    sla slaVar = profileActivity.U0;
-                    if (slaVar.G.getWidth() != 0 && !slaVar.e.isFocused()) {
-                        slaVar.e.requestFocus();
-                        hl.E3(slaVar.e);
-                    }
+    public final Map b(Map map) {
+        tjb tjbVar = this.d;
+        if (map != null) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+            linkedHashMap.put(a(), new vq8(Process.myPid(), (String) tjbVar.getValue()));
+            int size = linkedHashMap.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new LinkedHashMap(linkedHashMap);
                 }
-                profileActivity.O2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.j3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    hl.V2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    return;
-                }
-                return;
-            default:
-                if (profileActivity.g0 != null && (vb5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        vb5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    return;
-                }
-                return;
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
+                singletonMap.getClass();
+                return singletonMap;
+            }
+            return d44.a;
         }
+        Map singletonMap2 = Collections.singletonMap(a(), new vq8(Process.myPid(), (String) tjbVar.getValue()));
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

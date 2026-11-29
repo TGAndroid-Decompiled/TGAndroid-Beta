@@ -1,47 +1,27 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class uf0 {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uf0 extends c4 {
+    public static final Parcelable.Creator<uf0> CREATOR = new rpe((byte) 2);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
 
-    public uf0(java.lang.String r5, char[] r6, byte[] r7, boolean r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uf0.<init>(java.lang.String, char[], byte[], boolean):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof uf0) {
-            uf0 uf0Var = (uf0) obj;
-            if (this.h == uf0Var.h && Arrays.equals(this.b, uf0Var.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int hashCode = Arrays.hashCode(this.b);
-        if (this.h) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode + i;
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    public uf0(java.lang.String r10, char[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uf0.<init>(java.lang.String, char[]):void");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.l(parcel, 4, this.c);
+        m1f.l(parcel, 5, this.d);
+        m1f.l(parcel, 6, this.e);
+        m1f.l(parcel, 7, this.f);
+        m1f.l(parcel, 8, this.h);
+        m1f.s(parcel, r);
     }
 }

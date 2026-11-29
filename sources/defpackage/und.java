@@ -1,8 +1,17 @@
 package defpackage;
-public interface und {
-    public static final int D = 0;
+public final class und implements et7 {
+    public static final und a = new Object();
 
     static {
-        hnd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", uoe.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", uoe.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", uoe.ALTERNATIVE_BILLING_ACTION}, null);
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,37 +1,40 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class qi1 implements Runnable {
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class qi1 implements rfc {
     public final byte a;
-    public final ij1 b;
-    public final w1b c;
-    public final TwoStepVerificationActivity d;
+    public final ui1 b;
 
-    public qi1(ij1 ij1Var, w1b w1bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public qi1(ui1 ui1Var, byte b) {
         this.a = b;
-        this.b = ij1Var;
-        this.c = w1bVar;
-        this.d = twoStepVerificationActivity;
+        this.b = ui1Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        TLRPC.WallPaper wallPaper;
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        w1b w1bVar = this.c;
-        ij1 ij1Var = this.b;
+        ui1 ui1Var = this.b;
+        View view = (View) obj;
         switch (b) {
             case 0:
-                ij1Var.A0.setLoading(false);
-                w1bVar.presentFragment(twoStepVerificationActivity);
-                return;
-            case 1:
-                ij1Var.G0.setLoading(false);
-                w1bVar.presentFragment(twoStepVerificationActivity);
+                if (view instanceof cub) {
+                    view.setBackgroundColor(brb.v0(brb.i5, ui1Var.b));
+                    return;
+                }
                 return;
             default:
-                ij1Var.G0.setLoading(false);
-                w1bVar.presentFragment(twoStepVerificationActivity);
+                if (view instanceof cub) {
+                    cub cubVar = (cub) view;
+                    if (cubVar.H.a.b) {
+                        wallPaper = null;
+                    } else {
+                        wallPaper = ui1Var.w;
+                    }
+                    cubVar.setFallbackWallpaper(wallPaper);
+                    return;
+                }
                 return;
         }
     }

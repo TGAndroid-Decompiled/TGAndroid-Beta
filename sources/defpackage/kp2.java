@@ -1,70 +1,93 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class kp2 extends n3 {
-    public final Object b;
-    public int c;
-    public final lp2 d;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class kp2 extends dbc {
+    public static final int b = 0;
 
-    public kp2(lp2 lp2Var, int i) {
-        super((byte) 0, false);
-        this.d = lp2Var;
-        Object obj = lp2.w;
-        this.b = lp2Var.g(i);
-        this.c = i;
-    }
-
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        lp2 lp2Var = this.d;
-        if (i != -1 && i < lp2Var.size() && tue.a(obj, lp2Var.g(this.c))) {
-            return;
-        }
-        Object obj2 = lp2.w;
-        this.c = lp2Var.f(obj);
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        int i;
+        String o0;
+        lp2 lp2Var = (lp2) view;
+        jp2 jp2Var = (jp2) ebcVar.H;
+        TLRPC.User user = jp2Var.b;
+        long j = jp2Var.a;
+        boolean z2 = jp2Var.c;
+        boolean z3 = !ebcVar.j;
+        int i2 = lp2.I;
+        TextView textView = lp2Var.d;
+        lp2Var.F = (ip2) ebcVar.I;
+        lp2Var.G = j;
+        lp2Var.H = user.id;
+        int i3 = lp2Var.b;
+        TLRPC.Chat N0 = ye7.t1(i3).N0(Long.valueOf(-j));
+        TLRPC.User Y1 = ye7.t1(i3).Y1(Long.valueOf(j));
+        lp2Var.f.setText(fh3.k(aec.t0, j));
+        TextView textView2 = lp2Var.h;
+        if (Y1 != null) {
+            i = 2131751831;
+        } else if (de2.V(N0)) {
+            i = 2131751830;
+        } else {
+            i = 2131751829;
+        }
+        textView2.setText(hm.M2(nd6.a0(null, null, i, fh3.t(user)), brb.Zl, null, new kd((byte) 10), false));
+        if (Y1 != null) {
+            textView.setVisibility(8);
+        } else if (N0 != null && N0.participants_count > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("* ");
+            spannableStringBuilder.setSpan(lp2Var.s, 0, 1, 33);
+            long j2 = N0.participants_count;
+            if (j2 < 1000000) {
+                o0 = nd6.E(j2, ',');
+            } else {
+                o0 = hm.o0((int) j2, 1000000);
+            }
+            spannableStringBuilder.append((CharSequence) o0);
+            textView.setText(spannableStringBuilder);
+            textView.setVisibility(0);
+        } else {
+            textView.setVisibility(8);
+        }
+        TextView textView3 = lp2Var.n;
+        if (z2) {
+            textView3.setVisibility(0);
+        } else {
+            textView3.setVisibility(8);
+        }
+        lp2Var.y = z3;
+        df0 df0Var = lp2Var.c;
+        if (Y1 != null) {
+            df0Var.g(Y1, new rc0(0, Y1));
+        } else {
+            df0Var.g(N0, new rc0(N0));
+        }
+        lp2Var.e.g(user, new rc0(0, user));
     }
 
     @Override
-    public final Object getValue() {
-        lp2 lp2Var = this.d;
-        Map d = lp2Var.d();
-        if (d != null) {
-            return d.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return lp2Var.l(i);
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        lp2 lp2Var = new lp2(i, wqbVar, context);
+        lp2Var.setLayoutParams(new ja9(-1, -2));
+        lp2Var.setClickable(false);
+        return lp2Var;
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        lp2 lp2Var = this.d;
-        Map d = lp2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        jp2 jp2Var = (jp2) ebcVar.H;
+        jp2 jp2Var2 = (jp2) ebcVar2.H;
+        if (jp2Var.a == jp2Var2.a && fh3.d(jp2Var.b) == fh3.d(jp2Var2.b)) {
+            return true;
         }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            lp2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = lp2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = lp2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
+        return false;
     }
 }

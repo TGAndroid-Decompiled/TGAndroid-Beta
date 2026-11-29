@@ -1,30 +1,15 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class kve {
-    public final ave a;
-    public final Integer b;
-
-    public kve(k7b k7bVar) {
-        this.a = (ave) k7bVar.b;
-        this.b = (Integer) k7bVar.c;
+public abstract class kve {
+    public static e46 a(us4 us4Var) {
+        jh5 jh5Var = jh5.d;
+        ?? obj = new Object();
+        obj.a = us4Var;
+        obj.b = jh5Var;
+        return obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof kve)) {
-            return false;
-        }
-        kve kveVar = (kve) obj;
-        if (vue.a(this.a, kveVar.a) && vue.a(this.b, kveVar.b) && vue.a(null, null) && vue.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    public static tjb b(us4 us4Var) {
+        us4Var.getClass();
+        return new tjb(us4Var);
     }
 }

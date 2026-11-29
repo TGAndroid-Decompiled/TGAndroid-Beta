@@ -1,12 +1,8 @@
 package defpackage;
-public interface ys3 {
-    int a(int i);
 
-    boolean b(int i);
-
-    char charAt(int i);
-
-    int length();
-
-    CharSequence subSequence(int i, int i2);
+import android.view.View;
+public abstract class ys3 {
+    public static void a(View view, float f, float f2) {
+        view.drawableHotspotChanged(f, f2);
+    }
 }

@@ -1,43 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-public class oc3 {
-    public final Context a;
-    public final vj0 b;
-    public boolean c = false;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class oc3 implements Callable {
+    public final byte a;
+    public final pc3 b;
 
-    public oc3(Context context) {
-        this.a = context;
-        this.b = new vj0(context, (byte) 2);
+    public oc3(pc3 pc3Var, byte b) {
+        this.a = b;
+        this.b = pc3Var;
     }
 
-    public void a(android.content.Context r14, int r15, defpackage.y30 r16, android.os.Handler r17, defpackage.n64 r18, java.util.ArrayList r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc3.a(android.content.Context, int, y30, android.os.Handler, n64, java.util.ArrayList):void");
-    }
-
-    public ja3 b(Context context) {
-        return new d30(context, (byte) 2).b();
-    }
-
-    public void c(android.content.Context r18, int r19, android.os.Handler r20, defpackage.n64 r21, java.util.ArrayList r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oc3.c(android.content.Context, int, android.os.Handler, n64, java.util.ArrayList):void");
-    }
-
-    public final vg0[] d(Handler handler, n64 n64Var, n64 n64Var2, n64 n64Var3, n64 n64Var4) {
-        ArrayList arrayList = new ArrayList();
-        c(this.a, this.c ? 1 : 0, handler, n64Var, arrayList);
-        Context context = this.a;
-        a(this.a, this.c ? 1 : 0, b(context), handler, n64Var2, arrayList);
-        arrayList.add(new vlb(n64Var3, handler.getLooper()));
-        Looper looper = handler.getLooper();
-        for (int i = 0; i < 4; i++) {
-            arrayList.add(new ag7(n64Var4, looper));
+    private final Object a() {
+        String byteArrayOutputStream;
+        pc3 pc3Var = this.b;
+        synchronized (pc3Var) {
+            nh5 nh5Var = (nh5) pc3Var.a.get();
+            ArrayList b = nh5Var.b();
+            nh5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                wa0 wa0Var = (wa0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", wa0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) wa0Var.b));
+                jSONArray.put(jSONObject);
+            }
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+            try {
+                gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                gZIPOutputStream.close();
+                base64OutputStream.close();
+                byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+            } catch (Throwable th) {
+                try {
+                    gZIPOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
         }
-        arrayList.add(new ca1());
-        arrayList.add(new tn5(new vj0(context, (byte) 0)));
-        return (vg0[]) arrayList.toArray(new vg0[0]);
+        return byteArrayOutputStream;
+    }
+
+    @Override
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return a();
+            default:
+                pc3 pc3Var = this.b;
+                synchronized (pc3Var) {
+                    ((nh5) pc3Var.a.get()).i(System.currentTimeMillis(), ((ve3) pc3Var.c.get()).a());
+                }
+                return null;
+        }
     }
 }

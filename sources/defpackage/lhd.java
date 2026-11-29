@@ -1,98 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class lhd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+import android.os.Parcelable;
+import com.google.android.gms.cast.MediaError;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.identity.intents.model.UserAddress;
+public final class lhd implements Parcelable.Creator {
+    public final byte a;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        if (attributeValue == null) {
-            return xmlResourceParser.getAttributeValue(null, str);
-        }
-        return attributeValue;
+    public lhd(byte b) {
+        this.a = b;
     }
 
-    public static qea b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next == 2) {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (!name.equals("data")) {
-                        if (name.equals("category")) {
-                            arrayList2.add(a(xmlResourceParser, "name"));
-                        }
-                    } else {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new pea(a(xmlResourceParser, "mimeType")));
-                    }
-                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                    break;
-                }
-            } else {
-                break;
-            }
-        }
-        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new qea((pea[]) arrayList.toArray(new pea[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
-        }
-        return null;
+    @Override
+    public final java.lang.Object createFromParcel(android.os.Parcel r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lhd.createFromParcel(android.os.Parcel):java.lang.Object");
     }
 
-    public static ArrayList c(Context context) {
-        qea b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            for (ResolveInfo resolveInfo : queryIntentActivities) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData != null) {
-                        while (true) {
-                            try {
-                                int next = loadXmlMetaData.next();
-                                if (next == 1) {
-                                    break;
-                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                    arrayList2.add(b2);
-                                }
-                            } catch (Exception e) {
-                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                            }
-                        }
-                        loadXmlMetaData.close();
-                        arrayList.addAll(arrayList2);
-                    } else {
-                        c22.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                }
-            }
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new m43[i];
+            case 1:
+                return new p09[i];
+            case 2:
+                return new q09[i];
+            case 3:
+                return new ohd[i];
+            case 4:
+                return new uhd[i];
+            case 5:
+                return new jg9[i];
+            case 6:
+                return new did[i];
+            case 7:
+                return new jid[i];
+            case 8:
+                return new zwb[i];
+            case 9:
+                return new bxb[i];
+            case 10:
+                return new dz[i];
+            case 11:
+                return new UserAddress[i];
+            case 12:
+                return new q64[i];
+            case 13:
+                return new ucd[i];
+            case 14:
+                return new zf0[i];
+            case 15:
+                return new xcd[i];
+            case 16:
+                return new cdd[i];
+            case 17:
+                return new ivd[i];
+            case 18:
+                return new da4[i];
+            case 19:
+                return new aa[i];
+            case 20:
+                return new vec[i];
+            case 21:
+                return new wec[i];
+            case 22:
+                return new yfc[i];
+            case 23:
+                return new zfc[i];
+            case 24:
+                return new vkd[i];
+            case 25:
+                return new omd[i];
+            case 26:
+                return new c46[i];
+            case 27:
+                return new snd[i];
+            case 28:
+                return new MediaError[i];
+            default:
+                return new MediaInfo[i];
         }
-        return arrayList;
     }
 }

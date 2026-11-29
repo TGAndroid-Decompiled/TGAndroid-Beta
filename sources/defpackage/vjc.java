@@ -1,40 +1,71 @@
 package defpackage;
+public final class vjc {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
-public final class vjc implements View.OnClickListener {
-    public final byte a;
-    public final mkc b;
-    public final VoIPService c;
-
-    public vjc(mkc mkcVar, VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = mkcVar;
-        this.c = voIPService;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        VoIPService voIPService = this.c;
-        mkc mkcVar = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new xjc(mkcVar, (byte) 8));
-                int i = mkcVar.M;
-                if (i > 0) {
-                    voIPService.sendCallRating(i);
-                    return;
-                }
-                return;
-            default:
-                hl.c3(new xjc(mkcVar, (byte) 10));
-                int i2 = mkcVar.M;
-                if (i2 > 0) {
-                    voIPService.sendCallRating(i2);
-                    return;
-                }
-                return;
+    public final boolean a() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = this.a;
+        int i5 = 2;
+        if ((i4 & 7) != 0) {
+            int i6 = this.d;
+            int i7 = this.b;
+            if (i6 > i7) {
+                i3 = 1;
+            } else if (i6 == i7) {
+                i3 = 2;
+            } else {
+                i3 = 4;
+            }
+            if ((i3 & i4) == 0) {
+                return false;
+            }
         }
+        if ((i4 & 112) != 0) {
+            int i8 = this.d;
+            int i9 = this.c;
+            if (i8 > i9) {
+                i2 = 1;
+            } else if (i8 == i9) {
+                i2 = 2;
+            } else {
+                i2 = 4;
+            }
+            if (((i2 << 4) & i4) == 0) {
+                return false;
+            }
+        }
+        if ((i4 & 1792) != 0) {
+            int i10 = this.e;
+            int i11 = this.b;
+            if (i10 > i11) {
+                i = 1;
+            } else if (i10 == i11) {
+                i = 2;
+            } else {
+                i = 4;
+            }
+            if (((i << 8) & i4) == 0) {
+                return false;
+            }
+        }
+        if ((i4 & 28672) != 0) {
+            int i12 = this.e;
+            int i13 = this.c;
+            if (i12 > i13) {
+                i5 = 1;
+            } else if (i12 != i13) {
+                i5 = 4;
+            }
+            if ((i4 & (i5 << 12)) == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -1,27 +1,41 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
-public abstract class wec implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum wec implements Parcelable {
+    USER_VERIFICATION_REQUIRED("required"),
+    USER_VERIFICATION_PREFERRED("preferred"),
+    USER_VERIFICATION_DISCOURAGED("discouraged");
+    
+    public static final Parcelable.Creator<wec> CREATOR = new lhd((byte) 21);
+    public final String a;
 
-    public wec(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    wec(String str) {
+        this.a = str;
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override
-    public final void onDisplayAdded(int i) {
+    public static wec a(String str) {
+        wec[] values;
+        for (wec wecVar : values()) {
+            if (str.equals(wecVar.a)) {
+                return wecVar;
+            }
+        }
+        throw new Exception(te4.y("User verification requirement ", str, " not supported"));
     }
 
     @Override
-    public final void onDisplayRemoved(int i) {
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

@@ -1,49 +1,104 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class ks5 implements pcc {
-    public final byte a;
-    public final Object b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.app.Notification;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+import android.view.ViewConfiguration;
+import android.webkit.WebView;
+public abstract class ks5 {
+    public static Context a;
+    public static Boolean b;
 
-    public ks5(uc7 uc7Var, id idVar, zu1 zu1Var, gn1 gn1Var, long j, ny nyVar) {
-        this.a = (byte) 1;
-        this.d = uc7Var;
-        this.b = idVar;
-        this.e = zu1Var;
-        this.f = gn1Var;
-        this.c = j;
-        this.g = nyVar;
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    @Override
-    public final void a(java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ks5.a(java.lang.Object):void");
+    public static boolean b(Context context) {
+        Display display;
+        Display.HdrCapabilities hdrCapabilities;
+        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
+        if (displayManager != null) {
+            display = displayManager.getDisplay(0);
+        } else {
+            display = null;
+        }
+        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
+            return false;
+        }
+        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
+            if (i == 1) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public ks5(wua wuaVar, boolean[] zArr, id idVar, bx4 bx4Var, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload) {
-        this.a = (byte) 2;
-        this.d = wuaVar;
-        this.e = zArr;
-        this.b = idVar;
-        this.f = bx4Var;
-        this.c = j;
-        this.g = stargiftdepositpayload;
+    public static PackageInfo c() {
+        return WebView.getCurrentWebViewPackage();
     }
 
-    public ks5(KeyEvent.Callback callback, Object obj, Object obj2, long j, TLObject tLObject, TLObject tLObject2, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = obj;
-        this.e = obj2;
-        this.c = j;
-        this.f = tLObject;
-        this.g = tLObject2;
+    public static float d(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledHorizontalScrollFactor();
+    }
+
+    public static float e(ViewConfiguration viewConfiguration) {
+        return viewConfiguration.getScaledVerticalScrollFactor();
+    }
+
+    public static synchronized boolean f(Context context) {
+        Boolean bool;
+        Boolean bool2;
+        synchronized (ks5.class) {
+            Context applicationContext = context.getApplicationContext();
+            Context context2 = a;
+            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
+                return bool2.booleanValue();
+            }
+            b = null;
+            if (bze.a()) {
+                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
+                b = bool;
+            } else {
+                try {
+                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
+                    bool = Boolean.TRUE;
+                    b = bool;
+                } catch (ClassNotFoundException unused) {
+                    bool = Boolean.FALSE;
+                    b = bool;
+                }
+            }
+            a = applicationContext;
+            return bool.booleanValue();
+        }
+    }
+
+    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
+    }
+
+    public static void h(Notification.Builder builder) {
+        builder.setBadgeIconType(0);
+    }
+
+    public static void i(Notification.Builder builder, int i) {
+        builder.setGroupAlertBehavior(i);
+    }
+
+    public static void j(Notification.Builder builder) {
+        builder.setSettingsText(null);
+    }
+
+    public static void k(Notification.Builder builder, String str) {
+        builder.setShortcutId(str);
+    }
+
+    public static void l(Notification.Builder builder, long j) {
+        builder.setTimeoutAfter(j);
     }
 }

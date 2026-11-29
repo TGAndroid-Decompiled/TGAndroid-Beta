@@ -1,22 +1,33 @@
 package defpackage;
-public final class f30 {
-    public static final f30 a;
-    public static final f30 b;
-    public static final f30[] c;
 
-    static {
-        ?? r0 = new Enum("DISABLED", 0);
-        a = r0;
-        ?? r1 = new Enum("RNNOISE", 1);
-        b = r1;
-        c = new f30[]{r0, r1};
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class f30 implements Runnable {
+    public final byte a;
+    public final h30 b;
+    public final String c;
+
+    public f30(h30 h30Var, String str, byte b) {
+        this.a = b;
+        this.b = h30Var;
+        this.c = str;
     }
 
-    public static f30 valueOf(String str) {
-        return (f30) Enum.valueOf(f30.class, str);
-    }
-
-    public static f30[] values() {
-        return (f30[]) c.clone();
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                h30 h30Var = this.b;
+                String str = this.c;
+                h30Var.f = null;
+                hm.c3(new f30(h30Var, str, (byte) 1));
+                return;
+            default:
+                h30 h30Var2 = this.b;
+                String str2 = this.c;
+                h30Var2.getClass();
+                Utilities.g.c(new g30(h30Var2, str2, new ArrayList(h30Var2.n.q2)));
+                return;
+        }
     }
 }

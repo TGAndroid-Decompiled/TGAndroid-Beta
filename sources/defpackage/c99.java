@@ -1,22 +1,28 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.util.Log;
-public final class c99 {
-    public final d99 a;
-
-    public c99(d99 d99Var) {
-        this.a = d99Var;
+public abstract class c99 extends t99 {
+    public boolean E(u99 u99Var) {
+        return true;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    public String F(int i) {
+        return null;
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        d99 d99Var = this.a;
-        d99Var.g = string;
-        d99Var.h = bundle.getString("transferableTitle");
+    public void G(u99 u99Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    public float H(u99 u99Var) {
+        return u99Var.computeVerticalScrollOffset() / ((e() * u99Var.getChildAt(0).getMeasuredHeight()) - u99Var.getMeasuredHeight());
+    }
+
+    public void I() {
+    }
+
+    public void K() {
+    }
+
+    public void J(u99 u99Var) {
     }
 }

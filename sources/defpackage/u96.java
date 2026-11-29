@@ -1,51 +1,130 @@
 package defpackage;
-public final class u96 implements Runnable {
-    public final byte a;
-    public final w96 b;
 
-    public u96(w96 w96Var, byte b) {
-        this.a = b;
-        this.b = w96Var;
+import android.content.res.Resources;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.AnimationUtils;
+public final class u96 implements View.OnTouchListener {
+    public static final int H = ViewConfiguration.getTapTimeout();
+    public boolean E;
+    public boolean F;
+    public final dt3 G;
+    public final p80 a;
+    public final AccelerateInterpolator b;
+    public final dt3 c;
+    public p1 d;
+    public final float[] e;
+    public final float[] f;
+    public final int h;
+    public final float[] n;
+    public final float[] r;
+    public final float[] s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+
+    public u96(dt3 dt3Var) {
+        ?? obj = new Object();
+        obj.d = Long.MIN_VALUE;
+        obj.f = -1L;
+        obj.e = 0L;
+        this.a = obj;
+        this.b = new AccelerateInterpolator();
+        float[] fArr = {0.0f, 0.0f};
+        this.e = fArr;
+        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.f = fArr2;
+        float[] fArr3 = {0.0f, 0.0f};
+        this.n = fArr3;
+        float[] fArr4 = {0.0f, 0.0f};
+        this.r = fArr4;
+        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.s = fArr5;
+        this.c = dt3Var;
+        float f = Resources.getSystem().getDisplayMetrics().density;
+        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
+        fArr5[0] = f2;
+        fArr5[1] = f2;
+        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
+        fArr4[0] = f3;
+        fArr4[1] = f3;
+        fArr2[0] = Float.MAX_VALUE;
+        fArr2[1] = Float.MAX_VALUE;
+        fArr[0] = 0.2f;
+        fArr[1] = 0.2f;
+        fArr3[0] = 0.001f;
+        fArr3[1] = 0.001f;
+        this.h = H;
+        obj.a = (short) 500;
+        obj.b = (short) 500;
+        this.G = dt3Var;
+    }
+
+    public static float b(float f, float f2, float f3) {
+        if (f > f3) {
+            return f3;
+        }
+        if (f < f2) {
+            return f2;
+        }
+        return f;
+    }
+
+    public final float a(float r4, float r5, float r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u96.a(float, float, float, int):float");
+    }
+
+    public final float c(float f, float f2) {
+        if (f2 != 0.0f && f < f2) {
+            if (f >= 0.0f) {
+                return 1.0f - (f / f2);
+            }
+            if (this.E) {
+                return 1.0f;
+            }
+        }
+        return 0.0f;
+    }
+
+    public final void d() {
+        short s = 0;
+        if (this.x) {
+            this.E = false;
+            return;
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        p80 p80Var = this.a;
+        int i = (int) (currentAnimationTimeMillis - p80Var.d);
+        short s2 = p80Var.b;
+        if (i > s2) {
+            s = s2;
+        } else if (i >= 0) {
+            s = i;
+        }
+        p80Var.h = s;
+        p80Var.g = p80Var.a(currentAnimationTimeMillis);
+        p80Var.f = currentAnimationTimeMillis;
+    }
+
+    public final boolean e() {
+        dt3 dt3Var;
+        int count;
+        float f = this.a.c;
+        int abs = (int) (f / Math.abs(f));
+        if (abs != 0 && (count = (dt3Var = this.G).getCount()) != 0) {
+            int childCount = dt3Var.getChildCount();
+            int firstVisiblePosition = dt3Var.getFirstVisiblePosition();
+            int i = firstVisiblePosition + childCount;
+            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && dt3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && dt3Var.getChildAt(childCount - 1).getBottom() <= dt3Var.getHeight())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w96 w96Var = this.b;
-        switch (b) {
-            case 0:
-                w96Var.u();
-                jn7.f(w96Var.e).k(177, Long.valueOf(w96Var.s.id));
-                w96Var.E(true);
-                return;
-            case 1:
-                w96Var.A();
-                return;
-            case 2:
-                w96Var.B();
-                return;
-            case 3:
-                jn7.f(w96Var.e).k(177, Long.valueOf(w96Var.j()));
-                return;
-            case 4:
-            case 7:
-                w96Var.G();
-                return;
-            case 5:
-                w96Var.B();
-                return;
-            case 6:
-                if (!w96Var.w) {
-                    w96Var.x();
-                    return;
-                }
-                return;
-            case 8:
-                w96Var.A();
-                return;
-            default:
-                w96Var.f();
-                return;
-        }
+    public final boolean onTouch(android.view.View r8, android.view.MotionEvent r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u96.onTouch(android.view.View, android.view.MotionEvent):boolean");
     }
 }

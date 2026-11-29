@@ -1,63 +1,81 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class y42 implements pt2 {
+import android.text.InputFilter;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.math.BigDecimal;
+public final class y42 implements InputFilter {
     public final byte a;
     public final Object b;
-    public final boolean c;
 
-    public y42(byte b, Object obj, boolean z) {
+    public y42(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = z;
     }
 
     @Override
-    public final void accept(Object obj) {
-        v21 v21Var;
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        Object obj2 = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj2;
-                View view = (View) obj;
-                boolean z3 = ChatAttachAlertPhotoLayout.r1;
-                if (view instanceof d88) {
-                    d88 d88Var = (d88) view;
-                    no6 photoEntry = d88Var.getPhotoEntry();
-                    if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
-                        z = true;
-                    }
-                    d88Var.setHasSpoiler(z);
-                    return;
-                }
-                return;
+                return ((i52) obj).V(charSequence, i, i2, spanned, i3, i4);
             case 1:
-                ArrayList arrayList2 = (ArrayList) obj2;
-                View view2 = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.r1;
-                if (view2 instanceof d88) {
-                    d88 d88Var2 = (d88) view2;
-                    no6 photoEntry2 = d88Var2.getPhotoEntry();
-                    if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
+                vi9 vi9Var = (vi9) obj;
+                if (!vi9Var.n2 || vi9Var.j2) {
+                    return null;
+                }
+                ui9 ui9Var = vi9Var.f2;
+                if (ui9Var != null && charSequence != null && i2 > i && i3 == i4) {
+                    ui9Var.K(charSequence.subSequence(i, i2));
+                }
+                return spanned.subSequence(i3, i4);
+            case 2:
+                s7b s7bVar = (s7b) obj;
+                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
+                    if (TextUtils.isEmpty(s7bVar.getText()) || i3 == 0) {
+                        return "";
+                    }
+                    return charSequence;
+                }
+                return charSequence;
+            default:
+                jxc jxcVar = (jxc) obj;
+                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
+                int i5 = 9;
+                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
+                if (jxcVar.l0) {
+                    BigDecimal j0 = jxcVar.j0();
+                    valueOf = valueOf.multiply(j0);
+                    i5 = jxc.i0(j0);
+                }
+                int max = Math.max(str.indexOf(46), str.indexOf(44));
+                if (max >= 0 && (str.length() - max) - 1 > i5) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (jxc.u0(str).compareTo(valueOf) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i6 = 0; i6 < str.length(); i6++) {
+                    char charAt = str.charAt(i6);
+                    if (charAt == '.' || charAt == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
                         z = true;
                     }
-                    d88Var2.setHighQuality(z);
-                    return;
                 }
-                return;
-            default:
-                Float f = (Float) obj;
-                r11 r11Var = ((m11) obj2).b.q;
-                if (r11Var != null && !z2) {
-                    r11Var.b(v21Var.e.getHeight() - f.floatValue());
-                    return;
+                if (i3 == 0 && (str.startsWith(".") || str.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                } else if (!str.startsWith("00")) {
+                    return null;
+                } else {
+                    return spanned.subSequence(i3, i4);
                 }
-                return;
         }
     }
 }

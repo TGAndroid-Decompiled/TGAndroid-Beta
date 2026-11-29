@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class o52 extends y46 {
-    public final ar0 r;
+import android.location.Location;
+public final class o52 implements uu2 {
+    public final byte a;
+    public final t52 b;
 
-    public o52(ar0 ar0Var, Context context) {
-        super(context);
-        this.r = ar0Var;
+    public o52(t52 t52Var, byte b) {
+        this.a = b;
+        this.b = t52Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int topScrollOffset;
-        int k = super.k(i, view);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
-        int paddingTop = chatAttachAlertPhotoLayout.F.getPaddingTop();
-        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
-        return k - (paddingTop - topScrollOffset);
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void accept(Object obj) {
+        byte b = this.a;
+        t52 t52Var = this.b;
+        switch (b) {
+            case 0:
+                t52Var.S((p25) obj);
+                return;
+            default:
+                t52Var.a0((Location) obj);
+                return;
+        }
     }
 }

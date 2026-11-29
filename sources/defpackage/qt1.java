@@ -1,155 +1,101 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class qt1 extends yc8 {
-    public final ArrayList a;
-    public final int[] b = new int[2];
-    public final zu1 c;
+import org.telegram.ui.ActionBar.e;
+public final class qt1 implements ju1 {
+    public final zv1 a;
+    public final zv1 b;
 
-    public qt1(zu1 zu1Var, ArrayList arrayList) {
-        this.c = zu1Var;
-        this.a = arrayList;
+    public qt1(zv1 zv1Var, zv1 zv1Var2) {
+        this.b = zv1Var;
+        this.a = zv1Var2;
     }
 
     @Override
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        char c;
-        char c2;
-        ImageReceiver imageReceiver;
-        wb2 wb2Var;
-        r47 messageObject;
-        hl9 hl9Var;
-        TL_iv.PageBlock pageBlock;
-        ImageReceiver imageReceiver2;
-        qt1 qt1Var = this;
-        zu1 zu1Var = qt1Var.c;
-        if (zu1Var.A0 != null && i >= 0) {
-            ArrayList arrayList = qt1Var.a;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock2 = (TL_iv.PageBlock) arrayList.get(i);
-                int childCount = zu1Var.A0.getChildCount();
-                int i2 = 0;
-                while (i2 < childCount) {
-                    View childAt = zu1Var.A0.getChildAt(i2);
-                    boolean z3 = childAt instanceof wb2;
-                    int[] iArr = qt1Var.b;
-                    if (z3 && (messageObject = (wb2Var = (wb2) childAt).getMessageObject()) != null && (hl9Var = messageObject.y2) != null) {
-                        int[] iArr2 = new int[2];
-                        ArrayList arrayList2 = hl9Var.g;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < arrayList2.size()) {
-                                dk9 dk9Var = (dk9) arrayList2.get(i3);
-                                if (dk9Var instanceof qk9) {
-                                    qk9 qk9Var = (qk9) dk9Var;
-                                    pageBlock = qk9Var.r0;
-                                    imageReceiver2 = qk9Var.Y;
-                                } else if (dk9Var instanceof cl9) {
-                                    cl9 cl9Var = (cl9) dk9Var;
-                                    TL_iv.pageBlockVideo pageblockvideo = cl9Var.r0;
-                                    imageReceiver2 = cl9Var.Y;
-                                    pageBlock = pageblockvideo;
-                                } else if (dk9Var instanceof ik9) {
-                                    ArrayList arrayList3 = ((ik9) dk9Var).Y;
-                                    int size = arrayList3.size();
-                                    c = 0;
-                                    int i4 = 0;
-                                    while (i4 < size) {
-                                        Object obj = arrayList3.get(i4);
-                                        i4++;
-                                        c2 = 1;
-                                        xj9 xj9Var = (xj9) obj;
-                                        if (xj9Var.b == pageBlock2) {
-                                            Rect rect = dk9Var.b;
-                                            iArr2[0] = rect.left;
-                                            iArr2[1] = dk9Var.U + rect.top;
-                                            imageReceiver = xj9Var.c;
-                                            break;
-                                        }
-                                    }
-                                    continue;
-                                    i3++;
-                                } else {
-                                    c = 0;
-                                    c2 = 1;
-                                    if (dk9Var instanceof uk9) {
-                                        uk9 uk9Var = (uk9) dk9Var;
-                                        ArrayList arrayList4 = uk9Var.Y;
-                                        int i5 = uk9Var.b0;
-                                        if (i5 >= 0 && i5 < arrayList4.size() && ((xj9) arrayList4.get(i5)).b == pageBlock2) {
-                                            Rect rect2 = dk9Var.b;
-                                            iArr2[0] = rect2.left;
-                                            iArr2[1] = dk9Var.U + rect2.top;
-                                            imageReceiver = ((xj9) arrayList4.get(i5)).c;
-                                            break;
-                                        }
-                                        i3++;
-                                    } else {
-                                        pageBlock = null;
-                                        imageReceiver2 = null;
-                                        if (pageBlock == pageBlock2 && imageReceiver2 != null) {
-                                            Rect rect3 = dk9Var.b;
-                                            iArr2[c] = rect3.left;
-                                            iArr2[c2] = dk9Var.U + rect3.top;
-                                            imageReceiver = imageReceiver2;
-                                            break;
-                                        }
-                                        i3++;
-                                    }
-                                }
-                                c = 0;
-                                c2 = 1;
-                                if (pageBlock == pageBlock2) {
-                                    Rect rect32 = dk9Var.b;
-                                    iArr2[c] = rect32.left;
-                                    iArr2[c2] = dk9Var.U + rect32.top;
-                                    imageReceiver = imageReceiver2;
-                                    break;
-                                }
-                                continue;
-                                i3++;
-                            } else {
-                                c = 0;
-                                c2 = 1;
-                                imageReceiver = null;
-                                break;
-                            }
-                        }
-                        if (imageReceiver != null) {
-                            childAt.getLocationInWindow(iArr);
-                            iArr[c] = wb2Var.getTextX() + iArr2[c] + iArr[c];
-                            iArr[c2] = wb2Var.getTextY() + iArr2[c2] + iArr[c2];
-                        }
-                    } else {
-                        c = 0;
-                        c2 = 1;
-                        imageReceiver = null;
-                    }
-                    if (imageReceiver == null) {
-                        i2++;
-                        qt1Var = this;
-                    } else {
-                        fd8 fd8Var = new fd8();
-                        fd8Var.b = iArr[c];
-                        fd8Var.c = iArr[c2];
-                        fd8Var.d = zu1Var.A0;
-                        fd8Var.a = imageReceiver;
-                        fd8Var.e = imageReceiver.p();
-                        fd8Var.h = imageReceiver.z();
-                        fd8Var.j = (int) ((zu1Var.P9 - zu1Var.R9) - hl.L(4.0f));
-                        fd8Var.i = (int) (zu1Var.u7(h1c.c) + zu1Var.w.d() + hl.L(9.0f) + zu1Var.Ya + zu1Var.od);
-                        return fd8Var;
-                    }
+    public final void E(boolean z, boolean z2) {
+        int c7;
+        c31 c31Var;
+        int i;
+        zv1 zv1Var = this.b;
+        if (z) {
+            ArrayList arrayList = new ArrayList(zv1Var.V4);
+            ArrayList arrayList2 = new ArrayList(zv1Var.X4.values());
+            v31 v31Var = null;
+            if (z2) {
+                i = ((e) zv1Var).currentAccount;
+                SharedPreferences sharedPreferences = ye7.t1(i).X3;
+                if (zv1Var.V4.isEmpty()) {
+                    SharedPreferences.Editor edit = sharedPreferences.edit();
+                    edit.remove("pin_" + zv1Var.l6).commit();
+                } else {
+                    SharedPreferences.Editor edit2 = sharedPreferences.edit();
+                    edit2.putInt("pin_" + zv1Var.l6, ((Integer) zv1Var.V4.get(0)).intValue()).commit();
                 }
-                return null;
+                zv1Var.hd(0, true);
+            } else {
+                zv1Var.getNotificationCenter().k(op7.t0, Long.valueOf(zv1Var.l6), arrayList, Boolean.FALSE, 0, 0, 0, 0, Boolean.TRUE);
             }
-            return null;
+            v31 v31Var2 = zv1Var.P3;
+            if (v31Var2 != null) {
+                v31Var2.b();
+            }
+            zv1Var.Q3 = true;
+            int i2 = zv1Var.R3 + 1;
+            zv1Var.R3 = i2;
+            boolean z3 = zv1Var.x4;
+            zv1 zv1Var2 = this.a;
+            if (z3) {
+                c7 = zv1Var2.c7();
+            } else {
+                c7 = zv1Var.c7();
+            }
+            int i3 = c7;
+            if (!zv1Var.x4) {
+                zv1Var2 = zv1Var;
+            }
+            ArrayList arrayList3 = new ArrayList(zv1Var2.V4);
+            d8a d8aVar = new d8a(this, z2, arrayList, arrayList2, i3, i2);
+            pt1 pt1Var = new pt1(this, z2, arrayList3, i2);
+            xv1 xv1Var = zv1Var.Ca;
+            if (zv1Var.getParentActivity() == null) {
+                pt1Var.run();
+            } else {
+                if (z2) {
+                    s31 s31Var = new s31(zv1Var.getParentActivity(), xv1Var);
+                    s31Var.g(2131624061, 28, 28, "Pin", "Line");
+                    s31Var.b.setText(nd6.M0(2131746919, null));
+                    s31Var.c.setText(nd6.M0(2131746918, null));
+                    c31Var = s31Var;
+                } else {
+                    c31 c31Var2 = new c31(zv1Var.getParentActivity(), xv1Var);
+                    c31Var2.g(2131624061, 28, 28, "Pin", "Line");
+                    c31Var2.b.setText(nd6.G(i3, "MessagesUnpinned", new Object[0]));
+                    c31Var = c31Var2;
+                }
+                t31 t31Var = new t31(xv1Var, zv1Var.getParentActivity(), true);
+                t31Var.b = d8aVar;
+                t31Var.c = pt1Var;
+                c31Var.setButton(t31Var);
+                v31Var = v31.g(zv1Var, c31Var, 5000);
+            }
+            zv1Var.P3 = v31Var;
+            return;
         }
-        return null;
+        s67 s67Var = (s67) zv1Var.X4.get(Integer.valueOf(zv1Var.Z4));
+        if (s67Var == null) {
+            s67Var = (s67) zv1Var.G6[0].get(zv1Var.Z4);
+        }
+        zv1Var.Kc(s67Var);
+    }
+
+    @Override
+    public final void N(String str) {
+        this.b.ta(str, false);
+    }
+
+    @Override
+    public final void a0(int i) {
+        this.b.J(i, 0, 0, 0, true, true);
     }
 }

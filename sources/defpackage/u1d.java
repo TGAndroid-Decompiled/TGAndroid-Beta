@@ -1,44 +1,26 @@
 package defpackage;
+public final class u1d implements Runnable {
+    public final byte a;
+    public final x1d b;
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
-public final class u1d extends v1d {
-    public final WindowInsetsAnimation e;
-
-    public u1d(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public u1d(x1d x1dVar, byte b) {
+        this.a = b;
+        this.b = x1dVar;
     }
 
-    public static mq5 e(WindowInsetsAnimation.Bounds bounds) {
-        return mq5.c(bounds.getUpperBound());
-    }
-
-    public static mq5 f(WindowInsetsAnimation.Bounds bounds) {
-        return mq5.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, j1d j1dVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new t1d(j1dVar));
+    private final void a() {
+        x1d x1dVar = this.b;
+        x1dVar.g();
+        synchronized (x1dVar.a) {
+            if (x1dVar.u) {
+                return;
+            }
+            hm.d3(new u1d(x1dVar, (byte) 2), 1000L);
+        }
     }
 
     @Override
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u1d.run():void");
     }
 }

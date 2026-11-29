@@ -1,136 +1,106 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Scroller;
-import java.util.ArrayList;
-public final class qqc extends t79 {
-    public wa a;
-    public wa c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public final uqc j;
-    public final n52 b = new n52(this);
-    public final olc i = new olc(this, (byte) 7);
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.util.Log;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class qqc implements rfc {
+    public final byte a;
+    public final wqc b;
 
-    public qqc(uqc uqcVar) {
-        this.j = uqcVar;
+    public qqc(wqc wqcVar, byte b) {
+        this.a = b;
+        this.b = wqcVar;
     }
 
     @Override
-    public final boolean a(int r7, int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qqc.a(int, int):boolean");
-    }
-
-    public final void b(wa waVar) {
-        wa waVar2 = this.c;
-        if (waVar2 != null) {
-            waVar2.removeCallbacks(this.i);
-        }
-        this.c = waVar;
-        wa waVar3 = this.a;
-        if (waVar3 != waVar) {
-            n52 n52Var = this.b;
-            if (waVar3 != null) {
-                ArrayList arrayList = waVar3.x0;
-                if (arrayList != null) {
-                    arrayList.remove(n52Var);
-                }
-                this.a.setOnFlingListener(null);
-            }
-            this.a = waVar;
-            if (waVar != null) {
-                if (waVar.getOnFlingListener() == null) {
-                    this.a.j(n52Var);
-                    this.a.setOnFlingListener(this);
-                    new Scroller(this.a.getContext(), new DecelerateInterpolator());
-                    f();
+    public final void a(Object obj) {
+        zqc zqcVar;
+        String str;
+        int J0;
+        byte b = this.a;
+        wqc wqcVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = (String) obj;
+                if (wqcVar.c == 3 && (zqcVar = wqcVar.h) != null) {
+                    zqcVar.setBusy(false);
+                    if (str2 != null && !str2.trim().isEmpty()) {
+                        wqcVar.n = str2;
+                        wqcVar.h.r(str2);
+                        return;
+                    }
                     return;
                 }
-                grb.i("An instance of OnFlingListener already set.");
-            }
-        }
-    }
-
-    public final void c() {
-        this.e = false;
-        this.f = false;
-        this.d = false;
-        wa waVar = this.c;
-        if (waVar != null) {
-            waVar.removeCallbacks(this.i);
-        }
-    }
-
-    public final View d(q79 q79Var) {
-        wa waVar;
-        if (!this.e && (waVar = this.c) != null && waVar.getScrollState() == 0) {
-            uqc uqcVar = this.j;
-            q9c q0 = uqcVar.q0();
-            if ((q0 == null || q0.getScrollState() == 0) && this.d) {
-                this.d = false;
-                if (uqcVar.s0()) {
-                    View m = q79Var.m(0);
-                    View m2 = q79Var.m(q79Var.A() - 1);
-                    if (m == null) {
-                        return m2;
-                    }
-                    if (m2 == null || Math.abs(new int[]{0, q79.y(m) - q79Var.E()}[1]) < Math.abs(new int[]{0, q79.y(m2) - q79Var.E()}[1])) {
-                        return m;
-                    }
-                    return m2;
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void e(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            c();
-            this.e = true;
-            this.g = motionEvent.getX();
-            this.h = motionEvent.getY();
-        } else if (actionMasked == 3) {
-            c();
-        } else if (actionMasked == 2 || actionMasked == 1) {
-            float abs = Math.abs(motionEvent.getX() - this.g);
-            float abs2 = Math.abs(motionEvent.getY() - this.h);
-            if (abs2 > ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop() && abs2 > abs * 1.5f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = z;
-            if (!z) {
-                this.d = false;
-            }
-            if (actionMasked == 1) {
-                this.e = false;
-            }
-        }
-    }
-
-    public final void f() {
-        q79 layoutManager;
-        View d;
-        wa waVar = this.a;
-        if (waVar != null && (layoutManager = waVar.getLayoutManager()) != null && (d = d(layoutManager)) != null) {
-            int[] iArr = {0, q79.y(d) - layoutManager.E()};
-            int i = iArr[0];
-            if (i == 0 && iArr[1] == 0) {
                 return;
-            }
-            this.a.y0(i, iArr[1], null);
+            default:
+                if (!wqcVar.n.trim().isEmpty()) {
+                    c cVar = wqcVar.b;
+                    String trim = wqcVar.n.trim();
+                    if (!trim.isEmpty() && wqcVar.h != null) {
+                        hm.r(wqcVar.m0);
+                        hm.r(wqcVar.l0);
+                        Drawable drawable = null;
+                        if (b6f.a == wqcVar) {
+                            b6f.a = null;
+                        }
+                        jp3 jp3Var = wqcVar.f;
+                        if (jp3Var != null) {
+                            jp3Var.c();
+                            wqcVar.f = null;
+                        }
+                        zn3 zn3Var = wqcVar.d;
+                        if (zn3Var != null) {
+                            zn3Var.d();
+                            wqcVar.d = null;
+                        }
+                        wqcVar.e = null;
+                        wqcVar.c = (byte) 3;
+                        Log.d("VoiceLive", "review: voice paused, restyling " + trim.length() + " chars");
+                        wqcVar.h.setListening(false);
+                        cVar.e();
+                        if (wqcVar.H == null) {
+                            wqcVar.H = trim;
+                        }
+                        zqc zqcVar2 = wqcVar.h;
+                        boolean z = obj instanceof jn3;
+                        if (z) {
+                            str = ((jn3) obj).a();
+                        } else {
+                            str = null;
+                        }
+                        zqcVar2.setStyleLabel(str);
+                        zqc zqcVar3 = wqcVar.h;
+                        ChatActivityEnterView chatActivityEnterView = cVar.a;
+                        if (z) {
+                            jn3 jn3Var = (jn3) obj;
+                            long j = jn3Var.b;
+                            if (j != 0) {
+                                drawable = wm.m(chatActivityEnterView.R, j, null, 2);
+                            } else if (jn3Var.d) {
+                                drawable = new id(chatActivityEnterView.getContext());
+                                if (brb.I.o()) {
+                                    J0 = -1;
+                                } else {
+                                    int i = brb.G6;
+                                    int i2 = ChatActivityEnterView.f8;
+                                    J0 = chatActivityEnterView.J0(i);
+                                }
+                                drawable.setColorFilter(new PorterDuffColorFilter(J0, PorterDuff.Mode.SRC_IN));
+                            }
+                        }
+                        zqcVar3.setStyleIcon(drawable);
+                        wqcVar.h.setReview(true);
+                        wqcVar.h.setBusy(true);
+                        cVar.f(obj, wqcVar.H, new qqc(wqcVar, (byte) 0));
+                        hm.d3(wqcVar.I, 400L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

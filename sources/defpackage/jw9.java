@@ -1,48 +1,51 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class jw9 implements TextView.OnEditorActionListener {
-    public final iw9 a;
-    public final int b;
-    public final TLRPC.Reaction c;
-    public final id[] d;
-    public final View e;
+import android.os.Bundle;
+import java.util.Map;
+public final class jw9 implements nw9 {
+    public final op a;
+    public boolean b;
+    public Bundle c;
+    public final tjb d;
 
-    public jw9(iw9 iw9Var, int i, TLRPC.Reaction reaction, id[] idVarArr, View view) {
-        this.a = iw9Var;
-        this.b = i;
-        this.c = reaction;
-        this.d = idVarArr;
-        this.e = view;
+    public jw9(op opVar, vkc vkcVar) {
+        opVar.getClass();
+        this.a = opVar;
+        this.d = new tjb(new de4(vkcVar, (byte) 3));
+    }
+
+    public final void a() {
+        if (!this.b) {
+            Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
+            Bundle bundle = new Bundle();
+            Bundle bundle2 = this.c;
+            if (bundle2 != null) {
+                bundle.putAll(bundle2);
+            }
+            if (c != null) {
+                bundle.putAll(c);
+            }
+            this.c = bundle;
+            this.b = true;
+            kw9 kw9Var = (kw9) this.d.getValue();
+        }
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        Bundle bundle2 = this.c;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
         }
-        iw9 iw9Var = this.a;
-        String obj = iw9Var.getText().toString();
-        if (obj.length() > 12) {
-            hl.z3(iw9Var);
-            return true;
+        for (Map.Entry entry : ((kw9) this.d.getValue()).b.entrySet()) {
+            String str = (String) entry.getKey();
+            Bundle c = ((hw9) entry.getValue()).e.c();
+            if (!pt5.a(c, Bundle.EMPTY)) {
+                bundle.putBundle(str, c);
+            }
         }
-        uc7.s1(this.b).w4(w49.d(this.c), obj);
-        id[] idVarArr = this.d;
-        id idVar = idVarArr[0];
-        if (idVar != null) {
-            idVar.dismiss();
-        }
-        if (idVarArr[0] == ow9.I) {
-            ow9.I = null;
-        }
-        View view = this.e;
-        if (view != null) {
-            view.requestFocus();
-        }
-        return true;
+        this.b = false;
+        return bundle;
     }
 }

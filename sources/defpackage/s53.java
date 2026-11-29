@@ -1,24 +1,27 @@
 package defpackage;
+
+import android.graphics.Bitmap;
+import android.text.Layout;
 public final class s53 {
-    public final i09 a;
-    public final boolean b;
+    public CharSequence a = null;
+    public Bitmap b = null;
+    public Layout.Alignment c = null;
+    public Layout.Alignment d = null;
+    public float e = -3.4028235E38f;
+    public int f = Integer.MIN_VALUE;
+    public int g = Integer.MIN_VALUE;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public int j = Integer.MIN_VALUE;
+    public float k = -3.4028235E38f;
+    public float l = -3.4028235E38f;
+    public final float m = -3.4028235E38f;
+    public final boolean n = false;
+    public final int o = -16777216;
+    public int p = Integer.MIN_VALUE;
+    public float q;
 
-    public s53(i09 i09Var, boolean z) {
-        this.a = i09Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof s53) {
-            s53 s53Var = (s53) obj;
-            if (s53Var.a.equals(this.a) && s53Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    public final t53 a() {
+        return new t53(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
     }
 }

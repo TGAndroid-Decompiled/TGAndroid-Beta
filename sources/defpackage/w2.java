@@ -29,7 +29,7 @@ public class w2 implements Iterator {
                 }
                 return true;
             default:
-                if (this.b >= ((gy) obj).a) {
+                if (this.b >= ((fz) obj).a) {
                     return false;
                 }
                 return true;
@@ -47,7 +47,7 @@ public class w2 implements Iterator {
                     this.b = i + 1;
                     return ((z2) obj).get(i);
                 }
-                lq5.n();
+                no5.n();
                 return null;
             case 1:
                 try {
@@ -59,11 +59,11 @@ public class w2 implements Iterator {
                     throw new NoSuchElementException(e.getMessage());
                 }
             default:
-                gy gyVar = (gy) obj;
-                String[] strArr = gyVar.c;
+                fz fzVar = (fz) obj;
+                String[] strArr = fzVar.c;
                 int i3 = this.b;
                 String str = strArr[i3];
-                String str2 = gyVar.b[i3];
+                String str2 = fzVar.b[i3];
                 if (str == null) {
                     str = "";
                 }
@@ -72,14 +72,14 @@ public class w2 implements Iterator {
                     obj2.a = str2.trim();
                     if (str2.length() != 0) {
                         obj2.b = str;
-                        obj2.c = gyVar;
+                        obj2.c = fzVar;
                         this.b++;
                         return obj2;
                     }
-                    lq5.j("String must not be empty");
+                    no5.i("String must not be empty");
                     return null;
                 }
-                lq5.j("Object must not be null");
+                no5.i("Object must not be null");
                 return null;
         }
     }
@@ -92,26 +92,26 @@ public class w2 implements Iterator {
             case 1:
                 throw new UnsupportedOperationException("Operation is not supported for read-only collection");
             default:
-                gy gyVar = (gy) this.c;
+                fz fzVar = (fz) this.c;
                 int i = this.b;
                 int i2 = i - 1;
                 this.b = i2;
-                int i3 = gyVar.a;
+                int i3 = fzVar.a;
                 if (i2 < i3) {
                     int i4 = (i3 - i2) - 1;
                     if (i4 > 0) {
-                        String[] strArr = gyVar.b;
+                        String[] strArr = fzVar.b;
                         System.arraycopy(strArr, i, strArr, i2, i4);
-                        String[] strArr2 = gyVar.c;
+                        String[] strArr2 = fzVar.c;
                         System.arraycopy(strArr2, i, strArr2, i2, i4);
                     }
-                    int i5 = gyVar.a - 1;
-                    gyVar.a = i5;
-                    gyVar.b[i5] = null;
-                    gyVar.c[i5] = null;
+                    int i5 = fzVar.a - 1;
+                    fzVar.a = i5;
+                    fzVar.b[i5] = null;
+                    fzVar.c[i5] = null;
                     return;
                 }
-                lq5.j("Must be false");
+                no5.i("Must be false");
                 return;
         }
     }
@@ -121,9 +121,9 @@ public class w2 implements Iterator {
         this.c = z2Var;
     }
 
-    public w2(gy gyVar) {
+    public w2(fz fzVar) {
         this.a = (byte) 2;
-        this.c = gyVar;
+        this.c = fzVar;
         this.b = 0;
     }
 }

@@ -1,126 +1,59 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public class al8 {
-    public final vnb a;
-    public LinearGradient d;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public boolean m;
-    public boolean n;
-    public float b = 0.5f;
-    public float c = 0.5f;
-    public final Matrix e = new Matrix();
-    public final Paint f = new Paint(1);
-    public final int[] l = new int[5];
-    public float o = 1.0f;
-    public float p = 1.5f;
-    public float q = 0.0f;
-    public final int k = -1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+public final class al8 extends u99 {
+    public final f35 f3;
+    public long g3;
+    public final gl8 h3;
 
-    public al8(int i, int i2, int i3, int i4, vnb vnbVar) {
-        this.a = vnbVar;
-        this.g = i;
-        this.h = i2;
-        this.i = i3;
-        this.j = i4;
+    public al8(gl8 gl8Var, Context context) {
+        super(context, null);
+        this.h3 = gl8Var;
+        this.f3 = new f35(8);
     }
 
-    public final void a() {
-        int b;
-        int b2;
-        int b3;
-        LinearGradient linearGradient;
-        int b4 = b(this.g);
-        int b5 = b(this.h);
-        int i = this.i;
-        if (i < 0) {
-            b = 0;
-        } else {
-            b = b(i);
+    @Override
+    public final boolean G0(float f) {
+        if (f >= this.h3.y1 + hm.m) {
+            return true;
         }
-        int i2 = this.j;
-        if (i2 < 0) {
-            b2 = 0;
-        } else {
-            b2 = b(i2);
-        }
-        int i3 = this.k;
-        if (i3 < 0) {
-            b3 = 0;
-        } else {
-            b3 = b(i3);
-        }
-        LinearGradient linearGradient2 = this.d;
-        int[] iArr = this.l;
-        if (linearGradient2 != null && iArr[0] == b4 && iArr[1] == b5 && iArr[2] == b && iArr[3] == b2 && iArr[4] == b3) {
-            return;
-        }
-        iArr[0] = b4;
-        iArr[1] = b5;
-        iArr[2] = b;
-        iArr[3] = b2;
-        iArr[4] = b3;
-        if (b == 0) {
-            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient;
-        } else if (b2 == 0) {
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient3;
-            linearGradient = linearGradient3;
-        } else if (b3 == 0) {
-            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient4;
-            linearGradient = linearGradient4;
-        } else {
-            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient5;
-            linearGradient = linearGradient5;
-        }
-        linearGradient.setLocalMatrix(this.e);
-        this.f.setShader(this.d);
+        return false;
     }
 
-    public final int b(int i) {
-        int c = c(i);
-        if (this.n) {
-            return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        gl8 gl8Var = this.h3;
+        if (gl8Var.F1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.g3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.g3 = elapsedRealtime;
+            gl8Var.D1 = ow6.d((float) abs, gl8Var.E1, 1800.0f, gl8Var.D1);
+            while (true) {
+                f = gl8Var.D1;
+                float f2 = gl8Var.E1 * 2.0f;
+                if (f < f2) {
+                    break;
+                }
+                gl8Var.D1 = f - f2;
+            }
+            gl8Var.C1.setTranslate(f, 0.0f);
+            gl8Var.B1.setLocalMatrix(gl8Var.C1);
+            j1();
+            invalidate();
         }
-        return c;
-    }
-
-    public int c(int i) {
-        return aob.v0(i, this.a);
-    }
-
-    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
-        a();
-        boolean z = this.m;
-        Matrix matrix = this.e;
-        int i5 = i4 - i2;
-        if (z) {
-            matrix.reset();
-            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
-            matrix.postTranslate(f, f2);
-            this.d.setLocalMatrix(matrix);
-            return;
-        }
-        int i6 = i5 << 1;
-        a();
-        matrix.reset();
-        matrix.postScale((i3 - i) / 100.0f, i6 / 100.0f, 75.0f, 50.0f);
-        matrix.postTranslate(f, (-i6) + f2);
-        this.d.setLocalMatrix(matrix);
-    }
-
-    public final void e(RectF rectF) {
-        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - hm.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        f35 f35Var = this.f3;
+        f35Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        f35Var.b(brb.v0(brb.i5, this.o2));
+        f35Var.draw(canvas);
     }
 }

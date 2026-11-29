@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class ixe {
-    public static final ge9 a(Throwable th) {
-        th.getClass();
-        return new ge9(th);
+public final class ixe implements et7 {
+    public static final ixe a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
     }
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof ge9)) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        throw ((ge9) obj).a;
+        throw new ClassCastException();
     }
 }

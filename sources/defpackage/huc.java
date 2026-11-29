@@ -1,62 +1,55 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.TextUtils;
-import android.view.View;
-public final class huc implements View.OnClickListener {
-    public final byte a;
-    public final muc b;
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
+public final class huc extends jo {
+    public final byte s;
+    public final kuc w;
 
-    public huc(muc mucVar, byte b) {
-        this.a = b;
-        this.b = mucVar;
+    public huc(kuc kucVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = kucVar;
+    }
+
+    public final void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        muc mucVar = this.b;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        byte b = this.s;
+        kuc kucVar = this.w;
         switch (b) {
             case 0:
-                if (mucVar.y != null) {
-                    hl.t1(mucVar.O);
-                    mucVar.l0(mucVar.y, null);
-                    return;
+                float c = getDrawable().c();
+                float a = kucVar.a();
+                if (c > 0.0f) {
+                    f = Math.min(1.0f, kucVar.V / c);
+                } else {
+                    f = 1.0f;
                 }
-                return;
-            case 1:
-                if (mucVar.y != null) {
-                    hl.t1(mucVar.O);
-                    mucVar.l0(mucVar.y, null);
-                    return;
-                }
-                return;
-            case 2:
-                ClipboardManager clipboardManager = (ClipboardManager) mucVar.getParentActivity().getSystemService("clipboard");
-                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                    ClipData primaryClip = clipboardManager.getPrimaryClip();
-                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
-                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(mucVar.getParentActivity());
-                        if (!TextUtils.isEmpty(coerceToText)) {
-                            mucVar.O.setText(coerceToText.toString().trim());
-                            m7 m7Var = mucVar.O;
-                            m7Var.setSelection(m7Var.length());
-                            return;
-                        }
-                        mucVar.T = false;
-                        mucVar.o0(true);
-                        return;
-                    }
-                    mucVar.T = false;
-                    mucVar.o0(true);
-                    return;
-                }
-                mucVar.T = false;
-                mucVar.o0(true);
+                float f2 = ((f - a) * kucVar.U) + a;
+                kucVar.b = f2;
+                int save = canvas.save();
+                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - kucVar.U) * kucVar.g0.e(false, kucVar.e0);
+                io drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                kucVar.c(e, new lrb(drawable, (byte) 19), new xmc(this, canvas, (byte) 17));
+                canvas.restoreToCount(save);
                 return;
             default:
-                mucVar.h0();
+                float e2 = (1.0f - kucVar.U) * kucVar.g0.e(false, kucVar.e0);
+                io drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                kucVar.c(e2, new lrb(drawable2, (byte) 19), new xmc(this, canvas, (byte) 18));
                 return;
         }
     }

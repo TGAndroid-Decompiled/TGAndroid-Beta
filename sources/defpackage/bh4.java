@@ -1,33 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class bh4 implements Runnable {
+import android.animation.ValueAnimator;
+public final class bh4 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final FiltersSetupActivity b;
+    public final ih4 b;
 
-    public bh4(FiltersSetupActivity filtersSetupActivity, byte b) {
+    public bh4(ih4 ih4Var, byte b) {
         this.a = b;
-        this.b = filtersSetupActivity;
+        this.b = ih4Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        FiltersSetupActivity filtersSetupActivity = this.b;
+        ih4 ih4Var = this.b;
         switch (b) {
             case 0:
-                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
-                return;
-            case 1:
-                filtersSetupActivity.a.g1(new lu3(filtersSetupActivity, (byte) 20), 700, true);
-                return;
-            case 2:
-                filtersSetupActivity.showDialog(new xk8((e) filtersSetupActivity, 9, true));
+                ih4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih4Var.invalidate();
                 return;
             default:
-                filtersSetupActivity.getMessagesController().k3(true, null);
+                ih4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ih4Var.invalidate();
                 return;
         }
     }

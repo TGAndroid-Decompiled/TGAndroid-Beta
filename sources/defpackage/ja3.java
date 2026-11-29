@@ -1,926 +1,1280 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioDeviceInfo;
-import android.media.AudioTrack;
-import android.media.PlaybackParams;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-public final class ja3 implements y30 {
-    public long A;
-    public long B;
-    public long C;
-    public int D;
-    public int E;
-    public long F;
-    public boolean G;
-    public boolean H;
-    public long I;
-    public long J;
-    public float K;
-    public ByteBuffer L;
-    public int M;
-    public ByteBuffer N;
-    public boolean O;
-    public boolean P;
-    public boolean Q;
-    public boolean R;
-    public boolean S;
-    public int T;
-    public boolean U;
-    public va0 V;
-    public AudioDeviceInfo W;
-    public int X;
-    public boolean Y;
-    public long Z;
-    public final Context a;
-    public boolean a0;
-    public final rx6 b;
-    public boolean b0;
-    public final ki1 c;
-    public long c0;
-    public final e6c d;
-    public long d0;
-    public final btb e;
-    public Handler e0;
-    public final btb f;
-    public final j99 g;
-    public final ArrayDeque h;
-    public byte i;
-    public ha3 j;
-    public final ty0 k;
-    public final ty0 l;
-    public ig8 m;
-    public v30 n;
-    public oh2 o;
-    public oh2 p;
-    public l20 q;
-    public t00 r;
-    public ga3 s;
-    public l40 t;
-    public oz u;
-    public ia3 v;
-    public ia3 w;
-    public of8 x;
-    public boolean y;
-    public long z;
-
-    public ja3(d30 d30Var) {
-        Context applicationContext;
-        int deviceId;
-        Context context = (Context) d30Var.b;
-        if (context == null) {
-            applicationContext = null;
-        } else {
-            applicationContext = context.getApplicationContext();
-        }
-        this.a = applicationContext;
-        this.u = oz.i;
-        this.b = (rx6) d30Var.d;
-        this.i = (byte) 0;
-        this.r = (n40) d30Var.f;
-        ?? ef0Var = new ef0();
-        this.c = ef0Var;
-        ?? ef0Var2 = new ef0();
-        ef0Var2.m = gcc.b;
-        this.d = ef0Var2;
-        this.e = new btb((byte) 1);
-        this.f = new btb((byte) 0);
-        this.g = po5.v(ef0Var2, ef0Var);
-        this.K = 1.0f;
-        this.T = 0;
-        this.V = new Object();
-        of8 of8Var = of8.d;
-        this.w = new ia3(of8Var, 0L, 0L);
-        this.x = of8Var;
-        this.y = false;
-        this.h = new ArrayDeque();
-        this.k = new ty0(this);
-        this.l = new ty0(this);
-        int i = -1;
-        if (Build.VERSION.SDK_INT >= 34 && context != null && (deviceId = context.getDeviceId()) != 0 && deviceId != -1) {
-            i = deviceId;
-        }
-        this.X = i;
-    }
-
-    public static int k(int r10, java.nio.ByteBuffer r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja3.k(int, java.nio.ByteBuffer):int");
-    }
-
-    public final void A(va0 va0Var) {
-        if (this.V.equals(va0Var)) {
-            return;
-        }
-        va0Var.getClass();
-        if (this.t != null) {
-            this.V.getClass();
-        }
-        this.V = va0Var;
-    }
-
-    public final void B(java.nio.ByteBuffer r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja3.B(java.nio.ByteBuffer):void");
-    }
-
-    public final void C(of8 of8Var) {
-        if (E()) {
-            this.x = of8Var;
-            x();
-            return;
-        }
-        of8 of8Var2 = new of8(gcc.h(of8Var.a, 0.1f, 8.0f), gcc.h(of8Var.b, 0.1f, 8.0f));
-        this.x = of8Var2;
-        ia3 ia3Var = new ia3(of8Var2, -9223372036854775807L, -9223372036854775807L);
-        if (p()) {
-            this.v = ia3Var;
-        } else {
-            this.w = ia3Var;
-        }
-    }
-
-    public final void D(long j) {
-        long j2;
-        oh2 oh2Var = this.p;
-        this.q = (l20) oh2Var.f;
-        if (j == -9223372036854775807L) {
-            j2 = 0;
-        } else {
-            j2 = j - this.J;
-            if (((asb) oh2Var.g) != asb.a && oh2Var.h != null) {
-                xrb xrbVar = new xrb();
-                oh2 oh2Var2 = this.p;
-                ((asb) oh2Var2.g).g(oh2Var2.h, xrbVar);
-                j2 += xrbVar.e;
-            }
-        }
-        l20 l20Var = this.q;
-        n20 n20Var = new n20();
-        oh2 oh2Var3 = this.p;
-        n20Var.b = (asb) oh2Var3.g;
-        n20Var.c = oh2Var3.h;
-        n20Var.a = j2;
-        o20 a = n20Var.a();
-        j99 j99Var = l20Var.a;
-        ArrayList arrayList = l20Var.b;
-        arrayList.clear();
-        l20Var.d = false;
-        for (int i = 0; i < j99Var.d; i++) {
-            q20 q20Var = (q20) j99Var.get(i);
-            q20Var.c(a);
-            if (q20Var.isActive()) {
-                ?? obj = new Object();
-                long j3 = a.a;
-                obj.a = j3;
-                obj.b = a.b;
-                obj.c = a.c;
-                obj.a = q20Var.g(j3);
-                a = obj.a();
-                arrayList.add(q20Var);
-            }
-        }
-        l20Var.c = new ByteBuffer[arrayList.size()];
-        for (int i2 = 0; i2 <= l20Var.a(); i2++) {
-            l20Var.c[i2] = ((q20) arrayList.get(i2)).b();
-        }
-    }
-
-    public final boolean E() {
-        oh2 oh2Var = this.p;
-        if (oh2Var != null && ((s00) oh2Var.e).j) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void a(long j) {
-        of8 of8Var;
-        boolean z;
-        boolean z2;
-        boolean E = E();
-        boolean z3 = false;
-        rx6 rx6Var = this.b;
-        if (!E) {
-            if (!this.Y && this.p.d()) {
-                int i = ((ko4) this.p.c).Q;
-                of8Var = this.x;
-                goa goaVar = (goa) rx6Var.d;
-                float f = of8Var.a;
-                if (f > 0.0f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                yve.f(z);
-                if (goaVar.b != f) {
-                    goaVar.b = f;
-                    goaVar.h = true;
-                }
-                float f2 = of8Var.b;
-                if (f2 > 0.0f) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                yve.f(z2);
-                if (goaVar.c != f2) {
-                    goaVar.c = f2;
-                    goaVar.h = true;
-                }
-            } else {
-                of8Var = of8.d;
-            }
-            this.x = of8Var;
-        } else {
-            of8Var = of8.d;
-        }
-        of8 of8Var2 = of8Var;
-        if (!this.Y && this.p.d()) {
-            int i2 = ((ko4) this.p.c).Q;
-            z3 = this.y;
-            ((ela) rx6Var.c).j = z3;
-        }
-        this.y = z3;
-        this.h.add(new ia3(of8Var2, Math.max(0L, j), gcc.Z(((s00) this.p.e).b, l())));
-        D(j);
-        v30 v30Var = this.n;
-        if (v30Var != null) {
-            v30Var.h(this.y);
-        }
-    }
-
-    public final l40 b(s00 s00Var) {
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
+public abstract class ja3 {
+    public static void a(SQLiteDatabase sQLiteDatabase, String str) {
         try {
-            return ((n40) this.r).a(s00Var);
-        } catch (q00 e) {
-            u30 u30Var = new u30(s00Var.b, s00Var.c, s00Var.a, s00Var.f, (ko4) this.p.c, s00Var.e, e);
-            v30 v30Var = this.n;
-            if (v30Var != null) {
-                v30Var.h0(u30Var);
-            }
-            throw u30Var;
+            sQLiteDatabase.executeFast(str).stepThis().dispose();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 
-    public final void c(s30 s30Var) {
-        int i;
-        l20 l20Var;
-        ko4 ko4Var;
-        int i2;
-        Object obj;
-        if (this.s == null && this.a != null) {
-            ga3 ga3Var = new ga3(this);
-            this.s = ga3Var;
-            n40 n40Var = (n40) this.r;
-            n40Var.f();
-            e86 e86Var = n40Var.e;
-            if (e86Var == null) {
-                e86Var = new e86(Thread.currentThread());
-                n40Var.e = e86Var;
-            }
-            e86Var.a(ga3Var);
-        }
-        ko4 ko4Var2 = s30Var.a;
-        String str = ko4Var2.t;
-        int i3 = ko4Var2.N;
-        int i4 = ko4Var2.Q;
-        int i5 = -1;
-        if ("audio/raw".equals(str)) {
-            yve.f(gcc.N(i4));
-            int u = gcc.u(i4) * i3;
-            ?? ho5Var = new ho5(4);
-            ho5Var.d(this.g);
-            ho5Var.c(this.e);
-            q20[] q20VarArr = (q20[]) this.b.b;
-            int length = q20VarArr.length;
-            rue.a(length, q20VarArr);
-            ho5Var.e(length);
-            System.arraycopy(q20VarArr, 0, ho5Var.a, ho5Var.b, length);
-            ho5Var.b += length;
-            l20 l20Var2 = new l20(ho5Var.f());
-            if (l20Var2.equals(this.q)) {
-                l20Var2 = this.q;
-            }
-            int i6 = ko4Var2.R;
-            int i7 = ko4Var2.S;
-            e6c e6cVar = this.d;
-            e6cVar.i = i6;
-            e6cVar.j = i7;
-            this.c.i = s30Var.b;
-            m20 m20Var = new m20(ko4Var2.P, i3, i4);
+    public static void b(SQLiteDatabase sQLiteDatabase, String str) {
+        long currentTimeMillis = System.currentTimeMillis();
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        fd4.b("db migration: " + (System.currentTimeMillis() - currentTimeMillis) + "ms " + str);
+    }
+
+    public static boolean c(SQLiteDatabase sQLiteDatabase, String str, String str2) {
+        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(te4.y("PRAGMA table_info(", str, ")"), new Object[0]);
+        do {
             try {
-                j99 j99Var = l20Var2.a;
-                if (!m20Var.equals(m20.e)) {
-                    for (int i8 = 0; i8 < j99Var.d; i8++) {
-                        q20 q20Var = (q20) j99Var.get(i8);
-                        m20 e = q20Var.e(m20Var);
-                        if (q20Var.isActive()) {
-                            yve.p(!e.equals(m20.e));
-                            m20Var = e;
-                        }
-                    }
-                    int i9 = m20Var.b;
-                    int i10 = m20Var.c;
-                    jo4 a = ko4Var2.a();
-                    a.P = i10;
-                    a.O = m20Var.a;
-                    a.M = i9;
-                    if (i9 == i3) {
-                        i5 = ko4Var2.O;
-                    }
-                    a.N = i5;
-                    ko4 ko4Var3 = new ko4(a);
-                    i = u;
-                    l20Var = l20Var2;
-                    i2 = gcc.u(i10) * i9;
-                    ko4Var = ko4Var3;
-                } else {
-                    throw new p20(m20Var);
+                if (!queryFinalized.next()) {
+                    return false;
                 }
-            } catch (p20 e2) {
-                throw new t30(e2, ko4Var2);
+            } finally {
+                queryFinalized.dispose();
             }
-        } else {
-            no5 no5Var = po5.b;
-            i = -1;
-            l20Var = new l20(j99.e);
-            ko4Var = ko4Var2;
-            i2 = -1;
-        }
-        o00 i11 = i(ko4Var);
-        ko4 ko4Var4 = (ko4) i11.a;
-        try {
-            s00 c = ((n40) this.r).c(i11);
-            boolean z = c.e;
-            if (c.a != 0) {
-                if (c.c != 0) {
-                    this.a0 = false;
-                    asb asbVar = s30Var.c;
-                    vz6 vz6Var = s30Var.d;
-                    if (vz6Var != null) {
-                        obj = vz6Var.a;
-                    } else {
-                        obj = null;
-                    }
-                    oh2 oh2Var = new oh2(ko4Var2, ko4Var, i, i2, c, l20Var, asbVar, obj);
-                    if (p()) {
-                        this.o = oh2Var;
-                        return;
-                    } else {
-                        this.p = oh2Var;
-                        return;
-                    }
-                }
-                throw new t30("Invalid output channel config (isOffload=" + z + ")", ko4Var4);
-            }
-            throw new t30("Invalid output encoding (isOffload=" + z + ")", ko4Var4);
-        } catch (n00 e3) {
-            throw new t30(e3, ko4Var2);
-        }
-    }
-
-    public final void d(long r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja3.d(long):void");
-    }
-
-    public final boolean e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja3.e():boolean");
-    }
-
-    public final void f() {
-        g40 g40Var;
-        if (p()) {
-            this.z = 0L;
-            this.A = 0L;
-            this.B = 0L;
-            this.C = 0L;
-            this.b0 = false;
-            this.D = 0;
-            this.E = 0;
-            this.F = 0L;
-            this.w = new ia3(this.x, 0L, 0L);
-            this.I = 0L;
-            this.v = null;
-            this.h.clear();
-            this.L = null;
-            this.M = 0;
-            this.N = null;
-            this.P = false;
-            this.O = false;
-            this.Q = false;
-            this.d.o = 0L;
-            D(-9223372036854775807L);
-            this.j = null;
-            oh2 oh2Var = this.o;
-            if (oh2Var != null) {
-                this.p = oh2Var;
-                this.o = null;
-            }
-            l40 l40Var = this.t;
-            if (l40Var.e.d.getPlayState() == 3) {
-                l40Var.a.pause();
-            }
-            int i = Build.VERSION.SDK_INT;
-            if (i >= 29 && l40Var.c()) {
-                k40 k40Var = l40Var.h;
-                k40Var.getClass();
-                k40Var.a();
-            }
-            if (i >= 24 && (g40Var = l40Var.d) != null) {
-                g40Var.b();
-                l40Var.d = null;
-            }
-            AudioTrack audioTrack = l40Var.a;
-            e86 e86Var = l40Var.i;
-            Handler q = gcc.q(null);
-            synchronized (l40.s) {
-                ScheduledExecutorService scheduledExecutorService = l40.t;
-                if (scheduledExecutorService == null) {
-                    scheduledExecutorService = Executors.newSingleThreadScheduledExecutor(new y20((byte) 9));
-                    l40.t = scheduledExecutorService;
-                }
-                l40.u++;
-                scheduledExecutorService.schedule(new es6(audioTrack, q, e86Var, (byte) 14), 20L, TimeUnit.MILLISECONDS);
-            }
-            this.t = null;
-        }
-        ty0 ty0Var = this.l;
-        ty0Var.c = null;
-        ty0Var.a = -9223372036854775807L;
-        ty0Var.b = -9223372036854775807L;
-        ty0 ty0Var2 = this.k;
-        ty0Var2.c = null;
-        ty0Var2.a = -9223372036854775807L;
-        ty0Var2.b = -9223372036854775807L;
-        this.c0 = 0L;
-        this.d0 = 0L;
-        Handler handler = this.e0;
-        if (handler != null) {
-            handler.removeCallbacksAndMessages(null);
-        }
-    }
-
-    public final long g() {
-        boolean z;
-        if (!p()) {
-            return -9223372036854775807L;
-        }
-        if (this.p.d()) {
-            return gcc.Z(((s00) this.p.e).b, this.t.a.getBufferSizeInFrames());
-        }
-        long bufferSizeInFrames = this.t.a.getBufferSizeInFrames();
-        int b = pke.b(((s00) this.p.e).a);
-        if (b != -2147483647) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.p(z);
-        return gcc.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
-    }
-
-    public final long h() {
-        ArrayDeque arrayDeque;
-        long j;
-        foa foaVar;
-        if (p() && !this.H) {
-            long min = Math.min(this.t.a(), gcc.Z(((s00) this.p.e).b, l()));
-            while (true) {
-                arrayDeque = this.h;
-                if (arrayDeque.isEmpty() || min < ((ia3) arrayDeque.getFirst()).c) {
-                    break;
-                }
-                this.w = (ia3) arrayDeque.remove();
-            }
-            ia3 ia3Var = this.w;
-            long j2 = min - ia3Var.c;
-            long D = gcc.D(j2, ia3Var.a.a);
-            boolean isEmpty = arrayDeque.isEmpty();
-            rx6 rx6Var = this.b;
-            if (isEmpty) {
-                goa goaVar = (goa) rx6Var.d;
-                if (goaVar.isActive()) {
-                    if (goaVar.m >= 1024) {
-                        long j3 = goaVar.l;
-                        goaVar.i.getClass();
-                        long o = j3 - (foaVar.i.o() * (foaVar.j * foaVar.b));
-                        int i = goaVar.g.a;
-                        int i2 = goaVar.f.a;
-                        long j4 = goaVar.m;
-                        if (i == i2) {
-                            j2 = gcc.b0(j2, o, j4, RoundingMode.DOWN);
-                        } else {
-                            j2 = gcc.b0(j2, o * i, j4 * i2, RoundingMode.DOWN);
-                        }
-                    } else {
-                        j2 = (long) (goaVar.b * j2);
-                    }
-                }
-                ia3 ia3Var2 = this.w;
-                j = ia3Var2.b + j2;
-                ia3Var2.d = j2 - D;
-            } else {
-                ia3 ia3Var3 = this.w;
-                j = ia3Var3.b + D + ia3Var3.d;
-            }
-            long j5 = ((ela) rx6Var.c).l;
-            long Z = gcc.Z(((s00) this.p.e).b, j5) + j;
-            long j6 = this.c0;
-            if (j5 > j6) {
-                long Z2 = gcc.Z(((s00) this.p.e).b, j5 - j6);
-                this.c0 = j5;
-                this.d0 += Z2;
-                Handler handler = this.e0;
-                if (handler == null) {
-                    handler = new Handler(Looper.myLooper());
-                    this.e0 = handler;
-                }
-                handler.removeCallbacksAndMessages(null);
-                this.e0.postDelayed(new vd2(this, (byte) 25), 100L);
-            }
-            return Z;
-        }
-        return Long.MIN_VALUE;
-    }
-
-    public final o00 i(ko4 ko4Var) {
-        ?? obj = new Object();
-        obj.a = ko4Var;
-        obj.b = oz.i;
-        boolean z = false;
-        obj.e = 0;
-        obj.f = -1;
-        obj.b = this.u;
-        if (this.i != 0) {
-            z = true;
-        }
-        obj.d = z;
-        obj.c = this.W;
-        obj.e = this.T;
-        obj.g = this.Y;
-        obj.f = this.X;
-        ?? obj2 = new Object();
-        obj2.a = (ko4) obj.a;
-        obj2.b = (oz) obj.b;
-        obj2.c = (AudioDeviceInfo) obj.c;
-        obj2.d = obj.d;
-        obj2.e = obj.e;
-        obj2.f = obj.f;
-        obj2.g = obj.g;
-        return obj2;
-    }
-
-    public final int j(ko4 ko4Var) {
-        boolean z;
-        if (gcc.N(ko4Var.Q) && ko4Var.Q != 2) {
-            jo4 a = ko4Var.a();
-            a.P = 2;
-            ko4Var = new ko4(a);
-            z = true;
-        } else {
-            z = false;
-        }
-        byte b = ((n40) this.r).b(i(ko4Var)).d;
-        if (b != 1) {
-            if (b != 2) {
-                return 0;
-            }
-            if (!z) {
-                return 2;
-            }
-        }
-        return 1;
-    }
-
-    public final long l() {
-        if (this.p.d()) {
-            long j = this.B;
-            long j2 = this.p.b;
-            return ((j + j2) - 1) / j2;
-        }
-        return this.C;
-    }
-
-    public final boolean m(long r19, int r21, java.nio.ByteBuffer r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja3.m(long, int, java.nio.ByteBuffer):boolean");
-    }
-
-    public final boolean n() {
-        if (p()) {
-            if (Build.VERSION.SDK_INT < 29 || !this.t.c() || !this.Q) {
-                long l = l();
-                long a = this.t.a();
-                l40 l40Var = this.t;
-                l40Var.getClass();
-                if (l > gcc.b0(a, l40Var.a.getSampleRate(), 1000000L, RoundingMode.UP)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean o() {
-        int b;
-        l40 l40Var;
-        boolean z;
-        ty0 ty0Var = this.k;
-        boolean z2 = false;
-        if (((Exception) ty0Var.c) != null) {
-            ((n40) ((ja3) ty0Var.d).r).getClass();
-            synchronized (l40.s) {
-                if (l40.u > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (z || SystemClock.elapsedRealtime() < ty0Var.b) {
-                return false;
-            }
-        }
-        try {
-            l40Var = b((s00) this.p.e);
-        } catch (u30 e) {
-            s00 s00Var = (s00) this.p.e;
-            int i = s00Var.f;
-            boolean N = gcc.N(s00Var.a);
-            oh2 oh2Var = this.p;
-            if (N) {
-                b = ((s00) oh2Var.e).b * oh2Var.b;
-            } else {
-                int i2 = ((ko4) oh2Var.c).k;
-                if (i2 != -1) {
-                    b = i2 / 8;
-                } else {
-                    b = pke.b(((s00) oh2Var.e).a);
-                    if (b == -2147483647) {
-                        b = 1000000;
-                    }
-                }
-            }
-            s00 s00Var2 = (s00) this.p.e;
-            int max = Math.max(b, AudioTrack.getMinBufferSize(s00Var2.b, s00Var2.c, s00Var2.a));
-            int i3 = this.p.b;
-            if (i3 == -1) {
-                i3 = 1;
-            }
-            while (i > max) {
-                i = Math.max(max, i / 2);
-                int i4 = i % i3;
-                if (i4 != 0) {
-                    i = (i3 - i4) + i;
-                }
-                r00 a = ((s00) this.p.e).a();
-                a.f = i;
-                s00 s00Var3 = new s00(a);
-                try {
-                    l40 b2 = b(s00Var3);
-                    this.p = this.p.c(s00Var3);
-                    l40Var = b2;
-                } catch (u30 e2) {
-                    e.addSuppressed(e2);
-                }
-            }
-            if (((s00) this.p.e).e) {
-                this.a0 = true;
-            }
-            throw e;
-        }
-        this.t = l40Var;
-        ha3 ha3Var = new ha3(this, (s00) this.p.e);
-        this.j = ha3Var;
-        l40Var.i.a(ha3Var);
-        if (this.t.c()) {
-            oh2 oh2Var2 = this.p;
-            if (((s00) oh2Var2.e).k) {
-                l40 l40Var2 = this.t;
-                ko4 ko4Var = (ko4) oh2Var2.c;
-                l40Var2.d(ko4Var.R, ko4Var.S);
-            }
-        }
-        ig8 ig8Var = this.m;
-        if (ig8Var != null) {
-            this.t.f(ig8Var);
-        }
-        if (p()) {
-            this.t.a.setVolume(this.K);
-        }
-        this.V.getClass();
-        AudioDeviceInfo audioDeviceInfo = this.W;
-        if (audioDeviceInfo != null) {
-            this.t.a.setPreferredDevice(audioDeviceInfo);
-        }
-        this.H = true;
-        int audioSessionId = this.t.a.getAudioSessionId();
-        if (audioSessionId != this.T) {
-            z2 = true;
-        }
-        this.T = audioSessionId;
-        v30 v30Var = this.n;
-        if (v30Var != null) {
-            Object obj = this.p.e;
-            v30Var.M(new qf5((byte) 14));
-            if (z2) {
-                this.U = true;
-                oh2 oh2Var3 = this.p;
-                r00 a2 = ((s00) oh2Var3.e).a();
-                a2.h = this.T;
-                this.p = oh2Var3.c(new s00(a2));
-                oh2 oh2Var4 = this.o;
-                if (oh2Var4 != null) {
-                    r00 a3 = ((s00) oh2Var4.e).a();
-                    a3.h = this.T;
-                    this.o = oh2Var4.c(new s00(a3));
-                }
-                this.n.d(this.T);
-            }
-        }
+        } while (!str2.equals(queryFinalized.stringValue(1)));
         return true;
     }
 
-    public final boolean p() {
-        if (this.t != null) {
-            return true;
+    public static int d(nh7 nh7Var, SQLiteDatabase sQLiteDatabase, int i) {
+        char c;
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        int i2;
+        int i3;
+        NativeByteBuffer nativeByteBuffer;
+        SQLiteCursor sQLiteCursor3;
+        SQLiteCursor sQLiteCursor4;
+        SQLiteCursor sQLiteCursor5;
+        SQLiteCursor sQLiteCursor6;
+        SQLiteCursor sQLiteCursor7;
+        SQLiteCursor sQLiteCursor8;
+        SQLiteDatabase sQLiteDatabase2 = sQLiteDatabase;
+        aq3 aq3Var = nh7Var.a;
+        int i4 = 2;
+        int i5 = 4;
+        int i6 = i;
+        if (i6 < 4) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_photos(uid INTEGER, id INTEGER, data BLOB, PRIMARY KEY (uid, id))", "DROP INDEX IF EXISTS read_state_out_idx_messages;", "DROP INDEX IF EXISTS ttl_idx_messages;", "DROP INDEX IF EXISTS date_idx_messages;");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS mid_out_idx_messages ON messages(mid, out);", "CREATE INDEX IF NOT EXISTS task_idx_messages ON messages(uid, out, read_state, ttl, date, send_state);", "CREATE INDEX IF NOT EXISTS uid_date_mid_idx_messages ON messages(uid, date, mid);", "CREATE TABLE IF NOT EXISTS user_contacts_v6(uid INTEGER PRIMARY KEY, fname TEXT, sname TEXT)");
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_phones_v6(uid INTEGER, phone TEXT, sphone TEXT, deleted INTEGER, PRIMARY KEY (uid, phone))", "CREATE INDEX IF NOT EXISTS sphone_deleted_idx_user_phones ON user_phones_v6(sphone, deleted);", "CREATE INDEX IF NOT EXISTS mid_idx_randoms ON randoms(mid);", "CREATE TABLE IF NOT EXISTS sent_files_v2(uid TEXT, type INTEGER, data BLOB, PRIMARY KEY (uid, type))");
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS download_queue(uid INTEGER, type INTEGER, date INTEGER, data BLOB, PRIMARY KEY (uid, type));", "CREATE INDEX IF NOT EXISTS type_date_idx_download_queue ON download_queue(type, date);", "CREATE TABLE IF NOT EXISTS dialog_settings(did INTEGER PRIMARY KEY, flags INTEGER);", "CREATE INDEX IF NOT EXISTS unread_count_idx_dialogs ON dialogs(unread_count);");
+            sQLiteDatabase2.executeFast("UPDATE messages SET send_state = 2 WHERE mid < 0 AND send_state = 1").stepThis().dispose();
+            aq3Var.c(new lf7(nh7Var, (byte) 2));
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 4").stepThis().dispose();
+            i6 = 4;
         }
-        return false;
-    }
-
-    public final void q() {
-        this.R = false;
-        if (p()) {
-            l40 l40Var = this.t;
-            o40 o40Var = l40Var.e;
-            o40Var.e();
-            if (o40Var.u == -9223372036854775807L) {
-                o40Var.h.a(0);
+        int i7 = 1;
+        int i8 = 0;
+        if (i6 == 4) {
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS enc_tasks_v2(mid INTEGER PRIMARY KEY, date INTEGER)").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS date_idx_enc_tasks_v2 ON enc_tasks_v2(date);").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
+            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT date, data FROM enc_tasks WHERE 1", new Object[0]);
+            SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("REPLACE INTO enc_tasks_v2 VALUES(?, ?)");
+            if (queryFinalized.next()) {
+                int intValue = queryFinalized.intValue(0);
+                NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(1);
+                if (byteBufferValue != null) {
+                    int limit = byteBufferValue.limit();
+                    for (int i9 = 0; i9 < limit / 4; i9++) {
+                        executeFast.requery();
+                        executeFast.bindInteger(1, byteBufferValue.readInt32(false));
+                        executeFast.bindInteger(2, intValue);
+                        executeFast.step();
+                    }
+                    byteBufferValue.reuse();
+                }
             }
-            o40Var.w = o40Var.a();
-            if (!l40Var.j || l40Var.c()) {
-                l40Var.a.pause();
-            }
+            executeFast.dispose();
+            queryFinalized.dispose();
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS date_idx_enc_tasks;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS enc_tasks;").stepThis().dispose();
+            ht2.z(sQLiteDatabase2, "ALTER TABLE messages ADD COLUMN media INTEGER default 0", "PRAGMA user_version = 6");
+            i6 = 6;
         }
-    }
-
-    public final void r() {
-        this.R = true;
-        if (p()) {
-            l40 l40Var = this.t;
-            o40 o40Var = l40Var.e;
-            if (o40Var.u != -9223372036854775807L) {
-                o40Var.b.getClass();
-                o40Var.u = gcc.T(SystemClock.elapsedRealtime());
-            }
-            o40Var.j = gcc.Z(o40Var.e, o40Var.a());
-            o40Var.h.a(0);
-            if (!l40Var.j || l40Var.c()) {
-                l40Var.a.play();
-            }
+        if (i6 == 6) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS messages_seq(mid INTEGER PRIMARY KEY, seq_in INTEGER, seq_out INTEGER);", "CREATE INDEX IF NOT EXISTS seq_idx_messages_seq ON messages_seq(seq_in, seq_out);", "ALTER TABLE enc_chats ADD COLUMN layer INTEGER default 0", "ALTER TABLE enc_chats ADD COLUMN seq_in INTEGER default 0");
+            ht2.z(sQLiteDatabase2, "ALTER TABLE enc_chats ADD COLUMN seq_out INTEGER default 0", "PRAGMA user_version = 7");
+            i6 = 7;
         }
-    }
-
-    public final void s() {
-        if (!this.P) {
-            this.P = true;
-            if (this.t.c()) {
-                this.Q = false;
-            }
-            l40 l40Var = this.t;
-            if (!l40Var.j) {
-                l40Var.j = true;
-                o40 o40Var = l40Var.e;
-                long b = l40Var.b();
-                o40Var.w = o40Var.a();
-                o40Var.b.getClass();
-                o40Var.u = gcc.T(SystemClock.elapsedRealtime());
-                o40Var.x = b;
-                l40Var.a.stop();
-                l40Var.o = 0;
-            }
+        if (i6 == 7 || i6 == 8 || i6 == 9) {
+            ht2.B(sQLiteDatabase2, "ALTER TABLE enc_chats ADD COLUMN use_count INTEGER default 0", "ALTER TABLE enc_chats ADD COLUMN exchange_id INTEGER default 0", "ALTER TABLE enc_chats ADD COLUMN key_date INTEGER default 0", "ALTER TABLE enc_chats ADD COLUMN fprint INTEGER default 0");
+            ht2.A(sQLiteDatabase2, "ALTER TABLE enc_chats ADD COLUMN fauthkey BLOB default NULL", "ALTER TABLE enc_chats ADD COLUMN khash BLOB default NULL", "PRAGMA user_version = 10");
+            i6 = 10;
         }
-    }
-
-    public final void t() {
-        if (!this.O && p() && e()) {
-            s();
-            this.O = true;
+        if (i6 == 10) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS web_recent_v3(id TEXT, type INTEGER, image_url TEXT, thumb_url TEXT, local_url TEXT, width INTEGER, height INTEGER, size INTEGER, date INTEGER, PRIMARY KEY (id, type));", "PRAGMA user_version = 11");
+            i6 = 11;
         }
-    }
-
-    public final void u(long r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ja3.u(long):void");
-    }
-
-    public final void v() {
-        oh2 oh2Var = this.p;
-        if (oh2Var != null) {
-            oh2 oh2Var2 = this.o;
-            if (oh2Var2 != null) {
-                this.p = oh2Var2;
-                this.o = null;
-                oh2Var = oh2Var2;
+        if (i6 == 11 || i6 == 12) {
+            ht2.B(sQLiteDatabase2, "DROP INDEX IF EXISTS uid_mid_idx_media;", "DROP INDEX IF EXISTS mid_idx_media;", "DROP INDEX IF EXISTS uid_date_mid_idx_media;", "DROP TABLE IF EXISTS media;");
+            ht2.B(sQLiteDatabase2, "DROP TABLE IF EXISTS media_counts;", "CREATE TABLE IF NOT EXISTS media_v2(mid INTEGER PRIMARY KEY, uid INTEGER, date INTEGER, type INTEGER, data BLOB)", "CREATE TABLE IF NOT EXISTS media_counts_v2(uid INTEGER, type INTEGER, count INTEGER, PRIMARY KEY(uid, type))", "CREATE INDEX IF NOT EXISTS uid_mid_type_date_idx_media ON media_v2(uid, mid, type, date);");
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS keyvalue(id TEXT PRIMARY KEY, value TEXT)", "PRAGMA user_version = 13");
+            i6 = 13;
+        }
+        if (i6 == 13) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE messages ADD COLUMN replydata BLOB default NULL", "PRAGMA user_version = 14");
+            i6 = 14;
+        }
+        if (i6 == 14) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS hashtag_recent_v2(id TEXT PRIMARY KEY, date INTEGER);", "PRAGMA user_version = 15");
+            i6 = 15;
+        }
+        if (i6 == 15) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS webpage_pending(id INTEGER, mid INTEGER, PRIMARY KEY (id, mid));", "PRAGMA user_version = 16");
+            i6 = 16;
+        }
+        if (i6 == 16) {
+            ht2.A(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN inbox_max INTEGER default 0", "ALTER TABLE dialogs ADD COLUMN outbox_max INTEGER default 0", "PRAGMA user_version = 17");
+            i6 = 17;
+        }
+        if (i6 == 17) {
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 18");
+            i6 = 18;
+        }
+        if (i6 == 18) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS stickers;", "CREATE TABLE IF NOT EXISTS stickers_v2(id INTEGER PRIMARY KEY, data BLOB, date INTEGER, hash INTEGER);", "PRAGMA user_version = 19");
+            i6 = 19;
+        }
+        if (i6 == 19) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS bot_keyboard(uid INTEGER PRIMARY KEY, mid INTEGER, info BLOB)", "CREATE INDEX IF NOT EXISTS bot_keyboard_idx_mid ON bot_keyboard(mid);", "PRAGMA user_version = 20");
+            i6 = 20;
+        }
+        if (i6 == 20) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE search_recent(did INTEGER PRIMARY KEY, date INTEGER);", "PRAGMA user_version = 21");
+            i6 = 21;
+        }
+        if (i6 == 21) {
+            ht2.y(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS chat_settings_v2(uid INTEGER PRIMARY KEY, info BLOB)");
+            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT uid, participants FROM chat_settings WHERE uid < 0", new Object[0]);
+            SQLitePreparedStatement executeFast2 = sQLiteDatabase2.executeFast("REPLACE INTO chat_settings_v2 VALUES(?, ?)");
+            while (queryFinalized2.next()) {
+                long intValue2 = queryFinalized2.intValue(0);
+                NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(1);
+                if (byteBufferValue2 != null) {
+                    TLRPC.ChatParticipants TLdeserialize = TLRPC.ChatParticipants.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                    byteBufferValue2.reuse();
+                    if (TLdeserialize != null) {
+                        TLRPC.TL_chatFull tL_chatFull = new TLRPC.TL_chatFull();
+                        tL_chatFull.id = intValue2;
+                        tL_chatFull.chat_photo = new TLRPC.TL_photoEmpty();
+                        tL_chatFull.notify_settings = new TLRPC.TL_peerNotifySettingsEmpty_layer77();
+                        tL_chatFull.exported_invite = null;
+                        tL_chatFull.participants = TLdeserialize;
+                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_chatFull.getObjectSize());
+                        tL_chatFull.serializeToStream(nativeByteBuffer2);
+                        executeFast2.requery();
+                        executeFast2.bindLong(1, intValue2);
+                        executeFast2.bindByteBuffer(2, nativeByteBuffer2);
+                        executeFast2.step();
+                        nativeByteBuffer2.reuse();
+                    }
+                }
             }
+            executeFast2.dispose();
+            queryFinalized2.dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS chat_settings;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("ALTER TABLE dialogs ADD COLUMN last_mid_i INTEGER default 0").stepThis().dispose();
+            ht2.B(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN unread_count_i INTEGER default 0", "ALTER TABLE dialogs ADD COLUMN pts INTEGER default 0", "ALTER TABLE dialogs ADD COLUMN date_i INTEGER default 0", "CREATE INDEX IF NOT EXISTS last_mid_i_idx_dialogs ON dialogs(last_mid_i);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS unread_count_i_idx_dialogs ON dialogs(unread_count_i);", "ALTER TABLE messages ADD COLUMN imp INTEGER default 0", "CREATE TABLE IF NOT EXISTS messages_holes(uid INTEGER, start INTEGER, end INTEGER, PRIMARY KEY(uid, start));", "CREATE INDEX IF NOT EXISTS uid_end_messages_holes ON messages_holes(uid, end);");
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 22");
+            i6 = 22;
+        }
+        if (i6 == 22) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS media_holes_v2(uid INTEGER, type INTEGER, start INTEGER, end INTEGER, PRIMARY KEY(uid, type, start));", "CREATE INDEX IF NOT EXISTS uid_end_media_holes_v2 ON media_holes_v2(uid, type, end);", "PRAGMA user_version = 23");
+            i6 = 23;
+        }
+        if (i6 == 23 || i6 == 24) {
+            ht2.z(sQLiteDatabase2, "DELETE FROM media_holes_v2 WHERE uid != 0 AND type >= 0 AND start IN (0, 1)", "PRAGMA user_version = 25");
+            i6 = 25;
+        }
+        if (i6 == 25 || i6 == 26) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS channel_users_v2(did INTEGER, uid INTEGER, date INTEGER, data BLOB, PRIMARY KEY(did, uid))", "PRAGMA user_version = 27");
+            i6 = 27;
+        }
+        if (i6 == 27) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE web_recent_v3 ADD COLUMN document BLOB default NULL", "PRAGMA user_version = 28");
+            i6 = 28;
+        }
+        if (i6 == 28 || i6 == 29) {
+            ht2.A(sQLiteDatabase2, "DELETE FROM sent_files_v2 WHERE 1", "DELETE FROM download_queue WHERE 1", "PRAGMA user_version = 30");
+            i6 = 30;
+        }
+        if (i6 == 30) {
+            ht2.B(sQLiteDatabase2, "ALTER TABLE chat_settings_v2 ADD COLUMN pinned INTEGER default 0", "CREATE INDEX IF NOT EXISTS chat_settings_pinned_idx ON chat_settings_v2(uid, pinned) WHERE pinned != 0;", "CREATE TABLE IF NOT EXISTS users_data(uid INTEGER PRIMARY KEY, about TEXT)", "PRAGMA user_version = 31");
+            i6 = 31;
+        }
+        char c2 = ' ';
+        if (i6 == 31) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE IF EXISTS bot_recent;", "CREATE TABLE IF NOT EXISTS chat_hints(did INTEGER, type INTEGER, rating REAL, date INTEGER, PRIMARY KEY(did, type))", "CREATE INDEX IF NOT EXISTS chat_hints_rating_idx ON chat_hints(rating);", "PRAGMA user_version = 32");
+            i6 = 32;
+        }
+        if (i6 == 32) {
+            ht2.A(sQLiteDatabase2, "DROP INDEX IF EXISTS uid_mid_idx_imp_messages;", "DROP INDEX IF EXISTS uid_date_mid_imp_idx_messages;", "PRAGMA user_version = 33");
+            i6 = 33;
+        }
+        if (i6 == 33) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS pending_tasks(id INTEGER PRIMARY KEY, data BLOB);", "PRAGMA user_version = 34");
+            i6 = 34;
+        }
+        if (i6 == 34) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS stickers_featured(id INTEGER PRIMARY KEY, data BLOB, unread BLOB, date INTEGER, hash INTEGER);", "PRAGMA user_version = 35");
+            i6 = 35;
+        }
+        if (i6 == 35) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS requested_holes(uid INTEGER, seq_out_start INTEGER, seq_out_end INTEGER, PRIMARY KEY (uid, seq_out_start, seq_out_end));", "PRAGMA user_version = 36");
+            i6 = 36;
+        }
+        if (i6 == 36) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE enc_chats ADD COLUMN in_seq_no INTEGER default 0", "PRAGMA user_version = 37");
+            i6 = 37;
+        }
+        if (i6 == 37) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS botcache(id TEXT PRIMARY KEY, date INTEGER, data BLOB)", "CREATE INDEX IF NOT EXISTS botcache_date_idx ON botcache(date);", "PRAGMA user_version = 38");
+            i6 = 38;
+        }
+        if (i6 == 38) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN pinned INTEGER default 0", "PRAGMA user_version = 39");
+            i6 = 39;
+        }
+        if (i6 == 39) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE enc_chats ADD COLUMN admin_id INTEGER default 0", "PRAGMA user_version = 40");
+            i6 = 40;
+        }
+        if (i6 == 40) {
+            aq3Var.c(new lf7(nh7Var, (byte) 2));
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 41").stepThis().dispose();
+            i6 = 41;
+        }
+        if (i6 == 41) {
+            ht2.B(sQLiteDatabase2, "ALTER TABLE messages ADD COLUMN mention INTEGER default 0", "ALTER TABLE user_contacts_v6 ADD COLUMN imported INTEGER default 0", "CREATE INDEX IF NOT EXISTS uid_mention_idx_messages ON messages(uid, mention, read_state);", "PRAGMA user_version = 42");
+            i6 = 42;
+        }
+        if (i6 == 42) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS sharing_locations(uid INTEGER PRIMARY KEY, mid INTEGER, date INTEGER, period INTEGER, message BLOB);", "PRAGMA user_version = 43");
+            i6 = 43;
+        }
+        if (i6 == 43) {
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 44");
+            i6 = 44;
+        }
+        if (i6 == 44) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_contacts_v7(key TEXT PRIMARY KEY, uid INTEGER, fname TEXT, sname TEXT, imported INTEGER)", "CREATE TABLE IF NOT EXISTS user_phones_v7(key TEXT, phone TEXT, sphone TEXT, deleted INTEGER, PRIMARY KEY (key, phone))", "CREATE INDEX IF NOT EXISTS sphone_deleted_idx_user_phones ON user_phones_v7(sphone, deleted);", "PRAGMA user_version = 45");
+            i6 = 45;
+        }
+        if (i6 == 45) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE enc_chats ADD COLUMN mtproto_seq INTEGER default 0", "PRAGMA user_version = 46");
+            i6 = 46;
+        }
+        if (i6 == 46) {
+            ht2.z(sQLiteDatabase2, "DELETE FROM botcache WHERE 1", "PRAGMA user_version = 47");
+            i6 = 47;
+        }
+        if (i6 == 47) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN flags INTEGER default 0", "PRAGMA user_version = 48");
+            i6 = 48;
+        }
+        if (i6 == 48) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS unread_push_messages(uid INTEGER, mid INTEGER, random INTEGER, date INTEGER, data BLOB, fm TEXT, name TEXT, uname TEXT, flags INTEGER, PRIMARY KEY(uid, mid))", "CREATE INDEX IF NOT EXISTS unread_push_messages_idx_date ON unread_push_messages(date);", "CREATE INDEX IF NOT EXISTS unread_push_messages_idx_random ON unread_push_messages(random);", "PRAGMA user_version = 49");
+            i6 = 49;
+        }
+        if (i6 == 49) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS user_settings(uid INTEGER PRIMARY KEY, info BLOB, pinned INTEGER)", "CREATE INDEX IF NOT EXISTS user_settings_pinned_idx ON user_settings(uid, pinned) WHERE pinned != 0;", "PRAGMA user_version = 50");
+            i6 = 50;
+        }
+        if (i6 == 50) {
+            ht2.B(sQLiteDatabase2, "DELETE FROM sent_files_v2 WHERE 1", "ALTER TABLE sent_files_v2 ADD COLUMN parent TEXT", "DELETE FROM download_queue WHERE 1", "ALTER TABLE download_queue ADD COLUMN parent TEXT");
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 51");
+            i6 = 51;
+        }
+        if (i6 == 51) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE media_counts_v2 ADD COLUMN old INTEGER", "PRAGMA user_version = 52");
+            i6 = 52;
+        }
+        if (i6 == 52) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS polls_v2(mid INTEGER, uid INTEGER, id INTEGER, PRIMARY KEY (mid, uid));", "CREATE INDEX IF NOT EXISTS polls_id ON polls_v2(id);", "PRAGMA user_version = 53");
+            i6 = 53;
+        }
+        if (i6 == 53) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE chat_settings_v2 ADD COLUMN online INTEGER default 0", "PRAGMA user_version = 54");
+            i6 = 54;
+        }
+        if (i6 == 54) {
+            ht2.z(sQLiteDatabase2, "DROP TABLE IF EXISTS wallpapers;", "PRAGMA user_version = 55");
+            i6 = 55;
+        }
+        if (i6 == 55) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS wallpapers2(uid INTEGER PRIMARY KEY, data BLOB, num INTEGER)", "CREATE INDEX IF NOT EXISTS wallpapers_num ON wallpapers2(num);", "PRAGMA user_version = 56");
+            i6 = 56;
+        }
+        if (i6 == 56 || i6 == 57) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS emoji_keywords_v2(lang TEXT, keyword TEXT, emoji TEXT, PRIMARY KEY(lang, keyword, emoji));", "CREATE TABLE IF NOT EXISTS emoji_keywords_info_v2(lang TEXT PRIMARY KEY, alias TEXT, version INTEGER);", "PRAGMA user_version = 58");
+            i6 = 58;
+        }
+        if (i6 == 58) {
+            ht2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS emoji_keywords_v2_keyword ON emoji_keywords_v2(keyword);", "ALTER TABLE emoji_keywords_info_v2 ADD COLUMN date INTEGER default 0", "PRAGMA user_version = 59");
+            i6 = 59;
+        }
+        if (i6 == 59) {
+            ht2.B(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN folder_id INTEGER default 0", "ALTER TABLE dialogs ADD COLUMN data BLOB default NULL", "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON dialogs(folder_id);", "PRAGMA user_version = 60");
+            i6 = 60;
+        }
+        if (i6 == 60) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS channel_admins;", "DROP TABLE IF EXISTS blocked_users;", "PRAGMA user_version = 61");
+            i6 = 61;
+        }
+        if (i6 == 61) {
+            ht2.A(sQLiteDatabase2, "DROP INDEX IF EXISTS send_state_idx_messages;", "CREATE INDEX IF NOT EXISTS send_state_idx_messages2 ON messages(mid, send_state, date);", "PRAGMA user_version = 62");
+            i6 = 62;
+        }
+        if (i6 == 62) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS scheduled_messages(mid INTEGER PRIMARY KEY, uid INTEGER, send_state INTEGER, date INTEGER, data BLOB, ttl INTEGER, replydata BLOB)", "CREATE INDEX IF NOT EXISTS send_state_idx_scheduled_messages ON scheduled_messages(mid, send_state, date);", "CREATE INDEX IF NOT EXISTS uid_date_idx_scheduled_messages ON scheduled_messages(uid, date);", "PRAGMA user_version = 63");
+            i6 = 63;
+        }
+        if (i6 == 63) {
+            ht2.z(sQLiteDatabase2, "DELETE FROM download_queue WHERE 1", "PRAGMA user_version = 64");
+            i6 = 64;
+        }
+        if (i6 == 64) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS dialog_filter(id INTEGER PRIMARY KEY, ord INTEGER, unread_count INTEGER, flags INTEGER, title TEXT)", "CREATE TABLE IF NOT EXISTS dialog_filter_ep(id INTEGER, peer INTEGER, PRIMARY KEY (id, peer))", "PRAGMA user_version = 65");
+            i6 = 65;
+        }
+        if (i6 == 65) {
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON dialogs(flags);", "PRAGMA user_version = 66");
+            i6 = 66;
+        }
+        if (i6 == 66) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE dialog_filter_pin_v2(id INTEGER, peer INTEGER, pin INTEGER, PRIMARY KEY (id, peer))", "PRAGMA user_version = 67");
+            i6 = 67;
+        }
+        if (i6 == 67) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS stickers_dice(emoji TEXT PRIMARY KEY, data BLOB, date INTEGER);", "PRAGMA user_version = 68");
+            i6 = 68;
+        }
+        if (i6 == 68) {
+            a(sQLiteDatabase2, "ALTER TABLE messages ADD COLUMN forwards INTEGER default 0");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 69").stepThis().dispose();
+            i6 = 69;
+        }
+        if (i6 == 69) {
+            a(sQLiteDatabase2, "ALTER TABLE messages ADD COLUMN replies_data BLOB default NULL");
+            a(sQLiteDatabase2, "ALTER TABLE messages ADD COLUMN thread_reply_id INTEGER default 0");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 70").stepThis().dispose();
+            i6 = 70;
+        }
+        if (i6 == 70) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS chat_pinned_v2(uid INTEGER, mid INTEGER, data BLOB, PRIMARY KEY (uid, mid));", "PRAGMA user_version = 71");
+            i6 = 71;
+        }
+        if (i6 == 71) {
+            a(sQLiteDatabase2, "ALTER TABLE sharing_locations ADD COLUMN proximity INTEGER default 0");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 72").stepThis().dispose();
+            i6 = 72;
+        }
+        if (i6 == 72) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS chat_pinned_count(uid INTEGER PRIMARY KEY, count INTEGER, end INTEGER);", "PRAGMA user_version = 73");
+            i6 = 73;
+        }
+        if (i6 == 73) {
+            a(sQLiteDatabase2, "ALTER TABLE chat_settings_v2 ADD COLUMN inviter INTEGER default 0");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 74").stepThis().dispose();
+            i6 = 74;
+        }
+        if (i6 == 74) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS shortcut_widget(id INTEGER, did INTEGER, ord INTEGER, PRIMARY KEY (id, did));", "CREATE INDEX IF NOT EXISTS shortcut_widget_did ON shortcut_widget(did);", "PRAGMA user_version = 75");
+            i6 = 75;
+        }
+        if (i6 == 75) {
+            a(sQLiteDatabase2, "ALTER TABLE chat_settings_v2 ADD COLUMN links INTEGER default 0");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 76").stepThis().dispose();
+            i6 = 76;
+        }
+        if (i6 == 76) {
+            a(sQLiteDatabase2, "ALTER TABLE enc_tasks_v2 ADD COLUMN media INTEGER default -1");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 77").stepThis().dispose();
+            i6 = 77;
+        }
+        if (i6 == 77) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS channel_admins_v2;", "CREATE TABLE IF NOT EXISTS channel_admins_v3(did INTEGER, uid INTEGER, data BLOB, PRIMARY KEY(did, uid))", "PRAGMA user_version = 78");
+            i6 = 78;
+        }
+        if (i6 == 78) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS bot_info;", "CREATE TABLE IF NOT EXISTS bot_info_v2(uid INTEGER, dialogId INTEGER, info BLOB, PRIMARY KEY(uid, dialogId))", "PRAGMA user_version = 79");
+            i6 = 79;
+        }
+        int i10 = 3;
+        if (i6 == 79) {
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS enc_tasks_v3(mid INTEGER, date INTEGER, media INTEGER, PRIMARY KEY(mid, media))").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS date_idx_enc_tasks_v3 ON enc_tasks_v3(date);").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
+            SQLiteCursor queryFinalized3 = sQLiteDatabase2.queryFinalized("SELECT mid, date, media FROM enc_tasks_v2 WHERE 1", new Object[0]);
+            SQLitePreparedStatement executeFast3 = sQLiteDatabase2.executeFast("REPLACE INTO enc_tasks_v3 VALUES(?, ?, ?)");
+            if (queryFinalized3.next()) {
+                long longValue = queryFinalized3.longValue(0);
+                int intValue3 = queryFinalized3.intValue(1);
+                int intValue4 = queryFinalized3.intValue(2);
+                executeFast3.requery();
+                executeFast3.bindLong(1, longValue);
+                executeFast3.bindInteger(2, intValue3);
+                executeFast3.bindInteger(3, intValue4);
+                executeFast3.step();
+            }
+            executeFast3.dispose();
+            queryFinalized3.dispose();
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS date_idx_enc_tasks_v2;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS enc_tasks_v2;").stepThis().dispose();
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 80");
+            i6 = 80;
+        }
+        int i11 = 5;
+        if (i6 == 80) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS scheduled_messages_v2(mid INTEGER, uid INTEGER, send_state INTEGER, date INTEGER, data BLOB, ttl INTEGER, replydata BLOB, PRIMARY KEY(mid, uid))", "CREATE INDEX IF NOT EXISTS send_state_idx_scheduled_messages_v2 ON scheduled_messages_v2(mid, send_state, date);", "CREATE INDEX IF NOT EXISTS uid_date_idx_scheduled_messages_v2 ON scheduled_messages_v2(uid, date);", "CREATE INDEX IF NOT EXISTS bot_keyboard_idx_mid_v2 ON bot_keyboard(mid, uid);");
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS bot_keyboard_idx_mid;").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
             try {
-                this.p = this.p.c(((n40) this.r).c(i((ko4) oh2Var.d)));
-            } catch (n00 e) {
-                vr9.l(new t30(e, (ko4) this.p.c));
-                return;
+                sQLiteCursor8 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, send_state, date, data, ttl, replydata FROM scheduled_messages_v2 WHERE 1", new Object[0]);
+            } catch (Exception e) {
+                fd4.f(e);
+                sQLiteCursor8 = null;
             }
-        }
-        f();
-    }
-
-    public final void w() {
-        f();
-        no5 listIterator = this.g.listIterator(0);
-        while (listIterator.hasNext()) {
-            ((q20) listIterator.next()).reset();
-        }
-        this.e.reset();
-        this.f.reset();
-        l20 l20Var = this.q;
-        if (l20Var != null) {
-            j99 j99Var = l20Var.a;
-            for (int i = 0; i < j99Var.d; i++) {
-                q20 q20Var = (q20) j99Var.get(i);
-                q20Var.c(o20.d);
-                q20Var.reset();
-            }
-            l20Var.b.clear();
-            l20Var.c = new ByteBuffer[0];
-            m20 m20Var = m20.e;
-            l20Var.d = false;
-        }
-        this.R = false;
-        this.a0 = false;
-    }
-
-    public final void x() {
-        if (p()) {
-            l40 l40Var = this.t;
-            of8 of8Var = this.x;
-            AudioTrack audioTrack = l40Var.a;
-            try {
-                audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(gcc.h(of8Var.a, 0.1f, 8.0f)).setPitch(gcc.h(of8Var.b, 0.1f, 8.0f)).setAudioFallbackMode(2));
-            } catch (IllegalArgumentException e) {
-                efd.g("AudioTrackAudioOutput", "Failed to set playback params", e);
-            }
-            o40 o40Var = l40Var.e;
-            o40Var.i = audioTrack.getPlaybackParams().getSpeed();
-            o40Var.h.a(0);
-            o40Var.e();
-            PlaybackParams playbackParams = this.t.a.getPlaybackParams();
-            this.x = new of8(playbackParams.getSpeed(), playbackParams.getPitch());
-        }
-    }
-
-    public final void y(t00 t00Var) {
-        if (t00Var.equals(this.r)) {
-            return;
-        }
-        ((n40) this.r).d();
-        this.r = t00Var;
-        ga3 ga3Var = this.s;
-        if (ga3Var != null) {
-            n40 n40Var = (n40) t00Var;
-            n40Var.f();
-            e86 e86Var = n40Var.e;
-            if (e86Var == null) {
-                e86Var = new e86(Thread.currentThread());
-                n40Var.e = e86Var;
-            }
-            e86Var.a(ga3Var);
-        }
-        v();
-    }
-
-    public final void z(int i) {
-        boolean z = false;
-        if (this.U) {
-            if (this.T == i) {
-                this.U = false;
+            if (sQLiteCursor8 != null) {
+                SQLitePreparedStatement executeFast4 = sQLiteDatabase2.executeFast("REPLACE INTO scheduled_messages_v2 VALUES(?, ?, ?, ?, ?, ?, ?)");
+                while (sQLiteCursor8.next()) {
+                    NativeByteBuffer byteBufferValue3 = sQLiteCursor8.byteBufferValue(i5);
+                    if (byteBufferValue3 != null) {
+                        int intValue5 = sQLiteCursor8.intValue(i8);
+                        long longValue2 = sQLiteCursor8.longValue(1);
+                        char c3 = c2;
+                        int intValue6 = sQLiteCursor8.intValue(2);
+                        int intValue7 = sQLiteCursor8.intValue(i10);
+                        int intValue8 = sQLiteCursor8.intValue(i11);
+                        NativeByteBuffer byteBufferValue4 = sQLiteCursor8.byteBufferValue(6);
+                        executeFast4.requery();
+                        executeFast4.bindInteger(1, intValue5);
+                        executeFast4.bindLong(2, longValue2);
+                        executeFast4.bindInteger(3, intValue6);
+                        executeFast4.bindByteBuffer(4, byteBufferValue3);
+                        executeFast4.bindInteger(5, intValue7);
+                        executeFast4.bindInteger(6, intValue8);
+                        if (byteBufferValue4 != null) {
+                            executeFast4.bindByteBuffer(7, byteBufferValue4);
+                        } else {
+                            executeFast4.bindNull(7);
+                        }
+                        executeFast4.step();
+                        if (byteBufferValue4 != null) {
+                            byteBufferValue4.reuse();
+                        }
+                        byteBufferValue3.reuse();
+                        c2 = c3;
+                        i5 = 4;
+                        i8 = 0;
+                        i10 = 3;
+                        i11 = 5;
+                    }
+                }
+                c = c2;
+                sQLiteCursor8.dispose();
+                executeFast4.dispose();
             } else {
-                return;
+                c = ' ';
             }
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS send_state_idx_scheduled_messages;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS uid_date_idx_scheduled_messages;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS scheduled_messages;").stepThis().dispose();
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 81").stepThis().dispose();
+            i6 = 81;
+        } else {
+            c = ' ';
         }
-        if (this.T != i) {
-            this.T = i;
-            if (i != 0) {
-                z = true;
+        if (i6 == 81) {
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS media_v3(mid INTEGER, uid INTEGER, date INTEGER, type INTEGER, data BLOB, PRIMARY KEY(mid, uid))").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS uid_mid_type_date_idx_media_v3 ON media_v3(uid, mid, type, date);").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
+            try {
+                sQLiteCursor7 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v2 WHERE 1", new Object[0]);
+            } catch (Exception e2) {
+                fd4.f(e2);
+                sQLiteCursor7 = null;
             }
-            this.S = z;
-            v();
+            if (sQLiteCursor7 != null) {
+                SQLitePreparedStatement executeFast5 = sQLiteDatabase2.executeFast("REPLACE INTO media_v3 VALUES(?, ?, ?, ?, ?)");
+                while (sQLiteCursor7.next()) {
+                    NativeByteBuffer byteBufferValue5 = sQLiteCursor7.byteBufferValue(4);
+                    if (byteBufferValue5 != null) {
+                        int intValue9 = sQLiteCursor7.intValue(0);
+                        long longValue3 = sQLiteCursor7.longValue(1);
+                        if (((int) longValue3) == 0) {
+                            longValue3 = fh3.E((int) (longValue3 >> c));
+                        }
+                        int intValue10 = sQLiteCursor7.intValue(2);
+                        int intValue11 = sQLiteCursor7.intValue(3);
+                        executeFast5.requery();
+                        executeFast5.bindInteger(1, intValue9);
+                        executeFast5.bindLong(2, longValue3);
+                        executeFast5.bindInteger(3, intValue10);
+                        executeFast5.bindInteger(4, intValue11);
+                        executeFast5.bindByteBuffer(5, byteBufferValue5);
+                        executeFast5.step();
+                        byteBufferValue5.reuse();
+                    }
+                }
+                sQLiteCursor7.dispose();
+                executeFast5.dispose();
+            }
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS uid_mid_type_date_idx_media;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS media_v2;").stepThis().dispose();
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 82").stepThis().dispose();
+            i6 = 82;
         }
+        if (i6 == 82) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS randoms_v2(random_id INTEGER, mid INTEGER, uid INTEGER, PRIMARY KEY (random_id, mid, uid))", "CREATE INDEX IF NOT EXISTS mid_idx_randoms_v2 ON randoms_v2(mid, uid);", "CREATE TABLE IF NOT EXISTS enc_tasks_v4(mid INTEGER, uid INTEGER, date INTEGER, media INTEGER, PRIMARY KEY(mid, uid, media))", "CREATE INDEX IF NOT EXISTS date_idx_enc_tasks_v4 ON enc_tasks_v4(date);");
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS polls_v2(mid INTEGER, uid INTEGER, id INTEGER, PRIMARY KEY (mid, uid));").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS polls_id_v2 ON polls_v2(id);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS webpage_pending_v2(id INTEGER, mid INTEGER, uid INTEGER, PRIMARY KEY (id, mid, uid));").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
+            try {
+                sQLiteCursor3 = sQLiteDatabase2.queryFinalized("SELECT r.random_id, r.mid, m.uid FROM randoms as r INNER JOIN messages as m ON r.mid = m.mid WHERE 1", new Object[0]);
+            } catch (Exception e3) {
+                fd4.f(e3);
+                sQLiteCursor3 = null;
+            }
+            if (sQLiteCursor3 != null) {
+                SQLitePreparedStatement executeFast6 = sQLiteDatabase2.executeFast("REPLACE INTO randoms_v2 VALUES(?, ?, ?)");
+                while (sQLiteCursor3.next()) {
+                    long longValue4 = sQLiteCursor3.longValue(0);
+                    int intValue12 = sQLiteCursor3.intValue(1);
+                    long longValue5 = sQLiteCursor3.longValue(2);
+                    if (((int) longValue5) == 0) {
+                        longValue5 = fh3.E((int) (longValue5 >> c));
+                    }
+                    executeFast6.requery();
+                    executeFast6.bindLong(1, longValue4);
+                    executeFast6.bindInteger(2, intValue12);
+                    executeFast6.bindLong(3, longValue5);
+                    executeFast6.step();
+                }
+                sQLiteCursor3.dispose();
+                executeFast6.dispose();
+            }
+            try {
+                sQLiteCursor4 = sQLiteDatabase2.queryFinalized("SELECT p.mid, m.uid, p.id FROM polls as p INNER JOIN messages as m ON p.mid = m.mid WHERE 1", new Object[0]);
+            } catch (Exception e4) {
+                fd4.f(e4);
+                sQLiteCursor4 = null;
+            }
+            if (sQLiteCursor4 != null) {
+                SQLitePreparedStatement executeFast7 = sQLiteDatabase2.executeFast("REPLACE INTO polls_v2 VALUES(?, ?, ?)");
+                while (sQLiteCursor4.next()) {
+                    int intValue13 = sQLiteCursor4.intValue(0);
+                    long longValue6 = sQLiteCursor4.longValue(1);
+                    long longValue7 = sQLiteCursor4.longValue(2);
+                    if (((int) longValue6) == 0) {
+                        longValue6 = fh3.E((int) (longValue6 >> c));
+                    }
+                    executeFast7.requery();
+                    executeFast7.bindInteger(1, intValue13);
+                    executeFast7.bindLong(2, longValue6);
+                    executeFast7.bindLong(3, longValue7);
+                    executeFast7.step();
+                }
+                sQLiteCursor4.dispose();
+                executeFast7.dispose();
+            }
+            try {
+                sQLiteCursor5 = sQLiteDatabase2.queryFinalized("SELECT wp.id, wp.mid, m.uid FROM webpage_pending as wp INNER JOIN messages as m ON wp.mid = m.mid WHERE 1", new Object[0]);
+            } catch (Exception e5) {
+                fd4.f(e5);
+                sQLiteCursor5 = null;
+            }
+            if (sQLiteCursor5 != null) {
+                SQLitePreparedStatement executeFast8 = sQLiteDatabase2.executeFast("REPLACE INTO webpage_pending_v2 VALUES(?, ?, ?)");
+                while (sQLiteCursor5.next()) {
+                    long longValue8 = sQLiteCursor5.longValue(0);
+                    int intValue14 = sQLiteCursor5.intValue(1);
+                    long longValue9 = sQLiteCursor5.longValue(2);
+                    if (((int) longValue9) == 0) {
+                        longValue9 = fh3.E((int) (longValue9 >> c));
+                    }
+                    executeFast8.requery();
+                    executeFast8.bindLong(1, longValue8);
+                    executeFast8.bindInteger(2, intValue14);
+                    executeFast8.bindLong(3, longValue9);
+                    executeFast8.step();
+                }
+                sQLiteCursor5.dispose();
+                executeFast8.dispose();
+            }
+            try {
+                sQLiteCursor6 = sQLiteDatabase2.queryFinalized("SELECT et.mid, m.uid, et.date, et.media FROM enc_tasks_v3 as et INNER JOIN messages as m ON et.mid = m.mid WHERE 1", new Object[0]);
+            } catch (Exception e6) {
+                fd4.f(e6);
+                sQLiteCursor6 = null;
+            }
+            if (sQLiteCursor6 != null) {
+                SQLitePreparedStatement executeFast9 = sQLiteDatabase2.executeFast("REPLACE INTO enc_tasks_v4 VALUES(?, ?, ?, ?)");
+                while (sQLiteCursor6.next()) {
+                    int intValue15 = sQLiteCursor6.intValue(0);
+                    long longValue10 = sQLiteCursor6.longValue(1);
+                    int intValue16 = sQLiteCursor6.intValue(2);
+                    int intValue17 = sQLiteCursor6.intValue(3);
+                    if (((int) longValue10) == 0) {
+                        longValue10 = fh3.E((int) (longValue10 >> c));
+                    }
+                    executeFast9.requery();
+                    executeFast9.bindInteger(1, intValue15);
+                    executeFast9.bindLong(2, longValue10);
+                    executeFast9.bindInteger(3, intValue16);
+                    executeFast9.bindInteger(4, intValue17);
+                    executeFast9.step();
+                }
+                sQLiteCursor6.dispose();
+                executeFast9.dispose();
+            }
+            ht2.B(sQLiteDatabase2, "DROP INDEX IF EXISTS mid_idx_randoms;", "DROP TABLE IF EXISTS randoms;", "DROP INDEX IF EXISTS date_idx_enc_tasks_v3;", "DROP TABLE IF EXISTS enc_tasks_v3;");
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS polls_id;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS polls;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS webpage_pending;").stepThis().dispose();
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 83").stepThis().dispose();
+            i6 = 83;
+        }
+        if (i6 == 83) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS messages_v2(mid INTEGER, uid INTEGER, read_state INTEGER, send_state INTEGER, date INTEGER, data BLOB, out INTEGER, ttl INTEGER, media INTEGER, replydata BLOB, imp INTEGER, mention INTEGER, forwards INTEGER, replies_data BLOB, thread_reply_id INTEGER, is_channel INTEGER, PRIMARY KEY(mid, uid))", "CREATE INDEX IF NOT EXISTS uid_mid_read_out_idx_messages_v2 ON messages_v2(uid, mid, read_state, out);", "CREATE INDEX IF NOT EXISTS uid_date_mid_idx_messages_v2 ON messages_v2(uid, date, mid);", "CREATE INDEX IF NOT EXISTS mid_out_idx_messages_v2 ON messages_v2(mid, out);");
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS task_idx_messages_v2 ON messages_v2(uid, out, read_state, ttl, date, send_state);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS send_state_idx_messages_v2 ON messages_v2(mid, send_state, date);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS uid_mention_idx_messages_v2 ON messages_v2(uid, mention, read_state);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS is_channel_idx_messages_v2 ON messages_v2(mid, is_channel);").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
+            try {
+                sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT mid, uid, read_state, send_state, date, data, out, ttl, media, replydata, imp, mention, forwards, replies_data, thread_reply_id FROM messages WHERE 1", new Object[0]);
+            } catch (Exception e7) {
+                fd4.f(e7);
+                sQLiteCursor2 = null;
+            }
+            if (sQLiteCursor2 != null) {
+                SQLitePreparedStatement executeFast10 = sQLiteDatabase2.executeFast("REPLACE INTO messages_v2 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                while (sQLiteCursor2.next()) {
+                    NativeByteBuffer byteBufferValue6 = sQLiteCursor2.byteBufferValue(5);
+                    if (byteBufferValue6 != null) {
+                        long intValue18 = sQLiteCursor2.intValue(0);
+                        long longValue11 = sQLiteCursor2.longValue(i7);
+                        if (((int) longValue11) == 0) {
+                            longValue11 = fh3.E((int) (longValue11 >> c));
+                        }
+                        int intValue19 = sQLiteCursor2.intValue(i4);
+                        int intValue20 = sQLiteCursor2.intValue(3);
+                        int intValue21 = sQLiteCursor2.intValue(4);
+                        int intValue22 = sQLiteCursor2.intValue(6);
+                        int intValue23 = sQLiteCursor2.intValue(7);
+                        int intValue24 = sQLiteCursor2.intValue(8);
+                        NativeByteBuffer byteBufferValue7 = sQLiteCursor2.byteBufferValue(9);
+                        int intValue25 = sQLiteCursor2.intValue(10);
+                        int intValue26 = sQLiteCursor2.intValue(11);
+                        int intValue27 = sQLiteCursor2.intValue(12);
+                        NativeByteBuffer byteBufferValue8 = sQLiteCursor2.byteBufferValue(13);
+                        int intValue28 = sQLiteCursor2.intValue(14);
+                        SQLiteCursor sQLiteCursor9 = sQLiteCursor2;
+                        int i12 = (int) (longValue11 >> c);
+                        if (intValue23 < 0) {
+                            TLRPC.Message TLdeserialize2 = TLRPC.Message.TLdeserialize(byteBufferValue6, byteBufferValue6.readInt32(false), false);
+                            if (TLdeserialize2 != null) {
+                                i2 = intValue28;
+                                TLdeserialize2.readAttachPath(byteBufferValue6, nh7Var.getUserConfig().n);
+                                if (TLdeserialize2.params == null) {
+                                    HashMap<String, String> hashMap = new HashMap<>();
+                                    TLdeserialize2.params = hashMap;
+                                    nativeByteBuffer = byteBufferValue6;
+                                    hashMap.put("fwd_peer", String.valueOf(intValue23));
+                                } else {
+                                    nativeByteBuffer = byteBufferValue6;
+                                }
+                                nativeByteBuffer.reuse();
+                                byteBufferValue6 = new NativeByteBuffer(TLdeserialize2.getObjectSize());
+                                TLdeserialize2.serializeToStream(byteBufferValue6);
+                            } else {
+                                i2 = intValue28;
+                            }
+                            i3 = 0;
+                        } else {
+                            i2 = intValue28;
+                            i3 = intValue23;
+                        }
+                        executeFast10.requery();
+                        executeFast10.bindInteger(1, (int) intValue18);
+                        executeFast10.bindLong(2, longValue11);
+                        executeFast10.bindInteger(3, intValue19);
+                        executeFast10.bindInteger(4, intValue20);
+                        executeFast10.bindInteger(5, intValue21);
+                        executeFast10.bindByteBuffer(6, byteBufferValue6);
+                        executeFast10.bindInteger(7, intValue22);
+                        executeFast10.bindInteger(8, i3);
+                        executeFast10.bindInteger(9, intValue24);
+                        if (byteBufferValue7 != null) {
+                            executeFast10.bindByteBuffer(10, byteBufferValue7);
+                        } else {
+                            executeFast10.bindNull(10);
+                        }
+                        executeFast10.bindInteger(11, intValue25);
+                        executeFast10.bindInteger(12, intValue26);
+                        executeFast10.bindInteger(13, intValue27);
+                        if (byteBufferValue8 != null) {
+                            executeFast10.bindByteBuffer(14, byteBufferValue8);
+                        } else {
+                            executeFast10.bindNull(14);
+                        }
+                        executeFast10.bindInteger(15, i2);
+                        executeFast10.bindInteger(16, i12 > 0 ? 1 : 0);
+                        executeFast10.step();
+                        if (byteBufferValue7 != null) {
+                            byteBufferValue7.reuse();
+                        }
+                        if (byteBufferValue8 != null) {
+                            byteBufferValue8.reuse();
+                        }
+                        byteBufferValue6.reuse();
+                        sQLiteCursor2 = sQLiteCursor9;
+                        i4 = 2;
+                        i7 = 1;
+                    }
+                }
+                sQLiteCursor2.dispose();
+                executeFast10.dispose();
+            }
+            int i13 = 0;
+            sQLiteDatabase2 = sQLiteDatabase;
+            SQLiteCursor queryFinalized4 = sQLiteDatabase2.queryFinalized("SELECT did, last_mid, last_mid_i FROM dialogs WHERE 1", new Object[0]);
+            SQLitePreparedStatement executeFast11 = sQLiteDatabase2.executeFast("UPDATE dialogs SET last_mid = ?, last_mid_i = ? WHERE did = ?");
+            ArrayList arrayList = null;
+            ArrayList arrayList2 = null;
+            while (queryFinalized4.next()) {
+                long longValue12 = queryFinalized4.longValue(i13);
+                int i14 = (int) longValue12;
+                int i15 = (int) (longValue12 >> c);
+                if (i14 == 0) {
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                    }
+                    arrayList.add(Integer.valueOf(i15));
+                } else if (i15 == 2) {
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList();
+                    }
+                    arrayList2.add(Integer.valueOf(i14));
+                }
+                executeFast11.requery();
+                executeFast11.bindInteger(1, queryFinalized4.intValue(1));
+                executeFast11.bindInteger(2, queryFinalized4.intValue(2));
+                executeFast11.bindLong(3, longValue12);
+                executeFast11.step();
+                i13 = 0;
+            }
+            executeFast11.dispose();
+            queryFinalized4.dispose();
+            int i16 = 0;
+            SQLiteCursor queryFinalized5 = sQLiteDatabase2.queryFinalized("SELECT uid, mid FROM unread_push_messages WHERE 1", new Object[0]);
+            SQLitePreparedStatement executeFast12 = sQLiteDatabase2.executeFast("UPDATE unread_push_messages SET mid = ? WHERE uid = ? AND mid = ?");
+            while (queryFinalized5.next()) {
+                long longValue13 = queryFinalized5.longValue(i16);
+                int intValue29 = queryFinalized5.intValue(1);
+                executeFast12.requery();
+                executeFast12.bindInteger(1, intValue29);
+                executeFast12.bindLong(2, longValue13);
+                executeFast12.bindInteger(3, intValue29);
+                executeFast12.step();
+                i16 = 0;
+            }
+            executeFast12.dispose();
+            queryFinalized5.dispose();
+            if (arrayList != null) {
+                SQLitePreparedStatement executeFast13 = sQLiteDatabase2.executeFast("UPDATE dialogs SET did = ? WHERE did = ?");
+                SQLitePreparedStatement executeFast14 = sQLiteDatabase2.executeFast("UPDATE dialog_filter_pin_v2 SET peer = ? WHERE peer = ?");
+                SQLitePreparedStatement executeFast15 = sQLiteDatabase2.executeFast("UPDATE dialog_filter_ep SET peer = ? WHERE peer = ?");
+                int size = arrayList.size();
+                for (int i17 = 0; i17 < size; i17++) {
+                    long intValue30 = ((Integer) arrayList.get(i17)).intValue();
+                    long E = fh3.E(intValue30);
+                    long j = intValue30 << c;
+                    executeFast13.requery();
+                    executeFast13.bindLong(1, E);
+                    executeFast13.bindLong(2, j);
+                    executeFast13.step();
+                    executeFast14.requery();
+                    executeFast14.bindLong(1, E);
+                    executeFast14.bindLong(2, j);
+                    executeFast14.step();
+                    executeFast15.requery();
+                    executeFast15.bindLong(1, E);
+                    executeFast15.bindLong(2, j);
+                    executeFast15.step();
+                }
+                executeFast13.dispose();
+                executeFast14.dispose();
+                executeFast15.dispose();
+            }
+            if (arrayList2 != null) {
+                SQLitePreparedStatement executeFast16 = sQLiteDatabase2.executeFast("UPDATE dialogs SET did = ? WHERE did = ?");
+                int size2 = arrayList2.size();
+                for (int i18 = 0; i18 < size2; i18++) {
+                    int intValue31 = ((Integer) arrayList2.get(i18)).intValue();
+                    long F = fh3.F(intValue31);
+                    executeFast16.requery();
+                    executeFast16.bindLong(1, F);
+                    executeFast16.bindLong(2, intValue31 | 8589934592L);
+                    executeFast16.step();
+                }
+                executeFast16.dispose();
+            }
+            ht2.B(sQLiteDatabase2, "DROP INDEX IF EXISTS uid_mid_read_out_idx_messages;", "DROP INDEX IF EXISTS uid_date_mid_idx_messages;", "DROP INDEX IF EXISTS mid_out_idx_messages;", "DROP INDEX IF EXISTS task_idx_messages;");
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS send_state_idx_messages2;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP INDEX IF EXISTS uid_mention_idx_messages;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS messages;").stepThis().dispose();
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 84").stepThis().dispose();
+            i6 = 84;
+        }
+        if (i6 == 84) {
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS media_v4(mid INTEGER, uid INTEGER, date INTEGER, type INTEGER, data BLOB, PRIMARY KEY(mid, uid, type))").stepThis().dispose();
+            sQLiteDatabase2.beginTransaction();
+            try {
+                sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT mid, uid, date, type, data FROM media_v3 WHERE 1", new Object[0]);
+            } catch (Exception e8) {
+                fd4.f(e8);
+                sQLiteCursor = null;
+            }
+            if (sQLiteCursor != null) {
+                SQLitePreparedStatement executeFast17 = sQLiteDatabase2.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
+                while (sQLiteCursor.next()) {
+                    NativeByteBuffer byteBufferValue9 = sQLiteCursor.byteBufferValue(4);
+                    if (byteBufferValue9 != null) {
+                        int intValue32 = sQLiteCursor.intValue(0);
+                        long longValue14 = sQLiteCursor.longValue(1);
+                        if (((int) longValue14) == 0) {
+                            longValue14 = fh3.E((int) (longValue14 >> c));
+                        }
+                        int intValue33 = sQLiteCursor.intValue(2);
+                        int intValue34 = sQLiteCursor.intValue(3);
+                        executeFast17.requery();
+                        executeFast17.bindInteger(1, intValue32);
+                        executeFast17.bindLong(2, longValue14);
+                        executeFast17.bindInteger(3, intValue33);
+                        executeFast17.bindInteger(4, intValue34);
+                        executeFast17.bindByteBuffer(5, byteBufferValue9);
+                        executeFast17.step();
+                        byteBufferValue9.reuse();
+                    }
+                }
+                sQLiteCursor.dispose();
+                executeFast17.dispose();
+            }
+            sQLiteDatabase2.commitTransaction();
+            sQLiteDatabase2.executeFast("DROP TABLE IF EXISTS media_v3;").stepThis().dispose();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 85").stepThis().dispose();
+            i6 = 85;
+        }
+        if (i6 == 85) {
+            a(sQLiteDatabase2, "ALTER TABLE messages_v2 ADD COLUMN reply_to_message_id INTEGER default 0");
+            a(sQLiteDatabase2, "ALTER TABLE scheduled_messages_v2 ADD COLUMN reply_to_message_id INTEGER default 0");
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS reply_to_idx_messages_v2 ON messages_v2(mid, reply_to_message_id);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS reply_to_idx_scheduled_messages_v2 ON scheduled_messages_v2(mid, reply_to_message_id);").stepThis().dispose();
+            a(sQLiteDatabase2, "UPDATE messages_v2 SET replydata = NULL");
+            a(sQLiteDatabase2, "UPDATE scheduled_messages_v2 SET replydata = NULL");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 86").stepThis().dispose();
+            i6 = 86;
+        }
+        if (i6 == 86) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS reactions(data BLOB, hash INTEGER, date INTEGER);", "PRAGMA user_version = 87");
+            i6 = 87;
+        }
+        if (i6 == 87) {
+            ht2.A(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN unread_reactions INTEGER default 0", "CREATE TABLE reaction_mentions(message_id INTEGER PRIMARY KEY, state INTEGER);", "PRAGMA user_version = 88");
+            i6 = 88;
+        }
+        if (i6 == 88 || i6 == 89) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE IF EXISTS reaction_mentions;", "CREATE TABLE IF NOT EXISTS reaction_mentions(message_id INTEGER, state INTEGER, dialog_id INTEGER, PRIMARY KEY(dialog_id, message_id));", "CREATE INDEX IF NOT EXISTS reaction_mentions_did ON reaction_mentions(dialog_id);", "DROP INDEX IF EXISTS uid_mid_type_date_idx_media_v3");
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_mid_type_date_idx_media_v4 ON media_v4(uid, mid, type, date);", "PRAGMA user_version = 90");
+            i6 = 90;
+        }
+        if (i6 == 90 || i6 == 91) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS downloading_documents;", "CREATE TABLE downloading_documents(data BLOB, hash INTEGER, id INTEGER, state INTEGER, date INTEGER, PRIMARY KEY(hash, id));", "PRAGMA user_version = 92");
+            i6 = 92;
+        }
+        if (i6 == 92) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS attach_menu_bots(data BLOB, hash INTEGER, date INTEGER);", "PRAGMA user_version = 93");
+            i6 = 95;
+        }
+        if (i6 == 95 || i6 == 93) {
+            a(sQLiteDatabase2, "ALTER TABLE messages_v2 ADD COLUMN custom_params BLOB default NULL");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 96").stepThis().dispose();
+            i6 = 96;
+        }
+        if (i6 == 96) {
+            sQLiteDatabase2.executeFast("CREATE TABLE IF NOT EXISTS premium_promo(data BLOB, date INTEGER);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("UPDATE stickers_v2 SET date = 0");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 97").stepThis().dispose();
+            i6 = 97;
+        }
+        if (i6 == 97) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS stickers_featured;", "CREATE TABLE stickers_featured(id INTEGER PRIMARY KEY, data BLOB, unread BLOB, date INTEGER, hash INTEGER, premium INTEGER);", "PRAGMA user_version = 98");
+            i6 = 98;
+        }
+        if (i6 == 98) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE animated_emoji(document_id INTEGER PRIMARY KEY, data BLOB);", "PRAGMA user_version = 99");
+            i6 = 99;
+        }
+        if (i6 == 99) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE stickers_featured ADD COLUMN emoji INTEGER default 0", "PRAGMA user_version = 100");
+            i6 = 100;
+        }
+        if (i6 == 100) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE emoji_statuses(data BLOB, type INTEGER);", "PRAGMA user_version = 101");
+            i6 = 101;
+        }
+        if (i6 == 101) {
+            ht2.B(sQLiteDatabase2, "ALTER TABLE messages_v2 ADD COLUMN group_id INTEGER default NULL", "ALTER TABLE dialogs ADD COLUMN last_mid_group INTEGER default NULL", "CREATE INDEX IF NOT EXISTS uid_mid_groupid_messages_v2 ON messages_v2(uid, mid, group_id);", "PRAGMA user_version = 102");
+            i6 = 102;
+        }
+        if (i6 == 102) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE messages_holes_topics(uid INTEGER, topic_id INTEGER, start INTEGER, end INTEGER, PRIMARY KEY(uid, topic_id, start));", "CREATE INDEX IF NOT EXISTS uid_end_messages_holes ON messages_holes_topics(uid, topic_id, end);", "CREATE TABLE messages_topics(mid INTEGER, uid INTEGER, topic_id INTEGER, read_state INTEGER, send_state INTEGER, date INTEGER, data BLOB, out INTEGER, ttl INTEGER, media INTEGER, replydata BLOB, imp INTEGER, mention INTEGER, forwards INTEGER, replies_data BLOB, thread_reply_id INTEGER, is_channel INTEGER, reply_to_message_id INTEGER, custom_params BLOB, PRIMARY KEY(mid, topic_id, uid))", "CREATE INDEX IF NOT EXISTS uid_mid_read_out_idx_messages_topics ON messages_topics(uid, mid, read_state, out);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_date_mid_idx_messages_topics ON messages_topics(uid, date, mid);", "CREATE INDEX IF NOT EXISTS mid_out_idx_messages_topics ON messages_topics(mid, out);", "CREATE INDEX IF NOT EXISTS task_idx_messages_topics ON messages_topics(uid, out, read_state, ttl, date, send_state);", "CREATE INDEX IF NOT EXISTS send_state_idx_messages_topics ON messages_topics(mid, send_state, date);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_mention_idx_messages_topics ON messages_topics(uid, mention, read_state);", "CREATE INDEX IF NOT EXISTS is_channel_idx_messages_topics ON messages_topics(mid, is_channel);", "CREATE INDEX IF NOT EXISTS reply_to_idx_messages_topics ON messages_topics(mid, reply_to_message_id);", "CREATE INDEX IF NOT EXISTS mid_uid_messages_topics ON messages_topics(mid, uid);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS mid_uid_topic_id_messages_topics ON messages_topics(mid, topic_id, uid);", "CREATE TABLE media_topics(mid INTEGER, uid INTEGER, topic_id INTEGER, date INTEGER, type INTEGER, data BLOB, PRIMARY KEY(mid, uid, topic_id, type))", "CREATE INDEX IF NOT EXISTS uid_mid_type_date_idx_media_topics ON media_topics(uid, topic_id, mid, type, date);", "CREATE TABLE media_holes_topics(uid INTEGER, topic_id INTEGER, type INTEGER, start INTEGER, end INTEGER, PRIMARY KEY(uid, topic_id, type, start));");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_end_media_holes_topics ON media_holes_topics(uid, topic_id, type, end);", "CREATE TABLE topics(did INTEGER, topic_id INTEGER, data BLOB, top_message INTEGER, topic_message BLOB, unread_count INTEGER, max_read_id INTEGER, unread_mentions INTEGER, unread_reactions INTEGER, PRIMARY KEY(did, topic_id));", "CREATE INDEX IF NOT EXISTS did_top_message_topics ON topics(did, top_message);", "PRAGMA user_version = 103");
+            i6 = 103;
+        }
+        if (i6 == 103) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS media_counts_topics(uid INTEGER, topic_id INTEGER, type INTEGER, count INTEGER, old INTEGER, PRIMARY KEY(uid, topic_id, type))", "CREATE TABLE IF NOT EXISTS reaction_mentions_topics(message_id INTEGER, state INTEGER, dialog_id INTEGER, topic_id INTEGER, PRIMARY KEY(message_id, dialog_id, topic_id))", "CREATE INDEX IF NOT EXISTS reaction_mentions_topics_did ON reaction_mentions_topics(dialog_id, topic_id);", "PRAGMA user_version = 104");
+            i6 = 104;
+        }
+        if (i6 == 104) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN read_outbox INTEGER default 0", "PRAGMA user_version = 105");
+            i6 = 105;
+        }
+        if (i6 == 105) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN pinned INTEGER default 0", "PRAGMA user_version = 106");
+            i6 = 106;
+        }
+        if (i6 == 106) {
+            ht2.B(sQLiteDatabase2, "DROP INDEX IF EXISTS uid_mid_read_out_idx_messages_topics", "DROP INDEX IF EXISTS uid_mention_idx_messages_topics", "CREATE INDEX IF NOT EXISTS uid_mid_read_out_idx_messages_topics ON messages_topics(uid, topic_id, mid, read_state, out);", "CREATE INDEX IF NOT EXISTS uid_mention_idx_messages_topics ON messages_topics(uid, topic_id, mention, read_state);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_topic_id_messages_topics ON messages_topics(uid, topic_id);", "CREATE INDEX IF NOT EXISTS uid_topic_id_date_mid_messages_topics ON messages_topics(uid, topic_id, date, mid);", "CREATE INDEX IF NOT EXISTS uid_topic_id_mid_messages_topics ON messages_topics(uid, topic_id, mid);", "CREATE INDEX IF NOT EXISTS did_topics ON topics(did);");
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 107");
+            i6 = 107;
+        }
+        if (i6 == 107) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN total_messages_count INTEGER default 0", "PRAGMA user_version = 108");
+            i6 = 108;
+        }
+        if (i6 == 108) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN hidden INTEGER default 0", "PRAGMA user_version = 109");
+            i6 = 109;
+        }
+        if (i6 == 109) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN ttl_period INTEGER default 0", "PRAGMA user_version = 110");
+            i6 = 110;
+        }
+        if (i6 == 110) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE stickersets(id INTEGER PRIMATE KEY, data BLOB, hash INTEGER);", "PRAGMA user_version = 111");
+            i6 = 111;
+        }
+        if (i6 == 111) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE emoji_groups(type INTEGER PRIMARY KEY, data BLOB)", "PRAGMA user_version = 112");
+            i6 = 112;
+        }
+        if (i6 == 112) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE app_config(data BLOB)", "PRAGMA user_version = 113");
+            i6 = 113;
+        }
+        if (i6 == 113) {
+            nh7Var.t1();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 114").stepThis().dispose();
+            i6 = 114;
+        }
+        if (i6 == 114) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE bot_keyboard_topics(uid INTEGER, tid INTEGER, mid INTEGER, info BLOB, PRIMARY KEY(uid, tid))", "CREATE INDEX IF NOT EXISTS bot_keyboard_topics_idx_mid_v2 ON bot_keyboard_topics(mid, uid, tid);", "PRAGMA user_version = 115");
+            i6 = 115;
+        }
+        if (i6 == 115) {
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS idx_to_reply_messages_v2 ON messages_v2(reply_to_message_id, mid);", "CREATE INDEX IF NOT EXISTS idx_to_reply_scheduled_messages_v2 ON scheduled_messages_v2(reply_to_message_id, mid);", "CREATE INDEX IF NOT EXISTS idx_to_reply_messages_topics ON messages_topics(reply_to_message_id, mid);", "PRAGMA user_version = 117");
+            i6 = 117;
+        }
+        if (i6 == 116 || i6 == 117 || i6 == 118) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE IF EXISTS stories", "DROP TABLE IF EXISTS stories_counter", "CREATE TABLE stories (dialog_id INTEGER, story_id INTEGER, data BLOB, local_path TEXT, local_thumb_path TEXT, PRIMARY KEY (dialog_id, story_id));", "CREATE TABLE stories_counter (dialog_id INTEGER PRIMARY KEY, count INTEGER, max_read INTEGER);");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 119").stepThis().dispose();
+            nh7Var.getMessagesController().P1().p();
+            i6 = 119;
+        }
+        if (i6 == 119) {
+            ht2.A(sQLiteDatabase2, "ALTER TABLE messages_v2 ADD COLUMN reply_to_story_id INTEGER default 0", "ALTER TABLE messages_topics ADD COLUMN reply_to_story_id INTEGER default 0", "PRAGMA user_version = 120");
+            i6 = 120;
+        }
+        if (i6 == 120) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE profile_stories (dialog_id INTEGER, story_id INTEGER, data BLOB, PRIMARY KEY(dialog_id, story_id));", "CREATE TABLE archived_stories (story_id INTEGER PRIMARY KEY, data BLOB);", "PRAGMA user_version = 121");
+            i6 = 121;
+        }
+        if (i6 == 121) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE story_drafts (id INTEGER PRIMARY KEY, date INTEGER, data BLOB);", "PRAGMA user_version = 122");
+            i6 = 122;
+        }
+        if (i6 == 122) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE chat_settings_v2 ADD COLUMN participants_count INTEGER default 0", "PRAGMA user_version = 123");
+            i6 = 123;
+        }
+        if (i6 == 123) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE story_pushes (uid INTEGER PRIMARY KEY, minId INTEGER, maxId INTEGER, date INTEGER, localName TEXT);", "PRAGMA user_version = 124");
+            i6 = 124;
+        }
+        if (i6 == 124) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS story_pushes;", "CREATE TABLE story_pushes (uid INTEGER, sid INTEGER, date INTEGER, localName TEXT, PRIMARY KEY(uid, sid));", "PRAGMA user_version = 125");
+            i6 = 125;
+        }
+        if (i6 == 125) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE story_pushes ADD COLUMN flags INTEGER default 0", "PRAGMA user_version = 126");
+            i6 = 126;
+        }
+        if (i6 == 126) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE story_pushes ADD COLUMN expire_date INTEGER default 0", "PRAGMA user_version = 127");
+            i6 = 127;
+        }
+        if (i6 == 127) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE stories ADD COLUMN custom_params BLOB default NULL", "PRAGMA user_version = 128");
+            i6 = 128;
+        }
+        if (i6 == 128) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE story_drafts ADD COLUMN type INTEGER default 0", "PRAGMA user_version = 129");
+            i6 = 129;
+        }
+        if (i6 == 129) {
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS stickers_featured_emoji_index ON stickers_featured(emoji);", "PRAGMA user_version = 130");
+            i6 = 130;
+        }
+        if (i6 == 130) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE archived_stories", "ALTER TABLE profile_stories ADD COLUMN type INTEGER default 0", "PRAGMA user_version = 131");
+            i6 = 131;
+        }
+        if (i6 == 131) {
+            ht2.A(sQLiteDatabase2, "ALTER TABLE stories DROP COLUMN local_path", "ALTER TABLE stories DROP COLUMN local_thumb_path", "PRAGMA user_version = 132");
+            i6 = 132;
+        }
+        if (i6 == 132) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE unconfirmed_auth (data BLOB);", "PRAGMA user_version = 133");
+            i6 = 133;
+        }
+        if (i6 == 133) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE unread_push_messages ADD COLUMN topicId INTEGER default 0", "PRAGMA user_version = 134");
+            i6 = 134;
+        }
+        if (i6 == 134) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE user_photos", "CREATE TABLE dialog_photos(uid INTEGER, id INTEGER, num INTEGER, data BLOB, PRIMARY KEY (uid, id))", "CREATE TABLE dialog_photos_count(uid INTEGER PRIMARY KEY, count INTEGER)", "PRAGMA user_version = 135");
+            i6 = 135;
+        }
+        if (i6 == 135) {
+            a.l();
+            sQLiteDatabase2.executeFast("CREATE TABLE stickersets2(id INTEGER PRIMATE KEY, data BLOB, hash INTEGER, date INTEGER);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("CREATE INDEX IF NOT EXISTS stickersets2_id_index ON stickersets2(id);").stepThis().dispose();
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 136").stepThis().dispose();
+            i6 = 136;
+        }
+        if (i6 == 136) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE saved_dialogs(did INTEGER PRIMARY KEY, date INTEGER, last_mid INTEGER, pinned INTEGER, flags INTEGER, folder_id INTEGER, last_mid_group INTEGER, count INTEGER)", "CREATE INDEX IF NOT EXISTS date_idx_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS last_mid_idx_dialogs ON saved_dialogs(last_mid);", "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON saved_dialogs(folder_id);");
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON saved_dialogs(flags);", "PRAGMA user_version = 137");
+            i6 = 137;
+        }
+        if (i6 == 137) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE unread_push_messages ADD COLUMN is_reaction INTEGER default 0", "PRAGMA user_version = 138");
+            i6 = 138;
+        }
+        if (i6 == 138 || i6 == 139 || i6 == 140 || i6 == 141) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE IF EXISTS tag_message_id;", "CREATE TABLE tag_message_id(mid INTEGER, topic_id INTEGER, tag INTEGER, text TEXT);", "CREATE INDEX IF NOT EXISTS tag_idx_tag_message_id ON tag_message_id(tag);", "CREATE INDEX IF NOT EXISTS tag_text_idx_tag_message_id ON tag_message_id(tag, text COLLATE NOCASE);");
+            ht2.A(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS tag_topic_idx_tag_message_id ON tag_message_id(topic_id, tag);", "CREATE INDEX IF NOT EXISTS tag_topic_text_idx_tag_message_id ON tag_message_id(topic_id, tag, text COLLATE NOCASE);", "PRAGMA user_version = 142");
+            i6 = 142;
+        }
+        if (i6 == 142) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE IF EXISTS saved_reaction_tags;", "CREATE TABLE saved_reaction_tags (topic_id INTEGER PRIMARY KEY, data BLOB);", "PRAGMA user_version = 143");
+            i6 = 143;
+        }
+        if (i6 == 143) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialog_filter ADD COLUMN color INTEGER default -1", "PRAGMA user_version = 144");
+            i6 = 144;
+        }
+        if (i6 == 144) {
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 145");
+            i6 = 145;
+        }
+        if (i6 == 145) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE business_replies(topic_id INTEGER PRIMARY KEY, name TEXT, order_value INTEGER);", "PRAGMA user_version = 146");
+            i6 = 146;
+        }
+        if (i6 == 146) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE quick_replies_messages(mid INTEGER, topic_id INTEGER, send_state INTEGER, date INTEGER, data BLOB, ttl INTEGER, replydata BLOB, reply_to_message_id INTEGER, PRIMARY KEY(mid, topic_id))", "CREATE INDEX IF NOT EXISTS send_state_idx_quick_replies_messages ON quick_replies_messages(mid, send_state, date);", "CREATE INDEX IF NOT EXISTS topic_date_idx_quick_replies_messages ON quick_replies_messages(topic_id, date);", "CREATE INDEX IF NOT EXISTS reply_to_idx_quick_replies_messages ON quick_replies_messages(mid, reply_to_message_id);");
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS idx_to_reply_quick_replies_messages ON quick_replies_messages(reply_to_message_id, mid);", "PRAGMA user_version = 147");
+            i6 = 147;
+        }
+        if (i6 == 147) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE business_replies ADD COLUMN count INTEGER default 0", "PRAGMA user_version = 148");
+            i6 = 148;
+        }
+        if (i6 == 148) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN edit_date INTEGER default 0", "PRAGMA user_version = 149");
+            i6 = 149;
+        }
+        if (i6 == 149) {
+            ht2.A(sQLiteDatabase2, "ALTER TABLE stickersets2 ADD COLUMN short_name TEXT;", "CREATE INDEX IF NOT EXISTS stickersets2_id_short_name ON stickersets2(id, short_name);", "PRAGMA user_version = 150");
+            i6 = 150;
+        }
+        if (i6 == 150) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE business_links(data BLOB, order_value INTEGER);", "PRAGMA user_version = 151");
+            i6 = 151;
+        }
+        if (i6 == 151) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE profile_stories ADD COLUMN seen INTEGER default 0;", "PRAGMA user_version = 152");
+            i6 = 152;
+        }
+        if (i6 == 152) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE profile_stories ADD COLUMN pin INTEGER default 0;", "PRAGMA user_version = 153");
+            i6 = 153;
+        }
+        if (i6 == 153) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE effects(data BLOB)", "PRAGMA user_version = 154");
+            i6 = 154;
+        }
+        if (i6 == 154) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE fact_checks(hash INTEGER PRIMARY KEY, data BLOB, expires INTEGER);", "PRAGMA user_version = 155");
+            i6 = 155;
+        }
+        if (i6 == 155) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE popular_bots(uid INTEGER PRIMARY KEY, time INTEGER, offset TEXT);", "PRAGMA user_version = 156");
+            i6 = 156;
+        }
+        if (i6 == 156 || i6 == 157) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE star_gifts2(id INTEGER PRIMARY KEY, data BLOB, hash INTEGER, time INTEGER);", "PRAGMA user_version = 158");
+            i6 = 158;
+        }
+        if (i6 == 158) {
+            ht2.A(sQLiteDatabase2, "DELETE FROM star_gifts2", "ALTER TABLE star_gifts2 ADD COLUMN pos INTEGER default 0;", "PRAGMA user_version = 159");
+            i6 = 159;
+        }
+        if (i6 == 159) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialog_filter ADD COLUMN entities BLOB", "PRAGMA user_version = 160");
+            i6 = 160;
+        }
+        if (i6 == 160) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialog_filter ADD COLUMN noanimate INTEGER", "PRAGMA user_version = 161");
+            i6 = 161;
+        }
+        if (i6 == 161) {
+            ht2.A(sQLiteDatabase2, "DELETE FROM popular_bots", "ALTER TABLE popular_bots ADD COLUMN pos INTEGER", "PRAGMA user_version = 162");
+            i6 = 162;
+        }
+        if (i6 == 162) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE saved_dialogs", "CREATE TABLE saved_dialogs(did INTEGER, date INTEGER, last_mid INTEGER, pinned INTEGER, flags INTEGER, folder_id INTEGER, last_mid_group INTEGER, count INTEGER, forumChatId INTEGER, PRIMARY KEY (did, forumChatId))", "CREATE INDEX IF NOT EXISTS date_idx_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS last_mid_idx_dialogs ON saved_dialogs(last_mid);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON saved_dialogs(folder_id);", "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON saved_dialogs(flags);", "CREATE INDEX IF NOT EXISTS forum_idx_dialogs ON saved_dialogs(forumChatId);", "PRAGMA user_version = 163");
+            i6 = 163;
+        }
+        if (i6 == 163) {
+            ht2.B(sQLiteDatabase2, "DROP TABLE saved_dialogs", "CREATE TABLE saved_dialogs(did INTEGER, date INTEGER, last_mid INTEGER, pinned INTEGER, flags INTEGER, folder_id INTEGER, last_mid_group INTEGER, count INTEGER, forumChatId INTEGER, unread_count INTEGER, max_read_id INTEGER, read_outbox INTEGER, PRIMARY KEY (did, forumChatId))", "CREATE INDEX IF NOT EXISTS date_idx_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS last_mid_idx_dialogs ON saved_dialogs(last_mid);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_id_idx_dialogs ON saved_dialogs(folder_id);", "CREATE INDEX IF NOT EXISTS flags_idx_dialogs ON saved_dialogs(flags);", "CREATE INDEX IF NOT EXISTS forum_idx_dialogs ON saved_dialogs(forumChatId);", "PRAGMA user_version = 164");
+            i6 = 164;
+        }
+        if (i6 == 164) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN nopaid_messages_exception INTEGER default 0;", "PRAGMA user_version = 165");
+            i6 = 165;
+        }
+        if (i6 == 165) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE profile_stories_albums (dialog_id INTEGER, album_id INTEGER, order_index INTEGER, data BLOB, PRIMARY KEY(dialog_id, album_id));", "CREATE TABLE profile_stories_albums_links (dialog_id INTEGER, album_id INTEGER, story_id INTEGER, order_index INTEGER, PRIMARY KEY (dialog_id, album_id, story_id));", "PRAGMA user_version = 166");
+            i6 = 166;
+        }
+        if (i6 == 166) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE profile_stories", "CREATE TABLE profile_stories (dialog_id INTEGER, story_id INTEGER, data BLOB, type INTEGER, seen INTEGER, pin INTEGER, PRIMARY KEY(dialog_id, story_id, type));", "PRAGMA user_version = 167");
+            i6 = 167;
+        }
+        if (i6 == 167) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE gift_themes (slug TEXT PRIMARY KEY, data BLOB);", "PRAGMA user_version = 168");
+            i6 = 168;
+        }
+        if (i6 == 168) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE dialogs ADD COLUMN unread_poll_votes INTEGER default 0", "PRAGMA user_version = 169");
+            i6 = 169;
+        }
+        if (i6 == 169) {
+            ht2.z(sQLiteDatabase2, "ALTER TABLE topics ADD COLUMN unread_poll_votes INTEGER default 0", "PRAGMA user_version = 170");
+            i6 = 170;
+        }
+        if (i6 == 170) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS poll_votes_mentions(message_id INTEGER, state INTEGER, dialog_id INTEGER, PRIMARY KEY(message_id, dialog_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_did ON poll_votes_mentions(dialog_id);", "CREATE TABLE IF NOT EXISTS poll_votes_mentions_topics(message_id INTEGER, state INTEGER, dialog_id INTEGER, topic_id INTEGER, PRIMARY KEY(message_id, dialog_id, topic_id))", "CREATE INDEX IF NOT EXISTS poll_votes_mentions_topics_did ON poll_votes_mentions_topics(dialog_id, topic_id);");
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 171");
+            i6 = 171;
+        }
+        if (i6 == 171) {
+            ht2.A(sQLiteDatabase2, "DROP TABLE story_pushes", "CREATE TABLE story_pushes (uid INTEGER, sid INTEGER, date INTEGER, localName TEXT, flags INTEGER, expire_date INTEGER, live INTEGER, PRIMARY KEY(uid, sid));", "PRAGMA user_version = 172");
+            i6 = 172;
+        }
+        if (i6 == 172) {
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_end_messages_holes_4_dialogs ON messages_holes(uid, end);", "CREATE INDEX IF NOT EXISTS uid_end_messages_holes_4_topics ON messages_holes_topics(uid, topic_id, end);", "CREATE INDEX IF NOT EXISTS date_idx_4_saved_dialogs ON saved_dialogs(date);", "CREATE INDEX IF NOT EXISTS date_idx_4_dialogs ON dialogs(date);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS last_mid_idx_4_saved_dialogs ON saved_dialogs(last_mid);", "CREATE INDEX IF NOT EXISTS last_mid_idx_4_dialogs ON dialogs(last_mid);", "CREATE INDEX IF NOT EXISTS folder_id_idx_4_saved_dialogs ON saved_dialogs(folder_id);", "CREATE INDEX IF NOT EXISTS folder_id_idx_4_dialogs ON dialogs(folder_id);");
+            ht2.B(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS flags_idx_4_saved_dialogs ON saved_dialogs(flags);", "CREATE INDEX IF NOT EXISTS flags_idx_4_dialogs ON dialogs(flags);", "DROP INDEX IF EXISTS uid_end_messages_holes;", "DROP INDEX IF EXISTS date_idx_dialogs;");
+            ht2.B(sQLiteDatabase2, "DROP INDEX IF EXISTS last_mid_idx_dialogs;", "DROP INDEX IF EXISTS folder_id_idx_dialogs;", "DROP INDEX IF EXISTS flags_idx_dialogs;", "PRAGMA user_version = 173");
+            i6 = 173;
+        }
+        if (i6 == 173) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE web_browser_settings(data BLOB)", "PRAGMA user_version = 174");
+            i6 = 174;
+        }
+        if (i6 == 174) {
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS uid_type_date_mid_idx_media_v4 ON media_v4(uid, type, date DESC, mid DESC);", "PRAGMA user_version = 175");
+            i6 = 175;
+        }
+        if (i6 == 175) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE ephemeral_messages (id INTEGER, dialog_id INTEGER, topic_id INTEGER, date INTEGER, data BLOB, PRIMARY KEY(dialog_id, id));", "CREATE INDEX IF NOT EXISTS ephemeral_messages_date_idx ON ephemeral_messages(date);", "PRAGMA user_version = 176");
+            i6 = 176;
+        }
+        if (i6 == 176) {
+            ht2.B(sQLiteDatabase2, "CREATE TABLE welcome_messages(mid INTEGER, dialog_id INTEGER, send_state INTEGER, date INTEGER, data BLOB, ttl INTEGER, replydata BLOB, reply_to_message_id INTEGER, PRIMARY KEY(mid, dialog_id))", "CREATE INDEX IF NOT EXISTS send_state_idx_welcome_messages ON welcome_messages(mid, send_state, date);", "CREATE INDEX IF NOT EXISTS dialog_date_idx_welcome_messages ON welcome_messages(dialog_id, date);", "CREATE INDEX IF NOT EXISTS reply_to_idx_welcome_messages ON welcome_messages(mid, reply_to_message_id);");
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS idx_to_reply_welcome_messages ON welcome_messages(reply_to_message_id, mid);", "PRAGMA user_version = 177");
+            i6 = 177;
+        }
+        if (i6 == 177) {
+            ht2.z(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS media_v4_music_browse_idx ON media_v4(uid, date DESC, mid DESC) WHERE type = 4 AND mid > 0 AND uid != 0;", "PRAGMA user_version = 178");
+            i6 = 178;
+        }
+        if (i6 == 178) {
+            ht2.z(sQLiteDatabase2, "DELETE FROM downloading_documents", "PRAGMA user_version = 179");
+            i6 = 179;
+        }
+        if (i6 == 179) {
+            ht2.A(sQLiteDatabase2, "CREATE TABLE widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, PRIMARY KEY(uid, mid, width));", "PRAGMA user_version = 180");
+            i6 = 180;
+        }
+        if (i6 == 180) {
+            if (c(sQLiteDatabase2, "widget_state", "height")) {
+                ht2.y(sQLiteDatabase2, "DROP TABLE widget_state");
+            }
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS widget_state(uid INTEGER, mid INTEGER, local TEXT, PRIMARY KEY(uid, mid));", "CREATE TABLE IF NOT EXISTS widget_heights(uid INTEGER, mid INTEGER, width INTEGER, height INTEGER, date INTEGER, anchor INTEGER default 0, PRIMARY KEY(uid, mid, width));");
+            if (!c(sQLiteDatabase2, "widget_heights", "anchor")) {
+                ht2.y(sQLiteDatabase2, "ALTER TABLE widget_heights ADD COLUMN anchor INTEGER default 0");
+            }
+            ht2.y(sQLiteDatabase2, "PRAGMA user_version = 181");
+            i6 = 181;
+        }
+        if (i6 == 181) {
+            ht2.z(sQLiteDatabase2, "CREATE TABLE IF NOT EXISTS onchain_offer_intents(slug TEXT, amount INTEGER, duration INTEGER, random_id INTEGER, used_at INTEGER, PRIMARY KEY(slug, amount, duration));", "PRAGMA user_version = 182");
+            i6 = 182;
+        }
+        if (i6 == 182) {
+            b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS folder_pinned_date_idx_dialogs ON dialogs(folder_id, pinned, date);");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 183").stepThis().dispose();
+            i6 = 183;
+        }
+        if (i6 == 183) {
+            b(sQLiteDatabase2, "CREATE INDEX IF NOT EXISTS stickersets2_short_name ON stickersets2(short_name);");
+            sQLiteDatabase2.executeFast("PRAGMA user_version = 184").stepThis().dispose();
+            return 184;
+        }
+        return i6;
     }
 }

@@ -1,16 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class fn5 extends TLRPC.PhotoSize {
-    public final TLRPC.Photo a;
-    public final TLRPC.TL_inputPhoto b;
+import android.os.IInterface;
+public interface fn5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public fn5(TLRPC.Photo photo) {
-        this.a = photo;
-        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-        tL_inputPhoto.id = photo.id;
-        tL_inputPhoto.file_reference = photo.file_reference;
-        tL_inputPhoto.access_hash = photo.access_hash;
-        this.b = tL_inputPhoto;
-    }
+    void E(int i, int i2, byte[] bArr);
+
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

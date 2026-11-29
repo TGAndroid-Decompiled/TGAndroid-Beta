@@ -1,48 +1,61 @@
 package defpackage;
-public final class ky5 implements fx7 {
+
+import j$.util.Objects;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+public final class ky5 {
     public final byte a;
-    public final Object b;
-    public final float c;
+    public final String b;
 
-    public ky5(Object obj, float f, byte b) {
+    public ky5(String str, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = f;
-    }
-
-    @Override
-    public final void G(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        Object obj = this.b;
         switch (b) {
-            case 0:
-                rlb rlbVar = (rlb) obj;
-                rlbVar.B0 = true;
-                rlbVar.setBaseFontSize((int) (f2 * f));
+            case 1:
+                this.b = str;
                 return;
             default:
-                rlb rlbVar2 = (rlb) obj;
-                rlbVar2.B0 = true;
-                rlbVar2.setBaseFontSize((int) (f2 * f));
+                str.getClass();
+                this.b = str;
                 return;
         }
     }
 
-    @Override
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = ((rlb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = ((rlb) this.b).getBaseFontSize();
-                f = this.c;
-                break;
+    public static CharSequence c(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
         }
-        return baseFontSize / f;
+        return obj.toString();
+    }
+
+    public final void a(StringBuilder sb, Iterator it) {
+        try {
+            if (it.hasNext()) {
+                sb.append(c(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) this.b);
+                    sb.append(c(it.next()));
+                }
+            }
+        } catch (IOException e) {
+            c17.c(e);
+        }
+    }
+
+    public final String b(List list) {
+        Iterator it = list.iterator();
+        StringBuilder sb = new StringBuilder();
+        a(sb, it);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
+        }
     }
 }

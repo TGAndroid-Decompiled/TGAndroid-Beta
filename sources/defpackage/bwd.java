@@ -1,24 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import android.os.Parcelable;
-public final class bwd extends c4 {
-    public static final Parcelable.Creator<bwd> CREATOR = new hud((byte) 5);
-    public final int a;
-    public final ParcelFileDescriptor b;
-
-    public bwd(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.k(parcel, 3, this.b, i);
-        bye.s(parcel, r);
+import java.io.File;
+public abstract class bwd {
+    public static boolean a(File file) {
+        if (file.isDirectory()) {
+            File[] listFiles = file.listFiles();
+            if (listFiles == null) {
+                return false;
+            }
+            boolean z = true;
+            for (File file2 : listFiles) {
+                if (a(file2) && z) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            return z;
+        }
+        file.delete();
+        return true;
     }
 }

@@ -1,69 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class wt5 implements View.OnClickListener {
-    public final byte a;
-    public final fu5 b;
-    public final Runnable c;
+import java.io.IOException;
+public class wt5 extends IOException {
+    public boolean a;
 
-    public wt5(fu5 fu5Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = fu5Var;
-        this.c = runnable;
+    public static wt5 a() {
+        return new IOException("Protocol message had invalid UTF-8.");
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        fu5 fu5Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (fu5Var.J) {
-                    fu5Var.u();
-                    return;
-                }
-                return;
-            case 1:
-                fu5Var.u();
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    int i = -fu5Var.K;
-                    fu5Var.K = i;
-                    hl.A3(i, view, null);
-                    yw0.APP_ERROR.a();
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                runnable.run();
-                if (fu5Var.J) {
-                    fu5Var.u();
-                    return;
-                }
-                return;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (fu5Var.J) {
-                    fu5Var.u();
-                    return;
-                }
-                return;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (fu5Var.J) {
-                    fu5Var.u();
-                    return;
-                }
-                return;
-        }
+    public static vt5 b() {
+        return new IOException("Protocol message tag had invalid wire type.");
+    }
+
+    public static wt5 c() {
+        return new IOException("CodedInputStream encountered a malformed varint.");
+    }
+
+    public static wt5 d() {
+        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static wt5 e() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 }

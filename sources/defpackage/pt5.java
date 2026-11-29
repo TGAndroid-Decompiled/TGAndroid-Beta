@@ -1,28 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class pt5 extends c4 {
-    public static final Parcelable.Creator<pt5> CREATOR = new t4f((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class pt5 {
+    public static final lc a = new lc((byte) 1);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.h(parcel, 2, this.a);
-        bye.l(parcel, 4, this.b);
-        bye.l(parcel, 5, this.c);
-        bye.h(parcel, 6, this.d);
-        boolean z = this.e;
-        bye.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        bye.l(parcel, 8, this.f);
-        bye.s(parcel, r);
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == null) {
+            if (obj2 == null) {
+                return true;
+            }
+            return false;
+        }
+        return obj.equals(obj2);
+    }
+
+    public static int b(int i, int i2) {
+        if (i < i2) {
+            return -1;
+        }
+        if (i == i2) {
+            return 0;
+        }
+        return 1;
+    }
+
+    public static Task c(Task task, Task task2) {
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        kv2 kv2Var = new kv2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
+        lc lcVar = a;
+        task.continueWithTask(lcVar, kv2Var);
+        task2.continueWithTask(lcVar, kv2Var);
+        return taskCompletionSource.getTask();
+    }
+
+    public static void d(RuntimeException runtimeException, String str) {
+        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
+        int length = stackTrace.length;
+        int i = -1;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.equals(stackTrace[i2].getClassName())) {
+                i = i2;
+            }
+        }
+        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+    }
+
+    public static void e(String str) {
+        RuntimeException runtimeException = new RuntimeException(te4.y("lateinit property ", str, " has not been initialized"));
+        d(runtimeException, pt5.class.getName());
+        throw runtimeException;
     }
 }

@@ -1,55 +1,40 @@
 package defpackage;
-public abstract class vj8 implements pj8 {
-    public static final rj8 a;
-    public static final vj8[] b;
 
-    static {
-        rj8 rj8Var = new rj8();
-        a = rj8Var;
-        b = new vj8[]{rj8Var, new vj8() {
-            @Override
-            public final boolean apply(Object obj) {
-                return false;
-            }
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class vj8 extends lj8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-            @Override
-            public final String toString() {
-                return "Predicates.alwaysFalse()";
-            }
-        }, new vj8() {
-            @Override
-            public final boolean apply(Object obj) {
-                if (obj == null) {
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public final String toString() {
-                return "Predicates.isNull()";
-            }
-        }, new vj8() {
-            @Override
-            public final boolean apply(Object obj) {
-                if (obj != null) {
-                    return true;
-                }
-                return false;
-            }
-
-            @Override
-            public final String toString() {
-                return "Predicates.notNull()";
-            }
-        }};
+    public vj8(Object obj, TLRPC.Document document) {
+        boolean z;
+        String str;
+        this.b = document;
+        this.c = obj;
+        s67.H2(document);
+        ImageReceiver imageReceiver = this.a;
+        if (!s67.t4(document) && !s67.M4(document)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        s67.K2(document, true);
+        gjb f = sq3.f(document, brb.cd, 1.0f, null);
+        ep5 b = ep5.b(document);
+        long j = document.size;
+        if (z) {
+            str = "webp";
+        } else {
+            str = null;
+        }
+        imageReceiver.c0(b, "38_38", f, j, str, obj, 0);
     }
 
-    public static vj8 valueOf(String str) {
-        return (vj8) Enum.valueOf(vj8.class, str);
-    }
-
-    public static vj8[] values() {
-        return (vj8[]) b.clone();
+    @Override
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

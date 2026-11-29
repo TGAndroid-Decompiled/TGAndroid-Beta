@@ -1,25 +1,22 @@
 package defpackage;
-public final class owe extends qve {
-    @Override
-    public final void a(ese eseVar, ese eseVar2, long j) {
-        bue bueVar = (bue) a5f.l(eseVar, j);
-        bue bueVar2 = (bue) a5f.l(eseVar2, j);
-        int size = bueVar.size();
-        int size2 = bueVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!bueVar.zza()) {
-                bueVar = bueVar.zza(size2 + size);
-            }
-            bueVar.addAll(bueVar2);
+public abstract class owe {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
         }
-        if (size > 0) {
-            bueVar2 = bueVar;
+        if (f > f3) {
+            return f3;
         }
-        a5f.d(j, eseVar, bueVar2);
+        return f;
     }
 
-    @Override
-    public final void b(long j, Object obj) {
-        ((bue) a5f.l(obj, j)).zzb();
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
+        }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

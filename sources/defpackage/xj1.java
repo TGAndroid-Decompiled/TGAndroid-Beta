@@ -1,46 +1,54 @@
 package defpackage;
-public final class xj1 {
-    public static final char[] a = new char[117];
-    public static final byte[] b = new byte[126];
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i < 33) {
-                bArr[i] = Byte.MAX_VALUE;
-                i++;
-            } else {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-        }
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class xj1 implements TextWatcher {
+    public final jk1 a;
+
+    public xj1(jk1 jk1Var) {
+        this.a = jk1Var;
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        jk1 jk1Var = this.a;
+        oj1 oj1Var = jk1Var.f1;
+        wc wcVar = jk1Var.O0;
+        if (jk1Var.L0) {
+            return;
         }
+        if (TextUtils.isEmpty(editable)) {
+            parseLong = 0;
+        } else {
+            parseLong = Long.parseLong(editable.toString());
+        }
+        jk1Var.N0 = parseLong;
+        long j = jk1Var.D0.amount;
+        int i = (parseLong > j ? 1 : (parseLong == j ? 0 : -1));
+        boolean z = true;
+        if (i > 0) {
+            jk1Var.N0 = j;
+            jk1Var.L0 = true;
+            wcVar.setText(Long.toString(j));
+            wcVar.setSelection(wcVar.getText().length());
+            jk1Var.L0 = false;
+        }
+        if (jk1Var.N0 != jk1Var.D0.amount) {
+            z = false;
+        }
+        jk1Var.M0 = z;
+        hm.r(oj1Var);
+        oj1Var.run();
+        jk1Var.M0 = false;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

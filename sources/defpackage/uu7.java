@@ -1,51 +1,35 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class uu7 extends c79 {
-    public r17 c;
-    public Integer d;
-    public tb e;
-    public boolean f;
-    public int h;
+import android.content.DialogInterface;
+public final class uu7 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final boolean[] b;
+    public final long c;
 
-    @Override
-    public final boolean D(f89 f89Var) {
-        if (f89Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(f89Var);
+    public uu7(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
     @Override
-    public final int b() {
-        r17 r17Var = this.c;
-        int K = r17Var.K();
-        r17Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    av7.g(j);
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    av7.g(j);
+                    return;
+                }
+                return;
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(f89 f89Var, int i) {
-        if (i > 0) {
-            this.c.t(f89Var, i - 1);
-        }
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            tb tbVar = new tb((byte) 22, viewGroup.getContext(), this);
-            this.e = tbVar;
-            return new f89(tbVar);
-        }
-        return this.c.x(viewGroup, i);
     }
 }

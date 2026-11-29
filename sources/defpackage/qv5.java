@@ -1,14 +1,34 @@
 package defpackage;
-public final class qv5 extends us4 implements ks4 {
-    public static final qv5 a = new us4(3, sv5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+
+import android.view.KeyEvent;
+public final class qv5 implements k8 {
+    public final byte a;
+    public final bw5 b;
+
+    public qv5(bw5 bw5Var, byte b) {
+        this.a = b;
+        this.b = bw5Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = sv5.c;
-        ((sv5) obj).getClass();
-        if (!(obj3 instanceof yp2)) {
-            return obj3;
+    public final void q(KeyEvent keyEvent) {
+        vv5 vv5Var;
+        vv5 vv5Var2;
+        byte b = this.a;
+        bw5 bw5Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (vv5Var = bw5Var.m) != null && vv5Var.isShowing()) {
+                    bw5Var.u();
+                    return;
+                }
+                return;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (vv5Var2 = bw5Var.m) != null && vv5Var2.isShowing()) {
+                    bw5Var.u();
+                    return;
+                }
+                return;
         }
-        throw ((yp2) obj3).a;
     }
 }

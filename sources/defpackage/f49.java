@@ -1,146 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import org.telegram.messenger.ImageReceiver;
-public final class f49 extends de0 {
-    public final byte H;
-    public final g49 I;
-
-    public f49(g49 g49Var, Context context, byte b) {
-        super(context);
-        this.H = b;
-        this.I = g49Var;
-    }
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
+public final class f49 extends MetricAffectingSpan implements LineHeightSpan {
+    public g49 a;
 
     @Override
-    public final ImageReceiver c() {
-        switch (this.H) {
-            case 0:
-                return new e49(this, (byte) 0);
-            case 1:
-                return new e49(this, (byte) 1);
-            default:
-                return super.c();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.H) {
-            case 0:
-                g49 g49Var = this.I;
-                f49 f49Var = g49Var.b;
-                super.dispatchDraw(canvas);
-                if (this.a.y() != null && !g49Var.F) {
-                    this.a.y().start();
-                }
-                if (g49Var.s && !g49Var.w && this.a.y() != null && this.a.y().v() && f49Var.a.y() != null && f49Var.a.y().p()) {
-                    g49Var.w = true;
-                    f49Var.a.y().I(0, false, true);
-                    f49Var.setVisibility(0);
-                    Runnable runnable = g49Var.Q.Q0;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                    hl.c3(new uk8(this, (byte) 25));
-                }
-                invalidate();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b = this.H;
-        g49 g49Var = this.I;
-        switch (b) {
-            case 0:
-                i49 i49Var = g49Var.Q;
-                if (!ri5.c(this, i49Var)) {
-                    super.invalidate();
-                    i49Var.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                if (!ri5.c(this)) {
-                    super.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                g49Var.Q.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        switch (this.H) {
-            case 1:
-                this.I.a();
-                super.onDraw(canvas);
-                return;
-            case 2:
-                wl wlVar = this.e;
-                if (wlVar != null) {
-                    imageReceiver = wlVar.k;
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        int i5;
+        int i6;
+        g49 g49Var = this.a;
+        if (g49Var.b) {
+            int i7 = 2;
+            if (g49Var.f) {
+                i5 = 7;
+            } else {
+                i5 = 2;
+            }
+            if (i <= g49Var.c) {
+                int i8 = fontMetricsInt.ascent;
+                if (g49Var.n) {
+                    i6 = 2;
                 } else {
-                    imageReceiver = this.a;
+                    i6 = 0;
                 }
-                if (imageReceiver != null && imageReceiver.y() != null) {
-                    imageReceiver.y().start();
+                fontMetricsInt.ascent = i8 - hm.L(i6 + i5);
+                int i9 = fontMetricsInt.top;
+                if (!this.a.n) {
+                    i7 = 0;
                 }
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                fontMetricsInt.top = i9 - hm.L(i7 + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = hm.L(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = hm.L(f) + fontMetricsInt.bottom;
+            }
         }
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.H) {
-            case 0:
-                if (ri5.c(this)) {
-                    return;
-                }
-                super.invalidate(i, i2, i3, i4);
-                return;
-            case 1:
-                if (ri5.c(this)) {
-                    return;
-                }
-                super.invalidate(i, i2, i3, i4);
-                return;
-            default:
-                super.invalidate(i, i2, i3, i4);
-                return;
+    public final void updateDrawState(TextPaint textPaint) {
+        float f;
+        if (textPaint == null) {
+            return;
         }
+        if (this.a.a) {
+            f = 16.0f;
+        } else {
+            f = rha.S0 - 2;
+        }
+        textPaint.setTextSize(hm.L(f));
     }
 
     @Override
-    public final void invalidate(Rect rect) {
-        switch (this.H) {
-            case 0:
-                i49 i49Var = this.I.Q;
-                if (ri5.c(this, i49Var)) {
-                    return;
-                }
-                super.invalidate(rect);
-                i49Var.invalidate();
-                return;
-            default:
-                super.invalidate(rect);
-                return;
+    public final void updateMeasureState(TextPaint textPaint) {
+        float f;
+        float f2;
+        if (this.a.a) {
+            f = 16.0f;
+        } else {
+            f = rha.S0 - 2;
         }
+        textPaint.setTextSize(hm.L(f));
+        if (this.a.a) {
+            f2 = 1.1f;
+        } else {
+            f2 = 1.0f;
+        }
+        textPaint.setTextScaleX(f2);
     }
 }

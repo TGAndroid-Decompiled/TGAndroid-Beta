@@ -1,91 +1,22 @@
 package defpackage;
+public interface i94 extends h83 {
+    void b(int i, int i2, byte[] bArr);
 
-import android.content.Context;
-public final class i94 extends it4 {
-    public final byte j0;
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    public i94(rl8 rl8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
-    }
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    @Override
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = f11.a;
-                return;
-            default:
-                return;
-        }
-    }
+    long e();
 
-    @Override
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                return;
-            default:
-                super.n();
-                return;
-        }
-    }
+    void g(int i);
 
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
+    long getLength();
 
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
+    long getPosition();
 
-    public i94(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
+    void h();
 
-    private final void p() {
-    }
+    void i(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

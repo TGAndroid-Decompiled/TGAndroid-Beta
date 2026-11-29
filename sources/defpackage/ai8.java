@@ -1,84 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-public final class ai8 extends lh8 {
-    public final hn d;
-    public final g29 e;
-    public final fm0 f;
-    public float h;
-
-    public ai8(View view, vnb vnbVar) {
-        super(vnbVar);
-        g29 g29Var = new g29(view);
-        this.e = g29Var;
-        g29Var.d(null, true, false);
-        g29Var.t = 650.0f;
-        g29Var.e(false, 0.69f);
-        g29Var.p.setStrokeWidth(hl.L(1.5f));
-        this.f = new fm0(260L, view, k43.h);
-        hn hnVar = new hn(true, false, false);
-        this.d = hnVar;
-        hnVar.x(hl.o());
-        hnVar.w(hl.L(13.0f));
-        hnVar.b = 17;
-        int v0 = aob.v0(aob.i6, vnbVar);
-        if (this.b != v0) {
-            aob.F1(this.a, v0, false);
-            this.b = v0;
-        }
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import java.util.List;
+public abstract class ai8 {
+    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
+        builder.addCustomAction(customAction);
     }
 
-    @Override
-    public final void a(int i) {
-        this.a.setAlpha(i);
-        this.d.C = i;
+    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
+        return builder.build();
     }
 
-    public final float b() {
-        return this.f.e;
+    public static PlaybackState c(PlaybackState.Builder builder) {
+        return builder.build();
     }
 
-    public final void c(int i) {
-        this.d.u(i);
-        this.e.o = i;
+    public static PlaybackState.Builder d() {
+        return new PlaybackState.Builder();
     }
 
-    public final void d(float f) {
-        if (this.h != f) {
-            this.h = f;
-            Rect bounds = getBounds();
-            int i = (int) this.h;
-            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        }
+    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
+        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        float f = this.f.e;
-        if (f < 1.0f) {
-            br3.b(canvas, this.d, 1.0f - f);
-        }
-        if (f > 0.0f) {
-            float exactCenterX = getBounds().exactCenterX();
-            float exactCenterY = getBounds().exactCenterY();
-            canvas.save();
-            canvas.scale(f, f, exactCenterX, exactCenterY);
-            this.e.a(canvas);
-            canvas.restore();
-        }
+    public static String f(PlaybackState.CustomAction customAction) {
+        return customAction.getAction();
     }
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        Rect bounds = getBounds();
-        int i = (int) this.h;
-        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
-        int L = hl.L(11.0f);
-        int centerX = rect.centerX();
-        int centerY = rect.centerY();
-        this.e.f(centerX - L, centerY - L, centerX + L, centerY + L);
+    public static long g(PlaybackState playbackState) {
+        return playbackState.getActions();
+    }
+
+    public static long h(PlaybackState playbackState) {
+        return playbackState.getActiveQueueItemId();
+    }
+
+    public static long i(PlaybackState playbackState) {
+        return playbackState.getBufferedPosition();
+    }
+
+    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
+        return playbackState.getCustomActions();
+    }
+
+    public static CharSequence k(PlaybackState playbackState) {
+        return playbackState.getErrorMessage();
+    }
+
+    public static Bundle l(PlaybackState.CustomAction customAction) {
+        return customAction.getExtras();
+    }
+
+    public static int m(PlaybackState.CustomAction customAction) {
+        return customAction.getIcon();
+    }
+
+    public static long n(PlaybackState playbackState) {
+        return playbackState.getLastPositionUpdateTime();
+    }
+
+    public static CharSequence o(PlaybackState.CustomAction customAction) {
+        return customAction.getName();
+    }
+
+    public static float p(PlaybackState playbackState) {
+        return playbackState.getPlaybackSpeed();
+    }
+
+    public static long q(PlaybackState playbackState) {
+        return playbackState.getPosition();
+    }
+
+    public static int r(PlaybackState playbackState) {
+        return playbackState.getState();
+    }
+
+    public static void s(PlaybackState.Builder builder, long j) {
+        builder.setActions(j);
+    }
+
+    public static void t(PlaybackState.Builder builder, long j) {
+        builder.setActiveQueueItemId(j);
+    }
+
+    public static void u(PlaybackState.Builder builder, long j) {
+        builder.setBufferedPosition(j);
+    }
+
+    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
+        builder.setErrorMessage(charSequence);
+    }
+
+    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
+    }
+
+    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
+        builder.setState(i, j, f, j2);
     }
 }

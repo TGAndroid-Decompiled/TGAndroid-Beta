@@ -1,46 +1,41 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class zwb extends c79 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public ywb e;
-    public int f;
-    public final axb h;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum zwb implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<zwb> CREATOR = new lhd((byte) 8);
+    public final String a;
 
-    public zwb(axb axbVar) {
-        this.h = axbVar;
+    zwb(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final boolean D(f89 f89Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override
-    public final void t(f89 f89Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        bd5 bd5Var = (bd5) f89Var.a;
-        String str2 = chat.title;
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public static zwb a(String str) {
+        zwb[] values;
+        for (zwb zwbVar : values()) {
+            if (str.equals(zwbVar.a)) {
+                return zwbVar;
+            }
         }
-        bd5Var.e(chat, str2, str, z);
-        bd5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+        throw new Exception(te4.y("TokenBindingStatus ", str, " not supported"));
     }
 
     @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        return new f89(new bd5(viewGroup.getContext(), 1, 0, false));
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

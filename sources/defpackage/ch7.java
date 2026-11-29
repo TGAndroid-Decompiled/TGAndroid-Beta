@@ -1,69 +1,29 @@
 package defpackage;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class ch7 extends zme implements ScheduledFuture, x76, Future {
-    public final u2 b;
-    public final ScheduledFuture c;
+import org.telegram.tgnet.TLRPC;
+public final class ch7 implements Runnable {
+    public final nh7 a;
+    public final String b;
+    public final long c;
+    public final TLRPC.Reaction d;
+    public final short e;
+    public final int f;
+    public final boolean h;
+    public final ofc n;
 
-    public ch7(u2 u2Var, ScheduledFuture scheduledFuture) {
-        this.b = u2Var;
-        this.c = scheduledFuture;
+    public ch7(nh7 nh7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, ofc ofcVar) {
+        this.a = nh7Var;
+        this.b = str;
+        this.c = j;
+        this.d = reaction;
+        this.e = i;
+        this.f = i2;
+        this.h = z;
+        this.n = ofcVar;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
-        }
-        return e;
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object d() {
-        return this.b;
-    }
-
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ch7.run():void");
     }
 }

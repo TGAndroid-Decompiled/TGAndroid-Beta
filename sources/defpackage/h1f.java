@@ -1,12 +1,17 @@
 package defpackage;
-public final class h1f {
-    public final cwe a;
-    public final b2f b;
-    public final kve c;
+public final class h1f implements et7 {
+    public static final h1f a = new Object();
 
-    public h1f(htd htdVar) {
-        this.a = (cwe) htdVar.b;
-        this.b = (b2f) htdVar.c;
-        this.c = (kve) htdVar.d;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,146 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import androidx.appcompat.widget.ActionBarContextView;
-import java.lang.ref.WeakReference;
-public final class o1d extends g9 implements d27 {
-    public final Context c;
-    public final f27 d;
-    public lh2 e;
-    public WeakReference f;
-    public final p1d h;
+import android.os.AsyncTask;
+import java.util.concurrent.CountDownLatch;
+public final class o1d extends AsyncTask {
+    public static final int f = 0;
+    public final String a;
+    public final CountDownLatch b = new CountDownLatch(1);
+    public final String[] c = new String[2];
+    public String d;
+    public final p1d e;
 
-    public o1d(p1d p1dVar, Context context, lh2 lh2Var) {
-        this.h = p1dVar;
-        this.c = context;
-        this.e = lh2Var;
-        f27 f27Var = new f27(context);
-        f27Var.l = true;
-        this.d = f27Var;
-        f27Var.e = this;
+    public o1d(p1d p1dVar, String str) {
+        this.e = p1dVar;
+        this.a = str;
     }
 
     @Override
-    public final boolean B(f27 f27Var, MenuItem menuItem) {
-        lh2 lh2Var = this.e;
-        if (lh2Var != null) {
-            return ((u8a) lh2Var.b).B(this, menuItem);
-        }
-        return false;
+    public final java.lang.Object doInBackground(java.lang.Object[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o1d.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final void Q1(f27 f27Var) {
-        if (this.e != null) {
-            h();
-            c9 c9Var = this.h.f.d;
-            if (c9Var != null) {
-                c9Var.l();
+    public final void onPostExecute(Object obj) {
+        String[] strArr = (String[]) obj;
+        String str = strArr[0];
+        p1d p1dVar = this.e;
+        if (str != null) {
+            if (f21.a) {
+                StringBuilder sb = new StringBuilder("start play youtube video ");
+                sb.append(strArr[1]);
+                sb.append(" ");
+                mk9.s(strArr[0], sb);
             }
+            p1dVar.x = true;
+            p1dVar.y = strArr[0];
+            String str2 = strArr[1];
+            p1dVar.E = str2;
+            if (str2.equals("hls")) {
+                p1dVar.I = true;
+            }
+            if (p1dVar.s) {
+                p1dVar.i();
+            }
+            p1dVar.j(false, true);
+            p1dVar.g0.d(true, true);
+        } else if (!isCancelled()) {
+            p1dVar.h();
         }
-    }
-
-    @Override
-    public final void b() {
-        p1d p1dVar = this.h;
-        if (p1dVar.i != this) {
-            return;
-        }
-        if (p1dVar.p) {
-            p1dVar.j = this;
-            p1dVar.k = this.e;
-        } else {
-            this.e.F(this);
-        }
-        this.e = null;
-        p1dVar.a(false);
-        ActionBarContextView actionBarContextView = p1dVar.f;
-        if (actionBarContextView.w == null) {
-            actionBarContextView.e();
-        }
-        p1dVar.c.setHideOnContentScrollEnabled(p1dVar.t);
-        p1dVar.i = null;
-    }
-
-    @Override
-    public final View c() {
-        WeakReference weakReference = this.f;
-        if (weakReference != null) {
-            return (View) weakReference.get();
-        }
-        return null;
-    }
-
-    @Override
-    public final f27 d() {
-        return this.d;
-    }
-
-    @Override
-    public final tfb e() {
-        return new tfb(this.c);
-    }
-
-    @Override
-    public final CharSequence f() {
-        return this.h.f.getSubtitle();
-    }
-
-    @Override
-    public final CharSequence g() {
-        return this.h.f.getTitle();
-    }
-
-    @Override
-    public final void h() {
-        if (this.h.i != this) {
-            return;
-        }
-        f27 f27Var = this.d;
-        f27Var.w();
-        try {
-            this.e.M(this, f27Var);
-        } finally {
-            f27Var.v();
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        return this.h.f.J;
-    }
-
-    @Override
-    public final void l(View view) {
-        this.h.f.setCustomView(view);
-        this.f = new WeakReference(view);
-    }
-
-    @Override
-    public final void m(int i) {
-        n(this.h.a.getResources().getString(i));
-    }
-
-    @Override
-    public final void n(CharSequence charSequence) {
-        this.h.f.setSubtitle(charSequence);
-    }
-
-    @Override
-    public final void o(int i) {
-        p(this.h.a.getResources().getString(i));
-    }
-
-    @Override
-    public final void p(CharSequence charSequence) {
-        this.h.f.setTitle(charSequence);
-    }
-
-    @Override
-    public final void q(boolean z) {
-        this.a = z;
-        this.h.f.setTitleOptional(z);
     }
 }

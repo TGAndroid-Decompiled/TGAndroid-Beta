@@ -1,37 +1,116 @@
 package defpackage;
 
-import android.net.Uri;
-import org.telegram.ui.o;
-public final class qt implements hcc {
-    public final o a;
-    public final String b;
-    public final boolean[] c;
-    public final wt d;
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class qt extends poa implements Map, j$.util.Map {
+    public mt d;
+    public ot e;
+    public kt f;
 
-    public qt(o oVar, String str, boolean[] zArr, wt wtVar) {
-        this.a = oVar;
-        this.b = str;
-        this.c = zArr;
-        this.d = wtVar;
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
     @Override
-    public final Object run() {
-        String str = this.b;
-        if (!m01.g(Uri.parse(str), false, this.c)) {
-            return Boolean.FALSE;
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final Set entrySet() {
+        mt mtVar = this.d;
+        if (mtVar == null) {
+            mt mtVar2 = new mt(this, (byte) 0);
+            this.d = mtVar2;
+            return mtVar2;
         }
-        o oVar = this.a;
-        wt wtVar = this.d;
-        if (wtVar != null) {
-            wtVar.c = new ve2(oVar, wtVar, (byte) 25);
-        } else {
-            tw twVar = oVar.L;
-            if (twVar != null) {
-                twVar.a(true);
+        return mtVar;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        for (Object obj : collection) {
+            if (!super.containsKey(obj)) {
+                return false;
             }
         }
-        m01.t(oVar.M, Uri.parse(str), true, true, false, wtVar, null, true, true, false, false);
-        return Boolean.TRUE;
+        return true;
+    }
+
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        for (Object obj : collection) {
+            super.remove(obj);
+        }
+        if (i != this.c) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        ot otVar = this.e;
+        if (otVar == null) {
+            ot otVar2 = new ot(this);
+            this.e = otVar2;
+            return otVar2;
+        }
+        return otVar;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
+        }
+        if (this.c == i) {
+            for (Map.Entry entry : map.entrySet()) {
+                put(entry.getKey(), entry.getValue());
+            }
+            return;
+        }
+        bh.b();
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final Collection values() {
+        kt ktVar = this.f;
+        if (ktVar == null) {
+            kt ktVar2 = new kt(this);
+            this.f = ktVar2;
+            return ktVar2;
+        }
+        return ktVar;
     }
 }

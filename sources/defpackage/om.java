@@ -1,48 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class om implements z66, ve3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+import java.util.ArrayList;
+public final class om implements Runnable {
+    public final byte a;
+    public final sm b;
+    public final ArrayList c;
 
-    public om(View view) {
-        this.a = view;
+    public om(sm smVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = smVar;
+        this.c = arrayList;
     }
 
     @Override
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
-        }
-        this.c = false;
-    }
-
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof om) {
-            return this.a.equals(((om) obj).a);
-        }
-        return false;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.om.run():void");
     }
 }

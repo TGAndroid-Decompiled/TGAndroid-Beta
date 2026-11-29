@@ -1,15 +1,20 @@
 package defpackage;
-public final class zg3 implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public zg3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.app.Dialog;
+import android.content.DialogInterface;
+public final class zg3 implements DialogInterface.OnCancelListener {
+    public final ch3 a;
+
+    public zg3(ch3 ch3Var) {
+        this.a = ch3Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg3.run():void");
+    public final void onCancel(DialogInterface dialogInterface) {
+        ch3 ch3Var = this.a;
+        Dialog dialog = ch3Var.w0;
+        if (dialog != null) {
+            ch3Var.onCancel(dialog);
+        }
     }
 }

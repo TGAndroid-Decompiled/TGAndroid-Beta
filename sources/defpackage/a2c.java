@@ -1,40 +1,22 @@
 package defpackage;
-public final class a2c {
-    public static final a2c d = new a2c(new uz1());
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
 
-    static {
-        String str = gcc.a;
-        e = "1";
-        f = "2";
-        g = "3";
+import android.view.View;
+public final class a2c implements View.OnClickListener {
+    public final u2c a;
+
+    public a2c(u2c u2cVar) {
+        this.a = u2cVar;
     }
 
-    public a2c(uz1 uz1Var) {
-        this.a = uz1Var.a;
-        this.b = uz1Var.b;
-        this.c = uz1Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onClick(View view) {
+        u2c u2cVar = this.a;
+        if (u2cVar.N) {
+            jk.g0(u2cVar, -u2cVar.a, null, u2cVar.e(), null, false, u2cVar.K, new zf1(this, (byte) 7), u2cVar.getResourceProvider());
+            return;
         }
-        if (obj != null && a2c.class == obj.getClass()) {
-            a2c a2cVar = (a2c) obj;
-            if (this.a == a2cVar.a && this.b == a2cVar.b && this.c == a2cVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
+        u2cVar.getMessagesController().k(u2cVar.a, u2cVar.getUserConfig().f(), null, u2cVar, false, new sp4(u2cVar, (byte) 3), new u1c(u2cVar));
+        op7.e().k(op7.L4, new Object[0]);
+        u2cVar.S0(false);
     }
 }

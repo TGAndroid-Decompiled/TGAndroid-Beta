@@ -1,26 +1,17 @@
 package defpackage;
+public final class q1f implements et7 {
+    public static final q1f a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class q1f implements g2f {
-    public final ArrayList a;
-
-    public q1f(Context context, y0f y0fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        y0fVar.getClass();
-        arrayList.add(new k3f(context, y0fVar));
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
     @Override
-    public final void a(rx rxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((g2f) obj).a(rxVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

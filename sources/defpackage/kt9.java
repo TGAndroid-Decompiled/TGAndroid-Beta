@@ -1,56 +1,35 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-public final class kt9 extends jt9 {
-    public byte d;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class kt9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final ie b;
 
-    public static kt9 d(String str, SharedPreferences sharedPreferences) {
-        ?? jt9Var = new jt9();
-        jt9Var.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        jt9Var.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        jt9Var.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return jt9Var;
+    public kt9(ie ieVar, byte b) {
+        this.a = b;
+        this.b = ieVar;
     }
 
     @Override
-    public final void b() {
-        super.b();
-        eye.f(this.d);
-    }
-
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(ob6.M0(2131745648, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        ie ieVar = this.b;
+        switch (b) {
+            case 0:
+                hm.t1(textView);
+                View c = ieVar.c(-1);
+                if (c != null) {
+                    c.callOnClick();
                 }
-                sb.append(ob6.M0(2131745641, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(hl.i0(this.c, true, false));
-                    sb.append(")");
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
                 }
-            }
-        } else {
-            sb.append(ob6.M0(2131745649, null));
+                ieVar.c(-1).callOnClick();
+                return true;
         }
-        LongSparseArray l = yac.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(ob6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
-    }
-
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

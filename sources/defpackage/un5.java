@@ -1,138 +1,206 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Build;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.core.content.FileProvider;
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.d0;
-import org.telegram.ui.e0;
-public final class un5 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+public final class un5 extends e implements kp7 {
+    public TextView a;
+    public TextView b;
+    public TextView c;
+    public zd d;
+    public LinearLayout e;
+    public LinearLayout f;
+    public int h;
+    public AnimatorSet n;
+    public String r;
 
-    public un5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(brb.t8));
+        hashSet.add(Integer.valueOf(brb.A8));
+        hashSet.add(Integer.valueOf(brb.v8));
+        hashSet.add(Integer.valueOf(brb.s8));
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        e eVar;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        int i2 = 1;
-        switch (b) {
-            case 0:
-                zn5 zn5Var = (zn5) obj3;
-                Runnable runnable = (Runnable) obj;
-                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
-                if (intValue != 0) {
-                    if (intValue != 1) {
-                        if (intValue != 2) {
-                            if (intValue != 3) {
-                                if (intValue == 4 && (eVar = zn5Var.a) != null && eVar.getParentActivity() != null) {
-                                    try {
-                                        if (zn5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
-                                            zn5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
-                                            return;
-                                        }
-                                        Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
-                                        File s0 = hl.s0(false);
-                                        if (s0 != null) {
-                                            if (Build.VERSION.SDK_INT >= 24) {
-                                                Activity parentActivity = zn5Var.a.getParentActivity();
-                                                a.d();
-                                                intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", s0));
-                                                intent.addFlags(2);
-                                                intent.addFlags(1);
-                                            } else {
-                                                intent.putExtra("output", Uri.fromFile(s0));
-                                            }
-                                            intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
-                                            intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
-                                            intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
-                                            intent.putExtra("android.intent.extra.durationLimit", 10);
-                                            zn5Var.f = s0.getAbsolutePath();
-                                        }
-                                        zn5Var.a.startActivityForResult(intent, 15);
-                                        return;
-                                    } catch (Exception e) {
-                                        cc4.g(e, true);
-                                        return;
-                                    }
-                                }
-                                return;
-                            }
-                            runnable.run();
-                            return;
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(2131231244);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(nd6.M0(2131751065, null));
+        this.actionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        asb.h(brb.a7, null, frameLayout);
+        this.fragmentView.setOnTouchListener(new a12((byte) 12));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.f = linearLayout;
+        linearLayout.setOrientation(1);
+        this.f.setWeightSum(100.0f);
+        frameLayout.addView(this.f, dve.c(-1.0f, -1));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(hm.L(20.0f), hm.L(20.0f), hm.L(20.0f), hm.L(20.0f));
+        this.f.addView(frameLayout2, dve.l(50.0f, -1, -1));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        frameLayout2.addView(imageView, dve.c(-1.0f, -1));
+        zd zdVar = new zd((byte) 27, context, this);
+        this.d = zdVar;
+        asb.h(brb.d6, null, zdVar);
+        this.f.addView(this.d, dve.l(50.0f, -1, -1));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.e = linearLayout2;
+        linearLayout2.setOrientation(1);
+        this.e.setPadding(hm.L(10.0f), 0, hm.L(10.0f), 0);
+        this.d.addView(this.e, dve.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i = brb.B6;
+        asb.X(textView, i, null);
+        this.b.setGravity(17);
+        this.b.setTypeface(Typeface.MONOSPACE);
+        this.b.setTextSize(1, 16.0f);
+        this.e.addView(this.b, dve.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.a = textView2;
+        asb.X(textView2, i, null);
+        asb.G(this.a, brb.J6, null);
+        this.a.setTextSize(1, 16.0f);
+        this.a.setLinksClickable(true);
+        this.a.setClickable(true);
+        this.a.setGravity(17);
+        this.a.setMovementMethod(new dm((byte) 2));
+        this.e.addView(this.a, dve.e(-2, -2, 1));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        asb.X(textView3, i, null);
+        this.c.setGravity(17);
+        this.c.setTextSize(1, 32.0f);
+        this.d.addView(this.c, dve.c(-2.0f, -2));
+        TLRPC.EncryptedChat b1 = ye7.t1(this.currentAccount).b1(Integer.valueOf(this.h));
+        if (b1 != null) {
+            vn5 vn5Var = new vn5();
+            imageView.setImageDrawable(vn5Var);
+            byte[] bArr = b1.key_hash;
+            vn5Var.a = bArr;
+            if (bArr == null) {
+                byte[] bArr2 = new byte[16];
+                System.arraycopy(Utilities.n(b1.auth_key), 0, bArr2, 0, 16);
+                vn5Var.a = bArr2;
+                b1.key_hash = bArr2;
+            }
+            vn5Var.invalidateSelf();
+            TLRPC.User Y1 = ye7.t1(this.currentAccount).Y1(Long.valueOf(b1.user_id));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            StringBuilder sb = new StringBuilder();
+            byte[] bArr3 = b1.key_hash;
+            if (bArr3.length > 16) {
+                String f = Utilities.f(bArr3);
+                for (int i2 = 0; i2 < 32; i2++) {
+                    if (i2 != 0) {
+                        if (i2 % 8 == 0) {
+                            spannableStringBuilder.append('\n');
+                        } else if (i2 % 4 == 0) {
+                            spannableStringBuilder.append(' ');
                         }
-                        zn5Var.q();
-                        return;
                     }
-                    zn5Var.m();
-                    return;
+                    int i3 = i2 << 1;
+                    spannableStringBuilder.append((CharSequence) f.substring(i3, i3 + 2));
+                    spannableStringBuilder.append(' ');
                 }
-                zn5Var.l();
-                return;
-            default:
-                d0 d0Var = (d0) obj3;
-                ynb ynbVar = (ynb) obj2;
-                e0 e0Var = (e0) obj;
-                ThemeActivity themeActivity = d0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if (i == 0) {
-                        if (i == 1) {
-                            i2 = 2;
-                        }
-                        jj.T(themeActivity, i2, ynbVar.b, ynbVar);
-                        return;
-                    } else if (i == 1) {
-                        if (ynbVar.r == null) {
-                            themeActivity.getMessagesController().J4(ynbVar.b, ynbVar);
-                            jn7.e().k(273, ynbVar.b, ynbVar);
-                            return;
-                        }
-                        String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + ynbVar.r.slug;
-                        themeActivity.showDialog(new kea(themeActivity.getParentActivity(), null, str, false, str, false, null));
-                        return;
-                    } else if (i == 2) {
-                        themeActivity.presentFragment(new xqb(ynbVar.b, ynbVar, false));
-                        return;
-                    } else if (i == 3 && themeActivity.getParentActivity() != null) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        String M0 = ob6.M0(2131751449, "DeleteThemeTitle");
-                        id idVar = alertDialog$Builder.a;
-                        idVar.S = M0;
-                        idVar.U = ob6.M0(2131751450, "DeleteThemeAlert");
-                        alertDialog$Builder.j(ob6.M0(2131751563, "Delete"), new o48(d0Var, e0Var, ynbVar, (byte) 17));
-                        alertDialog$Builder.g(ob6.M0(2131752570, "Cancel"), null);
-                        themeActivity.showDialog(idVar);
-                        TextView textView = (TextView) idVar.c(-1);
-                        if (textView != null) {
-                            yob.X(textView, aob.q7, null);
-                            return;
-                        }
-                        return;
-                    } else {
-                        return;
+                spannableStringBuilder.append((CharSequence) "\n");
+                for (int i4 = 0; i4 < 5; i4++) {
+                    byte[] bArr4 = b1.key_hash;
+                    int i5 = i4 << 2;
+                    int i6 = ((bArr4[i5 + 16] & Byte.MAX_VALUE) << 24) | ((bArr4[i5 + 17] & 255) << 16) | ((bArr4[i5 + 18] & 255) << 8) | (bArr4[i5 + 19] & 255);
+                    if (i4 != 0) {
+                        sb.append(" ");
                     }
+                    sb.append(py3.c[i6 % 333]);
                 }
-                return;
+                this.r = sb.toString();
+            }
+            this.b.setText(spannableStringBuilder.toString());
+            spannableStringBuilder.clear();
+            String str = Y1.first_name;
+            spannableStringBuilder.append((CharSequence) hm.S2(nd6.a0("EncryptionKeyDescription", null, 2131751064, str, str)));
+            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
+            if (indexOf != -1) {
+                spannableStringBuilder.setSpan(new kbc(nd6.M0(2131751063, null), null), indexOf, indexOf + 12, 33);
+            }
+            this.a.setText(spannableStringBuilder);
+        }
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.n = null;
+        }
+        this.c.setAlpha(0.0f);
+        this.b.setAlpha(1.0f);
+        this.c.setScaleX(0.0f);
+        this.c.setScaleY(0.0f);
+        this.b.setScaleX(1.0f);
+        this.b.setScaleY(1.0f);
+        this.c.setTag(Integer.valueOf(brb.Ef));
+        return this.fragmentView;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == op7.l4 && (textView = this.c) != null) {
+            textView.invalidate();
+        }
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        this.fragmentView.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 5));
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.h = getArguments().getInt("chat_id");
+        op7.e().b(this, op7.l4);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        op7.e().n(this, op7.l4);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        this.fragmentView.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 5));
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        String str;
+        if (z && !z2 && (str = this.r) != null) {
+            TextView textView = this.c;
+            textView.setText(uw3.m(str, textView.getPaint().getFontMetricsInt(), false, null, 0));
         }
     }
 }

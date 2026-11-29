@@ -1,238 +1,206 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.view.View;
-import androidx.car.app.hardware.common.CarResultStub;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-public final class bh implements fd, da9, s69, Continuation, lu2, NativeLifecycleLock.NativePointerCallable, b7c {
+import android.util.Log;
+import android.view.WindowManager;
+import android.window.OnBackInvokedDispatcher;
+import com.google.android.gms.tasks.OnSuccessListener;
+import java.io.IOException;
+import java.util.Calendar;
+import java.util.ConcurrentModificationException;
+public final class bh implements js7, fe, ls7, af3, fw4, OnSuccessListener {
     public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
 
-    public bh(String str, e eVar, boolean z) {
-        this.a = (byte) 10;
-        this.b = z;
-        this.d = str;
-        this.c = eVar;
+    public bh(tk tkVar) {
+        this.a = (byte) 19;
+    }
+
+    public static OnBackInvokedDispatcher a(Object obj) {
+        return (OnBackInvokedDispatcher) obj;
+    }
+
+    public static void b() {
+        throw new ConcurrentModificationException();
+    }
+
+    public static void d(WindowManager.LayoutParams layoutParams, int i) {
+        layoutParams.layoutInDisplayCutoutMode = i;
+    }
+
+    public static void f(Object obj, String str) {
+        throw new IOException(str + obj);
     }
 
     @Override
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override
-    public final Object a() {
-        return CarResultStub.a((CarResultStub) this.c, this.b, (h31) this.d);
-    }
-
-    @Override
-    public final void b(TLRPC.User user) {
-        boolean z;
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        int[] iArr = (int[]) this.d;
-        String str = LaunchActivity.C1;
-        TLRPC.UserFull Y1 = uc7.s1(launchActivity.P).Y1(user.id);
-        if (Y1 != null && Y1.video_calls_available) {
-            z = true;
-        } else {
-            z = false;
-        }
-        xkc.m(user, this.b, z, launchActivity, Y1, k5.a(iArr[0]));
-    }
-
-    @Override
-    public final Object call(long j) {
-        return RtpSender.b((RtpSender) this.c, (MediaStreamTrack) this.d, this.b, j);
-    }
-
-    @Override
-    public final void d(float r21, float r22, int r23, android.view.View r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bh.d(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final void h(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        wua wuaVar = (wua) this.c;
-        TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-        gettmppassword.password = tL_inputCheckPasswordSRP;
-        gettmppassword.period = 600;
-        ConnectionsManager.getInstance(wuaVar.a).sendRequest(gettmppassword, new qsa(wuaVar, (TwoStepVerificationActivity) this.d, this.b, (byte) 0));
-    }
-
-    @Override
-    public final Object then(Task task) {
-        Context context = (Context) this.c;
-        Intent intent = (Intent) this.d;
-        if (rve.a() && ((Integer) task.getResult()).intValue() == 402) {
-            return qx6.e(context, intent, this.b).continueWith(new ic((byte) 1), new su3((byte) 19));
-        }
-        return task;
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        boolean z;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        String str;
+    public final String c(int i) {
+        int i2;
         switch (this.a) {
             case 0:
-                e eVar = (e) this.c;
-                TLRPC.User user = (TLRPC.User) this.d;
-                boolean z2 = this.b;
-                TLRPC.UserFull Y1 = eVar.getMessagesController().Y1(user.id);
-                if (Y1 != null && Y1.video_calls_available) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                xkc.m(user, z2, z, eVar.getParentActivity(), Y1, eVar.getAccountInstance());
-                return;
+                return nd6.M0(2131747603, null);
             case 1:
-                u41 u41Var = (u41) this.c;
-                boolean z3 = this.b;
-                b8c b8cVar = (b8c) this.d;
-                if (!z3) {
-                    arrayList = u41Var.k;
-                } else {
-                    arrayList = u41Var.j;
+                if (i == 0) {
+                    return nd6.M0(2131748253, null);
                 }
-                arrayList.remove(Long.valueOf(b8cVar.y));
-                u41Var.e.run();
-                return;
+                Calendar calendar = Calendar.getInstance();
+                int i3 = calendar.get(1);
+                calendar.add(6, i);
+                long timeInMillis = calendar.getTimeInMillis();
+                if (calendar.get(1) == i3) {
+                    return nd6.D0().z0().format(timeInMillis) + ", " + nd6.D0().v0().format(timeInMillis);
+                }
+                return nd6.D0().x0().format(timeInMillis);
             case 2:
-                i91 i91Var = (i91) this.c;
-                boolean z4 = this.b;
-                boolean[] zArr = (boolean[]) this.d;
-                if (z4) {
-                    i91Var.getClass();
-                    boolean z5 = zArr[0];
-                    TLRPC.TL_messages_deletePhoneCallHistory tL_messages_deletePhoneCallHistory = new TLRPC.TL_messages_deletePhoneCallHistory();
-                    tL_messages_deletePhoneCallHistory.revoke = z5;
-                    i91Var.getConnectionsManager().sendRequest(tL_messages_deletePhoneCallHistory, new q81((byte) 0, i91Var, z5));
-                    i91Var.x.clear();
-                    i91Var.y = false;
-                    i91Var.F = true;
-                    i91Var.w.setVisibility(8);
-                    i91Var.c.g3.O(true);
-                } else {
-                    i91Var.getMessagesController().X(new ArrayList(i91Var.H), null, null, 0L, 0, zArr[0], 0);
-                }
-                i91Var.d0(false);
-                return;
+                return String.format("%02d", Integer.valueOf(i));
             case 3:
-            case 5:
-            case 7:
-            case 9:
-            default:
-                b18 b18Var = (b18) this.c;
-                boolean z6 = this.b;
-                b18Var.B1();
-                b18Var.c1((TLRPC.TL_secureRequiredType) this.d, null, null, true, new sz7(b18Var, (byte) 4), new vz7(b18Var, (byte) 6), z6);
-                return;
+                return String.format("%02d", Integer.valueOf(i));
             case 4:
-                ((me1) this.c).a.n0((TLRPC.TL_username) this.d, this.b, true);
-                return;
+                if (i == 0) {
+                    return nd6.M0(2131748253, null);
+                }
+                Calendar calendar2 = Calendar.getInstance();
+                int i4 = calendar2.get(1);
+                calendar2.add(6, i);
+                long timeInMillis2 = calendar2.getTimeInMillis();
+                if (calendar2.get(1) == i4) {
+                    if (i < 7) {
+                        return nd6.D0().z0().format(timeInMillis2) + ", " + nd6.D0().v0().format(timeInMillis2);
+                    }
+                    return nd6.D0().v0().format(timeInMillis2);
+                }
+                return nd6.D0().x0().format(timeInMillis2);
+            case 5:
+                return String.format("%02d", Integer.valueOf(i));
             case 6:
-                boolean z7 = this.b;
-                u92 u92Var = ((s92) this.c).a;
-                u92Var.A1((TLRPC.TL_username) this.d, z7, true);
-                u92Var.i3.a0();
-                return;
+                return String.format("%02d", Integer.valueOf(i));
+            case 7:
+            default:
+                return String.format("%02d", Integer.valueOf(i));
             case 8:
-                nf4 nf4Var = (nf4) this.c;
-                ef4 ef4Var = (ef4) this.d;
-                boolean z8 = this.b;
-                short s = ef4Var.j;
-                if (s > 0) {
-                    nf4Var.E &= ~s;
+                if (i == 0) {
+                    return nd6.M0(2131745057, null);
+                }
+                if (i >= 1 && i < 16) {
+                    return nd6.c0(i);
+                }
+                if (i == 16) {
+                    return nd6.c0(30);
+                }
+                if (i == 17) {
+                    return nd6.c0(60);
+                }
+                if (i == 18) {
+                    return nd6.c0(3600);
+                }
+                if (i == 19) {
+                    return nd6.c0(86400);
+                }
+                if (i == 20) {
+                    return nd6.c0(604800);
+                }
+                return "";
+            case 9:
+                boolean z = nd6.c0;
+                int i5 = 12;
+                if (z) {
+                    i2 = 24;
                 } else {
-                    if (z8) {
-                        arrayList2 = nf4Var.G;
-                    } else {
-                        arrayList2 = nf4Var.H;
-                    }
-                    arrayList2.remove(Long.valueOf(ef4Var.h));
+                    i2 = 12;
                 }
-                nf4Var.l0();
-                nf4Var.C0();
-                nf4Var.k0(true);
-                if (z8) {
-                    nf4Var.s0(1, false);
-                    return;
+                int i6 = i % i2;
+                if (i % 12 != 0 || z) {
+                    i5 = i6;
                 }
-                return;
+                String format = String.format("%02d", Integer.valueOf(i5));
+                if (i >= 24) {
+                    return nd6.a0(null, null, 2131752696, format);
+                }
+                return format;
             case 10:
-                boolean z9 = this.b;
-                String str2 = (String) this.d;
-                e eVar2 = (e) this.c;
-                try {
-                    PackageInfo packageInfo = a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0);
-                    Locale locale = Locale.US;
-                    String str3 = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
-                    Intent intent = new Intent("android.intent.action.SENDTO");
-                    intent.setData(Uri.parse("mailto:"));
-                    if (z9) {
-                        str = "recover@telegram.org";
-                    } else {
-                        str = "login@stel.com";
-                    }
-                    intent.putExtra("android.intent.extra.EMAIL", new String[]{str});
-                    if (z9) {
-                        intent.putExtra("android.intent.extra.SUBJECT", "Banned phone number: " + str2);
-                        intent.putExtra("android.intent.extra.TEXT", "I'm trying to use my mobile phone number: " + str2 + "\nBut Telegram says it's banned. Please help.\n\nApp version: " + str3 + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault());
-                    } else {
-                        intent.putExtra("android.intent.extra.SUBJECT", "Invalid phone number: " + str2);
-                        intent.putExtra("android.intent.extra.TEXT", "I'm trying to use my mobile phone number: " + str2 + "\nBut Telegram says it's invalid. Please help.\n\nApp version: " + str3 + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault());
-                    }
-                    eVar2.getParentActivity().startActivity(Intent.createChooser(intent, "Send email..."));
-                    return;
-                } catch (Exception unused) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.S = ob6.M0(2131745798, null);
-                    alertDialog$Builder.a.U = ob6.M0(2131747930, "NoMailInstalled");
-                    alertDialog$Builder.j(ob6.M0(2131747558, "OK"), null);
-                    eVar2.showDialog(alertDialog$Builder.a);
-                    return;
+                return String.format("%02d", Integer.valueOf(i));
+            case 11:
+                return String.valueOf(i);
+            case 12:
+                switch (i) {
+                    case 0:
+                        return nd6.M0(2131748808, null);
+                    case 1:
+                        return nd6.M0(2131750762, null);
+                    case 2:
+                        return nd6.M0(2131748405, null);
+                    case 3:
+                        return nd6.M0(2131754134, null);
+                    case 4:
+                        return nd6.M0(2131748384, null);
+                    case 5:
+                        return nd6.M0(2131748786, null);
+                    case 6:
+                        return nd6.M0(2131748788, null);
+                    case 7:
+                        return nd6.M0(2131753856, null);
+                    case 8:
+                        return nd6.M0(2131745261, null);
+                    case 9:
+                        return nd6.M0(2131747525, null);
+                    case 10:
+                        return nd6.M0(2131747530, null);
+                    default:
+                        return nd6.M0(2131751538, null);
                 }
+            case 13:
+                return String.format("%02d", Integer.valueOf(i));
+            case 14:
+                return String.valueOf(i);
+            case 15:
+                return String.format("%02d", Integer.valueOf(i));
         }
     }
 
-    public bh(Object obj, boolean z, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
-        this.d = obj2;
-    }
-
-    public bh(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+    @Override
+    public final void g(kz8 kz8Var) {
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
+        }
+        kz8Var.get().getClass();
+        throw new ClassCastException();
     }
 
     @Override
-    public final void u(View view, float f, float f2) {
+    public final Object j(Object obj) {
+        Integer num = (Integer) obj;
+        switch (this.a) {
+            case 22:
+                return "%s";
+            default:
+                return "%" + (num.intValue() + 1) + "$s";
+        }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        Void r1 = (Void) obj;
+        boolean z = f21.a;
+        fd4.b("sms listener registered");
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        switch (this.a) {
+            case 7:
+                ieVar.dismiss();
+                return;
+            case 17:
+                ieVar.dismiss();
+                return;
+            default:
+                ieVar.dismiss();
+                return;
+        }
+    }
+
+    public bh(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void e(ns7 ns7Var, int i) {
     }
 }

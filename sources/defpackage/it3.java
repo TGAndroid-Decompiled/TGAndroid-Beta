@@ -1,25 +1,32 @@
 package defpackage;
+public final class it3 implements Runnable {
+    public final byte a;
+    public final jt3 b;
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class it3 extends n79 {
-    public final ht3[] a = new ht3[4];
-    public final ArrayList b = new ArrayList();
-
-    @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        ht3 ht3Var = new ht3(recyclerView, i, new gt3(this, (byte) 0));
-        this.a[i] = ht3Var;
-        return ht3Var;
+    public it3(jt3 jt3Var, byte b) {
+        this.a = b;
+        this.b = jt3Var;
     }
 
-    public final float b(int i) {
-        ht3 ht3Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && ht3Var != null && !ht3Var.isFinished()) {
-            return ht3Var.getDistance();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        jt3 jt3Var = this.b;
+        switch (b) {
+            case 0:
+                if (jt3Var.L > 0) {
+                    jt3Var.dualToggleShape();
+                    try {
+                        jt3Var.performHapticFeedback(0, 1);
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            default:
+                jt3Var.focusToPoint((int) jt3Var.J, (int) jt3Var.K);
+                return;
         }
-        return 0.0f;
     }
 }

@@ -1,102 +1,99 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.util.Pair;
-public final class lm0 extends ReplacementSpan {
-    public final Drawable a;
-    public final Drawable b;
-    public boolean c;
-    public boolean d;
-    public final hn e;
-    public final TextPaint f;
-    public final int h;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.Iterator;
+public class lm0 {
+    public final f15 a;
+    public final f15 b;
+    public final f15 c;
+    public int d;
+    public int e;
+    public jb9 f;
+    public jb9 g;
+    public amc h;
+    public ViewGroup i;
+    public o05 j;
+    public boolean k;
 
-    public lm0(wb2 wb2Var, TextPaint textPaint, int i) {
-        this.f = textPaint;
-        hn hnVar = new hn(false, false, true);
-        this.e = hnVar;
-        hnVar.n(0.3f, 250L, k43.h);
-        hnVar.setCallback(wb2Var);
-        hnVar.w(hl.L(11.5f));
-        hnVar.x(hl.o());
-        hnVar.t("", true, true);
-        hnVar.b = 17;
-        Drawable mutate = wb2Var.getContext().getDrawable(2131231934).mutate();
-        this.a = mutate;
-        Drawable mutate2 = wb2Var.getContext().getDrawable(2131231935).mutate();
-        this.b = mutate2;
-        mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-        this.h = i;
-        hnVar.t(i > 1 ? String.valueOf(i) : "", false, true);
+    public lm0(f15 f15Var, f15 f15Var2, f15 f15Var3) {
+        this.a = f15Var;
+        this.b = f15Var2;
+        this.c = f15Var3;
     }
 
-    public static Pair a(wb2 wb2Var, TextPaint textPaint, int i) {
-        SpannableString spannableString = new SpannableString("d");
-        lm0 lm0Var = new lm0(wb2Var, textPaint, i);
-        spannableString.setSpan(lm0Var, 0, 1, 33);
-        return new Pair(spannableString, lm0Var);
+    public final jm0 a(View view) {
+        return c(view, null, false);
     }
 
-    public final int b() {
-        int i;
-        if (this.d) {
-            i = 8;
+    public final jm0 b(View view, bm0 bm0Var) {
+        return c(view, bm0Var, false);
+    }
+
+    public jm0 c(View view, bm0 bm0Var, boolean z) {
+        jm0 jm0Var;
+        f15 f15Var = this.c;
+        f15 f15Var2 = this.a;
+        f15 f15Var3 = this.b;
+        if (f15Var2 == f15Var3 && f15Var3 == f15Var) {
+            if (f15Var2 instanceof km0) {
+                jm0Var = ((km0) f15Var2).b();
+            } else {
+                jm0Var = new jm0(f15Var2, f15Var2, f15Var2);
+            }
         } else {
-            i = 0;
+            jm0 jm0Var2 = new jm0(f15Var2, f15Var3, f15Var);
+            if (f15Var2 instanceof km0) {
+                ((km0) f15Var2).c(jm0Var2);
+            }
+            if (f15Var3 != f15Var2 && (f15Var3 instanceof km0)) {
+                ((km0) f15Var3).c(jm0Var2);
+            }
+            if (f15Var != f15Var2 && f15Var != f15Var3 && (f15Var instanceof km0)) {
+                ((km0) f15Var).c(jm0Var2);
+            }
+            jm0Var = jm0Var2;
         }
-        return (int) (this.e.e() + hl.L(i + 16));
+        if (this.k && !jm0Var.Y) {
+            jm0Var.Y = true;
+            jm0Var.b0 = true;
+        }
+        jm0Var.q(bm0Var);
+        int i = this.d;
+        int i2 = this.e;
+        jm0Var.L = i;
+        jm0Var.M = i2;
+        jb9 jb9Var = this.g;
+        if (jb9Var != null && view != null) {
+            jb9Var.add(view);
+        }
+        o05 o05Var = this.j;
+        if (o05Var != null && view != null) {
+            o05Var.c.add(new n05(view, jm0Var));
+        }
+        if (this.h != null && this.i != null && view != null) {
+            this.h.d(view, this.i, new o(jm0Var, new WeakReference(view), (byte) 17), z);
+        }
+        jb9 jb9Var2 = this.f;
+        if (jb9Var2 != null) {
+            jb9Var2.add(jm0Var);
+        }
+        return jm0Var;
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        TextPaint textPaint = this.f;
-        int color = textPaint.getColor();
-        hn hnVar = this.e;
-        TextPaint textPaint2 = hnVar.a;
-        TextPaint textPaint3 = hnVar.a;
-        int color2 = textPaint2.getColor();
-        Drawable drawable = this.b;
-        Drawable drawable2 = this.a;
-        if (color != color2) {
-            hnVar.u(textPaint.getColor());
-            int color3 = textPaint3.getColor();
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            drawable2.setColorFilter(new PorterDuffColorFilter(color3, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(textPaint3.getColor(), mode));
+    public final void d() {
+        jb9 jb9Var = this.g;
+        if (jb9Var != null) {
+            Iterator it = jb9Var.iterator();
+            while (it.hasNext()) {
+                ((View) it.next()).invalidate();
+            }
         }
-        canvas.save();
-        if (this.d && !this.c) {
-            i6 = hl.L(8.0f);
-        } else {
-            i6 = 0;
-        }
-        canvas.translate(f + i6, -hl.L(0.2f));
-        if (this.h == 1) {
-            canvas.translate(hl.L(1.5f), 0.0f);
-            drawable2.draw(canvas);
-        } else {
-            drawable.draw(canvas);
-        }
-        canvas.translate(hl.L(16.0f), 0.0f);
-        Rect rect = hl.Q;
-        rect.set(0, 0, (int) hnVar.c(), (int) hnVar.e);
-        hnVar.setBounds(rect);
-        hnVar.draw(canvas);
-        canvas.restore();
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return b();
+    public final void e(amc amcVar, ViewGroup viewGroup) {
+        this.h = amcVar;
+        this.i = viewGroup;
     }
 }

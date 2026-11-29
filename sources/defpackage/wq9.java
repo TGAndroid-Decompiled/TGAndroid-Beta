@@ -1,12 +1,24 @@
 package defpackage;
 
-import android.view.View;
-public final class wq9 extends ll0 {
-    @Override
-    public final jl0 c(View view, bl0 bl0Var, boolean z) {
-        jl0 c = super.c(view, bl0Var, z);
-        c.P = new hz4(hl.N(1.1f), (Math.round(68.85f) << 24) | 16777215, hl.N(1.05f), (Math.round(58.65f) << 24) | 16777215, hl.N(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+import android.opengl.GLES20;
+public class wq9 extends rd0 {
+    public final int d;
+
+    public wq9(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
+        switch (b) {
+            case 1:
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+                return;
+            default:
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
+                return;
+        }
+    }
+
+    public wq9() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", br9.G);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

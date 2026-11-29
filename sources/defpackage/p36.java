@@ -1,32 +1,22 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class p36 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final s36 b;
-    public final r36 c;
+import org.telegram.tgnet.TLRPC;
+public final class p36 implements te2 {
+    public final bl3 a;
+    public final int b;
 
-    public p36(s36 s36Var, r36 r36Var, byte b) {
-        this.a = b;
-        this.b = s36Var;
-        this.c = r36Var;
+    public p36(bl3 bl3Var, int i) {
+        this.a = bl3Var;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r36 r36Var = this.c;
-        s36 s36Var = this.b;
-        switch (b) {
-            case 0:
-                r36Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s36Var.invalidate();
-                return;
-            default:
-                s36Var.getClass();
-                r36Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s36Var.invalidate();
-                return;
-        }
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        op7.f(this.b).k(op7.s, new Object[0]);
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

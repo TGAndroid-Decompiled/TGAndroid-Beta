@@ -1,23 +1,26 @@
 package defpackage;
-public final class w21 implements Runnable {
+public final class w21 implements zt3 {
     public final byte a;
-    public final c21 b;
+    public final z21 b;
+    public final uu2 c;
 
-    public w21(c21 c21Var, byte b) {
+    public w21(uu2 uu2Var, z21 z21Var, byte b) {
         this.a = b;
-        this.b = c21Var;
+        this.c = uu2Var;
+        this.b = z21Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(qsa qsaVar, float f, float f2) {
         byte b = this.a;
-        c21 c21Var = this.b;
+        z21 z21Var = this.b;
+        uu2 uu2Var = this.c;
         switch (b) {
             case 0:
-                c21Var.performHapticFeedback(3, 2);
+                ((gx) uu2Var).accept(Float.valueOf(z21Var.getTranslationY()));
                 return;
             default:
-                c21Var.performHapticFeedback(3, 2);
+                ((z52) uu2Var).accept(Float.valueOf(z21Var.getTranslationY()));
                 return;
         }
     }

@@ -1,25 +1,15 @@
 package defpackage;
 
-import android.view.Surface;
-public final class tq9 implements qr9 {
-    public final er9 a;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+public final class tq9 {
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
 
-    public tq9(er9 er9Var) {
-        this.a = er9Var;
-    }
-
-    @Override
-    public final void a(int i, int i2) {
-        hl.c3(new jt(this, i / i2, (byte) 4));
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.a.r0;
+    public tq9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

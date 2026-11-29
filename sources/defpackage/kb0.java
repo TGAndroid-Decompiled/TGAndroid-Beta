@@ -1,89 +1,61 @@
 package defpackage;
+public final class kb0 extends sp9 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final long f;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-public final class kb0 extends d79 {
-    public final ArrayList f3;
-    public final int g3;
-    public int h3;
-    public final kr i3;
-    public jb0 j3;
-    public final ob0 k3;
-
-    public kb0(ob0 ob0Var, Activity activity) {
-        super(activity, null);
-        this.k3 = ob0Var;
-        this.f3 = new ArrayList();
-        this.g3 = 200;
-        this.h3 = -1;
-        x46 x46Var = new x46();
-        x46Var.i1(0);
-        setLayoutManager(x46Var);
-        for (int i = 0; i < 7; i++) {
-            ?? obj = new Object();
-            int i2 = this.g3;
-            this.g3 = i2 + 1;
-            obj.a = i2;
-            int[] iArr = ob0.d0[i];
-            obj.c = iArr[0];
-            obj.d = iArr[1];
-            obj.e = iArr[2];
-            obj.f = iArr[3];
-            this.f3.add(obj);
-        }
-        for (int i3 = 0; i3 < 30; i3++) {
-            ?? obj2 = new Object();
-            int i4 = this.g3;
-            this.g3 = i4 + 1;
-            obj2.a = i4;
-            int[] iArr2 = ob0.e0[i3];
-            obj2.c = iArr2[0];
-            obj2.d = iArr2[1];
-            obj2.e = 0;
-            obj2.f = 0;
-            obj2.b = true;
-            this.f3.add(obj2);
-        }
-        setPadding(hl.L(4.0f), 0, hl.L(4.0f), 0);
-        setClipToPadding(false);
-        this.g1 = true;
-        setOnItemClickListener(new u(this, (byte) 6));
-        kr krVar = new kr(this, (byte) 1);
-        this.i3 = krVar;
-        setAdapter(krVar);
-        setOverScrollMode(1);
-    }
-
-    public final void A1(jb0 jb0Var) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.f3;
-            if (i < arrayList.size()) {
-                if (((jb0) arrayList.get(i)).equals(jb0Var)) {
-                    this.h3 = ((jb0) arrayList.get(i)).a;
-                    break;
+    public kb0(String str, String str2, String str3, String str4, long j) {
+        if (str != null) {
+            this.b = str;
+            if (str2 != null) {
+                this.c = str2;
+                this.d = str3;
+                if (str4 != null) {
+                    this.e = str4;
+                    this.f = j;
+                    return;
                 }
-                i++;
-            } else {
-                this.j3 = jb0Var;
-                this.h3 = 1;
-                break;
+                w3d.j("Null variantId");
+                throw null;
             }
+            w3d.j("Null parameterKey");
+            throw null;
         }
-        this.i3.f();
+        w3d.j("Null rolloutId");
+        throw null;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i) / this.i3.b();
-        ob0 ob0Var = this.k3;
-        ob0Var.Q = size;
-        if (size < hl.L(39.0f)) {
-            ob0Var.Q = hl.L(39.0f);
-        } else if (ob0Var.Q > hl.L(150.0f)) {
-            ob0Var.Q = hl.L(48.0f);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof sp9) {
+                kb0 kb0Var = (kb0) ((sp9) obj);
+                if (this.b.equals(kb0Var.b) && this.c.equals(kb0Var.c) && this.d.equals(kb0Var.d) && this.e.equals(kb0Var.e) && this.f == kb0Var.f) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        super.onMeasure(i, i2);
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.f;
+        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        sb.append(this.b);
+        sb.append(", parameterKey=");
+        sb.append(this.c);
+        sb.append(", parameterValue=");
+        sb.append(this.d);
+        sb.append(", variantId=");
+        sb.append(this.e);
+        sb.append(", templateVersion=");
+        return ow6.p(sb, this.f, "}");
     }
 }

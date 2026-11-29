@@ -1,3 +1,6 @@
 package defpackage;
-public final class ua3 extends Exception {
+public interface ua3 {
+    void a();
+
+    void b();
 }

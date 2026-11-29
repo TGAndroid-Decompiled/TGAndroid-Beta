@@ -3,8 +3,8 @@ package defpackage;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
-public abstract class b2 extends zg0 implements qy0 {
-    public zg0 d;
+public abstract class b2 extends zh0 implements qz0 {
+    public zh0 d;
     public final String e;
 
     public b2(String str) {
@@ -42,7 +42,7 @@ public abstract class b2 extends zg0 implements qy0 {
     }
 
     @Override
-    public final qv2 getParent() {
+    public final ww2 getParent() {
         return this.d;
     }
 
@@ -64,7 +64,7 @@ public abstract class b2 extends zg0 implements qy0 {
     }
 
     @Override
-    public final void setParent(qv2 qv2Var) {
-        this.d = (zg0) qv2Var;
+    public final void setParent(ww2 ww2Var) {
+        this.d = (zh0) ww2Var;
     }
 }

@@ -1,67 +1,105 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
-public final class sob {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public vnb f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public vob n;
-    public wob o;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class sob extends l54 {
+    public final Paint n;
+    private Path r;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        if (weakReference != null && weakReference.get() == null) {
-            return true;
-        }
-        return false;
+    public sob(tob tobVar, Context context) {
+        super(tobVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        vnb vnbVar = this.f;
-        if (vnbVar == null) {
-            WeakReference weakReference = this.e;
-            if (weakReference != null) {
-                vnbVar = (vnb) weakReference.get();
-            } else {
-                vnbVar = null;
-            }
+    @Override
+    public final int a(float f, float f2) {
+        float L = hm.L(19.5f);
+        float L2 = hm.L(1.0f) + L;
+        float f3 = L2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float z = bq1.z(getMeasuredHeight(), f3, 2.0f, L2);
+        if (f > L2 - L && f2 > z - L && f < L2 + L && f2 < z + L) {
+            return 1;
         }
-        return yob.P(i, i2, b, f, vnbVar);
+        float f4 = L2 + measuredWidth;
+        if (f > f4 - L && f2 > z - L && f < f4 + L && f2 < z + L) {
+            return 2;
+        }
+        return 0;
     }
 
-    public final void c(int i, int i2, int i3, float f, vnb vnbVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (vnbVar == null) {
-            this.e = null;
-            this.f = null;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
             return;
         }
-        Class<?> cls = vnbVar.getClass();
-        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = new WeakReference(vnbVar);
-            this.f = null;
-            return;
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
         }
-        this.e = null;
-        this.f = vnbVar;
+        float N = hm.N(5.66f);
+        float L = hm.L(2.0f) + N + hm.L(15.0f);
+        float f = L * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = hm.P;
+        float f2 = L + measuredWidth;
+        float f3 = L + measuredHeight;
+        rectF.set(L, L, f2, f3);
+        float L2 = hm.L(12.0f);
+        float min = Math.min(L2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(L2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = L + f5;
+        float f7 = 2.0f * min2;
+        float f8 = L + f7;
+        rectF.set(L, L, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, L, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(L, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = L + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(L, f11, N, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(L, f11, (N - hm.L(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, N, paint2);
+        canvas2.drawCircle(f2, f11, (N - hm.L(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = L + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(L, f12, L, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (hm.L(1.0f) + N) - 1.0f, paint4);
+        canvas.drawCircle(L, f11, (N + hm.L(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

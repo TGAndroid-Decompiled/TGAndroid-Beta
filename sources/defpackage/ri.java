@@ -1,68 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
-public final class ri extends LinearLayout {
-    public final byte a;
-    public boolean b;
-    public final hq7 c;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+public final class ri extends df0 {
+    final Path H;
 
-    public ri(Context context, hq7 hq7Var, byte b) {
+    public ri(Context context) {
         super(context);
-        this.a = b;
-        this.c = hq7Var;
-        this.b = false;
+        this.H = new Path();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        int i3 = 5;
-        hq7 hq7Var = this.c;
-        switch (b) {
-            case 0:
-                qi qiVar = (qi) hq7Var;
-                this.b = true;
-                Point point = hl.q;
-                if (point.x > point.y) {
-                    i3 = 3;
-                }
-                qiVar.setItemCount(i3);
-                qiVar.getLayoutParams().height = hl.L(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                return;
-            default:
-                wi wiVar = (wi) hq7Var;
-                this.b = true;
-                Point point2 = hl.q;
-                if (point2.x > point2.y) {
-                    i3 = 3;
-                }
-                wiVar.setItemCount(i3);
-                wiVar.getLayoutParams().height = hl.L(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-        }
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.H.rewind();
+        this.H.addCircle(hm.L(54.0f), hm.L(53.0f), hm.L(14.0f), Path.Direction.CW);
+        canvas.clipPath(this.H, Region.Op.DIFFERENCE);
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

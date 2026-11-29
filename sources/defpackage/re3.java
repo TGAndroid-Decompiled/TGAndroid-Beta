@@ -1,3 +1,4 @@
 package defpackage;
-public final class re3 extends zp2 {
+public interface re3 {
+    bc9 f(int i, u4c u4cVar, int[] iArr);
 }

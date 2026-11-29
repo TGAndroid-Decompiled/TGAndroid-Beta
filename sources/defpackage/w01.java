@@ -1,51 +1,16 @@
 package defpackage;
-public abstract class w01 {
-    private int flags;
+public final class w01 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
-    }
-
-    public void clear() {
-        this.flags = 0;
-    }
-
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
-    }
-
-    public final boolean getFlag(int i) {
-        if ((this.flags & i) == i) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean hasSupplementalData() {
-        return getFlag(268435456);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(134217728);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(536870912);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    public w01(String str, int i, int i2, byte[] bArr, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = bArr;
+        this.e = i3;
     }
 }

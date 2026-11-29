@@ -1,24 +1,4 @@
 package defpackage;
-
-import java.io.File;
 public abstract class qsd {
-    public static boolean a(File file) {
-        if (file.isDirectory()) {
-            File[] listFiles = file.listFiles();
-            if (listFiles == null) {
-                return false;
-            }
-            boolean z = true;
-            for (File file2 : listFiles) {
-                if (a(file2) && z) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            return z;
-        }
-        file.delete();
-        return true;
-    }
+    public static final da4[] a = {new da4("name_ulr_private", 1), new da4("name_sleep_segment_request", 1), new da4("get_last_activity_feature_id", 1), new da4("support_context_feature_id", 1), new da4("get_current_location", 2), new da4("get_last_location_with_request", 1), new da4("set_mock_mode_with_callback", 1), new da4("set_mock_location_with_callback", 1), new da4("inject_location_with_callback", 1), new da4("location_updates_with_callback", 1), new da4("use_safe_parcelable_in_intents", 1)};
 }

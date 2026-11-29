@@ -1,14 +1,25 @@
 package defpackage;
-public final class gz4 {
-    public static final gz4 b = new gz4(Float.POSITIVE_INFINITY);
-    public final float a;
 
-    public gz4(float f) {
-        if (!Float.isNaN(f) && f >= 0.0f) {
-            this.a = f;
-        } else {
-            lq5.j("epsY must be >= 0");
-            throw null;
-        }
+import android.view.ViewTreeObserver;
+public final class gz4 extends hg9 {
+    public final ViewTreeObserver d0;
+    public final yy4 e0;
+
+    public gz4(long j, String str, long j2, wqb wqbVar, ViewTreeObserver viewTreeObserver, yy4 yy4Var) {
+        super(j, str, j2, wqbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = yy4Var;
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

@@ -1,34 +1,25 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class yo2 implements DialogInterface.OnCancelListener {
+public final class yo2 implements Runnable {
     public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
+    public final dp2 b;
 
-    public yo2(int i, int i2, Object obj, byte b) {
+    public yo2(dp2 dp2Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+        this.b = dp2Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
+        dp2 dp2Var = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((id[]) obj)[0] = null;
+                dp2Var.b0();
                 return;
             default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((icc) obj).a(null, "CANCELLED");
+                op7 notificationCenter = dp2Var.getNotificationCenter();
+                int i = ye7.t5;
+                notificationCenter.k(2, 8192);
                 return;
         }
     }

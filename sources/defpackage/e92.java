@@ -2,54 +2,72 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class e92 extends skb {
-    public final byte a0 = 0;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.ActionBar.e;
+public final class e92 extends df0 {
+    public final d92 H;
+    public final e I;
+    public final boolean J;
+    public final wqb K;
+    public final i92 L;
 
-    public e92(wr8 wr8Var, Context context, vnb vnbVar) {
-        super(18, vnbVar, context, false, false);
-    }
-
-    @Override
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.Z6;
-                return i;
-            default:
-                return i;
-        }
+    public e92(i92 i92Var, Context context, e eVar, boolean z, wqb wqbVar) {
+        super(context);
+        this.L = i92Var;
+        this.I = eVar;
+        this.J = z;
+        this.K = wqbVar;
+        this.H = new d92(this);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        switch (this.a0) {
-            case 0:
-                if (ob6.a0) {
-                    L = 0.0f;
+        long j;
+        i92 i92Var = this.L;
+        if (i92Var.b && this.e == null) {
+            d92 d92Var = this.H;
+            d92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            d92Var.a = true;
+            d92Var.v = true;
+            d92Var.J = this.K;
+            Integer num = i92Var.c;
+            if (num != null) {
+                d92Var.z = num.intValue();
+            }
+            zv1 zv1Var = i92Var.H;
+            if (zv1Var != null) {
+                j = zv1Var.a();
+            } else {
+                e eVar = this.I;
+                if (eVar instanceof u2c) {
+                    j = -((u2c) eVar).a;
                 } else {
-                    L = hl.L(20.0f);
+                    j = 0;
                 }
-                float f = L;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ob6.a0) {
-                    i = hl.L(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aob.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+            }
+            q9b.h(j, canvas, this.a, d92Var);
+            return;
         }
+        super.onDraw(canvas);
     }
 
-    public e92(Context context) {
-        super(context);
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.J && getImageReceiver().E()) {
+            accessibilityNodeInfo.setText(nd6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, nd6.M0(2131747512, null)));
+            return;
+        }
+        accessibilityNodeInfo.setVisibleToUser(false);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.L.b && this.H.a(this, motionEvent)) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

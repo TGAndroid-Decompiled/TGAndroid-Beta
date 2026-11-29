@@ -1,20 +1,17 @@
 package defpackage;
+public final class kge implements et7 {
+    public static final kge a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kge extends c4 {
-    public static final Parcelable.Creator<kge> CREATOR = new g3e((byte) 18);
-    public final int a;
-
-    public kge(int i) {
-        this.a = i;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

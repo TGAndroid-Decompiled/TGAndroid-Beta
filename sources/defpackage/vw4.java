@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class vw4 extends a8c {
-    public static final int b = 0;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class vw4 implements g3b {
+    public final TaskCompletionSource a;
 
-    static {
-        a8c.h(new a8c());
+    public vw4(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 
     @Override
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        e3a e3aVar = (e3a) view;
-        TLRPC.Chat chat = (TLRPC.Chat) b8cVar.H;
-        e3aVar.h(chat.participants_count, chat);
-        e3aVar.setDivider(z);
+    public final boolean a(Exception exc) {
+        return false;
     }
 
     @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        e3a e3aVar = new e3a(context, false, false, vnbVar, false);
-        e3aVar.setCellBackgroundVisible(false);
-        return e3aVar;
+    public final boolean b(ib0 ib0Var) {
+        int i = ib0Var.b;
+        if (i == 3 || i == 4 || i == 5) {
+            this.a.trySetResult(ib0Var.a);
+            return true;
+        }
+        return false;
     }
 }

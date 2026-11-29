@@ -1,147 +1,102 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
 import org.telegram.ui.o;
-public final class kw implements uu0 {
-    public final m a;
+public final class kw extends View implements tqb {
+    public final byte a = 0;
+    public Object b;
+    public Drawable c;
 
-    public kw(m mVar) {
-        this.a = mVar;
+    public kw(Activity activity, rk5 rk5Var) {
+        super(activity);
+        this.b = rk5Var;
+        go2 go2Var = new go2(new ColorDrawable(brb.w0(null, brb.Hl, false)), brb.V0(activity, 2131231234, -16777216));
+        this.c = go2Var;
+        go2Var.x = true;
+        setBackgroundDrawable(go2Var);
+        setImportantForAccessibility(2);
     }
 
     @Override
-    public final wr0 A() {
-        return null;
-    }
-
-    @Override
-    public final void b() {
-        tw twVar = this.a.M.L;
-        if (twVar != null) {
-            twVar.a(true);
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                hashSet.add(Integer.valueOf(brb.Hl));
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final String g(boolean z, boolean z2) {
-        return "UNSUPPORTED";
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j() {
-        m mVar = this.a;
-        o oVar = mVar.M;
-        tw twVar = oVar.L;
-        if (twVar != null) {
-            if (!twVar.h) {
-                twVar.h = true;
-                twVar.release();
-                twVar.L.p();
-            }
-        } else if (oVar.v0[0] == mVar) {
-            oVar.D();
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, (Paint) this.b);
+                nn8.d().f(-hm.L(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - hm.L(2.0f), nn8.d().e());
+                float L = hm.L(18.0f) / 2.0f;
+                Drawable drawable = this.c;
+                drawable.setBounds((int) (measuredWidth - L), (int) (measuredHeight - L), (int) (measuredWidth + L), (int) (measuredHeight + L));
+                drawable.draw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void o(int i, boolean z) {
-        this.a.g(i, z);
-    }
-
-    @Override
-    public final void z() {
-        m mVar = this.a;
-        o oVar = mVar.M;
-        if (oVar.v0[0] == mVar) {
-            oVar.D();
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(12.0f));
+                int i3 = brb.Hl;
+                ((o) ((rk5) this.b)).getClass();
+                brb.z1((go2) this.c, brb.u0(i3), false);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
     @Override
-    public final void a() {
+    public final void updateColors() {
+        switch (this.a) {
+            case 0:
+                try {
+                    go2 go2Var = (go2) this.c;
+                    if (go2Var != null && ((rk5) this.b) != null) {
+                        brb.z1(go2Var, brb.w0(null, brb.Hl, false), false);
+                        invalidate();
+                        return;
+                    }
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            default:
+                ((Paint) this.b).setColor(brb.w0(null, brb.h5, false));
+                invalidate();
+                return;
+        }
     }
 
-    @Override
-    public final void c() {
+    private final void a(HashSet hashSet) {
     }
 
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void e(String str) {
-    }
-
-    @Override
-    public final void f(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void i(boolean z) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void m(int i) {
-    }
-
-    @Override
-    public final void p(boolean z) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void t(boolean z) {
-    }
-
-    @Override
-    public final void w(boolean z) {
-    }
-
-    @Override
-    public final void x(int i) {
-    }
-
-    @Override
-    public final void y(boolean z) {
-    }
-
-    @Override
-    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
-    }
-
-    @Override
-    public final void u(int i, int i2, boolean z) {
-    }
-
-    @Override
-    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
-    }
-
-    @Override
-    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
+    public kw(Context context) {
+        super(context);
     }
 }

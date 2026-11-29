@@ -1,5 +1,5 @@
 package defpackage;
-public final class sb implements qcc {
+public final class sb implements sfc {
     public final byte a;
 
     public sb(byte b) {

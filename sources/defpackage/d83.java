@@ -1,20 +1,48 @@
 package defpackage;
-public final class d83 extends ax2 {
-    public o83 a;
-    public xj7 b;
-    public Object c;
-    public final o83 d;
-    public int e;
 
-    public d83(o83 o83Var, ax2 ax2Var) {
-        super(ax2Var);
-        this.d = o83Var;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class d83 extends b2 {
+    public final byte f;
+
+    public d83(String str, byte b) {
+        super(str);
+        this.f = b;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        switch (this.f) {
+            case 1:
+                writableByteChannel.write(d());
+                ByteBuffer allocate = ByteBuffer.allocate(8);
+                mte.f(0, allocate);
+                mte.e(0, allocate);
+                allocate.putInt(this.b.size());
+                writableByteChannel.write((ByteBuffer) allocate.rewind());
+                c(writableByteChannel);
+                return;
+            default:
+                super.getBox(writableByteChannel);
+                return;
+        }
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        switch (this.f) {
+            case 1:
+                long b = b();
+                long j = 8 + b;
+                if (b + 16 >= 4294967296L) {
+                    i = 16;
+                } else {
+                    i = 8;
+                }
+                return j + i;
+            default:
+                return super.getSize();
+        }
     }
 }

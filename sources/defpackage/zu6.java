@@ -1,33 +1,79 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class zu6 implements SeekBar.OnSeekBarChangeListener {
-    public final zz3 a = new zz3(this, (byte) 27);
-    public final bv6 b;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class zu6 {
+    public static final zu6 d = new zu6(new wn3((byte) 17, false));
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final Uri a;
+    public final String b;
+    public final Bundle c;
 
-    public zu6(bv6 bv6Var) {
-        this.b = bv6Var;
+    static {
+        String str = ifc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = bv6.G0;
-            ((jw6) seekBar.getTag()).j(i);
+    public zu6(wn3 wn3Var) {
+        this.a = (Uri) wn3Var.b;
+        this.b = (String) wn3Var.c;
+        this.c = (Bundle) wn3Var.d;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        bv6 bv6Var = this.b;
-        if (bv6Var.d0 != null) {
-            bv6Var.b0.removeCallbacks(this.a);
+        if (!(obj instanceof zu6)) {
+            return false;
         }
-        bv6Var.d0 = (jw6) seekBar.getTag();
+        zu6 zu6Var = (zu6) obj;
+        if (Objects.equals(this.a, zu6Var.a) && Objects.equals(this.b, zu6Var.b)) {
+            if (this.c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (zu6Var.c == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z == z2) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int i = 0;
+        Uri uri = this.a;
+        if (uri == null) {
+            hashCode = 0;
+        } else {
+            hashCode = uri.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str = this.b;
+        if (str == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        if (this.c != null) {
+            i = 1;
+        }
+        return i3 + i;
     }
 }

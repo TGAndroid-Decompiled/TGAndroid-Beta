@@ -1,175 +1,190 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.FiltersSetupActivity;
-public final class ih4 extends la {
-    public final Context d;
-    public final FiltersSetupActivity e;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class ih4 extends View {
+    public float E;
+    public float F;
+    public float G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public StaticLayout L;
+    public StaticLayout M;
+    public StaticLayout N;
+    public CharSequence O;
+    public dn P;
+    public StaticLayout Q;
+    public dn R;
+    public StaticLayout S;
+    public dn T;
+    public StaticLayout U;
+    public boolean V;
+    public boolean W;
+    public ValueAnimator a;
+    public boolean a0;
+    public gh4 b;
+    public float b0;
+    public int c;
+    public int c0;
+    public int d;
+    public int d0;
+    public int e;
+    public int e0;
+    public final RectF f;
+    public float f0;
+    public float g0;
+    public CharSequence h;
+    public float h0;
+    public float i0;
+    public float j0;
+    public float k0;
+    public float l0;
+    public boolean m0;
+    public boolean n;
+    public final kh4 n0;
+    public dn r;
+    public StaticLayout s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    public ih4(FiltersSetupActivity filtersSetupActivity, Context context) {
-        this.e = filtersSetupActivity;
-        this.d = context;
+    public ih4(kh4 kh4Var, Context context) {
+        super(context);
+        this.n0 = kh4Var;
+        this.f = new RectF();
+        this.J = -1;
     }
 
-    @Override
-    public final boolean D(f89 f89Var) {
-        int i = f89Var.f;
-        if (i != 3 && i != 0 && i != 5 && i != 1) {
-            return true;
+    public final void a() {
+        this.x = false;
+        this.I = false;
+        this.V = false;
+        this.H = false;
+        this.a0 = false;
+        this.a = null;
+        invalidate();
+    }
+
+    public final void b(float f, int i) {
+        if (i == 6) {
+            this.E = 0.0f;
+            return;
         }
-        return false;
+        AnimatorSet animatorSet = new AnimatorSet();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, hm.L(f));
+        ofFloat.addUpdateListener(new bh4(this, (byte) 1));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.setDuration(50L);
+        animatorSet.addListener(new hh4(this, i, f, (byte) 0));
+        animatorSet.start();
     }
 
     @Override
-    public final int b() {
-        return this.e.n.size();
+    public int getId() {
+        return this.b.a;
     }
 
     @Override
-    public final int d(int i) {
-        gh4 gh4Var;
-        ArrayList arrayList = this.e.n;
-        if (i >= 0 && i < arrayList.size() && (gh4Var = (gh4) arrayList.get(i)) != null) {
-            return gh4Var.a;
-        }
-        return 3;
-    }
-
-    @Override
-    public final void t(defpackage.f89 r19, int r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih4.t(f89, int):void");
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        eh4 eh4Var;
+    public final void onAttachedToWindow() {
+        int i;
         int i2;
         int i3;
-        int i4;
-        int i5;
-        Context context = this.d;
-        if (i != 0) {
-            if (i != 1) {
-                int i6 = 5;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 6) {
-                                ?? frameLayout = new FrameLayout(context);
-                                TextView textView = new TextView(context);
-                                frameLayout.a = textView;
-                                yob.X(textView, aob.G6, null);
-                                ik8.w(textView, 1, 16.0f, 1, 1);
-                                textView.setSingleLine(true);
-                                TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                                textView.setEllipsize(truncateAt);
-                                if (ob6.a0) {
-                                    i2 = 5;
-                                } else {
-                                    i2 = 3;
-                                }
-                                textView.setGravity(i2);
-                                if (ob6.a0) {
-                                    i3 = 5;
-                                } else {
-                                    i3 = 3;
-                                }
-                                frameLayout.addView(textView, tre.d(-2, -2.0f, i3, 22.0f, 10.0f, 22.0f, 0.0f));
-                                TextView textView2 = new TextView(context);
-                                frameLayout.b = textView2;
-                                yob.X(textView2, aob.z6, null);
-                                ik8.w(textView2, 1, 13.0f, 1, 1);
-                                textView2.setSingleLine(true);
-                                textView2.setEllipsize(truncateAt);
-                                if (ob6.a0) {
-                                    i4 = 5;
-                                } else {
-                                    i4 = 3;
-                                }
-                                textView2.setGravity(i4);
-                                if (ob6.a0) {
-                                    i5 = 5;
-                                } else {
-                                    i5 = 3;
-                                }
-                                frameLayout.addView(textView2, tre.d(-2, -2.0f, i5, 22.0f, 35.0f, 22.0f, 0.0f));
-                                uv8 uv8Var = new uv8(context);
-                                frameLayout.c = uv8Var;
-                                uv8Var.setText(ob6.M0(2131754479, null));
-                                yob.X(uv8Var, aob.Ji, null);
-                                uv8Var.setProgressColor(aob.w0(null, aob.Ei, false));
-                                int i7 = aob.Fi;
-                                int w0 = aob.w0(null, i7, false);
-                                aob.w0(null, aob.Hi, false);
-                                uv8Var.setBackground(rnb.e(w0, 14.0f));
-                                Drawable background = uv8Var.getBackground();
-                                uob M = yob.M(i7);
-                                uv8Var.setBackground(background);
-                                yob.j(uv8Var, background, M, null, null);
-                                frameLayout.addView(uv8Var, tre.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
-                                frameLayout.setAddOnClickListener(new je3(this, frameLayout, (byte) 12));
-                                eh4Var = frameLayout;
-                            } else {
-                                eh4Var = new wkb(context);
-                            }
-                        } else {
-                            ?? frameLayout2 = new FrameLayout(context);
-                            ema emaVar = new ema(context);
-                            frameLayout2.a = emaVar;
-                            emaVar.setTextSize(16);
-                            if (!ob6.a0) {
-                                i6 = 3;
-                            }
-                            emaVar.setGravity(i6);
-                            int i8 = aob.o6;
-                            yob.W(emaVar, i8, null);
-                            emaVar.setTag(Integer.valueOf(i8));
-                            frameLayout2.addView(emaVar);
-                            ImageView imageView = new ImageView(context);
-                            frameLayout2.b = imageView;
-                            imageView.setScaleType(ImageView.ScaleType.CENTER);
-                            frameLayout2.addView(imageView);
-                            eh4Var = frameLayout2;
-                        }
-                    } else {
-                        eh4Var = new ilb(context);
-                    }
-                } else {
-                    eh4 eh4Var2 = new eh4(this.e, context);
-                    eh4Var2.setOnReorderButtonTouchListener(new g8(this, eh4Var2, (byte) 5));
-                    eh4Var2.setOnOptionsClick(new mh3(this, (byte) 18));
-                    eh4Var = eh4Var2;
-                }
-            } else {
-                SpannableStringBuilder S2 = hl.S2(ob6.a0(null, null, 2131751680, new Object[0]));
-                ?? frameLayout3 = new FrameLayout(context);
-                ?? imageView2 = new ImageView(context);
-                frameLayout3.a = imageView2;
-                imageView2.f(2131624019, 90, 90, null);
-                imageView2.setScaleType(ImageView.ScaleType.CENTER);
-                imageView2.d();
-                imageView2.setImportantForAccessibility(2);
-                frameLayout3.addView(imageView2, tre.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
-                imageView2.setOnClickListener(new mh3(frameLayout3, (byte) 17));
-                TextView textView3 = new TextView(context);
-                yob.X(textView3, aob.B6, null);
-                textView3.setTextSize(1, 14.0f);
-                textView3.setGravity(17);
-                textView3.setText(S2);
-                frameLayout3.addView(textView3, tre.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
-                eh4Var = frameLayout3;
-            }
+        this.m0 = true;
+        super.onAttachedToWindow();
+        int i4 = 26;
+        if (this.b.g) {
+            i = 26;
         } else {
-            eh4Var = new mf5(context);
+            i = 0;
         }
-        return new f89(eh4Var);
+        this.r = hn.update(i, this, this.r, this.s);
+        if (this.b.g) {
+            i2 = 26;
+        } else {
+            i2 = 0;
+        }
+        this.P = hn.update(i2, this, this.P, this.Q);
+        if (this.b.g) {
+            i3 = 26;
+        } else {
+            i3 = 0;
+        }
+        this.R = hn.update(i3, this, this.R, this.S);
+        if (!this.b.g) {
+            i4 = 0;
+        }
+        this.T = hn.update(i4, this, this.T, this.U);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.m0 = false;
+        super.onDetachedFromWindow();
+        this.x = false;
+        this.I = false;
+        this.V = false;
+        this.H = false;
+        this.a0 = false;
+        ValueAnimator valueAnimator = this.a;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.a.removeAllUpdateListeners();
+            this.a.cancel();
+            this.a = null;
+        }
+        invalidate();
+        hn.release(this, this.r);
+        hn.release(this, this.P);
+        hn.release(this, this.R);
+        hn.release(this, this.T);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ih4.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        int i2;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        gh4 gh4Var = this.b;
+        if (gh4Var != null && (i2 = this.n0.M) != -1 && gh4Var.a == i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
+        accessibilityNodeInfo.addAction(16);
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, nd6.M0(2131754811, null)));
+        if (this.b != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.b.b);
+            gh4 gh4Var2 = this.b;
+            if (gh4Var2 != null) {
+                i = gh4Var2.d;
+            } else {
+                i = 0;
+            }
+            if (i > 0) {
+                sb.append("\n");
+                sb.append(nd6.G(i, "AccDescrUnreadCount", new Object[0]));
+            }
+            accessibilityNodeInfo.setContentDescription(sb);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(hm.L(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
     }
 }

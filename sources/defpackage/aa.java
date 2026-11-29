@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class aa extends c4 {
-    public static final Parcelable.Creator<aa> CREATOR = new ced((byte) 19);
+    public static final Parcelable.Creator<aa> CREATOR = new lhd((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -32,7 +32,7 @@ public final class aa extends c4 {
         try {
             jSONObject.put("id", this.b);
             long j = this.a;
-            Pattern pattern = qd1.a;
+            Pattern pattern = re1.a;
             jSONObject.put("position", j / 1000.0d);
             jSONObject.put("isWatched", this.d);
             jSONObject.put("isEmbedded", this.f);
@@ -59,7 +59,7 @@ public final class aa extends c4 {
             return false;
         }
         aa aaVar = (aa) obj;
-        if (qd1.d(this.b, aaVar.b) && this.a == aaVar.a && this.c == aaVar.c && this.d == aaVar.d && Arrays.equals(this.e, aaVar.e) && this.f == aaVar.f && this.h == aaVar.h) {
+        if (re1.d(this.b, aaVar.b) && this.a == aaVar.a && this.c == aaVar.c && this.d == aaVar.d && Arrays.equals(this.e, aaVar.e) && this.f == aaVar.f && this.h == aaVar.h) {
             return true;
         }
         return false;
@@ -71,19 +71,19 @@ public final class aa extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 8);
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        bye.l(parcel, 3, this.b);
-        bye.q(parcel, 4, 8);
+        m1f.l(parcel, 3, this.b);
+        m1f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        bye.q(parcel, 5, 4);
+        m1f.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        bye.m(parcel, 6, this.e);
-        bye.q(parcel, 7, 4);
+        m1f.m(parcel, 6, this.e);
+        m1f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        bye.q(parcel, 8, 4);
+        m1f.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        bye.s(parcel, r);
+        m1f.s(parcel, r);
     }
 }

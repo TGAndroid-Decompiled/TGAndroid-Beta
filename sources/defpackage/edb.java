@@ -1,22 +1,35 @@
 package defpackage;
-public abstract class edb {
-    public static void a(StringBuilder sb, Object obj, ur4 ur4Var) {
-        boolean z;
-        if (ur4Var != null) {
-            sb.append((CharSequence) ur4Var.invoke(obj));
-            return;
-        }
-        if (obj == null) {
-            z = true;
-        } else {
-            z = obj instanceof CharSequence;
-        }
-        if (z) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
+public final class edb implements Runnable {
+    public final byte a;
+    public final seb b;
+    public final boolean c;
+
+    public edb(seb sebVar, boolean z, byte b) {
+        this.a = b;
+        this.b = sebVar;
+        this.c = z;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        seb sebVar = this.b;
+        switch (b) {
+            case 0:
+                sebVar.S = null;
+                sebVar.e = false;
+                sebVar.p(z);
+                return;
+            case 1:
+                sebVar.d(z);
+                return;
+            default:
+                if (!z) {
+                    sebVar.K0.b(false, false);
+                    return;
+                }
+                return;
         }
     }
 }

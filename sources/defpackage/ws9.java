@@ -1,10 +1,33 @@
 package defpackage;
 public final class ws9 {
-    public final ko4 a;
-    public final or3 b;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
 
-    public ws9(ko4 ko4Var, or3 or3Var) {
-        this.a = ko4Var;
-        this.b = or3Var;
+    public final void a(int i, int i2) {
+        this.c = i;
+        this.d = i2;
+        this.h = true;
+        if (this.g) {
+            if (i2 != Integer.MIN_VALUE) {
+                this.a = i2;
+            }
+            if (i != Integer.MIN_VALUE) {
+                this.b = i;
+                return;
+            }
+            return;
+        }
+        if (i != Integer.MIN_VALUE) {
+            this.a = i;
+        }
+        if (i2 != Integer.MIN_VALUE) {
+            this.b = i2;
+        }
     }
 }

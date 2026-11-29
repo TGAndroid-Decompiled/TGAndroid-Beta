@@ -1,72 +1,64 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class l02 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final s02 c;
+import android.content.Context;
+import android.view.View;
+public final class l02 extends jd0 {
+    public final byte e;
 
-    public l02(s02 s02Var, boolean z, byte b) {
-        this.a = b;
-        this.c = s02Var;
-        this.b = z;
+    public l02(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int L;
-        byte b = this.a;
-        boolean z = this.b;
-        s02 s02Var = this.c;
-        switch (b) {
-            case 0:
-                n12 n12Var = s02Var.e;
-                if (!z) {
-                    n12Var.B3.setVisibility(8);
-                    L = 0;
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (mk5.c) {
+                    mk5.b.add(this);
+                    return;
                 } else {
-                    n12Var.u3.setVisibility(8);
-                    L = hl.L(36.0f);
-                }
-                for (int i = 0; i < n12Var.u2.size(); i++) {
-                    ((j22) n12Var.u2.valueAt(i)).setMeasureOffsetY(L);
-                }
-                if (s02Var.a == animator) {
-                    s02Var.a = null;
+                    super.invalidate();
                     return;
                 }
-                return;
             default:
-                n12 n12Var2 = s02Var.e;
-                n12Var2.y3 = z;
-                if (!z) {
-                    n12Var2.z3.setVisibility(8);
-                    return;
-                }
+                super.invalidate();
                 return;
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
+    public final void onMeasure(int i, int i2) {
+        int h;
+        switch (this.e) {
             case 0:
-                n12 n12Var = this.c.e;
-                if (this.b) {
-                    n12Var.B3.setAlpha(0.0f);
-                    n12Var.B3.setVisibility(0);
-                    int L = hl.L(36.0f);
-                    for (int i = 0; i < n12Var.u2.size(); i++) {
-                        ((j22) n12Var.u2.valueAt(i)).setMeasureOffsetY(L);
-                    }
-                    return;
+                int i3 = this.a.n;
+                if (i3 == 0) {
+                    h = 0;
+                } else {
+                    h = bq1.h(i3, 1, 20, 24);
                 }
-                n12Var.u3.setAlpha(0.0f);
-                n12Var.u3.setVisibility(0);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(h), 1073741824), i2);
                 return;
             default:
-                super.onAnimationStart(animator);
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (mk5.c) {
+                    mk5.b.add(this);
+                    return;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    return;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
                 return;
         }
     }

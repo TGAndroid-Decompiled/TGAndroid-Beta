@@ -1,46 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.UserInfoActivity;
-public final class abc implements pcc {
-    public final byte a;
-    public final UserInfoActivity b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class abc extends ReplacementSpan {
+    public final vy3 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public abc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public abc(vy3 vy3Var) {
+        oze.a(vy3Var, "metadata cannot be null");
+        this.b = vy3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.K = (TL_account.TL_birthday) obj;
-                wa waVar = userInfoActivity.y;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                }
-                userInfoActivity.e0(true);
-                return;
-            default:
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (userInfoActivity.L != chat) {
-                    userInfoActivity.L = chat;
-                    if (chat != null) {
-                        bs2.v(null, 2131751198, d31.b0(userInfoActivity), 2131623990, 36);
-                    }
-                    userInfoActivity.e0(true);
-                    wa waVar2 = userInfoActivity.y;
-                    if (waVar2 != null) {
-                        waVar2.g3.O(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        my3.a().getClass();
+        vy3 vy3Var = this.b;
+        nba nbaVar = vy3Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) nbaVar.d);
+        int i6 = vy3Var.a << 1;
+        canvas.drawText((char[]) nbaVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        vy3 vy3Var = this.b;
+        bi7 b = vy3Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
+        } else {
+            s = 0;
         }
+        this.c = abs / s;
+        bi7 b2 = vy3Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
+        }
+        bi7 b3 = vy3Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
+        }
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

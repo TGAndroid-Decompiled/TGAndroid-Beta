@@ -1,65 +1,25 @@
 package defpackage;
+public final class ls1 implements Runnable {
+    public final zv1 a;
 
-import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class ls1 extends UndoView {
-    public final byte k0 = 1;
-    public final Object l0;
-
-    public ls1(zu1 zu1Var, Activity activity, zu1 zu1Var2, vnb vnbVar) {
-        super(activity, zu1Var2, true, vnbVar);
-        this.l0 = zu1Var;
+    public ls1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
     @Override
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((zu1) this.l0).m6(characterStyle, false, null, null);
-                return;
-            default:
-                return;
+    public final void run() {
+        String G;
+        zv1 zv1Var = this.a;
+        s67 s67Var = zv1Var.v5;
+        if (s67Var != null && zv1Var.m9 != null) {
+            int max = Math.max(0, s67Var.k.ttl_period - (zv1Var.getConnectionsManager().getCurrentTime() - zv1Var.v5.k.date));
+            if (max < 86400) {
+                G = hm.g0(max, false, true);
+            } else {
+                G = nd6.G(Math.round(max / 86400.0f), "Days", new Object[0]);
+            }
+            zv1Var.m9.setSubtext(nd6.a0(null, null, 2131753814, G));
+            hm.d3(zv1Var.n9, 1000L);
         }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((g75) this.l0).invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        float f;
-        int i2;
-        switch (this.k0) {
-            case 0:
-                hr1 hr1Var = ((zu1) this.l0).m2;
-                if (hr1Var != null && (((i2 = hr1Var.U) == 1 || i2 == 3) && hr1Var.T)) {
-                    f = hl.L(hr1Var.getStyleHeight());
-                } else {
-                    f = 0.0f;
-                }
-                setAdditionalTranslationY(f);
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                return;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                return;
-        }
-    }
-
-    public ls1(g75 g75Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = g75Var;
     }
 }

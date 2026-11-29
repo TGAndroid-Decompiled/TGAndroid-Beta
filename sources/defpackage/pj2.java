@@ -1,4 +1,4 @@
 package defpackage;
-public interface pj2 {
-    long e();
+public interface pj2 extends az5 {
+    Class a();
 }

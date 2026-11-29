@@ -1,18 +1,37 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-public final class l78 extends a {
-    public final r78 G1;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class l78 extends go2 {
+    public final byte E;
 
-    public l78(r78 r78Var, Activity activity) {
-        super(activity, null);
-        this.G1 = r78Var;
+    public l78(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.E = (byte) 3;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.G1.b.invalidate();
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.E;
+    }
+
+    public l78(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.E = b;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

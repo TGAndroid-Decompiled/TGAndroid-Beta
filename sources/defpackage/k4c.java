@@ -1,42 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class k4c implements Runnable {
-    public final byte a;
-    public final a5c b;
-    public final long c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class k4c extends dbc {
+    public static final int b = 0;
 
-    public k4c(a5c a5cVar, long j, byte b) {
-        this.a = b;
-        this.b = a5cVar;
-        this.c = j;
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        a5c a5cVar = this.b;
-        switch (b) {
-            case 0:
-                jn7.f(a5cVar.currentAccount).k(131, Long.valueOf(j));
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) a5cVar.n.S.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        r47 r47Var = (r47) arrayList.get(i);
-                        if (r47Var != null && r47Var.k != null) {
-                            arrayList2.add(a5cVar.getMessagesStorage().e0(r47Var.e1(), r47.B0(r47Var.k)));
-                        } else {
-                            arrayList2.add(null);
-                        }
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        boolean z2;
+        l4c l4cVar = (l4c) view;
+        boolean z3 = false;
+        if (ebcVar.s) {
+            l4cVar.e();
+        } else {
+            Object obj = ebcVar.H;
+            if (obj == null) {
+                if (ebcVar.C == -2) {
+                    l4cVar.b(ebcVar.r, ebcVar.e);
+                } else {
+                    if ((ebcVar.z & 1) != 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    hl.c3(new es6(a5cVar, arrayList2, arrayList, (byte) 5));
-                    return;
+                    l4cVar.c(z2, ebcVar.r, ebcVar.e);
                 }
-                return;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (!ebcVar.J) {
+                    l4cVar.f((TLRPC.TL_forumTopic) obj, ebcVar.e);
+                } else {
+                    l4cVar.a(ebcVar.y, (TLRPC.TL_forumTopic) obj, ebcVar.e);
+                }
+            }
         }
+        if (sccVar != null && sccVar.k3 && l4cVar.F) {
+            z3 = true;
+        }
+        l4cVar.setReorder(z3);
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new l4c(i, wqbVar, context);
     }
 }

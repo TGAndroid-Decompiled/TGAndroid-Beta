@@ -1,51 +1,82 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class a89 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class a89 implements kfc {
+    public final byte a;
+    public final f89 b;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.f0(i);
-            this.f = false;
-        } else if (this.f) {
-            Interpolator interpolator = this.e;
-            if (interpolator != null && this.c < 1) {
-                grb.i("If you provide an interpolator, you must set a positive duration");
-                return;
-            }
-            int i2 = this.c;
-            if (i2 >= 1) {
-                recyclerView.s0.b(this.a, this.b, i2, interpolator);
-                int i3 = this.g + 1;
-                this.g = i3;
-                if (i3 > 10) {
-                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-                }
-                this.f = false;
-                return;
-            }
-            grb.i("Scroll duration must be a positive number");
-        } else {
-            this.g = 0;
-        }
+    public a89(f89 f89Var, byte b) {
+        this.a = b;
+        this.b = f89Var;
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        boolean z = false;
+        f89 f89Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                ncc nccVar = (ncc) obj2;
+                arrayList.clear();
+                ArrayList arrayList2 = f89Var.j;
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj3 = arrayList2.get(i);
+                    i++;
+                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
+                    long n = fh3.n(messagePeerVote.peer);
+                    TLObject c2 = ye7.t1(f89Var.a).c2(n);
+                    int i2 = messagePeerVote.date;
+                    lz lzVar = new lz(f89Var, n, (byte) 5);
+                    int i3 = c89.b;
+                    ebc K = ebc.K(c89.class);
+                    K.H = c2;
+                    K.C = n;
+                    K.A = i2;
+                    K.E = lzVar;
+                    arrayList.add(K);
+                }
+                if (!f89Var.h) {
+                    if (arrayList2.isEmpty()) {
+                        int i4 = d89.b;
+                        arrayList.add(ebc.K(d89.class));
+                        arrayList.add(ebc.K(d89.class));
+                        arrayList.add(ebc.K(d89.class));
+                        arrayList.add(ebc.K(d89.class));
+                        arrayList.add(ebc.K(d89.class));
+                        return;
+                    }
+                    int i5 = e89.b;
+                    arrayList.add(ebc.K(e89.class));
+                    return;
+                }
+                return;
+            default:
+                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                int i6 = f89Var.a;
+                f89Var.i = false;
+                if (tL_messages_votesList != null) {
+                    ye7.t1(i6).k4(tL_messages_votesList.users, false);
+                    ye7.t1(i6).d4(tL_messages_votesList.chats, false);
+                    String str = tL_messages_votesList.next_offset;
+                    f89Var.g = str;
+                    if (str == null) {
+                        z = true;
+                    }
+                    f89Var.h = z;
+                    f89Var.j.addAll(tL_messages_votesList.votes);
+                    f89Var.e.run();
+                    return;
+                }
+                f89Var.g = null;
+                f89Var.h = true;
+                return;
+        }
     }
 }

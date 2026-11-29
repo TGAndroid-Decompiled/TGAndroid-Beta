@@ -1,4 +1,17 @@
 package defpackage;
-public interface fn {
-    void b(CharSequence charSequence);
+
+import android.text.Layout;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+public final class fn {
+    public Layout a;
+    public final ArrayList b = new ArrayList();
+
+    public fn(WeakReference weakReference, Layout layout) {
+        this.a = layout;
+    }
+
+    public final void a() {
+        this.b.size();
+    }
 }

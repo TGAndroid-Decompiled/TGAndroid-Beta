@@ -1,76 +1,119 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class twa implements pcc {
-    public final jxa a;
-    public final long b;
-    public final boolean[] c;
-    public final pcc d;
-    public final Context e;
-    public final vnb f;
-    public final boolean g;
-    public final String h;
-    public final r47 i;
-    public final TLRPC.InputInvoice j;
-    public final TLRPC.TL_payments_paymentFormStars k;
-    public final int l;
-    public final long m;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+public final class twa extends View implements tqb {
+    public final gxa a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public twa(jxa jxaVar, long j, boolean[] zArr, pcc pccVar, Context context, vnb vnbVar, boolean z, String str, r47 r47Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
-        this.a = jxaVar;
-        this.b = j;
-        this.c = zArr;
-        this.d = pccVar;
-        this.e = context;
-        this.f = vnbVar;
-        this.g = z;
-        this.h = str;
-        this.i = r47Var;
-        this.j = inputInvoice;
-        this.k = tL_payments_paymentFormStars;
-        this.l = i;
-        this.m = j2;
+    public twa(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        zrb zrbVar = asb.a;
+        gxa gxaVar = new gxa(this, starGift, 60, 0.27f);
+        this.a = gxaVar;
+        gxaVar.L = (byte) 3;
+        rc0 rc0Var = new rc0((wqb) null);
+        rc0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(hm.L(30.0f));
+        imageReceiver.U(tLObject, rc0Var, null);
+        paint.setColor(brb.w0(null, brb.E6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(hm.L(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -hm.L(8.0f));
+        path.lineTo(hm.L(6.166f), 0.0f);
+        path.lineTo(0.0f, hm.L(8.0f));
     }
 
     @Override
-    public final void a(Object obj) {
-        pcc pccVar = (pcc) obj;
-        jxa jxaVar = this.a;
-        long j = jxaVar.f.amount;
-        long j2 = this.b;
-        int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-        boolean[] zArr = this.c;
-        pcc pccVar2 = this.d;
-        r47 r47Var = this.i;
-        TLRPC.InputInvoice inputInvoice = this.j;
-        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
-        int i2 = this.l;
-        if (i < 0) {
-            boolean i5 = uc7.s1(jxaVar.a).i5();
-            Context context = this.e;
-            vnb vnbVar = this.f;
-            int i3 = 0;
-            if (!i5) {
-                if (pccVar != null) {
-                    pccVar.a(Boolean.FALSE);
-                }
-                if (!zArr[0] && pccVar2 != null) {
-                    pccVar2.a("cancelled");
-                    zArr[0] = true;
-                }
-                jxa.d0(context, vnbVar);
-                return;
-            }
-            boolean[] zArr2 = {false};
-            if (this.g) {
-                i3 = 9;
-            }
-            dza dzaVar = new dza(context, vnbVar, j2, i3, this.h, new zx1(jxaVar, zArr2, r47Var, inputInvoice, tL_payments_paymentFormStars, zArr, i2, pccVar2, pccVar), this.m);
-            dzaVar.setOnDismissListener(new mu0(jxaVar, pccVar, zArr2, zArr, pccVar2, (byte) 3));
-            dzaVar.show();
-            return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int width = (getWidth() / 2) - (hm.L(156.0f) / 2);
+        int height = (getHeight() / 2) - hm.L(30.0f);
+        gxa gxaVar = this.a;
+        gxaVar.setBounds(width, height, hm.L(60.0f) + width, hm.L(60.0f) + height);
+        gxaVar.draw(canvas);
+        canvas.save();
+        canvas.translate((getWidth() / 2.0f) - (hm.L(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
+        canvas.restore();
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(hm.L(96.0f) + width, height, hm.L(60.0f), hm.L(60.0f));
+        imageReceiver.h(canvas, null);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(100.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = brb.E6;
+            paint.setColor(brb.w0(null, i, false));
+            paint.setColor(brb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        jxaVar.Y(r47Var, inputInvoice, tL_payments_paymentFormStars, new sva(jxaVar, i2, pccVar, zArr, pccVar2));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public twa(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        zrb zrbVar = asb.a;
+        gxa gxaVar = new gxa(this, starGift, 60, 0.27f);
+        this.a = gxaVar;
+        gxaVar.L = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(hm.L(30.0f));
+        imageReceiver.g0(zba.a(60, "fragment"));
+        paint.setColor(brb.w0(null, brb.E6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(hm.L(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -hm.L(8.0f));
+        path.lineTo(hm.L(6.166f), 0.0f);
+        path.lineTo(0.0f, hm.L(8.0f));
     }
 }

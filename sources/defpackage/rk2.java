@@ -1,72 +1,92 @@
 package defpackage;
+public final class rk2 implements tv9 {
+    public final tv9 a;
+    public final boolean b;
+    public boolean c;
+    public final sk2 d;
 
-import android.util.Pair;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public abstract class rk2 {
-    public static final byte[] a = {0, 0, 0, 1};
-    public static final String[] b = {"", "A", "B", "C"};
-    public static final Pattern c = Pattern.compile("^\\D?(\\d+)$");
-    public static final byte[] d = {-75, 0, -112, 0, 1};
-
-    public static String a(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        char c2;
-        String str = b[i];
-        Integer valueOf = Integer.valueOf(i2);
-        Integer valueOf2 = Integer.valueOf(i3);
-        if (z) {
-            c2 = 'H';
-        } else {
-            c2 = 'L';
-        }
-        Object[] objArr = {str, valueOf, valueOf2, Character.valueOf(c2), Integer.valueOf(i4)};
-        String str2 = gcc.a;
-        StringBuilder sb = new StringBuilder(String.format(Locale.US, "hvc1.%s%d.%X.%c%d", objArr));
-        int length = iArr.length;
-        while (length > 0 && iArr[length - 1] == 0) {
-            length--;
-        }
-        for (int i5 = 0; i5 < length; i5++) {
-            sb.append(String.format(".%02X", Integer.valueOf(iArr[i5])));
-        }
-        return sb.toString();
+    public rk2(sk2 sk2Var, tv9 tv9Var, boolean z) {
+        this.d = sk2Var;
+        this.a = tv9Var;
+        this.b = z;
     }
 
-    public static Pair b(ko4 ko4Var) {
-        boolean z;
-        qk2 d2 = d(ko4Var);
-        if (d2 != null && (z = d2.c)) {
-            yve.p(z);
-            Integer valueOf = Integer.valueOf(d2.a);
-            yve.p(z);
-            return new Pair(valueOf, Integer.valueOf(d2.b));
+    @Override
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.r != Long.MIN_VALUE) {
+            a |= 1;
         }
-        return null;
+        if (this.b) {
+            return (a & (-3)) | 4;
+        }
+        return a;
     }
 
-    public static defpackage.qk2 c(java.lang.String r12, java.lang.String[] r13, defpackage.bm2 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk2.c(java.lang.String, java.lang.String[], bm2):qk2");
+    @Override
+    public final void g() {
+        this.a.g();
     }
 
-    public static defpackage.qk2 d(defpackage.ko4 r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk2.d(ko4):qk2");
-    }
-
-    public static boolean e(ko4 ko4Var) {
-        if (Objects.equals(ko4Var.t, "application/x-itut-t35")) {
-            for (byte[] bArr : ko4Var.w) {
-                int length = bArr.length;
-                byte[] bArr2 = d;
-                if (length >= bArr2.length) {
-                    for (int i = 0; i < bArr2.length; i++) {
-                        if (bArr[i] == bArr2[i]) {
-                        }
-                    }
-                    return true;
-                }
-            }
+    @Override
+    public final boolean i() {
+        if (!this.d.b() && this.a.i()) {
+            return true;
         }
         return false;
+    }
+
+    @Override
+    public final int m(long j) {
+        if (this.d.b()) {
+            return -3;
+        }
+        return this.a.m(j);
+    }
+
+    @Override
+    public final int p(pk4 pk4Var, ab3 ab3Var, int i) {
+        sk2 sk2Var = this.d;
+        if (sk2Var.b()) {
+            return -3;
+        }
+        if (this.c) {
+            ab3Var.setFlags(4);
+            return -4;
+        }
+        long t = sk2Var.t();
+        int p = this.a.p(pk4Var, ab3Var, i);
+        if (sk2Var.h != -9223372036854775807L && p != -3) {
+            sk2Var.h = -9223372036854775807L;
+        }
+        if (p == -5) {
+            long j = sk2Var.n;
+            long j2 = sk2Var.r;
+            np4 np4Var = (np4) pk4Var.c;
+            np4Var.getClass();
+            int i2 = np4Var.S;
+            int i3 = np4Var.R;
+            if (i3 != 0 || i2 != 0) {
+                if (j != 0) {
+                    i3 = 0;
+                }
+                if (j2 != Long.MIN_VALUE) {
+                    i2 = 0;
+                }
+                mp4 a = np4Var.a();
+                a.Q = i3;
+                a.R = i2;
+                pk4Var.c = new np4(a);
+            }
+            return -5;
+        }
+        long j3 = sk2Var.r;
+        if (j3 != Long.MIN_VALUE && ((p == -4 && ab3Var.e >= j3) || (p == -3 && t == Long.MIN_VALUE && !ab3Var.d))) {
+            ab3Var.clear();
+            ab3Var.setFlags(4);
+            this.c = true;
+            return -4;
+        }
+        return p;
     }
 }

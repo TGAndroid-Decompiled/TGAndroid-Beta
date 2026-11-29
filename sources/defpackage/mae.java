@@ -1,25 +1,37 @@
 package defpackage;
+public abstract class mae {
+    public static final int[] a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class mae extends c4 implements ie9 {
-    public static final Parcelable.Creator<mae> CREATOR = new g3e((byte) 20);
-    public final Status a;
-
-    public mae(Status status) {
-        this.a = status;
-    }
-
-    @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.k(parcel, 1, this.a, i);
-        bye.s(parcel, r);
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

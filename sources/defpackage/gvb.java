@@ -1,45 +1,44 @@
 package defpackage;
-public enum gvb extends rwb {
-    public gvb() {
-        super("AttributeValue_doubleQuoted", 37);
-    }
+public interface gvb {
+    void B0(float f, int i);
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        String g = ik1Var.g(rwb.G0);
-        int length = g.length();
-        wtb wtbVar = bubVar.i;
-        if (length > 0) {
-            wtbVar.w(g);
-        } else {
-            wtbVar.j = true;
-        }
-        char d = ik1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                if (d != '&') {
-                    if (d != 65535) {
-                        bubVar.i.v(d);
-                        return;
-                    }
-                    bubVar.l(this);
-                    bubVar.c = rwb.a;
-                    return;
-                }
-                int[] c = bubVar.c('\"', true);
-                wtb wtbVar2 = bubVar.i;
-                if (c != null) {
-                    wtbVar2.x(c);
-                    return;
-                } else {
-                    wtbVar2.v('&');
-                    return;
-                }
-            }
-            bubVar.c = rwb.e0;
-            return;
-        }
-        bubVar.m(this);
-        bubVar.i.v((char) 65533);
-    }
+    void C(long j, boolean z);
+
+    void E1(float f);
+
+    void H0(float f);
+
+    void O1(float f, int i);
+
+    void P1(float f);
+
+    void S1();
+
+    void V();
+
+    void X(boolean z, float f);
+
+    void Z1(float f);
+
+    void b2(int i, long j);
+
+    void c1(long j);
+
+    void e1(boolean z);
+
+    void f(int i);
+
+    void g2(long j);
+
+    void m0(float f);
+
+    void p1(float f, int i);
+
+    void s(float f);
+
+    void s1(float f);
+
+    void v0(boolean z);
+
+    void y(float f);
 }

@@ -1,224 +1,160 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.animation.DecelerateInterpolator;
-public class h27 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public boolean c;
-    public long d;
-    public float e;
-    public float f;
-    public int g;
-    public boolean h;
-    public final DecelerateInterpolator i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public boolean n;
-    public int o;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.TreeSet;
+public final class h27 {
+    public final Context a;
+    public final String b;
 
-    public h27() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.h = true;
-        this.i = new DecelerateInterpolator();
-        this.o = 255;
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint2.setStrokeWidth(hl.p * 1.66f);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStyle(Paint.Style.STROKE);
-        this.m = 1.0f;
-    }
-
-    public final void a(boolean z, float f) {
-        this.d = 0L;
-        float f2 = this.f;
-        if (f2 == 1.0f) {
-            this.c = true;
-        } else if (f2 == 0.0f) {
-            this.c = false;
-        }
-        this.d = 0L;
-        if (z) {
-            if (f2 < f) {
-                this.g = (int) (f2 * 200.0f);
-            } else {
-                this.g = (int) ((1.0f - f2) * 200.0f);
-            }
-            this.d = SystemClock.elapsedRealtime();
-            this.e = f;
+    public h27(Context context) {
+        String str;
+        if (Build.VERSION.SDK_INT > 28) {
+            str = "date_modified";
         } else {
-            this.f = f;
-            this.e = f;
+            str = "datetaken";
         }
-        invalidateSelf();
+        this.b = str;
+        this.a = context;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float abs;
-        float L;
-        float abs2;
-        float abs3;
-        int i2;
-        float f;
-        float f2;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.d;
-        long j2 = elapsedRealtime - j;
-        float f3 = this.f;
-        float f4 = this.e;
-        if (f3 != f4) {
-            if (j != 0) {
-                int i3 = (int) (this.g + j2);
-                this.g = i3;
-                if (i3 >= 200) {
-                    this.f = f4;
-                } else {
-                    int i4 = (f3 > f4 ? 1 : (f3 == f4 ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.i;
-                    float f5 = i3 / 200.0f;
-                    if (i4 < 0) {
-                        this.f = decelerateInterpolator.getInterpolation(f5) * this.e;
+    public final long[] a(Uri uri, boolean z) {
+        long j;
+        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
+        try {
+            if (query != null) {
+                int count = query.getCount();
+                long[] jArr = new long[count];
+                int i = 0;
+                while (query.moveToNext() && i < count) {
+                    int i2 = i + 1;
+                    int i3 = query.getInt(0);
+                    if (z) {
+                        j = 4294967296L;
                     } else {
-                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f5);
+                        j = 0;
                     }
+                    jArr[i] = j | (i3 & 4294967295L);
+                    i = i2;
+                }
+                if (i != count) {
+                    jArr = Arrays.copyOf(jArr, i);
+                }
+                query.close();
+                return jArr;
+            }
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
                 }
             }
-            invalidateSelf();
-        }
-        float f6 = this.m;
-        if (f6 < 1.0f) {
-            float f7 = (((float) j2) / 200.0f) + f6;
-            this.m = f7;
-            if (f7 > 1.0f) {
-                this.m = 1.0f;
-            }
-            invalidateSelf();
-        }
-        this.d = elapsedRealtime;
-        canvas.save();
-        canvas.translate(((hl.L(24.0f) / 2) - hl.L(9.0f)) - (hl.L(1.0f) * this.f), hl.L(24.0f) / 2);
-        int i5 = this.j;
-        if (i5 == 0) {
-            i5 = aob.w0(null, aob.v8, false);
-        }
-        int i6 = this.k;
-        if (i6 == 0) {
-            i6 = aob.w0(null, aob.s8, false);
-        }
-        boolean z = this.h;
-        float f8 = this.f;
-        boolean z2 = this.c;
-        Paint paint = this.a;
-        if (z) {
-            if (z2) {
-                i2 = -180;
-            } else {
-                i2 = 180;
-            }
-            canvas.rotate(f8 * i2, hl.L(9.0f), 0.0f);
-            paint.setColor(i5);
-            paint.setAlpha(this.o);
-            if (this.l) {
-                f = qd4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, hl.L(0.5f) * this.f);
-            } else {
-                f = 0.0f;
-            }
-            float L2 = (hl.L(18.0f) - (hl.L(3.0f) * this.f)) - 0.0f;
-            if (this.l) {
-                f2 = (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f);
-            } else {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(f, 0.0f, L2 - f2, 0.0f, paint);
-            abs = ((1.0f - Math.abs(this.f)) * hl.L(5.0f)) - (Math.abs(this.f) * hl.L(0.5f));
-            L = hl.L(18.0f) - (Math.abs(this.f) * hl.L(2.5f));
-            abs2 = (Math.abs(this.f) * hl.L(2.0f)) + hl.L(5.0f);
-            abs3 = Math.abs(this.f) * hl.L(7.5f);
-            if (this.l) {
-                abs3 = qd4.A(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
-                float L3 = (hl.L(0.5f) * this.f) + abs;
-                L -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (hl.L(0.5f) * this.f);
-                abs2 -= hl.L(0.25f) * this.f;
-                abs = (hl.L(0.25f) * this.f) + L3;
-            }
-        } else {
-            if (z2) {
-                i = -225;
-            } else {
-                i = 135;
-            }
-            canvas.rotate(f8 * i, hl.L(9.0f), 0.0f);
-            if (this.n) {
-                paint.setColor(i5);
-                paint.setAlpha(this.o);
-                canvas.drawLine((hl.L(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * hl.N(2.0f)), 0.0f, ((hl.L(17.0f) * this.f) + ((1.0f - this.f) * hl.N(16.0f))) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * hl.N(5.0f)) - (Math.abs(this.f) * hl.N(0.5f));
-                L = (Math.abs(this.f) * hl.N(9.0f)) + ((1.0f - Math.abs(this.f)) * hl.N(16.0f));
-                abs2 = (Math.abs(this.f) * hl.N(3.0f)) + hl.N(5.0f);
-                abs3 = (Math.abs(this.f) * hl.N(7.0f)) + hl.N(2.0f);
-            } else {
-                int w0 = aob.w0(null, aob.y8, false);
-                hl.R0(this.f, 1.0f, i6, aob.w0(null, aob.w8, false));
-                paint.setColor(hl.R0(this.f, 1.0f, i5, w0));
-                paint.setAlpha(this.o);
-                canvas.drawLine(this.f * hl.L(1.0f), 0.0f, (hl.L(18.0f) - (hl.L(1.0f) * this.f)) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * hl.L(5.0f)) - (Math.abs(this.f) * hl.L(0.5f));
-                L = hl.L(18.0f) - (Math.abs(this.f) * hl.L(9.0f));
-                abs2 = (Math.abs(this.f) * hl.L(3.0f)) + hl.L(5.0f);
-                abs3 = Math.abs(this.f) * hl.L(9.0f);
-            }
-        }
-        float f9 = abs3;
-        float f10 = abs2;
-        float f11 = abs;
-        float f12 = L;
-        if (this.n) {
-            canvas.drawLine(f9, -f10, f12, -f11, paint);
-            canvas.drawLine(f9, f10, f12, f11, paint);
-        } else {
-            canvas.drawLine(f9, -f10, f12 - 0.0f, -f11, paint);
-            canvas.drawLine(f9, f10, f12, f11, paint);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.L(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.L(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.o != i) {
-            this.o = i;
-            this.a.setAlpha(i);
-            this.b.setAlpha(i);
-            invalidateSelf();
+            throw th;
         }
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final wn3 b(String str, String[] strArr) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
+        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
+        return new wn3((ou4[]) arrayList.toArray(new ou4[0]), (ou4[]) arrayList2.toArray(new ou4[0]), hashMap, (byte) 5);
+    }
+
+    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        String str2 = this.b;
+        int i5 = 8;
+        int i6 = 7;
+        int i7 = 6;
+        int i8 = 4;
+        int i9 = 2;
+        int i10 = 5;
+        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
+        try {
+            if (query != null) {
+                arrayList.ensureCapacity(arrayList.size() + query.getCount());
+                while (query.moveToNext()) {
+                    String string = query.getString(3);
+                    if (!TextUtils.isEmpty(string)) {
+                        int i11 = query.getInt(1);
+                        if (!hashMap.containsKey(Integer.valueOf(i11))) {
+                            i = i9;
+                            hashMap.put(Integer.valueOf(i11), query.getString(i));
+                        } else {
+                            i = i9;
+                        }
+                        int i12 = query.getInt(0);
+                        int i13 = i8;
+                        long j = query.getLong(i13);
+                        if (z) {
+                            i3 = 0;
+                            i2 = i10;
+                        } else {
+                            i2 = i10;
+                            i3 = query.getInt(i2);
+                        }
+                        if (z) {
+                            i4 = (int) (query.getLong(i2) / 1000);
+                        } else {
+                            i4 = 0;
+                        }
+                        int i14 = i7;
+                        int i15 = i6;
+                        int i16 = i5;
+                        arrayList.add(new ou4(i12, i11, i3, i4, query.getInt(i14), query.getInt(i15), j, query.getLong(i16), string, z));
+                        i8 = i13;
+                        i9 = i;
+                        i10 = i2;
+                        i7 = i14;
+                        i6 = i15;
+                        i5 = i16;
+                    }
+                }
+                query.close();
+                return;
+            }
+            throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        } catch (Throwable th) {
+            if (query != null) {
+                try {
+                    query.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    public final pb4 d() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            Context context = this.a;
+            TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
+            if (treeSet.size() != 1) {
+                return null;
+            }
+            String str = (String) treeSet.iterator().next();
+            long generation = MediaStore.getGeneration(context, str);
+            ?? obj = new Object();
+            obj.a = str + ":" + MediaStore.getVersion(context, str);
+            obj.b = generation;
+            return obj;
+        }
+        return null;
     }
 }

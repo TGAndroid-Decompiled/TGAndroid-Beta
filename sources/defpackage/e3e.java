@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class e3e extends u3d implements oae {
-    public static final int b = 0;
+public final class e3e implements et7 {
+    public static final e3e a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

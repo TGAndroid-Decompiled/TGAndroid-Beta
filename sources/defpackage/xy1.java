@@ -1,98 +1,134 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public interface xy1 {
-    void B(float f, int i);
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class xy1 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public String c;
+    public boolean d;
+    public boolean e;
+    public final ChatActivityEnterView f;
 
-    void B1();
+    public xy1(ChatActivityEnterView chatActivityEnterView) {
+        this.f = chatActivityEnterView;
+    }
 
-    void C();
+    @Override
+    public final void afterTextChanged(android.text.Editable r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy1.afterTextChanged(android.text.Editable):void");
+    }
 
-    void C1(int i);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            if (chatActivityEnterView.u3 && !chatActivityEnterView.s0()) {
+                this.c = charSequence.toString();
+            }
+        }
+    }
 
-    void D(boolean z);
-
-    void D1();
-
-    int E0();
-
-    void E1(boolean z);
-
-    TL_stories.StoryItem F0();
-
-    boolean H0(long j);
-
-    void H1(int i, int i2, int i3, long j, long j2, boolean z);
-
-    void J();
-
-    boolean L0();
-
-    void O1();
-
-    void P1();
-
-    ou1 R();
-
-    void R0(CharSequence charSequence, boolean z, boolean z2);
-
-    void S0();
-
-    void S1();
-
-    boolean T0();
-
-    void V();
-
-    void W0();
-
-    void X0();
-
-    void Z0();
-
-    void a();
-
-    void b1(View view, CharSequence charSequence, boolean z);
-
-    void d1(CharSequence charSequence);
-
-    void e();
-
-    boolean e0();
-
-    boolean e1();
-
-    void f0();
-
-    boolean g();
-
-    void g1();
-
-    void i0();
-
-    int j();
-
-    TLRPC.Peer k();
-
-    void n();
-
-    void o(float f);
-
-    void p(boolean z);
-
-    void p1();
-
-    void s();
-
-    void t0();
-
-    void w();
-
-    void x(CharSequence charSequence, boolean z, int i, int i2, long j);
-
-    TLRPC.TL_channels_sendAsPeers y();
-
-    void z0(int i);
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int currentPage;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            mz1 mz1Var = chatActivityEnterView.V0;
+            if (mz1Var == null) {
+                currentPage = ye7.e1().getInt("selected_page", 0);
+            } else {
+                currentPage = mz1Var.getCurrentPage();
+            }
+            if (currentPage != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean isEmpty = TextUtils.isEmpty(charSequence);
+            if (i2 != 0 ? isEmpty : !isEmpty) {
+                if (z) {
+                    chatActivityEnterView.Q1(false, true);
+                }
+            }
+            if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
+                if (chatActivityEnterView.F0.getLineCount() >= 4) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (chatActivityEnterView.U >= 4) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                if (z3 != z4) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                this.e = z5;
+                if (!chatActivityEnterView.T && chatActivityEnterView.F0.getMeasuredWidth() > 0) {
+                    chatActivityEnterView.j1(chatActivityEnterView.U, chatActivityEnterView.F0.getLineCount());
+                }
+                int lineCount = chatActivityEnterView.F0.getLineCount();
+                chatActivityEnterView.U = lineCount;
+                if (lineCount > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z6 = true;
+                } else {
+                    z6 = false;
+                }
+                chatActivityEnterView.f2(z6);
+                if (chatActivityEnterView.U > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z7 = true;
+                } else {
+                    z7 = false;
+                }
+                chatActivityEnterView.m2(z7);
+            } else {
+                this.e = false;
+            }
+            if (chatActivityEnterView.H3 == 1) {
+                return;
+            }
+            if (chatActivityEnterView.q3 && !chatActivityEnterView.D0 && !chatActivityEnterView.E0 && !chatActivityEnterView.G3 && !chatActivityEnterView.M2 && chatActivityEnterView.O2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
+                this.b = true;
+            }
+            chatActivityEnterView.M2 = false;
+            chatActivityEnterView.P(true);
+            CharSequence m1 = hm.m1(charSequence.toString());
+            if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
+                int i4 = i3 + 1;
+                if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
+                    chatActivityEnterView.N3 = true;
+                }
+                xz1 xz1Var = chatActivityEnterView.O3;
+                if (i2 <= i4 && i3 - i2 <= 2) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                xz1Var.L0(charSequence, z2, false);
+            }
+            if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
+                this.a = true;
+            }
+            if (chatActivityEnterView.O2 == null && !chatActivityEnterView.W2 && m1.length() != 0 && chatActivityEnterView.r3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.G3) {
+                chatActivityEnterView.r3 = System.currentTimeMillis();
+                xz1 xz1Var2 = chatActivityEnterView.O3;
+                if (xz1Var2 != null) {
+                    xz1Var2.o1();
+                }
+            }
+            chatActivityEnterView.O2();
+        }
+    }
 }

@@ -1,56 +1,36 @@
 package defpackage;
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class es8 {
-    public final String a;
-    public final Runnable b;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class es8 implements View.OnClickListener {
+    public final byte a;
+    public final ProfileActivity b;
     public final String c;
-    public final String[] d;
-    public final int e;
-    public final short f;
-    public int g;
-    public String h;
 
-    public es8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
-        this.f = i;
-        this.a = str;
-        this.c = str2;
-        this.b = runnable;
-        this.e = i2;
-        if (str3 != null) {
-            if (str4 != null) {
-                this.d = new String[]{str3, str4};
-            } else {
-                this.d = new String[]{str3};
-            }
+    public es8(ProfileActivity profileActivity, String str, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = str;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        String str = this.c;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.e7;
+                Activity parentActivity = profileActivity.getParentActivity();
+                m11.u(parentActivity, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                return;
+            default:
+                RectF rectF2 = ProfileActivity.e7;
+                Activity parentActivity2 = profileActivity.getParentActivity();
+                m11.u(parentActivity2, "https://" + profileActivity.getMessagesController().N2 + "/nft/" + str);
+                return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof es8) && this.f == ((es8) obj).f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(this.g);
-        serializedData.writeInt32(1);
-        serializedData.writeInt32(this.f);
-        return Utilities.f(serializedData.toByteArray());
-    }
-
-    public es8(int i, String str, String str2, int i2, Runnable runnable) {
-        this(i, str, null, str2, null, i2, runnable);
-    }
-
-    public es8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
-        this(i, str, str2, str3, null, i2, runnable);
-    }
-
-    public es8(int i, String str, int i2, Runnable runnable) {
-        this(i, str, null, null, null, i2, runnable);
     }
 }

@@ -1,94 +1,114 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class xu6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final bv6 e;
+import android.os.Bundle;
+public final class xu6 {
+    public static final xu6 f = new xu6(new wu6());
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final float e;
 
-    public xu6(bv6 bv6Var) {
-        Bitmap bitmap;
-        this.e = bv6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = bv6Var.m0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
+    static {
+        String str = ifc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+    }
+
+    public xu6(wu6 wu6Var) {
+        long j2 = wu6Var.a;
+        long j3 = wu6Var.b;
+        long j4 = wu6Var.c;
+        float f2 = wu6Var.d;
+        float f3 = wu6Var.e;
+        this.a = j2;
+        this.b = j3;
+        this.c = j4;
+        this.d = f2;
+        this.e = f3;
+    }
+
+    public final wu6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        return obj;
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        xu6 xu6Var = f;
+        long j2 = xu6Var.a;
+        long j3 = this.a;
+        if (j3 != j2) {
+            bundle.putLong(g, j3);
+        }
+        long j4 = xu6Var.b;
+        long j5 = this.b;
+        if (j5 != j4) {
+            bundle.putLong(h, j5);
+        }
+        long j6 = xu6Var.c;
+        long j7 = this.c;
+        if (j7 != j6) {
+            bundle.putLong(i, j7);
+        }
+        float f2 = xu6Var.d;
+        float f3 = this.d;
+        if (f3 != f2) {
+            bundle.putFloat(j, f3);
+        }
+        float f4 = xu6Var.e;
+        float f5 = this.e;
+        if (f5 != f4) {
+            bundle.putFloat(k, f5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof xu6)) {
+            return false;
+        }
+        xu6 xu6Var = (xu6) obj;
+        if (this.a == xu6Var.a && this.b == xu6Var.b && this.c == xu6Var.c && this.d == xu6Var.d && this.e == xu6Var.e) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i2;
+        long j2 = this.a;
+        long j3 = this.b;
+        long j4 = this.c;
+        int i3 = ((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        float f2 = this.d;
+        int i4 = 0;
+        if (f2 != 0.0f) {
+            i2 = Float.floatToIntBits(f2);
         } else {
-            bitmap = mediaDescriptionCompat.e;
+            i2 = 0;
         }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
+        int i5 = (i3 + i2) * 31;
+        float f3 = this.e;
+        if (f3 != 0.0f) {
+            i4 = Float.floatToIntBits(f3);
         }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = bv6Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = bv6.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xu6.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        bv6 bv6Var = this.e;
-        bv6Var.n0 = null;
-        Bitmap bitmap2 = bv6Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(bv6Var.p0, uri)) {
-            return;
-        }
-        bv6Var.o0 = bitmap3;
-        bv6Var.r0 = bitmap;
-        bv6Var.p0 = uri;
-        bv6Var.s0 = this.c;
-        boolean z = true;
-        bv6Var.q0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        bv6Var.q(z);
-    }
-
-    @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        bv6 bv6Var = this.e;
-        bv6Var.q0 = false;
-        bv6Var.r0 = null;
-        bv6Var.s0 = 0;
+        return i5 + i4;
     }
 }

@@ -1,54 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-public abstract class si5 extends FrameLayout {
-    public static final HashSet b = new HashSet();
-    public static boolean c = false;
-    public final boolean a;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class si5 {
+    public final String a;
+    public Uri c;
+    public Uri d;
+    public boolean j;
+    public Boolean o;
+    public String p;
+    public String q;
+    public String t;
+    public final HashMap b = new HashMap();
+    public long e = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public ArrayList i = new ArrayList();
+    public long k = -9223372036854775807L;
+    public long l = -9223372036854775807L;
+    public ArrayList m = new ArrayList();
+    public ArrayList n = new ArrayList();
+    public long r = -9223372036854775807L;
+    public long s = -9223372036854775807L;
 
-    public si5(Context context) {
-        super(context);
-        boolean z;
-        if (xea.o() == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z;
-    }
-
-    public final void a(boolean z) {
-        c = false;
-        if (z) {
-            setLayerType(0, null);
-        }
-        HashSet hashSet = b;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        hashSet.clear();
-    }
-
-    @Override
-    public final void invalidate() {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (c) {
-            b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public si5(String str) {
+        this.a = str;
     }
 }

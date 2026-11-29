@@ -1,57 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class hf3 extends AnimatorListenerAdapter {
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class hf3 implements lf3 {
     public final byte a;
-    public final of3 b;
+    public final kf3 b;
+    public final Runnable c;
+    public final long d;
+    public final long e;
+    public final TimeUnit f;
 
-    public hf3(of3 of3Var, byte b) {
+    public hf3(kf3 kf3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
         this.a = b;
-        this.b = of3Var;
+        this.b = kf3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
+    public final ScheduledFuture a(jcd jcdVar) {
         byte b = this.a;
-        of3 of3Var = this.b;
+        Runnable runnable = this.c;
+        kf3 kf3Var = this.b;
         switch (b) {
             case 0:
-                of3Var.W3 = 1.0f;
-                of3Var.Z3 = null;
-                of3Var.a4 = null;
-                of3Var.b4 = null;
-                of3Var.invalidate();
-                return;
-            case 1:
-                of3Var.X3 = 1.0f;
-                of3Var.invalidate();
-                return;
+                return kf3Var.b.scheduleAtFixedRate(new if3(kf3Var, runnable, jcdVar, (byte) 0), this.d, this.e, this.f);
             default:
-                boolean z = of3Var.T2;
-                if (of3Var.R2) {
-                    i = 2;
-                } else {
-                    i = 0;
-                }
-                int i3 = (z ? 1 : 0) + i;
-                if (of3Var.S2) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                int i4 = i3 + i2;
-                int i5 = of3Var.w4;
-                if (i5 != i4) {
-                    of3Var.I(i5, i4);
-                } else {
-                    of3Var.A4 = false;
-                    of3Var.y4 = i5;
-                }
-                of3Var.invalidate();
-                return;
+                return kf3Var.b.scheduleWithFixedDelay(new if3(kf3Var, runnable, jcdVar, (byte) 2), this.d, this.e, this.f);
         }
     }
 }

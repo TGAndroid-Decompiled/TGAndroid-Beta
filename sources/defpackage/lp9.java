@@ -1,64 +1,69 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class lp9 extends Drawable {
-    public static Paint c;
-    public final byte a;
-    public Paint b;
+import java.util.Iterator;
+public final class lp9 implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final mp9 e;
 
-    public lp9(byte b) {
-        this.a = b;
+    public lp9(mp9 mp9Var) {
+        this.e = mp9Var;
+        this.c = mp9Var.d;
+        this.d = mp9Var.c;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - hl.L(1.0f), (getBounds().width() - hl.L(8.0f)) / 2.0f, this.b);
-                return;
-            default:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
-                return;
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
+        mp9 mp9Var = this.e;
+        Object[] objArr = mp9Var.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % mp9Var.b;
+        this.c = i - 1;
+        return true;
     }
 
     @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return -2;
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean hasNext() {
         byte b = this.a;
+        if (b != 0) {
+            if (b == 1) {
+                return true;
+            }
+            if (b == 2) {
+                return false;
+            }
+            no5.i("hasNext called when the iterator is in the FAILED state.");
+            return false;
+        }
+        return a();
     }
 
-    private final void a(int i) {
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        } else if (b != 2 && a()) {
+            this.a = (byte) 0;
+            return this.b;
+        } else {
+            no5.n();
+            return null;
+        }
     }
 
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

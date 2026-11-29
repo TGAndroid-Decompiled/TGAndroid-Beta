@@ -1,76 +1,91 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import org.telegram.tgnet.TLRPC;
-public final class pl1 implements icc {
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class pl1 implements View.OnLayoutChangeListener {
     public final byte a;
-    public final zu1 b;
+    public final Object b;
 
-    public pl1(zu1 zu1Var, byte b) {
+    public pl1(Object obj, byte b) {
         this.a = b;
-        this.b = zu1Var;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        d31 Y;
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        TextView textView;
+        TextView textView2;
         byte b = this.a;
-        zu1 zu1Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                nz4 nz4Var = zu1Var.P8;
-                nz4Var.a((Bitmap) obj2);
-                uk0.c(nz4Var, zu1Var.fragmentView);
-                zu1Var.Q8.d();
+                ql1 ql1Var = (ql1) obj;
+                ql1Var.c.setPivotX(textView.getMeasuredWidth() * 0.7f);
+                ql1Var.b.setPivotX(textView2.getMeasuredWidth() * 0.7f);
                 return;
             case 1:
-                zu1Var.R8 = (Bitmap) obj;
-                Paint paint = new Paint(1);
-                zu1Var.T8 = paint;
-                Bitmap bitmap2 = zu1Var.R8;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-                zu1Var.S8 = bitmapShader;
-                paint.setShader(bitmapShader);
-                zu1Var.U8 = new Matrix();
-                nz4 nz4Var2 = zu1Var.P8;
-                nz4Var2.a((Bitmap) obj2);
-                uk0.c(nz4Var2, zu1Var.fragmentView);
-                zu1Var.Q8.d();
+                view.post((pc7) obj);
                 return;
             case 2:
-                Boolean bool = (Boolean) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                boolean z = false;
-                zu1Var.Qc = false;
-                if (!zu1Var.isFinished && d31.a(zu1Var)) {
-                    z = true;
-                }
-                if (z) {
-                    Y = d31.b0(zu1Var);
-                } else {
-                    Y = d31.Y();
-                }
-                if (bool.booleanValue()) {
-                    Y.I(2131623990, ob6.M0(2131747850, null), ob6.M0(2131747851, null)).j();
-                } else {
-                    Y.Z(tL_error).j();
-                }
-                if (z) {
-                    zu1Var.zd(true);
+                uy4 uy4Var = (uy4) obj;
+                if (i4 - i2 != i8 - i6) {
+                    hm.c3(new jy4(uy4Var, (byte) 2));
                     return;
                 }
                 return;
             case 3:
-                zu1Var.A8((Integer) obj, (Boolean) obj2);
+                bw5 bw5Var = (bw5) obj;
+                if (bw5Var.E()) {
+                    bw5Var.P();
+                    return;
+                }
+                return;
+            case 4:
+                ((nz5) obj).d();
+                return;
+            case 5:
+                ((iq9) obj).a0();
+                return;
+            case 6:
+                ((mea) obj).p0();
+                return;
+            case 7:
+                r6b r6bVar = (r6b) obj;
+                r39 r39Var = r6bVar.h;
+                if (r39Var != null && r39Var.getLayout() != null) {
+                    r6bVar.G = r39Var.getLayout().getLineWidth(0);
+                    return;
+                }
+                return;
+            case 8:
+                cwc cwcVar = (cwc) obj;
+                if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
+                    for (bwc bwcVar : cwcVar.f.values()) {
+                        bwcVar.K = false;
+                    }
+                    cwcVar.h0();
+                    return;
+                }
                 return;
             default:
-                zu1Var.B8((Long) obj, (Boolean) obj2);
+                gwc gwcVar = (gwc) obj;
+                if (i4 - i2 < i8 - i6) {
+                    ArrayList arrayList = gwcVar.w;
+                    int size = arrayList.size();
+                    int i9 = 0;
+                    while (i9 < size) {
+                        Object obj2 = arrayList.get(i9);
+                        i9++;
+                        eyc eycVar = (eyc) obj2;
+                        if (eycVar.hasFocus()) {
+                            eycVar.requestRectangleOnScreen(new Rect(0, 0, eycVar.getWidth(), eycVar.getHeight()), true);
+                            return;
+                        }
+                    }
+                    return;
+                }
                 return;
         }
     }

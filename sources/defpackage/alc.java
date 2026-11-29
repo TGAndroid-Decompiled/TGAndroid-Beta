@@ -1,33 +1,54 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
-public final class alc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final dlc b;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class alc extends ViewOutlineProvider {
+    public final boolean a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public alc(dlc dlcVar, byte b) {
-        this.a = b;
-        this.b = dlcVar;
+    public alc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = z;
+        this.b = i;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dlc dlcVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = dlcVar.d;
-                layoutParams.x = (int) floatValue;
-                hl.N3(dlcVar.c, dlcVar.a, layoutParams);
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = dlcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                hl.N3(dlcVar.c, dlcVar.a, layoutParams2);
-                return;
+    public final void getOutline(View view, Outline outline) {
+        int i;
+        int i2;
+        int i3;
+        int width = view.getWidth();
+        int height = view.getHeight();
+        boolean z = this.a;
+        int i4 = 0;
+        int i5 = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = i5;
         }
+        int i6 = -i;
+        if (this.c) {
+            i2 = 0;
+        } else {
+            i2 = i5;
+        }
+        int i7 = -i2;
+        if (this.d) {
+            i3 = 0;
+        } else {
+            i3 = i5;
+        }
+        int i8 = width + i3;
+        if (!this.e) {
+            i4 = i5;
+        }
+        outline.setRoundRect(i6, i7, i8, height + i4, i5);
     }
 }

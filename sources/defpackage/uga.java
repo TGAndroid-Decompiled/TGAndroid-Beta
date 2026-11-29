@@ -1,11 +1,19 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class uga extends ViewOutlineProvider {
+import android.content.Context;
+public final class uga extends hha {
+    public final wga O;
+
+    public uga(wga wgaVar, Context context, wqb wqbVar) {
+        super(0, wqbVar, context);
+        this.O = wgaVar;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hl.L(16.0f));
+    public final String a() {
+        if (this.O.f.V1) {
+            return nd6.M0(2131745879, null);
+        }
+        return nd6.M0(2131750417, null);
     }
 }

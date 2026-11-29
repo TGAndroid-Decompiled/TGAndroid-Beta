@@ -1,40 +1,26 @@
 package defpackage;
 
-import org.telegram.messenger.camera.CameraController;
-public final class qab implements Runnable {
+import org.telegram.tgnet.TLRPC;
+public final class qab implements rfc {
     public final byte a;
-    public final sab b;
+    public final rab b;
 
-    public qab(sab sabVar, byte b) {
+    public qab(rab rabVar, byte b) {
         this.a = b;
-        this.b = sabVar;
+        this.b = rabVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        sab sabVar = this.b;
+        rab rabVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
         switch (b) {
             case 0:
-                sbb sbbVar = sabVar.a;
-                oy8 oy8Var = sbbVar.D0;
-                if (oy8Var != null) {
-                    oy8Var.f(false);
-                }
-                if (sbbVar.R1 && sbbVar.S1 && sbbVar.C0 != null) {
-                    sbbVar.i0(false);
-                    CameraController.getInstance().stopVideoRecording(sbbVar.C0.getCameraSessionRecording(), false, false);
-                    return;
-                }
-                return;
-            case 1:
-                sabVar.a.I(1, true);
-                return;
-            case 2:
-                sabVar.a.I(1, true);
+                rabVar.d(tL_messages_stickerSet);
                 return;
             default:
-                sabVar.a.I(1, true);
+                rabVar.b(tL_messages_stickerSet);
                 return;
         }
     }

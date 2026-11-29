@@ -1,100 +1,79 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class dv1 extends FrameLayout implements snb {
-    public Path a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public View h;
-    public ep0 n;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class dv1 extends dha {
+    public final s67 U2;
+    public final jv1 V2;
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.Uf));
-        hashSet.add(Integer.valueOf(aob.Fi));
+    public dv1(jv1 jv1Var, Activity activity, zv1 zv1Var, ArrayList arrayList, boolean z, boolean z2, wqb wqbVar, boolean z3, s67 s67Var) {
+        super(activity, zv1Var, arrayList, null, null, z, null, null, false, false, z2, null, wqbVar);
+        this.V2 = jv1Var;
+        this.U2 = s67Var;
+        this.V1 = z3;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float height = (getHeight() - hl.L(32.0f)) / 2.0f;
-        float max = Math.max((getWidth() - this.f) - hl.L(4.0f), getHeight()) * this.b;
-        float L = hl.L(16.0f) + max;
-        RectF rectF = hl.P;
-        rectF.set(hl.L(14.0f) - max, (hl.L(4.0f) + height) - max, hl.L(6.0f) + this.f + max, (getHeight() - hl.L(12.0f)) + max);
-        Path path = this.a;
-        path.rewind();
-        path.addRoundRect(rectF, L, L, Path.Direction.CW);
-        canvas.clipPath(path);
-        canvas.drawColor(this.e);
-        canvas.saveLayerAlpha(rectF, (int) ((1.0f - (Math.min(0.5f, this.b) / 0.5f)) * 255.0f), 31);
-        canvas.translate(hl.L(10.0f), height);
-        ep0 ep0Var = this.n;
-        if (ep0Var != null) {
-            ep0Var.setDrawBackgroundDrawable(false);
-            this.n.draw(canvas);
-            this.n.setDrawBackgroundDrawable(true);
+    public final void H() {
+        int i;
+        zv1 zv1Var = this.V2.a;
+        Activity parentActivity = zv1Var.getParentActivity();
+        i = ((e) zv1Var).classGuid;
+        hm.V2(parentActivity, i);
+        super.H();
+        if (zv1Var.a0.getVisibility() == 0) {
+            zv1Var.fragmentView.requestLayout();
         }
-        canvas.restore();
-        canvas.translate((1.0f - this.b) * (-hl.L(8.0f)), 0.0f);
-        super.draw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        if (getParent() instanceof View) {
-            i3 = ((View) getParent()).getHeight();
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int i2;
+        zv1 zv1Var = this.V2.a;
+        int i3 = zv1.Dd;
+        zv1Var.i6();
+        if (zv1Var.N3 != null && z) {
+            if (zj6Var.m() == 1) {
+                if (((TLRPC.Dialog) zj6Var.n(0)).id == zv1Var.getUserConfig().e()) {
+                    i2 = i;
+                    if (d41.b0(zv1Var).h0(i2, ((TLRPC.Dialog) zj6Var.n(0)).id)) {
+                        return;
+                    }
+                } else {
+                    i2 = i;
+                }
+                zv1Var.N3.k(((TLRPC.Dialog) zj6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+                return;
+            }
+            zv1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(zj6Var.m()), null, null);
+        }
+    }
+
+    @Override
+    public final void N0(View view) {
+        leb lebVar;
+        zv1 zv1Var = this.V2.a;
+        n67 n67Var = null;
+        if (view instanceof hha) {
+            lebVar = neb.b((hha) view);
         } else {
-            i3 = 0;
+            lebVar = null;
         }
-        if (i3 > 0) {
-            size = Math.min(size, i3);
+        ArrayList arrayList = new ArrayList();
+        s67 s67Var = this.U2;
+        if (s67Var.c1() != 0) {
+            n67Var = (n67) zv1Var.P6.f(s67Var.c1());
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.getMode(i2)));
-    }
-
-    public void setBotMenuButton(ep0 ep0Var) {
-        this.n = ep0Var;
-        invalidate();
-    }
-
-    public void setMeasuredButtonWidth(int i) {
-        this.f = i;
-        invalidate();
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        this.e = vm2.f(f, aob.w0(null, aob.Uf, false), this.c);
-        for (int i = 0; i < getChildCount(); i++) {
-            getChildAt(i).setAlpha(f);
+        if (n67Var != null) {
+            arrayList.addAll(n67Var.d);
+        } else {
+            arrayList.add(s67Var);
         }
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.d) {
-                this.c = aob.w0(null, aob.Fi, false);
-            }
-            if (this.e != 0) {
-                this.e = vm2.f(this.b, aob.w0(null, aob.Uf, false), this.c);
-                invalidate();
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+        seb D = seb.D(zv1Var.getParentActivity(), this.a);
+        D.S = new yu1(this, D, view, (byte) 0);
+        D.U(lebVar, zab.x(arrayList));
     }
 }

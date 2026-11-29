@@ -1,80 +1,89 @@
 package defpackage;
+public final class eca {
+    public static final dca Companion = new Object();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-public final class eca extends ImageSpan {
-    public static t2c b;
-    public final byte a = 1;
-
-    public eca() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eca.<init>():void");
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = getDrawable();
-                canvas.save();
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = fontMetricsInt.descent;
-                canvas.translate(f, ((i4 + i6) - ((i6 - fontMetricsInt.ascent) / 2)) - ((drawable.getBounds().bottom - drawable.getBounds().top) / 2));
-                if (ob6.a0) {
-                    canvas.scale(-1.0f, 1.0f, drawable.getIntrinsicWidth() / 2, drawable.getIntrinsicHeight() / 2);
-                }
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                return;
+    public eca(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
         }
+        fze.a(i, 31, cca.a.d());
+        throw null;
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                Rect bounds = getDrawable().getBounds();
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.descent;
-                    int i4 = fontMetricsInt2.ascent;
-                    int i5 = ((i3 - i4) / 2) + i4;
-                    int i6 = (bounds.bottom - bounds.top) / 2;
-                    int i7 = i5 - i6;
-                    fontMetricsInt.ascent = i7;
-                    fontMetricsInt.top = i7;
-                    int i8 = i5 + i6;
-                    fontMetricsInt.bottom = i8;
-                    fontMetricsInt.descent = i8;
-                }
-                return bounds.right;
-            default:
-                return super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 1:
-                float textSize = textPaint.getTextSize() * 0.89f;
-                int i = (int) (0.02f * textSize);
-                getDrawable().setBounds(0, i, (int) textSize, ((int) (textSize * 1.25f)) + i);
-                super.updateDrawState(textPaint);
-                return;
-            default:
-                super.updateDrawState(textPaint);
-                return;
+        if (!(obj instanceof eca)) {
+            return false;
         }
+        eca ecaVar = (eca) obj;
+        if (pt5.a(this.a, ecaVar.a) && pt5.a(this.b, ecaVar.b) && pt5.a(this.c, ecaVar.c) && pt5.a(this.d, ecaVar.d) && pt5.a(this.e, ecaVar.e)) {
+            return true;
+        }
+        return false;
     }
 
-    public eca(Drawable drawable) {
-        super(drawable);
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int i = 0;
+        Boolean bool = this.a;
+        if (bool == null) {
+            hashCode = 0;
+        } else {
+            hashCode = bool.hashCode();
+        }
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
+    }
+
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public eca(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

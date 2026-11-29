@@ -1,59 +1,31 @@
 package defpackage;
+public final class fr9 implements Runnable {
+    public final byte a;
+    public final ir9 b;
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class fr9 implements VideoSink {
-    public volatile ke8 a;
-    public volatile gmc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final v59 f = new v59(this, (byte) 22);
-    public final ir9 h;
-
-    public fr9(ir9 ir9Var) {
-        this.h = ir9Var;
-    }
-
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (this.e < j) {
-            if (elapsedRealtime - j >= 700) {
-                return false;
-            }
-            return true;
-        } else if (elapsedRealtime - this.e >= 5000) {
-            return false;
-        } else {
-            return true;
-        }
+    public fr9(ir9 ir9Var, byte b) {
+        this.a = b;
+        this.b = ir9Var;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.e > 5000) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            hl.c3(this.f);
-        }
-        ke8 ke8Var = this.a;
-        gmc gmcVar = this.b;
-        if (ke8Var != null) {
-            ke8Var.onFrame(videoFrame);
-        }
-        if (gmcVar != null) {
-            gmcVar.onFrame(videoFrame);
+    public final void run() {
+        byte b = this.a;
+        ir9 ir9Var = this.b;
+        switch (b) {
+            case 0:
+                ir9Var.c();
+                return;
+            default:
+                ir9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(r53.h).setDuration(280L).start();
+                ir9Var.c = System.currentTimeMillis();
+                ir9Var.invalidate();
+                try {
+                    ir9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                hm.d3(ir9Var.h, 59500L);
+                return;
         }
     }
 }

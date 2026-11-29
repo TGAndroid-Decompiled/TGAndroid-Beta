@@ -1,18 +1,31 @@
 package defpackage;
-public final class t70 implements zq7 {
-    public static final t70 a = new Object();
-    public static final sa4 b = sa4.c("processName");
-    public static final sa4 c = sa4.c("pid");
-    public static final sa4 d = sa4.c("importance");
-    public static final sa4 e = sa4.c("defaultProcess");
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        mo8 mo8Var = (mo8) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, mo8Var.a);
-        ar7Var.e(c, mo8Var.b);
-        ar7Var.e(d, mo8Var.c);
-        ar7Var.d(e, mo8Var.d);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
+public abstract class t70 {
+    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+
+    public static void a(File file, ArrayList arrayList) {
+        File[] listFiles;
+        if (file != null && (listFiles = file.listFiles()) != null) {
+            for (File file2 : listFiles) {
+                if (file2.isDirectory()) {
+                    a(file2, arrayList);
+                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
+                    arrayList.add(new s70(file2));
+                }
+            }
+        }
+    }
+
+    public static void b(File file) {
+        String absolutePath;
+        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
+            return;
+        }
+        a.remove(absolutePath);
     }
 }

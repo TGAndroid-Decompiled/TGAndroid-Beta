@@ -3,34 +3,33 @@ package defpackage;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
-import org.telegram.ui.p;
 public final class s28 extends AnimatorListenerAdapter {
     public final byte a;
     public final boolean b;
-    public final p c;
+    public final j38 c;
 
-    public s28(p pVar, boolean z, byte b) {
+    public s28(j38 j38Var, boolean z, byte b) {
         this.a = b;
-        this.c = pVar;
+        this.c = j38Var;
         this.b = z;
     }
 
     @Override
     public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        p pVar = this.c;
+        j38 j38Var = this.c;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = pVar.w;
+                AnimatorSet animatorSet = j38Var.N;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    pVar.w = null;
+                    j38Var.N = null;
                     return;
                 }
                 return;
             default:
-                AnimatorSet animatorSet2 = pVar.w;
+                AnimatorSet animatorSet2 = j38Var.N;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    pVar.w = null;
+                    j38Var.N = null;
                     return;
                 }
                 return;
@@ -41,28 +40,28 @@ public final class s28 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
         boolean z = this.b;
-        p pVar = this.c;
+        j38 j38Var = this.c;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = pVar.w;
+                AnimatorSet animatorSet = j38Var.N;
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     if (!z) {
-                        pVar.r.setVisibility(4);
+                        j38Var.O.setVisibility(4);
                         return;
                     } else {
-                        pVar.n.getContentView().setVisibility(4);
+                        j38Var.M.getContentView().setVisibility(4);
                         return;
                     }
                 }
                 return;
             default:
-                AnimatorSet animatorSet2 = pVar.w;
+                AnimatorSet animatorSet2 = j38Var.N;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        pVar.s.setVisibility(4);
+                        j38Var.Q.setVisibility(4);
                         return;
                     } else {
-                        pVar.V.setVisibility(4);
+                        j38Var.P.setVisibility(4);
                         return;
                     }
                 }

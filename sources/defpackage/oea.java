@@ -1,91 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class oea extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+import java.util.concurrent.atomic.AtomicReference;
+public final class oea extends yib implements kt4 {
+    public final byte a;
+    public boolean b;
+    public final qea c;
 
-    public oea(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = c00.e(context, 2131231108);
-            this.d = c00.e(context, 2131232750);
-            this.e = c00.e(context, 2131232751);
-        } else if (i == 5) {
-            this.c = c00.e(context, 2131231175);
-            this.d = c00.e(context, 2131232750);
-            this.e = c00.e(context, 2131232751);
-        } else if (i == 1) {
-            this.c = c00.e(context, 2131232749);
-            this.d = c00.e(context, 2131232750);
-            this.e = c00.e(context, 2131232751);
-        } else {
-            this.c = c00.e(context, 2131230868);
-            this.d = c00.e(context, 2131230869);
-            this.e = c00.e(context, 2131230870);
+    public oea(qea qeaVar, fy2 fy2Var, byte b) {
+        super(2, fy2Var);
+        this.a = b;
+        this.c = qeaVar;
+    }
+
+    @Override
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        byte b = this.a;
+        qea qeaVar = this.c;
+        switch (b) {
+            case 0:
+                return new oea(qeaVar, fy2Var, (byte) 0);
+            default:
+                return new oea(qeaVar, fy2Var, (byte) 1);
         }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oea.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return hl.L(100.0f);
-            }
-            if (b == 2) {
-                return hl.L(74.0f);
-            }
-            if (b == 1) {
-                return hl.L(40.0f);
-            }
-            return hl.L(180.0f);
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        icc iccVar = icc.a;
+        az2 az2Var = (az2) obj;
+        fy2 fy2Var = (fy2) obj2;
+        switch (b) {
+            case 0:
+                return ((oea) create(az2Var, fy2Var)).invokeSuspend(iccVar);
+            default:
+                return ((oea) create(az2Var, fy2Var)).invokeSuspend(iccVar);
         }
-        return hl.L(42.0f);
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return hl.L(100.0f);
-            }
-            if (b == 2) {
-                return hl.L(74.0f);
-            }
-            if (b == 1) {
-                return hl.L(40.0f);
-            }
-            return hl.L(120.0f);
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        qea qeaVar = this.c;
+        bz2 bz2Var = bz2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        w0f.b(obj);
+                    } else {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    w0f.b(obj);
+                    pn4 data = qeaVar.b.getData();
+                    final AtomicReference atomicReference = qeaVar.c;
+                    qn4 qn4Var = new qn4() {
+                        @Override
+                        public final Object c(Object obj2, fy2 fy2Var) {
+                            atomicReference.set((eca) obj2);
+                            return icc.a;
+                        }
+
+                        public final boolean equals(Object obj2) {
+                            if ((obj2 instanceof qn4) && (obj2 instanceof nea)) {
+                                return new ga(atomicReference).equals(new ga(atomicReference));
+                            }
+                            return false;
+                        }
+
+                        public final int hashCode() {
+                            int i;
+                            AtomicReference atomicReference2 = atomicReference;
+                            if (atomicReference2 != null) {
+                                i = atomicReference2.hashCode();
+                            } else {
+                                i = 0;
+                            }
+                            return ((((((((((AtomicReference.class.hashCode() + (i * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
+                        }
+                    };
+                    this.b = true;
+                    if (data.j(qn4Var, this) == bz2Var) {
+                        return bz2Var;
+                    }
+                }
+                return icc.a;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        w0f.b(obj);
+                        return obj;
+                    }
+                    okb.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                w0f.b(obj);
+                pn4 data2 = qeaVar.b.getData();
+                this.b = true;
+                Object a = cqe.a(data2, this);
+                if (a == bz2Var) {
+                    return bz2Var;
+                }
+                return a;
         }
-        return hl.L(42.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
     }
 }

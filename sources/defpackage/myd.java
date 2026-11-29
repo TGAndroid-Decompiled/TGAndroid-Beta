@@ -1,17 +1,12 @@
 package defpackage;
-public final class myd implements zq7 {
-    public static final myd a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.util.List;
+public abstract class myd {
+    public static String a(String str) {
+        if (str != null) {
+            return ufb.s(new ufb(str, (List) null));
         }
-        throw new ClassCastException();
+        no5.i("applicationId cannot be null");
+        return null;
     }
 }

@@ -1,127 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicReference;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-public final class oy8 {
-    public final AtomicReference a;
-    public final Object b;
-    public final Object c;
-    public Object d;
-    public final Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+public final class oy8 implements nc6 {
+    public final ry8 E;
+    public final Uri b;
+    public final v4b c;
+    public final oz6 d;
+    public final ry8 e;
+    public final us2 f;
+    public volatile boolean n;
+    public long s;
+    public y4c x;
+    public boolean y;
+    public final v21 h = new Object();
+    public boolean r = true;
+    public final long a = ic6.h.getAndIncrement();
+    public v83 w = b(0, null);
 
-    public oy8(Context context, dab dabVar) {
-        this.a = new AtomicReference();
-        this.b = new AtomicBoolean(false);
-        this.h = new ly8(this, (byte) 0);
-        this.c = dabVar;
-        this.e = uc7.s1(yac.t0).N2;
-        Utilities.e.c(new ep8(this, context, (byte) 19));
+    public oy8(ry8 ry8Var, Uri uri, p83 p83Var, oz6 oz6Var, ry8 ry8Var2, us2 us2Var) {
+        this.E = ry8Var;
+        this.b = uri;
+        this.c = new v4b(p83Var);
+        this.d = oz6Var;
+        this.e = ry8Var2;
+        this.f = us2Var;
     }
 
-    public static void e(String str, JSONObject jSONObject) {
-        String str2 = str + jSONObject.toString();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str2, null);
-        }
-    }
-
-    public final void a(xab xabVar) {
-        this.f = xabVar;
-        if (this.a.get() != null && !((AtomicBoolean) this.b).get()) {
-            Utilities.e.a((ly8) this.h);
-            Utilities.e.d((ly8) this.h, d());
-        }
-    }
-
-    public final hba b(int i) {
-        hba hbaVar = null;
-        try {
-            if (!ik8.c(2, i)) {
-                JSONObject F = ((ri6) this.e).F();
-                if (F != null) {
-                    hba c0 = ((ve9) this.d).c0(F);
-                    e("Loaded cached settings: ", F);
-                    long currentTimeMillis = System.currentTimeMillis();
-                    if (!ik8.c(3, i) && c0.c < currentTimeMillis) {
-                        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                            Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
-                            return null;
-                        }
-                    } else {
-                        try {
-                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
-                            }
-                            return c0;
-                        } catch (Exception e) {
-                            hbaVar = c0;
-                            e = e;
-                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
-                            return hbaVar;
-                        }
-                    }
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
-                }
-            }
-            return null;
-        } catch (Exception e2) {
-            e = e2;
-        }
-    }
-
-    public final hba c() {
-        return (hba) this.a.get();
-    }
-
-    public final long d() {
-        if (((my8) this.d) == null) {
-            return 750L;
-        }
-        int o = xea.o();
-        if (o != 1) {
-            if (o != 2) {
-                return 800L;
-            }
-            return 80L;
-        }
-        return 400L;
-    }
-
-    public final void f(boolean z) {
-        if (((AtomicBoolean) this.b).getAndSet(z) != z) {
-            if (z) {
-                Utilities.e.a((ly8) this.h);
-                if (((my8) this.d) != null) {
-                    this.d = null;
-                    hl.c3(new ly8(this, (byte) 1));
+    @Override
+    public final void a() {
+        h83 h83Var;
+        h94 h94Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
+            try {
+                long j = this.h.a;
+                v83 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
                     return;
                 }
-                return;
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                if (list != null && !list.isEmpty()) {
+                    str = (String) list.get(0);
+                } else {
+                    str = null;
+                }
+                if (open != -1) {
+                    open += j;
+                    ry8 ry8Var = this.E;
+                    ry8Var.I.post(new ly8(ry8Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = ln5.d(this.c.a.getResponseHeaders());
+                v4b v4bVar = this.c;
+                ln5 ln5Var = this.E.K;
+                if (ln5Var != null && (i = ln5Var.f) != -1) {
+                    h83Var = new jn5(v4bVar, i, this);
+                    y4c y = this.E.y(new qy8(0, true));
+                    this.x = y;
+                    y.g(ry8.m0);
+                } else {
+                    h83Var = v4bVar;
+                }
+                this.d.V(h83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (h94Var = (h94) this.d.c) != null) {
+                    h94 a = h94Var.a();
+                    if (a instanceof vj7) {
+                        ((vj7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    oz6 oz6Var = this.d;
+                    long j3 = this.s;
+                    h94 h94Var2 = (h94) oz6Var.c;
+                    h94Var2.getClass();
+                    h94Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        us2 us2Var = this.f;
+                        synchronized (us2Var) {
+                            while (!us2Var.b) {
+                                us2Var.a.getClass();
+                                us2Var.wait();
+                            }
+                        }
+                        oz6 oz6Var2 = this.d;
+                        v21 v21Var = this.h;
+                        h94 h94Var3 = (h94) oz6Var2.c;
+                        h94Var3.getClass();
+                        kc3 kc3Var = (kc3) oz6Var2.d;
+                        kc3Var.getClass();
+                        i2 = h94Var3.b(kc3Var, v21Var);
+                        long N = this.d.N();
+                        if (N > this.E.s + j) {
+                            this.f.d();
+                            ry8 ry8Var2 = this.E;
+                            ry8Var2.I.post(ry8Var2.H);
+                            j = N;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.N() != -1) {
+                    this.h.a = this.d.N();
+                }
+                wje.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.N() != -1) {
+                    this.h.a = this.d.N();
+                }
+                wje.a(this.c);
             }
-            Utilities.e.a((ly8) this.h);
-            Utilities.e.d((ly8) this.h, d());
         }
     }
 
-    public oy8(Context context, cca ccaVar, z3f z3fVar, ve9 ve9Var, ri6 ri6Var, sc3 sc3Var, p63 p63Var) {
-        AtomicReference atomicReference = new AtomicReference();
-        this.a = atomicReference;
-        this.h = new AtomicReference(new TaskCompletionSource());
-        this.b = context;
-        this.c = ccaVar;
-        this.d = ve9Var;
-        this.e = ri6Var;
-        this.f = sc3Var;
-        this.g = p63Var;
-        atomicReference.set(faf.z0(z3fVar));
+    public final v83 b(long j, String str) {
+        Map map = ry8.l0;
+        if (str != null && !str.startsWith("W/")) {
+            kq kqVar = new kq(4);
+            kqVar.y(map.entrySet());
+            kqVar.x("If-Range", str);
+            map = kqVar.f();
+        }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        kze.l(uri, "The uri must be set.");
+        return new v83(uri, 1, null, map, j, -1L, str2, 6);
+    }
+
+    @Override
+    public final void c() {
+        this.n = true;
     }
 }

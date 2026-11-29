@@ -1,22 +1,33 @@
 package defpackage;
+public final class or9 implements Runnable {
+    public final byte a;
+    public final bs9 b;
+    public final Exception c;
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
-public final class or9 extends oc3 {
-    @Override
-    public final void a(Context context, int i, y30 y30Var, Handler handler, n64 n64Var, ArrayList arrayList) {
-        arrayList.add(new km6(context, this.b, handler, n64Var, y30Var));
+    public or9(bs9 bs9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = bs9Var;
+        this.c = exc;
     }
 
     @Override
-    public final void c(Context context, int i, Handler handler, n64 n64Var, ArrayList arrayList) {
-        zm6 zm6Var = new zm6(context);
-        zm6Var.c = this.b;
-        zm6Var.d = (short) 5000;
-        zm6Var.e = handler;
-        zm6Var.f = n64Var;
-        zm6Var.g = (byte) 50;
-        arrayList.add(new bn6(zm6Var));
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        bs9 bs9Var = this.b;
+        switch (b) {
+            case 0:
+                bs9Var.h(exc);
+                return;
+            case 1:
+                bs9Var.h(exc);
+                return;
+            case 2:
+                bs9Var.h(exc);
+                return;
+            default:
+                bs9Var.h(exc);
+                return;
+        }
     }
 }

@@ -1,12 +1,19 @@
 package defpackage;
+public final class ig3 extends RuntimeException {
+    public final transient sy2 a;
 
-import android.graphics.Canvas;
-public final class ig3 extends vl {
+    public ig3(sy2 sy2Var) {
+        this.a = sy2Var;
+    }
+
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(hl.L(-2.0f), hl.L(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
+
+    @Override
+    public final String getLocalizedMessage() {
+        return this.a.toString();
     }
 }

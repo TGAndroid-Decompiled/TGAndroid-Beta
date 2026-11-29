@@ -1,9 +1,9 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
-public final class o7a {
-    public volatile TLRPC.TL_photo a;
-    public volatile String b;
-    public CountDownLatch c;
+import android.view.View;
+public final class o7a extends hd3 {
+    @Override
+    public final float A(View view) {
+        return 0.3f;
+    }
 }

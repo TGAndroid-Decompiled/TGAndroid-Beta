@@ -1,74 +1,19 @@
 package defpackage;
+public final class wk4 {
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public short i;
+    public float j;
+    public float k;
+    public final xk4 l;
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public abstract class wk4 extends sy9 {
-    public final boolean d;
-
-    public wk4(boolean z) {
-        this.d = z;
+    public wk4(xk4 xk4Var) {
+        this.l = xk4Var;
     }
-
-    @Override
-    public final boolean a() {
-        if (k() > j()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        if (k() < i()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
-        }
-        l(Math.min(i(), Math.max(j(), k() + h)));
-    }
-
-    @Override
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
-        }
-    }
-
-    @Override
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
-        }
-        if (i == s4.j.a()) {
-            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-            return true;
-        }
-        return false;
-    }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

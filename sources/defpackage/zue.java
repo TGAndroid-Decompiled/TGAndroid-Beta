@@ -1,41 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
-public abstract class zue {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class zue extends w15 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        if (queryLocalInterface instanceof jdf) {
+            return (jdf) queryLocalInterface;
+        }
+        return new jdf(iBinder);
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2;
-        int i3 = b & 255;
-        int i4 = b & 3;
-        if (i4 != 0) {
-            i = 2;
-            if (i4 != 1 && i4 != 2) {
-                i = b2 & 63;
-            }
-        } else {
-            i = 1;
-        }
-        int i5 = i3 >> 3;
-        int i6 = i5 & 3;
-        if (i5 >= 16) {
-            i2 = 2500 << i6;
-        } else if (i5 >= 12) {
-            i2 = 10000 << (i5 & 1);
-        } else if (i6 == 3) {
-            i2 = 60000;
-        } else {
-            i2 = 10000 << i6;
-        }
-        return i * i2;
+    @Override
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

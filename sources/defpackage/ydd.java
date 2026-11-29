@@ -1,6 +1,9 @@
 package defpackage;
-public interface ydd {
-    void b0(String str, long j, int i, kdd kddVar, long j2, long j3);
+public final class ydd {
+    public static final hg6 b = new hg6("DiscoveryManager", null);
+    public final sgd a;
 
-    void t0(String str, long j, long j2, long j3);
+    public ydd(sgd sgdVar) {
+        this.a = sgdVar;
+    }
 }

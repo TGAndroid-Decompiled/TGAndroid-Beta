@@ -1,43 +1,48 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
-public final class x75 extends TextView {
-    public final RectF a;
-    public final Paint b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class x75 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
 
-    public x75(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public x75(nd6 nd6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = nd6Var;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), this.b);
-        super.dispatchDraw(canvas);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                hm.c3(new pt1((db5) obj, tLObject, this.c, this.b, (byte) 4));
+                return;
+            case 1:
+                nd6 nd6Var = (nd6) obj;
+                if (tLObject instanceof Vector) {
+                    hm.c3(new pt1(nd6Var, (Vector) tLObject, this.b, this.c, (byte) 6));
+                    return;
+                }
+                return;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                return;
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, hl.L(8.0f), hl.L(8.0f), paint);
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    public x75(kp7 kp7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = kp7Var;
+        this.c = i;
+        this.b = z;
     }
 }

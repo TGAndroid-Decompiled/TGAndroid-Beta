@@ -1,46 +1,60 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-public final class f1b {
-    public final sk4 a;
-    public o46 b;
-    public final int c;
-    public final g1b d;
+import android.widget.LinearLayout;
+public final class f1b extends LinearLayout {
+    private final Path a;
+    public final Matrix b;
+    public final RadialGradient c;
+    public final Paint d;
+    public final um e;
 
-    public f1b(g1b g1bVar, int i) {
-        this.d = g1bVar;
-        this.c = i;
-        ?? view = new View(g1bVar.getContext());
-        view.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        view.e = textPaint;
-        view.f = new Paint(1);
-        Paint paint = new Paint(1);
-        view.h = paint;
-        Paint paint2 = new Paint(1);
-        view.n = paint2;
-        view.x = hl.L(35.0f);
-        view.y = hl.L(22.0f);
-        view.E = hl.L(8.0f);
-        view.F = hl.L(3.5f);
-        view.G = new RectF();
-        view.H = 0.0f;
-        textPaint.setTextSize(hl.L(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(hl.N(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(hl.L(2.0f));
-        this.a = view;
-        view.setPadding(hl.L(16.0f), 0, hl.L(16.0f), 0);
-        g1bVar.h.addView(view);
-        g1bVar.n.add(this);
+    public f1b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, um umVar) {
+        super(context);
+        this.b = matrix;
+        this.c = radialGradient;
+        this.d = paint;
+        this.e = umVar;
+        this.a = new Path();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float L = hm.L(10.0f);
+        RectF rectF = hm.P;
+        rectF.set(0.0f, hm.L(2.0f) + 1, getWidth(), getHeight() + L);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, L, L, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.postTranslate(getWidth() / 2.0f, hm.L(100.0f));
+        this.c.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, hm.L(100.0f));
+        sta.a(canvas, 0, this.e, getWidth(), hm.L(180.0f), 1.0f, 1.0f);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e.b();
     }
 }

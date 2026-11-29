@@ -1,26 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class djf implements cjf {
-    public final ArrayList a;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class djf {
+    public final int a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+    public final byte c;
+    public final Bundle d;
+    public final byte e;
 
-    public djf(Context context, wif wifVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        wifVar.getClass();
-        arrayList.add(new njf(context, wifVar));
+    public djf(int i, int i2, Bundle bundle, byte b) {
+        this.e = b;
+        this.a = i;
+        this.c = i2;
+        this.d = bundle;
     }
 
-    @Override
-    public final void a(rx rxVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((cjf) obj).a(rxVar);
+    public final boolean a() {
+        switch (this.e) {
+            case 0:
+                return true;
+            default:
+                return false;
         }
+    }
+
+    public final void b(Bundle bundle) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String djfVar = toString();
+            String valueOf = String.valueOf(bundle);
+            StringBuilder sb = new StringBuilder(djfVar.length() + 16 + valueOf.length());
+            sb.append("Finishing ");
+            sb.append(djfVar);
+            sb.append(" with ");
+            sb.append(valueOf);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setResult(bundle);
+    }
+
+    public final void c(v40 v40Var) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String djfVar = toString();
+            String obj = v40Var.toString();
+            StringBuilder sb = new StringBuilder(djfVar.length() + 14 + obj.length());
+            sb.append("Failing ");
+            sb.append(djfVar);
+            sb.append(" with ");
+            sb.append(obj);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setException(v40Var);
+    }
+
+    public final String toString() {
+        byte b = this.c;
+        int length = String.valueOf((int) b).length();
+        int i = this.a;
+        int length2 = String.valueOf(i).length();
+        boolean a = a();
+        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
+        sb.append("Request { what=");
+        sb.append((int) b);
+        sb.append(" id=");
+        sb.append(i);
+        sb.append(" oneWay=");
+        sb.append(a);
+        sb.append("}");
+        return sb.toString();
     }
 }

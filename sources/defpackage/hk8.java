@@ -1,3 +1,6 @@
 package defpackage;
-public final class hk8 extends hu4 {
+
+import org.telegram.tgnet.TLRPC;
+public interface hk8 {
+    void a(TLRPC.MessageMedia messageMedia);
 }

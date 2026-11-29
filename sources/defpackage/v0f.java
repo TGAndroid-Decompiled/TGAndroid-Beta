@@ -1,17 +1,32 @@
 package defpackage;
-public final class v0f implements zq7 {
-    public static final v0f a = new Object();
+public final class v0f implements d2f {
+    public d2f[] a;
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (d2f d2fVar : this.a) {
+            if (d2fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final s4f zzb(Class cls) {
+        d2f[] d2fVarArr;
+        String str;
+        for (d2f d2fVar : this.a) {
+            if (d2fVar.zza(cls)) {
+                return d2fVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

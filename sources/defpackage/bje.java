@@ -1,40 +1,20 @@
 package defpackage;
+public interface bje {
+    void a(Object obj, byte[] bArr, int i, int i2, on6 on6Var);
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
-public abstract class bje {
-    public static float[] a;
+    boolean b(dae daeVar, dae daeVar2);
 
-    public static int a(int i, boolean z) {
-        float f;
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        float f2 = fArr2[2];
-        if (z) {
-            f = -0.05f;
-        } else {
-            f = 0.07f;
-        }
-        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f3 = fArr3[1];
-        if (f3 > 0.1f && f3 <= 0.95f) {
-            if (f3 <= 0.5f) {
-                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
-            } else if (f3 > 0.8f) {
-                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
-            }
-        }
-        return Color.HSVToColor(a);
-    }
+    int c(dae daeVar);
 
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
-    }
+    boolean d(Object obj);
+
+    void e(Object obj, ha9 ha9Var);
+
+    int f(dae daeVar);
+
+    dae zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

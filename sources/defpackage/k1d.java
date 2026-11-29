@@ -1,14 +1,27 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
-public abstract class k1d {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class k1d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final l1d b;
+
+    public k1d(l1d l1dVar, byte b) {
+        this.a = b;
+        this.b = l1dVar;
     }
 
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l1d l1dVar = this.b;
+        switch (b) {
+            case 0:
+                l1dVar.E = null;
+                return;
+            default:
+                l1dVar.E = null;
+                return;
+        }
     }
 }

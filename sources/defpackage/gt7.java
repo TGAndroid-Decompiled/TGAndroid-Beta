@@ -1,66 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class gt7 implements icc {
-    public final vra a;
-    public final long b;
-    public final long c;
-    public final Context d;
-    public final int e;
-    public final vnb f;
-    public final TL_stars.TL_starGiftUnique g;
-    public final long h;
-    public final TLRPC.TL_textWithEntities i;
-    public final boolean j;
-    public final d31 k;
-    public final wra l;
-    public final xra m;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.lang.reflect.Field;
+public final class gt7 extends d7d implements um5 {
+    public final Object b;
 
-    public gt7(vra vraVar, long j, long j2, Context context, int i, vnb vnbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j3, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, d31 d31Var, wra wraVar, xra xraVar) {
-        this.a = vraVar;
-        this.b = j;
-        this.c = j2;
-        this.d = context;
-        this.e = i;
-        this.f = vnbVar;
-        this.g = tL_starGiftUnique;
-        this.h = j3;
-        this.i = tL_textWithEntities;
-        this.j = z;
-        this.k = d31Var;
-        this.l = wraVar;
-        this.m = xraVar;
+    public gt7(Object obj) {
+        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
+        this.b = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        Long l = (Long) obj;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-        Boolean bool = Boolean.FALSE;
-        vra vraVar = this.a;
-        vraVar.a(bool);
-        int i = (l.longValue() > 0L ? 1 : (l.longValue() == 0L ? 0 : -1));
-        long j = this.c;
-        Context context = this.d;
-        int i2 = this.e;
-        vnb vnbVar = this.f;
-        if (i > 0 && l.longValue() + this.b >= 100000000 + j) {
-            long longValue = l.longValue();
-            v06 v06Var = new v06(context, i2, this.g, this.h, this.i, this.j, vnbVar, vraVar, this.k, this.l, this.m);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vnbVar, context);
-            String M0 = ob6.M0(2131749277, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = hl.S2(ob6.a0(null, null, 2131749278, ob6.a0(null, null, 2131749580, c.s(longValue, false))));
-            alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-            alertDialog$Builder.j(ob6.M0(2131746472, null), new tt0(longValue, vraVar, i2, j, v06Var));
-            alertDialog$Builder.o();
-            return;
+    public static um5 T(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        ms7.Z0(context, i2, vnbVar, j, 2131749575);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
+        if (queryLocalInterface instanceof um5) {
+            return (um5) queryLocalInterface;
+        }
+        return new e7d(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
+    }
+
+    public static Object U(um5 um5Var) {
+        if (um5Var instanceof gt7) {
+            return ((gt7) um5Var).b;
+        }
+        IBinder asBinder = um5Var.asBinder();
+        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
+        Field field = null;
+        int i = 0;
+        for (Field field2 : declaredFields) {
+            if (!field2.isSynthetic()) {
+                i++;
+                field = field2;
+            }
+        }
+        if (i == 1) {
+            hze.h(field);
+            if (!field.isAccessible()) {
+                field.setAccessible(true);
+                try {
+                    return field.get(asBinder);
+                } catch (IllegalAccessException e) {
+                    throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
+                } catch (NullPointerException e2) {
+                    throw new IllegalArgumentException("Binder object is null.", e2);
+                }
+            }
+            no5.i("IObjectWrapper declared field not private!");
+            return null;
+        }
+        int length = declaredFields.length;
+        w3d.d(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
+        return null;
     }
 }

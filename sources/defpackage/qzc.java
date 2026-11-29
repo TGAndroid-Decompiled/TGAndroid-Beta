@@ -1,18 +1,28 @@
 package defpackage;
-public final class qzc {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
 
-    public final defpackage.l43 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qzc.a():l43");
+import com.google.android.gms.tasks.OnFailureListener;
+public final class qzc implements OnFailureListener {
+    public final byte a;
+    public final c61 b;
+
+    public qzc(c61 c61Var, byte b) {
+        this.a = b;
+        this.b = c61Var;
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        c61 c61Var = this.b;
+        switch (b) {
+            case 0:
+                fd4.d("wear-auth: /answer send failed: " + exc.getMessage());
+                c61Var.setLoading(false);
+                return;
+            default:
+                fd4.d("wear-auth: /token send failed: " + exc.getMessage());
+                c61Var.setLoading(false);
+                return;
+        }
     }
 }

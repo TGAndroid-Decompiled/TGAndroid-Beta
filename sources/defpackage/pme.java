@@ -1,5 +1,8 @@
 package defpackage;
-public final class pme {
-    public static final pme b = new pme();
-    public final mjd a = new mjd(new Object());
+
+import java.io.IOException;
+public final class pme extends IOException {
+    public pme(Exception exc) {
+        super("Error in decoding CborValue from bytes", exc);
+    }
 }

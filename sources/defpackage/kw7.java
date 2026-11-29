@@ -1,27 +1,38 @@
 package defpackage;
-public final class kw7 implements Runnable {
-    public final byte a;
-    public final dx7 b;
-    public final pp9 c;
 
-    public kw7(dx7 dx7Var, pp9 pp9Var, byte b) {
-        this.a = b;
-        this.b = dx7Var;
-        this.c = pp9Var;
+import android.os.Build;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public final class kw7 {
+    public final LaunchActivity a;
+    public final ArrayList b = new ArrayList();
+    public int c = Integer.MIN_VALUE;
+
+    public kw7(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        pp9 pp9Var = this.c;
-        dx7 dx7Var = this.b;
-        switch (b) {
-            case 0:
-                dx7Var.C0(pp9Var, true);
+    public final void a() {
+        boolean isEmpty = this.b.isEmpty();
+        LaunchActivity launchActivity = this.a;
+        try {
+            if (!isEmpty && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (Build.VERSION.SDK_INT < 24 || !launchActivity.isInMultiWindowMode())) {
+                if (this.c == Integer.MIN_VALUE) {
+                    this.c = launchActivity.getRequestedOrientation();
+                }
+                if (launchActivity.getRequestedOrientation() != 1) {
+                    launchActivity.setRequestedOrientation(1);
+                    return;
+                }
                 return;
-            default:
-                dx7Var.B0(pp9Var);
-                return;
+            }
+            int i = this.c;
+            if (i != Integer.MIN_VALUE) {
+                launchActivity.setRequestedOrientation(i);
+                this.c = Integer.MIN_VALUE;
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 }

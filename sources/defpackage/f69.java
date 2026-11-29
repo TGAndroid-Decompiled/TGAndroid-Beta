@@ -1,211 +1,128 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class f69 implements View.OnLayoutChangeListener {
-    public final j79 a;
-    public final ArrayList b;
-    public final boolean c;
-    public final g69 d;
-    public final hw6 e;
+import j$.util.Objects;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class f69 {
+    public final ImageReceiver a;
+    public wm b;
+    public l79 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = aec.t0;
+    public float h = 1.0f;
 
-    public f69(hw6 hw6Var, j79 j79Var, ArrayList arrayList, boolean z, g69 g69Var) {
-        this.e = hw6Var;
-        this.a = j79Var;
-        this.b = arrayList;
-        this.c = z;
-        this.d = g69Var;
+    public f69(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        final ArrayList arrayList;
-        int i9;
-        int height;
-        int i10;
-        long min;
-        View view2;
-        hw6 hw6Var = this.e;
-        HashMap hashMap = (HashMap) hw6Var.w;
-        d79 d79Var = (d79) hw6Var.e;
-        d79Var.removeOnLayoutChangeListener(this);
-        final ArrayList arrayList2 = new ArrayList();
-        d79Var.E0();
-        int childCount = d79Var.getChildCount();
-        int i11 = 0;
-        int i12 = 0;
-        int i13 = 0;
-        int i14 = 0;
-        boolean z = false;
-        while (true) {
-            arrayList = this.b;
-            if (i11 >= childCount) {
-                break;
+    public final void a(Canvas canvas) {
+        wm wmVar = this.b;
+        Rect rect = this.c;
+        if (wmVar != null) {
+            nm nmVar = wmVar.k;
+            if (nmVar != null) {
+                nmVar.q0((int) (rect.width() * 0.1f));
             }
-            View childAt = d79Var.getChildAt(i11);
-            arrayList2.add(childAt);
-            if (childAt.getTop() < i12) {
-                i12 = childAt.getTop();
-            }
-            if (childAt.getBottom() > i13) {
-                i13 = childAt.getBottom();
-            }
-            if (childAt instanceof pk5) {
-                ((pk5) childAt).b(true, false);
-            }
-            j79 j79Var = this.a;
-            if (j79Var != null && (j79Var.b || hw6Var.c)) {
-                d79Var.getClass();
-                long c = j79Var.c(RecyclerView.S(childAt));
-                if (hashMap.containsKey(Long.valueOf(c)) && (view2 = (View) hashMap.get(Long.valueOf(c))) != null) {
-                    if (view2 instanceof pk5) {
-                        ((pk5) view2).b(false, false);
-                    }
-                    arrayList.remove(view2);
-                    cxe cxeVar = (cxe) hw6Var.r;
-                    if (cxeVar != null) {
-                        cxeVar.d(view2);
-                    }
-                    int top = childAt.getTop() - view2.getTop();
-                    if (top != 0) {
-                        i14 = top;
-                    }
-                    z = true;
-                }
-            }
-            i11++;
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
+            return;
         }
-        hashMap.clear();
-        int size = arrayList.size();
-        int i15 = 0;
-        int i16 = 0;
-        int i17 = Integer.MAX_VALUE;
-        while (i16 < size) {
-            Object obj = arrayList.get(i16);
-            i16++;
-            View view3 = (View) obj;
-            int bottom = view3.getBottom();
-            int top2 = view3.getTop();
-            if (bottom > i15) {
-                i15 = bottom;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
+    }
+
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            wm wmVar = this.b;
+            if (wmVar != null) {
+                wmVar.b(this.f);
+                return;
             }
-            if (top2 < i17) {
-                i17 = top2;
-            }
-            if (view3.getParent() == null) {
-                d79Var.addView(view3);
-                ((x46) hw6Var.f).L(view3);
-            }
-            if (view3 instanceof pk5) {
-                ((pk5) view3).b(true, true);
+            return;
+        }
+        imageReceiver.K();
+        wm wmVar2 = this.b;
+        if (wmVar2 != null) {
+            wmVar2.o(this.f);
+        }
+    }
+
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
             }
         }
-        if (i17 == Integer.MAX_VALUE) {
-            i9 = 0;
-        } else {
-            i9 = i17;
-        }
-        cxe cxeVar2 = (cxe) hw6Var.r;
-        if (cxeVar2 != null) {
-            cxeVar2.b();
-        }
-        if (arrayList.isEmpty()) {
-            i10 = Math.abs(i14);
-        } else {
-            if (this.c) {
-                height = -i12;
-            } else {
-                i15 = d79Var.getHeight() - i9;
-                height = i13 - d79Var.getHeight();
+    }
+
+    public final void e(l79 l79Var) {
+        String str;
+        int i;
+        if (!Objects.equals(this.e, l79Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            wm wmVar = this.b;
+            if (wmVar != null) {
+                wmVar.o(this.f);
+                this.b = null;
             }
-            i10 = height + i15;
-        }
-        final int paddingBottom = d79Var.getPaddingBottom();
-        ValueAnimator valueAnimator = (ValueAnimator) hw6Var.h;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            ((ValueAnimator) hw6Var.h).cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        hw6Var.h = ofFloat;
-        final boolean z2 = this.c;
-        final int i18 = i10;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-            @Override
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                boolean z3;
-                int i19;
-                hw6 hw6Var2 = f69.this.e;
-                d79 d79Var2 = (d79) hw6Var2.e;
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                ArrayList arrayList3 = arrayList;
-                int size2 = arrayList3.size();
-                int i20 = 0;
-                while (true) {
-                    z3 = z2;
-                    i19 = i18;
-                    if (i20 >= size2) {
-                        break;
-                    }
-                    View view4 = (View) arrayList3.get(i20);
-                    float y = view4.getY();
-                    if (view4.getY() + view4.getMeasuredHeight() >= 0.0f && y <= d79Var2.getMeasuredHeight()) {
-                        if (z3) {
-                            view4.setTranslationY((-i19) * floatValue);
-                        } else {
-                            view4.setTranslationY(i19 * floatValue);
-                        }
-                    }
-                    i20++;
-                }
-                int paddingBottom2 = paddingBottom - d79Var2.getPaddingBottom();
-                ArrayList arrayList4 = arrayList2;
-                int size3 = arrayList4.size();
-                for (int i21 = 0; i21 < size3; i21++) {
-                    View view5 = (View) arrayList4.get(i21);
-                    if (z3) {
-                        view5.setTranslationY(((1.0f - floatValue) * i19) + paddingBottom2);
-                    } else {
-                        view5.setTranslationY((1.0f - floatValue) * (-i19));
-                    }
-                }
-                d79Var2.invalidate();
-                h69 h69Var = (h69) hw6Var2.n;
-                if (h69Var != null) {
-                    h69Var.f();
-                }
-            }
-        });
-        ((ValueAnimator) hw6Var.h).addListener(new wd8(this, arrayList2, (byte) 6));
-        long j = 300;
-        if (hw6Var.d) {
+            this.e = l79Var;
+            boolean z = this.i;
             if (z) {
-                ((ValueAnimator) hw6Var.h).setDuration(150L);
-                ((ValueAnimator) hw6Var.h).setInterpolator(k43.g);
+                str = "60_60_firstframe";
             } else {
-                long measuredHeight = ((i18 / d79Var.getMeasuredHeight()) + 1.0f) * 200.0f;
-                if (measuredHeight >= 300) {
-                    j = measuredHeight;
-                }
-                ((ValueAnimator) hw6Var.h).setDuration(Math.min(j, 1300L));
-                ((ValueAnimator) hw6Var.h).setInterpolator(k43.h);
+                str = "60_60";
             }
-        } else {
+            if (l79Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) iu6.d0(this.d).r.get(l79Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(ep5.b(tL_availableReaction.select_animation), str, null, null, sq3.f(tL_availableReaction.select_animation, brb.m6, 0.2f, null), 0L, "tgs", l79Var, 0);
+                    return;
+                }
+                return;
+            }
             if (z) {
-                min = 600;
+                i = 13;
             } else {
-                long measuredHeight2 = ((i18 / d79Var.getMeasuredHeight()) + 1.0f) * 200.0f;
-                if (measuredHeight2 >= 300) {
-                    j = measuredHeight2;
-                }
-                min = Math.min(j, 1300L);
+                i = 1;
             }
-            ((ValueAnimator) hw6Var.h).setDuration(min);
-            ((ValueAnimator) hw6Var.h).setInterpolator(k43.h);
+            wm wmVar2 = new wm(i, aec.t0, l79Var.g);
+            this.b = wmVar2;
+            if (this.g) {
+                wmVar2.b(this.f);
+            }
+            wm wmVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            wmVar3.setColorFilter(porterDuffColorFilter);
         }
-        ((ValueAnimator) hw6Var.h).start();
     }
 }

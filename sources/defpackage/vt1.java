@@ -1,35 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vt1 implements Runnable {
-    public final byte a;
-    public final ju1 b;
-    public final TLRPC.Chat c;
+import java.util.ArrayList;
+public final class vt1 extends if8 {
+    public final ArrayList a;
+    public final boolean[] b;
+    public final zv1 c;
 
-    public vt1(ju1 ju1Var, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = ju1Var;
-        this.c = chat;
+    public vt1(zv1 zv1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = zv1Var;
+        this.a = arrayList;
+        this.b = zArr;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        ju1 ju1Var = this.b;
-        switch (b) {
-            case 0:
-                d31.b0(ju1Var.a).Q(2131623990, 36, ob6.a0(null, null, 2131742467, chat.title)).k(true);
-                return;
-            case 1:
-                ju1Var.n(chat);
-                return;
-            case 2:
-                ju1Var.a(chat);
-                return;
-            default:
-                ju1Var.a.Ba(chat);
-                return;
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (!this.b[size]) {
+                arrayList.remove(size);
+            }
         }
+        this.c.Cb(i2, arrayList, z, z2);
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final hp5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int D(int i, qhc qhcVar) {
+        return i;
     }
 }

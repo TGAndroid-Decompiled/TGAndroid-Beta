@@ -1,30 +1,26 @@
 package defpackage;
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class isc implements Runnable {
+import android.animation.ValueAnimator;
+public final class isc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final AtomicBoolean b;
-    public final FutureTask c;
+    public final ytc b;
 
-    public isc(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+    public isc(ytc ytcVar, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+        this.b = ytcVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        ytc ytcVar = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.R(atomicBoolean, futureTask);
+                ytcVar.P0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                WalletEngine2.D(atomicBoolean, futureTask);
+                ytcVar.L0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ytcVar.X0();
                 return;
         }
     }

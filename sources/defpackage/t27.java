@@ -1,13 +1,27 @@
 package defpackage;
+public final class t27 implements Runnable {
+    public final byte a;
+    public final c37 b;
 
-import android.transition.Transition;
-import android.widget.PopupWindow;
-public abstract class t27 {
-    public static void a(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setEnterTransition(transition);
+    public t27(c37 c37Var, byte b) {
+        this.a = b;
+        this.b = c37Var;
     }
 
-    public static void b(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setExitTransition(transition);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        c37 c37Var = this.b;
+        switch (b) {
+            case 0:
+                c37Var.e();
+                return;
+            case 1:
+                c37.k(c37Var.q, true, true);
+                return;
+            default:
+                c37Var.e();
+                return;
+        }
     }
 }

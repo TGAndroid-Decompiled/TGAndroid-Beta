@@ -1,14 +1,17 @@
 package defpackage;
+public final class xoe implements et7 {
+    public static final xoe a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class xoe {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

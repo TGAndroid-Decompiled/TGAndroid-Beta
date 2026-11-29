@@ -1,64 +1,52 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class q90 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e = new xrb();
-    public Object f;
-    public Object g;
-    public Object h;
-    public Object i;
-    public Object j;
+    public int a;
+    public String b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
+    public int g;
+    public String h;
+    public String i;
+    public byte j;
 
-    public q90(s64 s64Var, n64 n64Var, vgb vgbVar, int i, int i2, int i3, int i4) {
-        this.a = s64Var;
-        this.c = n64Var;
-        this.d = vgbVar;
-        this.f = vgbVar.a(s64Var.t, new qo3(this, (byte) 2));
-        this.g = new udb(this, i);
-        this.h = new vdb(this, i2);
-        this.i = new wdb(this, i3);
-        this.j = new xdb(this, i4);
-        c30 c30Var = new c30(this, (byte) 3);
-        this.b = c30Var;
-        s64Var.m.a(c30Var);
-    }
-
-    public final void a(String str, String str2) {
-        HashMap hashMap = (HashMap) this.h;
-        if (hashMap != null) {
-            hashMap.put(str, str2);
-        } else {
-            grb.i("Property \"autoMetadata\" has not been set");
-        }
-    }
-
-    public final r90 b() {
+    public final r90 a() {
         String str;
-        if (((String) this.a) == null) {
-            str = " transportName";
-        } else {
-            str = "";
+        String str2;
+        String str3;
+        if (this.j == 63 && (str = this.b) != null && (str2 = this.h) != null && (str3 = this.i) != null) {
+            return new r90(this.a, str, this.c, this.d, this.e, this.f, this.g, str2, str3);
         }
-        if (((j34) this.e) == null) {
-            str = str.concat(" encodedPayload");
+        StringBuilder sb = new StringBuilder();
+        if ((this.j & 1) == 0) {
+            sb.append(" arch");
         }
-        if (((Long) this.f) == null) {
-            str = str.concat(" eventMillis");
+        if (this.b == null) {
+            sb.append(" model");
         }
-        if (((Long) this.g) == null) {
-            str = str.concat(" uptimeMillis");
+        if ((this.j & 2) == 0) {
+            sb.append(" cores");
         }
-        if (((HashMap) this.h) == null) {
-            str = str.concat(" autoMetadata");
+        if ((this.j & 4) == 0) {
+            sb.append(" ram");
         }
-        if (str.isEmpty()) {
-            return new r90((String) this.a, (Integer) this.c, (j34) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        if ((this.j & 8) == 0) {
+            sb.append(" diskSpace");
         }
-        grb.i("Missing required properties:".concat(str));
+        if ((this.j & 16) == 0) {
+            sb.append(" simulator");
+        }
+        if ((this.j & 32) == 0) {
+            sb.append(" state");
+        }
+        if (this.h == null) {
+            sb.append(" manufacturer");
+        }
+        if (this.i == null) {
+            sb.append(" modelClass");
+        }
+        okb.g(ht2.o("Missing required properties:", sb));
         return null;
     }
 }

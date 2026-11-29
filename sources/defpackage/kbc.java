@@ -1,73 +1,41 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class kbc {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class kbc extends URLSpan {
+    public final spb a;
+    public boolean b;
 
-    public kbc(int i) {
-        this.a = i;
+    public kbc(String str, spb spbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = spbVar;
     }
 
-    public final a39 a(String str, String str2, pcc pccVar) {
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            jbc jbcVar = (jbc) lruCache.get(str);
-            if (jbcVar != null) {
-                long j = jbcVar.a;
-                if (System.currentTimeMillis() - jbcVar.b < 3600000) {
-                    pccVar.a(Long.valueOf(j));
-                    cc4.b("resolve username from cache " + str + " " + j);
-                    return null;
-                }
-                lruCache.remove(str);
-            }
+    @Override
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
         }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(pccVar);
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(pccVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = hl.a;
-        try {
-            Double.parseDouble(str);
-            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = str;
-            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
-        } catch (NumberFormatException unused) {
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tL_contacts_resolveUsername2.flags |= 1;
-                tL_contacts_resolveUsername2.referer = str2;
-            }
-            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
-        }
-        return new a39(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new isa(this, str, (byte) 21)), (byte) 29);
+        m11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
-            String str2 = user.username;
-            LruCache lruCache = this.b;
-            lruCache.remove(str2);
-            String str3 = user2.username;
-            if (str3 != null) {
-                lruCache.put(str3, new jbc(user2.id));
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        spb spbVar = this.a;
+        if (spbVar != null) {
+            spbVar.a(textPaint);
+            if (textPaint.linkColor == color) {
+                z = true;
+            } else {
+                z = false;
             }
+            textPaint.setUnderlineText(z);
         }
     }
 }

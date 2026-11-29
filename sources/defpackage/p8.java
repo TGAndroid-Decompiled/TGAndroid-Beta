@@ -1,37 +1,53 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-public final class p8 implements fd {
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class p8 implements View.OnTouchListener {
     public final byte a;
-    public final v8 b;
-
-    public p8(v8 v8Var, byte b) {
-        this.a = b;
-        this.b = v8Var;
-    }
 
     @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        v8 v8Var = this.b;
-        switch (b) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    v8Var.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+                break;
             default:
-                qh6 qh6Var = new qh6();
-                qh6Var.G = (byte) 2;
-                v8Var.presentFragment(qh6Var, true);
-                return;
+                if (motionEvent.getActionMasked() == 0 && view.getParent() != null) {
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    return false;
+                }
+                return false;
+            case 28:
+                int i = ChatActivityEnterView.f8;
+                break;
         }
+        return true;
     }
 }

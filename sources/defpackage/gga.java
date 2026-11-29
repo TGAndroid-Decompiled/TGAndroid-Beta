@@ -1,65 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.ImageView;
-public final class gga extends zha {
-    public final eja Q;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class gga extends na9 {
+    public final byte a;
+    public final dha b;
 
-    public gga(eja ejaVar, Context context) {
-        super(context);
-        this.Q = ejaVar;
+    public gga(dha dhaVar, byte b) {
+        this.a = b;
+        this.b = dhaVar;
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        zha zhaVar;
-        int i;
-        float translationX = getTranslationX();
-        super.setTranslationX(f);
-        eja ejaVar = this.Q;
-        zha[] zhaVarArr = ejaVar.n0;
-        if (zhaVarArr[0] == this) {
-            float f2 = translationX - f;
-            vy4 vy4Var = ejaVar.h2;
-            if (vy4Var != null) {
-                float f3 = ejaVar.i2 + f2;
-                ejaVar.i2 = f3;
-                int i2 = (int) f3;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        z21 z21Var;
+        byte b = this.a;
+        dha dhaVar = this.b;
+        switch (b) {
+            case 0:
                 if (i2 != 0) {
-                    ejaVar.i2 = f3 - i2;
-                    vy4Var.h(i2, 0);
+                    dhaVar.V0();
+                    dhaVar.l2 = dhaVar.k2;
                 }
-            }
-        }
-        if (ejaVar.j1 && (zhaVar = zhaVarArr[0]) == this) {
-            float abs = Math.abs(zhaVar.getTranslationX()) / zhaVarArr[0].getMeasuredWidth();
-            ejaVar.g1(abs, zhaVarArr[1].F);
-            if (ejaVar.q()) {
-                byte b = ejaVar.A0;
-                if (b == 2) {
-                    ejaVar.r0 = 1.0f - abs;
-                } else if (b == 1) {
-                    ejaVar.r0 = abs;
+                v31 v31Var = v31.x;
+                if (v31Var != null && (z21Var = v31Var.e) != null && (z21Var.getParent() instanceof View) && ((View) v31.x.e.getParent()).getParent() == dhaVar.w1) {
+                    v31.e();
+                    return;
                 }
-                ejaVar.K1(abs);
-                float U = ejaVar.U(abs);
-                ejaVar.s0 = U;
-                ImageView imageView = ejaVar.u0;
-                if (U != 0.0f && ejaVar.q() && !ejaVar.k0()) {
-                    i = 0;
-                } else {
-                    i = 4;
+                return;
+            case 1:
+                if (i2 != 0) {
+                    dhaVar.V0();
+                    dhaVar.l2 = dhaVar.k2;
+                    return;
                 }
-                imageView.setVisibility(i);
-            } else {
-                ejaVar.r0 = 0.0f;
-            }
-            ejaVar.G1(false);
-        }
-        ejaVar.C();
-        xj3 xj3Var = ejaVar.S0;
-        if (xj3Var != null) {
-            xj3Var.setTranslationY(ejaVar.O1);
+                return;
+            default:
+                if (i2 != 0) {
+                    dhaVar.V0();
+                    dhaVar.l2 = dhaVar.k2;
+                    return;
+                }
+                return;
         }
     }
 }

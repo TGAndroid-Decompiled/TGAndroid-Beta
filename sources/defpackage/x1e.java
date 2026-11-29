@@ -1,17 +1,12 @@
 package defpackage;
-public final class x1e implements zq7 {
-    public static final x1e a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class x1e {
+    public static pd6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new pd6(new sd6(li0.i(configuration)));
         }
-        throw new ClassCastException();
+        return pd6.a(configuration.locale);
     }
 }

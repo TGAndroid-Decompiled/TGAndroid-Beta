@@ -1,19 +1,26 @@
 package defpackage;
-public final class wm4 extends ax2 {
-    public xm4 a;
-    public Object b;
-    public final xm4 c;
-    public int d;
 
-    public wm4(xm4 xm4Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.c = xm4Var;
+import java.util.ArrayList;
+public final class wm4 implements yt3 {
+    public final ArrayList a;
+    public final t43 b;
+
+    public wm4(t43 t43Var, ArrayList arrayList) {
+        this.b = t43Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+    public final void a(qsa qsaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = qsaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(qsaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
+        }
     }
 }

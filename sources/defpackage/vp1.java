@@ -1,22 +1,17 @@
 package defpackage;
+public final class vp1 implements jfc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class vp1 extends y92 {
-    public final zu1 N;
-
-    public vp1(zu1 zu1Var, Activity activity, int i, TLRPC.Document document, vnb vnbVar) {
-        super(activity, i, document, vnbVar);
-        this.N = zu1Var;
+    public vp1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        zu1 zu1Var = this.N;
-        float y2 = zu1Var.g1.getY() + y;
-        this.K = zu1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    public final java.lang.Object run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vp1.run():java.lang.Object");
     }
 }

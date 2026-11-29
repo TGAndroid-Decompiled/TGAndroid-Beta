@@ -1,16 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-public final class lrc extends src {
-    public final nrc E;
+import android.media.VolumeProvider;
+public final class lrc extends VolumeProvider {
+    public final tz3 a;
 
-    public lrc(nrc nrcVar, Context context, jrc jrcVar) {
-        super(context, jrcVar, 2);
-        this.E = nrcVar;
+    public lrc(tz3 tz3Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = tz3Var;
     }
 
     @Override
-    public final void a() {
-        this.E.s = true;
+    public final void onAdjustVolume(int i) {
+        tz3 tz3Var = this.a;
+        ((t15) ((wn3) tz3Var.f).d).a.post(new r15(tz3Var, i, (byte) 1));
+    }
+
+    @Override
+    public final void onSetVolumeTo(int i) {
+        tz3 tz3Var = this.a;
+        ((t15) ((wn3) tz3Var.f).d).a.post(new r15(tz3Var, i, (byte) 0));
     }
 }

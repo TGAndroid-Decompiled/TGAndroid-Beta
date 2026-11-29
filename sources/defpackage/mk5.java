@@ -1,58 +1,54 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class mk5 implements ok5 {
-    public IBinder a;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
+public abstract class mk5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
+
+    public mk5(Context context) {
+        super(context);
+        boolean z;
+        if (rha.o() == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z;
+    }
+
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
+        }
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        hashSet.clear();
+    }
 
     @Override
-    public final void C(kk5 kk5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(kk5Var);
-            this.a.transact(4, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
     @Override
-    public final void F(kk5 kk5Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            obtain.writeStrongInterface(kk5Var);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    @Override
-    public final PlaybackStateCompat h() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaSession");
-            this.a.transact(28, obtain, obtain2, 0);
-            obtain2.readException();
-            return (PlaybackStateCompat) woe.a(obtain2, PlaybackStateCompat.CREATOR);
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

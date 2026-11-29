@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class cz2 {
+public interface cz2 {
+    cz2 getCallerFrame();
 }

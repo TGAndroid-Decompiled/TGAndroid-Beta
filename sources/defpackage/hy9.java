@@ -1,7 +1,10 @@
 package defpackage;
 
-import android.view.View;
-public final class hy9 implements nr7, fd {
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
+public final class hy9 implements Runnable {
     public final byte a;
     public final ky9 b;
 
@@ -11,35 +14,38 @@ public final class hy9 implements nr7, fd {
     }
 
     @Override
-    public final l2d S(View view, l2d l2dVar) {
-        mq5 H0 = hl.H0(l2dVar, false);
-        ky9 ky9Var = this.b;
-        ky9Var.e = H0;
-        ky9Var.c.setPadding(H0.a, H0.b, H0.c, H0.d);
-        ky9Var.b.requestLayout();
-        return l2d.b;
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
+    public final void run() {
         byte b = this.a;
         ky9 ky9Var = this.b;
         switch (b) {
-            case 1:
-                id idVar2 = ky9Var.d0;
-                if (idVar2 != null) {
-                    idVar2.dismiss();
+            case 0:
+                try {
+                    SQLiteCursor queryFinalized = nh7.a0(ky9Var.m).b.queryFinalized("SELECT id, date FROM hashtag_recent_v2 WHERE 1", new Object[0]);
+                    ArrayList arrayList = new ArrayList();
+                    HashMap hashMap = new HashMap();
+                    while (queryFinalized.next()) {
+                        ?? obj = new Object();
+                        obj.a = queryFinalized.stringValue(0);
+                        obj.b = queryFinalized.intValue(1);
+                        arrayList.add(obj);
+                        hashMap.put(obj.a, obj);
+                    }
+                    queryFinalized.dispose();
+                    Collections.sort(arrayList, new jo7((byte) 20));
+                    hm.c3(new cu9(ky9Var, arrayList, hashMap, (byte) 2));
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
                     return;
                 }
-                return;
             default:
-                id idVar3 = ky9Var.d0;
-                if (idVar3 != null) {
-                    idVar3.dismiss();
-                    ky9Var.d0 = null;
+                try {
+                    nh7.a0(ky9Var.m).b.executeFast("DELETE FROM hashtag_recent_v2 WHERE 1").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
                 }
-                ky9Var.dismiss();
-                return;
         }
     }
 }

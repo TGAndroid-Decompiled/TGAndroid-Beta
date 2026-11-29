@@ -1,19 +1,20 @@
 package defpackage;
-public final class w54 {
-    public final long a;
-    public final long b;
+public enum w54 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final w54[] e;
+    public final byte a;
 
-    public w54(long j, long j2) {
-        if (j2 == 0) {
-            this.a = 0L;
-            this.b = 1L;
-            return;
-        }
-        this.a = j;
-        this.b = j2;
+    static {
+        w54 w54Var;
+        w54 w54Var2 = L;
+        e = new w54[]{M, w54Var2, H, w54Var};
     }
 
-    public final String toString() {
-        return this.a + "/" + this.b;
+    w54(int i) {
+        this.a = i;
     }
 }

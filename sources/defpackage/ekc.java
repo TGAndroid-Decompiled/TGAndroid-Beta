@@ -1,20 +1,21 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class ekc implements RendererCommon.RendererEvents {
-    public final mkc a;
-
-    public ekc(mkc mkcVar) {
-        this.a = mkcVar;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class ekc {
+    public static t5d a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        t5d h = t5d.h(null, rootWindowInsets);
+        q5d q5dVar = h.a;
+        q5dVar.r(h);
+        q5dVar.d(view.getRootView());
+        return h;
     }
 
-    @Override
-    public final void onFirstFrameRendered() {
-        hl.c3(new azb(this, (byte) 24));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        hl.c3(new osa((byte) 11));
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

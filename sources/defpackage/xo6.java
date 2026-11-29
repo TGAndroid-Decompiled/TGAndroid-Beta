@@ -1,22 +1,12 @@
 package defpackage;
+public final class xo6 {
+    public final ho6 a;
+    public final int b;
+    public final ap6 c;
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
-public class xo6 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final px6 e;
-
-    public xo6(Context context, px6 px6Var) {
-        this.e = px6Var;
-        MediaController mediaController = new MediaController(context, px6Var.b);
-        this.a = mediaController;
-        if (px6Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new q13(this));
-        }
+    public xo6(ap6 ap6Var, ho6 ho6Var, int i, long j) {
+        this.c = ap6Var;
+        this.a = ho6Var;
+        this.b = i;
     }
 }

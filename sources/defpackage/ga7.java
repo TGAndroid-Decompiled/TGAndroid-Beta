@@ -1,70 +1,55 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.WearReplyReceiver;
+import android.content.SharedPreferences;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class ga7 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+    public final byte a;
+    public final TLObject b;
 
-    public ga7(fu5 fu5Var, int i, long j, long j2, fu5 fu5Var2, zu1 zu1Var, vnb vnbVar) {
-        this.e = fu5Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.f = fu5Var2;
-        this.h = zu1Var;
-        this.n = vnbVar;
+    public ga7(TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = tLObject;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ga7.run():void");
-    }
-
-    public ga7(uc7 uc7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, zh6 zh6Var, int i, long j2) {
-        this.e = uc7Var;
-        this.f = updates_channeldifference;
-        this.c = j;
-        this.h = chat;
-        this.n = zh6Var;
-        this.b = i;
-        this.d = j2;
-    }
-
-    public ga7(r7a r7aVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, r47 r47Var) {
-        this.e = r7aVar;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-        this.f = message;
-        this.h = arrayList;
-        this.n = r47Var;
-    }
-
-    public ga7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
-        this.e = k5Var;
-        this.h = chat;
-        this.f = charSequence;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-        this.n = iArr;
-    }
-
-    public ga7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.User user, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
-        this.e = k5Var;
-        this.f = user;
-        this.h = charSequence;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
-        this.n = iArr;
+        byte b = this.a;
+        TLObject tLObject = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
+                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
+                    if (tL_auth_loggedOut.future_auth_token != null) {
+                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
+                        int i = sharedPreferences.getInt("count", 0);
+                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
+                        tL_auth_loggedOut.serializeToStream(serializedData);
+                        sharedPreferences.edit().putString(mk9.k(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        BackupAgent.a();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_help_passportConfig) {
+                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
+                    String str = tL_help_passportConfig.countries_langs.data;
+                    int i2 = tL_help_passportConfig.hash;
+                    rha.g0 = null;
+                    rha.f0 = str;
+                    rha.h0 = i2;
+                    rha.x();
+                    rha.n();
+                    return;
+                }
+                rha.n();
+                return;
+        }
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class o1c {
-    public int a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public ko4 g;
-    public boolean h;
-    public r1c[] i;
-    public int j;
-    public ro5 k;
-    public ro5 l;
-    public boolean m;
-    public int n;
+
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class o1c implements RequestDelegate {
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

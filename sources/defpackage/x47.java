@@ -1,63 +1,20 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-public final class x47 extends vic {
-    public final s57 W;
+public interface x47 {
+    boolean b(ahb ahbVar);
 
-    public x47(s57 s57Var, Context context, o57 o57Var) {
-        super(context, o57Var);
-        this.W = s57Var;
-    }
+    boolean c();
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.W.f.e;
-            if (i < viewArr.length) {
-                View view = viewArr[i];
-                if (view != null) {
-                    m57 m57Var = (m57) view;
-                    if (m57Var.a == 0) {
-                        z = m57Var.e.i;
-                        break;
-                    }
-                }
-                i++;
-            } else {
-                z = false;
-                break;
-            }
-        }
-        if (z) {
-            return false;
-        }
-        return C(motionEvent);
-    }
+    boolean e(h47 h47Var);
 
-    @Override
-    public final void v() {
-        View view = this.e[0];
-        if (view instanceof m57) {
-            ((m57) view).e.U();
-        }
-    }
+    void f(d47 d47Var, boolean z);
 
-    @Override
-    public final void x(boolean z) {
-        s57 s57Var = this.W;
-        s57Var.e.setSelectedTab(s57Var.f.getPositionAnimated());
-        View[] viewArr = this.e;
-        View view = viewArr[0];
-        if (view instanceof m57) {
-            ((m57) view).e.F();
-        }
-        View view2 = viewArr[1];
-        if (view2 instanceof m57) {
-            ((m57) view2).e.F();
-        }
-    }
+    void h(w47 w47Var);
+
+    boolean i(h47 h47Var);
+
+    void j();
+
+    void k(Context context, d47 d47Var);
 }

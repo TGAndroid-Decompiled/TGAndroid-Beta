@@ -1,17 +1,12 @@
 package defpackage;
-public final class hwe implements zq7 {
-    public static final hwe a = new Object();
+public final class hwe {
+    public final jne a;
+    public final moe b;
+    public final hve c;
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public hwe(dvd dvdVar) {
+        this.a = (jne) dvdVar.b;
+        this.b = (moe) dvdVar.c;
+        this.c = (hve) dvdVar.d;
     }
 }

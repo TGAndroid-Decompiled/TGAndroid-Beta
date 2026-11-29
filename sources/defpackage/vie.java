@@ -1,41 +1,44 @@
 package defpackage;
-public abstract class vie {
-    public static final void a(va1 va1Var, zw2 zw2Var, boolean z) {
-        Object g;
-        x8c x8cVar;
-        Object r = va1Var.r();
-        Throwable f = va1Var.f(r);
-        if (f != null) {
-            g = new ge9(f);
-        } else {
-            g = va1Var.g(r);
+public final class vie {
+    public final szd a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
+
+    public vie(szd szdVar, String str, Object[] objArr) {
+        this.a = szdVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
         }
-        if (z) {
-            zw2Var.getClass();
-            yo3 yo3Var = (yo3) zw2Var;
-            ax2 ax2Var = yo3Var.e;
-            Object obj = yo3Var.h;
-            mx2 context = ax2Var.getContext();
-            Object c = xhd.c(context, obj);
-            if (c != xhd.a) {
-                x8cVar = g4e.c(ax2Var, context, c);
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
             } else {
-                x8cVar = null;
-            }
-            try {
-                ax2Var.resumeWith(g);
-                if (x8cVar != null && !x8cVar.S()) {
-                    return;
-                }
-                xhd.a(context, c);
+                this.d = i | (charAt2 << i3);
                 return;
-            } catch (Throwable th) {
-                if (x8cVar == null || x8cVar.S()) {
-                    xhd.a(context, c);
-                }
-                throw th;
             }
         }
-        zw2Var.resumeWith(g);
+    }
+
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
+        }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

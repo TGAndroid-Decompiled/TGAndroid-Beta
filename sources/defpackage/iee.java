@@ -1,56 +1,17 @@
 package defpackage;
+public final class iee implements et7 {
+    public static final iee a = new Object();
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public abstract class iee {
-    public static d13 a(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        try {
-            int hashCode = str.hashCode();
-            if (hashCode != -1678407252) {
-                if (hashCode != -543568185) {
-                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
-                            string.getClass();
-                            return new u13(string, bundle);
-                        } catch (Exception unused) {
-                            throw new Exception();
-                        }
-                    }
-                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                    return new d13("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                }
-                throw new Exception();
-            }
-            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                try {
-                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
-                    string2.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
-                    d13 d13Var = new d13("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
-                    if (string2.length() != 0) {
-                        try {
-                            new JSONObject(string2);
-                            return d13Var;
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
-                } catch (Exception unused3) {
-                    throw new Exception();
-                }
-            }
-            throw new Exception();
-        } catch (nr4 unused4) {
-            d13 d13Var2 = new d13(str, bundle);
-            if (str.length() > 0) {
-                return d13Var2;
-            }
-            lq5.j("type should not be empty");
-            return null;
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

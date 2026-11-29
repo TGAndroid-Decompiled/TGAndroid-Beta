@@ -1,12 +1,17 @@
 package defpackage;
+public abstract class nj2 extends bx7 {
+    public abstract int j();
 
-import java.io.IOException;
-public final class nj2 extends IOException {
-    public nj2(long r4, int r6, long r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nj2.<init>(long, int, long):void");
-    }
-
-    public nj2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public final int k(int i) {
+        int size = ((sv8) this).c.size();
+        int j = j();
+        if (i < j) {
+            return ((size - (j << 1)) - ((j - i) - 1)) - 1;
+        }
+        int i2 = size - j;
+        if (i >= i2) {
+            return i - i2;
+        }
+        return i - j;
     }
 }

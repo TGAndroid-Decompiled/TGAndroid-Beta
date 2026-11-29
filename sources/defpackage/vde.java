@@ -1,17 +1,58 @@
 package defpackage;
-public final class vde implements zq7 {
-    public static final vde a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+import java.util.Map;
+public final class vde extends rce {
+    public final transient hfd s;
+    public final transient Object[] w;
+    public final transient int x;
+
+    public vde(hfd hfdVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = hfdVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final vbe A() {
+        return new pde(this);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        vbe vbeVar = this.n;
+        if (vbeVar == null) {
+            vbeVar = A();
+            this.n = vbeVar;
+        }
+        return vbeVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        vbe vbeVar = this.n;
+        if (vbeVar == null) {
+            vbeVar = A();
+            this.n = vbeVar;
+        }
+        return vbeVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.x;
     }
 }

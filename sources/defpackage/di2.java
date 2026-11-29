@@ -1,115 +1,53 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public class di2 extends Drawable {
-    public static final x84 h = new x84();
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
-    public float f;
-    public final RectF g;
+import sun.misc.Unsafe;
+public final class di2 extends ex5 {
+    public final xb1 e;
 
-    public di2(float f, float f2, int i) {
-        this.a = hl.L(18.0f);
-        this.b = hl.L(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
+    public di2(xb1 xb1Var) {
+        this.e = xb1Var;
     }
 
-    public static void a(float f, float[] fArr) {
-        int i;
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i2 = 0; i2 < 4; i2++) {
-            x84 x84Var = h;
-            fArr[1] = (x84Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (x84Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        ox5 j = j();
+        xb1 xb1Var = this.e;
+        Throwable p = xb1Var.p(j);
+        if (xb1Var.w()) {
+            fq3 fq3Var = (fq3) xb1Var.d;
+            long j2 = fq3.n;
+            loop0: while (true) {
+                Object objectVolatile = fy.a.getObjectVolatile(fq3Var, j2);
+                ky5 ky5Var = tac.b;
+                if (pt5.a(objectVolatile, ky5Var)) {
+                    do {
+                        unsafe = fy.a;
+                        if (unsafe.compareAndSwapObject(fq3Var, fq3.n, ky5Var, p)) {
+                            return;
+                        }
+                    } while (unsafe.getObjectVolatile(fq3Var, j2) == ky5Var);
+                } else if (objectVolatile instanceof Throwable) {
+                    return;
+                } else {
+                    do {
+                        unsafe2 = fy.a;
+                        if (unsafe2.compareAndSwapObject(fq3Var, fq3.n, objectVolatile, (Object) null)) {
+                            break loop0;
+                        }
+                    } while (unsafe2.getObjectVolatile(fq3Var, j2) == objectVolatile);
+                }
+            }
         }
-    }
-
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
+        xb1Var.m(p);
+        if (!xb1Var.w()) {
+            xb1Var.n();
         }
-        float[] fArr = this.d;
-        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        Paint paint = this.e;
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
-        invalidateSelf();
-    }
-
-    @Override
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(bp1.z(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public di2(int i) {
-        this.a = hl.L(18.0f);
-        this.b = hl.L(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
     }
 }

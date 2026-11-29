@@ -1,36 +1,21 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.ProfileActivity;
-public final class yf0 implements hcc {
-    public final byte a;
-    public final Object b;
-
-    public yf0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class yf0 extends c4 {
+    public static final Parcelable.Creator<yf0> CREATOR = new rpe((byte) 27);
+    public String a;
+    public String b;
+    public int c;
 
     @Override
-    public final Object run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((e) obj).getSimpleMenuOverlay();
-            case 1:
-                return Boolean.valueOf(((EditTextBoldCursor) obj).w());
-            case 2:
-                return ((yn5) obj).getCloseIntoObject();
-            case 3:
-                return Boolean.valueOf(((xt3) obj).w());
-            case 4:
-                return ((ProfileActivity) obj).getSimpleMenuOverlay();
-            case 5:
-                return ((er9) obj).K;
-            default:
-                return ((wua) obj).j();
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.l(parcel, 3, this.b);
+        int i2 = this.c;
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        m1f.s(parcel, r);
     }
 }

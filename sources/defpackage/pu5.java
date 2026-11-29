@@ -1,37 +1,42 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class pu5 implements Iterator {
-    public static final pu5 a;
-    public static final pu5[] b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class pu5 implements s76 {
+    public final qu5 a;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new pu5[]{r0};
-    }
-
-    public static pu5 valueOf(String str) {
-        return (pu5) Enum.valueOf(pu5.class, str);
-    }
-
-    public static pu5[] values() {
-        return (pu5[]) b.clone();
+    public pu5(qu5 qu5Var) {
+        this.a = qu5Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        return false;
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        lg1 lg1Var = this.a.a.c.d2;
+        if (lg1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            wg1 wg1Var = lg1Var.a;
+            tL_channelAdminLogEvent.user_id = aec.h(wg1Var.getAccountInstance().a).n;
+            i = ((e) wg1Var).currentAccount;
+            if (new s67(i, tL_channelAdminLogEvent, wg1Var.p0, wg1Var.o0, wg1Var.f, wg1Var.U, true).U >= 0) {
+                wg1Var.O0();
+                wg1Var.F.f();
+                wg1Var.Y0();
+            }
+        }
     }
 
     @Override
-    public final Object next() {
-        throw new NoSuchElementException();
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
     }
 
     @Override
-    public final void remove() {
-        yve.o("no calls to next() since the last call to remove()", false);
+    public final void c(TLObject tLObject) {
     }
 }

@@ -1,188 +1,498 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class vx8 extends c4 {
-    public static final Parcelable.Creator<vx8> CREATOR = new m9d((byte) 23);
-    public final yx8 a;
-    public final by8 b;
-    public final byte[] c;
-    public final ArrayList d;
-    public final Double e;
-    public final ArrayList f;
-    public final f50 h;
-    public final Integer n;
-    public final aub r;
-    public final ey s;
-    public final y40 w;
-    public final String x;
-    public final ResultReceiver y;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public abstract class vx8 extends FrameLayout implements kp7 {
+    public final ur0 a;
+    public final wlc b;
+    public final o8b c;
+    public final ux8 d;
+    public int e;
+    public boolean f;
+    public ValueAnimator h;
+    public float n;
+    public boolean r;
+    public final Rect s;
+    public final aj8 w;
 
-    public vx8(yx8 yx8Var, by8 by8Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, f50 f50Var, Integer num, aub aubVar, String str, y40 y40Var, String str2, ResultReceiver resultReceiver) {
-        this.y = resultReceiver;
-        if (str2 != null) {
-            try {
-                vx8 b = b(new JSONObject(str2));
-                this.a = b.a;
-                this.b = b.b;
-                this.c = b.c;
-                this.d = b.d;
-                this.e = b.e;
-                this.f = b.f;
-                this.h = b.h;
-                this.n = b.n;
-                this.r = b.r;
-                this.s = b.s;
-                this.w = b.w;
-                this.x = str2;
-                return;
-            } catch (JSONException e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        xve.h(yx8Var);
-        this.a = yx8Var;
-        xve.h(by8Var);
-        this.b = by8Var;
-        xve.h(bArr);
-        this.c = bArr;
-        xve.h(arrayList);
-        this.d = arrayList;
-        this.e = d;
-        this.f = arrayList2;
-        this.h = f50Var;
-        this.n = num;
-        this.r = aubVar;
-        if (str != null) {
-            try {
-                this.s = ey.a(str);
-            } catch (dy e2) {
-                throw new IllegalArgumentException(e2);
-            }
-        } else {
-            this.s = null;
-        }
-        this.w = y40Var;
-        this.x = null;
-    }
-
-    public static defpackage.vx8 b(org.json.JSONObject r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vx8.b(org.json.JSONObject):vx8");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vx8) {
-            vx8 vx8Var = (vx8) obj;
-            ArrayList arrayList = vx8Var.f;
-            ArrayList arrayList2 = vx8Var.d;
-            if (vue.a(this.a, vx8Var.a) && vue.a(this.b, vx8Var.b) && Arrays.equals(this.c, vx8Var.c) && vue.a(this.e, vx8Var.e)) {
-                ArrayList arrayList3 = this.d;
-                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
-                    ArrayList arrayList4 = this.f;
-                    if (arrayList4 == null) {
-                        if (arrayList != null) {
-                            return false;
+    public vx8(Context context, o8b o8bVar, final zia ziaVar) {
+        super(context);
+        this.s = new Rect();
+        this.c = o8bVar;
+        Objects.requireNonNull(o8bVar);
+        this.w = new aj8(o8bVar, (byte) 18);
+        final aja ajaVar = (aja) this;
+        ur0 ur0Var = new ur0(ajaVar, context, ziaVar, (byte) 2);
+        this.a = ur0Var;
+        ur0Var.setAllowDisallowInterceptTouch(true);
+        ux8 ux8Var = new ux8(ajaVar);
+        this.d = ux8Var;
+        ux8Var.a = o8bVar.a();
+        ur0Var.setAdapter(ux8Var);
+        ur0Var.setTranslationY(hm.L(42.0f));
+        wlc l = ur0Var.l(10, true);
+        this.b = l;
+        l.h(brb.xi, brb.G6, brb.vi, brb.yi, brb.s8);
+        l.r = 12;
+        l.setPreTabClick(new lfc() {
+            @Override
+            public final Object i(Integer num, Object obj) {
+                z8b storiesController;
+                byte b = r3;
+                final zia ziaVar2 = ziaVar;
+                aja ajaVar2 = ajaVar;
+                switch (b) {
+                    case 0:
+                        Integer num2 = (Integer) obj;
+                        if (ajaVar2.f) {
+                            return Boolean.TRUE;
                         }
-                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
-                        return false;
-                    }
-                    if (vue.a(this.h, vx8Var.h) && vue.a(this.n, vx8Var.n) && vue.a(this.r, vx8Var.r) && vue.a(this.s, vx8Var.s) && vue.a(this.w, vx8Var.w) && vue.a(this.x, vx8Var.x)) {
-                        return true;
-                    }
-                    return false;
+                        if (num.intValue() == -1) {
+                            jk.P(ziaVar2.a, ziaVar2.b, ziaVar2.c, new eha(ziaVar2, (byte) 2));
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                    default:
+                        View view = (View) obj;
+                        if (num.intValue() != -1 && num.intValue() != 0 && !ajaVar2.f) {
+                            final int intValue = num.intValue();
+                            zla zlaVar = ziaVar2.d;
+                            e eVar = zlaVar.y1;
+                            storiesController = zlaVar.getStoriesController();
+                            if (storiesController.h(zlaVar.m1)) {
+                                bw5 I = bw5.I(eVar, view);
+                                I.X(new cw8(ziaVar2));
+                                I.b(2131231768, nd6.M0(2131744423, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                zlaVar.g(new dr8(I, (byte) 16), eVar, zlaVar.m1, intValue);
+                                I.b(2131232122, nd6.M0(2131744418, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                I.b(2131232798, nd6.M0(2131744415, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                I.b(2131232114, nd6.M0(2131744421, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, true);
+                                I.a0();
+                            }
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
                 }
-                return false;
             }
-            return false;
+        });
+        l.setOnTabLongClick(new lfc() {
+            @Override
+            public final Object i(Integer num, Object obj) {
+                z8b storiesController;
+                byte b = r3;
+                final zia ziaVar2 = ziaVar;
+                aja ajaVar2 = ajaVar;
+                switch (b) {
+                    case 0:
+                        Integer num2 = (Integer) obj;
+                        if (ajaVar2.f) {
+                            return Boolean.TRUE;
+                        }
+                        if (num.intValue() == -1) {
+                            jk.P(ziaVar2.a, ziaVar2.b, ziaVar2.c, new eha(ziaVar2, (byte) 2));
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                    default:
+                        View view = (View) obj;
+                        if (num.intValue() != -1 && num.intValue() != 0 && !ajaVar2.f) {
+                            final int intValue = num.intValue();
+                            zla zlaVar = ziaVar2.d;
+                            e eVar = zlaVar.y1;
+                            storiesController = zlaVar.getStoriesController();
+                            if (storiesController.h(zlaVar.m1)) {
+                                bw5 I = bw5.I(eVar, view);
+                                I.X(new cw8(ziaVar2));
+                                I.b(2131231768, nd6.M0(2131744423, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                zlaVar.g(new dr8(I, (byte) 16), eVar, zlaVar.m1, intValue);
+                                I.b(2131232122, nd6.M0(2131744418, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                I.b(2131232798, nd6.M0(2131744415, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, false);
+                                I.b(2131232114, nd6.M0(2131744421, null), new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        int i = intValue;
+                                        zia ziaVar3 = ziaVar2;
+                                        switch (b2) {
+                                            case 0:
+                                                zla zlaVar2 = ziaVar3.d;
+                                                zlaVar2.U0(i, zlaVar2.m1, zlaVar2.y1);
+                                                return;
+                                            case 1:
+                                                zla zlaVar3 = ziaVar3.d;
+                                                zlaVar3.W0(i, zlaVar3.m1, zlaVar3.y1);
+                                                return;
+                                            case 2:
+                                                ziaVar3.d.o1(i);
+                                                return;
+                                            default:
+                                                zla zlaVar4 = ziaVar3.d;
+                                                zlaVar4.V0(i, zlaVar4.m1, zlaVar4.y1);
+                                                return;
+                                        }
+                                    }
+                                }, true);
+                                I.a0();
+                            }
+                            return Boolean.TRUE;
+                        }
+                        return Boolean.FALSE;
+                }
+            }
+        });
+        addView(l, dve.e(-1, 42, 48));
+        c(!o8bVar.h.isEmpty(), false, true);
+    }
+
+    public final void a() {
+        int i;
+        wlc wlcVar = this.b;
+        if (wlcVar != null) {
+            i = wlcVar.getCurrentTabId();
+        } else {
+            i = 0;
+        }
+        o8b o8bVar = this.c;
+        boolean a = o8bVar.a();
+        ux8 ux8Var = this.d;
+        ux8Var.a = a;
+        this.a.m(true);
+        c(!o8bVar.h.isEmpty(), true, false);
+        int i2 = this.e;
+        if (i2 > 0) {
+            if (ux8Var.i(i2) != -1) {
+                hm.d3(new tx8(this, this.e, (byte) 1), 500L);
+                this.e = 0;
+            }
+        } else if (wlcVar != null && i > 0 && o8bVar.b(i) == null) {
+            wlcVar.e(0, 0);
+        }
+    }
+
+    public abstract void b();
+
+    public final void c(boolean z, boolean z2, boolean z3) {
+        if (this.r == z && !z3) {
+            return;
+        }
+        this.r = z;
+        setEnabled(z);
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.h = null;
+        }
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.n = f;
+            b();
+            return;
+        }
+        float f2 = this.n;
+        if (z) {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.h = ofFloat;
+        ofFloat.setDuration(480L);
+        this.h.setInterpolator(r53.h);
+        this.h.addUpdateListener(new fx7(this, (byte) 22));
+        this.h.start();
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.k3 && ((Long) objArr[0]).longValue() == this.c.b) {
+            a();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.r && super.dispatchTouchEvent(motionEvent)) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    public int getCurrentAlbumId() {
+        return this.d.f(this.b.getCurrentPosition());
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String b = lsd.b(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        String valueOf4 = String.valueOf(this.f);
-        String valueOf5 = String.valueOf(this.h);
-        String valueOf6 = String.valueOf(this.r);
-        String valueOf7 = String.valueOf(this.s);
-        String valueOf8 = String.valueOf(this.w);
-        StringBuilder l = xnb.l("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
-        qu6.u(l, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
-        l.append(this.e);
-        l.append(", \n excludeList=");
-        l.append(valueOf4);
-        l.append(", \n authenticatorSelection=");
-        l.append(valueOf5);
-        l.append(", \n requestId=");
-        l.append(this.n);
-        l.append(", \n tokenBinding=");
-        l.append(valueOf6);
-        l.append(", \n attestationConveyancePreference=");
-        l.append(valueOf7);
-        l.append(", \n authenticationExtensions=");
-        l.append(valueOf8);
-        l.append("}");
-        return l.toString();
+    public float getVisibilityFactor() {
+        return this.n;
+    }
+
+    public float getVisualHeight() {
+        return getMeasuredHeight() * this.n;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String str;
-        int r = bye.r(parcel, 20293);
-        bye.k(parcel, 2, this.a, i);
-        bye.k(parcel, 3, this.b, i);
-        bye.c(parcel, 4, this.c);
-        bye.p(parcel, 5, this.d);
-        Double d = this.e;
-        if (d != null) {
-            bye.q(parcel, 6, 8);
-            parcel.writeDouble(d.doubleValue());
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        o8b o8bVar = this.c;
+        op7.f(o8bVar.a).b(this, op7.k3);
+        if (this.r != o8bVar.h.isEmpty() && this.d.a == o8bVar.a()) {
+            return;
         }
-        bye.p(parcel, 7, this.f);
-        bye.k(parcel, 8, this.h, i);
-        bye.i(parcel, 9, this.n);
-        bye.k(parcel, 10, this.r, i);
-        ey eyVar = this.s;
-        if (eyVar == null) {
-            str = null;
-        } else {
-            str = eyVar.a;
-        }
-        bye.l(parcel, 11, str);
-        bye.k(parcel, 12, this.w, i);
-        bye.l(parcel, 13, this.x);
-        bye.k(parcel, 14, this.y, i);
-        bye.s(parcel, r);
+        a();
     }
 
-    public vx8(String str) {
-        try {
-            vx8 b = b(new JSONObject(str));
-            this.a = b.a;
-            this.b = b.b;
-            this.c = b.c;
-            this.d = b.d;
-            this.e = b.e;
-            this.f = b.f;
-            this.h = b.h;
-            this.n = b.n;
-            this.r = b.r;
-            this.s = b.s;
-            this.w = b.w;
-            this.x = str;
-        } catch (JSONException e) {
-            throw new IllegalArgumentException(e);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.f(this.c.a).n(this, op7.k3);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Rect rect = this.s;
+        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
+        setClipBounds(rect);
+    }
+
+    public void setInitialTabId(int i) {
+        if (this.d.i(i) != -1) {
+            hm.d3(new tx8(this, i, (byte) 0), 500L);
+        } else {
+            this.e = i;
+        }
+    }
+
+    public void setReorderingAlbums(boolean z) {
+        float f;
+        float f2;
+        if (this.f != z) {
+            this.f = z;
+            wlc wlcVar = this.b;
+            wlcVar.setReordering(z);
+            boolean z2 = this.f;
+            aja ajaVar = (aja) this;
+            zla zlaVar = ajaVar.x;
+            TextView textView = zlaVar.t0;
+            textView.setVisibility(0);
+            ViewPropertyAnimator animate = textView.animate();
+            float f3 = 1.0f;
+            if (z2) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f);
+            if (z2) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.4f;
+            }
+            ViewPropertyAnimator scaleX = alpha.scaleX(f2);
+            if (!z2) {
+                f3 = 0.4f;
+            }
+            scaleX.scaleY(f3).withEndAction(new z58((byte) 14, ajaVar, z2)).start();
+            zlaVar.G1(true);
+            zlaVar.Q0();
+            if (z) {
+                e S = LaunchActivity.S();
+                if (S instanceof ProfileActivity) {
+                    ProfileActivity profileActivity = (ProfileActivity) S;
+                    profileActivity.n3(false);
+                    hm.c3(new fw8(profileActivity, (byte) 1));
+                }
+            }
+            if (!z) {
+                hm.r(this.w);
+                o8b o8bVar = this.c;
+                o8bVar.e();
+                o8bVar.f(false);
+                int currentPosition = wlcVar.getCurrentPosition();
+                ux8 ux8Var = this.d;
+                int f4 = ux8Var.f(currentPosition);
+                this.a.m(true);
+                int i = ux8Var.i(f4);
+                wlcVar.f(0.0f, i, i);
+            }
         }
     }
 }

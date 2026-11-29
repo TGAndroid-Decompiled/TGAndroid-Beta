@@ -1,24 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class o4c implements ez5, dz5 {
-    public final a5c a;
-    public final TL_stories.StoryItem b;
-    public final y4c c;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class o4c {
+    public static final int a = 0;
 
-    public o4c(a5c a5cVar, TL_stories.StoryItem storyItem, y4c y4cVar) {
-        this.a = a5cVar;
-        this.b = storyItem;
-        this.c = y4cVar;
-    }
-
-    @Override
-    public final void a(String str) {
-        hl.c3(new kta(this.a, this.b, str, this.c, (byte) 17));
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        hl.c3(new pwa(this.a, this.b, this.c, (byte) 29));
+    static {
+        if (Build.VERSION.SDK_INT < 29) {
+            try {
+                Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                Class cls = Long.TYPE;
+                Trace.class.getMethod("isTagEnabled", cls);
+                Class cls2 = Integer.TYPE;
+                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
+                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
+                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
+            } catch (Exception e) {
+                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
+            }
+        }
     }
 }

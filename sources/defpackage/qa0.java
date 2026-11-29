@@ -1,96 +1,64 @@
 package defpackage;
 
-import android.os.Build;
+import java.util.HashMap;
 public final class qa0 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final boolean e;
-    public final int f;
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e = new zub();
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
+    public Object j;
 
-    public qa0(int i, int i2, int i3, long j, long j2, boolean z) {
-        String str = Build.MODEL;
-        String str2 = Build.MANUFACTURER;
-        String str3 = Build.PRODUCT;
-        this.a = i;
-        if (str != null) {
-            this.b = i2;
-            this.c = j;
-            this.d = j2;
-            this.e = z;
-            this.f = i3;
-            if (str2 != null) {
-                if (str3 != null) {
-                    return;
-                }
-                p3d.h("Null modelClass");
-                throw null;
-            }
-            p3d.h("Null manufacturer");
-            throw null;
-        }
-        p3d.h("Null model");
-        throw null;
+    public qa0(v74 v74Var, q74 q74Var, vjb vjbVar, int i, int i2, int i3, int i4) {
+        this.a = v74Var;
+        this.c = q74Var;
+        this.d = vjbVar;
+        this.f = vjbVar.a(v74Var.t, new xp3(this, (byte) 2));
+        this.g = new vgb(this, i);
+        this.h = new wgb(this, i2);
+        this.i = new xgb(this, i3);
+        this.j = new ygb(this, i4);
+        b40 b40Var = new b40(this, (byte) 3);
+        this.b = b40Var;
+        v74Var.m.a(b40Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof qa0) {
-                qa0 qa0Var = (qa0) obj;
-                if (this.a == qa0Var.a) {
-                    String str = Build.MODEL;
-                    if (str.equals(str) && this.b == qa0Var.b && this.c == qa0Var.c && this.d == qa0Var.d && this.e == qa0Var.e && this.f == qa0Var.f) {
-                        String str2 = Build.MANUFACTURER;
-                        if (str2.equals(str2)) {
-                            String str3 = Build.PRODUCT;
-                            if (str3.equals(str3)) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        long j = this.c;
-        long j2 = this.d;
-        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        if (this.e) {
-            i = 1231;
+    public final void a(String str, String str2) {
+        HashMap hashMap = (HashMap) this.h;
+        if (hashMap != null) {
+            hashMap.put(str, str2);
         } else {
-            i = 1237;
+            okb.g("Property \"autoMetadata\" has not been set");
         }
-        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DeviceData{arch=");
-        sb.append(this.a);
-        sb.append(", model=");
-        sb.append(Build.MODEL);
-        sb.append(", availableProcessors=");
-        sb.append(this.b);
-        sb.append(", totalRam=");
-        sb.append(this.c);
-        sb.append(", diskSpace=");
-        sb.append(this.d);
-        sb.append(", isEmulator=");
-        sb.append(this.e);
-        sb.append(", state=");
-        sb.append(this.f);
-        sb.append(", manufacturer=");
-        sb.append(Build.MANUFACTURER);
-        sb.append(", modelClass=");
-        return c00.k(sb, Build.PRODUCT, "}");
+    public final ra0 b() {
+        String str;
+        if (((String) this.a) == null) {
+            str = " transportName";
+        } else {
+            str = "";
+        }
+        if (((o44) this.e) == null) {
+            str = str.concat(" encodedPayload");
+        }
+        if (((Long) this.f) == null) {
+            str = str.concat(" eventMillis");
+        }
+        if (((Long) this.g) == null) {
+            str = str.concat(" uptimeMillis");
+        }
+        if (((HashMap) this.h) == null) {
+            str = str.concat(" autoMetadata");
+        }
+        if (str.isEmpty()) {
+            return new ra0((String) this.a, (Integer) this.c, (o44) this.e, ((Long) this.f).longValue(), ((Long) this.g).longValue(), (HashMap) this.h, (Integer) this.d, (String) this.b, (byte[]) this.i, (byte[]) this.j);
+        }
+        okb.g("Missing required properties:".concat(str));
+        return null;
     }
 }

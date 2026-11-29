@@ -1,89 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public abstract class rv4 extends c79 {
-    public final vnb c;
-    public boolean d;
-    public e e;
-    public TLRPC.TL_payments_checkedGiftCode f;
-    public String h;
-    public ex0 n;
+import android.os.Environment;
+import android.provider.MediaStore;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class rv4 {
+    public static volatile rv4 n;
+    public final sv4 b;
+    public nv4 d;
+    public boolean e;
+    public boolean f;
+    public boolean i;
+    public boolean j;
+    public final rz0 l;
+    public volatile boolean m;
+    public final bq3 a = new bq3("galleryStore", 10);
+    public final ArrayList c = new ArrayList();
+    public int g = -1;
+    public final ArrayList h = new ArrayList();
+    public final qi4 k = new qi4(this, (byte) 13);
 
-    public rv4(vnb vnbVar) {
-        this.c = vnbVar;
-    }
-
-    @Override
-    public final boolean D(f89 f89Var) {
-        return false;
-    }
-
-    public abstract void E();
-
-    public abstract void F(TLObject tLObject);
-
-    @Override
-    public final int b() {
-        return 5;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i != 0) {
-            if (i == 1) {
-                return 1;
-            }
-            if (i == 2) {
-                return 2;
-            }
-            if (i == 3) {
-                return 3;
-            }
-            if (i == 4) {
-                return 4;
-            }
-            return 5;
+    public rv4() {
+        String str;
+        ?? obj = new Object();
+        obj.a = -1L;
+        obj.b = -4611686018427387904L;
+        this.l = obj;
+        try {
+            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
+        } catch (Exception e) {
+            fd4.g(e, true);
+            str = null;
         }
-        return 0;
+        this.b = new sv4(new h27(a.b), new mv4(nd6.M0(2131754260, null), nd6.M0(2131754253, null), nd6.M0(2131754248, null)), str);
     }
 
-    @Override
-    public final void t(defpackage.f89 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rv4.t(f89, int):void");
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        View k56Var;
-        Context context = viewGroup.getContext();
-        vnb vnbVar = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            k56Var = new lf5(context, vnbVar);
-                        } else {
-                            k56Var = new View(context);
-                        }
-                    } else {
-                        k56Var = new o8(context, vnbVar);
-                        k56Var.setPadding(0, 0, 0, hl.L(14.0f));
-                    }
-                } else {
-                    k56Var = new hlb(context, vnbVar);
+    public static rv4 a() {
+        rv4 rv4Var;
+        rv4 rv4Var2 = n;
+        if (rv4Var2 == null) {
+            synchronized (rv4.class) {
+                rv4Var = n;
+                if (rv4Var == null) {
+                    rv4Var = new rv4();
+                    n = rv4Var;
                 }
-            } else {
-                k56Var = new hib(context, vnbVar);
             }
-        } else {
-            k56Var = new k56(context, vnbVar);
+            return rv4Var;
         }
-        return qu6.h(k56Var, k56Var, -1, -2);
+        return rv4Var2;
+    }
+
+    public final void b(int i) {
+        int i2 = 1;
+        this.e = true;
+        if (!this.j) {
+            this.j = true;
+            a63 a63Var = new a63(this, (byte) 1);
+            try {
+                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, a63Var);
+                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, a63Var);
+            } catch (Exception e) {
+                fd4.g(e, true);
+            }
+        }
+        if (this.d == null && !this.f) {
+            i2 = 2;
+        }
+        d(i2, i);
+    }
+
+    public final void c(qv4 qv4Var) {
+        this.c.remove(qv4Var);
+    }
+
+    public final void d(int i, int i2) {
+        if (i2 != 0) {
+            Integer valueOf = Integer.valueOf(i2);
+            ArrayList arrayList = this.h;
+            if (!arrayList.contains(valueOf)) {
+                arrayList.add(Integer.valueOf(i2));
+            }
+        }
+        this.g = Math.max(this.g, i);
+        if (!this.f) {
+            e();
+        }
+    }
+
+    public final void e() {
+        int i = this.g;
+        if (i < 0) {
+            return;
+        }
+        this.g = -1;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int[] iArr = new int[size];
+        for (int i2 = 0; i2 < size; i2++) {
+            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
+        }
+        arrayList.clear();
+        this.f = true;
+        this.a.postRunnable(new o97(this, i, this.d, (qv4[]) this.c.toArray(new qv4[0]), iArr, (byte) 15));
     }
 }

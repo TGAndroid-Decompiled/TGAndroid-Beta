@@ -1,7 +1,10 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Set;
-public interface pjd extends Collection {
-    Set zza();
+import java.util.ArrayList;
+public interface pjd {
+    ArrayList a(es5 es5Var);
+
+    void zzb();
+
+    void zzc();
 }

@@ -1,13 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class fhc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+import org.telegram.messenger.video.VideoAds;
+public final class fhc implements Runnable {
+    public final byte a;
+    public final VideoAds b;
+
+    public fhc(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                VideoAds.k(videoAds);
+                return;
+            default:
+                VideoAds.n(videoAds);
+                return;
+        }
     }
 }

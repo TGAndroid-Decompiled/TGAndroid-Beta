@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class rsd {
-    public void b() {
+public final class rsd implements et7 {
+    public static final rsd a = new Object();
+
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
     }
 
-    public void c(gj0 gj0Var) {
-    }
-
-    public void a(int i, CharSequence charSequence) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

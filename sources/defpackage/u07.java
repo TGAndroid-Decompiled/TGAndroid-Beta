@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class u07 extends rf0 {
-    public static final u07[] b = new u07[4];
-    public final LongSparseArray a;
+import java.util.List;
+public final class u07 implements j17, k17, tu2 {
+    public final p17 a;
+    public final int b;
+    public final int c;
 
-    public u07(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public u07(p17 p17Var, int i, int i2) {
+        this.a = p17Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static u07 a(int i) {
-        u07 u07Var;
-        u07[] u07VarArr = b;
-        u07 u07Var2 = u07VarArr[i];
-        if (u07Var2 == null) {
-            synchronized (u07.class) {
-                u07Var = u07VarArr[i];
-                if (u07Var == null) {
-                    u07Var = new u07(i);
-                    u07VarArr[i] = u07Var;
-                }
-            }
-            return u07Var;
+    @Override
+    public final void accept(Object obj) {
+        zi8 zi8Var = (zi8) obj;
+        p17 p17Var = this.a;
+        ((vz6) p17Var.a.get()).getClass();
+        n17 n17Var = p17Var.n;
+        if (n17Var != null) {
+            n17Var.setFixedSize(this.b, this.c);
         }
-        return u07Var2;
     }
 
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -r47.B1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().P1(N0, false);
-            jn7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(jn7.T, N0, 0, bool, bool);
-        }
+    @Override
+    public final void b(zi8 zi8Var, uy6 uy6Var, List list) {
+        p17 p17Var = this.a;
+        zi8Var.r0(list, p17Var.f(uy6Var, zi8Var, this.b), p17Var.f(uy6Var, zi8Var, this.c));
+    }
+
+    @Override
+    public final void f(zi8 zi8Var, uy6 uy6Var) {
+        p17 p17Var = this.a;
+        zi8Var.P(p17Var.f(uy6Var, zi8Var, this.b), p17Var.f(uy6Var, zi8Var, this.c));
     }
 }

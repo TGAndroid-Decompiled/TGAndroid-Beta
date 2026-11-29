@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import org.telegram.ui.ActionBar.a;
-public final class u5 extends s6 {
+public final class u5 extends r6 {
     public final a h;
 
     public u5(a aVar, Context context, a aVar2) {
@@ -31,18 +31,18 @@ public final class u5 extends s6 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        wma wmaVar = this.h.L0;
-        if (wmaVar != null) {
-            wmaVar.P.add(this);
+        rpa rpaVar = this.h.L0;
+        if (rpaVar != null) {
+            rpaVar.P.add(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        wma wmaVar = this.h.L0;
-        if (wmaVar != null) {
-            wmaVar.P.remove(this);
+        rpa rpaVar = this.h.L0;
+        if (rpaVar != null) {
+            rpaVar.P.remove(this);
         }
     }
 

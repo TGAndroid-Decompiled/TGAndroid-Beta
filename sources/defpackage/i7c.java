@@ -1,32 +1,43 @@
 package defpackage;
 public final class i7c implements Runnable {
     public final byte a;
-    public final o7c b;
-    public final byte[] c;
+    public final b8c b;
+    public final String c;
+    public final s67 d;
+    public final long e;
+    public final int f;
 
-    public i7c(o7c o7cVar, byte[] bArr, byte b) {
+    public i7c(b8c b8cVar, String str, s67 s67Var, long j, int i, byte b) {
         this.a = b;
-        this.b = o7cVar;
-        this.c = bArr;
+        this.b = b8cVar;
+        this.c = str;
+        this.d = s67Var;
+        this.e = j;
+        this.f = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        byte[] bArr = this.c;
-        o7c o7cVar = this.b;
+        String str = this.c;
         switch (b) {
             case 0:
-                o7cVar.r0(bArr);
+                b8c b8cVar = this.b;
+                s67 s67Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                jue.b(str, new m7c(b8cVar, s67Var, j, i), new m7c(b8cVar, s67Var, j, i), false);
                 return;
             default:
-                o7cVar.B0();
-                o7cVar.W = bArr;
-                o7cVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
-                o7c o7cVar2 = new o7c(9, o7cVar.V);
-                o7cVar2.I = o7cVar.I;
-                o7cVar2.H = o7cVar.H;
-                o7cVar.presentFragment(o7cVar2, true);
+                if (str == null) {
+                    str = "und";
+                }
+                s67 s67Var2 = this.d;
+                s67Var2.k.originalLanguage = str;
+                b8c b8cVar2 = this.b;
+                b8cVar2.getMessagesStorage().Z1(this.e, s67Var2.k);
+                b8cVar2.w.remove(Integer.valueOf(this.f));
+                b8cVar2.e(s67Var2);
                 return;
         }
     }

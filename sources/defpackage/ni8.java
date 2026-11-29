@@ -1,36 +1,166 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class ni8 implements Comparator {
-    public final ui8 a;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class ni8 {
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Object a;
+    public final int b;
+    public final dv6 c;
+    public final Object d;
+    public final int e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final int i;
 
-    public ni8(ui8 ui8Var) {
-        this.a = ui8Var;
+    static {
+        String str = ifc.a;
+        j = "0";
+        k = "1";
+        l = "2";
+        m = "3";
+        n = "4";
+        o = "5";
+        p = "6";
     }
 
-    public final int a(ti8 ti8Var) {
-        TLRPC.Poll poll = this.a.s1;
-        int size = poll.answers.size();
-        for (int i = 0; i < size; i++) {
-            if (Arrays.equals(poll.answers.get(i).option, ti8Var.d)) {
-                return i;
+    public ni8(Object obj, int i, dv6 dv6Var, Object obj2, int i2, long j2, long j3, int i3, int i4) {
+        boolean z;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        kze.f(z);
+        kze.f(i2 >= 0);
+        this.a = obj;
+        this.b = i;
+        this.c = dv6Var;
+        this.d = obj2;
+        this.e = i2;
+        this.f = j2;
+        this.g = j3;
+        this.h = i3;
+        this.i = i4;
+    }
+
+    public final boolean a(ni8 ni8Var) {
+        if (this.b == ni8Var.b && this.e == ni8Var.e && this.f == ni8Var.f && this.g == ni8Var.g && this.h == ni8Var.h && this.i == ni8Var.i && Objects.equals(this.c, ni8Var.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ni8 b(boolean z, boolean z2) {
+        int i;
+        dv6 dv6Var;
+        long j2;
+        long j3;
+        int i2;
+        int i3;
+        if (z && z2) {
+            return this;
+        }
+        int i4 = 0;
+        if (z2) {
+            i = this.b;
+        } else {
+            i = 0;
+        }
+        if (z) {
+            dv6Var = this.c;
+        } else {
+            dv6Var = null;
+        }
+        if (z2) {
+            i4 = this.e;
+        }
+        int i5 = i4;
+        if (z) {
+            long j4 = this.f;
+            long j5 = this.g;
+            i2 = this.h;
+            i3 = this.i;
+            j3 = j5;
+            j2 = j4;
+        } else {
+            j2 = 0;
+            j3 = 0;
+            i2 = -1;
+            i3 = -1;
+        }
+        return new ni8(this.a, i, dv6Var, this.d, i5, j2, j3, i2, i3);
+    }
+
+    public final Bundle c(int i) {
+        Bundle bundle = new Bundle();
+        int i2 = this.b;
+        if (i < 3 || i2 != 0) {
+            bundle.putInt(j, i2);
+        }
+        dv6 dv6Var = this.c;
+        if (dv6Var != null) {
+            bundle.putBundle(k, dv6Var.b(i, false));
+        }
+        int i3 = this.e;
+        if (i < 3 || i3 != 0) {
+            bundle.putInt(l, i3);
+        }
+        long j2 = this.f;
+        if (i < 3 || j2 != 0) {
+            bundle.putLong(m, j2);
+        }
+        long j3 = this.g;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(n, j3);
+        }
+        int i4 = this.h;
+        if (i4 != -1) {
+            bundle.putInt(o, i4);
+        }
+        int i5 = this.i;
+        if (i5 != -1) {
+            bundle.putInt(p, i5);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ni8.class == obj.getClass()) {
+            ni8 ni8Var = (ni8) obj;
+            if (a(ni8Var) && Objects.equals(this.a, ni8Var.a) && Objects.equals(this.d, ni8Var.d)) {
+                return true;
             }
         }
-        return 0;
+        return false;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        int a = a((ti8) obj);
-        int a2 = a((ti8) obj2);
-        if (a > a2) {
-            return 1;
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), this.c, this.d, Integer.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), Integer.valueOf(this.h), Integer.valueOf(this.i));
+    }
+
+    public final String toString() {
+        String str = "mediaItem=" + this.b + ", period=" + this.e + ", pos=" + this.f;
+        int i = this.h;
+        if (i == -1) {
+            return str;
         }
-        if (a < a2) {
-            return -1;
-        }
-        return 0;
+        StringBuilder l2 = b10.l(str, ", contentPos=");
+        l2.append(this.g);
+        l2.append(", adGroup=");
+        l2.append(i);
+        l2.append(", ad=");
+        l2.append(this.i);
+        return l2.toString();
     }
 }

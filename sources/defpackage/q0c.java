@@ -1,66 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class q0c {
-    public final Context a;
-    public final uf7 b;
-    public final ko9 c;
-    public final ScheduledThreadPoolExecutor e;
-    public final o0c g;
-    public final qs d = new vla(0);
-    public boolean f = false;
+import android.opengl.Matrix;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public final class q0c implements iz8 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public q0c(uf7 uf7Var, o0c o0cVar, ko9 ko9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.b = uf7Var;
-        this.g = o0cVar;
-        this.c = ko9Var;
-        this.a = context;
-        this.e = scheduledThreadPoolExecutor;
-    }
-
-    public static boolean a() {
-        if (!Log.isLoggable("FirebaseMessaging", 3)) {
-            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
-                return false;
-            }
-            return true;
+    public q0c(Set set, qt qtVar, String str, String str2, una unaVar) {
+        Set unmodifiableSet;
+        if (set == null) {
+            unmodifiableSet = Collections.EMPTY_SET;
+        } else {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(set);
         }
-        return true;
-    }
-
-    public final void b(yxb yxbVar) {
-        synchronized (this.d) {
-            String str = yxbVar.c;
-            if (!this.d.containsKey(str)) {
-                return;
-            }
-            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(null);
-            }
-            if (arrayDeque.isEmpty()) {
-                this.d.remove(str);
-            }
+        this.a = unmodifiableSet;
+        qt qtVar2 = qtVar == null ? Collections.EMPTY_MAP : qtVar;
+        this.c = qtVar2;
+        this.d = str;
+        this.e = str2;
+        this.f = unaVar == null ? una.a : unaVar;
+        HashSet hashSet = new HashSet(unmodifiableSet);
+        Iterator it = qtVar2.values().iterator();
+        if (!it.hasNext()) {
+            this.b = DesugarCollections.unmodifiableSet(hashSet);
+            return;
         }
+        throw ow6.l(it);
     }
 
-    public final synchronized void c(boolean z) {
-        this.f = z;
+    public final void a(int i, int i2, float f, float f2, boolean z, float[] fArr) {
+        float f3;
+        float f4;
+        float[] fArr2 = (float[]) this.d;
+        float[] fArr3 = (float[]) this.c;
+        float[] fArr4 = (float[]) this.b;
+        float[] fArr5 = (float[]) this.a;
+        float f5 = (i - i2) / 0.3902439f;
+        if (f5 <= 0.0f || f5 > i) {
+            f5 = i;
+        }
+        Matrix.perspectiveM(fArr5, 0, (float) Math.toDegrees(Math.atan(0.09100712590841677d * (i2 / Math.max(1.0f, f5 / 1.64f))) * 2.0d), i / Math.max(1, i2), 0.1f, 20.0f);
+        Matrix.setLookAtM(fArr4, 0, 0.0f, 0.0f, 6.7f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(fArr3, 0);
+        Matrix.rotateM(fArr3, 0, -f, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, -f2, 0.0f, 1.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.translateM(fArr3, 0, -0.02f, 0.0f, 0.0f);
+        Matrix.scaleM(fArr3, 0, 0.965f, 0.965f, 0.965f);
+        Matrix.multiplyMM(fArr2, 0, fArr4, 0, fArr3, 0);
+        Matrix.multiplyMM((float[]) this.e, 0, fArr5, 0, fArr2, 0);
+        if (z) {
+            f3 = 0.0125f;
+            f4 = 1.0f;
+        } else {
+            f3 = -0.0125f;
+            f4 = -1.0f;
+        }
+        float f6 = -f4;
+        b(f3, 0.618561f, f4, i, i2, fArr, 0);
+        b(f3, 0.618561f, f6, i, i2, fArr, 2);
+        b(f3, -0.593561f, f6, i, i2, fArr, 4);
+        b(f3, -0.593561f, f4, i, i2, fArr, 6);
     }
 
-    public final boolean d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q0c.d():boolean");
+    public final float b(float f, float f2, float f3, int i, int i2, float[] fArr, int i3) {
+        float[] fArr2 = (float[]) this.f;
+        fArr2[0] = f;
+        fArr2[1] = f2;
+        fArr2[2] = f3;
+        fArr2[3] = 1.0f;
+        float[] fArr3 = (float[]) this.h;
+        Matrix.multiplyMV(fArr3, 0, (float[]) this.e, 0, fArr2, 0);
+        float f4 = 1.0f / fArr3[3];
+        fArr[i3] = b10.x(fArr3[0], f4, 0.5f, 0.5f) * i;
+        fArr[i3 + 1] = bq1.v(fArr3[1], f4, 0.5f, 0.5f) * i2;
+        return fArr3[2] * f4;
     }
 
-    public final void e(long j) {
-        this.e.schedule(new s0c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
-        c(true);
+    @Override
+    public final Object mo4get() {
+        return new tma((uda) ((iz8) this.a).mo4get(), (sca) ((iz8) this.b).mo4get(), (rca) ((iz8) this.c).mo4get(), (uub) ((iz8) this.d).mo4get(), (w83) ((iz8) this.e).mo4get(), (xq8) ((iz8) this.f).mo4get(), (sy2) ((a54) this.h).b);
+    }
+
+    public q0c() {
+        this.a = new float[16];
+        this.b = new float[16];
+        this.c = new float[16];
+        this.d = new float[16];
+        this.e = new float[16];
+        this.f = new float[4];
+        this.h = new float[4];
     }
 }

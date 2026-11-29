@@ -1,24 +1,36 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.ui.LanguageSelectActivity;
-public final class mz5 extends zb3 {
-    public final LanguageSelectActivity F;
+import android.view.ViewTreeObserver;
+public final class mz5 implements View.OnAttachStateChangeListener {
+    public final boolean a;
+    public final View b;
+    public final nz5 c;
 
-    public mz5(LanguageSelectActivity languageSelectActivity) {
-        this.F = languageSelectActivity;
+    public mz5(nz5 nz5Var, boolean z, View view) {
+        this.c = nz5Var;
+        this.a = z;
+        this.b = view;
     }
 
     @Override
-    public final void P(f89 f89Var) {
-        View view;
-        LanguageSelectActivity languageSelectActivity = this.F;
-        languageSelectActivity.b.invalidate();
-        d79 d79Var = languageSelectActivity.b;
-        int i = d79Var.D1;
-        if (i != -1 && (view = d79Var.E1) != null) {
-            d79Var.m1(i, view);
-            d79Var.invalidate();
+    public final void onViewAttachedToWindow(View view) {
+        boolean z = this.a;
+        nz5 nz5Var = this.c;
+        if (z) {
+            nz5Var.b = view.getRootView();
         }
+        View view2 = this.b;
+        view2.getViewTreeObserver().addOnGlobalLayoutListener(nz5Var.j);
+        view2.addOnLayoutChangeListener(nz5Var.i);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        View view2 = this.b;
+        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
+        nz5 nz5Var = this.c;
+        viewTreeObserver.removeOnGlobalLayoutListener(nz5Var.j);
+        view2.removeOnLayoutChangeListener(nz5Var.i);
     }
 }

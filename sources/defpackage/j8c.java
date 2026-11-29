@@ -1,3 +1,4 @@
 package defpackage;
-public final class j8c extends k73 {
+public interface j8c {
+    void d(Exception exc);
 }

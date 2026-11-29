@@ -1,41 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ColorPicker$RadioButton;
-import org.telegram.ui.Components.p;
-public final class fm2 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final p b;
+import android.text.InputFilter;
+import android.text.Spanned;
+public abstract class fm2 implements InputFilter {
+    public final short a;
 
-    public fm2(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public fm2(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                if (pVar.L == pVar.M) {
-                    pVar.H.setVisibility(4);
-                }
-                pVar.E = null;
-                return;
-            default:
-                ColorPicker$RadioButton[] colorPicker$RadioButtonArr = pVar.w;
-                if (pVar.L == 1) {
-                    pVar.G.setVisibility(4);
-                }
-                for (int i = 0; i < colorPicker$RadioButtonArr.length; i++) {
-                    if (colorPicker$RadioButtonArr[i].getTag(2131296463) == null) {
-                        colorPicker$RadioButtonArr[i].setVisibility(4);
-                    }
-                }
-                pVar.E = null;
-                return;
+    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
+        if (codePointCount > 0) {
+            if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
+                return null;
+            }
+            int i5 = codePointCount + i;
+            if (Character.isHighSurrogate(charSequence.charAt(i5 - 1)) && i5 - 1 == i) {
+                return "";
+            }
+            return charSequence.subSequence(i, i5);
         }
+        return "";
     }
 }

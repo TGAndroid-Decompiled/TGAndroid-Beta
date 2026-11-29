@@ -1,51 +1,21 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class hk2 extends gk2 {
-    public SpannableStringBuilder c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hk2 extends c4 {
+    public static final Parcelable.Creator<hk2> CREATOR = new g41((byte) 9);
+    public final boolean a;
 
-    @Override
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanEnd(obj);
-        }
-        return super.getSpanEnd(obj);
+    public hk2(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanFlags(obj);
-        }
-        return super.getSpanFlags(obj);
-    }
-
-    @Override
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpanStart(obj);
-        }
-        return super.getSpanStart(obj);
-    }
-
-    @Override
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.getSpans(i, i2, cls);
-        }
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (!this.a && (spannableStringBuilder = this.c) != null) {
-            return spannableStringBuilder.nextSpanTransition(i, i2, cls);
-        }
-        return super.nextSpanTransition(i, i2, cls);
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

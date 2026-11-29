@@ -1,65 +1,32 @@
 package defpackage;
 
-import android.util.Range;
-public final class vec {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class vec extends c4 {
+    public static final Parcelable.Creator<vec> CREATOR = new lhd((byte) 20);
+    public final boolean a;
 
-    public vec() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public vec(boolean z) {
+        this.a = z;
     }
 
-    public final void a(long j, long j2) {
-        boolean z;
-        double doubleValue;
-        long j3;
-        boolean z2 = false;
-        if (j != -9223372036854775807L) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vec) || this.a != ((vec) obj).a) {
+            return false;
         }
-        yve.f(z);
-        if (j2 != -9223372036854775807L) {
-            z2 = true;
-        }
-        yve.f(z2);
-        long j4 = this.a;
-        if (j4 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j4) {
-                doubleValue = (j2 - j3) / (j - j4);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
-            }
-        }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
+        return true;
     }
 
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    public final void c(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.f(z);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

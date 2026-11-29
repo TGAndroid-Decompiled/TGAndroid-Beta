@@ -1,20 +1,129 @@
 package defpackage;
-public interface rfe {
-    void a(Object obj, byte[] bArr, int i, int i2, pl6 pl6Var);
 
-    boolean b(s6e s6eVar, s6e s6eVar2);
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class rfe extends LinkedHashMap {
+    public static final rfe b;
+    public boolean a = true;
 
-    int c(s6e s6eVar);
+    static {
+        rfe rfeVar = new rfe();
+        b = rfeVar;
+        rfeVar.a = false;
+    }
 
-    boolean d(Object obj);
+    public static int b(Object obj) {
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length;
+            Charset charset = ibe.a;
+            int i = length;
+            for (byte b2 : bArr) {
+                i = (i * 31) + b2;
+            }
+            if (i == 0) {
+                return 1;
+            }
+            return i;
+        } else if (!(obj instanceof dse)) {
+            return obj.hashCode();
+        } else {
+            w3d.b();
+            return 0;
+        }
+    }
 
-    int e(s6e s6eVar);
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        w3d.b();
+    }
 
-    void f(Object obj, oqd oqdVar);
+    @Override
+    public final void clear() {
+        c();
+        super.clear();
+    }
 
-    s6e zze();
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
 
-    void zzf(Object obj);
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
 
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += b(entry.getKey()) ^ b(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        c();
+        Charset charset = ibe.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        c();
+        for (Object obj : map.keySet()) {
+            Charset charset = ibe.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        return super.remove(obj);
+    }
 }

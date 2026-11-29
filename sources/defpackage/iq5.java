@@ -1,17 +1,14 @@
 package defpackage;
+public final class iq5 extends v2 {
+    public final kq5 d;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-public interface iq5 {
-    Uri e();
+    public iq5(kq5 kq5Var, int i) {
+        super(kq5Var.size(), i);
+        this.d = kq5Var;
+    }
 
-    void g();
-
-    ClipDescription getDescription();
-
-    Uri h();
-
-    Object j();
-
-    void n();
+    @Override
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
 }

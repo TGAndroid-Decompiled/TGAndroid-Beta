@@ -1,16 +1,11 @@
 package defpackage;
-
-import java.io.File;
 public final class zvc {
-    public String a;
-    public int b;
-    public int c;
-    public File d;
-    public final File e;
-
-    public zvc(File file, File file2, String str) {
-        this.a = str;
-        this.d = file;
-        this.e = file2;
-    }
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
 }

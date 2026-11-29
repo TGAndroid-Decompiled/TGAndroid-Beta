@@ -1,7 +1,7 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class ekf extends Binder implements fkf, IInterface {
-    public static final int a = 0;
+import java.io.Closeable;
+import java.util.HashMap;
+public abstract class ekf implements Closeable {
+    public static final HashMap a = new HashMap();
 }

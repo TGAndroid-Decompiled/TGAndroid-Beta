@@ -1,14 +1,53 @@
 package defpackage;
 
-import android.view.View;
-public interface bl7 {
-    void k(int i, View view);
+import androidx.datastore.core.NativeSharedCounter;
+public final class bl7 extends yib implements kt4 {
+    public final byte a;
+    public final fl7 b;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public bl7(fl7 fl7Var, fy2 fy2Var, byte b) {
+        super(2, fy2Var);
+        this.a = b;
+        this.b = fl7Var;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
+    @Override
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        byte b = this.a;
+        fl7 fl7Var = this.b;
+        switch (b) {
+            case 0:
+                return new bl7(fl7Var, fy2Var, (byte) 0);
+            default:
+                return new bl7(fl7Var, fy2Var, (byte) 1);
+        }
+    }
 
-    void q(View view, View view2, int i, int i2);
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        icc iccVar = icc.a;
+        az2 az2Var = (az2) obj;
+        fy2 fy2Var = (fy2) obj2;
+        switch (b) {
+            case 0:
+                return ((bl7) create(az2Var, fy2Var)).invokeSuspend(iccVar);
+            default:
+                return ((bl7) create(az2Var, fy2Var)).invokeSuspend(iccVar);
+        }
+    }
 
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = sha.b;
+        fl7 fl7Var = this.b;
+        w0f.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((sha) fl7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((sha) fl7Var.i.getValue()).a));
+        }
+    }
 }

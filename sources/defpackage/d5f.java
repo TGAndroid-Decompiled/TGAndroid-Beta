@@ -1,57 +1,146 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import android.content.Context;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.os.Process;
+import android.os.StrictMode;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.MappedByteBuffer;
+import java.nio.channels.FileChannel;
 public abstract class d5f {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
+    public static boolean a(File file, Resources resources, int i) {
+        InputStream inputStream;
+        try {
+            inputStream = resources.openRawResource(i);
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+        }
+        try {
+            boolean b = b(file, inputStream);
+            if (inputStream != null) {
                 try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String y = qd4.y(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(y), (Throwable) e);
-                    j = c00.j("<", y, " threw ", e.getClass().getName(), ">");
+                    inputStream.close();
+                } catch (IOException unused) {
                 }
             }
-            objArr[i2] = j;
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+            return b;
+        } catch (Throwable th2) {
+            th = th2;
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused2) {
+                }
             }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+            throw th;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
+    }
+
+    public static boolean b(File file, InputStream inputStream) {
+        FileOutputStream fileOutputStream;
+        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
+        FileOutputStream fileOutputStream2 = null;
+        try {
+            try {
+                fileOutputStream = new FileOutputStream(file, false);
+            } catch (IOException e) {
+                e = e;
             }
-            sb.append(']');
+        } catch (Throwable th) {
+            th = th;
         }
-        return sb.toString();
+        try {
+            byte[] bArr = new byte[1024];
+            while (true) {
+                int read = inputStream.read(bArr);
+                if (read != -1) {
+                    fileOutputStream.write(bArr, 0, read);
+                } else {
+                    try {
+                        break;
+                    } catch (IOException unused) {
+                    }
+                }
+            }
+            fileOutputStream.close();
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return true;
+        } catch (IOException e2) {
+            e = e2;
+            fileOutputStream2 = fileOutputStream;
+            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused2) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            return false;
+        } catch (Throwable th2) {
+            th = th2;
+            fileOutputStream2 = fileOutputStream;
+            if (fileOutputStream2 != null) {
+                try {
+                    fileOutputStream2.close();
+                } catch (IOException unused3) {
+                }
+            }
+            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+            throw th;
+        }
+    }
+
+    public static File c(Context context) {
+        File cacheDir = context.getCacheDir();
+        if (cacheDir == null) {
+            return null;
+        }
+        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
+        for (int i = 0; i < 100; i++) {
+            File file = new File(cacheDir, mk9.k(i, str));
+            if (file.createNewFile()) {
+                return file;
+            }
+        }
+        return null;
+    }
+
+    public static MappedByteBuffer d(Context context, Uri uri) {
+        ParcelFileDescriptor openFileDescriptor;
+        try {
+            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
+        } catch (IOException unused) {
+        }
+        if (openFileDescriptor == null) {
+            if (openFileDescriptor != null) {
+                openFileDescriptor.close();
+                return null;
+            }
+            return null;
+        }
+        FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+        try {
+            FileChannel channel = fileInputStream.getChannel();
+            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
+            fileInputStream.close();
+            openFileDescriptor.close();
+            return map;
+        } catch (Throwable th) {
+            try {
+                fileInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
     }
 }

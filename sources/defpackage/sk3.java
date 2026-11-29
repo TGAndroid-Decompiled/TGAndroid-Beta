@@ -1,38 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sk3 extends AnimatorListenerAdapter {
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class sk3 implements Runnable {
     public final byte a;
-    public final tk3 b;
+    public final uk3 b;
 
-    public sk3(tk3 tk3Var, byte b) {
+    public sk3(uk3 uk3Var, byte b) {
         this.a = b;
-        this.b = tk3Var;
+        this.b = uk3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
+        int i;
         byte b = this.a;
-        tk3 tk3Var = this.b;
+        uk3 uk3Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = tk3Var.b;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (animator == tk3Var.e) {
-                    tk3Var.e = null;
-                    return;
-                }
+                bl3 bl3Var = uk3Var.u0;
+                Context context = uk3Var.getContext();
+                i = ((e) bl3Var).currentAccount;
+                bl3Var.showDialog(new j66(3, i, null, context, bl3Var));
                 return;
             default:
-                Runnable runnable2 = tk3Var.b;
-                if (runnable2 != null) {
-                    runnable2.run();
-                }
-                if (animator == tk3Var.e) {
-                    tk3Var.e = null;
+                bl3 bl3Var2 = uk3Var.u0;
+                uj3 uj3Var = bl3Var2.N0;
+                if (uj3Var != null) {
+                    uj3Var.dismiss();
+                    bl3Var2.N0 = null;
                     return;
                 }
                 return;

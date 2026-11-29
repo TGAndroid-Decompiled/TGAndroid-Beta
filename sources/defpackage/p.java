@@ -1,15 +1,15 @@
 package defpackage;
 
 import org.telegram.ui.Wallet.c;
-public final class p implements icc {
+public final class p implements kfc {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(c cVar, nu0 nu0Var, String str, String str2) {
+    public p(c cVar, nv0 nv0Var, String str, String str2) {
         this.a = (byte) 16;
-        this.b = nu0Var;
+        this.b = nv0Var;
         this.c = str;
         this.d = str2;
     }

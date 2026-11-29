@@ -1,77 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Handler;
-import android.os.RemoteCallbackList;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.d;
-import java.util.ArrayList;
-public class ex6 {
-    public final MediaSession a;
-    public final d b;
-    public final MediaSessionCompat$Token c;
-    public final Object d = new Object();
-    public final RemoteCallbackList e = new RemoteCallbackList();
-    public PlaybackStateCompat f;
-    public ArrayList g;
-    public MediaMetadataCompat h;
-    public byte i;
-    public int j;
-    public dx6 k;
-    public sy6 l;
+import android.os.Bundle;
+public final class ex6 {
+    public final Bundle a;
+    public ay6 b;
 
-    public ex6(Context context, String str) {
-        MediaSession a = a(context, str);
-        this.a = a;
-        d dVar = new d(this);
-        this.b = dVar;
-        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str) {
-        return new MediaSession(context, str);
-    }
-
-    public final dx6 b() {
-        dx6 dx6Var;
-        synchronized (this.d) {
-            dx6Var = this.k;
+    public ex6(ay6 ay6Var, boolean z) {
+        if (ay6Var != null) {
+            Bundle bundle = new Bundle();
+            this.a = bundle;
+            this.b = ay6Var;
+            bundle.putBundle("selector", ay6Var.a);
+            bundle.putBoolean("activeScan", z);
+            return;
         }
-        return dx6Var;
+        no5.i("selector must not be null");
+        throw null;
     }
 
-    public sy6 c() {
-        sy6 sy6Var;
-        synchronized (this.d) {
-            sy6Var = this.l;
-        }
-        return sy6Var;
-    }
-
-    public final void d(dx6 dx6Var, Handler handler) {
-        cx6 cx6Var;
-        synchronized (this.d) {
-            this.k = dx6Var;
-            MediaSession mediaSession = this.a;
-            if (dx6Var == null) {
-                cx6Var = null;
-            } else {
-                cx6Var = (cx6) dx6Var.e;
-            }
-            mediaSession.setCallback(cx6Var, handler);
-            if (dx6Var != null) {
-                dx6Var.c0(this, handler);
+    public final void a() {
+        if (this.b == null) {
+            ay6 b = ay6.b(this.a.getBundle("selector"));
+            this.b = b;
+            if (b == null) {
+                this.b = ay6.c;
             }
         }
     }
 
-    public void e(sy6 sy6Var) {
-        synchronized (this.d) {
-            this.l = sy6Var;
+    public final boolean b() {
+        return this.a.getBoolean("activeScan");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ex6) {
+            ex6 ex6Var = (ex6) obj;
+            a();
+            ay6 ay6Var = this.b;
+            ex6Var.a();
+            if (ay6Var.equals(ex6Var.b) && b() == ex6Var.b()) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        a();
+        return this.b.hashCode() ^ b();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
+        a();
+        sb.append(this.b);
+        sb.append(", activeScan=");
+        sb.append(b());
+        sb.append(", isValid=");
+        a();
+        ay6 ay6Var = this.b;
+        ay6Var.a();
+        sb.append(!ay6Var.b.contains(null));
+        sb.append(" }");
+        return sb.toString();
     }
 }

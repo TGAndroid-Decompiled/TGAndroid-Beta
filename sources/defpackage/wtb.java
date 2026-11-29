@@ -1,176 +1,138 @@
 package defpackage;
 
-import java.util.Locale;
-public abstract class wtb extends iu5 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public gy m;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.Arrays;
+public final class wtb extends ImageView {
+    public static final qy1 x = new qy1(Float.class, "radius", (byte) 4);
+    public final Paint a;
+    public final Matrix b;
+    public RadialGradient c;
+    public boolean d;
+    public float e;
+    public float f;
+    public float h;
+    public t49 n;
+    public ColorFilter r;
+    public final int[] s;
+    public final int[] w;
 
-    public wtb(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+    public wtb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Matrix();
+        this.s = new int[2];
+        this.w = new int[2];
     }
 
-    public final void A() {
-        String str;
-        if (this.m == null) {
-            this.m = new gy();
-        }
-        String str2 = this.g;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            String trim = str2.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                if (this.k) {
-                    if (sb.length() > 0) {
-                        str = sb.toString();
-                    } else {
-                        str = this.i;
-                    }
-                } else if (this.j) {
-                    str = "";
-                } else {
-                    str = null;
-                }
-                gy gyVar = this.m;
-                String str3 = this.g;
-                int h = gyVar.h(str3);
-                if (h != -1) {
-                    gyVar.c[h] = str;
-                } else {
-                    int i = gyVar.a;
-                    int i2 = i + 1;
-                    if (i2 >= i) {
-                        String[] strArr = gyVar.b;
-                        int length = strArr.length;
-                        if (length < i2) {
-                            int i3 = 4;
-                            if (length >= 4) {
-                                i3 = i << 1;
-                            }
-                            if (i2 <= i3) {
-                                i2 = i3;
-                            }
-                            String[] strArr2 = new String[i2];
-                            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                            gyVar.b = strArr2;
-                            String[] strArr3 = gyVar.c;
-                            String[] strArr4 = new String[i2];
-                            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                            gyVar.c = strArr4;
-                        }
-                        String[] strArr5 = gyVar.b;
-                        int i4 = gyVar.a;
-                        strArr5[i4] = str3;
-                        gyVar.c[i4] = str;
-                        gyVar.a = i4 + 1;
-                    } else {
-                        lq5.j("Must be true");
-                        return;
-                    }
+    public static void a(Bitmap bitmap, View view, t49 t49Var) {
+        Drawable drawable = t49Var.getDrawable();
+        if (drawable != null && t49Var.isAttachedToWindow() && bitmap.isMutable()) {
+            int[] iArr = new int[2];
+            RectF rectF = new RectF(drawable.getBounds());
+            t49Var.getImageMatrix().mapRect(rectF);
+            t49Var.getLocationInWindow(iArr);
+            rectF.offset(t49Var.getPaddingLeft() + iArr[0], t49Var.getPaddingTop() + iArr[1]);
+            if (view != null) {
+                view.getLocationInWindow(iArr);
+                rectF.offset(-iArr[0], -iArr[1]);
+            }
+            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
+            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
+            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
+            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
+            if (max < min && max2 < min2) {
+                int i = min - max;
+                int[] iArr2 = new int[i];
+                for (int i2 = max2; i2 < min2; i2++) {
+                    Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
+                    bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
                 }
             }
         }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        iu5.t(sb);
-        this.i = null;
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        PorterDuff.Mode mode;
+        this.e = f;
+        this.f = f2;
+        this.d = z;
+        RadialGradient radialGradient = this.c;
+        Paint paint = this.a;
+        if (radialGradient == null) {
+            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.c = radialGradient2;
+            paint.setShader(radialGradient2);
+        }
+        if (z) {
+            mode = PorterDuff.Mode.DST_OUT;
+        } else {
+            mode = PorterDuff.Mode.DST_IN;
+        }
+        paint.setXfermode(new PorterDuffXfermode(mode));
     }
 
     @Override
-    public wtb s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        iu5.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
-        }
-        this.g = valueOf;
-    }
-
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable;
+        if (this.c == null) {
+            super.onDraw(canvas);
+        } else if (this.h < 1.0f && !this.d) {
         } else {
-            sb.append(str);
+            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+            super.onDraw(canvas);
+            t49 t49Var = this.n;
+            if (t49Var != null) {
+                drawable = t49Var.getDrawable();
+            } else {
+                drawable = null;
+            }
+            if (drawable != null && this.n.isAttachedToWindow()) {
+                t49 t49Var2 = this.n;
+                int[] iArr = this.s;
+                t49Var2.getLocationInWindow(iArr);
+                int[] iArr2 = this.w;
+                getLocationInWindow(iArr2);
+                ColorFilter colorFilter = drawable.getColorFilter();
+                canvas.save();
+                canvas.translate(this.n.getPaddingLeft() + (iArr[0] - iArr2[0]), this.n.getPaddingTop() + (iArr[1] - iArr2[1]));
+                canvas.concat(this.n.getImageMatrix());
+                drawable.setColorFilter(this.r);
+                drawable.draw(canvas);
+                drawable.setColorFilter(colorFilter);
+                canvas.restore();
+                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
+                    invalidate();
+                }
+            }
+            float f = this.h;
+            if (f >= 1.0f) {
+                float f2 = f / 100.0f;
+                Matrix matrix = this.b;
+                matrix.setScale(f2, f2);
+                matrix.postTranslate(this.e, this.f);
+                this.c.setLocalMatrix(matrix);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
+            }
+            canvas.restoreToCount(saveLayer);
         }
     }
 
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
-        }
-    }
-
-    public final void y(String str) {
-        String str2;
-        String str3 = this.e;
-        if (str3 != null) {
-            str = str3.concat(str);
-        }
-        this.e = str;
-        if (str != null) {
-            str2 = str.toLowerCase(Locale.ENGLISH);
-        } else {
-            str2 = "";
-        }
-        this.f = str2;
-    }
-
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
-        }
-        lq5.j("Must be false");
-        return null;
+    public void setRadius(float f) {
+        this.h = f;
+        invalidate();
     }
 }

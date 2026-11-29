@@ -1,4 +1,10 @@
 package defpackage;
-public abstract class scd extends u3d implements ycd {
-    public static final int b = 0;
+
+import android.os.Handler;
+import android.os.Looper;
+public final class scd extends Handler {
+    public scd(Looper looper) {
+        super(looper);
+        Looper.getMainLooper();
+    }
 }

@@ -1,148 +1,193 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.CancellationSignal;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import com.android.billingclient.api.Purchase;
-import com.google.android.gms.tasks.OnFailureListener;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Calendar;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class xg implements fq7, nt2, fd, OnFailureListener, fy8, fcb, is6, ci0 {
-    public final Object a;
-    public final Object b;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class xg implements View.OnClickListener {
+    public final byte a;
+    public final KeyEvent.Callback b;
     public final Object c;
     public final Object d;
     public final Object e;
+    public final Object f;
+    public final Object h;
 
-    public xg(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-        this.d = obj4;
-        this.e = obj5;
+    public xg(Calendar calendar, ns7 ns7Var, wn0 wn0Var, xn0 xn0Var, so0 so0Var, jcd jcdVar) {
+        this.a = (byte) 3;
+        this.c = calendar;
+        this.b = ns7Var;
+        this.e = wn0Var;
+        this.f = xn0Var;
+        this.h = so0Var;
+        this.d = jcdVar;
     }
 
     @Override
-    public final void a(gi0 gi0Var, List list) {
-        hl.c3(new ra7((zg6) this.a, gi0Var, list, (String) this.b, (TLRPC.TL_inputStorePaymentAuthCode) this.c, (TLRPC.TL_payments_canPurchaseStore) this.d, (g65) this.e, (byte) 13));
-    }
-
-    @Override
-    public final void b(String str, ArrayList arrayList) {
-        TLRPC.TL_availableReaction tL_availableReaction;
-        n1a n1aVar = (n1a) this.a;
-        LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
-        HashMap hashMap = (HashMap) this.c;
-        ArrayList arrayList2 = (ArrayList) this.d;
-        Runnable runnable = (Runnable) this.e;
-        for (int i = 0; i < arrayList.size(); i++) {
-            try {
-                if (((hs6) arrayList.get(i)).a.startsWith("animated_")) {
-                    linkedHashSet.add(Long.valueOf(Long.parseLong(((hs6) arrayList.get(i)).a.substring(9))));
-                } else {
-                    int i2 = n1aVar.a0;
-                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((hs6) arrayList.get(i)).a)) != null) {
-                        arrayList2.add(w49.c(tL_availableReaction));
+    public final void onClick(View view) {
+        boolean z;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.h;
+        Object obj3 = this.c;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                ns7 ns7Var = (ns7) callback;
+                fj fjVar = (fj) obj5;
+                hj hjVar = (hj) obj4;
+                Calendar calendar = (Calendar) obj3;
+                hk hkVar = (hk) obj2;
+                jcd jcdVar = (jcd) obj;
+                boolean g = jk.g(null, null, 0L, 0L, 0, ns7Var, fjVar, hjVar);
+                calendar.setTimeInMillis(System.currentTimeMillis());
+                calendar.add(6, ns7Var.getValue());
+                calendar.set(11, fjVar.getValue());
+                calendar.set(12, hjVar.getValue());
+                if (g) {
+                    calendar.set(13, 0);
+                    calendar.set(14, 0);
+                }
+                hkVar.y((int) (calendar.getTimeInMillis() / 1000), 0, true);
+                ((my0) jcdVar.b).y0.run();
+                return;
+            case 1:
+                ns7 ns7Var2 = (ns7) callback;
+                oj ojVar = (oj) obj5;
+                pj pjVar = (pj) obj4;
+                Calendar calendar2 = (Calendar) obj3;
+                sz9 sz9Var = (sz9) obj2;
+                jcd jcdVar2 = (jcd) obj;
+                boolean g2 = jk.g(null, null, 0L, 0L, 0, ns7Var2, ojVar, pjVar);
+                calendar2.setTimeInMillis(System.currentTimeMillis());
+                calendar2.add(6, ns7Var2.getValue());
+                calendar2.set(11, ojVar.getValue());
+                calendar2.set(12, pjVar.getValue());
+                if (g2) {
+                    calendar2.set(13, 0);
+                    calendar2.set(14, 0);
+                }
+                ((boolean[]) sz9Var.c)[0] = true;
+                ((v2a) sz9Var.b).c(Integer.valueOf((int) (calendar2.getTimeInMillis() / 1000)));
+                ((my0) jcdVar2.b).y0.run();
+                return;
+            case 2:
+                ns7 ns7Var3 = (ns7) callback;
+                ns7 ns7Var4 = (ns7) obj5;
+                ns7 ns7Var5 = (ns7) obj4;
+                Calendar calendar3 = (Calendar) obj3;
+                jk.b(ns7Var3, ns7Var4, ns7Var5);
+                calendar3.set(1, ns7Var5.getValue());
+                calendar3.set(2, ns7Var4.getValue());
+                calendar3.set(5, ns7Var3.getValue());
+                calendar3.set(12, 0);
+                calendar3.set(11, 0);
+                calendar3.set(13, 0);
+                ((hh7) obj2).a((int) (calendar3.getTimeInMillis() / 1000));
+                ((my0) ((jcd) obj).b).y0.run();
+                return;
+            case 3:
+                Calendar calendar4 = (Calendar) obj3;
+                calendar4.setTimeInMillis((((ns7) callback).getValue() * 86400000) + System.currentTimeMillis());
+                calendar4.set(11, ((wn0) obj5).getValue());
+                calendar4.set(12, ((xn0) obj4).getValue() * 5);
+                ((so0) obj2).y((int) (calendar4.getTimeInMillis() / 1000), 0, true);
+                ((my0) ((jcd) obj).b).y0.run();
+                return;
+            case 4:
+                p7b p7bVar = (p7b) callback;
+                int[] iArr = (int[]) obj5;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj4;
+                TextView textView = (TextView) obj3;
+                TextView textView2 = (TextView) obj2;
+                AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj;
+                int i = iArr[0];
+                if (i != 1) {
+                    if (i == 0) {
+                        iArr[0] = 1;
+                        TLRPC.TL_stickers_suggestShortName tL_stickers_suggestShortName = new TLRPC.TL_stickers_suggestShortName();
+                        String obj6 = editTextBoldCursor.getText().toString();
+                        p7bVar.l2 = obj6;
+                        tL_stickers_suggestShortName.title = obj6;
+                        ConnectionsManager.getInstance(p7bVar.a).sendRequest(tL_stickers_suggestShortName, new io0(p7bVar, editTextBoldCursor, textView, textView2, iArr, (byte) 18));
+                        return;
+                    } else if (i == 2) {
+                        iArr[0] = 3;
+                        if (!p7bVar.k2) {
+                            hm.z3(editTextBoldCursor);
+                            try {
+                                editTextBoldCursor.performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
+                        }
+                        hm.t1(editTextBoldCursor);
+                        jaa B = jaa.B(p7bVar.a);
+                        String str = p7bVar.l2;
+                        String str2 = p7bVar.i2;
+                        String str3 = p7bVar.U1;
+                        ArrayList arrayList = p7bVar.S1;
+                        a7b a7bVar = new a7b(p7bVar);
+                        if (B.G.get(str2) != null) {
+                            a7bVar.a(null);
+                        } else {
+                            new Thread(new cb7((Object) B, str, (Object) str2, (Object) str3, (Object) arrayList, (Object) a7bVar, (byte) 27)).start();
+                        }
+                        alertDialog$Builder.a.M0.run();
+                        p7bVar.dismiss();
+                        return;
+                    } else {
+                        return;
                     }
                 }
-            } catch (Exception unused) {
-            }
-        }
-        runnable.run();
-    }
-
-    @Override
-    public final void c(gi0 gi0Var, List list) {
-        hl.c3(new ra7((jxa) this.a, list, (iv4) this.b, (TLRPC.TL_inputStorePaymentStarsGift) this.c, (TL_stars.TL_starsGiftOption) this.d, gi0Var, (Activity) this.e, (byte) 19));
-    }
-
-    @Override
-    public final void e(gi0 gi0Var) {
-        Purchase purchase = (Purchase) this.a;
-        ArrayList arrayList = (ArrayList) this.b;
-        String str = (String) this.c;
-        AtomicInteger atomicInteger = (AtomicInteger) this.d;
-        z87 z87Var = (z87) this.e;
-        if (gi0Var.a == 0) {
-            cc4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
-            arrayList.add(str);
-            if (atomicInteger.get() == arrayList.size()) {
-                z87Var.run();
                 return;
-            }
-            return;
-        }
-        cc4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + gi0Var.a + " " + gi0Var.c);
-        arrayList.add(null);
-        if (atomicInteger.get() == arrayList.size()) {
-            z87Var.run();
+            default:
+                my0 my0Var = (my0) callback;
+                ArrayList arrayList2 = (ArrayList) obj4;
+                int[] iArr2 = (int[]) obj3;
+                rc0 rc0Var = (rc0) obj2;
+                df0 df0Var = (df0) obj;
+                bw5 G = bw5.G(my0Var.c, my0Var.J0, (FrameLayout) obj5);
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj7 = arrayList2.get(i2);
+                    i2++;
+                    int intValue = ((Integer) obj7).intValue();
+                    TLRPC.User f = aec.h(intValue).f();
+                    if (f != null) {
+                        if (iArr2[0] == intValue) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        G.d(intValue, z, new epc(iArr2, intValue, rc0Var, f, df0Var));
+                    }
+                }
+                G.t = false;
+                G.e0 = true;
+                G.s = (short) 0;
+                G.i = (byte) 3;
+                G.b0(-hm.L(8.0f), -hm.L(8.0f));
+                G.a0();
+                return;
         }
     }
 
-    @Override
-    public final void f(float f, Canvas canvas, RectF rectF, boolean z) {
-        xh4 xh4Var = (xh4) this.a;
-        RectF rectF2 = (RectF) this.b;
-        iv8 iv8Var = (iv8) this.c;
-        RectF rectF3 = (RectF) this.d;
-        iv8 iv8Var2 = (iv8) this.e;
-        RectF rectF4 = iv8Var.m;
-        rectF2.set(rectF4);
-        RectF rectF5 = iv8Var2.m;
-        rectF3.set(rectF5);
-        rectF4.set(rectF);
-        try {
-            float width = rectF.width() / rectF2.width();
-            float centerX = rectF.centerX() - ((((1.0f - f) * 2.0f) + width) * (rectF2.centerX() - rectF3.centerX()));
-            float centerY = rectF.centerY();
-            float width2 = (rectF3.width() / 2.0f) * width;
-            float height = (rectF3.height() / 2.0f) * width;
-            rectF5.set(centerX - width2, centerY - height, centerX + width2, centerY + height);
-        } catch (Exception unused) {
-        }
-        int i = ProfileStoriesView.t0;
-        ((lq8) xh4Var.b).a(canvas, iv8Var, iv8Var2);
-        rectF4.set(rectF2);
-        rectF5.set(rectF3);
-    }
-
-    @Override
-    public final void i(hq7 hq7Var, int i) {
-        jj.c((c51) this.a, (hq7) this.b, (hq7) this.c, (hq7) this.d, (hq7) this.e);
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
-        av4 av4Var = (av4) this.a;
-        wu4 wu4Var = (wu4) this.b;
-        h23 h23Var = (h23) this.c;
-        Executor executor = (Executor) this.d;
-        CancellationSignal cancellationSignal = (CancellationSignal) this.e;
-        exc.getClass();
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        av4Var.getClass();
-        for (j23 j23Var : av4Var.a) {
-        }
-        Log.w("GetCredentialController", "Pre-u credman get flow failed; retrying with gis flow");
-        new o23(wu4Var.e).g(av4Var, cancellationSignal, executor, h23Var);
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        yx0 yx0Var = (yx0) this.a;
-        ((boolean[]) this.b)[0] = true;
-        yx0Var.h(yx0Var.x, (xx0) this.c, true);
-        ((pcc) this.d).a(Boolean.TRUE);
-        ((id[]) this.e)[0].dismiss();
+    public xg(KeyEvent.Callback callback, Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.e = obj;
+        this.f = obj2;
+        this.c = obj3;
+        this.h = obj4;
+        this.d = obj5;
     }
 }

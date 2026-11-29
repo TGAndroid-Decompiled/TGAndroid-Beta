@@ -1,35 +1,16 @@
 package defpackage;
+public final class bb0 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public Object i;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class bb0 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ob0 b;
-
-    public bb0(ob0 ob0Var, byte b) {
-        this.a = b;
-        this.b = ob0Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        byte b = this.a;
-        ob0 ob0Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                ob0Var.f = false;
-                return;
-            default:
-                if (ob0Var.G) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                ob0Var.m0(false, f);
-                ob0Var.G = false;
-                return;
-        }
+    public final void a(defpackage.tb0 r48, int r49) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bb0.a(tb0, int):void");
     }
 }

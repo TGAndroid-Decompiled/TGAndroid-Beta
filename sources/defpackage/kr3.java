@@ -1,26 +1,28 @@
 package defpackage;
+
+import android.view.ViewGroup;
 public final class kr3 implements Runnable {
     public final byte a;
-    public final mr3 b;
-    public final nr3 c;
+    public final lr3 b;
 
-    public kr3(mr3 mr3Var, nr3 nr3Var, byte b) {
+    public kr3(lr3 lr3Var, byte b) {
         this.a = b;
-        this.b = mr3Var;
-        this.c = nr3Var;
+        this.b = lr3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        nr3 nr3Var = this.c;
-        mr3 mr3Var = this.b;
+        lr3 lr3Var = this.b;
         switch (b) {
             case 0:
-                nr3Var.I(mr3Var.a, mr3Var.b);
+                if (lr3Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) lr3Var.getParent()).removeView(lr3Var);
+                    return;
+                }
                 return;
             default:
-                nr3Var.y(mr3Var.a, mr3Var.b);
+                lr3Var.a();
                 return;
         }
     }

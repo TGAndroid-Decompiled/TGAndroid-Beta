@@ -1,96 +1,105 @@
 package defpackage;
 
 import java.util.List;
-public final class jo4 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public float E;
-    public int F;
-    public boolean G;
-    public float H;
-    public byte[] I;
-    public int J;
-    public bm2 K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public int V;
-    public int W;
-    public String a;
-    public String b;
-    public po5 c;
-    public String d;
-    public int e;
-    public int f;
-    public float g;
-    public int h;
-    public int i;
+public final class jo4 implements h94 {
+    public final n08 a = new n08(4);
+    public final n08 b = new n08(9);
+    public final n08 c = new n08(11);
+    public final n08 d = new n08();
+    public final fx9 e;
+    public j94 f;
+    public byte g;
+    public boolean h;
+    public long i;
     public int j;
-    public String k;
-    public vf7 l;
-    public String m;
+    public short k;
+    public int l;
+    public long m;
     public boolean n;
-    public long o;
-    public String p;
-    public int q;
-    public String r;
-    public String s;
-    public int t;
-    public int u;
-    public List v;
-    public hr3 w;
-    public long x;
-    public boolean y;
-    public int z;
+    public z40 o;
+    public jjc p;
 
     public jo4() {
-        no5 no5Var = po5.b;
-        this.c = j99.e;
-        this.g = -1.0f;
-        this.i = -1;
-        this.j = -1;
-        this.t = -1;
-        this.u = -1;
-        this.x = Long.MAX_VALUE;
-        this.z = -1;
-        this.A = -1;
-        this.B = -1;
-        this.C = -1;
-        this.D = -1;
-        this.E = -1.0f;
-        this.H = 1.0f;
-        this.J = -1;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.P = -1;
-        this.S = -1;
-        this.T = 1;
-        this.U = -1;
-        this.V = -1;
-        this.W = 0;
-        this.h = 0;
-        this.n = false;
+        ?? k33Var = new k33(new wp3());
+        k33Var.b = -9223372036854775807L;
+        k33Var.c = new long[0];
+        k33Var.d = new long[0];
+        this.e = k33Var;
+        this.g = (byte) 1;
     }
 
-    public final void a(float f) {
-        boolean z;
-        if (f != -1.0f && f <= 0.0f) {
-            z = false;
-        } else {
-            z = true;
+    @Override
+    public final int b(defpackage.i94 r34, defpackage.v21 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jo4.b(i94, v21):int");
+    }
+
+    @Override
+    public final boolean c(i94 i94Var) {
+        n08 n08Var = this.a;
+        kc3 kc3Var = (kc3) i94Var;
+        kc3Var.d(n08Var.a, 0, 3, false);
+        n08Var.N(0);
+        if (n08Var.D() == 4607062) {
+            kc3Var.d(n08Var.a, 0, 2, false);
+            n08Var.N(0);
+            if ((n08Var.H() & 250) == 0) {
+                kc3Var.d(n08Var.a, 0, 4, false);
+                n08Var.N(0);
+                int m = n08Var.m();
+                kc3Var.f = 0;
+                kc3Var.a(m, false);
+                kc3Var.d(n08Var.a, 0, 4, false);
+                n08Var.N(0);
+                if (n08Var.m() == 0) {
+                    return true;
+                }
+            }
         }
-        yve.f(z);
-        this.E = f;
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
+        } else {
+            this.g = (byte) 3;
+        }
+        this.j = 0;
+    }
+
+    @Override
+    public final List e() {
+        iq5 iq5Var = kq5.b;
+        return bc9.e;
+    }
+
+    @Override
+    public final void f(j94 j94Var) {
+        this.f = j94Var;
+    }
+
+    public final n08 g(kc3 kc3Var) {
+        int i = this.l;
+        n08 n08Var = this.d;
+        byte[] bArr = n08Var.a;
+        if (i > bArr.length) {
+            n08Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            n08Var.N(0);
+        }
+        n08Var.M(this.l);
+        kc3Var.c(n08Var.a, 0, this.l, false);
+        return n08Var;
+    }
+
+    @Override
+    public final h94 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

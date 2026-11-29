@@ -1,15 +1,31 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import j$.util.DesugarCollections;
+import java.util.List;
 public abstract class zye {
-    public static ArrayList a(zob zobVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new apb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, zobVar, i));
+    public static final jze a = new Object();
+    public static final xze b = new Object();
+
+    public abstract void a(nve nveVar, nve nveVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) j8f.l(obj, j);
+        if (list instanceof eze) {
+            unmodifiableList = ((eze) list).zze();
+        } else if (!jze.c.isAssignableFrom(list.getClass())) {
+            if ((list instanceof y3f) && (list instanceof kxe)) {
+                kxe kxeVar = (kxe) list;
+                if (kxeVar.zza()) {
+                    kxeVar.zzb();
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        } else {
+            return;
         }
-        return arrayList;
+        j8f.d(j, obj, unmodifiableList);
     }
 }

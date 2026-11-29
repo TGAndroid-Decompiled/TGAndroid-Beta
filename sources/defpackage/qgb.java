@@ -1,78 +1,175 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class qgb extends BroadcastReceiver {
-    public final byte a = 0;
-    public Context b;
-    public Object c;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class qgb {
+    public static final sgb a = new sgb();
 
-    public qgb(p3f p3fVar) {
-        this.c = p3fVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
+    public static HttpURLConnection a(String str, ae3 ae3Var) {
+        Throwable th;
+        OutputStream outputStream;
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.stripe.com/v1/tokens").openConnection();
+        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setReadTimeout(80000);
+        httpURLConnection.setUseCaches(false);
+        HashMap hashMap = new HashMap();
+        hashMap.put("Accept-Charset", "UTF-8");
+        hashMap.put("Accept", "application/json");
+        hashMap.put("User-Agent", "Stripe/v1 JavaBindings/3.5.0");
+        String str2 = ae3Var.a;
+        hashMap.put("Authorization", "Bearer " + str2);
+        String[] strArr = {"os.name", "os.version", "os.arch", "java.version", "java.vendor", "java.vm.version", "java.vm.vendor"};
+        HashMap hashMap2 = new HashMap();
+        for (int i = 0; i < 7; i++) {
+            String str3 = strArr[i];
+            hashMap2.put(str3, System.getProperty(str3));
         }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        pr0 pr0Var = (pr0) this.c;
-        if (pr0Var != null) {
-            Context context = ((FirebaseMessaging) pr0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
+        hashMap2.put("bindings.version", "3.5.0");
+        hashMap2.put("lang", "Java");
+        hashMap2.put("publisher", "Stripe");
+        hashMap.put("X-Stripe-Client-User-Agent", new JSONObject(hashMap2).toString());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
+        if (httpURLConnection instanceof HttpsURLConnection) {
+            ((HttpsURLConnection) httpURLConnection).setSSLSocketFactory(a);
         }
-        this.b = null;
-    }
-
-    @Override
-    public final void onReceive(Context context, Intent intent) {
-        String str = null;
-        switch (this.a) {
-            case 0:
-                pr0 pr0Var = (pr0) this.c;
-                if (pr0Var != null && pr0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    pr0 pr0Var2 = (pr0) this.c;
-                    Object obj = pr0Var2.d;
-                    FirebaseMessaging.b(pr0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    return;
+        httpURLConnection.setDoOutput(true);
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
+        try {
+            outputStream = httpURLConnection.getOutputStream();
+            try {
+                outputStream.write(str.getBytes("UTF-8"));
+                outputStream.close();
+                return httpURLConnection;
+            } catch (Throwable th2) {
+                th = th2;
+                if (outputStream != null) {
+                    outputStream.close();
                 }
-                return;
-            default:
-                Uri data = intent.getData();
-                if (data != null) {
-                    str = data.getSchemeSpecificPart();
-                }
-                if ("com.google.android.gms".equals(str)) {
-                    ((p3f) this.c).a();
-                    b();
-                    return;
-                }
-                return;
+                throw th;
+            }
+        } catch (Throwable th3) {
+            th = th3;
+            outputStream = null;
         }
     }
 
-    public qgb() {
+    public static String b(HashMap hashMap) {
+        String encode;
+        String encode2;
+        StringBuilder sb = new StringBuilder();
+        for (pgb pgbVar : d(null, hashMap)) {
+            if (sb.length() > 0) {
+                sb.append("&");
+            }
+            String str = pgbVar.a;
+            String str2 = pgbVar.b;
+            if (str == null) {
+                encode = null;
+            } else {
+                encode = URLEncoder.encode(str, "UTF-8");
+            }
+            if (str2 == null) {
+                encode2 = null;
+            } else {
+                encode2 = URLEncoder.encode(str2, "UTF-8");
+            }
+            sb.append(encode + "=" + encode2);
+        }
+        return sb.toString();
+    }
+
+    public static defpackage.gq9 c(java.util.HashMap r7, defpackage.ae3 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgb.c(java.util.HashMap, ae3):gq9");
+    }
+
+    public static LinkedList d(String str, Map map) {
+        LinkedList linkedList = new LinkedList();
+        for (Map.Entry entry : map.entrySet()) {
+            String str2 = (String) entry.getKey();
+            Object value = entry.getValue();
+            if (str != null) {
+                str2 = te4.q(str, "[", str2, "]");
+            }
+            linkedList.addAll(e(value, str2));
+        }
+        return linkedList;
+    }
+
+    public static List e(Object obj, String str) {
+        if (obj instanceof Map) {
+            return d(str, (Map) obj);
+        }
+        if (obj instanceof List) {
+            List<Object> list = (List) obj;
+            LinkedList linkedList = new LinkedList();
+            String o = te4.o(str, "[]");
+            if (list.isEmpty()) {
+                linkedList.add(new pgb(str, ""));
+                return linkedList;
+            }
+            for (Object obj2 : list) {
+                linkedList.addAll(e(obj2, o));
+            }
+            return linkedList;
+        } else if (!"".equals(obj)) {
+            if (obj == null) {
+                LinkedList linkedList2 = new LinkedList();
+                linkedList2.add(new pgb(str, ""));
+                return linkedList2;
+            }
+            LinkedList linkedList3 = new LinkedList();
+            linkedList3.add(new pgb(str, obj.toString()));
+            return linkedList3;
+        } else {
+            throw new rgb(b10.j("You cannot set '", str, "' to an empty string. We interpret empty strings as null in requests. You may set '", str, "' to null to delete the property."), null, null);
+        }
+    }
+
+    public static defpackage.kq f(java.util.HashMap r7, defpackage.ae3 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qgb.f(java.util.HashMap, ae3):kq");
+    }
+
+    public static void g(int i, String str, String str2) {
+        String str3;
+        try {
+            JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
+            s2f.a(jSONObject.optString("charge"));
+            s2f.a(jSONObject.optString("code"));
+            s2f.a(jSONObject.optString("decline_code"));
+            str3 = s2f.a(jSONObject.optString("message"));
+            s2f.a(jSONObject.optString("param"));
+            s2f.a(jSONObject.optString("type"));
+        } catch (JSONException unused) {
+            str3 = "An improperly formatted error response was found.";
+        }
+        if (i != 429) {
+            switch (i) {
+                case 400:
+                    throw new rgb(str3, str2, null);
+                case 401:
+                    throw new rgb(str3, str2);
+                case 402:
+                    throw new rgb(str3, str2, null);
+                case 403:
+                    throw new rgb(str3, str2);
+                case 404:
+                    throw new rgb(str3, str2, null);
+                default:
+                    throw new rgb(str3, str2, null);
+            }
+        }
+        throw new rgb(str3, str2, null);
     }
 }

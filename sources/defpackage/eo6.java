@@ -1,8 +1,10 @@
 package defpackage;
-public final class eo6 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public r47 e;
+public interface eo6 {
+    public static final iaf z = new iaf((byte) 21);
+
+    long a();
+
+    long c();
+
+    boolean next();
 }

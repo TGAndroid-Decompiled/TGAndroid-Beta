@@ -1,32 +1,41 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 public final class la2 implements Runnable {
     public final byte a;
-    public final ma2 b;
-    public final String c;
+    public final ya2 b;
 
-    public la2(ma2 ma2Var, String str, byte b) {
+    public la2(ya2 ya2Var, byte b) {
         this.a = b;
-        this.b = ma2Var;
-        this.c = str;
+        this.b = ya2Var;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        ya2 ya2Var = this.b;
+        switch (b) {
             case 0:
-                ma2 ma2Var = this.b;
-                String str = this.c;
-                ma2Var.getClass();
-                hl.c3(new la2(ma2Var, str, (byte) 1));
+                ya2Var.d0 = true;
+                ya2Var.h0();
+                return;
+            case 1:
+                ya2Var.Y = ya2Var.getMessagesController().N0(Long.valueOf(ya2Var.a0));
+                ya2Var.e0();
+                return;
+            case 2:
+                ya2Var.g0(false);
+                return;
+            case 3:
+                ya2Var.d0 = true;
+                if (ya2Var.b.length() > 0) {
+                    ya2Var.c0(ya2Var.b.getText().toString());
+                }
+                ya2Var.h0();
+                return;
+            case 4:
+                ya2Var.e0();
                 return;
             default:
-                ma2 ma2Var2 = this.b;
-                String str2 = this.c;
-                ma2Var2.f = null;
-                Utilities.g.c(new on1(ma2Var2, str2, new ArrayList(ma2Var2.h.w), (byte) 18));
+                ya2Var.g0(true);
                 return;
         }
     }

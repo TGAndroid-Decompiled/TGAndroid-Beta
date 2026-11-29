@@ -1,51 +1,35 @@
 package defpackage;
+public final class cef extends umf {
+    private static final cef zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private bbf zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class cef extends c4 {
-    public static final Parcelable.Creator<cef> CREATOR = new t4f((byte) 19);
-    public final long a;
-    public final gfe b;
-    public final gfe c;
-    public final gfe d;
-
-    public cef(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        xve.h(bArr);
-        gfe o = gfe.o(bArr.length, bArr);
-        xve.h(bArr2);
-        gfe o2 = gfe.o(bArr2.length, bArr2);
-        xve.h(bArr3);
-        gfe o3 = gfe.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof cef) {
-            cef cefVar = (cef) obj;
-            if (this.a == cefVar.a && vue.a(this.b, cefVar.b) && vue.a(this.c, cefVar.c) && vue.a(this.d, cefVar.d)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
+    static {
+        ?? umfVar = new umf();
+        zzb = umfVar;
+        umf.e(cef.class, umfVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        bye.c(parcel, 2, this.b.p());
-        bye.c(parcel, 3, this.c.p());
-        bye.c(parcel, 4, this.d.p());
-        bye.s(parcel, r);
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new tmf(zzb);
+                }
+                return new umf();
+            }
+            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", dmf.n, "zzf", "zzg"});
+        }
+        return (byte) 1;
     }
 }

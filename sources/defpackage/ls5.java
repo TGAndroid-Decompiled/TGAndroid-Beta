@@ -1,28 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ls5 implements Runnable {
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
+public final class ls5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final r b;
 
-    public ls5(Object obj, Object obj2, Object obj3, byte b) {
+    public ls5(r rVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = rVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ls5.run():void");
-    }
-
-    public ls5(Object obj, Object obj2, TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = user;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                bs9 bs9Var = rVar.Q;
+                if (bs9Var != null) {
+                    bs9Var.y(floatValue2);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,35 +1,40 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class efb {
-    public final vnb a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class efb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ueb b;
 
-    public efb(vnb vnbVar) {
-        this.a = vnbVar;
+    public efb(ueb uebVar, byte b) {
+        this.a = b;
+        this.b = uebVar;
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(ob6.M0(2131743998, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
-            }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ueb uebVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                lfb lfbVar = uebVar.b;
+                d9b d9bVar = lfbVar.u1;
+                if (d9bVar != null) {
+                    d9bVar.b();
+                    lfbVar.w.removeView(lfbVar.u1);
+                }
+                lfbVar.u1 = null;
+                lfbVar.U();
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                d9b d9bVar2 = uebVar.b.u1;
+                if (d9bVar2 != null) {
+                    d9bVar2.a(true);
+                    return;
+                }
+                return;
         }
-        sb.append(ob6.M0(i, null));
-    }
-
-    public final void a(defpackage.r47 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.efb.a(r47):void");
     }
 }

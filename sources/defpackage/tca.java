@@ -1,33 +1,46 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
 public final class tca {
-    public final vc a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final b83 e;
+    public final String f;
+    public final String g;
 
-    public tca(View view) {
-        vc vcVar = new vc(view, (byte) 6);
-        this.b = System.currentTimeMillis();
-        this.a = vcVar;
-        o3d o3dVar = Utilities.c;
-        this.c = hl.R1(5.0f, 9.0f, Utilities.l(o3dVar.nextFloat()));
-        this.d = hl.R1(2.5f, 5.0f, Utilities.l(o3dVar.nextFloat()));
-        this.e = hl.R1(2.5f, 5.2f, Utilities.l(o3dVar.nextFloat()));
+    public tca(String str, String str2, int i, long j, b83 b83Var, String str3, String str4) {
+        str.getClass();
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = b83Var;
+        this.f = str3;
+        this.g = str4;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * hl.L(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * hl.L(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof tca) {
+                tca tcaVar = (tca) obj;
+                if (!pt5.a(this.a, tcaVar.a) || !pt5.a(this.b, tcaVar.b) || this.c != tcaVar.c || this.d != tcaVar.d || !this.e.equals(tcaVar.e) || !this.f.equals(tcaVar.f) || !pt5.a(this.g, tcaVar.g)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.d;
+        return this.g.hashCode() + ht2.j((this.e.hashCode() + ((((ht2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    }
+
+    public final String toString() {
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

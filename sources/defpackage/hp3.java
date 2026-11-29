@@ -1,40 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class hp3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final vnb c;
+import android.os.SystemClock;
+import org.telegram.ui.Dictation.DictationLid;
+public final class hp3 implements Runnable {
+    public final byte a;
+    public final jp3 b;
 
-    public hp3(Context context, vnb vnbVar) {
-        super(context);
-        this.b = new Paint();
-        this.c = vnbVar;
-        setPadding(0, hl.L(8.0f), 0, hl.L(8.0f));
+    public hp3(jp3 jp3Var, byte b) {
+        this.a = b;
+        this.b = jp3Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        vnb vnbVar = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(vm2.f(0.2f, -16777216, aob.v0(aob.lh, vnbVar)));
-        } else {
-            paint.setColor(aob.v0(aob.d7, vnbVar));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                jp3 jp3Var = this.b;
+                if (!jp3Var.h && !jp3Var.g) {
+                    jp3Var.e.postDelayed(this, 700L);
+                    if (!jp3Var.r && DictationLid.c != 0) {
+                        int c = jp3Var.k.c();
+                        if (c - jp3Var.u >= 16000) {
+                            jp3Var.u = c;
+                            jp3Var.r = true;
+                            byte[] b = jp3Var.k.b(0, c);
+                            DictationLid.a.execute(new ye3(b, new ox1(this, b, (byte) 15), (byte) 21));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                jp3 jp3Var2 = this.b;
+                if (!jp3Var2.h) {
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    double d = elapsedRealtime - jp3Var2.D;
+                    float sin = (((float) Math.sin(d / 90.0d)) * 0.03f) + 0.04f;
+                    if (elapsedRealtime < jp3Var2.B) {
+                        sin = (((float) Math.random()) * 0.12f) + (((float) Math.sin(d / 61.0d)) * 0.28f * ((float) Math.sin((d / 173.0d) + 1.3d))) + 0.45f;
+                    }
+                    jp3Var2.c.e(Math.max(0.0f, Math.min(1.0f, sin)));
+                    jp3Var2.e.postDelayed(this, 50L);
+                    return;
+                }
+                return;
         }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
-    }
-
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
     }
 }

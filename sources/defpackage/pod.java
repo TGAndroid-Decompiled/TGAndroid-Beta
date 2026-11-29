@@ -1,4 +1,18 @@
 package defpackage;
-public interface pod {
-    int zza();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class pod {
+    public static final int a = 0;
+
+    static {
+        pod.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

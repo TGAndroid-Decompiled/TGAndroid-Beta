@@ -1,14 +1,14 @@
 package defpackage;
-public final class p60 implements zq7 {
+public final class p60 implements et7 {
     public static final p60 a = new Object();
-    public static final sa4 b = sa4.c("rolloutId");
-    public static final sa4 c = sa4.c("variantId");
+    public static final vb4 b = vb4.c("networkType");
+    public static final vb4 c = vb4.c("mobileSubtype");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        vz2 vz2Var = (vz2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ((j90) vz2Var).a);
-        ar7Var.a(c, ((j90) vz2Var).b);
+        mn7 mn7Var = (mn7) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((fb0) mn7Var).a);
+        ft7Var.a(c, ((fb0) mn7Var).b);
     }
 }

@@ -1,27 +1,76 @@
 package defpackage;
-public final class ydb extends IllegalStateException {
+
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
+public final class ydb extends e {
     public final byte a;
-    public final int b;
+    public final seb b;
 
-    public ydb(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ydb.<init>(int, int):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ydb.class == obj.getClass()) {
-                ydb ydbVar = (ydb) obj;
-                if (this.a == ydbVar.a && this.b == ydbVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public ydb(seb sebVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = sebVar;
+                super(null);
+                this.currentAccount = sebVar.c;
+                return;
+            default:
+                this.b = sebVar;
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return ((527 + this.a) * 31) + this.b;
+    @Override
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
+            case 0:
+                return sebVar.b;
+            default:
+                return sebVar.b;
+        }
+    }
+
+    @Override
+    public final wqb getResourceProvider() {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
+            case 0:
+                return new pv0(sebVar.a, (byte) 8);
+            default:
+                return new pv0(sebVar.a, (byte) 9);
+        }
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
+
+    @Override
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
+        }
     }
 }

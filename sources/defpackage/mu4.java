@@ -1,205 +1,262 @@
 package defpackage;
+
+import java.io.Serializable;
+import java.util.Arrays;
 public final class mu4 {
-    public final lu4 a;
-    public final int[] b;
+    public int a;
+    public int b;
+    public int c;
+    public int d = 0;
+    public Serializable e;
 
-    public mu4(lu4 lu4Var, int[] iArr) {
-        if (iArr.length != 0) {
-            this.a = lu4Var;
-            int length = iArr.length;
-            int i = 1;
-            if (length > 1 && iArr[0] == 0) {
-                while (i < length && iArr[i] == 0) {
-                    i++;
+    public mu4(byte[] bArr, int i, int i2) {
+        this.e = bArr;
+        this.b = i;
+        this.c = i;
+        this.a = i2;
+        b();
+    }
+
+    public final void a(int i, int i2, int i3) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i == 2) {
+                    this.d += i3;
                 }
-                if (i == length) {
-                    this.b = new int[]{0};
-                    return;
+            } else {
+                this.c += i3;
+            }
+        } else {
+            this.b += i3;
+        }
+        int i4 = this.a;
+        if (i4 > 0) {
+            int i5 = (i4 - 1) * 3;
+            int[] iArr = (int[]) this.e;
+            if (iArr[i5] == i) {
+                int i6 = i5 + 1;
+                if (i == 0) {
+                    if (iArr[i6] == i2) {
+                        int i7 = i5 + 2;
+                        iArr[i7] = iArr[i7] + i3;
+                        return;
+                    }
+                } else {
+                    int i8 = iArr[i6];
+                    int i9 = i5 + 2;
+                    int i10 = iArr[i9];
+                    if (i8 + i10 == i2) {
+                        iArr[i9] = i10 + i3;
+                        return;
+                    }
                 }
-                int i2 = length - i;
-                int[] iArr2 = new int[i2];
-                this.b = iArr2;
-                System.arraycopy(iArr, i, iArr2, 0, i2);
-                return;
             }
-            this.b = iArr;
-            return;
         }
-        iy8.d();
-        throw null;
+        int i11 = (i4 + 1) * 3;
+        int[] iArr2 = (int[]) this.e;
+        int length = iArr2.length;
+        int[] iArr3 = iArr2;
+        if (i11 > length) {
+            ?? copyOf = Arrays.copyOf(iArr2, iArr2.length << 1);
+            this.e = copyOf;
+            iArr3 = copyOf;
+        }
+        int i12 = this.a;
+        int i13 = i12 * 3;
+        iArr3[i13] = i;
+        iArr3[i13 + 1] = i2;
+        iArr3[i13 + 2] = i3;
+        this.a = i12 + 1;
     }
 
-    public final mu4 a(mu4 mu4Var) {
-        lu4 lu4Var = mu4Var.a;
-        lu4 lu4Var2 = this.a;
-        if (lu4Var2.equals(lu4Var)) {
-            if (e()) {
-                return mu4Var;
-            }
-            if (mu4Var.e()) {
-                return this;
-            }
-            int[] iArr = mu4Var.b;
-            int[] iArr2 = this.b;
-            if (iArr2.length > iArr.length) {
-                iArr = iArr2;
-                iArr2 = iArr;
-            }
-            int[] iArr3 = new int[iArr.length];
-            int length = iArr.length - iArr2.length;
-            System.arraycopy(iArr, 0, iArr3, 0, length);
-            for (int i = length; i < iArr.length; i++) {
-                iArr3[i] = iArr2[i - length] ^ iArr[i];
-            }
-            return new mu4(lu4Var2, iArr3);
+    public final void b() {
+        boolean z;
+        int i;
+        int i2 = this.c;
+        if (i2 >= 0 && (i2 < (i = this.a) || (i2 == i && this.d == 0))) {
+            z = true;
+        } else {
+            z = false;
         }
-        lq5.j("GenericGFPolys do not have same GenericGF field");
-        return null;
+        kze.p(z);
     }
 
-    public final int b(int i) {
-        if (i == 0) {
-            return c(0);
+    public final boolean c(int i) {
+        int i2 = this.c;
+        int i3 = i / 8;
+        int i4 = i2 + i3;
+        int i5 = (this.d + i) - (i3 << 3);
+        if (i5 > 7) {
+            i4++;
+            i5 -= 8;
         }
-        int[] iArr = this.b;
-        if (i == 1) {
-            int i2 = 0;
-            for (int i3 : iArr) {
-                lu4 lu4Var = lu4.h;
-                i2 ^= i3;
+        while (true) {
+            i2++;
+            if (i2 > i4 || i4 > this.a) {
+                break;
+            } else if (j(i2)) {
+                i4++;
+                i2 += 2;
             }
-            return i2;
         }
-        int i4 = iArr[0];
-        int length = iArr.length;
-        for (int i5 = 1; i5 < length; i5++) {
-            i4 = this.a.c(i, i4) ^ iArr[i5];
+        int i6 = this.a;
+        if (i4 < i6 || (i4 == i6 && i5 == 0)) {
+            return true;
         }
-        return i4;
+        return false;
     }
 
-    public final int c(int i) {
-        int[] iArr = this.b;
-        return iArr[(iArr.length - 1) - i];
-    }
-
-    public final int d() {
-        return this.b.length - 1;
-    }
-
-    public final boolean e() {
-        if (this.b[0] != 0) {
+    public final boolean d() {
+        boolean z;
+        int i = this.c;
+        int i2 = this.d;
+        int i3 = 0;
+        while (this.c < this.a && !e()) {
+            i3++;
+        }
+        if (this.c == this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c = i;
+        this.d = i2;
+        if (z || !c((i3 << 1) + 1)) {
             return false;
         }
         return true;
     }
 
-    public final mu4 f(int i) {
-        lu4 lu4Var = this.a;
-        if (i == 0) {
-            return lu4Var.c;
+    public final boolean e() {
+        boolean z;
+        if ((((byte[]) this.e)[this.c] & (128 >> this.d)) != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (i == 1) {
-            return this;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = lu4Var.c(iArr[i2], i);
-        }
-        return new mu4(lu4Var, iArr2);
+        k();
+        return z;
     }
 
-    public final mu4 g(mu4 mu4Var) {
-        lu4 lu4Var = mu4Var.a;
-        lu4 lu4Var2 = this.a;
-        if (lu4Var2.equals(lu4Var)) {
-            if (!e() && !mu4Var.e()) {
-                int[] iArr = this.b;
-                int length = iArr.length;
-                int[] iArr2 = mu4Var.b;
-                int length2 = iArr2.length;
-                int[] iArr3 = new int[(length + length2) - 1];
-                for (int i = 0; i < length; i++) {
-                    int i2 = iArr[i];
-                    for (int i3 = 0; i3 < length2; i3++) {
-                        int i4 = i + i3;
-                        iArr3[i4] = iArr3[i4] ^ lu4Var2.c(i2, iArr2[i3]);
-                    }
-                }
-                return new mu4(lu4Var2, iArr3);
+    public final int f(int i) {
+        int i2;
+        int i3;
+        this.d += i;
+        int i4 = 0;
+        while (true) {
+            i2 = this.d;
+            i3 = 2;
+            if (i2 <= 8) {
+                break;
             }
-            return lu4Var2.c;
+            int i5 = i2 - 8;
+            this.d = i5;
+            int i6 = this.c;
+            i4 |= (((byte[]) this.e)[i6] & 255) << i5;
+            if (!j(i6 + 1)) {
+                i3 = 1;
+            }
+            this.c = i6 + i3;
         }
-        lq5.j("GenericGFPolys do not have same GenericGF field");
-        return null;
+        int i7 = this.c;
+        int i8 = (i4 | ((((byte[]) this.e)[i7] & 255) >> (8 - i2))) & ((-1) >>> (32 - i));
+        if (i2 == 8) {
+            this.d = 0;
+            if (!j(i7 + 1)) {
+                i3 = 1;
+            }
+            this.c = i7 + i3;
+        }
+        b();
+        return i8;
     }
 
-    public final mu4 h(int i, int i2) {
-        if (i >= 0) {
-            lu4 lu4Var = this.a;
-            if (i2 == 0) {
-                return lu4Var.c;
-            }
-            int[] iArr = this.b;
-            int length = iArr.length;
-            int[] iArr2 = new int[i + length];
-            for (int i3 = 0; i3 < length; i3++) {
-                iArr2[i3] = lu4Var.c(iArr[i3], i2);
-            }
-            return new mu4(lu4Var, iArr2);
+    public final int g() {
+        int i = 0;
+        int i2 = 0;
+        while (!e()) {
+            i2++;
         }
-        iy8.d();
-        return null;
+        int i3 = (1 << i2) - 1;
+        if (i2 > 0) {
+            i = f(i2);
+        }
+        return i3 + i;
     }
 
-    public final String toString() {
-        if (e()) {
-            return "0";
+    public final int h() {
+        int i;
+        int g = g();
+        if (g % 2 == 0) {
+            i = -1;
+        } else {
+            i = 1;
         }
-        StringBuilder sb = new StringBuilder(d() << 3);
-        for (int d = d(); d >= 0; d--) {
-            int c = c(d);
-            if (c != 0) {
-                if (c < 0) {
-                    if (d == d()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    c = -c;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
+        return ((g + 1) / 2) * i;
+    }
+
+    public final long i() {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = this.a;
+            long j = ((long[]) this.e)[i2];
+            this.a = (i2 + 1) & this.d;
+            this.c = i - 1;
+            return j;
+        }
+        no5.n();
+        return 0L;
+    }
+
+    public final boolean j(int i) {
+        int i2 = i - 2;
+        if (this.b <= i2 && i < this.a) {
+            byte[] bArr = (byte[]) this.e;
+            if (bArr[i] == 3 && bArr[i2] == 0 && bArr[i - 1] == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void k() {
+        int i = 1;
+        int i2 = this.d + 1;
+        this.d = i2;
+        if (i2 == 8) {
+            this.d = 0;
+            int i3 = this.c;
+            if (j(i3 + 1)) {
+                i = 2;
+            }
+            this.c = i3 + i;
+        }
+        b();
+    }
+
+    public final void l(int i) {
+        int i2 = this.c;
+        int i3 = i / 8;
+        int i4 = i2 + i3;
+        this.c = i4;
+        int i5 = (i - (i3 << 3)) + this.d;
+        this.d = i5;
+        if (i5 > 7) {
+            this.c = i4 + 1;
+            this.d = i5 - 8;
+        }
+        while (true) {
+            i2++;
+            if (i2 <= this.c) {
+                if (j(i2)) {
+                    this.c++;
+                    i2 += 2;
                 }
-                if (d == 0 || c != 1) {
-                    lu4 lu4Var = this.a;
-                    if (c != 0) {
-                        int i = lu4Var.b[c];
-                        if (i == 0) {
-                            sb.append('1');
-                        } else if (i == 1) {
-                            sb.append('a');
-                        } else {
-                            sb.append("a^");
-                            sb.append(i);
-                        }
-                    } else {
-                        lu4Var.getClass();
-                        iy8.d();
-                        return null;
-                    }
-                }
-                if (d != 0) {
-                    if (d == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(d);
-                    }
-                }
+            } else {
+                b();
+                return;
             }
         }
-        return sb.toString();
     }
 }

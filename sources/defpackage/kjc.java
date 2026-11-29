@@ -1,157 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
-public final class kjc {
-    public final fp a;
-    public final fp b;
-    public fp c;
-    public fp d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+public final class kjc extends View {
+    public final Paint a;
+    public final io b;
+    public boolean c;
 
-    public kjc() {
-        fp fpVar = new fp(80, 80);
-        this.a = fpVar;
-        fp fpVar2 = new fp(80, 80);
-        this.b = fpVar2;
-        this.f = 0;
-        this.g = 0;
+    public kjc(Activity activity) {
+        super(activity);
         Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        fpVar2.i(0.0f, 0.0f, 80.0f, 80.0f);
-        fpVar.i(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(102);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) fpVar2.a).setAlpha(180);
-    }
-
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        if (this.i) {
-            return this.k;
-        }
-        return (Paint) this.b.a;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+        this.a = paint;
+        this.c = true;
+        paint.setColor(Integer.MIN_VALUE);
+        io ioVar = new io(false, true, true);
+        this.b = ioVar;
+        ioVar.n(0.2f, 200L, r53.h);
+        ioVar.w(hm.L(13.0f));
+        ioVar.u(-1);
+        ioVar.x(hm.o());
+        ioVar.setCallback(this);
+        ioVar.b = 1;
+        StringBuilder sb = new StringBuilder(8);
+        sb.append("00:00:00");
+        if (!TextUtils.equals(sb, ioVar.i)) {
+            ioVar.a();
+            ioVar.t(sb, false, true);
         }
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        fp fpVar = this.b;
-        float f4 = -f;
-        float f5 = -f2;
-        fpVar.k(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) fpVar.c).getHeight(), this.h);
-        this.d.i(f4, f5, this.f - f, this.g - f2);
+    public final void a(boolean z) {
+        if (!this.c && z) {
+            return;
+        }
+        this.c = false;
+        animate().cancel();
+        if (z) {
+            um8.t(animate().translationY(hm.L(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), r53.h, 220L);
+            return;
+        }
+        setTranslationY(hm.L(6.0f));
+        setScaleX(0.8f);
+        setScaleY(0.8f);
+        setAlpha(0.0f);
     }
 
-    public final void e(boolean z) {
-        if (this.i && !z) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final kjc b;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        io ioVar = this.b;
+        float c = ioVar.c();
+        RectF rectF = hm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - hm.L(6.0f), hm.L(2.0f), ((getWidth() + c) / 2.0f) + hm.L(6.0f), hm.L(23.0f));
+        canvas.drawRoundRect(rectF, hm.L(5.0f), hm.L(5.0f), this.a);
+        ioVar.setBounds((int) rectF.left, ((int) rectF.top) - hm.L(1.0f), (int) rectF.right, (int) rectF.bottom);
+        ioVar.draw(canvas);
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(25.0f), 1073741824));
+    }
 
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b = r2;
-                    kjc kjcVar = this.b;
-                    kjcVar.getClass();
-                    switch (b) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            kjcVar.l.setAlpha(i);
-                            kjcVar.k.setAlpha((int) (floatValue * 102.0f));
-                            kjcVar.j.setAlpha(i);
-                            kjcVar.c();
-                            return;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) kjcVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) kjcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            kjcVar.c();
-                            return;
-                    }
-                }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new omb(this, (byte) 17));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final kjc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b = r2;
-                    kjc kjcVar = this.b;
-                    kjcVar.getClass();
-                    switch (b) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            kjcVar.l.setAlpha(i);
-                            kjcVar.k.setAlpha((int) (floatValue * 102.0f));
-                            kjcVar.j.setAlpha(i);
-                            kjcVar.c();
-                            return;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) kjcVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) kjcVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            kjcVar.c();
-                            return;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        } else {
-            this.i = z;
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        c();
+        return true;
     }
 }

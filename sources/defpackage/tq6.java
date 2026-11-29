@@ -1,157 +1,106 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.List;
-import org.telegram.tgnet.TLRPC;
-public final class tq6 implements nu4, xx6, pz6, ot2, nz6 {
-    public final byte a;
+public final class tq6 extends MediaController.Callback {
+    public final WeakReference a;
 
-    public tq6(boolean z, h9a h9aVar, Bundle bundle) {
-        this.a = (byte) 11;
-    }
-
-    public static MediaRoute2Info c(Object obj) {
-        return (MediaRoute2Info) obj;
+    public tq6(ww6 ww6Var) {
+        this.a = new WeakReference(ww6Var);
     }
 
     @Override
-    public final void a(og8 og8Var, xw6 xw6Var, List list) {
-        switch (this.a) {
-            case 17:
-                og8Var.w0(list);
-                return;
-            default:
-                og8Var.w0(list);
-                return;
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((ww6) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
+            }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
     }
 
     @Override
-    public final void accept(Object obj) {
-        og8 og8Var = (og8) obj;
-        switch (this.a) {
-            case 9:
-                og8Var.C0();
-                return;
-            case 10:
-                og8Var.d0();
-                return;
-            case 11:
-            case 14:
-            case 15:
-            case 17:
-            case 18:
-            case 19:
-            case 21:
-            case 24:
-            case 26:
-            default:
-                og8Var.S();
-                return;
-            case 12:
-                og8Var.E0();
-                return;
-            case 13:
-                og8Var.C();
-                return;
-            case 16:
-                og8Var.I();
-                return;
-            case 20:
-                og8Var.a0();
-                return;
-            case 22:
-                og8Var.E();
-                return;
-            case 23:
-                og8Var.a();
-                return;
-            case 25:
-                og8Var.t();
-                return;
-            case 27:
-                og8Var.b();
-                return;
-            case 28:
-                og8Var.L0();
-                return;
+    public final void onExtrasChanged(Bundle bundle) {
+        oz6.C(bundle);
+        ww6 ww6Var = (ww6) this.a.get();
+    }
+
+    @Override
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        ww6 ww6Var = (ww6) this.a.get();
+        if (ww6Var != null) {
+            qt qtVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            ww6Var.a(mediaMetadataCompat);
         }
     }
 
     @Override
-    public final void b(ww6 ww6Var, int i) {
-        switch (this.a) {
-            case 4:
-                ww6Var.getClass();
-                return;
-            case 5:
-                ww6Var.b(i);
-                return;
-            default:
-                ww6Var.getClass();
-                return;
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        ww6 ww6Var = (ww6) this.a.get();
+        if (ww6Var != null && ww6Var.c == null) {
+            ww6Var.b(PlaybackStateCompat.a(playbackState));
         }
     }
 
     @Override
-    public final Object h(Object obj) {
-        Void r1 = (Void) obj;
-        switch (this.a) {
-            case 0:
-                return new TLRPC.TL_messageEntitySpoiler();
-            default:
-                return new TLRPC.TL_messageEntityStrike();
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((ww6) this.a.get()) != null && list != null) {
+            ArrayList arrayList = new ArrayList(list.size());
+            for (Object obj : list) {
+                if (obj != null) {
+                    MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                    mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(kz6.b(queueItem)), kz6.c(queueItem));
+                } else {
+                    mediaSessionCompat$QueueItem = null;
+                }
+                arrayList.add(mediaSessionCompat$QueueItem);
+            }
         }
     }
 
     @Override
-    public final Object j(yx6 yx6Var, xw6 xw6Var, int i) {
-        switch (this.a) {
-            case 7:
-                yx6Var.getClass();
-                throw new ClassCastException();
-            case 8:
-                yx6Var.getClass();
-                throw new ClassCastException();
-            case 11:
-                return yx6Var.m(xw6Var);
-            case 14:
-                yx6Var.getClass();
-                throw new ClassCastException();
-            case 15:
-                sjf sjfVar = yx6Var.e;
-                yx6Var.q(xw6Var);
-                sjfVar.getClass();
-                return fne.c(new gaa(-6));
-            case 19:
-                yx6Var.getClass();
-                throw new ClassCastException();
-            case 21:
-                yx6Var.getClass();
-                throw new ClassCastException();
-            case 24:
-                yx6Var.getClass();
-                throw new ClassCastException();
-            default:
-                yx6Var.getClass();
-                throw new ClassCastException();
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+        ww6 ww6Var = (ww6) this.a.get();
+    }
+
+    @Override
+    public final void onSessionDestroyed() {
+        ww6 ww6Var = (ww6) this.a.get();
+        if (ww6Var != null) {
+            ww6Var.d();
         }
     }
 
-    public tq6(byte b, Object obj, String str) {
-        this.a = b;
-    }
-
-    public tq6(Object obj, byte b) {
-        this.a = b;
-    }
-
-    public tq6(String str, int i, int i2, ht6 ht6Var, byte b) {
-        this.a = b;
-    }
-
-    public tq6(byte b) {
-        this.a = b;
+    @Override
+    public final void onSessionEvent(String str, Bundle bundle) {
+        oz6.C(bundle);
+        ww6 ww6Var = (ww6) this.a.get();
     }
 }

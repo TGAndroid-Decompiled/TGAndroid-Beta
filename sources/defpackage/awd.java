@@ -1,19 +1,18 @@
 package defpackage;
+
+import android.util.Base64;
 public abstract class awd {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        throw new NullPointerException("null key in entry: null=" + obj2);
+        return Base64.decode(str, 11);
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        return Base64.encodeToString(bArr, 11);
     }
 }

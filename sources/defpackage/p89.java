@@ -1,10 +1,14 @@
 package defpackage;
+public final class p89 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 
-import java.io.Serializable;
-public final class p89 implements Serializable {
-    public Object a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
+    public p89(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

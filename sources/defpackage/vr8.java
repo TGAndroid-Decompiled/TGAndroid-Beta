@@ -1,146 +1,141 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.Map;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.ProfileActivity;
-public final class vr8 extends hca {
-    public final wr8 h;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpParameters;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+public final class vr8 implements fe, tpa, OnCompleteListener, af3, qfc, fw4, Vector.TLDeserializer, NativeInstance.AudioLevelsCallback, k94, NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
 
-    public vr8(wr8 wr8Var, Context context, vnb vnbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        this.h = wr8Var;
-        this.f = yac.t0;
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        bs2.t(textView, 1, 15.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (ob6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public vr8(byte b) {
+        this.a = b;
+    }
+
+    public static void c() {
+        throw new IllegalArgumentException();
+    }
+
+    public static void e(Object obj, Object obj2, String str) {
+        throw new RuntimeException(str + obj + obj2);
+    }
+
+    @Override
+    public final Object call(long j) {
+        RtpParameters lambda$getParameters$0;
+        String lambda$id$1;
+        String lambda$id$6;
+        RtpParameters lambda$getParameters$5;
+        switch (this.a) {
+            case 26:
+                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
+                return lambda$getParameters$0;
+            case 27:
+                lambda$id$1 = RtpReceiver.lambda$id$1(j);
+                return lambda$id$1;
+            case 28:
+                lambda$id$6 = RtpSender.lambda$id$6(j);
+                return lambda$id$6;
+            default:
+                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
+                return lambda$getParameters$5;
         }
-        textView.setGravity(i | 16);
-        yob.X(textView, aob.L6, vnbVar);
-        if (ob6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, tre.t(-1, -2, i2 | 48, 21, 15, 21, 0));
-        p66 p66Var = new p66(context, vnbVar);
-        this.b = p66Var;
-        yob.X(p66Var, aob.G6, vnbVar);
-        p66Var.setTextSize(1, 14.0f);
-        yob.G(p66Var, aob.J6, vnbVar);
-        yob.C(p66Var, aob.K6, vnbVar);
-        p66Var.setMovementMethod(new dl((byte) 0));
-        if (ob6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        p66Var.setGravity(i3);
-        if (ob6.a0) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        addView(p66Var, tre.t(-2, -2, i4, 21, 14, 21, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        addView(linearLayout, tre.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
-        for (int i7 = 0; i7 < 2; i7++) {
-            TextView textView2 = new TextView(context);
-            textView2.setBackground(rnb.f(aob.Fi, 8.0f));
-            iye.b(textView2, 0.02f, 1.5f);
-            textView2.setLines(1);
-            textView2.setSingleLine(true);
-            textView2.setGravity(1);
-            textView2.setEllipsize(TextUtils.TruncateAt.END);
-            textView2.setGravity(17);
-            qd4.w(textView2, aob.Ji, vnbVar, 1, 14.0f);
-            if (i7 == 0) {
-                i5 = 0;
-            } else {
-                i5 = 4;
+    }
+
+    @Override
+    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TL_iv.RichText.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final h94[] f(Uri uri, Map map) {
+        return new h94[]{new qd3()};
+    }
+
+    @Override
+    public final void g(kz8 kz8Var) {
+        kz8Var.get().getClass();
+        throw new ClassCastException();
+    }
+
+    @Override
+    public final Object j(Object obj) {
+        Integer num = (Integer) obj;
+        int i = gg9.f2;
+        return 0;
+    }
+
+    @Override
+    public final void l(int i) {
+        rha.X0 = i;
+        rha.x();
+    }
+
+    @Override
+    public final void onComplete(Task task) {
+        rha.i = SystemClock.elapsedRealtime();
+        if (!task.isSuccessful()) {
+            if (f21.a) {
+                fd4.b("Failed to get regid");
             }
-            if (i7 == 0) {
-                i6 = 4;
-            } else {
-                i6 = 0;
-            }
-            linearLayout.addView(textView2, tre.m(0.5f, 0, 44, i5, i6, 0));
-            if (i7 == 0) {
-                this.c = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final vr8 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        vr8 vr8Var = this.b;
-                        switch (b) {
-                            case 0:
-                                hl.c3(new oe7(vr8Var, vr8Var.e, (byte) 9));
-                                return;
-                            default:
-                                int i8 = vr8Var.e;
-                                ProfileActivity profileActivity = vr8Var.h.e;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new v8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new o7c(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            } else {
-                this.d = textView2;
-                textView2.setOnClickListener(new View.OnClickListener(this) {
-                    public final vr8 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void onClick(View view) {
-                        byte b = r2;
-                        vr8 vr8Var = this.b;
-                        switch (b) {
-                            case 0:
-                                hl.c3(new oe7(vr8Var, vr8Var.e, (byte) 9));
-                                return;
-                            default:
-                                int i8 = vr8Var.e;
-                                ProfileActivity profileActivity = vr8Var.h.e;
-                                if (i8 == 0) {
-                                    profileActivity.presentFragment(new v8(3));
-                                    return;
-                                } else {
-                                    profileActivity.presentFragment(new o7c(8, null));
-                                    return;
-                                }
-                        }
-                    }
-                });
-            }
+            rha.g = "__FIREBASE_FAILED__";
+            PushListenerController.sendRegistrationToServer(2, null);
+            return;
         }
+        String str = (String) task.getResult();
+        if (!TextUtils.isEmpty(str)) {
+            PushListenerController.sendRegistrationToServer(2, str);
+        }
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = ProfileActivity.e7;
+                ieVar.dismiss();
+                return;
+            case 1:
+                ieVar.dismiss();
+                return;
+            case 2:
+            default:
+                ieVar.dismiss();
+                return;
+            case 3:
+                ieVar.dismiss();
+                return;
+        }
+    }
+
+    public vr8(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
     }
 }

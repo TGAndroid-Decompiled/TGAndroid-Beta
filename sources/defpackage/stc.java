@@ -1,31 +1,23 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_wallet;
-public final class stc implements pcc {
+public final class stc implements Runnable {
     public final byte a;
-    public final euc b;
+    public final ttc b;
 
-    public stc(euc eucVar, byte b) {
+    public stc(ttc ttcVar, byte b) {
         this.a = b;
-        this.b = eucVar;
+        this.b = ttcVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        euc eucVar = this.b;
+        ttc ttcVar = this.b;
         switch (b) {
             case 0:
-                eucVar.q0((String) obj);
-                return;
-            case 1:
-                eucVar.r0 = (TL_wallet.walletTransaction) obj;
-                return;
-            case 2:
-                eucVar.r0 = (TL_wallet.walletTransaction) obj;
+                hm.c3(new stc(ttcVar, (byte) 1));
                 return;
             default:
-                eucVar.r0 = (TL_wallet.walletTransaction) obj;
+                ttcVar.a();
                 return;
         }
     }

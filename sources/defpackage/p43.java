@@ -1,20 +1,38 @@
 package defpackage;
 
-import java.util.List;
-public final class p43 {
-    public final po5 a;
-    public final long b;
-    public final long c;
-    public final long d;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class p43 extends i53 {
+    public final byte Q;
+    public final FrameLayout R;
 
-    public p43(long j, long j2, List list) {
-        this.a = po5.q(list);
-        this.b = j;
-        this.c = j2;
-        long j3 = -9223372036854775807L;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
-            j3 = j + j2;
+    public p43(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.Q = b;
+        this.R = frameLayout;
+    }
+
+    @Override
+    public final int getCurrentHeight() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                return s43.a((s43) frameLayout);
+            default:
+                return x43.a((x43) frameLayout);
         }
-        this.d = j3;
+    }
+
+    @Override
+    public final int getCurrentWidth() {
+        byte b = this.Q;
+        FrameLayout frameLayout = this.R;
+        switch (b) {
+            case 0:
+                return s43.b((s43) frameLayout);
+            default:
+                return x43.b((x43) frameLayout);
+        }
     }
 }

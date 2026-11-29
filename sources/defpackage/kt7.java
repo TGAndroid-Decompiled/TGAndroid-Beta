@@ -1,65 +1,179 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import java.util.HashMap;
-public final class kt7 implements View.OnClickListener {
-    public final byte a;
-    public final ot7 b;
+import java.nio.ByteBuffer;
+public final class kt7 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final boolean h;
 
-    public kt7(ot7 ot7Var, byte b) {
-        this.a = b;
-        this.b = ot7Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
+    public kt7(jt7 jt7Var) {
         boolean z;
-        byte b = this.a;
-        ot7 ot7Var = this.b;
-        switch (b) {
-            case 0:
-                TextView textView = ot7Var.u1;
-                fu5 G = fu5.G(ot7Var.c, ot7Var.J0, textView);
-                int[] iArr = ot7.z1;
-                for (int i = 0; i < 6; i++) {
-                    int i2 = iArr[i];
-                    if (i2 == ot7Var.x1) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    G.h(new oe7(ot7Var, i2, (byte) 4), ob6.G(i2 / 3600, "GiftOfferHours", new Object[0]), z);
-                }
-                G.W(5);
-                ot7Var.C0(textView, G, true);
-                return;
-            case 1:
-                ot7 ot7Var2 = this.b;
-                c51 c51Var = ot7Var2.v1;
-                if (c51Var.e0 && !c51Var.R) {
-                    if (uc7.s1(ot7Var2.a).x2()) {
-                        i5.b(ot7Var2.a);
-                        return;
-                    }
-                    hl.t1(ot7Var2.r1);
-                    long j = ot7Var2.w1;
-                    int i3 = ot7Var2.x1;
-                    c51Var.setLoading(true);
-                    int i4 = ot7Var2.a;
-                    String str = ot7Var2.l1.slug;
-                    mt7 mt7Var = new mt7(ot7Var2, j, i3, (byte) 0);
-                    HashMap hashMap = vs7.a;
-                    r7a.B(i4);
-                    long D = r7a.D();
-                    kf7 a0 = kf7.a0(i4);
-                    a0.a.c(new ic2(a0, D, str, j, i3, mt7Var));
-                    return;
-                }
-                return;
-            default:
-                uqc.L0(ot7Var.a, ot7Var.J0, ot7Var.getContext());
-                return;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = jt7Var.a;
+        ByteBuffer byteBuffer = jt7Var.b;
+        boolean z5 = true;
+        if (b4 == 1) {
+            z = true;
+        } else {
+            z = false;
         }
+        kze.f(z);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        ze1 ze1Var = new ze1(remaining, bArr);
+        this.g = ze1Var.f(3);
+        ze1Var.m();
+        boolean e2 = ze1Var.e();
+        this.a = e2;
+        if (e2) {
+            ze1Var.f(5);
+            this.b = false;
+            this.h = false;
+        } else {
+            if (ze1Var.e()) {
+                ze1Var.n(64);
+                if (ze1Var.e()) {
+                    int i = 0;
+                    while (!ze1Var.e()) {
+                        i++;
+                    }
+                    if (i < 32) {
+                        ze1Var.n(i);
+                    }
+                }
+                boolean e3 = ze1Var.e();
+                this.b = e3;
+                if (e3) {
+                    ze1Var.n(47);
+                }
+            } else {
+                this.b = false;
+            }
+            this.h = ze1Var.e();
+            int f = ze1Var.f(5);
+            for (int i2 = 0; i2 <= f; i2++) {
+                ze1Var.n(12);
+                if (i2 == 0) {
+                    if (ze1Var.f(5) > 7) {
+                        ze1Var.e();
+                    }
+                } else if (ze1Var.f(5) > 7) {
+                    ze1Var.m();
+                }
+                if (this.b) {
+                    ze1Var.m();
+                }
+                if (this.h && ze1Var.e()) {
+                    if (i2 == 0) {
+                        ze1Var.f(4);
+                    } else {
+                        ze1Var.n(4);
+                    }
+                }
+            }
+        }
+        int f2 = ze1Var.f(4);
+        int f3 = ze1Var.f(4);
+        ze1Var.n(f2 + 1);
+        ze1Var.n(f3 + 1);
+        if (!this.a) {
+            z2 = ze1Var.e();
+            this.c = z2;
+        } else {
+            this.c = false;
+            z2 = false;
+        }
+        if (z2) {
+            ze1Var.n(4);
+            ze1Var.n(3);
+        }
+        ze1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            ze1Var.n(4);
+            boolean e4 = ze1Var.e();
+            if (e4) {
+                ze1Var.n(2);
+            }
+            if (ze1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = ze1Var.e();
+                this.d = e;
+            }
+            if (e) {
+                if (ze1Var.e()) {
+                    this.e = true;
+                } else {
+                    this.e = ze1Var.e();
+                }
+            } else {
+                this.e = true;
+            }
+            if (e4) {
+                this.f = ze1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        ze1Var.n(3);
+        boolean e5 = ze1Var.e();
+        if (this.g == 2 && e5) {
+            z3 = ze1Var.e();
+        } else {
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = ze1Var.e();
+        } else {
+            z4 = false;
+        }
+        if (ze1Var.e()) {
+            b2 = (byte) ze1Var.f(8);
+            b3 = (byte) ze1Var.f(8);
+            b = (byte) ze1Var.f(8);
+        } else {
+            b = 0;
+            b2 = 0;
+            b3 = 0;
+        }
+        if (z4) {
+            ze1Var.m();
+        } else if (b2 != 1 || b3 != 13 || b != 0) {
+            ze1Var.m();
+            int i3 = this.g;
+            if (i3 == 0) {
+                r1 = true;
+            } else if (i3 == 1) {
+                z5 = false;
+            } else if (z3) {
+                boolean e6 = ze1Var.e();
+                z5 = e6 ? ze1Var.e() : false;
+                r1 = e6;
+            } else {
+                z5 = false;
+                r1 = true;
+            }
+            if (r1 && z5) {
+                ze1Var.f(2);
+            }
+        }
+        ze1Var.m();
     }
 }

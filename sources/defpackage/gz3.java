@@ -1,67 +1,172 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class gz3 implements Runnable {
-    public final byte a;
-    public final o24 b;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLRPC;
+public final class gz3 extends t99 {
+    public final qz3 c;
 
-    public gz3(o24 o24Var, byte b) {
-        this.a = b;
-        this.b = o24Var;
+    public gz3(qz3 qz3Var) {
+        this.c = qz3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        o24 o24Var = this.b;
-        switch (b) {
-            case 0:
-                o24Var.X(false);
-                o24Var.C();
-                return;
-            case 1:
-                y04 y04Var = o24Var.S;
-                if (y04Var != null) {
-                    y04Var.F(true);
-                    return;
-                }
-                return;
-            case 2:
-                p14 p14Var = o24Var.u1;
-                if (p14Var != null) {
-                    p14Var.s(o24Var.S.h);
-                    return;
-                }
-                return;
-            case 3:
-                ArrayList<c14> emojipacks = o24Var.getEmojipacks();
-                for (int i = 0; i < emojipacks.size(); i++) {
-                    if (emojipacks.get(i).i) {
-                        SparseIntArray sparseIntArray = o24Var.S.s;
-                        char[] cArr = jx3.a;
-                        int i2 = sparseIntArray.get(i + 8);
-                        o24Var.Q.E0();
-                        o24Var.U(i2);
-                        o24Var.E(i2, hl.L(-9.0f));
-                        o24Var.j(0, null);
-                    }
-                }
-                return;
-            case 4:
-                p14 p14Var2 = o24Var.u1;
-                if (p14Var2 != null) {
-                    p14Var2.p();
-                    return;
-                }
-                return;
-            default:
-                o24Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", yac.h(o24Var.d1).e());
-                o24Var.Z1.presentFragment(new zu1(bundle));
-                return;
+    public final boolean D(xa9 xa9Var) {
+        if (xa9Var.f == 1) {
+            return true;
         }
+        return false;
+    }
+
+    public final int E(int i) {
+        int i2;
+        qz3 qz3Var = this.c;
+        cz3 cz3Var = qz3Var.o1;
+        if (qz3Var.C1) {
+            i2 = 2;
+        } else {
+            i2 = 1;
+        }
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = cz3Var.c;
+            if (i3 >= arrayListArr.length || i3 == i) {
+                break;
+            }
+            int size = arrayListArr[i3].size();
+            if (cz3Var.c.length > 1) {
+                size = Math.min(qz3Var.x1.J << 1, size);
+            }
+            i2 += size + 2;
+            i3++;
+        }
+        return i2;
+    }
+
+    @Override
+    public final int b() {
+        ?? r1;
+        int i;
+        int min;
+        ArrayList arrayList;
+        qz3 qz3Var = this.c;
+        cz3 cz3Var = qz3Var.o1;
+        if (!aec.h(qz3Var.a).p() && (arrayList = cz3Var.b) != null && arrayList.size() == 1 && s67.U3((TLRPC.TL_messages_stickerSet) cz3Var.b.get(0))) {
+            r1 = 1;
+        } else {
+            r1 = 0;
+        }
+        qz3Var.C1 = r1;
+        int i2 = r1 + 1;
+        if (cz3Var.c == null) {
+            i = 0;
+        } else {
+            int i3 = 0;
+            i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = cz3Var.c;
+                if (i3 >= arrayListArr.length) {
+                    break;
+                }
+                ArrayList arrayList2 = arrayListArr[i3];
+                if (arrayList2 != null) {
+                    if (arrayListArr.length == 1) {
+                        min = arrayList2.size();
+                    } else {
+                        min = Math.min(cz3Var.f.x1.J << 1, arrayList2.size());
+                    }
+                    i = min + i + 1;
+                }
+                i3++;
+            }
+        }
+        return Math.max(0, cz3Var.c.length - 1) + i2 + i;
+    }
+
+    @Override
+    public final int d(int i) {
+        qz3 qz3Var = this.c;
+        cz3 cz3Var = qz3Var.o1;
+        int i2 = 0;
+        if (i == 0) {
+            return 0;
+        }
+        int i3 = i - 1;
+        if (qz3Var.C1) {
+            if (i3 == 1) {
+                return 3;
+            }
+            if (i3 > 0) {
+                i3 = i - 2;
+            }
+        }
+        int i4 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = cz3Var.c;
+            if (i2 >= arrayListArr.length) {
+                return 1;
+            }
+            if (i3 == i4) {
+                return 2;
+            }
+            int size = arrayListArr[i2].size();
+            if (cz3Var.c.length > 1) {
+                size = Math.min(qz3Var.x1.J << 1, size);
+            }
+            int i5 = size + 1 + i4;
+            if (i3 == i5) {
+                return 4;
+            }
+            i4 = i5 + 1;
+            i2++;
+        }
+    }
+
+    @Override
+    public final void t(defpackage.xa9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gz3.t(xa9, int):void");
+    }
+
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        qz3 qz3Var = this.c;
+        if (i == 0) {
+            view = qz3Var.n1;
+        } else {
+            boolean z = true;
+            if (i == 1) {
+                ?? view3 = new View(qz3Var.getContext());
+                view3.a = new gp5[2];
+                view = view3;
+            } else {
+                if (i == 2) {
+                    Context context = qz3Var.getContext();
+                    if (qz3Var.o1.c.length > 1) {
+                        z = false;
+                    }
+                    view2 = new mz3(qz3Var, context, z);
+                } else if (i == 3) {
+                    view2 = new TextView(qz3Var.getContext());
+                } else if (i == 4) {
+                    view2 = new View(qz3Var.getContext());
+                    int i2 = brb.Cf;
+                    Pattern pattern = qz3.P1;
+                    asb.h(i2, qz3Var.J0, view2);
+                    ja9 ja9Var = new ja9(-1, hm.e1());
+                    ((ViewGroup.MarginLayoutParams) ja9Var).topMargin = hm.L(14.0f);
+                    view2.setLayoutParams(ja9Var);
+                } else {
+                    view = null;
+                }
+                view = view2;
+            }
+        }
+        return new xa9(view);
     }
 }

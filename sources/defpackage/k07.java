@@ -1,37 +1,60 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-public final class k07 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStream b;
-    public final VideoTrack c;
+import j$.util.Objects;
+public final class k07 implements ty6 {
+    public final o07 a;
 
-    public k07(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
-        this.a = b;
-        this.b = mediaStream;
-        this.c = videoTrack;
+    public k07(o07 o07Var) {
+        this.a = o07Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && obj.getClass() == k07.class) {
+            return Objects.equals(this.a, ((k07) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$9;
-        Boolean lambda$addPreservedTrack$5;
-        Boolean lambda$addTrack$3;
-        byte b = this.a;
-        VideoTrack videoTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
-            case 0:
-                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
-                return lambda$removeTrack$9;
-            case 1:
-                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
-                return lambda$addPreservedTrack$5;
-            default:
-                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
-                return lambda$addTrack$3;
-        }
+    public final void e() {
+    }
+
+    @Override
+    public final void b(int i) {
+    }
+
+    @Override
+    public final void a(int i, aca acaVar) {
+    }
+
+    @Override
+    public final void d(int i, r46 r46Var) {
+    }
+
+    @Override
+    public final void f(int i, ki8 ki8Var) {
+    }
+
+    @Override
+    public final void g(int i, zca zcaVar) {
+    }
+
+    @Override
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void h(int i, vi8 vi8Var, ki8 ki8Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void i(int i, wca wcaVar, boolean z, boolean z2, int i2) {
     }
 }

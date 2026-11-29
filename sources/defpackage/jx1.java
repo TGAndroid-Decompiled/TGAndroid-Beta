@@ -1,18 +1,17 @@
 package defpackage;
+public final class jx1 implements Runnable {
+    public final byte a;
+    public final byte b;
+    public final Object c;
 
-import android.view.ViewTreeObserver;
-public final class jx1 implements ViewTreeObserver.OnDrawListener {
-    public final wla a;
-    public final a8a b;
-
-    public jx1(wla wlaVar, a8a a8aVar) {
-        this.a = wlaVar;
-        this.b = a8aVar;
+    public jx1(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void onDraw() {
-        wla wlaVar = this.a;
-        wlaVar.post(new on1(this, wlaVar, this.b, (byte) 10));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx1.run():void");
     }
 }

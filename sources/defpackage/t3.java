@@ -4,7 +4,7 @@ import java.util.AbstractList;
 import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
-public abstract class t3 extends AbstractList implements or5 {
+public abstract class t3 extends AbstractList implements jt5 {
     public boolean a;
 
     @Override
@@ -47,7 +47,7 @@ public abstract class t3 extends AbstractList implements or5 {
         if (this.a) {
             return;
         }
-        p3d.a();
+        w3d.b();
     }
 
     @Override

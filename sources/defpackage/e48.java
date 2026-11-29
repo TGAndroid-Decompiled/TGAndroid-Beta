@@ -1,71 +1,65 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class e48 extends ReplacementSpan {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
+public final class e48 implements RequestDelegate {
     public final byte a;
-    public int b;
-    public final Object c;
+    public final p b;
 
-    public e48(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(aob.p1(0.3f, aob.w0(null, aob.ee, false)));
-    }
-
-    public final void a(int i) {
-        b48 b48Var = (b48) this.c;
-        if (b48Var != null) {
-            b48Var.a = i / 2.0f;
-            b48Var.d();
-            this.b = i;
-        }
+    public e48(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.c;
+        final p pVar = this.b;
         switch (b) {
             case 0:
-                b48 b48Var = (b48) obj;
-                if (b48Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    b48Var.setBounds((int) (hl.L(3.0f) + f), i6 - this.b, (int) (f + hl.L(5.0f) + i7), i6 + i7);
-                    b48Var.draw(canvas);
-                    return;
-                }
+                hm.c3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b2) {
+                            case 0:
+                                pVar2.q0(tLObject2);
+                                return;
+                            default:
+                                pVar2.s0(tLObject2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                hm.c3(new k48(pVar, tL_error, tLObject, (byte) 0));
+                return;
+            case 2:
+                hm.c3(new vn7(pVar, tL_error, (byte) 26));
                 return;
             default:
-                float L = ((i3 + i5) / 2.0f) + hl.L(1.33f);
-                RectF rectF = hl.P;
-                float L2 = hl.L(6.66f) / 2.0f;
-                rectF.set(f, L - L2, this.b + f, L + L2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(aob.p1(0.3f, aob.w0(null, aob.ee, false)));
-                canvas.drawRoundRect(rectF, L2, L2, paint2);
+                hm.c3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b2) {
+                            case 0:
+                                pVar2.q0(tLObject2);
+                                return;
+                            default:
+                                pVar2.s0(tLObject2);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return hl.L(3.0f) + hl.L(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public e48(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = hl.L(21.0f);
-        this.c = z ? b48.c(i, i2) : b48.a(i, i2);
     }
 }

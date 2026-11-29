@@ -1,28 +1,41 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class qdb extends Exception {
-    public final String a;
+import org.telegram.messenger.camera.CameraController;
+public final class qdb implements Runnable {
+    public final byte a;
+    public final sdb b;
 
-    public qdb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
+    public qdb(sdb sdbVar, byte b) {
+        this.a = b;
+        this.b = sdbVar;
     }
 
     @Override
-    public final String toString() {
-        String str;
-        String str2 = this.a;
-        if (str2 != null) {
-            str = c00.i("; request-id: ", str2);
-        } else {
-            str = "";
+    public final void run() {
+        byte b = this.a;
+        sdb sdbVar = this.b;
+        switch (b) {
+            case 0:
+                seb sebVar = sdbVar.a;
+                d19 d19Var = sebVar.D0;
+                if (d19Var != null) {
+                    d19Var.f(false);
+                }
+                if (sebVar.R1 && sebVar.S1 && sebVar.C0 != null) {
+                    sebVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(sebVar.C0.getCameraSessionRecording(), false, false);
+                    return;
+                }
+                return;
+            case 1:
+                sdbVar.a.J(1, true);
+                return;
+            case 2:
+                sdbVar.a.J(1, true);
+                return;
+            default:
+                sdbVar.a.J(1, true);
+                return;
         }
-        return c00.k(new StringBuilder(), super.toString(), str);
-    }
-
-    public qdb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
     }
 }

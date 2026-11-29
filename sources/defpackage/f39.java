@@ -1,29 +1,24 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-public final class f39 implements Runnable {
-    public final byte a;
-    public final o39 b;
-    public final TLObject c;
+import java.io.File;
+import java.nio.charset.Charset;
+public final class f39 implements gd4 {
+    public static final Charset c = Charset.forName("UTF-8");
+    public final File a;
+    public e39 b;
 
-    public f39(o39 o39Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = o39Var;
-        this.c = tLObject;
+    public f39(File file) {
+        this.a = file;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        o39 o39Var = this.b;
-        switch (b) {
-            case 0:
-                jn7.f(o39Var.b).d(new f39(o39Var, tLObject, (byte) 1));
-                return;
-            default:
-                o39Var.b(tLObject);
-                return;
-        }
+    public final void a() {
+        po2.b(this.b, "There was a problem closing the Crashlytics log file.");
+        this.b = null;
+    }
+
+    @Override
+    public final java.lang.String b() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f39.b():java.lang.String");
     }
 }

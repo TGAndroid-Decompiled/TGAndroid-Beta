@@ -1,56 +1,51 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class iad {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final t43 c = new t43(this);
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
+public final class iad extends z8d implements c25, d25 {
+    public static final mt5 l = nad.a;
+    public final Context c;
+    public final tb9 d;
+    public final mt5 e;
+    public final Set f;
+    public final q0c i;
+    public sna j;
+    public w9d k;
 
-    public iad(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public iad(Context context, tb9 tb9Var, q0c q0cVar) {
+        super((byte) 1);
+        this.c = context;
+        this.d = tb9Var;
+        this.i = q0cVar;
+        this.f = (Set) q0cVar.a;
+        this.e = l;
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query != null) {
-                while (query.moveToNext()) {
-                    hashMap.put(query.getString(0), query.getString(1));
-                }
-                query.close();
-                return hashMap;
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
-        }
+    @Override
+    public final void U(cbd cbdVar) {
+        this.d.post(new ttd((Object) this, (Object) cbdVar, false, (byte) 13));
     }
 
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
+    @Override
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override
+    public final void onConnectionFailed(cu2 cu2Var) {
+        this.k.b(cu2Var);
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        w9d w9dVar = this.k;
+        u9d u9dVar = (u9d) w9dVar.f.s.get(w9dVar.b);
+        if (u9dVar != null) {
+            if (u9dVar.k) {
+                u9dVar.k(new cu2(17, null, null));
+            } else {
+                u9dVar.onConnectionSuspended(i);
             }
         }
     }

@@ -1,29 +1,34 @@
 package defpackage;
 
-import android.view.View;
-public final class vv4 implements View.OnClickListener {
-    public final byte a;
-    public final zv4 b;
-    public final Runnable c;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class vv4 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public vv4(zv4 zv4Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = zv4Var;
-        this.c = runnable;
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (matcher.find()) {
+            try {
+                String group = matcher.group(1);
+                String str2 = ifc.a;
+                int parseInt = Integer.parseInt(group, 16);
+                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+                if (parseInt > 0 || parseInt2 > 0) {
+                    this.a = parseInt;
+                    this.b = parseInt2;
+                    return true;
+                }
+                return false;
+            } catch (NumberFormatException unused) {
+                return false;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        zv4 zv4Var = this.b;
-        switch (b) {
-            case 0:
-                zv4Var.c(runnable);
-                return;
-            default:
-                zv4Var.c(runnable);
-                return;
-        }
+    public final void b(defpackage.yh7 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vv4.b(yh7):void");
     }
 }

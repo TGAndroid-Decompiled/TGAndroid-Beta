@@ -1,20 +1,26 @@
 package defpackage;
-public final class zc3 extends zo {
-    public final byte c;
 
-    @Override
-    public final int h(int i, int i2) {
-        switch (this.c) {
-            case 1:
-                return i % i2;
-            default:
-                return super.h(i, i2);
-        }
+import android.animation.ValueAnimator;
+public final class zc3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final hd3 b;
+
+    public zc3(hd3 hd3Var, xa9 xa9Var, byte b) {
+        this.a = b;
+        this.b = hd3Var;
     }
 
     @Override
-    public final int i(int i) {
-        byte b = this.c;
-        return 1;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hd3 hd3Var = this.b;
+        switch (b) {
+            case 0:
+                hd3Var.Q();
+                return;
+            default:
+                hd3Var.M();
+                return;
+        }
     }
 }

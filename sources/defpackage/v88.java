@@ -1,200 +1,92 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.Locale;
-public final class v88 extends View {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public a69 e;
-    public Paint f;
-    public Paint h;
-    public Paint n;
-    public TextPaint r;
-    public Path s;
-    public u88 w;
-    public lo x;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class v88 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final eq g = new eq((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final q49 t;
+    public final q49 u;
 
-    public final void a(int i, MotionEvent motionEvent) {
-        a98 a98Var;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        if (i != 1) {
-            if (i != 2) {
-                if ((i == 3 || i == 4 || i == 5) && this.a != 0) {
-                    this.a = 0;
-                    return;
-                }
-                return;
-            }
-            float min = Math.min(2.0f, (this.d - y) / 8.0f);
-            lo loVar = this.x;
-            int i2 = loVar.a;
-            if (i2 != 0) {
-                if (i2 != 1) {
-                    if (i2 != 2) {
-                        if (i2 != 3) {
-                            a98Var = null;
-                        } else {
-                            a98Var = (a98) loVar.e;
-                        }
-                    } else {
-                        a98Var = (a98) loVar.d;
-                    }
-                } else {
-                    a98Var = (a98) loVar.c;
-                }
-            } else {
-                a98Var = (a98) loVar.b;
-            }
-            int i3 = this.a;
-            if (i3 != 1) {
-                if (i3 != 2) {
-                    if (i3 != 3) {
-                        if (i3 != 4) {
-                            if (i3 == 5) {
-                                a98Var.e = xnb.f(a98Var.e, min, 100.0f, 0.0f);
-                            }
-                        } else {
-                            a98Var.d = xnb.f(a98Var.d, min, 100.0f, 0.0f);
-                        }
-                    } else {
-                        a98Var.c = xnb.f(a98Var.c, min, 100.0f, 0.0f);
-                    }
-                } else {
-                    a98Var.b = xnb.f(a98Var.b, min, 100.0f, 0.0f);
-                }
-            } else {
-                a98Var.a = xnb.f(a98Var.a, min, 100.0f, 0.0f);
-            }
-            invalidate();
-            u88 u88Var = this.w;
-            if (u88Var != null) {
-                c98 c98Var = ((w88) u88Var).a;
-                c98Var.e();
-                rf4 rf4Var = c98Var.m0;
-                if (rf4Var != null) {
-                    rf4Var.b(false, false, false);
-                }
-            }
-            this.d = y;
-        } else if (this.a != 0) {
-        } else {
-            a69 a69Var = this.e;
-            this.a = (int) Math.floor(bp1.z(x, a69Var.a, a69Var.c / 5.0f, 1.0f));
-        }
+    public v88(Context context) {
+        this.m = context.getDrawable(2131231762);
+        this.o = context.getDrawable(2131231748);
+        this.n = context.getDrawable(2131231759);
+        Drawable drawable = context.getDrawable(2131231749);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(2131231754);
+        this.r = context.getDrawable(2131231901);
+        this.s = context.getDrawable(2131232114);
+        this.u = new q49(2131624089, hm.L(28.0f), hm.L(28.0f), true, null);
+        q49 q49Var = new q49(2131624089, hm.L(28.0f), hm.L(28.0f), true, null);
+        this.t = q49Var;
+        q49Var.I(20, false, true);
+        q49Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int p = co2.p(-16777216, 102);
+        this.d = context.getDrawable(2131232739);
+        this.e = context.getDrawable(2131232738);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(p);
+        this.f = new ColorDrawable(co2.f(0.1f, -16777216, -1));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        a98 a98Var;
+    public final void a(boolean z, boolean z2) {
         int i;
-        String format;
-        TextPaint textPaint = this.r;
-        Path path = this.s;
-        Paint paint = this.n;
-        lo loVar = this.x;
-        a69 a69Var = this.e;
-        float f2 = a69Var.c / 5.0f;
-        int i2 = 0;
-        while (true) {
-            f = a69Var.a;
-            if (i2 >= 4) {
-                break;
-            }
-            float f3 = f + f2 + (i2 * f2);
-            float f4 = a69Var.b;
-            canvas.drawLine(f3, f4, f3, f4 + a69Var.d, this.f);
-            i2++;
-        }
-        float f5 = a69Var.b;
-        canvas.drawLine(f, f5 + a69Var.d, f + a69Var.c, f5, this.h);
-        int i3 = loVar.a;
-        int i4 = 3;
-        int i5 = 2;
-        if (i3 != 0) {
-            if (i3 != 1) {
-                if (i3 != 2) {
-                    if (i3 != 3) {
-                        a98Var = null;
-                    } else {
-                        paint.setColor(-13404165);
-                        a98Var = (a98) loVar.e;
-                    }
-                } else {
-                    paint.setColor(-15667555);
-                    a98Var = (a98) loVar.d;
-                }
+        int i2 = 20;
+        q49 q49Var = this.u;
+        if (!z2) {
+            if (z) {
+                i = 20;
             } else {
-                paint.setColor(-1229492);
-                a98Var = (a98) loVar.c;
+                i = 0;
             }
+            q49Var.I(i, false, false);
+            if (!z) {
+                i2 = 0;
+            }
+            q49Var.K(i2);
+        } else if (z) {
+            if (q49Var.b0 > 20) {
+                q49Var.I(0, false, false);
+            }
+            q49Var.K(20);
+            q49Var.start();
         } else {
-            paint.setColor(-1);
-            a98Var = (a98) loVar.b;
-        }
-        int i6 = 0;
-        while (i6 < 5) {
-            if (i6 != 0) {
-                if (i6 != 1) {
-                    if (i6 != i5) {
-                        if (i6 != i4) {
-                            if (i6 != 4) {
-                                format = "";
-                                i = i5;
-                            } else {
-                                i = i5;
-                                format = String.format(Locale.US, "%.2f", Float.valueOf(a98Var.e / 100.0f));
-                            }
-                        } else {
-                            i = i5;
-                            format = String.format(Locale.US, "%.2f", Float.valueOf(a98Var.d / 100.0f));
-                        }
-                    } else {
-                        i = i5;
-                        format = String.format(Locale.US, "%.2f", Float.valueOf(a98Var.c / 100.0f));
-                    }
-                } else {
-                    i = i5;
-                    format = String.format(Locale.US, "%.2f", Float.valueOf(a98Var.b / 100.0f));
-                }
-            } else {
-                i = i5;
-                format = String.format(Locale.US, "%.2f", Float.valueOf(a98Var.a / 100.0f));
-            }
-            canvas.drawText(format, (i6 * f2) + bp1.z(f2, textPaint.measureText(format), 2.0f, a69Var.a), (a69Var.b + a69Var.d) - hl.L(4.0f), textPaint);
-            i6++;
-            i5 = i;
-            i4 = 3;
-        }
-        float[] a = a98Var.a();
-        invalidate();
-        path.reset();
-        for (int i7 = 0; i7 < a.length / 2; i7++) {
-            float f6 = a69Var.a;
-            int i8 = i7 << 1;
-            if (i7 == 0) {
-                path.moveTo((a[i8] * a69Var.c) + f6, ((1.0f - a[i8 + 1]) * a69Var.d) + a69Var.b);
-            } else {
-                path.lineTo((a[i8] * a69Var.c) + f6, ((1.0f - a[i8 + 1]) * a69Var.d) + a69Var.b);
+            int i3 = q49Var.b0;
+            if (i3 != 0 && i3 < 43) {
+                q49Var.K(43);
+                q49Var.start();
             }
         }
-        canvas.drawPath(path, paint);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v88.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setDelegate(u88 u88Var) {
-        this.w = u88Var;
     }
 }

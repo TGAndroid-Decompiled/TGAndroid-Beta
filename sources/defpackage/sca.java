@@ -1,68 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class sca extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+import java.util.Locale;
+import java.util.UUID;
+public final class sca {
+    public final uub a;
+    public final xfc b;
 
-    public sca(Context context, uh9 uh9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
+    public sca(uub uubVar, xfc xfcVar) {
+        uubVar.getClass();
+        xfcVar.getClass();
+        this.a = uubVar;
+        this.b = xfcVar;
+    }
+
+    public final lca a(lca lcaVar) {
+        String str;
+        int i;
+        String str2;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = mgb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        if (lcaVar != null && (str2 = lcaVar.b) != null) {
+            str = str2;
         } else {
-            setBackgroundColor(i);
+            str = lowerCase;
         }
-    }
-
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231232;
-            }
-            return 2131231233;
-        } else if (z2) {
-            return 2131231234;
+        if (lcaVar != null) {
+            i = lcaVar.c + 1;
         } else {
-            return 2131232812;
+            i = 0;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public sca(Context context, Object obj) {
-        this(context, (uh9) null);
-    }
-
-    public sca(Context context) {
-        this(context, (uh9) null);
-    }
-
-    public sca(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+        int i2 = i;
+        this.a.getClass();
+        return new lca(uub.a().b, lowerCase, str, i2);
     }
 }

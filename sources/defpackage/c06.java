@@ -1,81 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
-public final class c06 implements RequestDelegate {
+import android.content.DialogInterface;
+public final class c06 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final LaunchActivity b;
-    public final int c;
-    public final tg5 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
-    public final Object i;
+    public final int b;
+    public final spa c;
+    public final Object d;
 
-    public c06(LaunchActivity launchActivity, tg5 tg5Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = tg5Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = getauthorizationform;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
+    public c06(spa spaVar, Object obj, int i, byte b) {
+        this.a = b;
+        this.c = spaVar;
+        this.d = obj;
+        this.b = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
+        int i = this.b;
+        Object obj = this.d;
+        spa spaVar = this.c;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                hl.c3(new zx1(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 3));
-                return;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.C1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                tg5 tg5Var = this.d;
-                if (authorizationform != null) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new c06(launchActivity, tg5Var, i, authorizationform, getauthorizationform, str2, str3, str4));
-                    return;
+                t06 t06Var = (t06) spaVar;
+                if (t06Var.Q1 == ((h06) obj)) {
+                    t06Var.Q1 = null;
                 }
-                hl.c3(new ls5(launchActivity, tg5Var, tL_error, (byte) 7));
+                t06Var.q0(false);
+                t06Var.E0(i);
                 return;
             default:
-                String str6 = LaunchActivity.C1;
-                hl.c3(new zx1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 2));
+                mz7 mz7Var = (mz7) spaVar;
+                mz7Var.e2 = null;
+                if (((boolean[]) obj)[0]) {
+                    mz7Var.y0(false);
+                }
+                mz7Var.Q0(i);
                 return;
         }
-    }
-
-    public c06(LaunchActivity launchActivity, int[] iArr, int i, tg5 tg5Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = tg5Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
     }
 }

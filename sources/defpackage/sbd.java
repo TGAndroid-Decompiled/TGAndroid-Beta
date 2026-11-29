@@ -1,62 +1,62 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.ContentProviderClient;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.RemoteException;
-import android.util.Log;
-public abstract class sbd {
-    public static final Uri a = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class sbd extends w15 {
+    public final Bundle F;
 
-    public static Intent a(Context context, o7f o7fVar) {
-        Bundle bundle;
-        ContentProviderClient acquireUnstableContentProviderClient;
-        String str = o7fVar.a;
-        Intent intent = null;
-        if (str == null) {
-            return new Intent().setComponent(null);
+    public sbd(c25 c25Var, d25 d25Var, q0c q0cVar, Context context, Looper looper) {
+        super(212, c25Var, d25Var, q0cVar, context, looper);
+        this.F = new Bundle();
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (o7fVar.c) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putString("serviceActionBundleKey", str);
-            try {
-                acquireUnstableContentProviderClient = context.getContentResolver().acquireUnstableContentProviderClient(a);
-            } catch (RemoteException | IllegalArgumentException e) {
-                Log.w("ServiceBindIntentUtils", "Dynamic intent resolution failed: ".concat(e.toString()));
-                bundle = null;
-            }
-            if (acquireUnstableContentProviderClient != null) {
-                bundle = acquireUnstableContentProviderClient.call("serviceIntentCall", null, bundle2);
-                acquireUnstableContentProviderClient.release();
-                if (bundle != null) {
-                    Intent intent2 = (Intent) bundle.getParcelable("serviceResponseIntentKey");
-                    if (intent2 != null) {
-                        intent = intent2;
-                    } else {
-                        PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("serviceMissingResolutionIntentKey");
-                        if (pendingIntent != null) {
-                            StringBuilder sb = new StringBuilder(str.length() + 72);
-                            sb.append("Dynamic lookup for intent failed for action ");
-                            sb.append(str);
-                            sb.append(" but has possible resolution");
-                            Log.w("ServiceBindIntentUtils", sb.toString());
-                            throw new hbd(new ws2(25, pendingIntent, null));
-                        }
-                    }
-                }
-                if (intent == null) {
-                    Log.w("ServiceBindIntentUtils", "Dynamic lookup for intent failed for action: ".concat(str));
-                }
-            } else {
-                throw new RemoteException("Failed to acquire ContentProviderClient");
-            }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        if (queryLocalInterface instanceof mcd) {
+            return (mcd) queryLocalInterface;
         }
-        if (intent == null) {
-            return new Intent(str).setPackage(o7fVar.b);
-        }
-        return intent;
+        return new e7d(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override
+    public final da4[] f() {
+        return bmd.b;
+    }
+
+    @Override
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,27 +1,51 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class epc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final uqc b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class epc implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public epc(uqc uqcVar, byte b) {
-        this.a = b;
-        this.b = uqcVar;
+    public epc(int i, String str, VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.c = voIPService;
+        this.d = tLObject;
+        this.b = i;
+        this.e = str;
+        this.f = tL_error;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        uqc uqcVar = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        int i = this.b;
+        Object obj4 = this.c;
         switch (b) {
             case 0:
-                uqcVar.P0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((VoIPService) obj4).lambda$startConferenceGroupCall$36((TLObject) obj3, i, (String) obj2, (TLRPC.TL_error) obj);
                 return;
             default:
-                uqcVar.L0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uqcVar.X0();
+                rc0 rc0Var = (rc0) obj3;
+                TLRPC.User user = (TLRPC.User) obj2;
+                ((int[]) obj4)[0] = i;
+                rc0Var.q(user);
+                ((df0) obj).g(user, rc0Var);
                 return;
         }
+    }
+
+    public epc(int[] iArr, int i, rc0 rc0Var, TLRPC.User user, df0 df0Var) {
+        this.c = iArr;
+        this.b = i;
+        this.d = rc0Var;
+        this.e = user;
+        this.f = df0Var;
     }
 }

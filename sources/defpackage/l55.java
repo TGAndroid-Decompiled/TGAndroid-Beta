@@ -1,52 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class l55 implements m55 {
-    public final boolean[] a;
-    public final g0d b;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class l55 {
+    public final int a;
+    public final long b;
+    public final m55 c;
 
-    public l55(boolean[] zArr, g0d g0dVar) {
-        this.a = zArr;
-        this.b = g0dVar;
+    public l55(m55 m55Var, int i, long j) {
+        this.c = m55Var;
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void a(y1d y1dVar, c2d c2dVar, c2d c2dVar2, boolean z) {
+        Integer valueOf;
+        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
+        sb.append(z);
+        sb.append(", serverCloseCode=");
+        Object obj = "none";
+        if (c2dVar == null) {
+            valueOf = "none";
+        } else {
+            valueOf = Integer.valueOf(c2dVar.b());
         }
-        zArr[0] = true;
-        this.b.a();
+        sb.append(valueOf);
+        sb.append(", clientCloseCode=");
+        if (c2dVar2 != null) {
+            obj = Integer.valueOf(c2dVar2.b());
+        }
+        sb.append(obj);
+        hm.c3(new er6(this.c, y1dVar, this.a, sb.toString(), (byte) 25));
     }
 
-    @Override
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void b(y1d y1dVar, String str) {
+        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
+        sb.append(this.c.a);
+        sb.append(" generation=");
+        int i = this.a;
+        sb.append(i);
+        sb.append(" receive <- ");
+        sb.append(str);
+        fd4.b(sb.toString());
+        try {
+            hm.c3(new er6(this, y1dVar, i, new JSONObject(str), (byte) 26));
+        } catch (JSONException unused) {
+            hm.c3(new eh7(this, y1dVar, i, (byte) 29));
         }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        g0d g0dVar = this.b;
-        g0dVar.b.b(4, null, g0dVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        g0d g0dVar = this.b;
-        k0d.x(g0dVar.a, g0dVar.b, g0dVar.c, widgetQueryType, g0dVar.d);
     }
 }

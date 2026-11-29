@@ -1,28 +1,17 @@
 package defpackage;
+public final class l5f implements et7 {
+    public static final l5f a = new Object();
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class l5f {
-    public static boolean a(fba fbaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof pjd) {
-            collection = ((pjd) collection).zza();
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > fbaVar.size()) {
-            Iterator<E> it = fbaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
-            }
-            return z;
-        }
-        for (Object obj : collection) {
-            z |= fbaVar.remove(obj);
-        }
-        return z;
+        throw new ClassCastException();
     }
 }

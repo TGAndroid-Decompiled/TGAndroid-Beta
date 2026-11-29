@@ -1,24 +1,17 @@
 package defpackage;
-public abstract class nye {
-    public final byte a = 1;
+public final class nye implements et7 {
+    public static final nye a = new Object();
 
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
-        }
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = s89.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

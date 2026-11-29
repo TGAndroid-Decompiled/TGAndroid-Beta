@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.List;
-import java.util.RandomAccess;
-public interface or5 extends List, RandomAccess {
+public interface or5 {
+    void a(String str, yk6 yk6Var);
 }

@@ -1,96 +1,51 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class lo5 implements Serializable {
-    public static final lo5 c = new lo5(new int[0], 0);
-    public final int[] a;
-    public final int b;
+import java.util.ArrayList;
+public final class lo5 implements Runnable {
+    public final byte a = 0;
+    public final String b;
+    public final int c;
+    public final boolean d;
 
-    public lo5(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    public lo5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
-    public static lo5 c(int... iArr) {
-        boolean z;
-        if (iArr.length <= 2147483646) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.e("the total number of elements must fit in an int", z);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new lo5(iArr2, length);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 < this.b) {
-                if (this.a[i2] == i) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        if (i2 < 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int b(int i) {
-        yve.j(i, this.b);
-        return this.a[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof lo5) {
-                lo5 lo5Var = (lo5) obj;
-                int i = lo5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (b(i3) == lo5Var.b(i3)) {
-                        }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                op7.f(i).k(140, str, Boolean.valueOf(z));
+                return;
+            default:
+                o3d o3dVar = (o3d) r3d.a.get(str);
+                if (o3dVar != null && o3dVar.v != null) {
+                    if (r3d.g.contains(o3dVar)) {
+                        o3dVar.M = i;
+                        o3dVar.v.m(i);
+                        return;
                     }
-                    return true;
+                    o3dVar.M = i;
+                    o3dVar.N = z;
+                    ArrayList arrayList = r3d.f;
+                    arrayList.remove(o3dVar);
+                    arrayList.add(o3dVar);
+                    r3d.o();
+                    return;
                 }
-            }
-            return false;
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    public lo5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

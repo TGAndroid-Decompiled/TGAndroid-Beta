@@ -1,23 +1,24 @@
 package defpackage;
+public final class uz implements Runnable {
+    public final byte a;
+    public final e00 b;
 
-import android.content.ContentResolver;
-import android.database.ContentObserver;
-import android.net.Uri;
-import android.os.Handler;
-public final class uz extends ContentObserver {
-    public final ContentResolver a;
-    public final Uri b;
-    public final vz c;
-
-    public uz(vz vzVar, Handler handler, ContentResolver contentResolver, Uri uri) {
-        super(handler);
-        this.c = vzVar;
-        this.a = contentResolver;
-        this.b = uri;
+    public uz(e00 e00Var, byte b) {
+        this.a = b;
+        this.b = e00Var;
     }
 
     @Override
-    public final void onChange(boolean z) {
-        this.c.l();
+    public final void run() {
+        byte b = this.a;
+        e00 e00Var = this.b;
+        switch (b) {
+            case 0:
+                e00Var.onBackPressed();
+                return;
+            default:
+                e00Var.b1();
+                return;
+        }
     }
 }

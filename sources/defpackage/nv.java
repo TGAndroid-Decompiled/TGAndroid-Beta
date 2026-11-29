@@ -1,8 +1,16 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class nv {
-    public TL_iv.PageBlock a;
-    public FrameLayout b;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.o;
+public final class nv extends View {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, o.t1);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(4.0f) + 1);
+    }
 }

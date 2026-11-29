@@ -1,50 +1,101 @@
 package defpackage;
 
-import android.os.Build;
-import java.util.ArrayList;
-public final class yj {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final mo8 d;
-    public final ArrayList e;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+import org.telegram.messenger.ImageReceiver;
+public final class yj extends ViewOutlineProvider {
+    public final byte a;
 
-    public yj(String str, String str2, String str3, mo8 mo8Var, ArrayList arrayList) {
-        String str4 = Build.MANUFACTURER;
-        str2.getClass();
-        str3.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = mo8Var;
-        this.e = arrayList;
+    public yj(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof yj) {
-                yj yjVar = (yj) obj;
-                if (this.a.equals(yjVar.a) && ur5.a(this.b, yjVar.b) && ur5.a(this.c, yjVar.c)) {
-                    String str = Build.MANUFACTURER;
-                    if (!ur5.a(str, str) || !this.d.equals(yjVar.d) || !this.e.equals(yjVar.e)) {
-                        return false;
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), hm.L(6.0f) + view.getMeasuredHeight(), hm.L(6.0f));
+                return;
+            case 1:
+                outline.setRoundRect(0, 0, view.getWidth(), hm.L(29.0f) + view.getHeight(), hm.L(29.0f));
+                return;
+            case 2:
+                int i = hm.u;
+                outline.setOval(0, 0, i, i);
+                return;
+            case 3:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(18.0f));
+                return;
+            case 4:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(4.0f));
+                return;
+            case 5:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                return;
+            case 6:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                return;
+            case 7:
+                outline.setRoundRect(hm.L(1.0f), hm.L(1.0f), view.getMeasuredWidth() - hm.L(1.0f), view.getMeasuredHeight() - hm.L(1.0f), hm.L(6.0f));
+                return;
+            case 8:
+                outline.setOval(0, 0, hm.L(56.0f), hm.L(56.0f));
+                return;
+            case 9:
+                outline.setOval(0, 0, hm.L(56.0f), hm.L(56.0f));
+                return;
+            case 10:
+                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
+                if (imageReceiver != null) {
+                    int[] z = imageReceiver.z();
+                    int i2 = 0;
+                    for (int i3 = 0; i3 < 4; i3++) {
+                        i2 = Math.max(i2, z[i3]);
                     }
-                    return true;
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i2);
+                    return;
                 }
-                return false;
-            }
-            return false;
+                int i4 = hm.u;
+                outline.setOval(0, 0, i4, i4);
+                return;
+            case 11:
+                float L = hm.L(12.0f);
+                outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + L), L);
+                return;
+            case 12:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), hm.L(12.0f));
+                return;
+            case 13:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(22.0f));
+                return;
+            case 14:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(22.0f));
+                return;
+            case 15:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(22.0f));
+                return;
+            case 16:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hm.L(22.0f));
+                return;
+            case 17:
+                outline.setRoundRect(0, hm.L(50.0f), view.getWidth(), hm.L(24.0f) + view.getHeight(), hm.L(24.0f));
+                return;
+            case 18:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), hm.L(6.0f));
+                return;
+            case 19:
+                outline.setRoundRect(0, 0, hm.L(24.0f) + view.getWidth(), view.getHeight(), hm.L(24.0f));
+                return;
+            case 20:
+                outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                return;
+            case 21:
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), Math.min(view.getWidth(), view.getHeight()) / 2.0f);
+                return;
+            default:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / view.getScaleX()) * hm.L(4.0f));
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int j = bs2.j(bs2.j(bs2.j(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER);
-        return this.e.hashCode() + ((this.d.hashCode() + j) * 31);
-    }
-
-    public final String toString() {
-        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
     }
 }

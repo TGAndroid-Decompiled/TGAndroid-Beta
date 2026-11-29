@@ -1,17 +1,28 @@
 package defpackage;
-public final class rke implements zq7 {
-    public static final rke a = new Object();
+public enum rke implements bwe {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
+    rke(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + rke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

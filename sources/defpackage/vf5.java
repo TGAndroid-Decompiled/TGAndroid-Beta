@@ -1,55 +1,84 @@
 package defpackage;
+public final class vf5 implements fw3 {
+    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
+    public final h2a a;
+    public final n08 b;
+    public final boolean[] c = new boolean[4];
+    public final tf5 d;
+    public final dm7 e;
+    public uf5 f;
+    public long g;
+    public String h;
+    public y4c i;
+    public boolean j;
+    public long k;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class vf5 extends s29 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
-
-    static {
-        String str = gcc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public vf5() {
-        this.b = false;
-        this.c = false;
+    public vf5(h2a h2aVar) {
+        this.a = h2aVar;
+        ?? obj = new Object();
+        obj.e = new byte[128];
+        this.d = obj;
+        this.k = -9223372036854775807L;
+        this.e = new dm7(178);
+        this.b = new n08();
     }
 
     @Override
-    public final boolean b() {
-        return this.b;
+    public final void b(defpackage.n08 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vf5.b(n08):void");
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(s29.a, 0);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vf5) {
-            vf5 vf5Var = (vf5) obj;
-            if (this.c == vf5Var.c && this.b == vf5Var.b) {
-                return true;
-            }
-            return false;
+    public final void d() {
+        bjd.a(this.c);
+        tf5 tf5Var = this.d;
+        tf5Var.c = false;
+        tf5Var.a = 0;
+        tf5Var.d = (byte) 0;
+        uf5 uf5Var = this.f;
+        if (uf5Var != null) {
+            uf5Var.b = false;
+            uf5Var.c = false;
+            uf5Var.d = false;
+            uf5Var.e = -1;
         }
-        return false;
+        dm7 dm7Var = this.e;
+        if (dm7Var != null) {
+            dm7Var.c();
+        }
+        this.g = 0L;
+        this.k = -9223372036854775807L;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    @Override
+    public final void f() {
+        this.f.getClass();
+        this.f.b(0, this.g, this.j);
+        uf5 uf5Var = this.f;
+        uf5Var.b = false;
+        uf5Var.c = false;
+        uf5Var.d = false;
+        uf5Var.e = -1;
     }
 
-    public vf5(boolean z) {
-        this.b = true;
-        this.c = z;
+    @Override
+    public final void g(int i, long j) {
+        this.k = j;
+    }
+
+    @Override
+    public final void h(j94 j94Var, m9c m9cVar) {
+        m9cVar.a();
+        m9cVar.b();
+        this.h = m9cVar.e;
+        m9cVar.b();
+        y4c e0 = j94Var.e0(m9cVar.d, 2);
+        this.i = e0;
+        this.f = new uf5(e0);
+        this.a.b(j94Var, m9cVar);
+    }
+
+    @Override
+    public final void e() {
     }
 }

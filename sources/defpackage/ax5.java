@@ -1,13 +1,24 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public abstract class ax5 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
-    }
+import java.util.concurrent.CancellationException;
+public interface ax5 extends qy2 {
+    ei2 attachChild(hi2 hi2Var);
 
-    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ax5.a(java.lang.Object, java.lang.Object):boolean");
-    }
+    void cancel(CancellationException cancellationException);
+
+    CancellationException getCancellationException();
+
+    yaa getChildren();
+
+    lq3 invokeOnCompletion(ws4 ws4Var);
+
+    lq3 invokeOnCompletion(boolean z, boolean z2, ws4 ws4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(fy2 fy2Var);
+
+    boolean start();
 }

@@ -1,29 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.ArrayList;
 public final class fw2 implements Runnable {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final rw2 b;
+    public final ArrayList c;
 
-    public fw2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+    public fw2(rw2 rw2Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = rw2Var;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                    return;
-                }
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fw2.run():void");
     }
 }

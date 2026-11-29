@@ -1,54 +1,53 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Locale;
-public final class mh0 {
-    public int a;
-    public String b;
-    public String c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public abstract class mh0 extends FrameLayout implements cx7 {
+    public final wqb a;
+    public final u99 b;
+    public final v66 c;
 
-    public mh0(String str, String... strArr) {
-        String sb;
-        if (strArr.length == 0) {
-            sb = "";
-        } else {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append('[');
-            for (String str2 : strArr) {
-                if (sb2.length() > 1) {
-                    sb2.append(",");
-                }
-                sb2.append(str2);
+    public mh0(Context context, wqb wqbVar) {
+        super(context);
+        this.a = wqbVar;
+        u99 u99Var = new u99(context, wqbVar);
+        this.b = u99Var;
+        u99Var.setNestedScrollingEnabled(true);
+        u99Var.setAdapter(a());
+        v66 v66Var = new v66(1, false);
+        this.c = v66Var;
+        u99Var.setLayoutManager(v66Var);
+        u99Var.setClipToPadding(false);
+        addView(u99Var, dve.c(-1.0f, -1));
+    }
+
+    public aa9 a() {
+        return new ny0(this, (byte) 2);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Paint U0 = brb.U0("paintDivider", this.a);
+        if (U0 == null) {
+            U0 = brb.j0;
+        }
+        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
+    }
+
+    @Override
+    public void setOffset(float f) {
+        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
+            u99 u99Var = this.b;
+            if (u99Var.L(0) == null || u99Var.L(0).a.getTop() != u99Var.getPaddingTop()) {
+                u99Var.x0(0);
             }
-            sb2.append("] ");
-            sb = sb2.toString();
-        }
-        this.c = sb;
-        this.b = str;
-        int i = 2;
-        xve.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        while (i <= 7 && !Log.isLoggable(this.b, i)) {
-            i++;
-        }
-        this.a = i;
-    }
-
-    public final void a(String str, Object... objArr) {
-        if (this.a <= 3) {
-            Log.d(this.b, b(str, objArr));
         }
     }
 
-    public final String b(String str, Object... objArr) {
-        if (objArr.length > 0) {
-            str = String.format(Locale.US, str, objArr);
-        }
-        return this.c.concat(str);
-    }
-
-    public mh0(String str, int i, String str2) {
-        this.b = str;
-        this.a = i;
-        this.c = str2;
+    public void setTopOffset(int i) {
+        this.b.setPadding(0, i, 0, 0);
     }
 }

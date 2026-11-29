@@ -1,17 +1,12 @@
 package defpackage;
-public final class oxd implements zq7 {
-    public static final oxd a = new Object();
+public final class oxd {
+    public final cxd a;
+    public final Integer b;
+    public final txe c;
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public oxd(dvd dvdVar) {
+        this.a = (cxd) dvdVar.b;
+        this.b = (Integer) dvdVar.c;
+        this.c = (txe) dvdVar.d;
     }
 }

@@ -1,31 +1,40 @@
 package defpackage;
-
-import android.content.Context;
-public final class h9f implements o8f {
-    public final i26 a;
-    public final y7f b;
-
-    public h9f(Context context, y7f y7fVar) {
-        this.b = y7fVar;
-        q51 q51Var = q51.e;
-        h5c.b(context);
-        f5c c = h5c.a().c(q51Var);
-        if (q51.d.contains(new n34("json"))) {
-            new i26(new a3f(c, (byte) 4));
-        }
-        this.a = new i26(new a3f(c, (byte) 5));
+public abstract class h9f {
+    public void a(y7f y7fVar, y7f y7fVar2) {
+        y7fVar.b = y7fVar2;
     }
 
-    @Override
-    public final void a(rx rxVar) {
-        p90 p90Var;
-        this.b.getClass();
-        g5c g5cVar = (g5c) this.a.get();
-        if (rxVar.b) {
-            p90Var = p90.a(rxVar.k());
-        } else {
-            p90Var = new p90(null, rxVar.k(), pm8.b, null);
+    public void b(y7f y7fVar, Thread thread) {
+        y7fVar.a = thread;
+    }
+
+    public boolean c(ycf ycfVar, gke gkeVar, gke gkeVar2) {
+        synchronized (ycfVar) {
+            if (ycfVar.b == gkeVar) {
+                ycfVar.b = gkeVar2;
+                return true;
+            }
+            return false;
         }
-        g5cVar.a(p90Var, new grb((byte) 10));
+    }
+
+    public boolean d(ycf ycfVar, Object obj, Object obj2) {
+        synchronized (ycfVar) {
+            if (ycfVar.a == obj) {
+                ycfVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean e(ycf ycfVar, y7f y7fVar, y7f y7fVar2) {
+        synchronized (ycfVar) {
+            if (ycfVar.c == y7fVar) {
+                ycfVar.c = y7fVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

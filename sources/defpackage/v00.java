@@ -1,76 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.MediaController;
-public final class v00 implements n7, t69 {
+import android.media.AudioRecord;
+import android.os.SystemClock;
+import org.telegram.utils.recorder.audio.d;
+public final class v00 implements Runnable {
     public final byte a;
-    public final j20 b;
+    public final d b;
 
-    public v00(j20 j20Var, byte b) {
+    public v00(d dVar, byte b) {
         this.a = b;
-        this.b = j20Var;
+        this.b = dVar;
     }
 
     @Override
-    public final boolean e(int i, View view) {
-        if (view instanceof k20) {
-            j20 j20Var = this.b;
-            if (!j20Var.J0()) {
-                k20 k20Var = (k20) view;
-                j20Var.S0(k20Var, k20Var.getMessageObject());
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final void g(int i) {
-        byte b = this.a;
-        j20 j20Var = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (i >= 0) {
-                    float[] fArr = j20.T2;
-                    if (i < 6) {
-                        MediaController.z().o0(true, fArr[i]);
-                        j20Var.W0(true);
+                d dVar = this.b;
+                try {
+                    if (dVar.n) {
+                        dVar.f(null);
                         return;
                     }
+                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
+                    if (minBufferSize <= 0) {
+                        minBufferSize = 7680;
+                    }
+                    int max = Math.max(minBufferSize << 1, 7680);
+                    AudioRecord audioRecord = new AudioRecord(0, 48000, 16, 2, max);
+                    dVar.p = audioRecord;
+                    if (audioRecord.getState() == 1) {
+                        dVar.p.startRecording();
+                        if (dVar.p.getRecordingState() == 3) {
+                            dVar.f.b("AudioRecord started: minBufferBytes=" + minBufferSize + ", bufferBytes=" + max + ", sessionId=" + dVar.p.getAudioSessionId());
+                            dVar.r = SystemClock.elapsedRealtime();
+                            m30 m30Var = dVar.g;
+                            ((h40) m30Var.c).i.post(new ju(m30Var, m30Var.a, (byte) 1));
+                            dVar.i.post(new v00(dVar, (byte) 2));
+                            return;
+                        }
+                        throw new IllegalStateException("Unable to start AudioRecord");
+                    }
+                    throw new IllegalStateException("Unable to initialize AudioRecord");
+                } catch (Throwable th) {
+                    dVar.f(d.a(th));
                     return;
                 }
-                return;
             case 1:
-                if (i != 1 && i != 2) {
-                    if (i == 4) {
-                        if (xea.O0 == 1) {
-                            xea.D(0);
-                        } else {
-                            xea.D(1);
-                        }
-                    } else if (xea.O0 == 2) {
-                        xea.D(0);
-                    } else {
-                        xea.D(2);
-                    }
-                } else {
-                    boolean z = xea.K0;
-                    if ((z && i == 1) || (xea.J0 && i == 2)) {
-                        MediaController.z().n0(0);
-                    } else {
-                        MediaController.z().n0(i);
-                    }
-                    j20Var.t1.f();
-                    if (z != xea.K0) {
-                        j20Var.r1.E0();
-                        j20Var.N0(false);
-                    }
-                }
-                j20Var.Y0();
+                this.b.f(null);
                 return;
+            case 2:
             default:
-                j20Var.K0(i);
+                this.b.c();
                 return;
         }
     }

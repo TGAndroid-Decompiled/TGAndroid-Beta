@@ -1,64 +1,76 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-public final class ps1 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class ps1 extends kw1 {
+    public hg0 e;
+    public int f;
+    public final boolean h;
+    public final zv1 n;
 
-    public ps1(lna lnaVar, boolean z, int i, wb2 wb2Var) {
-        this.a = (byte) 9;
-        this.d = lnaVar;
-        this.c = z;
-        this.b = i;
-        this.e = wb2Var;
+    public ps1(zv1 zv1Var, Context context, boolean z) {
+        super(context);
+        this.n = zv1Var;
+        this.h = z;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ps1.run():void");
+    public final void d() {
+        int i;
+        try {
+            int themedColor = this.n.getThemedColor(brb.nf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        brb.F1(drawable, 436207615 & themedColor, true);
+                    }
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.f = themedColor;
+                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
+                        getTextView().setTextColor(themedColor);
+                        return;
+                    }
+                }
+            }
+            if (this.h) {
+                i = hm.L(4.0f);
+            } else {
+                i = 0;
+            }
+            int i2 = i;
+            hg0 W = brb.W(hm.L(19.0f), themedColor & 436207615, i2, hm.L(3.0f), 0, hm.L(3.0f));
+            this.e = W;
+            setBackground(W);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() == null) {
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
     }
 
-    public ps1(ls6 ls6Var, int i, boolean z, pcc pccVar) {
-        this.a = (byte) 7;
-        this.d = ls6Var;
-        this.b = i;
-        this.c = z;
-        this.e = pccVar;
-    }
-
-    public ps1(qs1 qs1Var, boolean z, ArrayList arrayList, int i) {
-        this.a = (byte) 0;
-        this.d = qs1Var;
-        this.c = z;
-        this.e = arrayList;
-        this.b = i;
-    }
-
-    public ps1(Object obj, int i, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.c = z;
-    }
-
-    public ps1(Object obj, Object obj2, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = i;
-        this.c = z;
-    }
-
-    public ps1(Object obj, TLObject tLObject, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = tLObject;
-        this.c = z;
-        this.b = i;
+    @Override
+    public final void setEditButton(boolean z) {
+        int i;
+        super.setEditButton(z);
+        if (this.h) {
+            TextView textView = getTextView();
+            if (z) {
+                i = hm.L(116.0f);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            textView.setMaxWidth(i);
+        }
     }
 }

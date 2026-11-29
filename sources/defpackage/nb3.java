@@ -1,28 +1,106 @@
 package defpackage;
 
-import java.util.Map;
-public final class nb3 implements pj8 {
-    public final byte a;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.os.Build;
+public final class nb3 {
+    public final Context a;
+    public Boolean b;
 
-    @Override
-    public final boolean apply(Object obj) {
-        switch (this.a) {
-            case 0:
-                if (((Map.Entry) obj).getKey() == null) {
-                    return false;
-                }
-                return true;
-            case 1:
-                if (((String) obj) == null) {
-                    return false;
-                }
-                return true;
-            default:
-                qr5 qr5Var = (qr5) obj;
-                if (!qr5Var.b.equals("com.apple.iTunes") || !qr5Var.c.equals("iTunSMPB")) {
-                    return false;
-                }
-                return true;
+    public nb3(Context context) {
+        Context applicationContext;
+        if (context == null) {
+            applicationContext = null;
+        } else {
+            applicationContext = context.getApplicationContext();
         }
+        this.a = applicationContext;
+    }
+
+    public final k10 a(o00 o00Var, np4 np4Var) {
+        Boolean bool;
+        boolean booleanValue;
+        boolean z;
+        np4Var.getClass();
+        int i = np4Var.P;
+        o00Var.getClass();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29 && i != -1) {
+            Boolean bool2 = this.b;
+            boolean z2 = false;
+            if (bool2 != null) {
+                booleanValue = bool2.booleanValue();
+            } else {
+                Context context = this.a;
+                if (context != null) {
+                    String parameters = i10.e(context).getParameters("offloadVariableRateSupported");
+                    if (parameters != null && parameters.equals("offloadVariableRateSupported=1")) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    this.b = bool;
+                } else {
+                    bool = Boolean.FALSE;
+                    this.b = bool;
+                }
+                booleanValue = bool.booleanValue();
+            }
+            String str = np4Var.t;
+            str.getClass();
+            int c = hi7.c(str, np4Var.l);
+            if (c != 0 && i2 >= ifc.s(c)) {
+                int i3 = np4Var.O;
+                if (i3 == -1) {
+                    i3 = ifc.t(np4Var.N);
+                }
+                if (i3 == 0) {
+                    return k10.d;
+                }
+                try {
+                    AudioFormat build = new AudioFormat.Builder().setSampleRate(i).setChannelMask(i3).setEncoding(c).build();
+                    if (i2 >= 33) {
+                        int directPlaybackSupport = AudioManager.getDirectPlaybackSupport(build, o00Var.b());
+                        if ((directPlaybackSupport & 1) == 0) {
+                            return k10.d;
+                        }
+                        if ((directPlaybackSupport & 3) == 3) {
+                            z2 = true;
+                        }
+                        ?? obj = new Object();
+                        obj.a = true;
+                        obj.b = z2;
+                        obj.c = booleanValue;
+                        return obj.a();
+                    } else if (i2 >= 31) {
+                        int playbackOffloadSupport = AudioManager.getPlaybackOffloadSupport(build, o00Var.b());
+                        if (playbackOffloadSupport == 0) {
+                            return k10.d;
+                        }
+                        ?? obj2 = new Object();
+                        if (i2 > 32 && playbackOffloadSupport == 2) {
+                            z2 = true;
+                        }
+                        obj2.a = true;
+                        obj2.b = z2;
+                        obj2.c = booleanValue;
+                        return obj2.a();
+                    } else if (!AudioManager.isOffloadedPlaybackSupported(build, o00Var.b())) {
+                        return k10.d;
+                    } else {
+                        ?? obj3 = new Object();
+                        obj3.a = true;
+                        obj3.c = booleanValue;
+                        return obj3.a();
+                    }
+                } catch (IllegalArgumentException unused) {
+                    return k10.d;
+                }
+            }
+            return k10.d;
+        }
+        return k10.d;
     }
 }

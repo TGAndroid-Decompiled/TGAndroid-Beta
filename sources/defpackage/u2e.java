@@ -1,17 +1,24 @@
 package defpackage;
-public final class u2e implements zq7 {
-    public static final u2e a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+public final class u2e extends c4 {
+    public static final Parcelable.Creator<u2e> CREATOR = new rxd((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public u2e(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.o(parcel, 3, this.b, i);
+        m1f.s(parcel, r);
     }
 }

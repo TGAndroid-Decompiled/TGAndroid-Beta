@@ -1,58 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class lo9 extends FrameLayout {
-    public final Paint a;
-    public final hq8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class lo9 implements mpb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final TL_iv.pageTableCell e;
 
-    public lo9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        hq8 hq8Var = new hq8(this, (byte) 1);
-        this.b = hq8Var;
-        this.c = new RectF();
-        this.d = (hl.L(3.0f) * 0.5f) + hl.L(5.0f);
-        a(paint, 0.2f);
-        a(hq8Var, 1.0f);
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public lo9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, getWidth() - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    public final Layout a() {
+        return this.a;
     }
 
-    public Paint getPaint() {
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        return amb.h(this.e);
+    }
+
+    @Override
+    public final int getX() {
         return this.b;
     }
 
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
-        }
-        this.e = max;
-        invalidate();
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

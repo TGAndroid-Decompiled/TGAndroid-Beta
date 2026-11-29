@@ -1,46 +1,22 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class gk1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+import org.telegram.tgnet.tl.TL_stars;
+public final class gk1 {
+    public String b;
+    public String c;
+    public long d;
+    public long e;
+    public String f;
+    public boolean g;
+    public String h;
+    public long j;
+    public boolean a = true;
+    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
 
-    public gk1(char c, char c2) {
-        boolean z;
-        this.a = c2;
-        if (ur5.b(c, c2) <= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = z;
-        this.c = z ? c : c2;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.c;
-        if (i == this.a) {
-            if (this.b) {
-                this.b = false;
-            } else {
-                lq5.n();
-                return null;
-            }
-        } else {
-            this.c = i + 1;
-        }
-        return Character.valueOf((char) i);
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public static gk1 a(String str, String str2) {
+        gk1 gk1Var = new gk1();
+        gk1Var.b = str;
+        gk1Var.c = str2;
+        return gk1Var;
     }
 }

@@ -1,42 +1,52 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class nw extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public boolean c;
-    public final boolean d;
+public final class nw extends bx7 {
+    public final pw c;
 
-    public nw(o oVar, Activity activity, boolean z) {
-        super(activity);
-        int i;
-        this.d = z;
-        setTag(90);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        if (z) {
-            i = 2131746645;
-        } else {
-            i = 2131746646;
-        }
-        qd4.u(12.0f, i, 1, textView, null);
-        textView.setGravity(17);
-        textView.setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-        addView(textView, tre.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        textView2.setTextSize(1, 12.0f);
-        textView2.setGravity(19);
-        textView2.setPadding(hl.L(18.0f), 0, hl.L(18.0f), 0);
-        addView(textView2, tre.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+    public nw(pw pwVar) {
+        this.c = pwVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(44.0f), 1073741824));
+    public final int b() {
+        TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
+        if (pageblockslideshow == null) {
+            return 0;
+        }
+        return pageblockslideshow.items.size();
+    }
+
+    @Override
+    public final int c(Object obj) {
+        if (this.c.e.items.contains(((mw) obj).a)) {
+            return -1;
+        }
+        return -2;
+    }
+
+    @Override
+    public final Object e(hlc hlcVar, int i) {
+        xw xwVar;
+        pw pwVar = this.c;
+        ey eyVar = pwVar.y;
+        o oVar = pwVar.E;
+        TL_iv.PageBlock pageBlock = pwVar.e.items.get(i);
+        if (pageBlock instanceof TL_iv.pageBlockPhoto) {
+            cw cwVar = new cw(pwVar.getContext(), oVar, eyVar, 1);
+            cwVar.a((TL_iv.pageBlockPhoto) pageBlock, eyVar.F.cached_page, false, true);
+            xwVar = cwVar;
+        } else {
+            xw xwVar2 = new xw(pwVar.getContext(), oVar, eyVar, 1);
+            TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
+            xwVar2.b(pageblockvideo, (yw) oVar.E.f(pageblockvideo.video_id), false, true);
+            xwVar = xwVar2;
+        }
+        hlcVar.addView(xwVar);
+        ?? obj = new Object();
+        obj.b = xwVar;
+        obj.a = pageBlock;
+        return obj;
     }
 }

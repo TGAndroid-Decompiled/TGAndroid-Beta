@@ -17,33 +17,33 @@ public final class h extends AnimatorListenerAdapter {
         if (animator.equals(chatActivityEnterView.i3)) {
             chatActivityEnterView.i3 = null;
         }
-        chatActivityEnterView.Y0();
+        chatActivityEnterView.Z0();
         float f = 1.0f;
         chatActivityEnterView.Z1.setAlpha(1.0f);
         chatActivityEnterView.Z1.setTranslationX(0.0f);
         l lVar = chatActivityEnterView.D2;
-        if (lVar != null && xea.N < 3) {
-            ChatActivityEnterView chatActivityEnterView2 = lVar.U0;
+        if (lVar != null && rha.N < 3) {
+            ChatActivityEnterView chatActivityEnterView2 = lVar.W0;
             chatActivityEnterView2.S4 = true;
             chatActivityEnterView2.T4 = System.currentTimeMillis();
         }
-        tx1 tx1Var = chatActivityEnterView.F0;
-        if (tx1Var != null) {
-            if (!chatActivityEnterView.j0()) {
+        ty1 ty1Var = chatActivityEnterView.F0;
+        if (ty1Var != null) {
+            if (!chatActivityEnterView.k0()) {
                 f = 0.0f;
             }
-            tx1Var.setAlpha(f);
+            ty1Var.setAlpha(f);
         }
         if (this.a) {
-            x59 x59Var = chatActivityEnterView.i1;
-            if (x59Var != null) {
-                x59Var.setVisibility(8);
+            m89 m89Var = chatActivityEnterView.i1;
+            if (m89Var != null) {
+                m89Var.setVisibility(8);
             }
-            rw1 rw1Var = chatActivityEnterView.f1;
-            if (rw1Var != null) {
-                rw1Var.setVisibility(8);
+            sx1 sx1Var = chatActivityEnterView.f1;
+            if (sx1Var != null) {
+                sx1Var.setVisibility(8);
             }
-            chatActivityEnterView.Y0();
+            chatActivityEnterView.Z0();
         }
     }
 }

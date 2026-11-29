@@ -1,17 +1,32 @@
 package defpackage;
-public final class e2e implements zq7 {
-    public static final e2e a = new Object();
+public final class e2e extends z2e {
+    public final int d;
 
-    static {
-        xnb.y(xnb.o(bdd.class, new ubd(1)));
+    public e2e(int i, byte[] bArr) {
+        super(bArr);
+        z2e.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final byte h(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
     }
 }

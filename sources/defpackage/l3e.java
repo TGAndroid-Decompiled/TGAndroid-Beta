@@ -1,41 +1,24 @@
 package defpackage;
-
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class l3e extends Binder implements IInterface {
-    public final byte a;
-    public final TaskCompletionSource b;
-
-    public l3e(TaskCompletionSource taskCompletionSource, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
-                return;
-            default:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
-                return;
-        }
-    }
+public final class l3e implements et7 {
+    public static final l3e a = new Object();
+    public static final vb4 b = new vb4("durationMs", b10.n(yqb.n(ifd.class, new fed(1))));
+    public static final vb4 c = new vb4("imageSource", b10.n(yqb.n(ifd.class, new fed(2))));
+    public static final vb4 d = new vb4("imageFormat", b10.n(yqb.n(ifd.class, new fed(3))));
+    public static final vb4 e = new vb4("imageByteSize", b10.n(yqb.n(ifd.class, new fed(4))));
+    public static final vb4 f = new vb4("imageWidth", b10.n(yqb.n(ifd.class, new fed(5))));
+    public static final vb4 g = new vb4("imageHeight", b10.n(yqb.n(ifd.class, new fed(6))));
+    public static final vb4 h = new vb4("rotationDegrees", b10.n(yqb.n(ifd.class, new fed(7))));
 
     @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l3e.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
-    }
-
-    public l3e(qa4 qa4Var, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 1;
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
+    public final void a(Object obj, Object obj2) {
+        xse xseVar = (xse) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, xseVar.a);
+        ft7Var.a(c, xseVar.b);
+        ft7Var.a(d, xseVar.c);
+        ft7Var.a(e, xseVar.d);
+        ft7Var.a(f, xseVar.e);
+        ft7Var.a(g, xseVar.f);
+        ft7Var.a(h, xseVar.g);
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class ajf extends v3d implements wi5 {
+
+import android.os.IInterface;
+public interface ajf extends IInterface {
 }

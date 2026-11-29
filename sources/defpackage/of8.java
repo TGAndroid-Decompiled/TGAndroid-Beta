@@ -1,58 +1,118 @@
 package defpackage;
 
-import java.util.Locale;
-public final class of8 {
-    public static final of8 d = new of8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public interface of8 {
+    void A(int i);
 
-    static {
-        String str = gcc.a;
-        e = "0";
-        f = "1";
-    }
+    CharSequence B(int i);
 
-    public of8(float f2, float f3) {
-        boolean z;
-        if (f2 > 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.f(z);
-        yve.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
-    }
+    void C();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && of8.class == obj.getClass()) {
-            of8 of8Var = (of8) obj;
-            if (this.a == of8Var.a && this.b == of8Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
+    int D(int i, qhc qhcVar);
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
-    }
+    void E(boolean z);
 
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = gcc.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
-    }
+    void F();
 
-    public of8(float f2) {
-        this(f2, 1.0f);
-    }
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2);
+
+    pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    s67 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(zv1 zv1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(qhc qhcVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    hp5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

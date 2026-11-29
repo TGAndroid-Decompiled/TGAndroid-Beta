@@ -6,11 +6,11 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 import java.util.SortedSet;
 public final class h3 extends k3 implements NavigableSet {
-    public final gj7 e;
+    public final kl7 e;
 
-    public h3(gj7 gj7Var, NavigableMap navigableMap) {
-        super(gj7Var, navigableMap);
-        this.e = gj7Var;
+    public h3(kl7 kl7Var, NavigableMap navigableMap) {
+        super(kl7Var, navigableMap);
+        this.e = kl7Var;
     }
 
     @Override

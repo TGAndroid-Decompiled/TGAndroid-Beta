@@ -1,6 +1,44 @@
 package defpackage;
-public abstract class zhe {
-    public static defpackage.wn4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zhe.a(android.content.Context):wn4");
+public final class zhe extends qie {
+    public final int d;
+    public final int e;
+
+    public zhe(byte[] bArr, int i, int i2) {
+        super(bArr);
+        qie.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
+    }
+
+    @Override
+    public final byte h(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(b10.h(i, i2, "Index > length: ", ", "));
+        }
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.e;
+    }
+
+    @Override
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

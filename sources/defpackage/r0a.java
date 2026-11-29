@@ -1,7 +1,12 @@
 package defpackage;
 
-import android.widget.FrameLayout;
+import android.text.style.ClickableSpan;
 import android.widget.TextView;
-public final class r0a extends FrameLayout {
-    public TextView a;
+public final class r0a implements mfc {
+    @Override
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ClickableSpan clickableSpan = (ClickableSpan) obj;
+        TextView textView = (TextView) obj2;
+        Runnable runnable = (Runnable) obj3;
+    }
 }

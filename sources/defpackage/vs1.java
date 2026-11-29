@@ -1,45 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class vs1 extends yc8 {
-    public final ArrayList a;
-    public final boolean[] b;
-    public final zu1 c;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class vs1 implements Runnable {
+    public final byte a;
+    public final zv1 b;
 
-    public vs1(zu1 zu1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = zu1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public vs1(zv1 zv1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
     }
 
     @Override
-    public final void L(int i, oec oecVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
+    public final void run() {
+        v02 v02Var;
+        FrameLayout frameLayout;
+        byte b = this.a;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = zv1Var.ta;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    zv1Var.ta.start();
+                    return;
+                }
+                return;
+            default:
+                if (zv1Var.d3 == this && (v02Var = zv1Var.b1) != null && (frameLayout = zv1Var.c3) != null) {
+                    v02Var.j(frameLayout, false, true);
+                    return;
+                }
+                return;
         }
-        this.c.Cb(i2, arrayList, z, z2);
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final mn5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int D(int i, oec oecVar) {
-        return i;
     }
 }

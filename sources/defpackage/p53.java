@@ -1,106 +1,31 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
-import com.google.android.gms.common.api.Status;
-public final class p53 extends Binder implements IInterface {
-    public final byte a = 1;
-    public final Object b;
-
-    public p53(z3f z3fVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+import android.hardware.biometrics.BiometricPrompt;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public abstract class p53 {
+    public static BiometricPrompt.CryptoObject a(Signature signature) {
+        return new BiometricPrompt.CryptoObject(signature);
     }
 
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
+    public static BiometricPrompt.CryptoObject b(Cipher cipher) {
+        return new BiometricPrompt.CryptoObject(cipher);
     }
 
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        switch (this.a) {
-            case 0:
-                Handler handler = (Handler) this.b;
-                Bundle bundle = null;
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 5) {
-                                if (i != 1598968902) {
-                                    return super.onTransact(i, parcel, parcel2, i2);
-                                }
-                                parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            String readString = parcel.readString();
-                            if (parcel.readInt() != 0) {
-                                bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                            }
-                            handler.post(new tv(this, readString, bundle, (byte) 5));
-                            parcel2.writeNoException();
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        if (parcel.readInt() != 0) {
-                            bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                        }
-                        handler.post(new tv(this, bundle, (byte) 4));
-                        parcel2.writeNoException();
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    String readString2 = parcel.readString();
-                    if (parcel.readInt() != 0) {
-                        bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                    }
-                    handler.post(new tv(this, readString2, bundle, (byte) 3));
-                    parcel2.writeNoException();
-                    return true;
-                }
-                parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                int readInt = parcel.readInt();
-                if (parcel.readInt() != 0) {
-                    bundle = (Bundle) Bundle.CREATOR.createFromParcel(parcel);
-                }
-                handler.post(new tv(this, readInt, bundle));
-                parcel2.writeNoException();
-                return true;
-            default:
-                if (i > 16777215) {
-                    if (super.onTransact(i, parcel, parcel2, i2)) {
-                        return true;
-                    }
-                } else {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                }
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 4) {
-                            return false;
-                        }
-                        n9f n9fVar = (n9f) gld.a(parcel, n9f.CREATOR);
-                        return true;
-                    }
-                    Status status = (Status) gld.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) gld.a(parcel, ParcelFileDescriptor.CREATOR);
-                    return true;
-                }
-                ((ydf) this.b).a((Status) gld.a(parcel, Status.CREATOR));
-                return true;
-        }
+    public static BiometricPrompt.CryptoObject c(Mac mac) {
+        return new BiometricPrompt.CryptoObject(mac);
     }
 
-    public p53(ydf ydfVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = ydfVar;
+    public static Cipher d(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getCipher();
+    }
+
+    public static Mac e(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getMac();
+    }
+
+    public static Signature f(BiometricPrompt.CryptoObject cryptoObject) {
+        return cryptoObject.getSignature();
     }
 }

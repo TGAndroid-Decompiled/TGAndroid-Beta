@@ -1,14 +1,18 @@
 package defpackage;
-public final class cz4 {
-    public static final cz4 b = new cz4(-1);
-    public final int a;
 
-    public cz4(int i) {
-        if (i != -1 && i <= 0) {
-            lq5.j("height must be positive or -1");
-            throw null;
-        } else {
-            this.a = i;
-        }
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
+public final class cz4 extends s7a {
+    public final rz4 u2;
+
+    public cz4(rz4 rz4Var, Context context, int i, TL_stars.StarGift starGift, long j, xy4 xy4Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, xy4Var, z, z2);
+        this.u2 = rz4Var;
+    }
+
+    @Override
+    public final d41 a1() {
+        rz4 rz4Var = this.u2;
+        return new d41(rz4Var.c, rz4Var.J0);
     }
 }

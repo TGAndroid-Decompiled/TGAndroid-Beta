@@ -1,61 +1,83 @@
 package defpackage;
 
-import android.os.Parcel;
-public final class ekd {
-    public byte a;
-    public Object b;
+import java.util.ListIterator;
+public final class ekd extends xcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final pkd d;
 
-    public ekd(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    public ekd(pkd pkdVar, int i) {
+        super((byte) 8);
+        int size = pkdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = pkdVar;
+            return;
+        }
+        et3.g(mcf.c(i, size, "index"));
+        throw null;
     }
 
-    public final String a(ybf ybfVar) {
-        String str;
-        cnd cndVar = (cnd) this.b;
-        byte b = this.a;
-        try {
-            if (cndVar.E != null) {
-                sed sedVar = cndVar.E;
-                String packageName = cndVar.C.getPackageName();
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b != 4) {
-                            if (b != 5) {
-                                if (b != 6) {
-                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
-                                } else {
-                                    str = "START_CONNECTION";
-                                }
-                            } else {
-                                str = "IS_FEATURE_SUPPORTED";
-                            }
-                        } else {
-                            str = "CONSUME_ASYNC";
-                        }
-                    } else {
-                        str = "ACKNOWLEDGE_PURCHASE";
-                    }
-                } else {
-                    str = "LAUNCH_BILLING_FLOW";
-                }
-                mmd mmdVar = new mmd(ybfVar);
-                wdd wddVar = (wdd) sedVar;
-                Parcel X = wddVar.X();
-                X.writeString(packageName);
-                X.writeString(str);
-                int i = udd.a;
-                X.writeStrongBinder(mmdVar);
-                wddVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            }
-            throw null;
-        } catch (Exception e) {
-            cndVar.E(95, 28, hod.p);
-            old.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            ybfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        no5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        no5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

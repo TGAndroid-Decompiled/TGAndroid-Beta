@@ -1,67 +1,52 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class gv6 {
-    public final Bundle a;
-    public dw6 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class gv6 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final hg6 e = new hg6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<gv6> CREATOR = new iod((byte) 1);
 
-    public gv6(dw6 dw6Var, boolean z) {
-        if (dw6Var != null) {
-            Bundle bundle = new Bundle();
-            this.a = bundle;
-            this.b = dw6Var;
-            bundle.putBundle("selector", dw6Var.a);
-            bundle.putBoolean("activeScan", z);
-            return;
-        }
-        lq5.j("selector must not be null");
-        throw null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            dw6 b = dw6.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = dw6.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
+    public gv6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof gv6) {
-            gv6 gv6Var = (gv6) obj;
-            a();
-            dw6 dw6Var = this.b;
-            gv6Var.a();
-            if (dw6Var.equals(gv6Var.b) && b() == gv6Var.b()) {
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof gv6)) {
+            return false;
+        }
+        gv6 gv6Var = (gv6) obj;
+        if (this.a == gv6Var.a && this.b == gv6Var.b && this.c == gv6Var.c && this.d == gv6Var.d) {
+            return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ b();
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        dw6 dw6Var = this.b;
-        dw6Var.a();
-        sb.append(!dw6Var.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        m1f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

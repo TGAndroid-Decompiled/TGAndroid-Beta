@@ -1,17 +1,11 @@
 package defpackage;
-public final class wwd implements zq7 {
-    public static final wwd a = new Object();
-
-    static {
-        xnb.y(xnb.n(zbd.class, new wad(1)));
+public abstract class wwd implements hy0 {
+    @Override
+    public boolean x() {
+        return true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void w() {
     }
 }

@@ -1,75 +1,56 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-public final class da6 implements qr9, TextureView.SurfaceTextureListener {
-    public final ne8 a;
-    public volatile Surface b;
-    public boolean c;
+import java.util.AbstractList;
+import java.util.ListIterator;
+public final class da6 extends y5c implements ListIterator {
+    public final byte b;
+    public final AbstractList c;
 
-    public da6(ne8 ne8Var) {
-        this.a = ne8Var;
-        ne8Var.setSurfaceTextureListener(this);
-        SurfaceTexture surfaceTexture = ne8Var.getSurfaceTexture();
-        if (surfaceTexture != null) {
-            this.b = new Surface(surfaceTexture);
+    public da6(AbstractList abstractList, ListIterator listIterator, byte b) {
+        super(listIterator);
+        this.b = b;
+        this.c = abstractList;
+    }
+
+    @Override
+    public final Object a(Object obj) {
+        byte b = this.b;
+        AbstractList abstractList = this.c;
+        switch (b) {
+            case 0:
+                return ((ea6) abstractList).b.apply(obj);
+            default:
+                return ((fa6) abstractList).b.apply(obj);
         }
     }
 
     @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public final void c(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            if (surfaceTexture != null) {
-                kq9.I(this, new z96(surfaceTexture, (byte) 1));
-                return;
-            }
-            return;
-        }
-        this.c = true;
-        Surface surface = this.b;
-        this.b = null;
-        kq9.I(this, new ca6(surface, surfaceTexture, (byte) 1));
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final Surface getSurface() {
-        return this.b;
+    public final boolean hasPrevious() {
+        return ((ListIterator) this.a).hasPrevious();
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.c) {
-            return;
-        }
-        this.b = new Surface(surfaceTexture);
-        kq9.I(this, null);
+    public final int nextIndex() {
+        return ((ListIterator) this.a).nextIndex();
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            return false;
-        }
-        Surface surface = this.b;
-        this.b = null;
-        kq9.I(this, new ca6(surface, surfaceTexture, (byte) 0));
-        return false;
+    public final Object previous() {
+        return a(((ListIterator) this.a).previous());
     }
 
     @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final int previousIndex() {
+        return ((ListIterator) this.a).previousIndex();
     }
 
     @Override
-    public final void a(int i, int i2) {
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

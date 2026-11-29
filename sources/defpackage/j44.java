@@ -1,90 +1,76 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
 import java.io.Serializable;
-public final class j44 extends z2 implements i44, Serializable {
-    public final Enum[] a;
+public final class j44 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public j44(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
+    public j44(bka bkaVar, int i, eja ejaVar) {
+        this.a = (byte) 3;
+        this.c = bkaVar;
+        this.b = i;
+        this.d = ejaVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        Enum r2;
-        if (obj instanceof Enum) {
-            Enum r3 = (Enum) obj;
-            int ordinal = r3.ordinal();
-            Enum[] enumArr = this.a;
-            enumArr.getClass();
-            if (ordinal >= 0 && ordinal < enumArr.length) {
-                r2 = enumArr[ordinal];
-            } else {
-                r2 = null;
-            }
-            if (r2 == r3) {
-                return true;
-            }
-            return false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float f;
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                l44 l44Var = (l44) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i2 = 0; i2 < 3; i2++) {
+                    float[] fArr2 = l44Var.f;
+                    float f2 = fArr[i2];
+                    if (i2 == i) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    fArr2[i2] = hm.R1(f2, f, floatValue);
+                }
+                l44Var.a();
+                return;
+            case 1:
+                t06 t06Var = (t06) obj2;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                t06Var.A1.a = co2.f(floatValue2, ((Integer) obj).intValue(), i);
+                p06 p06Var = t06Var.S0;
+                if (p06Var != null) {
+                    p06Var.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                mz7 mz7Var = (mz7) obj2;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mz7Var.q1.a = co2.f(floatValue3, ((Integer) obj).intValue(), i);
+                iz7 iz7Var = mz7Var.J0;
+                if (iz7Var != null) {
+                    iz7Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                ((bka) obj2).e.S1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((eja) obj).invalidate();
+                return;
         }
-        return false;
     }
 
-    @Override
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
-        }
-        su3.g(c00.h(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override
-    public final int h() {
-        return this.a.length;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        Enum r3;
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (ordinal >= 0 && ordinal < enumArr.length) {
-            r3 = enumArr[ordinal];
-        } else {
-            r3 = null;
-        }
-        if (r3 != r4) {
-            return -1;
-        }
-        return ordinal;
+    public j44(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 }

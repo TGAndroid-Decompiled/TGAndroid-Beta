@@ -1,65 +1,65 @@
 package defpackage;
 
 import java.util.List;
-public final class lb implements e84 {
+public final class lb implements h94 {
     public final int a;
-    public final ey7 d;
-    public final zd1 e;
-    public g84 f;
+    public final n08 d;
+    public final ze1 e;
+    public j94 f;
     public long g;
     public boolean j;
     public boolean k;
     public boolean l;
     public final mb b = new mb(0, null, "audio/mp4a-latm", true);
-    public final ey7 c = new ey7(2048);
+    public final n08 c = new n08(2048);
     public int i = -1;
     public long h = -1;
 
     public lb(int i) {
         this.a = i;
-        ey7 ey7Var = new ey7(10);
-        this.d = ey7Var;
-        byte[] bArr = ey7Var.a;
-        this.e = new zd1(bArr.length, bArr);
+        n08 n08Var = new n08(10);
+        this.d = n08Var;
+        byte[] bArr = n08Var.a;
+        this.e = new ze1(bArr.length, bArr);
     }
 
     @Override
-    public final int b(defpackage.f84 r20, defpackage.v11 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb.b(f84, v11):int");
+    public final int b(defpackage.i94 r20, defpackage.v21 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb.b(i94, v21):int");
     }
 
     @Override
-    public final boolean c(f84 f84Var) {
-        cb3 cb3Var = (cb3) f84Var;
-        int g = g(cb3Var);
+    public final boolean c(i94 i94Var) {
+        kc3 kc3Var = (kc3) i94Var;
+        int g = g(kc3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            ey7 ey7Var = this.d;
-            cb3Var.d(ey7Var.a, 0, 2, false);
-            ey7Var.N(0);
-            if ((ey7Var.H() & 65526) == 65520) {
+            n08 n08Var = this.d;
+            kc3Var.d(n08Var.a, 0, 2, false);
+            n08Var.N(0);
+            if ((n08Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                cb3Var.d(ey7Var.a, 0, 4, false);
-                zd1 zd1Var = this.e;
-                zd1Var.l(14);
-                int f = zd1Var.f(13);
+                kc3Var.d(n08Var.a, 0, 4, false);
+                ze1 ze1Var = this.e;
+                ze1Var.l(14);
+                int f = ze1Var.f(13);
                 if (f <= 6) {
                     i++;
-                    cb3Var.f = 0;
-                    cb3Var.a(i, false);
+                    kc3Var.f = 0;
+                    kc3Var.a(i, false);
                 } else {
-                    cb3Var.a(f - 6, false);
+                    kc3Var.a(f - 6, false);
                     i3 += f;
                 }
             } else {
                 i++;
-                cb3Var.f = 0;
-                cb3Var.a(i, false);
+                kc3Var.f = 0;
+                kc3Var.a(i, false);
             }
             i2 = 0;
             i3 = 0;
@@ -76,33 +76,33 @@ public final class lb implements e84 {
 
     @Override
     public final List e() {
-        no5 no5Var = po5.b;
-        return j99.e;
+        iq5 iq5Var = kq5.b;
+        return bc9.e;
     }
 
     @Override
-    public final void f(g84 g84Var) {
-        this.f = g84Var;
-        this.b.h(g84Var, new l6c(0, 1));
-        g84Var.D();
+    public final void f(j94 j94Var) {
+        this.f = j94Var;
+        this.b.h(j94Var, new m9c(0, 1));
+        j94Var.B();
     }
 
-    public final int g(cb3 cb3Var) {
+    public final int g(kc3 kc3Var) {
         int i = 0;
         while (true) {
-            ey7 ey7Var = this.d;
-            cb3Var.d(ey7Var.a, 0, 10, false);
-            ey7Var.N(0);
-            if (ey7Var.D() != 4801587) {
+            n08 n08Var = this.d;
+            kc3Var.d(n08Var.a, 0, 10, false);
+            n08Var.N(0);
+            if (n08Var.D() != 4801587) {
                 break;
             }
-            ey7Var.O(3);
-            int z = ey7Var.z();
+            n08Var.O(3);
+            int z = n08Var.z();
             i += z + 10;
-            cb3Var.a(z, false);
+            kc3Var.a(z, false);
         }
-        cb3Var.f = 0;
-        cb3Var.a(i, false);
+        kc3Var.f = 0;
+        kc3Var.a(i, false);
         if (this.h == -1) {
             this.h = i;
         }
@@ -110,7 +110,7 @@ public final class lb implements e84 {
     }
 
     @Override
-    public final e84 a() {
+    public final h94 a() {
         return this;
     }
 

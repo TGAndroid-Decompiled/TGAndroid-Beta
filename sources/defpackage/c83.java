@@ -1,21 +1,19 @@
 package defpackage;
-public final class c83 extends ax2 {
-    public Object a;
-    public o83 b;
-    public vp2 c;
-    public Object d;
-    public final o83 e;
-    public int f;
+public final class c83 extends h2 {
+    public static final tk3 e;
 
-    public c83(o83 o83Var, ax2 ax2Var) {
-        super(ax2Var);
-        this.e = o83Var;
+    static {
+        x94 x94Var = new x94(c83.class, "DataEntryUrlBox.java");
+        e = x94Var.e(x94Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.d(null, this);
+    public final long getContentSize() {
+        return 4L;
+    }
+
+    public final String toString() {
+        bq1.r(x94.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

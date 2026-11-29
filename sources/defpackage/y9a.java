@@ -1,27 +1,19 @@
 package defpackage;
-public final class y9a {
-    public static final double f = Math.random();
-    public static final int g = 0;
-    public final ji4 a;
-    public final ri4 b;
-    public final bba c;
-    public final x44 d;
-    public final mx2 e;
 
-    public y9a(ji4 ji4Var, ri4 ri4Var, bba bbaVar, x44 x44Var, mx2 mx2Var) {
-        ji4Var.getClass();
-        ri4Var.getClass();
-        bbaVar.getClass();
-        x44Var.getClass();
-        mx2Var.getClass();
-        this.a = ji4Var;
-        this.b = ri4Var;
-        this.c = bbaVar;
-        this.d = x44Var;
-        this.e = mx2Var;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class y9a implements RequestDelegate {
+    public final String a;
+    public final aaa b;
+
+    public y9a(aaa aaaVar, String str) {
+        this.b = aaaVar;
+        this.a = str;
     }
 
-    public final java.lang.Object a(defpackage.ax2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y9a.a(ax2):java.lang.Object");
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        hm.c3(new op9(this, this.a, (byte) 27));
     }
 }

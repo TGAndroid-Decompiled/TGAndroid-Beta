@@ -1,64 +1,98 @@
 package defpackage;
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vd7 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final Object e;
-    public final TLObject f;
+public final class vd7 implements RequestDelegate {
+    public final byte a;
+    public final a81 b;
 
-    public vd7(kf7 kf7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.e = kf7Var;
-        this.b = j;
-        this.d = z;
-        this.f = inputPeer;
-        this.c = j2;
+    public vd7(a81 a81Var, byte b) {
+        this.a = b;
+        this.b = a81Var;
     }
 
     @Override
-    public final void run() {
-        TLRPC.PeerSettings peerSettings;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        TLRPC.TL_help_appConfig tL_help_appConfig;
+        int i2;
+        TLRPC.TL_messages_availableEffects tL_messages_availableEffects;
+        TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups;
         byte b = this.a;
-        TLObject tLObject = this.f;
-        Object obj = this.e;
+        boolean z = true;
+        String str = "";
+        a81 a81Var = this.b;
         switch (b) {
             case 0:
-                ((kf7) obj).getMessagesController().K3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
-                return;
-            default:
-                jxa jxaVar = (jxa) obj;
-                int i = jxaVar.a;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    long j = this.b;
-                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                    long j2 = this.c;
-                    if (i2 != 0) {
-                        jxaVar.a0(-j, j2, this.d);
-                        return;
+                if (tLObject instanceof TLRPC.TL_help_appConfigNotModified) {
+                    Boolean bool = Boolean.TRUE;
+                    a81Var.a(bool, null, 0L, bool);
+                    return;
+                } else if (tLObject instanceof TLRPC.TL_help_appConfig) {
+                    a81Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(tL_help_appConfig.hash), Boolean.TRUE);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        str = tL_error.code + " " + tL_error.text;
                     }
-                    TLRPC.UserFull Y1 = uc7.s1(i).Y1(j2);
-                    if (Y1 != null && (peerSettings = Y1.settings) != null) {
-                        peerSettings.flags &= -16385;
-                        peerSettings.charge_paid_message_stars = 0L;
+                    fd4.d("getting appconfig error ".concat(str));
+                    Boolean bool2 = Boolean.FALSE;
+                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
+                        z = false;
                     }
-                    uc7.s1(i).X3.edit().putLong(qu6.n(j2, "dialog_bar_paying_"), 0L).apply();
-                    uc7.s1(i).i3(uc7.s1(i).X1(Long.valueOf(j2)), uc7.s1(i).M0(Long.valueOf(-j2)), true);
-                    lv2.r(i).D(true);
-                    jn7.f(i).k(242, Long.valueOf(j2));
+                    a81Var.a(bool2, null, 0L, Boolean.valueOf(z));
                     return;
                 }
+            case 1:
+                if (tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified) {
+                    Boolean bool3 = Boolean.TRUE;
+                    a81Var.a(bool3, null, 0L, bool3);
+                    return;
+                } else if (tLObject instanceof TLRPC.TL_messages_availableEffects) {
+                    a81Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(tL_messages_availableEffects.hash), Boolean.TRUE);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        str = tL_error.code + " " + tL_error.text;
+                    }
+                    fd4.d("getting available effects error ".concat(str));
+                    Boolean bool4 = Boolean.FALSE;
+                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
+                        z = false;
+                    }
+                    a81Var.a(bool4, null, 0L, Boolean.valueOf(z));
+                    return;
+                }
+            case 2:
+                if (tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified) {
+                    Boolean bool5 = Boolean.TRUE;
+                    a81Var.a(bool5, null, 0L, bool5);
+                    return;
+                }
+                boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
+                Boolean bool6 = Boolean.FALSE;
+                if (z2) {
+                    a81Var.a(bool6, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(tL_messages_emojiGroups.hash), Boolean.TRUE);
+                    return;
+                }
+                a81Var.a(bool6, null, 0L, Boolean.TRUE);
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_emojiListNotModified) {
+                    Boolean bool7 = Boolean.TRUE;
+                    a81Var.a(bool7, null, 0L, bool7);
+                    return;
+                }
+                boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
+                Boolean bool8 = Boolean.FALSE;
+                if (z3) {
+                    TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
+                    a81Var.a(bool8, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
+                    return;
+                }
+                a81Var.a(bool8, null, 0L, Boolean.TRUE);
                 return;
         }
-    }
-
-    public vd7(jxa jxaVar, TLObject tLObject, long j, long j2, boolean z) {
-        this.e = jxaVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
     }
 }

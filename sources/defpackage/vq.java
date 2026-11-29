@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.view.View;
+import android.view.ViewTreeObserver;
 public abstract class vq {
-    public static boolean a(View view) {
-        return view.isInLayout();
+    public static void a(ViewTreeObserver viewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener) {
+        viewTreeObserver.removeOnGlobalLayoutListener(onGlobalLayoutListener);
     }
 }

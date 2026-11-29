@@ -1,55 +1,68 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class y66 implements Comparable {
-    public final Object a;
-    public int b;
-    public final adc c;
-    public final adc d;
-    public final bdc e;
-    public final adc f;
-    public boolean h = false;
+import java.util.Iterator;
+public final class y66 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    public y66(int i, Object obj, boolean z) {
-        float f;
-        this.a = obj;
-        this.b = i;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = new adc(f);
-        this.c = new adc(i);
-        this.e = new bdc();
-        this.f = new adc(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof bdc) {
-            ((bdc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        bdc bdcVar = this.e;
-        RectF rectF = bdcVar.e;
-        rectF.set(bdcVar.a.a, bdcVar.b.a, bdcVar.c.a, bdcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return ete.a(this.d.a, 0.0f, 1.0f);
+    public y66(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((y66) obj).b);
+    public final boolean hasNext() {
+        int i;
+        byte b = this.b;
+        if (b != 0) {
+            if (b != 1) {
+                return false;
+            }
+            return true;
+        }
+        int i2 = 2;
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i2 = (charAt == '\r' && (i = i3 + 1) < charSequence.length() && charSequence.charAt(i) == '\n') ? 1 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i2;
+                this.d = length;
+                return true;
+            }
+        }
+        i2 = -1;
+        this.b = (byte) 1;
+        this.e = i2;
+        this.d = length;
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.b = (byte) 0;
+            int i = this.d;
+            int i2 = this.c;
+            this.c = this.e + i;
+            return this.a.subSequence(i2, i).toString();
+        }
+        no5.n();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

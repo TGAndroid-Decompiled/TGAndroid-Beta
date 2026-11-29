@@ -1,24 +1,25 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class u3a extends e39 {
-    public final v3a M;
+public final class u3a extends p5b {
+    public final x2a H3;
 
-    public u3a(int i, x53 x53Var, v3a v3aVar, Context context) {
-        super(1, i, x53Var, context, false, true);
-        this.M = v3aVar;
+    public u3a(x2a x2aVar, Context context, int i, wqb wqbVar) {
+        super(i, wqbVar, context);
+        this.H3 = x2aVar;
     }
 
     @Override
-    public final void b(long j) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
+    public final boolean D1() {
+        if (!ga6.e(16388) && this.H3.G.a0 != 4) {
+            return false;
         }
-        lcb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-        createOverlayStoryViewer.getClass();
-        createOverlayStoryViewer.H(getContext(), j, l6b.a(this.M.d.r));
+        return true;
+    }
+
+    @Override
+    public final void J1(int i) {
+        super.J1(i);
+        this.H3.d(false);
     }
 }

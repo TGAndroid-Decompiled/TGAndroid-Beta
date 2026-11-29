@@ -1,238 +1,327 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.DataInput;
-import java.io.DataInputStream;
-import java.io.EOFException;
-import java.io.InputStream;
-import java.nio.ByteOrder;
-public class t54 extends InputStream implements DataInput {
-    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
-    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
-    public final DataInputStream a;
-    public ByteOrder b;
-    public int c;
-    public byte[] d;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_iv;
+public final class t54 extends rg0 {
+    public static volatile t54[] a = new t54[4];
 
-    public t54(int i, InputStream inputStream) {
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-        this.b = byteOrder;
-        DataInputStream dataInputStream = new DataInputStream(inputStream);
-        this.a = dataInputStream;
-        dataInputStream.mark(0);
-        this.c = 0;
-        this.b = byteOrder;
+    public static TLRPC.TL_message b(TL_ephemeral.EphemeralMessage ephemeralMessage) {
+        int i;
+        int i2;
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.out = ephemeralMessage.out;
+        tL_message.id = (ephemeralMessage.id & (-1879048193)) | 1610612736;
+        TLRPC.Peer peer = ephemeralMessage.from_id;
+        if (peer != null) {
+            tL_message.from_id = peer;
+            tL_message.flags |= 256;
+        }
+        tL_message.peer_id = ephemeralMessage.peer_id;
+        int i3 = ephemeralMessage.anchor_msg_id;
+        tL_message.ephemeralAnchorMsgId = i3;
+        if (!ephemeralMessage.welcome && i3 == 0) {
+            tL_message.ephemeralReceiverBotId = ephemeralMessage.receiver_id;
+        } else {
+            tL_message.ephemeralReceiverBotId = -1L;
+        }
+        tL_message.date = ephemeralMessage.date;
+        tL_message.message = ephemeralMessage.message;
+        if (ephemeralMessage.noforwards) {
+            tL_message.noforwards = true;
+            tL_message.flags |= 67108864;
+        }
+        if (ephemeralMessage.invert_media) {
+            tL_message.invert_media = true;
+            tL_message.flags |= 134217728;
+        }
+        TL_iv.RichMessage richMessage = ephemeralMessage.rich_message;
+        if (richMessage != null) {
+            tL_message.rich_message = richMessage;
+            tL_message.flags2 |= 8192;
+        }
+        ArrayList<TLRPC.MessageEntity> arrayList = ephemeralMessage.entities;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            tL_message.entities = ephemeralMessage.entities;
+            tL_message.flags |= 128;
+        }
+        TLRPC.MessageMedia messageMedia = ephemeralMessage.media;
+        if (messageMedia != null && ephemeralMessage.rich_message == null) {
+            tL_message.media = messageMedia;
+            tL_message.flags |= 512;
+        }
+        TLRPC.ReplyMarkup replyMarkup = ephemeralMessage.reply_markup;
+        if (replyMarkup != null) {
+            tL_message.reply_markup = replyMarkup;
+            tL_message.flags |= 64;
+        }
+        long j = ephemeralMessage.via_bot_id;
+        if (j != 0) {
+            tL_message.via_bot_id = j;
+            tL_message.flags |= 2048;
+        }
+        TLRPC.MessageReplyHeader messageReplyHeader = ephemeralMessage.reply_to;
+        if (messageReplyHeader != null) {
+            TLRPC.MessageReplyHeader messageReplyHeader2 = (TLRPC.MessageReplyHeader) TLObject.deepCopy(messageReplyHeader, new et3((byte) 10));
+            tL_message.reply_to = messageReplyHeader2;
+            if (ephemeralMessage.reply_to.reply_to_ephemeral && (i2 = messageReplyHeader2.reply_to_msg_id) != 0) {
+                messageReplyHeader2.reply_to_msg_id = (i2 & (-1879048193)) | 1610612752;
+            }
+            if (messageReplyHeader2.reply_to_top_id == 0 && (i = ephemeralMessage.top_msg_id) != 0) {
+                messageReplyHeader2.reply_to_top_id = i;
+                messageReplyHeader2.forum_topic = true;
+                messageReplyHeader2.flags |= 2;
+            }
+            tL_message.flags |= 8;
+        } else if (ephemeralMessage.top_msg_id != 0) {
+            TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
+            tL_message.reply_to = tL_messageReplyHeader;
+            tL_messageReplyHeader.reply_to_top_id = ephemeralMessage.top_msg_id;
+            tL_messageReplyHeader.forum_topic = true;
+            tL_messageReplyHeader.flags |= 2;
+            tL_message.flags |= 8;
+        }
+        s67.B0(tL_message);
+        return tL_message;
     }
 
-    public final void a(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int i3 = i - i2;
-            DataInputStream dataInputStream = this.a;
-            int skip = (int) dataInputStream.skip(i3);
-            if (skip <= 0) {
-                if (this.d == null) {
-                    this.d = new byte[8192];
+    public static TL_ephemeral.TL_ephemeralMessage c(int i, TLRPC.Message message) {
+        TL_ephemeral.TL_ephemeralMessage tL_ephemeralMessage = new TL_ephemeral.TL_ephemeralMessage();
+        tL_ephemeralMessage.out = message.out;
+        tL_ephemeralMessage.invert_media = message.invert_media;
+        tL_ephemeralMessage.noforwards = message.noforwards;
+        tL_ephemeralMessage.id = s67.S(message.id);
+        tL_ephemeralMessage.from_id = message.from_id;
+        tL_ephemeralMessage.peer_id = message.peer_id;
+        tL_ephemeralMessage.receiver_id = message.ephemeralReceiverBotId;
+        if (i != 0) {
+            tL_ephemeralMessage.top_msg_id = i;
+            tL_ephemeralMessage.flags |= 2;
+        }
+        tL_ephemeralMessage.date = message.date;
+        tL_ephemeralMessage.message = message.message;
+        tL_ephemeralMessage.entities = message.entities;
+        tL_ephemeralMessage.media = message.media;
+        tL_ephemeralMessage.reply_markup = message.reply_markup;
+        tL_ephemeralMessage.reply_to = message.reply_to;
+        tL_ephemeralMessage.rich_message = message.rich_message;
+        tL_ephemeralMessage.via_bot_id = message.via_bot_id;
+        tL_ephemeralMessage.anchor_msg_id = message.ephemeralAnchorMsgId;
+        return tL_ephemeralMessage;
+    }
+
+    public static t54 g(int i) {
+        t54 t54Var;
+        t54 t54Var2 = a[i];
+        if (t54Var2 == null) {
+            synchronized (t54.class) {
+                t54Var = a[i];
+                if (t54Var == null) {
+                    ?? r0 = a;
+                    ?? rg0Var = new rg0(i);
+                    r0[i] = rg0Var;
+                    t54Var = rg0Var;
                 }
-                skip = dataInputStream.read(this.d, 0, Math.min(8192, i3));
-                if (skip == -1) {
-                    throw new EOFException(qd4.n(i, "Reached EOF while skipping ", " bytes."));
+            }
+            return t54Var;
+        }
+        return t54Var2;
+    }
+
+    public final boolean a(TLObject tLObject, List list, rfc rfcVar) {
+        TLRPC.ChatFull O0;
+        TLRPC.ChatFull O02;
+        if (list == null || list.isEmpty() || (tLObject instanceof TL_ephemeral.TL_sendMessage)) {
+            return true;
+        }
+        if (tLObject instanceof TLRPC.TL_messages_sendMessage) {
+            TLRPC.TL_messages_sendMessage tL_messages_sendMessage = (TLRPC.TL_messages_sendMessage) tLObject;
+            if (tL_messages_sendMessage.ephemeralReceiverBotId != 0) {
+                TL_ephemeral.TL_sendMessage tL_sendMessage = new TL_ephemeral.TL_sendMessage();
+                tL_sendMessage.peer = tL_messages_sendMessage.peer;
+                if (tL_messages_sendMessage.ephemeralReceiverBotId == -1) {
+                    tL_sendMessage.receiver_id = new TLRPC.TL_inputUserEmpty();
+                    tL_sendMessage.welcome = true;
+                } else {
+                    tL_sendMessage.receiver_id = getMessagesController().p1(tL_messages_sendMessage.ephemeralReceiverBotId);
+                }
+                tL_sendMessage.query_id = 0L;
+                tL_sendMessage.message = tL_messages_sendMessage.message;
+                tL_sendMessage.entities = tL_messages_sendMessage.entities;
+                tL_sendMessage.media = null;
+                tL_sendMessage.reply_markup = tL_messages_sendMessage.reply_markup;
+                tL_sendMessage.rich_message = tL_messages_sendMessage.rich_message;
+                tL_sendMessage.random_id = tL_messages_sendMessage.random_id;
+                TLRPC.InputReplyTo inputReplyTo = tL_messages_sendMessage.reply_to;
+                boolean z = inputReplyTo instanceof TLRPC.TL_inputReplyToMessage;
+                TLRPC.TL_inputReplyToEphemeralMessage tL_inputReplyToEphemeralMessage = inputReplyTo;
+                if (z) {
+                    TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = (TLRPC.TL_inputReplyToMessage) inputReplyTo;
+                    tL_inputReplyToEphemeralMessage = inputReplyTo;
+                    if (s67.f3(tL_inputReplyToMessage.reply_to_msg_id)) {
+                        TLRPC.TL_inputReplyToEphemeralMessage tL_inputReplyToEphemeralMessage2 = new TLRPC.TL_inputReplyToEphemeralMessage();
+                        tL_inputReplyToEphemeralMessage2.id = s67.S(tL_inputReplyToMessage.reply_to_msg_id);
+                        tL_inputReplyToEphemeralMessage = tL_inputReplyToEphemeralMessage2;
+                    }
+                }
+                tL_sendMessage.reply_to = tL_inputReplyToEphemeralMessage;
+                tL_sendMessage.rich_message = tL_messages_sendMessage.rich_message;
+                tL_sendMessage.invert_media = tL_messages_sendMessage.invert_media;
+                rfcVar.a(tL_sendMessage);
+                return false;
+            }
+            long m = fh3.m(tL_messages_sendMessage.peer);
+            if (m < 0 && (O02 = getMessagesController().O0(-m)) != null) {
+                long f = f(tL_messages_sendMessage.message, O02.bot_info);
+                if (f != 0) {
+                    tL_messages_sendMessage.ephemeralReceiverBotId = f;
+                    return a(tLObject, list, rfcVar);
                 }
             }
-            i2 += skip;
         }
-        this.c += i2;
-    }
-
-    @Override
-    public final int available() {
-        return this.a.available();
-    }
-
-    @Override
-    public final void mark(int i) {
-        throw new UnsupportedOperationException("Mark is currently unsupported");
-    }
-
-    @Override
-    public final int read() {
-        this.c++;
-        return this.a.read();
-    }
-
-    @Override
-    public final boolean readBoolean() {
-        this.c++;
-        return this.a.readBoolean();
-    }
-
-    @Override
-    public final byte readByte() {
-        this.c++;
-        int read = this.a.read();
-        if (read >= 0) {
-            return (byte) read;
+        if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject;
+            if (tL_messages_sendMedia.ephemeralReceiverBotId != 0) {
+                TL_ephemeral.TL_sendMessage tL_sendMessage2 = new TL_ephemeral.TL_sendMessage();
+                tL_sendMessage2.peer = tL_messages_sendMedia.peer;
+                if (tL_messages_sendMedia.ephemeralReceiverBotId == -1) {
+                    tL_sendMessage2.receiver_id = new TLRPC.TL_inputUserEmpty();
+                    tL_sendMessage2.welcome = true;
+                } else {
+                    tL_sendMessage2.receiver_id = getMessagesController().p1(tL_messages_sendMedia.ephemeralReceiverBotId);
+                }
+                tL_sendMessage2.query_id = 0L;
+                tL_sendMessage2.message = tL_messages_sendMedia.message;
+                tL_sendMessage2.entities = tL_messages_sendMedia.entities;
+                tL_sendMessage2.media = tL_messages_sendMedia.media;
+                tL_sendMessage2.reply_markup = tL_messages_sendMedia.reply_markup;
+                tL_sendMessage2.rich_message = null;
+                tL_sendMessage2.random_id = tL_messages_sendMedia.random_id;
+                TLRPC.InputReplyTo inputReplyTo2 = tL_messages_sendMedia.reply_to;
+                boolean z2 = inputReplyTo2 instanceof TLRPC.TL_inputReplyToMessage;
+                TLRPC.TL_inputReplyToEphemeralMessage tL_inputReplyToEphemeralMessage3 = inputReplyTo2;
+                if (z2) {
+                    TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage2 = (TLRPC.TL_inputReplyToMessage) inputReplyTo2;
+                    tL_inputReplyToEphemeralMessage3 = inputReplyTo2;
+                    if (s67.f3(tL_inputReplyToMessage2.reply_to_msg_id)) {
+                        TLRPC.TL_inputReplyToEphemeralMessage tL_inputReplyToEphemeralMessage4 = new TLRPC.TL_inputReplyToEphemeralMessage();
+                        tL_inputReplyToEphemeralMessage4.id = s67.S(tL_inputReplyToMessage2.reply_to_msg_id);
+                        tL_inputReplyToEphemeralMessage3 = tL_inputReplyToEphemeralMessage4;
+                    }
+                }
+                tL_sendMessage2.reply_to = tL_inputReplyToEphemeralMessage3;
+                tL_sendMessage2.invert_media = tL_messages_sendMedia.invert_media;
+                rfcVar.a(tL_sendMessage2);
+                return false;
+            }
+            long m2 = fh3.m(tL_messages_sendMedia.peer);
+            if (m2 < 0 && (O0 = getMessagesController().O0(-m2)) != null) {
+                long f2 = f(tL_messages_sendMedia.message, O0.bot_info);
+                if (f2 != 0) {
+                    tL_messages_sendMedia.ephemeralReceiverBotId = f2;
+                    return a(tLObject, list, rfcVar);
+                }
+            }
         }
-        throw new EOFException();
+        return true;
     }
 
-    @Override
-    public final char readChar() {
-        this.c += 2;
-        return this.a.readChar();
-    }
-
-    @Override
-    public final double readDouble() {
-        return Double.longBitsToDouble(readLong());
-    }
-
-    @Override
-    public final float readFloat() {
-        return Float.intBitsToFloat(readInt());
-    }
-
-    @Override
-    public final void readFully(byte[] bArr) {
-        this.c += bArr.length;
-        this.a.readFully(bArr);
-    }
-
-    @Override
-    public final int readInt() {
-        this.c += 4;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        if ((read | read2 | read3 | read4) >= 0) {
-            ByteOrder byteOrder = this.b;
-            if (byteOrder == e) {
-                return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
-            }
-            if (byteOrder == f) {
-                return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
-            }
-            su3.d(this.b, "Invalid byte order: ");
-            return 0;
-        }
-        throw new EOFException();
-    }
-
-    @Override
-    public final String readLine() {
-        Log.d("ExifInterface", "Currently unsupported");
-        return null;
-    }
-
-    @Override
-    public final long readLong() {
-        this.c += 8;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        int read5 = dataInputStream.read();
-        int read6 = dataInputStream.read();
-        int read7 = dataInputStream.read();
-        int read8 = dataInputStream.read();
-        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) >= 0) {
-            ByteOrder byteOrder = this.b;
-            if (byteOrder == e) {
-                return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
-            }
-            if (byteOrder == f) {
-                return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
-            }
-            su3.d(this.b, "Invalid byte order: ");
+    public final long d(long j, String str) {
+        TLRPC.ChatFull O0;
+        if (j >= 0 || (O0 = getMessagesController().O0(-j)) == null) {
             return 0L;
         }
-        throw new EOFException();
+        return f(str, O0.bot_info);
     }
 
-    @Override
-    public final short readShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) >= 0) {
-            ByteOrder byteOrder = this.b;
-            if (byteOrder == e) {
-                return (short) ((read2 << 8) + read);
+    public final long e(String str, zj6 zj6Var) {
+        String substring;
+        String str2;
+        if (str != null && zj6Var != null && !zj6Var.i() && str.startsWith("/") && str.length() >= 2) {
+            int indexOf = str.indexOf(32);
+            if (indexOf != -1) {
+                substring = str.substring(1, indexOf);
+            } else {
+                substring = str.substring(1);
             }
-            if (byteOrder == f) {
-                return (short) ((read << 8) + read2);
+            int indexOf2 = substring.indexOf(64);
+            if (indexOf2 != -1) {
+                String substring2 = substring.substring(0, indexOf2);
+                str2 = substring.substring(indexOf2 + 1);
+                substring = substring2;
+            } else {
+                str2 = null;
             }
-            su3.d(this.b, "Invalid byte order: ");
-            return (short) 0;
+            if (substring.isEmpty()) {
+                return 0L;
+            }
+            if (str2 != null) {
+                for (int i = 0; i < zj6Var.m(); i++) {
+                    TL_bots.BotInfo botInfo = (TL_bots.BotInfo) zj6Var.n(i);
+                    if (nec.t(str2, getMessagesController().Y1(Long.valueOf(botInfo.user_id)))) {
+                        ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
+                        int size = arrayList.size();
+                        int i2 = 0;
+                        while (i2 < size) {
+                            TLRPC.BotCommand botCommand = arrayList.get(i2);
+                            i2++;
+                            TLRPC.BotCommand botCommand2 = botCommand;
+                            if (botCommand2.command.equalsIgnoreCase(substring)) {
+                                if (!botCommand2.ephemeral) {
+                                    return 0L;
+                                }
+                                return botInfo.user_id;
+                            }
+                        }
+                        continue;
+                    }
+                }
+                return 0L;
+            }
+            long j = 0;
+            boolean z = false;
+            for (int i3 = 0; i3 < zj6Var.m(); i3++) {
+                TL_bots.BotInfo botInfo2 = (TL_bots.BotInfo) zj6Var.n(i3);
+                ArrayList<TLRPC.BotCommand> arrayList2 = botInfo2.commands;
+                int size2 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size2) {
+                    TLRPC.BotCommand botCommand3 = arrayList2.get(i4);
+                    i4++;
+                    TLRPC.BotCommand botCommand4 = botCommand3;
+                    if (botCommand4.command.equalsIgnoreCase(substring)) {
+                        if (j != 0) {
+                            return 0L;
+                        }
+                        j = botInfo2.user_id;
+                        z = botCommand4.ephemeral;
+                    }
+                }
+            }
+            if (z) {
+                return j;
+            }
         }
-        throw new EOFException();
+        return 0L;
     }
 
-    @Override
-    public final String readUTF() {
-        this.c += 2;
-        return this.a.readUTF();
-    }
-
-    @Override
-    public final int readUnsignedByte() {
-        this.c++;
-        return this.a.readUnsignedByte();
-    }
-
-    @Override
-    public final int readUnsignedShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) >= 0) {
-            ByteOrder byteOrder = this.b;
-            if (byteOrder == e) {
-                return (read2 << 8) + read;
+    public final long f(String str, ArrayList arrayList) {
+        if (str != null && arrayList != null && !arrayList.isEmpty() && str.startsWith("/") && str.length() >= 2) {
+            zj6 zj6Var = new zj6(arrayList.size());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
+                zj6Var.k(botInfo.user_id, botInfo);
             }
-            if (byteOrder == f) {
-                return (read << 8) + read2;
-            }
-            su3.d(this.b, "Invalid byte order: ");
-            return 0;
+            return e(str, zj6Var);
         }
-        throw new EOFException();
-    }
-
-    @Override
-    public final void reset() {
-        throw new UnsupportedOperationException("Reset is currently unsupported");
-    }
-
-    @Override
-    public final int skipBytes(int i) {
-        throw new UnsupportedOperationException("skipBytes is currently unsupported");
-    }
-
-    @Override
-    public final void readFully(byte[] bArr, int i, int i2) {
-        this.c += i2;
-        this.a.readFully(bArr, i, i2);
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        this.c += read;
-        return read;
-    }
-
-    public t54(InputStream inputStream) {
-        this(0, inputStream);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-    }
-
-    public t54(byte[] r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t54.<init>(byte[]):void");
+        return 0L;
     }
 }

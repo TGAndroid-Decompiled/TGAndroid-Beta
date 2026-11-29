@@ -1,54 +1,64 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class xo0 {
-    public final RectF a = new RectF();
-    public final mm b;
-    public final mm c;
-    public final mm d;
-    public final mm e;
-    public final ll f;
-    public final ll g;
-    public final mm h;
-    public final mm i;
-    public final v41 j;
-    public final Paint k;
-    public final hn l;
-    public int m;
-    public final hf0 n;
-    public final di2 o;
-    public final fe1 p;
+import org.telegram.ui.ProfileActivity;
+public final class xo0 implements Runnable {
+    public final byte a;
+    public final zv1 b;
+    public final long c;
 
-    public xo0(zo0 zo0Var) {
-        k43 k43Var = k43.h;
-        this.b = new mm(zo0Var, 0L, 320L, k43Var);
-        this.c = new mm(zo0Var, 0L, 320L, k43Var);
-        this.d = new mm(zo0Var, 0L, 320L, k43Var);
-        this.e = new mm(zo0Var, 0L, 320L, k43Var);
-        this.f = new ll(zo0Var, 320L, k43Var, 0);
-        this.g = new ll(zo0Var, 320L, k43Var, 0);
-        this.h = new mm(zo0Var, 0L, 320L, k43Var);
-        this.i = new mm(zo0Var, 0L, 320L, k43Var);
-        this.j = new v41(zo0Var);
-        this.k = new Paint(1);
-        hn hnVar = new hn(true, false, true);
-        this.l = hnVar;
-        hf0 Y = aob.Y(0, 9, 9);
-        this.n = Y;
-        di2 di2Var = new di2(-1);
-        this.o = di2Var;
-        fe1 fe1Var = new fe1();
-        this.p = fe1Var;
-        hnVar.b = 17;
-        hnVar.w(hl.L(14.0f));
-        hnVar.x(hl.o());
-        hnVar.N = hl.q.x << 2;
-        hnVar.q(true);
-        hnVar.setCallback(zo0Var);
-        di2Var.setCallback(zo0Var);
-        Y.setCallback(zo0Var);
-        fe1Var.l = true;
-        fe1Var.m = 2.0f;
+    public xo0(long j, zv1 zv1Var) {
+        this.a = (byte) 7;
+        this.c = j;
+        this.b = zv1Var;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        zv1 zv1Var = this.b;
+        long j = this.c;
+        switch (b) {
+            case 0:
+                d41.b0(zv1Var).I(2131624221, nd6.M0(2131744717, null), hm.S2(nd6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                return;
+            case 1:
+                zv1Var.getMessagesController().f3(0, j, true);
+                return;
+            case 2:
+                zv1Var.e6.put(j, 0);
+                m4c m4cVar = zv1Var.g2;
+                if (m4cVar != null) {
+                    m4cVar.setAllTopicsHidden(false);
+                }
+                if (j == zv1Var.s4) {
+                    zv1Var.D0.J(false);
+                    return;
+                }
+                return;
+            case 3:
+                zv1 zv1Var2 = this.b;
+                v31 v = d41.v(zv1Var2.getParentActivity(), zv1Var2, null, 1, this.c, 1, zv1Var2.getThemedColor(brb.wj), zv1Var2.getThemedColor(brb.yj), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                return;
+            case 4:
+                zv1Var.presentFragment(zv1.ha(j));
+                return;
+            case 5:
+                zv1Var.presentFragment(ProfileActivity.S2(j));
+                return;
+            case 6:
+                zv1Var.h9(j);
+                return;
+            default:
+                zv1Var.presentFragment(new ProfileActivity(ow6.k(j, "user_id"), null));
+                return;
+        }
+    }
+
+    public xo0(zv1 zv1Var, long j, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = j;
     }
 }

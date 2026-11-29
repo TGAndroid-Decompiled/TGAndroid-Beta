@@ -1,112 +1,266 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.ArrayList;
-public final class om5 extends jq {
-    public final byte e;
-    public final in5 f;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public class om5 implements wqb {
+    public final byte a;
+    public Object b;
+    public Object c;
 
-    public om5(in5 in5Var) {
-        super(10485760);
-        this.e = (byte) 2;
-        this.f = in5Var;
+    public om5(wqb wqbVar) {
+        this.a = (byte) 2;
+        this.b = new SparseIntArray();
+        this.c = wqbVar;
+        k();
     }
 
     @Override
-    public final void e(Object obj, Object obj2, String str) {
-        byte b = this.e;
-        in5 in5Var = this.f;
-        switch (b) {
+    public final boolean a() {
+        switch (this.a) {
             case 0:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj2;
-                String str2 = in5Var.F;
-                if (str2 == null || !str2.equals(str)) {
-                    Integer num = (Integer) in5Var.a.get(str);
-                    if (num == null || num.intValue() == 0) {
-                        Bitmap bitmap = bitmapDrawable.getBitmap();
-                        if (!bitmap.isRecycled()) {
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(bitmap);
-                            hl.x2(arrayList);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+            default:
+                return brb.I.o();
             case 1:
-                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
-                BitmapDrawable bitmapDrawable4 = (BitmapDrawable) obj2;
-                String str3 = in5Var.F;
-                if (str3 == null || !str3.equals(str)) {
-                    Integer num2 = (Integer) in5Var.a.get(str);
-                    if (num2 == null || num2.intValue() == 0) {
-                        Bitmap bitmap2 = bitmapDrawable3.getBitmap();
-                        if (!bitmap2.isRecycled()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            arrayList2.add(bitmap2);
-                            hl.x2(arrayList2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                BitmapDrawable bitmapDrawable5 = (BitmapDrawable) obj;
-                BitmapDrawable bitmapDrawable6 = (BitmapDrawable) obj2;
-                Integer num3 = (Integer) in5Var.a.get(str);
-                boolean z = bitmapDrawable5 instanceof lm;
-                if (z) {
-                    in5Var.f.remove((lm) bitmapDrawable5);
-                }
-                if (num3 == null || num3.intValue() == 0) {
-                    if (z) {
-                        ((lm) bitmapDrawable5).u();
-                    }
-                    if (bitmapDrawable5 instanceof b29) {
-                        ((b29) bitmapDrawable5).x(false);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                return true;
         }
     }
 
     @Override
-    public final Object l(String str, Object obj) {
-        switch (this.e) {
-            case 2:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                if (bitmapDrawable instanceof lm) {
-                    this.f.f.add((lm) bitmapDrawable);
-                }
-                return (BitmapDrawable) super.l(str, bitmapDrawable);
-            default:
-                return super.l(str, obj);
-        }
-    }
-
-    @Override
-    public final int q(Object obj) {
-        switch (this.e) {
+    public final void b(float f, float f2, int i, int i2) {
+        switch (this.a) {
             case 0:
-                return in5.Z((BitmapDrawable) obj);
             case 1:
-                return in5.Z((BitmapDrawable) obj);
+                brb.q(f, f2, i, i2);
+                return;
             default:
-                return in5.Z((BitmapDrawable) obj);
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    brb.q(f, f2, i, i2);
+                    return;
+                } else {
+                    wqbVar.b(f, f2, i, i2);
+                    return;
+                }
         }
     }
 
-    public om5(in5 in5Var, int i, byte b) {
-        super(i);
-        this.e = b;
-        this.f = in5Var;
+    @Override
+    public final ColorFilter c() {
+        switch (this.a) {
+            case 0:
+                return brb.v3;
+            case 1:
+                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
+                if (porterDuffColorFilter == null) {
+                    PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+                    this.b = porterDuffColorFilter2;
+                    return porterDuffColorFilter2;
+                }
+                return porterDuffColorFilter;
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.v3;
+                }
+                return wqbVar.c();
+        }
+    }
+
+    @Override
+    public final Paint d(String str) {
+        switch (this.a) {
+            case 0:
+                return brb.T0(str);
+            case 1:
+                return ((f73) this.c).d(str);
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.T0(str);
+                }
+                return wqbVar.d(str);
+        }
+    }
+
+    @Override
+    public final boolean e() {
+        byte b = this.a;
+        return rha.D0;
+    }
+
+    @Override
+    public final int f(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return h(i);
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.w0(null, i, false);
+                }
+                return wqbVar.f(i);
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.b1();
+                }
+                return wqbVar.g();
+        }
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return null;
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.P0(str);
+                }
+                return wqbVar.getDrawable(str);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return brb.u0(i);
+            case 1:
+                if (i == brb.G8) {
+                    return -14145495;
+                }
+                if (i != brb.E8) {
+                    if (i == brb.h5) {
+                        return -14737633;
+                    }
+                    if (i == brb.j5) {
+                        return -592138;
+                    }
+                    if (i == brb.r5) {
+                        return -8553091;
+                    }
+                    if (i == brb.zf) {
+                        return -16777216;
+                    }
+                    if (i == brb.Cf) {
+                        return -1610612736;
+                    }
+                    if (i == brb.Ff || i == brb.Jf || i == brb.Ef) {
+                        return -9539985;
+                    }
+                    if (i != brb.G6) {
+                        int i2 = brb.Di;
+                        if (i == i2) {
+                            return -11754001;
+                        }
+                        if (i == brb.i6) {
+                            return 536870911;
+                        }
+                        if (i != brb.wi && i != brb.vi && i != brb.xi) {
+                            if (i == brb.yi) {
+                                return 352321535;
+                            }
+                            if (i != brb.Bf && i != i2) {
+                                if (i == brb.Af) {
+                                    return 780633991;
+                                }
+                                if (i == brb.a7) {
+                                    return -15921907;
+                                }
+                                f73 f73Var = (f73) this.c;
+                                if (f73Var != null) {
+                                    return f73Var.h(i);
+                                }
+                                return brb.w0(null, i, false);
+                            }
+                            return -7895161;
+                        }
+                    }
+                }
+                return -1;
+            default:
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
+                if (indexOfKey2 >= 0) {
+                    return sparseIntArray2.valueAt(indexOfKey2);
+                }
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.w0(null, i, false);
+                }
+                return wqbVar.h(i);
+        }
+    }
+
+    @Override
+    public final void i(int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar != null) {
+                    wqbVar.i(i, i2);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final int j(int i) {
+        switch (this.a) {
+            case 0:
+                return ((SparseIntArray) this.b).get(i);
+            case 1:
+                return h(i);
+            default:
+                wqb wqbVar = (wqb) this.c;
+                if (wqbVar == null) {
+                    return brb.w0(null, i, false);
+                }
+                return wqbVar.j(i);
+        }
+    }
+
+    public om5() {
+        this.a = (byte) 0;
+    }
+
+    public om5(f73 f73Var) {
+        this.a = (byte) 1;
+        this.c = f73Var;
+    }
+
+    public void k() {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
     }
 }

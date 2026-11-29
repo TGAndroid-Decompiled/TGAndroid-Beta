@@ -1,65 +1,54 @@
 package defpackage;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class ngd extends fid {
-    public final byte r;
-    public final double s;
-    public final v99 t;
+import java.util.Iterator;
+import java.util.Map;
+public final class ngd extends tfd {
+    public final transient hfd r;
+    public final transient Object[] s;
+    public final transient int w;
 
-    public ngd(v99 v99Var, double d, byte b) {
-        super(v99Var, false);
-        this.r = b;
-        this.t = v99Var;
-        this.s = d;
+    public ngd(hfd hfdVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = hfdVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        v99 v99Var = this.t;
-        switch (b) {
-            case 0:
-                rdd rddVar = v99Var.c;
-                ydd o = o();
-                rddVar.getClass();
-                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
-                    JSONObject jSONObject = new JSONObject();
-                    long l = rddVar.l();
-                    try {
-                        jSONObject.put("requestId", l);
-                        jSONObject.put("type", "SET_VOLUME");
-                        jSONObject.put("mediaSessionId", rddVar.p());
-                        JSONObject jSONObject2 = new JSONObject();
-                        jSONObject2.put("level", d);
-                        jSONObject.put("volume", jSONObject2);
-                    } catch (JSONException unused) {
-                    }
-                    rddVar.n(l, jSONObject.toString());
-                    rddVar.n.a(l, o);
-                    return;
-                }
-                throw new IllegalArgumentException("Volume cannot be " + d);
-            default:
-                rdd rddVar2 = v99Var.c;
-                ydd o2 = o();
-                if (rddVar2.f != null) {
-                    JSONObject jSONObject3 = new JSONObject();
-                    long l2 = rddVar2.l();
-                    try {
-                        jSONObject3.put("requestId", l2);
-                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
-                        jSONObject3.put("playbackRate", d);
-                        xve.i(rddVar2.f, "mediaStatus should not be null");
-                        jSONObject3.put("mediaSessionId", rddVar2.f.b);
-                    } catch (JSONException unused2) {
-                    }
-                    rddVar2.n(l2, jSONObject3.toString());
-                    rddVar2.u.a(l2, o2);
-                    return;
-                }
-                throw new Exception();
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        ted tedVar = this.n;
+        if (tedVar == null) {
+            tedVar = new jgd(this);
+            this.n = tedVar;
+        }
+        return tedVar.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        ted tedVar = this.n;
+        if (tedVar == null) {
+            tedVar = new jgd(this);
+            this.n = tedVar;
+        }
+        return tedVar.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

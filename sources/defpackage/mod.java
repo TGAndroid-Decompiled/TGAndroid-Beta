@@ -1,131 +1,37 @@
 package defpackage;
 
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
-public abstract class mod extends dnd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient mod w;
-
-    public mod(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class mod {
+    static {
+        mod.class.getClassLoader();
     }
 
-    public static pqd E(Comparator comparator) {
-        if (tpd.b != comparator) {
-            ukd ukdVar = omd.n;
-            return new pqd(fqd.w, comparator);
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return pqd.y;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final mod descendingSet() {
-        pqd pqdVar = this.w;
-        if (pqdVar == null) {
-            pqd pqdVar2 = (pqd) this;
-            Comparator reverseOrder = Collections.reverseOrder(pqdVar2.s);
-            if (pqdVar2.isEmpty()) {
-                pqdVar = E(reverseOrder);
-            } else {
-                pqdVar = new pqd(pqdVar2.x.y(), reverseOrder);
-            }
-            this.w = pqdVar;
-            pqdVar.w = this;
+    public static void b(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
-        return pqdVar;
     }
 
-    @Override
-    public final pqd subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) <= 0) {
-            pqd pqdVar = (pqd) this;
-            pqd H = pqdVar.H(pqdVar.G(obj, z), pqdVar.x.size());
-            return H.H(0, H.F(obj2, z2));
+    public static void c(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        iy8.d();
-        return null;
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Comparator comparator() {
-        return this.s;
-    }
-
-    @Override
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
-    }
-
-    @Override
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        pqd pqdVar = (pqd) this;
-        return pqdVar.H(0, pqdVar.F(obj, false));
-    }
-
-    @Override
-    public abstract Object last();
-
-    @Override
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        pqd pqdVar = (pqd) this;
-        return pqdVar.H(pqdVar.G(obj, true), pqdVar.x.size());
-    }
-
-    @Override
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        pqd pqdVar = (pqd) this;
-        return pqdVar.H(0, pqdVar.F(obj, z));
-    }
-
-    @Override
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        pqd pqdVar = (pqd) this;
-        return pqdVar.H(pqdVar.G(obj, z), pqdVar.x.size());
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

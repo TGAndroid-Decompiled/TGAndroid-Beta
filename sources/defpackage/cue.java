@@ -1,14 +1,14 @@
 package defpackage;
 
-import java.math.RoundingMode;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 public abstract class cue {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = gcc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
-        }
-        return -2147483647;
+    public static boolean a = false;
+    public static Method b = null;
+    public static boolean c = false;
+    public static Field d;
+
+    public static boolean a(defpackage.lz5 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cue.a(lz5, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
     }
 }

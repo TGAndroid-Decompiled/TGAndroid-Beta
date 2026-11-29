@@ -1,17 +1,10 @@
 package defpackage;
-public enum xub extends rwb {
-    public xub() {
-        super("CharacterReferenceInData", 1);
-    }
+public final class xub {
+    public final long a;
+    public final long b;
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        int[] c = bubVar.c(null, false);
-        if (c == null) {
-            bubVar.f('&');
-        } else {
-            bubVar.h(new String(c, 0, c.length));
-        }
-        bubVar.c = rwb.a;
+    public xub(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

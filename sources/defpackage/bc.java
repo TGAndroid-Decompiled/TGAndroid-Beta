@@ -11,15 +11,15 @@ public final class bc extends FrameLayout {
     public final TextView b;
     public final TextView c;
 
-    public bc(vnb vnbVar, Context context, boolean z) {
+    public bc(wqb wqbVar, Context context, boolean z) {
         super(context);
         float f;
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i = aob.G6;
-        yob.s(imageView, i, vnbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, tre.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
+        int i = brb.G6;
+        asb.s(imageView, i, wqbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, dve.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         if (z) {
@@ -27,17 +27,17 @@ public final class bc extends FrameLayout {
         } else {
             f = 9.8f;
         }
-        addView(linearLayout, tre.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
+        addView(linearLayout, dve.d(-1, -2.0f, 23, 64.0f, f, 24.0f, z ? 4.0f : 9.8f));
         TextView textView = new TextView(context);
         this.b = textView;
-        yob.X(textView, i, vnbVar);
-        textView.setTypeface(hl.o());
+        asb.X(textView, i, wqbVar);
+        textView.setTypeface(hm.o());
         textView.setTextSize(1, 14.0f);
-        TextView m = ik8.m(linearLayout, textView, tre.t(-1, -2, 55, 0, 0, 0, 1), context);
+        TextView m = um8.m(linearLayout, textView, dve.t(-1, -2, 55, 0, 0, 0, 1), context);
         this.c = m;
-        yob.X(m, aob.z6, vnbVar);
+        asb.X(m, brb.z6, wqbVar);
         m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, tre.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(m, dve.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {

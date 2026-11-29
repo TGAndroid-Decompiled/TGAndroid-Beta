@@ -1,69 +1,80 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-public final class fy0 {
-    public final RectF a = new RectF();
-    public final gy0 b;
-    public final xx0 c;
-    public final vx0 d;
-    public final Paint e;
-    public final Matrix f;
-    public final float[] g;
-    public final float[] h;
-    public float i;
-    public ValueAnimator j;
-    public final v41 k;
-    public final Paint l;
-    public final RectF m;
-    public final Path n;
-    public final Paint o;
-    public final RadialGradient p;
-    public final Matrix q;
-    public final Paint r;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
+public final class fy0 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final my0 b;
 
-    public fy0(gy0 gy0Var, xx0 xx0Var, vx0 vx0Var) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.f = new Matrix();
-        this.g = new float[8];
-        this.h = new float[8];
-        this.i = 0.0f;
-        this.l = new Paint(1);
-        this.m = new RectF();
-        this.n = new Path();
-        this.o = new Paint(3);
-        this.p = new RadialGradient(0.0f, 0.0f, 255.0f, new int[]{0, 805306368}, new float[]{0.5f, 1.0f}, Shader.TileMode.CLAMP);
-        this.q = new Matrix();
-        this.r = new Paint(1);
-        this.b = gy0Var;
-        this.c = xx0Var;
-        this.d = vx0Var;
-        this.k = new v41(gy0Var);
-        paint.setColor(xx0Var.r);
+    public fy0(my0 my0Var, byte b) {
+        this.a = b;
+        this.b = my0Var;
     }
 
-    public final void a(float f) {
-        ValueAnimator valueAnimator = this.j;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        my0 my0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = my0Var.A0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    my0Var.A0 = null;
+                    my0Var.B0 = (byte) 0;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = my0Var.A0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    my0Var.A0 = null;
+                    my0Var.B0 = (byte) 0;
+                    return;
+                }
+                return;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.i, f);
-        this.j = ofFloat;
-        ofFloat.addUpdateListener(new g0(this, (byte) 21));
-        this.j.addListener(new u7(this, f, (byte) 2));
-        int i = (Math.abs(f) > 0.1f ? 1 : (Math.abs(f) == 0.1f ? 0 : -1));
-        ValueAnimator valueAnimator2 = this.j;
-        if (i < 0) {
-            hl.n(valueAnimator2, 285.0d, 20.0d);
-        } else {
-            valueAnimator2.setInterpolator(k43.h);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        my0 my0Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = my0Var.A0;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    my0Var.A0 = null;
+                    my0Var.B0 = (byte) 0;
+                    my0Var.w();
+                    hy0 hy0Var = my0Var.z0;
+                    if (hy0Var != null) {
+                        hy0Var.w();
+                    }
+                    if (my0Var.K) {
+                        my0Var.c.setLayerType(0, null);
+                    }
+                    if (my0Var.W) {
+                        WindowManager.LayoutParams attributes = my0Var.getWindow().getAttributes();
+                        attributes.flags &= -1025;
+                        my0Var.getWindow().setAttributes(attributes);
+                    }
+                }
+                if (my0Var.L0) {
+                    op7.e().k(100, 512);
+                }
+                my0Var.M0.e();
+                return;
+            default:
+                AnimatorSet animatorSet2 = my0Var.A0;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    my0Var.A0 = null;
+                    my0Var.B0 = (byte) 0;
+                    hm.c3(new vs0(this, (byte) 7));
+                }
+                op7.e().k(100, 512);
+                return;
         }
-        this.j.start();
     }
 }

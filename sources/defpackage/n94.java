@@ -1,112 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
-public final class n94 extends a8c {
-    public static final int b = 0;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.util.Log;
+import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.HashSet;
+public final class n94 extends k33 {
+    public final si2 b;
+    public final ljd c;
+    public final Object d;
+    public boolean e;
 
-    static {
-        a8c.h(new a8c());
+    public n94(ljd ljdVar) {
+        super((byte) 2);
+        this.b = new si2((byte) 3);
+        this.d = new Object();
+        this.e = true;
+        this.c = ljdVar;
     }
 
     @Override
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        Drawable drawable;
-        q94 q94Var = (q94) view;
-        o94 o94Var = (o94) b8cVar.H;
-        int i = q94.e;
-        ArrayList arrayList = q94Var.d;
-        int i2 = 0;
-        if (arrayList != null) {
-            ArrayList arrayList2 = o94Var.a;
-            if (arrayList.equals(arrayList2)) {
-                while (i2 < arrayList2.size()) {
-                    int i3 = i2 + 1;
-                    p94 p94Var = (p94) q94Var.getChildAt(i3);
-                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
-                    p94Var.a(o94Var.b.contains(Integer.valueOf(i4)), true);
-                    p94Var.setOnClickListener(new w0(o94Var, i4, (byte) 7));
-                    i2 = i3;
-                }
+    public final void d() {
+        super.d();
+        synchronized (this.d) {
+            if (!this.e) {
                 return;
             }
+            this.c.l();
+            this.e = false;
         }
-        q94Var.d = new ArrayList(o94Var.a);
-        while (q94Var.getChildCount() > 1) {
-            q94Var.removeViewAt(q94Var.getChildCount() - 1);
-        }
-        ArrayList arrayList3 = o94Var.a;
-        int size = arrayList3.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList3.get(i5);
-            i5++;
-            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
-            p94 p94Var2 = new p94(q94Var, q94Var.getContext());
-            p94Var2.setTextSize(13.0f);
-            p94Var2.setTypeface(hl.o());
-            p94Var2.setIncludeFontPadding(false);
-            p94Var2.setGravity(17);
-            p94Var2.setText(interestCategory.title);
-            p94Var2.setPadding(hl.L(8.0f), 0, hl.L(11.0f), 0);
-            if (interestCategory.emoji_document_id != 0) {
-                ul ulVar = new ul(hl.L(19.0f), p94Var2);
-                p94Var2.a = ulVar;
-                ulVar.y = Integer.valueOf(q94Var.c);
-                p94Var2.a.j(interestCategory.emoji_document_id, false);
-                drawable = p94Var2.a;
-            } else {
-                String str = interestCategory.emoji;
-                if (str != null) {
-                    drawable = pv3.g(str);
-                    if (drawable == null) {
-                        drawable = pv3.g(interestCategory.emoji.replace("️", ""));
-                    }
-                    if (drawable == null) {
-                        p94Var2.setText(interestCategory.emoji + " " + interestCategory.title);
-                    }
-                } else {
-                    drawable = null;
+    }
+
+    public final void finalize() {
+        try {
+            synchronized (this.d) {
+                if (this.e) {
+                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
+                    d();
                 }
             }
-            if (drawable != null) {
-                drawable.setBounds(0, 0, hl.L(19.0f), hl.L(19.0f));
-                p94Var2.setCompoundDrawablesRelative(drawable, null, null, null);
-                p94Var2.setCompoundDrawablePadding(hl.L(5.0f));
+        } finally {
+            super.finalize();
+        }
+    }
+
+    public final SparseArray h(wn3 wn3Var) {
+        ByteBuffer v;
+        l94[] n;
+        Bitmap bitmap = (Bitmap) wn3Var.d;
+        if (bitmap != null) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i = width * height;
+            v = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
+            int i2 = i;
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = i3 % width;
+                int i5 = i3 / width;
+                int pixel = bitmap.getPixel(i4, i5);
+                float red = Color.red(pixel);
+                float green = Color.green(pixel);
+                float blue = Color.blue(pixel);
+                v.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
+                if (i5 % 2 == 0 && i4 % 2 == 0) {
+                    float i6 = ht2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
+                    float i7 = ht2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
+                    int i8 = i2 + 1;
+                    v.put(i2, (byte) i6);
+                    i2 += 2;
+                    v.put(i8, (byte) i7);
+                }
             }
-            p94Var2.a(o94Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            iye.a(p94Var2);
-            p94Var2.setContentDescription(interestCategory.title);
-            p94Var2.setOnClickListener(new je3(o94Var, interestCategory, (byte) 11));
-            q94Var.addView(p94Var2);
+        } else {
+            v = wn3Var.v();
         }
-    }
-
-    @Override
-    public final boolean c(b8c b8cVar, b8c b8cVar2) {
-        o94 o94Var = (o94) b8cVar.H;
-        o94 o94Var2 = (o94) b8cVar2.H;
-        if (o94Var.a.equals(o94Var2.a) && o94Var.b.equals(o94Var2.b)) {
-            return true;
+        synchronized (this.d) {
+            if (this.e) {
+                ljd ljdVar = this.c;
+                hze.h(v);
+                n = ljdVar.n(v, ukf.b(wn3Var));
+            } else {
+                throw new IllegalStateException("Cannot use detector after release()");
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new q94(i, vnbVar, context);
-    }
-
-    @Override
-    public final boolean e(b8c b8cVar, b8c b8cVar2) {
-        return true;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+        HashSet hashSet = new HashSet();
+        SparseArray sparseArray = new SparseArray(n.length);
+        int i9 = 0;
+        for (l94 l94Var : n) {
+            int i10 = l94Var.a;
+            i9 = Math.max(i9, i10);
+            if (hashSet.contains(Integer.valueOf(i10))) {
+                i10 = i9 + 1;
+                i9 = i10;
+            }
+            hashSet.add(Integer.valueOf(i10));
+            sparseArray.append(this.b.Y(i10), l94Var);
+        }
+        return sparseArray;
     }
 }

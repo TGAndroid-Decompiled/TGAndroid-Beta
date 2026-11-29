@@ -1,113 +1,172 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Process;
-import android.util.Log;
-import java.util.LinkedHashSet;
-import java.util.List;
-public final class av5 {
-    public static final gx5[] d;
-    public final String a;
-    public final ThreadLocal b;
-    public final xj8 c;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class av5 extends t99 {
+    public final gv5 c;
 
-    static {
-        iw8 iw8Var = new iw8(s91.NO_RECEIVER, av5.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
-        s89.a.getClass();
-        d = new gx5[]{iw8Var};
+    public av5(gv5 gv5Var) {
+        this.c = gv5Var;
     }
 
-    public av5(Context context, String str) {
-        xj8 xj8Var;
-        context.getClass();
-        this.a = str;
-        this.b = new ThreadLocal();
-        j09 j09Var = new j09(new ur4(this) {
-            public final av5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke(Object obj) {
-                byte b = r2;
-                av5 av5Var = this.b;
-                switch (b) {
-                    case 0:
-                        zx2 zx2Var = (zx2) obj;
-                        zx2Var.getClass();
-                        String b2 = s89.a(av5.class).b();
-                        Log.w(b2, "CorruptionException in " + av5Var.a + " DataStore running in process " + Process.myPid(), zx2Var);
-                        return new sj7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = av5Var.a;
-                        LinkedHashSet linkedHashSet = qja.a;
-                        linkedHashSet.getClass();
-                        return tl2.a(new oja(context2, str2, rja.a, new w73(linkedHashSet, null, (byte) 3), new yfb(3, null)));
-                }
-            }
-        }, (byte) 3);
-        ur4 ur4Var = new ur4(this) {
-            public final av5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke(Object obj) {
-                byte b = r2;
-                av5 av5Var = this.b;
-                switch (b) {
-                    case 0:
-                        zx2 zx2Var = (zx2) obj;
-                        zx2Var.getClass();
-                        String b2 = s89.a(av5.class).b();
-                        Log.w(b2, "CorruptionException in " + av5Var.a + " DataStore running in process " + Process.myPid(), zx2Var);
-                        return new sj7(true);
-                    default:
-                        Context context2 = (Context) obj;
-                        context2.getClass();
-                        String str2 = av5Var.a;
-                        LinkedHashSet linkedHashSet = qja.a;
-                        linkedHashSet.getClass();
-                        return tl2.a(new oja(context2, str2, rja.a, new w73(linkedHashSet, null, (byte) 3), new yfb(3, null)));
-                }
-            }
-        };
-        qc3 qc3Var = bp3.a;
-        qb3 qb3Var = qb3.c;
-        gv5 gv5Var = new gv5();
-        qb3Var.getClass();
-        xw2 a = xde.a(azd.c(qb3Var, gv5Var));
-        j26 j26Var = new j26(str, j09Var, ur4Var, a);
-        d[0].getClass();
-        xj8 xj8Var2 = (xj8) j26Var.c;
-        if (xj8Var2 == null) {
-            synchronized (j26Var.b) {
-                if (((xj8) j26Var.c) == null) {
-                    Context applicationContext = context.getApplicationContext();
-                    applicationContext.getClass();
-                    yj8 yj8Var = new yj8((byte) 0, applicationContext, j26Var);
-                    j26Var.c = new xj8(new xj8(new o83(new bd4(uif.d, zc4.c, new ad4(yj8Var, (byte) 2)), tl2.a(new ii1((List) ur4Var.invoke(applicationContext), null, (byte) 3)), j09Var, a)));
-                }
-                xj8Var = (xj8) j26Var.c;
-                xj8Var.getClass();
-            }
-            xj8Var2 = xj8Var;
+    @Override
+    public final boolean D(xa9 xa9Var) {
+        int i = xa9Var.f;
+        if (i == 3 || i == 1) {
+            return true;
         }
-        this.c = xj8Var2;
+        return false;
     }
 
-    public final void a(ur4 ur4Var) {
-        sj7 sj7Var = (sj7) ytd.a(new ii1(this, ur4Var, null, (byte) 6));
+    public final TLObject E(int i) {
+        gv5 gv5Var = this.c;
+        if (gv5Var.g2 != null) {
+            TLRPC.Dialog dialog = (TLRPC.Dialog) gv5Var.h2.get(i - gv5Var.S1);
+            boolean D = fh3.D(dialog.id);
+            int i2 = gv5Var.a;
+            if (D) {
+                return ye7.t1(i2).Y1(Long.valueOf(dialog.id));
+            }
+            return ye7.t1(i2).N0(Long.valueOf(-dialog.id));
+        }
+        return (TLObject) gv5Var.Y1.get(i - gv5Var.S1);
     }
 
-    public final Object b(zj8 zj8Var, Long l) {
-        zj8Var.getClass();
-        return ytd.a(new yu5(this, zj8Var, l, null, (byte) 0));
+    @Override
+    public final int b() {
+        return this.c.W1;
+    }
+
+    @Override
+    public final int d(int i) {
+        gv5 gv5Var = this.c;
+        if (i == gv5Var.R1) {
+            return 1;
+        }
+        if (i == 0) {
+            return 2;
+        }
+        if (i >= gv5Var.S1 && i < gv5Var.T1) {
+            return 3;
+        }
+        if (i == gv5Var.V1) {
+            return 4;
+        }
+        if (i == gv5Var.U1) {
+            return 5;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(xa9 xa9Var, int i) {
+        long j;
+        boolean z;
+        long j2;
+        boolean z2;
+        int i2 = xa9Var.f;
+        View view = xa9Var.a;
+        if (i2 != 2) {
+            if (i2 == 3) {
+                ue5 ue5Var = (ue5) view;
+                TLObject E = E(i);
+                Object object = ue5Var.getObject();
+                if (object instanceof TLRPC.User) {
+                    j = ((TLRPC.User) object).id;
+                } else if (object instanceof TLRPC.Chat) {
+                    j = -((TLRPC.Chat) object).id;
+                } else {
+                    j = 0;
+                }
+                gv5 gv5Var = this.c;
+                boolean z3 = false;
+                if (i != gv5Var.T1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ue5Var.e(E, null, null, z);
+                if (E instanceof TLRPC.User) {
+                    j2 = ((TLRPC.User) E).id;
+                } else if (E instanceof TLRPC.Chat) {
+                    j2 = -((TLRPC.Chat) E).id;
+                } else {
+                    j2 = 0;
+                }
+                if (j2 != 0) {
+                    zj6 zj6Var = gv5Var.N1;
+                    if (zj6Var != null && zj6Var.h(j2) >= 0) {
+                        ue5Var.c(true, false);
+                        ue5Var.setCheckBoxEnabled(false);
+                        return;
+                    }
+                    if (gv5Var.Z1.h(j2) >= 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (j == j2) {
+                        z3 = true;
+                    }
+                    ue5Var.c(z2, z3);
+                    ue5Var.setCheckBoxEnabled(true);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        view.requestLayout();
+    }
+
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        View tbVar;
+        il6 il6Var;
+        boolean z;
+        Context context = viewGroup.getContext();
+        if (i != 2) {
+            gv5 gv5Var = this.c;
+            if (i != 3) {
+                if (i != 4) {
+                    if (i != 5) {
+                        il6 il6Var2 = new il6(context);
+                        il6Var2.b(2131232209, 7, nd6.M0(2131743010, null), true);
+                        int i2 = brb.n5;
+                        il6Var2.a(i2, i2);
+                        il6Var = il6Var2;
+                    } else {
+                        ie5 ie5Var = new ie5(context, null, 0, null, (byte) 1);
+                        ie5Var.setLayoutParams(new ja9(-1, -1));
+                        ie5Var.e.setVisibility(8);
+                        ks3 ks3Var = gv5Var.g2;
+                        osa osaVar = ie5Var.d;
+                        if (ks3Var != null) {
+                            osaVar.setText(nd6.M0(2131750659, null));
+                        } else {
+                            osaVar.setText(nd6.M0(2131747922, null));
+                        }
+                        ie5Var.setAnimateLayoutChange(true);
+                        il6Var = ie5Var;
+                    }
+                } else {
+                    il6Var = new View(context);
+                }
+                return new xa9(il6Var);
+            }
+            if (gv5Var.g2 != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            tbVar = new ue5(context, 1, 0, z);
+        } else {
+            tbVar = new tb((byte) 17, context, this);
+        }
+        il6Var = tbVar;
+        return new xa9(il6Var);
     }
 }

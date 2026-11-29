@@ -1,32 +1,73 @@
 package defpackage;
-public final class tib {
-    public final int a;
-    public final int b;
 
-    public tib(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.app.Activity;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.XmlResourceParser;
+import android.util.Xml;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuInflater;
+import java.io.IOException;
+import org.xmlpull.v1.XmlPullParserException;
+public final class tib extends MenuInflater {
+    public static final Class[] e;
+    public static final Class[] f;
+    public final Object[] a;
+    public final Object[] b;
+    public final Context c;
+    public Object d;
+
+    static {
+        Class[] clsArr = {Context.class};
+        e = clsArr;
+        f = clsArr;
     }
 
-    public final int a() {
-        return this.b - this.a;
+    public tib(Context context) {
+        super(context);
+        this.c = context;
+        Object[] objArr = {context};
+        this.a = objArr;
+        this.b = objArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static Object a(Object obj) {
+        if (obj instanceof Activity) {
+            return obj;
         }
-        if (obj == null || tib.class != obj.getClass()) {
-            return false;
+        if (obj instanceof ContextWrapper) {
+            return a(((ContextWrapper) obj).getBaseContext());
         }
-        tib tibVar = (tib) obj;
-        if (this.b == tibVar.b && this.a == tibVar.a) {
-            return true;
-        }
-        return false;
+        return obj;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tib.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
+    }
+
+    @Override
+    public final void inflate(int i, Menu menu) {
+        if (!(menu instanceof d47)) {
+            super.inflate(i, menu);
+            return;
+        }
+        XmlResourceParser xmlResourceParser = null;
+        try {
+            try {
+                xmlResourceParser = this.c.getResources().getLayout(i);
+                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
+                xmlResourceParser.close();
+            } catch (IOException e2) {
+                throw new InflateException("Error inflating menu XML", e2);
+            } catch (XmlPullParserException e3) {
+                throw new InflateException("Error inflating menu XML", e3);
+            }
+        } catch (Throwable th) {
+            if (xmlResourceParser != null) {
+                xmlResourceParser.close();
+            }
+            throw th;
+        }
     }
 }

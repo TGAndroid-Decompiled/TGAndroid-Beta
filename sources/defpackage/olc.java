@@ -1,23 +1,30 @@
 package defpackage;
 
-import android.util.Log;
-public final class olc implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class olc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final xlc d;
 
-    public olc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a() {
-        d3d d3dVar = (d3d) this.b;
-        Log.w("FirebaseMessaging", "Service took too long to process intent: " + d3dVar.a.getAction() + " finishing.");
-        d3dVar.b.trySetResult(null);
+    public olc(xlc xlcVar, View view, float f) {
+        this.d = xlcVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.olc.run():void");
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.G(this.b, this.c);
+        }
     }
 }

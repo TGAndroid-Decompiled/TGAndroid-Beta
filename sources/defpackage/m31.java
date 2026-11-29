@@ -1,65 +1,52 @@
 package defpackage;
-public final class m31 implements x1c {
-    public final int a;
-    public final ko4 b;
-    public final po3 c = new po3();
-    public ko4 d;
-    public x1c e;
-    public long f;
 
-    public m31(int i, int i2, ko4 ko4Var) {
-        this.a = i2;
-        this.b = ko4Var;
-    }
+import android.view.ViewPropertyAnimator;
+public final class m31 extends q21 {
+    public float a;
+    public l31 b;
+    public df0 c;
+    public jo d;
+    public boolean e;
 
     @Override
-    public final void a(long j, int i, int i2, int i3, w1c w1cVar) {
-        long j2 = this.f;
-        if (j2 != -9223372036854775807L && j >= j2) {
-            this.e = this.c;
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
+    }
+
+    public void setProgress(float f) {
+        boolean z;
+        float f2;
+        boolean z2 = this.e;
+        float f3 = 1.0f;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        boolean z3 = false;
+        if (i < 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        x1cVar.a(j, i, i2, i3, w1cVar);
-    }
-
-    @Override
-    public final void b(ey7 ey7Var, int i, int i2) {
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        x1cVar.e(i, ey7Var);
-    }
-
-    @Override
-    public final int c(z63 z63Var, int i, boolean z) {
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        return x1cVar.f(z63Var, i, z);
-    }
-
-    @Override
-    public final void e(int i, ey7 ey7Var) {
-        xnb.b(this, ey7Var, i);
-    }
-
-    @Override
-    public final int f(z63 z63Var, int i, boolean z) {
-        return c(z63Var, i, z);
-    }
-
-    @Override
-    public final void g(ko4 ko4Var) {
-        ko4 ko4Var2 = this.b;
-        if (ko4Var2 != null) {
-            ko4Var = ko4Var.d(ko4Var2);
+        if (z2 != z) {
+            if (i < 0) {
+                z3 = true;
+            }
+            this.e = z3;
+            ViewPropertyAnimator animate = this.c.animate();
+            if (this.e) {
+                f2 = 0.78f;
+            } else {
+                f2 = 1.0f;
+            }
+            ViewPropertyAnimator scaleX = animate.scaleX(f2);
+            if (this.e) {
+                f3 = 0.78f;
+            }
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(r53.h).start();
         }
-        this.d = ko4Var;
-        x1c x1cVar = this.e;
-        String str = gcc.a;
-        x1cVar.g(ko4Var);
+        this.a = f;
+        this.b.invalidate();
     }
 
-    @Override
-    public final void d(long j) {
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
     }
 }

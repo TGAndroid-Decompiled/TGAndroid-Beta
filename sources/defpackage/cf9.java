@@ -1,70 +1,63 @@
 package defpackage;
+public final class cf9 implements Runnable {
+    public final byte a;
+    public final hg9 b;
+    public final scc[] c;
+    public final bw5 d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class cf9 extends View {
-    public final ek9 a;
-    public final int b;
-    public boolean c;
-    public boolean d;
-    public final oe7 e;
-    public final ff9 f;
-
-    public cf9(ff9 ff9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
-        super(context);
-        this.f = ff9Var;
-        this.b = i;
-        int i2 = ff9Var.n;
-        int d = c00.d(32.0f, hl.q.x, hl.L(240.0f));
-        vnb vnbVar = ff9Var.r;
-        v59 v59Var = new v59(this, (byte) 5);
-        hl9 hl9Var = new hl9(i2, d, vnbVar);
-        SpannableStringBuilder l = hl9Var.l(pageButton.text, hl9.Q(16, 13));
-        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
-        ek9 ek9Var = new ek9(hl9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, v59Var);
-        this.a = ek9Var;
-        this.e = new oe7(this, i, (byte) 14);
-        ek9Var.e = ek9Var.h();
-        setContentDescription(mm9.l(pageButton.text));
-        setClickable(true);
-        setLongClickable(true);
+    public cf9(hg9 hg9Var, scc[] sccVarArr, bw5 bw5Var, byte b) {
+        this.a = b;
+        this.b = hg9Var;
+        this.c = sccVarArr;
+        this.d = bw5Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a.i(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        hl.r(this.e);
-        this.a.a.f(this);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        int height = getHeight();
-        ek9 ek9Var = this.a;
-        canvas.translate(0.0f, (height - ek9Var.c()) / 2.0f);
-        ek9Var.a(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        ek9 ek9Var = this.a;
-        setMeasuredDimension(ek9Var.e, hl.L(8.0f) + ek9Var.c());
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cf9.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void run() {
+        byte b = this.a;
+        bw5 bw5Var = this.d;
+        scc[] sccVarArr = this.c;
+        hg9 hg9Var = this.b;
+        switch (b) {
+            case 0:
+                yf9 yf9Var = hg9Var.e;
+                if (!yf9Var.l.isEmpty()) {
+                    yf9Var.l.clear();
+                    yf9Var.p();
+                    scc sccVar = sccVarArr[0];
+                    if (sccVar != null) {
+                        sccVar.g3.O(true);
+                    }
+                    bw5Var.t0 = true;
+                    return;
+                }
+                return;
+            case 1:
+                yf9 yf9Var2 = hg9Var.e;
+                if (!yf9Var2.k.isEmpty()) {
+                    yf9Var2.k.clear();
+                    yf9Var2.p();
+                    scc sccVar2 = sccVarArr[0];
+                    if (sccVar2 != null) {
+                        sccVar2.g3.O(true);
+                    }
+                    bw5Var.t0 = true;
+                    return;
+                }
+                return;
+            default:
+                yf9 yf9Var3 = hg9Var.e;
+                if (!yf9Var3.m.isEmpty()) {
+                    yf9Var3.m.clear();
+                    yf9Var3.p();
+                    scc sccVar3 = sccVarArr[0];
+                    if (sccVar3 != null) {
+                        sccVar3.g3.O(true);
+                    }
+                    bw5Var.t0 = true;
+                    return;
+                }
+                return;
+        }
     }
 }

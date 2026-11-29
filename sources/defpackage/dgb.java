@@ -1,12 +1,10 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class dgb {
-    public final RectF a;
-    public final float b;
+import java.util.regex.Pattern;
+public abstract class dgb {
+    public static final int a = 0;
 
-    public dgb(RectF rectF, float f) {
-        this.a = rectF;
-        this.b = f;
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
     }
 }

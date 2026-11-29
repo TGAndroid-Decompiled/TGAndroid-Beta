@@ -1,28 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.Components.NumberTextView;
-public final class yu1 extends ema {
-    public boolean N0;
-    public final zu1 O0;
+import android.view.View;
+public final class yu1 implements ofc {
+    public final byte a;
+    public final seb b;
+    public final View c;
+    public final my0 d;
 
-    public yu1(zu1 zu1Var, Activity activity) {
-        super(activity);
-        this.O0 = zu1Var;
-        this.N0 = true;
+    public yu1(my0 my0Var, seb sebVar, View view, byte b) {
+        this.a = b;
+        this.d = my0Var;
+        this.b = sebVar;
+        this.c = view;
     }
 
     @Override
-    public final void d(int i) {
-        super.d(i);
-        if (this.N0 && getVisibility() == 0) {
-            int L = hl.L(4.0f) + getTextWidth();
-            zu1 zu1Var = this.O0;
-            zu1Var.V2 = L;
-            NumberTextView numberTextView = zu1Var.U2;
-            if (numberTextView != null) {
-                numberTextView.setTranslationX(L);
-            }
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        leb lebVar = null;
+        View view = this.c;
+        seb sebVar = this.b;
+        my0 my0Var = this.d;
+        switch (b) {
+            case 0:
+                dv1 dv1Var = (dv1) my0Var;
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    hm.c3(new vj1(dv1Var, l2, (byte) 24));
+                    dv1Var.dismiss();
+                    sebVar.Y(null);
+                } else {
+                    if ((view instanceof hha) && view.isAttachedToWindow()) {
+                        lebVar = neb.b((hha) view);
+                    }
+                    sebVar.Y(lebVar);
+                }
+                hm.c3(runnable);
+                return;
+            default:
+                sxa sxaVar = (sxa) my0Var;
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l4 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    hm.c3(new naa(sxaVar, l4, (byte) 14));
+                    sebVar.Y(null);
+                    uva uvaVar = sxaVar.U2;
+                    if (uvaVar != null) {
+                        uvaVar.dismiss();
+                        sxaVar.U2 = null;
+                    }
+                } else {
+                    if ((view instanceof hha) && view.isAttachedToWindow()) {
+                        lebVar = neb.b((hha) view);
+                    }
+                    sebVar.Y(lebVar);
+                }
+                hm.c3(runnable2);
+                return;
         }
     }
 }

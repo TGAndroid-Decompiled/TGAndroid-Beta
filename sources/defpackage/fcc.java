@@ -1,58 +1,38 @@
 package defpackage;
-public abstract class fcc {
-    public static final dcc a;
 
-    static {
-        dcc dccVar;
-        if (dac.e && dac.d && !xj.a()) {
-            dccVar = new dcc((byte) 1);
-        } else {
-            dccVar = new dcc((byte) 0);
-        }
-        a = dccVar;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
+public final class fcc extends LinkMovementMethod {
+    public final UndoView a;
+
+    public fcc(UndoView undoView) {
+        this.a = undoView;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
+    @Override
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
+        try {
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
             }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new ecc(i, length2);
-                            }
-                        }
-                    }
-                    i++;
+            if (motionEvent.getAction() == 1) {
+                CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+                if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                    this.a.b(characterStyleArr2[0]);
                 }
-                i2 += i3;
+                Selection.removeSelection(spannable);
+                return true;
             }
+            return super.onTouchEvent(textView, spannable, motionEvent);
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return false;
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        p3d.g(i2 + 4294967296L);
-        return 0;
     }
 }

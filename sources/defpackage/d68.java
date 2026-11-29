@@ -1,35 +1,50 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class d68 implements Runnable {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class d68 extends vtb {
+    public final byte I = 1;
 
-    public d68(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+    public d68(Context context, qm5 qm5Var, int i) {
+        super(context, qm5Var, i);
+    }
+
+    public final void b(Canvas canvas) {
+        super.draw(canvas);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
             case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                if (canvas.isHardwareAccelerated()) {
+                    super.draw(canvas);
+                    return;
+                } else {
+                    blc.a(canvas, this, new nk7(this, (byte) 11));
                     return;
                 }
-                return;
             default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
+                super.draw(canvas);
                 return;
         }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    public d68(Context context, qm5 qm5Var, int i, long j, wqb wqbVar) {
+        super(context, qm5Var, i, j, wqbVar);
     }
 }

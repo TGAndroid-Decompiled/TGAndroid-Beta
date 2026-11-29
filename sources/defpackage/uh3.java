@@ -1,87 +1,55 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class uh3 extends x46 {
-    public boolean I;
-    public boolean J;
-    public ValueAnimator K;
-    public final tj3 L;
-    public final uj3 M;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class uh3 extends la {
+    public final boolean d;
+    public final pj3 e;
 
-    public uh3(uj3 uj3Var, tj3 tj3Var) {
-        this.M = uj3Var;
-        this.L = tj3Var;
+    public uh3(pj3 pj3Var, boolean z) {
+        this.e = pj3Var;
+        this.d = z;
     }
 
     @Override
-    public final int Q0() {
-        tj3 tj3Var = this.L;
-        if (tj3Var.s == 0 && this.M.y3() && tj3Var.w == 2) {
-            return 1;
+    public final boolean D(xa9 xa9Var) {
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        ArrayList arrayList;
+        boolean z = this.d;
+        pj3 pj3Var = this.e;
+        if (z) {
+            arrayList = pj3Var.E;
+        } else {
+            arrayList = pj3Var.y;
         }
-        return 0;
+        return arrayList.size();
     }
 
     @Override
-    public final void a0(oh2 oh2Var, c89 c89Var) {
-        boolean z = f11.a;
-        try {
-            super.a0(oh2Var, c89Var);
-        } catch (IndexOutOfBoundsException e) {
-            cc4.g(e, true);
-            hl.c3(new th3(this.L, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void e0() {
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.K.cancel();
-        }
-        tj3 tj3Var = this.L;
-        if (tj3Var.a.getScrollState() != 1) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.U, 0.0f);
-            this.K = ofFloat;
-            ofFloat.addUpdateListener(new lk(this, tj3Var, (byte) 13));
-            this.K.addListener(new cn2(this, (byte) 7));
-            this.K.setDuration(200L);
-            this.K.setInterpolator(k43.f);
-            this.K.start();
+    public final void t(xa9 xa9Var, int i) {
+        xh3 xh3Var = (xh3) xa9Var.a;
+        xh3Var.b = i;
+        boolean z = this.d;
+        pj3 pj3Var = this.e;
+        if (z) {
+            xh3Var.setDialogId(((vh3) pj3Var.E.get(i)).c);
+        } else {
+            xh3Var.setDialogId(((vh3) pj3Var.y.get(i)).c);
         }
     }
 
     @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.L.a.getPaddingTop();
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        xh3 xh3Var = new xh3(this.e, viewGroup.getContext());
+        boolean z = this.d;
+        xh3Var.O = z;
+        if (z) {
+            xh3Var.d(1.0f, 1.0f, 0.0f, false);
         }
-        super.g1(i, i2);
-    }
-
-    @Override
-    public final int n0(int r23, defpackage.oh2 r24, defpackage.c89 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh3.n0(int, oh2, c89):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, c89 c89Var, int i) {
-        if (this.M.y3() && i == 1) {
-            super.u0(recyclerView, c89Var, i);
-            return;
-        }
-        z46 z46Var = new z46(recyclerView.getContext(), 0);
-        z46Var.a = i;
-        v0(z46Var);
+        return new xa9(xh3Var);
     }
 }

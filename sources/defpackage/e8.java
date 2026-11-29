@@ -1,5 +1,8 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class e8 extends ViewGroup.MarginLayoutParams {
+import android.view.ViewTreeObserver;
+public final class e8 implements ViewTreeObserver.OnScrollChangedListener {
+    @Override
+    public final void onScrollChanged() {
+    }
 }

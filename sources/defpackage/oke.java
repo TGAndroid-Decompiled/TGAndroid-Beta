@@ -1,6 +1,17 @@
 package defpackage;
-public final class oke extends IllegalArgumentException {
-    public oke(int i, int i2) {
-        super(c00.h(i, i2, "Unpaired surrogate at index ", " of "));
+public final class oke implements et7 {
+    public static final oke a = new Object();
+
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

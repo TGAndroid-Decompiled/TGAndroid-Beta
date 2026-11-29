@@ -1,3 +1,12 @@
 package defpackage;
-public final class j9f extends kjf {
+public abstract class j9f {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -24,9 +24,9 @@ public final class y {
     public final Paint b;
     public final Paint c;
     public final Paint d;
-    public final Path e;
-    public final Path f;
-    public final Path g;
+    private final Path e;
+    private final Path f;
+    private final Path g;
     public final RectF h;
     public final RectF i;
     public final float[] j;
@@ -74,7 +74,7 @@ public final class y {
         paint.setStyle(Paint.Style.STROKE);
     }
 
-    public static void d(JSONArray jSONArray, float[] fArr, int i, float... fArr2) {
+    public static void e(JSONArray jSONArray, float[] fArr, int i, float... fArr2) {
         float f;
         for (int i2 = 0; i2 < i; i2++) {
             if (i2 < fArr2.length) {
@@ -89,7 +89,7 @@ public final class y {
         }
     }
 
-    public static long h(float f, float f2, float f3) {
+    public static long i(float f, float f2, float f3) {
         double d = f3;
         double ceil = Math.ceil(f * d);
         double ceil2 = Math.ceil(f2 * d);
@@ -99,14 +99,14 @@ public final class y {
         return 0L;
     }
 
-    public static float j(am2 am2Var, RectF rectF) {
-        int[] iArr = (int[]) am2Var.b;
+    public static float k(hn2 hn2Var, RectF rectF) {
+        int[] iArr = (int[]) hn2Var.b;
         float f = 0.0f;
         float f2 = 0.0f;
         float f3 = 0.0f;
         float f4 = 0.0f;
         for (int i = 0; i < iArr.length; i++) {
-            float max = Math.max(0.0f, ((float[]) am2Var.f)[i]);
+            float max = Math.max(0.0f, ((float[]) hn2Var.f)[i]);
             int i2 = iArr[i];
             if (i2 == 0) {
                 float f5 = max * 3.0f;
@@ -115,8 +115,8 @@ public final class y {
                 f3 += f5;
                 f4 += f5;
             } else if (i2 == 9) {
-                float f6 = ((float[]) am2Var.d)[i];
-                float f7 = ((float[]) am2Var.e)[i];
+                float f6 = ((float[]) hn2Var.d)[i];
+                float f7 = ((float[]) hn2Var.e)[i];
                 float f8 = max * 1.5f;
                 f = Math.max(f, f8 - f6);
                 f3 = Math.max(f3, f6 + f8);
@@ -128,23 +128,23 @@ public final class y {
         return Math.max(Math.max(f, f3), Math.max(f2, f4));
     }
 
-    public static am2 k(ed edVar) {
-        int Z = edVar.Z(64, 5);
-        am2 am2Var = new am2(Z);
+    public static hn2 l(ee eeVar) {
+        int Z = eeVar.Z(64, 5);
+        hn2 hn2Var = new hn2(Z);
         for (int i = 0; i < Z; i++) {
-            ((int[]) am2Var.b)[i] = edVar.k0();
-            ((float[]) am2Var.f)[i] = edVar.e0();
-            ((float[]) am2Var.d)[i] = edVar.e0();
-            ((float[]) am2Var.e)[i] = edVar.e0();
-            ((int[]) am2Var.c)[i] = edVar.k0();
+            ((int[]) hn2Var.b)[i] = eeVar.k0();
+            ((float[]) hn2Var.f)[i] = eeVar.d0();
+            ((float[]) hn2Var.d)[i] = eeVar.d0();
+            ((float[]) hn2Var.e)[i] = eeVar.d0();
+            ((int[]) hn2Var.c)[i] = eeVar.k0();
         }
-        return am2Var;
+        return hn2Var;
     }
 
-    public static void m(ed edVar, int i, int[] iArr, float[] fArr) {
+    public static void n(ee eeVar, int i, int[] iArr, float[] fArr) {
         for (int i2 = 0; i2 < i; i2++) {
-            float max = Math.max(0.0f, Math.min(1.0f, edVar.e0()));
-            iArr[i2] = edVar.k0();
+            float max = Math.max(0.0f, Math.min(1.0f, eeVar.d0()));
+            iArr[i2] = eeVar.k0();
             if (i > 1) {
                 fArr[i2] = max;
             }
@@ -154,7 +154,7 @@ public final class y {
         }
     }
 
-    public final void a(Path path, RectF rectF, float f) {
+    public final void b(Path path, RectF rectF, float f) {
         if (!this.s) {
             path.addRect(rectF, Path.Direction.CW);
             return;
@@ -172,7 +172,7 @@ public final class y {
         }
     }
 
-    public final void b(int i, int i2) {
+    public final void c(int i, int i2) {
         this.v = 0;
         this.w = 0;
         this.y = 0L;
@@ -180,7 +180,7 @@ public final class y {
         this.z = Math.max(67108864L, (Math.max(0, i) << 3) * Math.max(0, i2));
     }
 
-    public final void c(Canvas canvas, Paint paint) {
+    public final void d(Canvas canvas, Paint paint) {
         float f;
         if (this.s) {
             float[] fArr = this.r;
@@ -207,23 +207,23 @@ public final class y {
             canvas.drawRoundRect(rectF, f, f, paint);
         } else {
             Path path = this.e;
-            n(rectF, path);
+            o(rectF, path);
             canvas.drawPath(path, paint);
         }
     }
 
-    public final void e(android.graphics.Canvas r44, defpackage.yzc r45, int r46, defpackage.s0d r47, float r48, boolean r49) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.y.e(android.graphics.Canvas, yzc, int, s0d, float, boolean):void");
+    public final void f(android.graphics.Canvas r50, defpackage.f3d r51, int r52, defpackage.a4d r53, float r54, boolean r55) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.utils.twidget.y.f(android.graphics.Canvas, f3d, int, a4d, float, boolean):void");
     }
 
-    public final void f(Canvas canvas, yzc yzcVar, s0d s0dVar, float f, float f2, float f3, float f4, float f5) {
+    public final void g(Canvas canvas, f3d f3dVar, a4d a4dVar, float f, float f2, float f3, float f4, float f5) {
         boolean z;
         int i;
         RectF rectF = this.A;
         rectF.set(f2, f3, f4, f5);
         this.D = 0L;
-        this.E = h(rectF.width(), rectF.height(), f) << 6;
-        if (Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && yzcVar.c) {
+        this.E = i(rectF.width(), rectF.height(), f) << 6;
+        if (Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && f3dVar.c) {
             z = true;
         } else {
             z = false;
@@ -233,24 +233,24 @@ public final class y {
         } else {
             i = -1;
         }
-        e(canvas, yzcVar, yzcVar.b, s0dVar, f, true);
+        f(canvas, f3dVar, f3dVar.b, a4dVar, f, true);
         if (z) {
             canvas.restoreToCount(i);
         }
     }
 
-    public final Shader g(ed edVar, int i) {
+    public final Shader h(ee eeVar, int i) {
         float[] fArr = this.k;
-        edVar.f0(7, fArr);
+        eeVar.f0(7, fArr);
         float f = fArr[0];
         float f2 = fArr[1];
         float f3 = fArr[2];
         float f4 = fArr[3];
         float f5 = fArr[4];
-        int Z = edVar.Z(4096, 2);
+        int Z = eeVar.Z(4096, 2);
         int[] iArr = new int[Math.max(2, Z)];
         float[] fArr2 = Z == 1 ? new float[]{0.0f, 1.0f} : new float[Math.max(Z, 2)];
-        m(edVar, Z, iArr, fArr2);
+        n(eeVar, Z, iArr, fArr2);
         if (Z < 2) {
             return null;
         }
@@ -260,70 +260,70 @@ public final class y {
         return new RadialGradient(f, f2, Math.max(f5, 0.01f), iArr, fArr2, Shader.TileMode.CLAMP);
     }
 
-    public final void i(eoa eoaVar, float f) {
+    public final void j(ara araVar, float f) {
         Object obj;
         int i;
-        r0d r0dVar = (r0d) qd4.l(1, (ArrayList) eoaVar.h);
-        if (r0dVar.c != null || r0dVar.f != null) {
-            eoaVar.b--;
+        z3d z3dVar = (z3d) te4.l(1, (ArrayList) araVar.h);
+        if (z3dVar.c != null || z3dVar.f != null) {
+            araVar.b--;
         }
         while (true) {
-            int i2 = eoaVar.a;
-            obj = r0dVar.c;
-            if (obj == null && r0dVar.f == null) {
-                i = r0dVar.b;
+            int i2 = araVar.a;
+            obj = z3dVar.c;
+            if (obj == null && z3dVar.f == null) {
+                i = z3dVar.b;
             } else {
                 i = 0;
             }
             if (i2 <= i) {
                 break;
             }
-            eoaVar.t();
+            araVar.t();
         }
         if (obj != null) {
-            zz.j(r0dVar, f);
-            eoaVar.d = r0dVar.a;
+            y00.j(z3dVar, f);
+            araVar.d = z3dVar.a;
         } else {
-            Bitmap bitmap = r0dVar.f;
+            Bitmap bitmap = z3dVar.f;
             if (bitmap != null) {
-                am2 am2Var = r0dVar.i;
-                WidgetClientNative.filterPixels(bitmap, (int[]) am2Var.b, (float[]) am2Var.f, (float[]) am2Var.d, (float[]) am2Var.e, (int[]) am2Var.c, r0dVar.h);
-                eoaVar.d = r0dVar.a;
+                hn2 hn2Var = z3dVar.i;
+                WidgetClientNative.filterPixels(bitmap, (int[]) hn2Var.b, (float[]) hn2Var.f, (float[]) hn2Var.d, (float[]) hn2Var.e, (int[]) hn2Var.c, z3dVar.h);
+                araVar.d = z3dVar.a;
                 Matrix matrix = new Matrix();
-                if (r0dVar.g.invert(matrix)) {
-                    ((Canvas) eoaVar.d).save();
-                    ((Canvas) eoaVar.d).concat(matrix);
-                    ((Canvas) eoaVar.d).drawBitmap(r0dVar.f, r0dVar.d, r0dVar.e, this.c);
-                    ((Canvas) eoaVar.d).restore();
+                if (z3dVar.g.invert(matrix)) {
+                    ((Canvas) araVar.d).save();
+                    ((Canvas) araVar.d).concat(matrix);
+                    ((Canvas) araVar.d).drawBitmap(z3dVar.f, z3dVar.d, z3dVar.e, this.c);
+                    ((Canvas) araVar.d).restore();
                 }
             }
         }
-        eoaVar.a = r0dVar.b;
+        araVar.a = z3dVar.b;
     }
 
-    public final void l(ed edVar, Path path) {
+    public final void m(ee eeVar, Path path) {
         Path.FillType fillType;
         int i;
         int i2;
         int i3;
         path.rewind();
-        int Z = edVar.Z(1048576, 0);
-        int Z2 = edVar.Z(6291456, 1);
-        int i4 = edVar.b;
+        int Z = eeVar.Z(1048576, 0);
+        int Z2 = eeVar.Z(6291456, 1);
+        int i4 = eeVar.b;
         long j = (Z + 3) / 4;
-        yzc yzcVar = (yzc) edVar.c;
-        if ((j << 2) <= yzcVar.d - i4) {
-            edVar.b = (((int) j) << 2) + i4;
+        f3d f3dVar = (f3d) eeVar.c;
+        if ((j << 2) <= f3dVar.d - i4) {
+            eeVar.b = (((int) j) << 2) + i4;
             float[] fArr = this.u;
             if (fArr.length < Z2) {
                 fArr = new float[Math.max(Z2, fArr.length << 1)];
                 this.u = fArr;
             }
-            edVar.f0(Z2, fArr);
+            eeVar.f0(Z2, fArr);
             int i5 = 0;
             int i6 = 0;
             while (i5 < Z) {
-                int i7 = yzcVar.a.get(i4 + i5) & 255;
+                int i7 = f3dVar.a.get(i4 + i5) & 255;
                 if (i7 == 3) {
                     i = 6;
                 } else if (i7 == 2) {
@@ -377,7 +377,7 @@ public final class y {
                 i5 = i2 + 1;
                 i6 = i3;
             }
-            if (edVar.k0() != 0) {
+            if (eeVar.k0() != 0) {
                 fillType = Path.FillType.EVEN_ODD;
             } else {
                 fillType = Path.FillType.WINDING;
@@ -385,10 +385,10 @@ public final class y {
             path.setFillType(fillType);
             return;
         }
-        throw yzc.a();
+        throw f3d.a();
     }
 
-    public final void n(RectF rectF, Path path) {
+    public final void o(RectF rectF, Path path) {
         float[] fArr;
         if (this.s) {
             fArr = this.r;
@@ -403,7 +403,7 @@ public final class y {
         }
     }
 
-    public final boolean o(long j) {
+    public final boolean p(long j) {
         if (j > 0) {
             long j2 = j << 2;
             long j3 = this.z;
@@ -417,9 +417,9 @@ public final class y {
         return false;
     }
 
-    public final boolean p(eoa eoaVar, RectF rectF, float f) {
+    public final boolean q(ara araVar, RectF rectF, float f) {
         Matrix matrix = this.C;
-        if (!((Matrix) eoaVar.f).invert(matrix)) {
+        if (!((Matrix) araVar.f).invert(matrix)) {
             return false;
         }
         RectF rectF2 = this.A;

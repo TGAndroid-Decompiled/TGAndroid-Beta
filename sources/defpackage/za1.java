@@ -1,184 +1,166 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.RippleDrawable;
-import android.util.StateSet;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import android.graphics.Color;
 public final class za1 {
-    public static final int[] p = {16842910, 16842919};
-    public jx2 a;
-    public final ArrayList b = new ArrayList();
-    public int c;
-    public boolean d;
-    public final hf0 e;
-    public final View f;
-    public final Paint g;
-    public Runnable h;
-    public boolean i;
-    public Runnable j;
-    public final p1 k;
-    public boolean l;
-    public final CornerPathEffect m;
-    public boolean n;
-    public final Paint o;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    public za1(View view) {
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.k = new p1(this, (byte) 12);
-        this.f = view;
-        CornerPathEffect cornerPathEffect = new CornerPathEffect(hl.L(12.0f));
-        this.m = cornerPathEffect;
-        paint.setPathEffect(cornerPathEffect);
-        Paint paint2 = new Paint(1);
-        this.o = paint2;
-        paint2.setFilterBitmap(true);
-        paint2.setPathEffect(new CornerPathEffect(hl.L(12.0f)));
-        paint2.setColor(-1);
-        Paint paint3 = new Paint(1);
-        paint3.setFilterBitmap(true);
-        paint3.setColor(-1);
-        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{aob.w0(null, aob.i6, false) & 436207615}), null, new ya1(this, paint3));
-        this.e = rippleDrawable;
-        rippleDrawable.setCallback(view);
+    public za1(float f, float f2, float f3, float f4, float f5, float f6) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        this.e = f5;
+        this.f = f6;
     }
 
-    public final void a(RectF rectF) {
-        int i = this.c + 1;
-        this.c = i;
-        ArrayList arrayList = this.b;
-        if (i > arrayList.size()) {
-            arrayList.add(new RectF());
+    public static za1 a(int i) {
+        float f;
+        imc imcVar = imc.k;
+        float b = n03.b(Color.red(i));
+        float b2 = n03.b(Color.green(i));
+        float b3 = n03.b(Color.blue(i));
+        float[][] fArr = n03.d;
+        float[] fArr2 = fArr[0];
+        float f2 = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
+        float[] fArr3 = fArr[1];
+        float f3 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
+        float[] fArr4 = fArr[2];
+        float f4 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
+        float[][] fArr5 = n03.a;
+        float[] fArr6 = fArr5[0];
+        float f5 = (fArr6[2] * f4) + (fArr6[1] * f3) + (fArr6[0] * f2);
+        float[] fArr7 = fArr5[1];
+        float f6 = fArr7[1] * f3;
+        float f7 = fArr7[2] * f4;
+        float[] fArr8 = fArr5[2];
+        float f8 = (f4 * fArr8[2]) + (f3 * fArr8[1]) + (f2 * fArr8[0]);
+        float[] fArr9 = imcVar.g;
+        float f9 = imcVar.i;
+        float f10 = imcVar.d;
+        float f11 = imcVar.a;
+        float f12 = fArr9[0] * f5;
+        float f13 = fArr9[1] * (f7 + f6 + (fArr7[0] * f2));
+        float f14 = fArr9[2] * f8;
+        float f15 = imcVar.h;
+        float pow = (float) Math.pow((Math.abs(f12) * f15) / 100.0d, 0.42d);
+        float pow2 = (float) Math.pow((Math.abs(f13) * f15) / 100.0d, 0.42d);
+        float pow3 = (float) Math.pow((Math.abs(f14) * f15) / 100.0d, 0.42d);
+        float signum = ((Math.signum(f12) * 400.0f) * pow) / (pow + 27.13f);
+        float signum2 = ((Math.signum(f13) * 400.0f) * pow2) / (pow2 + 27.13f);
+        float signum3 = ((Math.signum(f14) * 400.0f) * pow3) / (pow3 + 27.13f);
+        double d = signum3;
+        float f16 = ((float) (((signum2 * (-12.0d)) + (signum * 11.0d)) + d)) / 11.0f;
+        float f17 = ((float) ((signum + signum2) - (d * 2.0d))) / 9.0f;
+        float f18 = signum2 * 20.0f;
+        float z = b10.z(signum3, 21.0f, (signum * 20.0f) + f18, 20.0f);
+        float f19 = (((signum * 40.0f) + f18) + signum3) / 20.0f;
+        float atan2 = (((float) Math.atan2(f17, f16)) * 180.0f) / 3.1415927f;
+        if (atan2 < 0.0f) {
+            atan2 += 360.0f;
+        } else if (atan2 >= 360.0f) {
+            atan2 -= 360.0f;
         }
-        ((RectF) arrayList.get(this.c - 1)).set(rectF);
-    }
-
-    public final boolean b(MotionEvent motionEvent) {
-        Runnable runnable;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        View view = this.f;
-        p1 p1Var = this.k;
-        hf0 hf0Var = this.e;
-        if (action == 0) {
-            for (int i = 0; i < this.c; i++) {
-                float f = x;
-                float f2 = y;
-                if (((RectF) this.b.get(i)).contains(f, f2)) {
-                    this.d = true;
-                    if (hf0Var != null) {
-                        hf0Var.setHotspot(f, f2);
-                        hf0Var.setState(p);
-                    }
-                    hl.r(p1Var);
-                    if (this.l) {
-                        hl.d3(p1Var, ViewConfiguration.getLongPressTimeout());
-                    }
-                    view.invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            if (motionEvent.getAction() == 2 && this.d && hf0Var != null) {
-                hf0Var.setHotspot(x, y);
-            }
+        float f20 = (3.1415927f * atan2) / 180.0f;
+        float pow4 = ((float) Math.pow((f19 * imcVar.b) / f11, f10 * imcVar.j)) * 100.0f;
+        if (atan2 < 20.14d) {
+            f = atan2 + 360.0f;
         } else {
-            if (this.d) {
-                if (motionEvent.getAction() == 1 && (runnable = this.h) != null) {
-                    runnable.run();
-                }
-                view.playSoundEffect(0);
-                if (hf0Var != null) {
-                    hf0Var.setState(StateSet.NOTHING);
-                }
-                this.d = false;
-                view.invalidate();
-            }
-            hl.r(p1Var);
+            f = atan2;
         }
-        return this.d;
+        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, imcVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos(((f * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * imcVar.e) * imcVar.c) * ((float) Math.sqrt((f17 * f17) + (f16 * f16)))) / (z + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
+        float f21 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
+        float log = ((float) Math.log((f9 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
+        double d2 = f20;
+        return new za1(atan2, pow5, pow4, f21, log * ((float) Math.cos(d2)), log * ((float) Math.sin(d2)));
     }
 
-    public final void c(Canvas canvas, Paint paint) {
-        int i = this.c;
-        CornerPathEffect cornerPathEffect = this.m;
-        hf0 hf0Var = this.e;
-        int i2 = 0;
-        ArrayList arrayList = this.b;
-        if (i > 1) {
-            if (!this.i) {
-                jx2 jx2Var = this.a;
-                if (jx2Var == null) {
-                    this.a = new jx2(0);
-                } else {
-                    jx2Var.rewind();
-                }
-                int i3 = 0;
-                int i4 = 0;
-                int i5 = 0;
-                int i6 = 0;
-                while (true) {
-                    int i7 = this.c;
-                    if (i2 >= i7) {
-                        break;
-                    }
-                    int i8 = i2 + 1;
-                    if (i8 < i7) {
-                        float f = ((RectF) arrayList.get(i2)).right;
-                        float f2 = ((RectF) arrayList.get(i8)).right;
-                        if (Math.abs(f - f2) < hl.L(4.0f)) {
-                            float max = Math.max(f, f2);
-                            ((RectF) arrayList.get(i2)).right = max;
-                            ((RectF) arrayList.get(i8)).right = max;
-                        }
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).bottom > i3) {
-                        i3 = (int) ((RectF) arrayList.get(i2)).bottom;
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).right > i4) {
-                        i4 = (int) ((RectF) arrayList.get(i2)).right;
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).left < i5) {
-                        i5 = (int) ((RectF) arrayList.get(i2)).left;
-                    }
-                    if (i2 == 0 || ((RectF) arrayList.get(i2)).top < i6) {
-                        i6 = (int) ((RectF) arrayList.get(i2)).top;
-                    }
-                    this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
-                    if (hf0Var != null) {
-                        hf0Var.setBounds(i5, i6, i4, i3);
-                    }
-                    i2 = i8;
-                }
-                this.a.a();
-                this.i = true;
+    public static za1 b(float f, float f2, float f3) {
+        imc imcVar;
+        float f4 = imc.k.d;
+        float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
+        float log = ((float) Math.log((imcVar.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
+        double d = (3.1415927f * f3) / 180.0f;
+        return new za1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
+    }
+
+    public final int c(imc imcVar) {
+        float f;
+        float f2 = this.b;
+        int i = (f2 > 0.0d ? 1 : (f2 == 0.0d ? 0 : -1));
+        float f3 = this.c;
+        if (i != 0) {
+            double d = f3;
+            if (d != 0.0d) {
+                f = f2 / ((float) Math.sqrt(d / 100.0d));
+                float f4 = imcVar.f;
+                float f5 = imcVar.h;
+                float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
+                double d2 = (this.a * 3.1415927f) / 180.0f;
+                float pow2 = imcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / imcVar.d) / imcVar.j));
+                float cos = ((float) (Math.cos(2.0d + d2) + 3.8d)) * 0.25f * 3846.1538f * imcVar.e * imcVar.c;
+                float f6 = pow2 / imcVar.b;
+                float sin = (float) Math.sin(d2);
+                float cos2 = (float) Math.cos(d2);
+                float x = (((0.305f + f6) * 23.0f) * pow) / (((pow * 108.0f) * sin) + b10.x(pow, 11.0f, cos2, cos * 23.0f));
+                float f7 = cos2 * x;
+                float f8 = x * sin;
+                float f9 = f6 * 460.0f;
+                float z = b10.z(f8, 288.0f, (451.0f * f7) + f9, 1403.0f);
+                float c = b10.c(f8, 261.0f, f9 - (891.0f * f7), 1403.0f);
+                float c2 = b10.c(f8, 6300.0f, f9 - (f7 * 220.0f), 1403.0f);
+                float f10 = 100.0f / f5;
+                float signum = Math.signum(z) * f10 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z) * 27.13d) / (400.0d - Math.abs(z))), 2.380952380952381d));
+                float signum2 = Math.signum(c) * f10 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
+                float[] fArr = imcVar.g;
+                float f11 = signum / fArr[0];
+                float f12 = signum2 / fArr[1];
+                float signum3 = ((Math.signum(c2) * f10) * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d))) / fArr[2];
+                float[][] fArr2 = n03.b;
+                float[] fArr3 = fArr2[0];
+                float f13 = (fArr3[2] * signum3) + (fArr3[1] * f12) + (fArr3[0] * f11);
+                float[] fArr4 = fArr2[1];
+                float f14 = fArr4[1] * f12;
+                float f15 = fArr4[2] * signum3;
+                float[] fArr5 = fArr2[2];
+                return co2.e(f13, f15 + f14 + (fArr4[0] * f11), (signum3 * fArr5[2]) + (f12 * fArr5[1]) + (f11 * fArr5[0]));
             }
-            paint.setPathEffect(cornerPathEffect);
-            jx2 jx2Var2 = this.a;
-            if (jx2Var2 != null) {
-                canvas.drawPath(jx2Var2, paint);
-            }
-        } else if (i == 1) {
-            if (hf0Var != null) {
-                hf0Var.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
-            }
-            if (this.n) {
-                paint.setPathEffect(null);
-                float min = Math.min(((RectF) arrayList.get(0)).width(), ((RectF) arrayList.get(0)).height()) / 2.0f;
-                canvas.drawRoundRect((RectF) arrayList.get(0), min, min, paint);
-                return;
-            }
-            paint.setPathEffect(cornerPathEffect);
-            canvas.drawRoundRect((RectF) arrayList.get(0), 0.0f, 0.0f, paint);
         }
+        f = 0.0f;
+        float f42 = imcVar.f;
+        float f52 = imcVar.h;
+        float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
+        double d22 = (this.a * 3.1415927f) / 180.0f;
+        float pow22 = imcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / imcVar.d) / imcVar.j));
+        float cos3 = ((float) (Math.cos(2.0d + d22) + 3.8d)) * 0.25f * 3846.1538f * imcVar.e * imcVar.c;
+        float f62 = pow22 / imcVar.b;
+        float sin2 = (float) Math.sin(d22);
+        float cos22 = (float) Math.cos(d22);
+        float x2 = (((0.305f + f62) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + b10.x(pow3, 11.0f, cos22, cos3 * 23.0f));
+        float f72 = cos22 * x2;
+        float f82 = x2 * sin2;
+        float f92 = f62 * 460.0f;
+        float z2 = b10.z(f82, 288.0f, (451.0f * f72) + f92, 1403.0f);
+        float c3 = b10.c(f82, 261.0f, f92 - (891.0f * f72), 1403.0f);
+        float c22 = b10.c(f82, 6300.0f, f92 - (f72 * 220.0f), 1403.0f);
+        float f102 = 100.0f / f52;
+        float signum4 = Math.signum(z2) * f102 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(z2) * 27.13d) / (400.0d - Math.abs(z2))), 2.380952380952381d));
+        float signum22 = Math.signum(c3) * f102 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
+        float[] fArr6 = imcVar.g;
+        float f112 = signum4 / fArr6[0];
+        float f122 = signum22 / fArr6[1];
+        float signum32 = ((Math.signum(c22) * f102) * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d))) / fArr6[2];
+        float[][] fArr22 = n03.b;
+        float[] fArr32 = fArr22[0];
+        float f132 = (fArr32[2] * signum32) + (fArr32[1] * f122) + (fArr32[0] * f112);
+        float[] fArr42 = fArr22[1];
+        float f142 = fArr42[1] * f122;
+        float f152 = fArr42[2] * signum32;
+        float[] fArr52 = fArr22[2];
+        return co2.e(f132, f152 + f142 + (fArr42[0] * f112), (signum32 * fArr52[2]) + (f122 * fArr52[1]) + (f112 * fArr52[0]));
     }
 }

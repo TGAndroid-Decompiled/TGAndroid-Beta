@@ -1,16 +1,18 @@
 package defpackage;
+public final class g93 extends gy2 {
+    public Object a;
+    public int b;
+    public final h93 c;
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface g93 {
-    String c() default "";
+    public g93(h93 h93Var, fy2 fy2Var) {
+        super(fy2Var);
+        this.c = h93Var;
+    }
 
-    String f() default "";
-
-    int[] l() default {};
-
-    String m() default "";
-
-    int v() default 1;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.c(null, this);
+    }
 }

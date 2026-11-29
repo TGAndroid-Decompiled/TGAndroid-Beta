@@ -1,12 +1,17 @@
 package defpackage;
-public final class kle extends u4e {
-    public final void c(dne dneVar) {
-        b();
-        wle.q((wle) this.b, (wne) dneVar.a());
+public final class kle implements et7 {
+    public static final kle a = new Object();
+
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)));
     }
 
-    public final void d(mve mveVar) {
-        b();
-        wle.s((wle) this.b, (uve) mveVar.a());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

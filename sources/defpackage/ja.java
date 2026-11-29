@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ja extends qie {
+public final class ja extends eme {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ja extends qie {
                 }
                 return kaVar.equals(kaVar2);
             default:
-                k0c k0cVar = (k0c) this.b.get(i);
-                k0c k0cVar2 = (k0c) this.c.get(i2);
-                if (k0cVar.a != k0cVar2.a || !Objects.equals(k0cVar.b, k0cVar2.b)) {
+                l3c l3cVar = (l3c) this.b.get(i);
+                l3c l3cVar2 = (l3c) this.c.get(i2);
+                if (l3cVar.a != l3cVar2.a || !Objects.equals(l3cVar.b, l3cVar2.b)) {
                     return false;
                 }
                 return true;

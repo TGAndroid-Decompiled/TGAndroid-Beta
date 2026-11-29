@@ -14,7 +14,7 @@ public final class f extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
         ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
-        tw twVar = oVar.L;
+        sx sxVar = oVar.L;
         if (articleViewer$WindowView.e) {
             oVar.v0[0].setBackgroundDrawable(null);
             m[] mVarArr = oVar.v0;
@@ -24,26 +24,26 @@ public final class f extends AnimatorListenerAdapter {
             oVar.i0.i();
             oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
             oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
-            if (twVar != null) {
-                twVar.y();
+            if (sxVar != null) {
+                sxVar.z();
             }
-            Object l = qd4.l(1, oVar.e0);
+            Object l = te4.l(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            amb ambVar = oVar.Q0;
-            ambVar.z0 = oVar.v0[0].d;
-            ambVar.e(true);
+            cpb cpbVar = oVar.Q0;
+            cpbVar.z0 = oVar.v0[0].d;
+            cpbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (l instanceof aw) {
-                ((aw) l).a();
+            if (l instanceof zw) {
+                ((zw) l).a();
             }
             if (l instanceof TLRPC.WebPage) {
-                rxc.o((TLRPC.WebPage) l);
+                z0d.o((TLRPC.WebPage) l);
             }
-        } else if (twVar != null) {
-            twVar.release();
+        } else if (sxVar != null) {
+            sxVar.release();
             oVar.p();
         } else {
             oVar.S();

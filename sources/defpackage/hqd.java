@@ -1,17 +1,40 @@
 package defpackage;
-public final class hqd implements zq7 {
-    public static final hqd a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+public final class hqd extends xnd {
+    public final transient qqd c;
+    public final transient kqd d;
+
+    public hqd(qqd qqdVar, kqd kqdVar) {
+        this.c = qqdVar;
+        this.d = kqdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.c.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.d.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override
+    public final end k() {
+        return this.d;
+    }
+
+    @Override
+    public final int size() {
+        return this.c.h;
     }
 }

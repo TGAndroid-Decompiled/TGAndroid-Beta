@@ -1,22 +1,21 @@
 package defpackage;
 
-import android.os.Parcel;
-public abstract class rre extends u3d implements xwe {
-    public rre() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
-    }
-
-    @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
+import java.nio.ByteBuffer;
+public abstract class rre {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
             }
-            zze();
-            return true;
+            if (i4 == 0) {
+                i3++;
+            } else {
+                i3 = 0;
+            }
+            i++;
         }
-        ild.b(parcel);
-        t((mae) ild.a(parcel, mae.CREATOR));
-        return true;
+        return i2;
     }
 }

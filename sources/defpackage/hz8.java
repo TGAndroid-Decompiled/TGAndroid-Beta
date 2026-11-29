@@ -1,42 +1,99 @@
 package defpackage;
+public final class hz8 implements bgc {
+    public final byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public vb4 d;
+    public final ft7 e;
 
-import org.telegram.ui.ActionBar.e;
-public final class hz8 implements Runnable {
-    public final byte a = 1;
-    public final String b;
-    public final pcc c;
-    public final e d;
-
-    public hz8(String str, pcc pccVar, e eVar) {
-        this.b = str;
-        this.c = pccVar;
-        this.d = eVar;
+    public hz8(ft7 ft7Var, byte b) {
+        this.a = b;
+        this.e = ft7Var;
     }
 
     @Override
-    public final void run() {
+    public final bgc b(String str) {
         byte b = this.a;
-        e eVar = this.d;
-        pcc pccVar = this.c;
-        String str = this.b;
+        ft7 ft7Var = this.e;
         switch (b) {
             case 0:
-                jz8.p(eVar, 0, new hz8(str, pccVar, eVar));
-                return;
-            default:
-                if (str != null) {
-                    pccVar.a(str);
-                    return;
-                } else {
-                    d31.b0(eVar).N(ob6.M0(2131745589, null), ob6.M0(2131751070, null)).j();
-                    return;
+                if (!this.b) {
+                    this.b = true;
+                    ((fz8) ft7Var).i(this.d, str, this.c);
+                    return this;
                 }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((agd) ft7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((qgd) ft7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((pqd) ft7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((tsd) ft7Var).c(this.d, str, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
         }
     }
 
-    public hz8(e eVar, String str, pcc pccVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = pccVar;
+    @Override
+    public final bgc c(boolean z) {
+        byte b = this.a;
+        ft7 ft7Var = this.e;
+        switch (b) {
+            case 0:
+                if (!this.b) {
+                    this.b = true;
+                    ((fz8) ft7Var).c(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((agd) ft7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 2:
+                if (!this.b) {
+                    this.b = true;
+                    ((qgd) ft7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            case 3:
+                if (!this.b) {
+                    this.b = true;
+                    ((pqd) ft7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+            default:
+                if (!this.b) {
+                    this.b = true;
+                    ((tsd) ft7Var).h(this.d, z ? 1 : 0, this.c);
+                    return this;
+                }
+                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+        }
     }
 }

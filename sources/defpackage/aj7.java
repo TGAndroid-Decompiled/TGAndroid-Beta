@@ -1,25 +1,20 @@
 package defpackage;
 
-import java.io.FileInputStream;
-import java.nio.channels.FileLock;
-public final class aj7 extends ax2 {
-    public xj7 a;
-    public FileInputStream b;
-    public FileLock c;
-    public boolean d;
-    public Object e;
-    public final bj7 f;
-    public int h;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class aj7 extends c4 {
+    public static final Parcelable.Creator<aj7> CREATOR = new b9d((byte) 1);
+    public final PendingIntent a;
 
-    public aj7(bj7 bj7Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.f = bj7Var;
+    public aj7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= Integer.MIN_VALUE;
-        return this.f.e(null, this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.s(parcel, r);
     }
 }

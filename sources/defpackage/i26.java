@@ -1,29 +1,33 @@
 package defpackage;
-public final class i26 implements vw8 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile vw8 b;
 
-    public i26(vw8 vw8Var) {
-        this.b = vw8Var;
+import android.content.DialogInterface;
+import org.telegram.ui.LaunchActivity;
+public final class i26 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final LaunchActivity b;
+
+    public i26(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
     @Override
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.a;
-                if (obj == obj3) {
-                    obj = this.b.get();
-                    this.a = obj;
-                    this.b = null;
-                }
-            }
-            return obj;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                launchActivity.w1 = false;
+                return;
+            case 1:
+                String str2 = LaunchActivity.C1;
+                hm.d3(new p16(launchActivity, (byte) 10), 30000L);
+                return;
+            default:
+                String str3 = LaunchActivity.C1;
+                hm.d3(new p16(launchActivity, (byte) 0), 30000L);
+                return;
         }
-        return obj2;
     }
 }

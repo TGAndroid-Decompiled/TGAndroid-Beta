@@ -1,32 +1,39 @@
 package defpackage;
-public final class ymc implements Runnable {
-    public final byte a;
-    public final dnc b;
-    public final int c;
 
-    public ymc(dnc dncVar, int i, byte b) {
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
+public final class ymc implements View.OnClickListener {
+    public final byte a;
+    public final pnc b;
+    public final VoIPService c;
+
+    public ymc(pnc pncVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = dncVar;
-        this.c = i;
+        this.b = pncVar;
+        this.c = voIPService;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        dnc dncVar = this.b;
+        VoIPService voIPService = this.c;
+        pnc pncVar = this.b;
         switch (b) {
             case 0:
-                hl.c3(new ymc(dncVar, i, (byte) 2));
-                return;
-            case 1:
-                hl.c3(new ymc(dncVar, i, (byte) 3));
-                return;
-            case 2:
-                dncVar.c(i);
+                hm.c3(new anc(pncVar, (byte) 8));
+                int i = pncVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    return;
+                }
                 return;
             default:
-                dncVar.a(i);
+                hm.c3(new anc(pncVar, (byte) 10));
+                int i2 = pncVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    return;
+                }
                 return;
         }
     }

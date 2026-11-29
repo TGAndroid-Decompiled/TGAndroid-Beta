@@ -1,620 +1,352 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.opengl.GLUtils;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Utilities;
-public final class fnb extends uo3 {
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public volatile boolean T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public final ArrayList X;
-    public boolean a;
-    public final AtomicBoolean b;
-    public final SurfaceTexture c;
-    public cnb d;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import java.util.Arrays;
+import java.util.HashMap;
+public final class fnb {
+    public int a;
+    public int b;
+    public float[] c;
+    public int d;
     public int e;
-    public int f;
-    public EGL10 h;
-    public EGLDisplay n;
-    public EGLConfig r;
-    public EGLSurface s;
-    public EGLContext w;
-    public int x;
-    public int y;
+    public Object f;
+    public Object g;
 
-    public fnb(SurfaceTexture surfaceTexture, cnb cnbVar, cnb cnbVar2, int i, int i2) {
-        super("ThanosEffect.DrawingThread", false);
-        this.b = new AtomicBoolean(true);
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.W = false;
-        this.X = new ArrayList();
-        this.c = surfaceTexture;
-        this.d = cnbVar2;
-        this.e = i;
-        this.f = i2;
-        start();
-    }
-
-    public final void a(enb enbVar) {
-        int i = 0;
-        GLES20.glGenTextures(1, enbVar.A, 0);
-        GLES20.glBindTexture(3553, enbVar.A[0]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLUtils.texImage2D(3553, 0, enbVar.C, 0);
-        GLES20.glBindTexture(3553, 0);
-        enbVar.C.recycle();
-        enbVar.C = null;
-        if (enbVar.D) {
-            ArrayList arrayList = this.U;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((enb) obj).a();
-            }
-            this.U.clear();
-        }
-        this.U.add(enbVar);
-        this.T = true;
-    }
-
-    public final void b(float f, View view, Runnable runnable) {
-        if (!this.b.get()) {
-            if (view != null) {
-                view.setVisibility(8);
-            }
-            if (runnable != null) {
-                hl.c3(runnable);
-            }
-            cnb cnbVar = this.d;
-            if (cnbVar != null) {
-                hl.c3(cnbVar);
-                this.d = null;
+    public fnb(byte b) {
+        switch (b) {
+            case 1:
+                this.a = -1;
+                this.b = 1;
+                this.f = new float[126];
+                this.g = new byte[4096];
                 return;
-            }
-            return;
-        }
-        enb enbVar = new enb(this, view, f, runnable);
-        getHandler();
-        this.T = true;
-        postRunnable(new dnb(this, enbVar, (byte) 2));
-    }
-
-    public final void c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        if (!this.b.get()) {
-            hl.c3(new gya(runnable, runnable2, (byte) 1));
-            hnb.b(this.d);
-            this.d = null;
-            return;
-        }
-        enb enbVar = new enb(this, matrix, bitmap, runnable, runnable2);
-        getHandler();
-        this.T = true;
-        postRunnable(new dnb(this, enbVar, (byte) 1));
-    }
-
-    public final void d(ArrayList arrayList, Runnable runnable) {
-        if (!this.b.get()) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((View) arrayList.get(i)).setVisibility(8);
-            }
-            if (runnable != null) {
-                hl.c3(runnable);
-            }
-            cnb cnbVar = this.d;
-            if (cnbVar != null) {
-                hl.c3(cnbVar);
-                this.d = null;
+            default:
+                this.c = new float[8];
                 return;
-            }
-            return;
         }
-        enb enbVar = new enb(this, arrayList, runnable);
-        this.T = true;
-        postRunnable(new dnb(this, enbVar, (byte) 0));
     }
 
-    public final void e() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        long j;
-        double d;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        int i2;
-        int i3;
-        int j2;
-        int i4;
+    public final Bitmap a(String str, int i, int i2, HashMap hashMap, Bitmap bitmap, float f, int i3, int i4) {
+        w54 w54Var;
         int i5;
+        Bitmap createBitmap;
+        boolean z;
+        char c;
+        boolean z2;
+        Bitmap bitmap2;
+        char c2;
+        boolean z3;
+        boolean z4;
         int i6;
-        if (this.b.get()) {
-            GLES20.glClear(16384);
-            int i7 = 0;
-            int i8 = 0;
-            while (i8 < this.U.size()) {
-                enb enbVar = (enb) this.U.get(i8);
-                if (enbVar.d) {
-                    ArrayList arrayList3 = this.U;
-                    int i9 = 0;
-                    for (int i10 = 0; i10 < arrayList3.size(); i10++) {
-                        i9 += ((enb) arrayList3.get(i10)).u;
+        boolean z5;
+        int i7;
+        float f2;
+        int i8;
+        float f3;
+        int i9;
+        float f4;
+        Bitmap bitmap3;
+        Paint paint;
+        int i10 = i4;
+        float[] fArr = this.c;
+        if (!str.isEmpty()) {
+            if (i >= 0 && i2 >= 0) {
+                n44 n44Var = n44.a;
+                if (hashMap.containsKey(n44Var)) {
+                    w54Var = w54.valueOf(hashMap.get(n44Var).toString());
+                } else {
+                    w54Var = w54.L;
+                }
+                n44 n44Var2 = n44.c;
+                if (hashMap.containsKey(n44Var2)) {
+                    i5 = Integer.parseInt(hashMap.get(n44Var2).toString());
+                } else {
+                    i5 = 4;
+                }
+                sk0 sk0Var = (sk0) p44.b(str, w54Var, hashMap).f;
+                this.f = sk0Var;
+                if (sk0Var != null) {
+                    int i11 = sk0Var.b;
+                    int i12 = sk0Var.c;
+                    for (int i13 = 0; i13 < i11 && b(i13, 0); i13++) {
+                        this.d++;
                     }
-                    float f5 = enbVar.u;
-                    float f6 = f5 / i9;
-                    int[] iArr = enbVar.B;
-                    int i11 = enbVar.t;
-                    int o = xea.o();
-                    int i12 = 120000;
-                    if (o != 1) {
-                        if (o != 2) {
-                            i3 = 30000;
-                        } else {
-                            i3 = 120000;
-                        }
+                    int i14 = i5 << 1;
+                    int i15 = i11 + i14;
+                    int i16 = i14 + i12;
+                    int min = Math.min(Math.max(i, i15) / i15, Math.max(i2, i16) / i16);
+                    int i17 = min * i11;
+                    int i18 = i17 + 32;
+                    if (bitmap != null && bitmap.getWidth() == i18) {
+                        createBitmap = bitmap;
                     } else {
-                        i3 = 60000;
+                        createBitmap = Bitmap.createBitmap(i18, i18, Bitmap.Config.ARGB_8888);
                     }
-                    if (!enbVar.E.a) {
-                        i12 = i3;
+                    Canvas canvas = new Canvas(createBitmap);
+                    canvas.drawColor(i3);
+                    Paint paint2 = new Paint(1);
+                    paint2.setColor(i10);
+                    GradientDrawable gradientDrawable = new GradientDrawable();
+                    gradientDrawable.setShape(0);
+                    gradientDrawable.setCornerRadii(fArr);
+                    float f5 = min;
+                    int round = Math.round((i17 / 4.65f) / f5);
+                    this.a = round;
+                    if (round % 2 != i11 % 2) {
+                        round++;
+                        this.a = round;
                     }
-                    if (enbVar.D) {
-                        i12 /= 2;
+                    this.b = (i11 - round) / 2;
+                    int i19 = (round * min) - 24;
+                    this.e = i19;
+                    int i20 = (i18 - i19) / 2;
+                    paint2.setColor(i10);
+                    float f6 = this.d;
+                    float f7 = i18;
+                    if (Color.alpha(i3) == 0) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
-                    float max = Math.max(hl.N(0.4f), 1.0f);
-                    enbVar.s = Utilities.j((int) ((i2 * i11) / (max * max)), (int) (i12 * f6), 10);
-                    float f7 = i11;
-                    float f8 = f7 / f5;
-                    int round = (int) Math.round(Math.sqrt(j2 / f8));
-                    enbVar.w = round;
-                    enbVar.v = Math.round(enbVar.s / round);
+                    gradientDrawable.setShape(0);
+                    gradientDrawable.setCornerRadii(fArr);
+                    Path path = new Path();
+                    RectF rectF = new RectF();
+                    int i21 = 0;
                     while (true) {
-                        i4 = enbVar.v;
-                        i5 = enbVar.w;
-                        i6 = i4 * i5;
-                        if (i6 >= enbVar.s) {
+                        float f8 = f7;
+                        c = 3;
+                        if (i21 >= 3) {
                             break;
-                        } else if (i4 / i5 < f8) {
-                            enbVar.v = i4 + 1;
+                        }
+                        if (i21 == 0) {
+                            i8 = i21;
+                            f3 = 16.0f;
+                            f2 = 16.0f;
+                        } else if (i21 == 1) {
+                            f2 = (f8 - (f6 * f5)) - 16.0f;
+                            int i22 = i21;
+                            f3 = 16.0f;
+                            i8 = i22;
                         } else {
-                            enbVar.w = i5 + 1;
+                            f2 = 16.0f;
+                            i8 = i21;
+                            f3 = (f8 - (f6 * f5)) - 16.0f;
                         }
-                    }
-                    enbVar.s = i6;
-                    enbVar.x = Math.max(f7 / i4, f5 / i5);
-                    GLES20.glGenBuffers(2, iArr, 0);
-                    for (int i13 = 0; i13 < 2; i13++) {
-                        GLES20.glBindBuffer(34962, iArr[i13]);
-                        GLES20.glBufferData(34962, enbVar.s * 28, null, 35048);
-                    }
-                    if (enbVar.e != null) {
-                        this.V.add(enbVar);
-                    }
-                }
-                this.W = true;
-                int[] iArr2 = enbVar.B;
-                boolean z = enbVar.D;
-                float f9 = enbVar.m;
-                int i14 = enbVar.u;
-                int i15 = enbVar.t;
-                Matrix matrix = enbVar.r;
-                fnb fnbVar = enbVar.E;
-                long nanoTime = System.nanoTime();
-                if (enbVar.b < 0) {
-                    d = 0.0d;
-                } else {
-                    d = (nanoTime - j) / 1.0E9d;
-                }
-                enbVar.b = nanoTime;
-                if (enbVar.n && !enbVar.o) {
-                    matrix.reset();
-                    matrix.postScale(i15, i14);
-                    matrix.postTranslate(enbVar.i, enbVar.j);
-                    enbVar.c();
-                }
-                enbVar.c = (float) ((f9 * d) + enbVar.c);
-                GLES20.glUniformMatrix3fv(fnbVar.y, 1, false, enbVar.p, 0);
-                int i16 = fnbVar.E;
-                if (enbVar.d) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                GLES20.glUniform1f(i16, f);
-                GLES20.glUniform1f(fnbVar.F, enbVar.c);
-                GLES20.glUniform1f(fnbVar.G, ((float) d) * f9);
-                GLES20.glUniform1f(fnbVar.H, enbVar.s);
-                GLES20.glUniform3f(fnbVar.J, enbVar.v, enbVar.w, enbVar.x);
-                GLES20.glUniform2f(fnbVar.Q, enbVar.g, enbVar.h);
-                int i17 = fnbVar.R;
-                if (z) {
-                    f2 = 0.8f;
-                } else {
-                    f2 = 1.0f;
-                }
-                GLES20.glUniform1f(i17, f2);
-                int i18 = fnbVar.S;
-                if (z) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.6f;
-                }
-                GLES20.glUniform1f(i18, f3);
-                GLES20.glUniform2f(fnbVar.K, i15, i14);
-                GLES20.glUniform1f(fnbVar.L, enbVar.y);
-                GLES20.glUniform2f(fnbVar.M, 0.0f, 0.0f);
-                GLES20.glUniform1f(fnbVar.O, enbVar.k);
-                GLES20.glUniform1f(fnbVar.P, enbVar.l);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, enbVar.A[0]);
-                GLES20.glUniform1i(fnbVar.N, 0);
-                GLES20.glBindBuffer(34962, iArr2[enbVar.z]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
-                GLES20.glEnableVertexAttribArray(2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
-                GLES20.glEnableVertexAttribArray(3);
-                GLES30.glBindBufferBase(35982, 0, iArr2[1 - enbVar.z]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
-                GLES20.glEnableVertexAttribArray(2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
-                GLES20.glEnableVertexAttribArray(3);
-                GLES30.glBeginTransformFeedback(0);
-                GLES20.glDrawArrays(0, 0, enbVar.s);
-                GLES30.glEndTransformFeedback();
-                GLES20.glBindBuffer(34962, 0);
-                GLES20.glBindBuffer(35982, 0);
-                enbVar.d = false;
-                enbVar.z = 1 - enbVar.z;
-                float f10 = enbVar.c;
-                float f11 = enbVar.l;
-                if (enbVar.D) {
-                    f4 = 2.0f;
-                } else {
-                    f4 = 0.9f;
-                }
-                if (f10 > f11 + f4) {
-                    enbVar.a();
-                    this.U.remove(i8);
-                    i = 1;
-                    this.T = !this.U.isEmpty();
-                    i8--;
-                } else {
-                    i = 1;
-                }
-                i8 += i;
-            }
-            while (true) {
-                int glGetError = GLES20.glGetError();
-                if (glGetError != 0) {
-                    cc4.d("thanos gles error " + glGetError);
-                } else {
-                    try {
-                        break;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        int i19 = 0;
-                        while (true) {
-                            int size = this.V.size();
-                            arrayList = this.V;
-                            if (i19 >= size) {
-                                break;
-                            }
-                            hl.c3(((enb) arrayList.get(i19)).e);
-                            i19++;
+                        if (z) {
+                            f4 = f6;
+                            bitmap3 = createBitmap;
+                            float f9 = (f4 - 1.0f) * f5;
+                            paint = paint2;
+                            i9 = i20;
+                            rectF.set(f2 + f5, f3 + f5, f2 + f9, f3 + f9);
+                            float f10 = ((f4 * f5) / 4.0f) * f;
+                            path.reset();
+                            path.addRoundRect(rectF, f10, f10, Path.Direction.CW);
+                            path.close();
+                            canvas.save();
+                            canvas.clipPath(path, Region.Op.DIFFERENCE);
+                        } else {
+                            i9 = i20;
+                            f4 = f6;
+                            bitmap3 = createBitmap;
+                            paint = paint2;
                         }
-                        arrayList.clear();
-                        while (true) {
-                            int size2 = this.U.size();
-                            ArrayList arrayList4 = this.U;
-                            if (i7 < size2) {
-                                ((enb) arrayList4.get(i7)).a();
-                                i7++;
-                            } else {
-                                arrayList4.clear();
-                                hl.c3(new osa((byte) 7));
-                                h();
-                                return;
-                            }
+                        float f11 = f4 * f5;
+                        Arrays.fill(fArr, (f11 / 3.0f) * f);
+                        gradientDrawable.setColor(i10);
+                        RectF rectF2 = rectF;
+                        gradientDrawable.setBounds((int) f2, (int) f3, (int) (f2 + f11), (int) (f3 + f11));
+                        gradientDrawable.draw(canvas);
+                        float f12 = f2 + f5;
+                        float f13 = f3 + f5;
+                        float f14 = (f4 - 1.0f) * f5;
+                        float f15 = f2 + f14;
+                        float f16 = f3 + f14;
+                        canvas.drawRect(f12, f13, f15, f16, paint);
+                        if (z) {
+                            canvas.restore();
+                        } else {
+                            Arrays.fill(fArr, (f11 / 4.0f) * f);
+                            gradientDrawable.setColor(i3);
+                            gradientDrawable.setBounds((int) f12, (int) f13, (int) f15, (int) f16);
+                            gradientDrawable.draw(canvas);
                         }
+                        float f17 = (f4 - 2.0f) * f5;
+                        Arrays.fill(fArr, (f17 / 4.0f) * f);
+                        gradientDrawable.setColor(i10);
+                        float f18 = f5 * 2.0f;
+                        gradientDrawable.setBounds((int) (f2 + f18), (int) (f18 + f3), (int) (f2 + f17), (int) (f3 + f17));
+                        gradientDrawable.draw(canvas);
+                        i21 = i8 + 1;
+                        f7 = f8;
+                        f6 = f4;
+                        rectF = rectF2;
+                        paint2 = paint;
+                        createBitmap = bitmap3;
+                        i20 = i9;
                     }
-                }
-            }
-            this.h.eglSwapBuffers(this.n, this.s);
-            while (true) {
-                int size3 = this.V.size();
-                arrayList2 = this.V;
-                if (i7 >= size3) {
-                    break;
-                }
-                hl.c3(((enb) arrayList2.get(i7)).e);
-                i7++;
-            }
-            arrayList2.clear();
-            if (this.U.isEmpty() && this.W) {
-                h();
-            }
-        }
-    }
-
-    public final void f() {
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.h = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
-        this.n = eglGetDisplay;
-        EGL10 egl102 = this.h;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            cc4.d("ThanosEffect: eglDisplay == egl.EGL_NO_DISPLAY");
-            h();
-        } else if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
-            cc4.d("ThanosEffect: failed eglInitialize");
-            h();
-        } else {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            if (!this.h.eglChooseConfig(this.n, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
-                cc4.d("ThanosEffect: failed eglChooseConfig");
-                g();
-                return;
-            }
-            EGLConfig eGLConfig = eGLConfigArr[0];
-            this.r = eGLConfig;
-            EGLContext eglCreateContext = this.h.eglCreateContext(this.n, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
-            this.w = eglCreateContext;
-            if (eglCreateContext == null) {
-                cc4.d("ThanosEffect: eglContext == null");
-                h();
-                return;
-            }
-            EGLSurface eglCreateWindowSurface = this.h.eglCreateWindowSurface(this.n, this.r, this.c, null);
-            this.s = eglCreateWindowSurface;
-            if (eglCreateWindowSurface == null) {
-                cc4.d("ThanosEffect: eglSurface == null");
-                h();
-            } else if (!this.h.eglMakeCurrent(this.n, eglCreateWindowSurface, eglCreateWindowSurface, this.w)) {
-                cc4.d("ThanosEffect: failed eglMakeCurrent");
-                h();
-            } else {
-                int glCreateShader = GLES20.glCreateShader(35633);
-                int glCreateShader2 = GLES20.glCreateShader(35632);
-                if (glCreateShader != 0 && glCreateShader2 != 0) {
-                    GLES20.glShaderSource(glCreateShader, hl.v2(null, 2131624284));
-                    GLES20.glCompileShader(glCreateShader);
-                    int[] iArr = new int[1];
-                    GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-                    if (iArr[0] != 1) {
-                        cc4.d("ThanosEffect, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
-                        GLES20.glDeleteShader(glCreateShader);
-                        h();
-                        return;
+                    int i23 = i20;
+                    Bitmap bitmap4 = createBitmap;
+                    Paint paint3 = paint2;
+                    if (Color.alpha(i3) == 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
                     }
-                    GLES20.glShaderSource(glCreateShader2, hl.v2(null, 2131624283));
-                    GLES20.glCompileShader(glCreateShader2);
-                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
-                    if (iArr[0] != 1) {
-                        cc4.d("ThanosEffect, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
-                        GLES20.glDeleteShader(glCreateShader2);
-                        h();
-                        return;
-                    }
-                    int glCreateProgram = GLES20.glCreateProgram();
-                    this.x = glCreateProgram;
-                    if (glCreateProgram == 0) {
-                        cc4.d("ThanosEffect: drawProgram == 0");
-                        h();
-                        return;
-                    }
-                    GLES20.glAttachShader(glCreateProgram, glCreateShader);
-                    GLES20.glAttachShader(this.x, glCreateShader2);
-                    GLES30.glTransformFeedbackVaryings(this.x, new String[]{"outUV", "outPosition", "outVelocity", "outTime"}, 35980);
-                    GLES20.glLinkProgram(this.x);
-                    GLES20.glGetProgramiv(this.x, 35714, iArr, 0);
-                    int i = iArr[0];
-                    int i2 = this.x;
-                    if (i != 1) {
-                        cc4.d("ThanosEffect, link program error: " + GLES20.glGetProgramInfoLog(i2));
-                        h();
-                        return;
-                    }
-                    this.y = GLES20.glGetUniformLocation(i2, "matrix");
-                    this.K = GLES20.glGetUniformLocation(this.x, "rectSize");
-                    this.M = GLES20.glGetUniformLocation(this.x, "rectPos");
-                    this.E = GLES20.glGetUniformLocation(this.x, "reset");
-                    this.F = GLES20.glGetUniformLocation(this.x, "time");
-                    this.G = GLES20.glGetUniformLocation(this.x, "deltaTime");
-                    this.H = GLES20.glGetUniformLocation(this.x, "particlesCount");
-                    this.I = GLES20.glGetUniformLocation(this.x, "size");
-                    this.J = GLES20.glGetUniformLocation(this.x, "gridSize");
-                    this.N = GLES20.glGetUniformLocation(this.x, "tex");
-                    this.L = GLES20.glGetUniformLocation(this.x, "seed");
-                    this.O = GLES20.glGetUniformLocation(this.x, "dp");
-                    this.P = GLES20.glGetUniformLocation(this.x, "longevity");
-                    this.Q = GLES20.glGetUniformLocation(this.x, "offset");
-                    this.R = GLES20.glGetUniformLocation(this.x, "scale");
-                    this.S = GLES20.glGetUniformLocation(this.x, "uvOffset");
-                    GLES20.glViewport(0, 0, this.e, this.f);
-                    GLES20.glDisable(3042);
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glUseProgram(this.x);
-                    GLES20.glUniform2f(this.I, this.e, this.f);
-                    return;
-                }
-                cc4.d("ThanosEffect: vertexShader == 0 || fragmentShader == 0");
-                h();
-            }
-        }
-    }
-
-    public final void g() {
-        if (!this.b.get()) {
-            cc4.b("ThanosEffect: kill failed, already dead");
-            return;
-        }
-        cc4.b("ThanosEffect: kill");
-        try {
-            Handler handler = getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(2));
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public final void h() {
-        ArrayList arrayList;
-        AtomicBoolean atomicBoolean = this.b;
-        if (!atomicBoolean.get()) {
-            cc4.b("ThanosEffect: killInternal failed, already dead");
-            return;
-        }
-        cc4.b("ThanosEffect: killInternal");
-        int i = 0;
-        atomicBoolean.set(false);
-        while (true) {
-            arrayList = this.U;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            ((enb) arrayList.get(i)).a();
-            i++;
-        }
-        arrayList.clear();
-        SurfaceTexture surfaceTexture = this.c;
-        if (surfaceTexture != null) {
-            surfaceTexture.release();
-        }
-        hnb.b(this.d);
-        this.d = null;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != null) {
-            myLooper.quit();
-        }
-    }
-
-    @Override
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 0) {
-            int i2 = 0;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        ArrayList arrayList = this.U;
-                        if (i != 4) {
-                            if (i == 5) {
-                                View view = (View) message.obj;
-                                while (i2 < arrayList.size()) {
-                                    enb enbVar = (enb) arrayList.get(i2);
-                                    if (enbVar.a.contains(view)) {
-                                        enbVar.a();
-                                        arrayList.remove(i2);
-                                        i2--;
-                                    }
-                                    i2++;
+                    float f19 = (f5 / 2.0f) * f;
+                    int i24 = 0;
+                    int i25 = 16;
+                    while (i24 < i12) {
+                        int i26 = 0;
+                        int i27 = 16;
+                        while (i26 < i11) {
+                            if (b(i26, i24)) {
+                                Arrays.fill(fArr, f19);
+                                c2 = c;
+                                if (b(i26, i24 - 1)) {
+                                    fArr[1] = 0.0f;
+                                    fArr[0] = 0.0f;
+                                    fArr[c2] = 0.0f;
+                                    fArr[2] = 0.0f;
                                 }
-                                return;
+                                if (b(i26, i24 + 1)) {
+                                    fArr[7] = 0.0f;
+                                    fArr[6] = 0.0f;
+                                    fArr[5] = 0.0f;
+                                    fArr[4] = 0.0f;
+                                }
+                                if (b(i26 - 1, i24)) {
+                                    fArr[1] = 0.0f;
+                                    fArr[0] = 0.0f;
+                                    fArr[7] = 0.0f;
+                                    fArr[6] = 0.0f;
+                                }
+                                if (b(i26 + 1, i24)) {
+                                    fArr[c2] = 0.0f;
+                                    fArr[2] = 0.0f;
+                                    fArr[5] = 0.0f;
+                                    fArr[4] = 0.0f;
+                                }
+                                gradientDrawable.setColor(i10);
+                                gradientDrawable.setBounds(i27, i25, i27 + min, i25 + min);
+                                gradientDrawable.draw(canvas);
+                                i7 = i24;
+                                i6 = i12;
+                            } else {
+                                c2 = c;
+                                Arrays.fill(fArr, 0.0f);
+                                int i28 = i26 - 1;
+                                int i29 = i24 - 1;
+                                if (b(i28, i29) && b(i28, i24) && b(i26, i29)) {
+                                    z3 = true;
+                                    fArr[1] = f19;
+                                    fArr[0] = f19;
+                                    z4 = true;
+                                } else {
+                                    z3 = true;
+                                    z4 = false;
+                                }
+                                i6 = i12;
+                                int i30 = i26 + 1;
+                                if (b(i30, i29) && b(i30, i24) && b(i26, i29)) {
+                                    fArr[c2] = f19;
+                                    fArr[2] = f19;
+                                    z5 = z3;
+                                } else {
+                                    z5 = z4;
+                                }
+                                int i31 = i24 + 1;
+                                if (b(i28, i31) && b(i28, i24) && b(i26, i31)) {
+                                    fArr[7] = f19;
+                                    fArr[6] = f19;
+                                    z5 = z3;
+                                }
+                                if (b(i30, i31) && b(i30, i24) && b(i26, i31)) {
+                                    fArr[5] = f19;
+                                    fArr[4] = f19;
+                                    z5 = z3;
+                                }
+                                if (z5 && !z2) {
+                                    int i32 = i27 + min;
+                                    int i33 = i25 + min;
+                                    i7 = i24;
+                                    canvas.drawRect(i27, i25, i32, i33, paint3);
+                                    gradientDrawable.setColor(i3);
+                                    gradientDrawable.setBounds(i27, i25, i32, i33);
+                                    gradientDrawable.draw(canvas);
+                                } else {
+                                    i7 = i24;
+                                }
                             }
-                            return;
+                            i26++;
+                            i27 += min;
+                            i10 = i4;
+                            c = c2;
+                            i24 = i7;
+                            i12 = i6;
                         }
-                        while (i2 < arrayList.size()) {
-                            enb enbVar2 = (enb) arrayList.get(i2);
-                            enbVar2.g += message.arg1;
-                            enbVar2.h += message.arg2;
-                            i2++;
-                        }
-                        return;
+                        i24++;
+                        i25 += min;
+                        i10 = i4;
                     }
-                    a((enb) message.obj);
-                    return;
+                    ColorDrawable colorDrawable = (ColorDrawable) this.g;
+                    if (colorDrawable != null) {
+                        int i34 = i23 + this.e;
+                        colorDrawable.setBounds(i23, i23, i34, i34);
+                        ((ColorDrawable) this.g).draw(canvas);
+                        bitmap2 = null;
+                    } else {
+                        bitmap2 = null;
+                        String v2 = hm.v2(null, 2131624170);
+                        int i35 = this.e;
+                        Bitmap e = hjb.e(i35, i35, v2);
+                        float f20 = i23;
+                        canvas.drawBitmap(e, f20, f20, (Paint) null);
+                        e.recycle();
+                    }
+                    canvas.setBitmap(bitmap2);
+                    return bitmap4;
                 }
-                h();
-                return;
+                okb.c();
+                return null;
             }
-            int i3 = message.arg1;
-            int i4 = message.arg2;
-            if (this.b.get()) {
-                this.e = i3;
-                this.f = i4;
-                GLES20.glViewport(0, 0, i3, i4);
-                GLES20.glUniform2f(this.I, i3, i4);
-            }
-            e();
-            return;
+            throw new IllegalArgumentException("Requested dimensions are too small: " + i + 'x' + i2);
         }
-        e();
+        no5.i("Found empty contents");
+        return null;
     }
 
-    @Override
-    public final void run() {
-        ArrayList arrayList = this.X;
-        int i = 0;
-        try {
-            f();
-            if (!arrayList.isEmpty()) {
-                while (i < arrayList.size()) {
-                    a((enb) arrayList.get(i));
-                    i++;
-                }
-                arrayList.clear();
+    public final boolean b(int i, int i2) {
+        int i3 = this.b;
+        if (i >= i3) {
+            int i4 = this.a;
+            if (i < i3 + i4 && i2 >= i3 && i2 < i3 + i4) {
+                return false;
             }
-            super.run();
-        } catch (Exception e) {
-            cc4.g(e, true);
-            while (i < arrayList.size()) {
-                enb enbVar = (enb) arrayList.get(i);
-                Runnable runnable = enbVar.e;
-                if (runnable != null) {
-                    hl.c3(runnable);
-                }
-                enbVar.a();
-                i++;
-            }
-            arrayList.clear();
-            hl.c3(new osa((byte) 6));
-            h();
         }
+        int i5 = this.d;
+        if ((i < i5 || i >= ((sk0) this.f).b - i5) && i2 < i5) {
+            return false;
+        }
+        if ((i >= i5 || i2 < ((sk0) this.f).c - i5) && i >= 0 && i2 >= 0) {
+            sk0 sk0Var = (sk0) this.f;
+            if (i < sk0Var.b && i2 < sk0Var.c && sk0Var.e(i, i2) == 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int c(java.nio.ByteBuffer r25, int r26, int r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fnb.c(java.nio.ByteBuffer, int, int):int");
     }
 }

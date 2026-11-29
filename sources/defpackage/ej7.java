@@ -1,22 +1,86 @@
 package defpackage;
 
-import android.os.FileObserver;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class ej7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class ej7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public ej7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    public ej7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
+    }
+
+    public final v96 a(Callable callable) {
+        return (v96) super.submit(callable);
     }
 
     @Override
-    public final void onEvent(int i, String str) {
-        for (ur4 ur4Var : this.a) {
-            ur4Var.invoke(str);
-        }
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override
+    public void close() {
+        a3.f(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new j9c(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (v96) super.submit(runnable);
+    }
+
+    public final String toString() {
+        return super.toString() + "[" + this.a + "]";
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return (v96) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (v96) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new j9c(callable);
     }
 }

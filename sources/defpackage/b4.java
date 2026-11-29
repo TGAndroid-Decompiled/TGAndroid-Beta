@@ -9,10 +9,10 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class b4 implements x76 {
+public abstract class b4 implements v96 {
     public static final boolean d = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
     public static final Logger e = Logger.getLogger(b4.class.getName());
-    public static final wpd f;
+    public static final itd f;
     public static final Object h;
     public volatile Object a;
     public volatile w3 b;
@@ -110,10 +110,10 @@ public abstract class b4 implements x76 {
         throw cancellationException2;
     }
 
-    public static Object h(x76 x76Var) {
+    public static Object h(v96 v96Var) {
         Object obj;
-        if (x76Var instanceof b4) {
-            Object obj2 = ((b4) x76Var).a;
+        if (v96Var instanceof b4) {
+            Object obj2 = ((b4) v96Var).a;
             if (obj2 instanceof u3) {
                 u3 u3Var = (u3) obj2;
                 if (u3Var.a) {
@@ -126,7 +126,7 @@ public abstract class b4 implements x76 {
             }
             return obj2;
         }
-        boolean isCancelled = x76Var.isCancelled();
+        boolean isCancelled = v96Var.isCancelled();
         boolean z = true;
         if ((!d) & isCancelled) {
             return u3.d;
@@ -135,7 +135,7 @@ public abstract class b4 implements x76 {
         while (true) {
             try {
                 try {
-                    obj = x76Var.get();
+                    obj = v96Var.get();
                     break;
                 } catch (InterruptedException unused) {
                     z2 = z;
@@ -147,7 +147,7 @@ public abstract class b4 implements x76 {
                 }
             } catch (CancellationException e2) {
                 if (!isCancelled) {
-                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + x76Var, e2));
+                    return new v3(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + v96Var, e2));
                 }
                 return new u3(false, e2);
             } catch (ExecutionException e3) {
@@ -257,9 +257,9 @@ public abstract class b4 implements x76 {
                 if (!(obj instanceof y3)) {
                     break;
                 }
-                x76 x76Var = ((y3) obj).b;
-                if (x76Var instanceof b4) {
-                    this = (b4) x76Var;
+                v96 v96Var = ((y3) obj).b;
+                if (v96Var instanceof b4) {
+                    this = (b4) v96Var;
                     obj = this.a;
                     if (obj == null) {
                         z3 = true;
@@ -271,7 +271,7 @@ public abstract class b4 implements x76 {
                     }
                     z4 = true;
                 } else {
-                    x76Var.cancel(z);
+                    v96Var.cancel(z);
                     break;
                 }
             } else {
@@ -294,13 +294,13 @@ public abstract class b4 implements x76 {
         Object obj = this.a;
         if (obj instanceof y3) {
             StringBuilder sb = new StringBuilder("setFuture=[");
-            x76 x76Var = ((y3) obj).b;
-            if (x76Var == this) {
+            v96 v96Var = ((y3) obj).b;
+            if (v96Var == this) {
                 valueOf = "this future";
             } else {
-                valueOf = String.valueOf(x76Var);
+                valueOf = String.valueOf(v96Var);
             }
-            return c00.k(sb, valueOf, "]");
+            return b10.k(sb, valueOf, "]");
         } else if (this instanceof ScheduledFuture) {
             return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
         } else {
@@ -385,7 +385,7 @@ public abstract class b4 implements x76 {
                 str = "Exception thrown from implementation: " + e2.getClass();
             }
             if (str != null && !str.isEmpty()) {
-                ik8.z("PENDING, info=[", str, "]", sb);
+                um8.z("PENDING, info=[", str, "]", sb);
             } else if (isDone()) {
                 a(sb);
             } else {
@@ -412,9 +412,9 @@ public abstract class b4 implements x76 {
             if (a4Var2 != a4Var) {
                 a4 a4Var3 = new a4();
                 do {
-                    wpd wpdVar = f;
-                    wpdVar.d(a4Var3, a4Var2);
-                    if (wpdVar.c(this, a4Var2, a4Var3)) {
+                    itd itdVar = f;
+                    itdVar.d(a4Var3, a4Var2);
+                    if (itdVar.c(this, a4Var2, a4Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

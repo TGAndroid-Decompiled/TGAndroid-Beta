@@ -1,230 +1,50 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-public final class x6e extends rwd implements RandomAccess, m7e {
-    public static final int[] d;
-    public static final x6e e;
-    public int[] b;
-    public int c;
+public final class x6e extends c4 {
+    public static final Parcelable.Creator<x6e> CREATOR = new q6e((byte) 12);
+    public final qie a;
+    public final qie b;
 
-    static {
-        int[] iArr = new int[0];
-        d = iArr;
-        e = new x6e(iArr, 0, false);
+    public x6e(qie qieVar, qie qieVar2) {
+        this.a = qieVar;
+        this.b = qieVar2;
     }
 
-    public x6e(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        int intValue = ((Integer) obj).intValue();
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            int[] iArr = this.b;
-            int length = iArr.length;
-            if (i2 < length) {
-                System.arraycopy(iArr, i, iArr, i3, i2 - i);
-            } else {
-                int[] iArr2 = new int[Math.max(((length * 3) / 2) + 1, 10)];
-                System.arraycopy(this.b, 0, iArr2, 0, i);
-                System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-                this.b = iArr2;
+    public final boolean equals(Object obj) {
+        if (obj instanceof x6e) {
+            x6e x6eVar = (x6e) obj;
+            if (fye.a(this.a, x6eVar.a) && fye.a(this.b, x6eVar.b)) {
+                return true;
             }
-            this.b[i] = intValue;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        su3.g(c00.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        h();
-        Charset charset = x7e.a;
-        collection.getClass();
-        if (!(collection instanceof x6e)) {
-            return super.addAll(collection);
-        }
-        x6e x6eVar = (x6e) collection;
-        int i = x6eVar.c;
-        if (i == 0) {
             return false;
-        }
-        int i2 = this.c;
-        if (Integer.MAX_VALUE - i2 >= i) {
-            int i3 = i2 + i;
-            int[] iArr = this.b;
-            if (i3 > iArr.length) {
-                iArr = Arrays.copyOf(iArr, i3);
-                this.b = iArr;
-            }
-            System.arraycopy(x6eVar.b, 0, iArr, this.c, x6eVar.c);
-            this.c = i3;
-            ((AbstractList) this).modCount++;
-            return true;
-        }
-        throw new OutOfMemoryError();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) != -1) {
-            return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof x6e)) {
-            return super.equals(obj);
-        }
-        x6e x6eVar = (x6e) obj;
-        if (this.c != x6eVar.c) {
-            return false;
-        }
-        int[] iArr = x6eVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final Object get(int i) {
-        k(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override
     public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        k(i);
-        return this.b[i];
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = m1f.r(parcel, 20293);
+        byte[] bArr = null;
+        qie qieVar = this.a;
+        if (qieVar == null) {
+            p = null;
+        } else {
+            p = qieVar.p();
         }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
-            }
+        m1f.c(parcel, 1, p);
+        qie qieVar2 = this.b;
+        if (qieVar2 != null) {
+            bArr = qieVar2.p();
         }
-        return -1;
-    }
-
-    public final void j(int i) {
-        h();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        int length = iArr.length;
-        if (i2 == length) {
-            iArr = new int[Math.max(((length * 3) / 2) + 1, 10)];
-            System.arraycopy(this.b, 0, iArr, 0, this.c);
-            this.b = iArr;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    public final void k(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        su3.g(c00.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        k(i);
-        int[] iArr = this.b;
-        int i3 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i3);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        h();
-        if (i2 >= i) {
-            int[] iArr = this.b;
-            System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-            this.c -= i2 - i;
-            ((AbstractList) this).modCount++;
-            return;
-        }
-        su3.g("toIndex < fromIndex");
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        h();
-        k(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final q7e zzd(int i) {
-        int[] copyOf;
-        if (i >= this.c) {
-            if (i == 0) {
-                copyOf = d;
-            } else {
-                copyOf = Arrays.copyOf(this.b, i);
-            }
-            return new x6e(copyOf, this.c, true);
-        }
-        iy8.d();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        j(((Integer) obj).intValue());
-        return true;
+        m1f.c(parcel, 2, bArr);
+        m1f.s(parcel, r);
     }
 }

@@ -1,18 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
-public final class jf4 extends hf4 {
-    public final kf4 F;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class jf4 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public jf4(kf4 kf4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.F = kf4Var;
+    public jf4(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.F.e.q0(tL_exportedChatlistInvite);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                hm.t1(editTextBoldCursor);
+                return;
+            case 1:
+                hm.t1(editTextBoldCursor);
+                return;
+            case 2:
+                hm.t1(editTextBoldCursor);
+                return;
+            default:
+                hm.t1(editTextBoldCursor);
+                return;
+        }
     }
 }

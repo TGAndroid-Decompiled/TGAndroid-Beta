@@ -1,20 +1,18 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jkd extends c4 {
-    public static final Parcelable.Creator<jkd> CREATOR = new ced((byte) 27);
-    public final int a;
-
-    public jkd(int i) {
-        this.a = i;
+import j$.util.Objects;
+public final class jkd implements zr2, ymf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
+        }
+        return obj.toString();
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.s(parcel, r);
+    public final Object b0(hn2 hn2Var) {
+        wj2 wj2Var = (wj2) hn2Var.a(wj2.class);
+        return new yk2((byte) 0);
     }
 }

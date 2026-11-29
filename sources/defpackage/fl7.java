@@ -1,76 +1,74 @@
 package defpackage;
 
-import android.util.SparseArray;
-public enum fl7 {
-    UNKNOWN_MOBILE_SUBTYPE(0),
-    GPRS(1),
-    EDGE(2),
-    UMTS(3),
-    CDMA(4),
-    EVDO_0(5),
-    EVDO_A(6),
-    RTT(7),
-    HSDPA(8),
-    HSUPA(9),
-    HSPA(10),
-    IDEN(11),
-    EVDO_B(12),
-    LTE_CA(13),
-    TD_SCDMA(14),
-    IWLAN(15),
-    LTE_CA(16),
-    TD_SCDMA(17),
-    IWLAN(18),
-    LTE_CA(19),
-    COMBINED(100);
-    
-    public static final SparseArray a;
+import java.io.File;
+public final class fl7 implements it5 {
+    public static final dee j = new Object();
+    public final sy2 a;
+    public final File b;
+    public final jj1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final cm7 g;
+    public final tjb h;
+    public final tjb i;
 
-    static {
-        fl7 fl7Var;
-        fl7 fl7Var2;
-        fl7 fl7Var3;
-        fl7 fl7Var4;
-        fl7 fl7Var5;
-        fl7 fl7Var6;
-        fl7 fl7Var7;
-        fl7 fl7Var8;
-        fl7 fl7Var9;
-        fl7 fl7Var10;
-        fl7 fl7Var11;
-        fl7 fl7Var12;
-        fl7 fl7Var13;
-        fl7 fl7Var14;
-        fl7 fl7Var15;
-        fl7 fl7Var16;
-        fl7 fl7Var17;
-        fl7 fl7Var18;
-        fl7 fl7Var19;
-        fl7 fl7Var20;
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, fl7Var);
-        sparseArray.put(1, fl7Var2);
-        sparseArray.put(2, fl7Var3);
-        sparseArray.put(3, fl7Var4);
-        sparseArray.put(4, fl7Var5);
-        sparseArray.put(5, fl7Var6);
-        sparseArray.put(6, fl7Var7);
-        sparseArray.put(7, fl7Var8);
-        sparseArray.put(8, fl7Var9);
-        sparseArray.put(9, fl7Var10);
-        sparseArray.put(10, fl7Var11);
-        sparseArray.put(11, fl7Var12);
-        sparseArray.put(12, fl7Var13);
-        sparseArray.put(13, fl7Var14);
-        sparseArray.put(14, fl7Var15);
-        sparseArray.put(15, fl7Var16);
-        sparseArray.put(16, fl7Var17);
-        sparseArray.put(17, fl7Var18);
-        sparseArray.put(18, fl7Var19);
-        sparseArray.put(19, fl7Var20);
+    public fl7(sy2 sy2Var, File file) {
+        sy2Var.getClass();
+        this.a = sy2Var;
+        this.b = file;
+        Object obj = il7.b;
+        this.c = new jj1(new i93(file, null, (byte) 1), z34.a, -2, x11.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new cm7();
+        this.h = new tjb(new cl7(this, (byte) 1));
+        this.i = new tjb(new cl7(this, (byte) 0));
     }
 
-    fl7(int i) {
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                bh.f(file, "Unable to create parent directories of ");
+                return;
+            }
+        }
+        if (!file.exists()) {
+            file.createNewFile();
+        }
+    }
+
+    @Override
+    public final Object a(v93 v93Var) {
+        if (this.i.b != jh5.d) {
+            return new Integer(sha.b.nativeIncrementAndGetCounterValue(((sha) this.i.getValue()).a));
+        }
+        return vxd.c(this.a, new bl7(this, null, (byte) 1), v93Var);
+    }
+
+    @Override
+    public final Object b(fy2 fy2Var) {
+        if (this.i.b != jh5.d) {
+            return new Integer(sha.b.nativeGetCounterValue(((sha) this.i.getValue()).a));
+        }
+        return vxd.c(this.a, new bl7(this, null, (byte) 0), fy2Var);
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.ws4 r9, defpackage.fy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl7.c(ws4, fy2):java.lang.Object");
+    }
+
+    @Override
+    public final pn4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.kt4 r18, defpackage.fy2 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fl7.e(kt4, fy2):java.lang.Object");
     }
 }

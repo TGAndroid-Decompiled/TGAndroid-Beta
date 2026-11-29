@@ -1,52 +1,51 @@
 package defpackage;
 
 import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class mga extends p79 {
-    public final gga a;
+public final class mga implements View.OnTouchListener {
+    public final byte a;
+    public final Rect b;
+    public final dha c;
 
-    public mga(gga ggaVar) {
-        this.a = ggaVar;
+    public mga(dha dhaVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = dhaVar;
+                this.b = new Rect();
+                return;
+            default:
+                this.c = dhaVar;
+                this.b = new Rect();
+                return;
+        }
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        boolean z;
-        boolean z2;
-        if (view instanceof jja) {
-            jja jjaVar = (jja) view;
-            gga ggaVar = this.a;
-            ggaVar.n.getClass();
-            int S = RecyclerView.S(jjaVar);
-            int i = ggaVar.r.J;
-            boolean z3 = true;
-            if (S < i) {
-                z = true;
-            } else {
-                z = false;
-            }
-            jjaVar.b0 = z;
-            int i2 = S % i;
-            if (i2 == 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            jjaVar.W = z2;
-            if (i2 != i - 1) {
-                z3 = false;
-            }
-            jjaVar.a0 = z3;
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        m8 m8Var;
+        m8 m8Var2;
+        byte b = this.a;
+        dha dhaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (m8Var = dhaVar.E2) != null && m8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        dhaVar.E2.d(true);
+                    }
+                }
+                return false;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = dhaVar.E2) != null && m8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        dhaVar.E2.d(true);
+                    }
+                }
+                return false;
         }
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
     }
 }

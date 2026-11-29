@@ -1,231 +1,193 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class wia implements fn7 {
-    public boolean E;
-    public final u8a F;
-    public boolean f;
-    public boolean h;
-    public final tia[] n;
-    public final long r;
-    public final long s;
-    public long w;
-    public final e x;
-    public int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-    public int[] b = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-    public final int[] c = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-    public final int[] d = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-    public final int[] e = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
-    public final ArrayList y = new ArrayList();
+public final class wia extends ks0 {
+    public final zla H;
 
-    public wia(e eVar) {
-        int i;
-        TLRPC.ChatFull N0;
-        this.x = eVar;
-        if (eVar instanceof kz1) {
-            kz1 kz1Var = (kz1) eVar;
-            long a = kz1Var.a();
-            this.r = a;
-            this.w = kz1Var.M();
-            this.s = kz1Var.c();
-            if (a != eVar.getUserConfig().e()) {
-                eVar.getMessagesController().F1().f(a, new pcc(this) {
-                    public final wia b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void a(Object obj) {
-                        byte b = r2;
-                        int i2 = 0;
-                        wia wiaVar = this.b;
-                        Boolean bool = (Boolean) obj;
-                        switch (b) {
-                            case 0:
-                                ArrayList arrayList = wiaVar.y;
-                                boolean booleanValue = bool.booleanValue();
-                                wiaVar.f = booleanValue;
-                                wiaVar.h = true;
-                                if (booleanValue) {
-                                    int size = arrayList.size();
-                                    while (i2 < size) {
-                                        ((xia) arrayList.get(i2)).Q();
-                                        i2++;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList2 = wiaVar.y;
-                                boolean booleanValue2 = bool.booleanValue();
-                                wiaVar.f = booleanValue2;
-                                wiaVar.h = true;
-                                if (booleanValue2) {
-                                    int size2 = arrayList2.size();
-                                    while (i2 < size2) {
-                                        ((xia) arrayList2.get(i2)).Q();
-                                        i2++;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        } else if (eVar instanceof ProfileActivity) {
-            ProfileActivity profileActivity = (ProfileActivity) eVar;
-            if (profileActivity.h1) {
-                this.r = profileActivity.getUserConfig().e();
-                this.s = profileActivity.a();
-            } else {
-                long a2 = profileActivity.a();
-                this.r = a2;
-                this.s = profileActivity.g1;
-                TLRPC.ChatFull chatFull = profileActivity.v2;
-                if (chatFull != null) {
-                    c(chatFull);
-                }
-                if (a2 != eVar.getUserConfig().e()) {
-                    eVar.getMessagesController().F1().f(a2, new pcc(this) {
-                        public final wia b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void a(Object obj) {
-                            byte b = r2;
-                            int i2 = 0;
-                            wia wiaVar = this.b;
-                            Boolean bool = (Boolean) obj;
-                            switch (b) {
-                                case 0:
-                                    ArrayList arrayList = wiaVar.y;
-                                    boolean booleanValue = bool.booleanValue();
-                                    wiaVar.f = booleanValue;
-                                    wiaVar.h = true;
-                                    if (booleanValue) {
-                                        int size = arrayList.size();
-                                        while (i2 < size) {
-                                            ((xia) arrayList.get(i2)).Q();
-                                            i2++;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    ArrayList arrayList2 = wiaVar.y;
-                                    boolean booleanValue2 = bool.booleanValue();
-                                    wiaVar.f = booleanValue2;
-                                    wiaVar.h = true;
-                                    if (booleanValue2) {
-                                        int size2 = arrayList2.size();
-                                        while (i2 < size2) {
-                                            ((xia) arrayList2.get(i2)).Q();
-                                            i2++;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                }
-            }
-        } else if (eVar instanceof em6) {
-            this.r = ((em6) eVar).e;
-        } else if (eVar instanceof uj3) {
-            this.r = eVar.getUserConfig().e();
-        }
-        if (this.w == 0 && wf3.y(this.r) && (N0 = eVar.getMessagesController().N0(-this.r)) != null) {
-            long j = N0.migrated_from_chat_id;
-            if (j != 0) {
-                this.w = -j;
-            }
-        }
-        this.n = new tia[9];
-        int i2 = 0;
-        while (true) {
-            tia[] tiaVarArr = this.n;
-            if (i2 >= tiaVarArr.length) {
-                break;
-            }
-            tiaVarArr[i2] = new tia();
-            tia tiaVar = this.n[i2];
-            if (wf3.B(this.r)) {
-                i = Integer.MIN_VALUE;
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            tiaVar.j[0] = i;
-            this.n[i2].j[1] = Integer.MAX_VALUE;
-            i2++;
-        }
-        a();
-        e eVar2 = this.x;
-        if (eVar2 == null) {
-            this.F = null;
-            return;
-        }
-        jn7 notificationCenter = eVar2.getNotificationCenter();
-        notificationCenter.getClass();
-        u8a u8aVar = new u8a(notificationCenter, this);
-        u8aVar.b(jn7.X);
-        u8aVar.b(jn7.W);
-        u8aVar.b(1);
-        u8aVar.b(jn7.J);
-        u8aVar.b(jn7.V);
-        u8aVar.b(jn7.v);
-        u8aVar.b(jn7.m0);
-        u8aVar.b(jn7.T);
-        u8aVar.b(jn7.Y1);
-        u8aVar.b(jn7.A5);
-        u8aVar.b(jn7.i3);
-        this.F = u8aVar;
-    }
-
-    public final void a() {
-        e eVar = this.x;
-        if (eVar != null) {
-            ls6 mediaDataController = eVar.getMediaDataController();
-            long j = this.s;
-            mediaDataController.g0(this.r, eVar.getClassGuid(), j);
-            if (this.w != 0) {
-                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
-            }
-        }
-    }
-
-    public final void b(e eVar) {
-        if (eVar == this.x) {
-            this.y.clear();
-            u8a u8aVar = this.F;
-            if (u8aVar != null) {
-                u8aVar.a();
-            }
-        }
-    }
-
-    public final void c(TLRPC.ChatFull chatFull) {
-        e eVar = this.x;
-        if (eVar != null && chatFull != null) {
-            long j = chatFull.migrated_from_chat_id;
-            if (j != 0 && this.w == 0) {
-                this.w = -j;
-                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
-            }
-        }
+    public wia(zla zlaVar, Context context, e eVar, long j) {
+        super(context, eVar, j);
+        this.H = zlaVar;
     }
 
     @Override
-    public final void didReceivedNotification(int r24, int r25, java.lang.Object... r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wia.didReceivedNotification(int, int, java.lang.Object[]):void");
+    public final boolean c(s67 s67Var) {
+        char c;
+        zla zlaVar = this.H;
+        SparseArray[] sparseArrayArr = zlaVar.c1;
+        if (s67.B0(s67Var.k) == zlaVar.m1) {
+            c = 0;
+        } else {
+            c = 1;
+        }
+        if (sparseArrayArr[c].indexOfKey(s67Var.e1()) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean e(s67 s67Var) {
+        char c;
+        int i;
+        int i2;
+        zla zlaVar = this.H;
+        ArrayList arrayList = zlaVar.Q0;
+        SparseArray[] sparseArrayArr = zlaVar.c1;
+        if (s67Var != null) {
+            if (s67.B0(s67Var.k) == zlaVar.m1) {
+                c = 0;
+            } else {
+                c = 1;
+            }
+            if (sparseArrayArr[c].indexOfKey(s67Var.e1()) < 0) {
+                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
+                    sparseArrayArr[c].put(s67Var.e1(), s67Var);
+                    if (!s67Var.s(null, false)) {
+                        zlaVar.d1++;
+                    }
+                    if (!zlaVar.F1) {
+                        hm.t1(zlaVar.y1.getParentActivity().getCurrentFocus());
+                        r7 r7Var = zlaVar.o0;
+                        int i3 = 8;
+                        if (zlaVar.d1 == 0) {
+                            i = 0;
+                        } else {
+                            i = 8;
+                        }
+                        r7Var.setVisibility(i);
+                        r7 r7Var2 = zlaVar.x0;
+                        if (r7Var2 != null) {
+                            if (zlaVar.getClosestTab() != 8 && zlaVar.getClosestTab() != 13) {
+                                i2 = 0;
+                            } else {
+                                i2 = 8;
+                            }
+                            r7Var2.setVisibility(i2);
+                        }
+                        r7 r7Var3 = zlaVar.y0;
+                        if (r7Var3 != null) {
+                            r7Var3.setVisibility(8);
+                        }
+                        r7 r7Var4 = zlaVar.z0;
+                        if (r7Var4 != null) {
+                            r7Var4.setVisibility(8);
+                        }
+                        r7 r7Var5 = zlaVar.w0;
+                        if (r7Var5 != null) {
+                            if (zlaVar.getClosestTab() != 8 && zlaVar.getClosestTab() != 13) {
+                                i3 = 0;
+                            }
+                            r7Var5.setVisibility(i3);
+                        }
+                        zlaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
+                        AnimatorSet animatorSet = new AnimatorSet();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            View view = (View) arrayList.get(i4);
+                            hm.y(view);
+                            arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 0.1f, 1.0f));
+                        }
+                        animatorSet.playTogether(arrayList2);
+                        animatorSet.setDuration(250L);
+                        animatorSet.start();
+                        zlaVar.e1 = false;
+                        zlaVar.l1(true);
+                    } else {
+                        zlaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                    }
+                    j();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean g(s67 s67Var) {
+        char c;
+        int i;
+        int i2;
+        zla zlaVar = this.H;
+        ArrayList arrayList = zlaVar.Q0;
+        SparseArray[] sparseArrayArr = zlaVar.c1;
+        if (s67Var != null) {
+            if (s67.B0(s67Var.k) == zlaVar.m1) {
+                c = 0;
+            } else {
+                c = 1;
+            }
+            if (sparseArrayArr[c].indexOfKey(s67Var.e1()) >= 0) {
+                sparseArrayArr[c].remove(s67Var.e1());
+                if (!s67Var.s(null, false)) {
+                    zlaVar.d1--;
+                }
+                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
+                    hm.t1(zlaVar.y1.getParentActivity().getCurrentFocus());
+                    sparseArrayArr[0].clear();
+                    sparseArrayArr[1].clear();
+                    r7 r7Var = zlaVar.o0;
+                    int i3 = 8;
+                    if (zlaVar.d1 == 0) {
+                        i = 0;
+                    } else {
+                        i = 8;
+                    }
+                    r7Var.setVisibility(i);
+                    r7 r7Var2 = zlaVar.x0;
+                    if (r7Var2 != null) {
+                        if (zlaVar.getClosestTab() != 8 && zlaVar.getClosestTab() != 13) {
+                            i2 = 0;
+                        } else {
+                            i2 = 8;
+                        }
+                        r7Var2.setVisibility(i2);
+                    }
+                    r7 r7Var3 = zlaVar.y0;
+                    if (r7Var3 != null) {
+                        r7Var3.setVisibility(8);
+                    }
+                    r7 r7Var4 = zlaVar.z0;
+                    if (r7Var4 != null) {
+                        r7Var4.setVisibility(8);
+                    }
+                    r7 r7Var5 = zlaVar.w0;
+                    if (r7Var5 != null) {
+                        if (zlaVar.getClosestTab() != 8 && zlaVar.getClosestTab() != 13) {
+                            i3 = 0;
+                        }
+                        r7Var5.setVisibility(i3);
+                    }
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        View view = (View) arrayList.get(i4);
+                        hm.y(view);
+                        arrayList2.add(ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f, 0.1f));
+                    }
+                    animatorSet.playTogether(arrayList2);
+                    animatorSet.setDuration(250L);
+                    animatorSet.start();
+                    zlaVar.e1 = false;
+                    hm.d3(new xy9(this, (byte) 23), 20L);
+                } else {
+                    zlaVar.j1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                }
+                j();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int getStartedTrackingX() {
+        return this.H.C1;
     }
 }

@@ -1,41 +1,54 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class e73 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.util.SparseIntArray;
+public final class e73 extends f73 {
+    public final byte g;
 
-    public e73(b18 b18Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
-        this.a = (byte) 1;
-        this.c = b18Var;
-        this.d = arrayList;
-        this.e = tL_secureRequiredType;
-        this.b = z;
+    public e73() {
+        this.g = (byte) 0;
+        this.b.put(brb.d6, -14537933);
+        this.b.put(brb.h5, -14537933);
+        this.b.put(brb.a7, -13616313);
+        this.b.put(brb.e7, -14142917);
+        this.b.put(brb.f7, -8090220);
+        this.b.put(brb.Ti, -14142917);
+        this.b.put(brb.G8, -13616313);
+        this.b.put(brb.H8, -14733761);
+        this.b.put(brb.F8, -1);
+        this.b.put(brb.E8, -1);
+        this.b.put(brb.wj, -231982259);
+        this.b.put(brb.v6, -11683585);
+        this.b.put(brb.u6, -10637330);
+        this.b.put(brb.W6, -12692893);
+        this.b.put(brb.i7, -15033089);
     }
 
     @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e73.onClick(android.view.View):void");
+    public final void k() {
+        byte b = this.g;
+        SparseIntArray sparseIntArray = this.b;
+        switch (b) {
+            case 1:
+                sparseIntArray.put(brb.d7, 352321535);
+                return;
+            case 2:
+                sparseIntArray.append(brb.h5, -14671840);
+                return;
+            case 3:
+                int i = brb.a7;
+                int i2 = brb.h5;
+                sparseIntArray.put(i, h(i2));
+                sparseIntArray.put(brb.d7, -15264235);
+                sparseIntArray.put(brb.Oe, brb.p1(0.45f, -1));
+                sparseIntArray.put(brb.i5, 352321535);
+                sparseIntArray.put(brb.zf, h(i2));
+                return;
+            default:
+                return;
+        }
     }
 
-    public e73(g2b g2bVar, TLRPC.User user, int i, vnb vnbVar) {
-        this.a = (byte) 6;
-        this.c = g2bVar;
-        this.d = user;
-        this.b = i;
-        this.e = vnbVar;
-    }
-
-    public e73(Object obj, Object obj2, boolean z, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
-        this.e = obj3;
+    public e73(byte b) {
+        this.g = b;
     }
 }

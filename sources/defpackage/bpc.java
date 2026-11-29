@@ -1,39 +1,29 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
-public final class bpc implements fd, ncc, occ {
-    public final uqc a;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+public final class bpc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
+    public final VoIPService a;
+    public final int b;
 
-    public bpc(uqc uqcVar) {
-        this.a = uqcVar;
+    public bpc(VoIPService voIPService, int i) {
+        this.a = voIPService;
+        this.b = i;
     }
 
     @Override
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(b8cVar, view));
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.lambda$createGroupInstance$75(this.b, i, z);
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.a0((b8c) obj, (View) obj2);
+    public final void run(long j, int[] iArr) {
+        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
     }
 
     @Override
-    public final void w(id idVar, int i) {
-        uqc uqcVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            uqcVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
     }
 }

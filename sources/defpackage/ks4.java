@@ -1,4 +1,10 @@
 package defpackage;
-public interface ks4 extends js4 {
-    Object a(Object obj, Object obj2, Object obj3);
+
+import android.view.FrameMetrics;
+import android.view.Window;
+public final class ks4 implements Window.OnFrameMetricsAvailableListener {
+    @Override
+    public final void onFrameMetricsAvailable(Window window, FrameMetrics frameMetrics, int i) {
+        os4.c(frameMetrics);
+    }
 }

@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class qbd extends v3d {
-    public qbd(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class qbd extends an5 {
+    public final TaskCompletionSource b;
+
+    public qbd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    public final void Z() {
-        W(R(), 1);
+    @Override
+    public final void T(Status status) {
+        g3f.a(status, null, this.b);
     }
 }

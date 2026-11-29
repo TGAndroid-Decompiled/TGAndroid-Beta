@@ -1,94 +1,73 @@
 package defpackage;
+public class ou2 implements s1a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final boolean h;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ou2 implements RequestDelegate {
-    public final byte a;
-    public final lv2 b;
-
-    public ou2(lv2 lv2Var, byte b) {
-        this.a = b;
-        this.b = lv2Var;
+    public ou2(long j, long j2, int i, int i2, boolean z, boolean z2) {
+        this.a = j;
+        this.b = j2;
+        this.c = i2 == -1 ? 1 : i2;
+        this.e = i;
+        this.g = z;
+        this.h = z2;
+        if (j == -1) {
+            this.d = -1L;
+            this.f = -9223372036854775807L;
+            return;
+        }
+        long j3 = j - j2;
+        this.d = j3;
+        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final lv2 lv2Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        lv2 lv2Var2 = lv2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    lv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    lv2Var2.H = (byte) 2;
-                                } else {
-                                    lv2Var2.H = (byte) 0;
-                                }
-                                lv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    lv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    lv2Var2.G = (byte) 2;
-                                } else {
-                                    lv2Var2.G = (byte) 0;
-                                }
-                                lv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        hl.c3(new ve2(lv2Var, tL_help_inviteText, (byte) 1));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        lv2 lv2Var2 = lv2Var;
-                        switch (b2) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    lv2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    lv2Var2.H = (byte) 2;
-                                } else {
-                                    lv2Var2.H = (byte) 0;
-                                }
-                                lv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                            default:
-                                if (tL_error2 == null) {
-                                    lv2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    lv2Var2.G = (byte) 2;
-                                } else {
-                                    lv2Var2.G = (byte) 0;
-                                }
-                                lv2Var2.getNotificationCenter().k(48, new Object[0]);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final boolean c() {
+        if (this.d == -1 && !this.g) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return this.h;
+    }
+
+    @Override
+    public r1a e(long j) {
+        long j2 = this.d;
+        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
+        long j3 = this.b;
+        if (i == 0 && !this.g) {
+            u1a u1aVar = new u1a(0L, j3);
+            return new r1a(u1aVar, u1aVar);
+        }
+        int i2 = this.e;
+        long j4 = this.c;
+        long j5 = (((i2 * j) / 8000000) / j4) * j4;
+        if (i != 0) {
+            j5 = Math.min(j5, j2 - j4);
+        }
+        long max = Math.max(j5, 0L) + j3;
+        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
+        u1a u1aVar2 = new u1a(max2, max);
+        if (i != 0 && max2 < j) {
+            long j6 = max + j4;
+            if (j6 < this.a) {
+                return new r1a(u1aVar2, new u1a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
+            }
+        }
+        return new r1a(u1aVar2, u1aVar2);
+    }
+
+    @Override
+    public long h() {
+        return this.f;
     }
 }

@@ -1,29 +1,64 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class xy implements View.OnClickListener {
-    public final byte a;
-    public final ax0 b;
+import org.telegram.tgnet.ConnectionsManager;
+public final class xy implements qqa {
+    public final byte a = 2;
+    public final long b;
+    public final int c;
+    public final byte d;
 
-    public xy(ax0 ax0Var, byte b) {
-        this.a = b;
-        this.b = ax0Var;
+    public xy(int i, long j, int i2) {
+        this.c = i;
+        this.b = j;
+        this.d = i2;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ax0 ax0Var = this.b;
-        switch (b) {
-            case 0:
-                ax0Var.run();
-                return;
-            default:
-                RectF rectF = ProfileActivity.Z6;
-                ax0Var.run();
-                return;
+    public final boolean a(int i, int i2) {
+        byte b = this.d;
+        if (b != 1) {
+            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
+                return false;
+            }
+        } else if (this.c >= i2) {
+            return false;
         }
+        return true;
+    }
+
+    public final int b() {
+        byte b = this.d;
+        if (b != 2) {
+            if (b != 3) {
+                return 14;
+            }
+            return 16;
+        }
+        return 15;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
+                sb.append(ifc.f0(this.c));
+                sb.append(", size=");
+                sb.append(this.b);
+                sb.append(", minHeaderSize=");
+                return mk9.l(sb, this.d, "}");
+            default:
+                return super.toString();
+        }
+    }
+
+    public xy(long j, int i, int i2) {
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+    }
+
+    public xy(int i, int i2, long j) {
+        this.d = i;
+        this.b = j;
+        this.c = i2;
     }
 }

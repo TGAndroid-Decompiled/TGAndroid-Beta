@@ -1,208 +1,109 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public final class df3 extends ny0 {
-    public final cf3 S1;
-    public final t61 T1;
-    public final qx6 U1;
-    public o61 V1;
-    public final j35[] W1;
-    public final sg2[] X1;
-    public final LinearLayout Y1;
-    public final l61 Z1;
-    public final long a2;
-    public final d71 b2;
+import java.nio.ByteBuffer;
+import sun.misc.Unsafe;
+public abstract class df3 {
+    public static final ky5 a = new ky5("CLOSED", (byte) 1);
 
-    public df3(z61 z61Var, t61 t61Var, d71 d71Var, qx6 qx6Var) {
-        super((e) z61Var, false, !d71Var.h(), (vnb) null);
-        String M0;
-        int i;
-        long j;
-        String str;
-        ?? r6 = 1;
-        String str2 = null;
-        int i2 = 8;
-        this.W1 = new j35[8];
-        this.X1 = new sg2[8];
-        this.U1 = qx6Var;
-        this.T1 = t61Var;
-        this.b2 = d71Var;
-        this.a2 = t61Var.a;
-        this.r0 = false;
-        X0();
-        this.r0 = true;
-        this.u1 = 0.2f;
-        Activity parentActivity = z61Var.getParentActivity();
-        J();
-        this.w0 = false;
-        LinearLayout linearLayout = new LinearLayout(parentActivity);
-        this.Y1 = linearLayout;
-        linearLayout.setOrientation(1);
-        cf3 cf3Var = new cf3(getContext(), t61Var.a, qx6Var);
-        this.S1 = cf3Var;
-        linearLayout.addView(cf3Var, tre.t(-2, -2, 1, 0, 16, 0, 16));
-        int i3 = 0;
-        sg2 sg2Var = null;
-        while (i3 < i2) {
-            if (i3 == 0) {
-                M0 = ob6.M0(2131748517, str2);
-                i = aob.ck;
-            } else if (i3 == r6) {
-                M0 = ob6.M0(2131748513, str2);
-                i = aob.Yj;
-            } else if (i3 == 2) {
-                M0 = ob6.M0(2131748522, str2);
-                i = aob.Zj;
-            } else if (i3 == 3) {
-                M0 = ob6.M0(2131748519, str2);
-                i = aob.ak;
-            } else if (i3 == 4) {
-                M0 = ob6.M0(2131748529, str2);
-                i = aob.dk;
-            } else if (i3 == 5) {
-                M0 = ob6.M0(2131748515, str2);
-                i = aob.ek;
-            } else if (i3 == 7) {
-                M0 = ob6.M0(2131748514, str2);
-                i = aob.fk;
-            } else {
-                M0 = ob6.M0(2131748520, str2);
-                i = aob.gk;
-            }
-            String str3 = M0;
-            int i4 = i;
-            u61 u61Var = (u61) t61Var.d.get(i3);
-            Activity activity = parentActivity;
-            if (u61Var != null) {
-                j = u61Var.a;
-            } else {
-                j = 0;
-            }
-            int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            j35[] j35VarArr = this.W1;
-            if (i5 > 0) {
-                ?? obj = new Object();
-                Paint paint = new Paint((int) r6);
-                obj.e = paint;
-                obj.b = r6;
-                obj.c = false;
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(hl.L(5.0f));
-                paint.setStrokeCap(Paint.Cap.ROUND);
-                paint.setStrokeJoin(Paint.Join.ROUND);
-                j35VarArr[i3] = obj;
-                j35 j35Var = this.W1[i3];
-                j35Var.d = j;
-                j35Var.a = i4;
-                parentActivity = activity;
-                sg2 sg2Var2 = new sg2(parentActivity, 4, 21, false, null);
-                sg2Var2.setTag(Integer.valueOf(i3));
-                sg2Var2.setBackgroundDrawable(aob.L0(false));
-                this.Y1.addView(sg2Var2, tre.o(-1, 50));
-                sg2Var2.e(str3, hl.i0(j, false, false), true, true, false);
-                if (sg2Var2.getTextView() != null) {
-                    yob.X(sg2Var2.getTextView(), aob.j5, null);
+    public static void a(ee eeVar, ee eeVar2) {
+        boolean i0;
+        int[] iArr = {0};
+        do {
+            i0 = eeVar.i0(iArr[0]);
+            iArr[0] = iArr[0] + 1;
+            int o0 = eeVar.o0(iArr, 2);
+            if (o0 != 0) {
+                if (o0 != 1) {
+                    if (o0 == 2) {
+                        ir[] irVarArr = new ir[2];
+                        ef3.d(eeVar, iArr, irVarArr);
+                        c(eeVar, iArr, eeVar2, irVarArr[0], irVarArr[1]);
+                    } else {
+                        throw new Exception(String.format("[%s] Bad compression type '11' at the bit index '%d'.", df3.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                    }
                 } else {
-                    sg2Var2.setTextColor(aob.w0(null, aob.j5, false));
+                    c(eeVar, iArr, eeVar2, fl4.e, al4.e);
                 }
-                int i6 = aob.k7;
-                og2 og2Var = sg2Var2.r;
-                if (og2Var != null) {
-                    og2Var.b(i4, i4, i6);
-                }
-                sg2Var2.setOnClickListener(new je3(this, d71Var, (byte) 1));
-                this.X1[i3] = sg2Var2;
-                sg2Var = sg2Var2;
-                str = null;
             } else {
-                str = str2;
-                parentActivity = activity;
-                j35VarArr[i3] = str;
-                this.X1[i3] = str;
+                int i = ((iArr[0] + 7) & (-8)) / 8;
+                int g0 = (eeVar.g0(i) & 255) + ((eeVar.g0(i + 1) & 255) << 8);
+                int i2 = i + 4;
+                eeVar2.getClass();
+                byte[] array = ((ByteBuffer) eeVar.c).array();
+                int capacity = ((ByteBuffer) eeVar2.c).capacity();
+                int i3 = eeVar2.b + g0;
+                if (capacity < i3) {
+                    eeVar2.c0(i3 + 1024);
+                }
+                ((ByteBuffer) eeVar2.c).put(array, i2, g0);
+                eeVar2.b += g0;
+                iArr[0] = (i2 + g0) << 3;
             }
-            i3++;
-            str2 = str;
-            i2 = 8;
-            r6 = 1;
-        }
-        if (sg2Var != null) {
-            sg2Var.setNeedDivider(false);
-        }
-        cf3 cf3Var2 = this.S1;
-        j35[] j35VarArr2 = this.W1;
-        cf3Var2.b = j35VarArr2;
-        cf3Var2.G = d71Var;
-        cf3Var2.invalidate();
-        cf3Var2.c = new float[j35VarArr2.length];
-        cf3Var2.d = new float[j35VarArr2.length];
-        cf3Var2.e = new float[j35VarArr2.length];
-        cf3Var2.c(false);
-        if (cf3Var2.E > 1) {
-            cf3Var2.f = 0.0f;
-        } else {
-            cf3Var2.f = 1.0f;
-        }
-        l61 l61Var = new l61(this, getContext(), z61Var);
-        this.Z1 = l61Var;
-        int L = hl.L(80.0f);
-        if (l61Var.x == null) {
-            l61Var.w = L;
-            int i7 = 0;
+            if (eeVar.b <= iArr[0] / 8) {
+                i0 = true;
+                continue;
+            }
+        } while (!i0);
+    }
+
+    public static final Object b(a2a a2aVar, long j, kt4 kt4Var) {
+        while (true) {
+            a2a a2aVar2 = a2aVar;
             while (true) {
-                vic vicVar = l61Var.n;
-                if (i7 >= vicVar.getViewPages().length) {
-                    break;
+                if (a2aVar2.d >= j && !a2aVar2.d()) {
+                    return a2aVar2;
                 }
-                d79 a = l61Var.a(vicVar.getViewPages()[i7]);
-                if (a != null) {
-                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), L);
+                Object objectVolatile = fy.a.getObjectVolatile(a2aVar2, ts2.a);
+                ky5 ky5Var = a;
+                if (objectVolatile == ky5Var) {
+                    return ky5Var;
                 }
-                i7++;
+                a2aVar = (a2a) ((ts2) objectVolatile);
+                if (a2aVar == null) {
+                    a2a a2aVar3 = (a2a) kt4Var.invoke(Long.valueOf(a2aVar2.d + 1), a2aVar2);
+                    while (true) {
+                        Unsafe unsafe = fy.a;
+                        long j2 = ts2.a;
+                        if (unsafe.compareAndSwapObject(a2aVar2, j2, (Object) null, a2aVar3)) {
+                            if (a2aVar2.d()) {
+                                a2aVar2.e();
+                            }
+                            a2aVar2 = a2aVar3;
+                        } else if (unsafe.getObjectVolatile(a2aVar2, j2) != null) {
+                            break;
+                        }
+                    }
+                }
             }
         }
-        this.Z1.setCacheModel(d71Var);
-        this.Z1.setDelegate(new lh2(this, d71Var, false, (byte) 23));
-        hy0 hy0Var = this.t1;
-        if (hy0Var != null) {
-            hy0Var.setChildLayout(this.Z1);
-        } else {
-            Z0();
-            this.Y1.addView(this.V1, tre.r(-1, 72, 80));
-        }
-        if (this.V1 != null) {
-            this.V1.a(this.S1.a(), true);
-        }
     }
 
-    @Override
-    public final c79 H0(d79 d79Var) {
-        return new ox0(this, (byte) 1);
-    }
-
-    @Override
-    public final CharSequence K0() {
-        return this.r1.getMessagesController().c1(this.a2);
-    }
-
-    @Override
-    public final void Q0(wma wmaVar) {
-        this.n1.j(new to2(this, (byte) 4));
-        if (this.t1 != null) {
-            Z0();
-            wmaVar.addView(this.V1, tre.e(-1, 72, 80));
-        }
-    }
-
-    public final void Z0() {
-        o61 o61Var = new o61(getContext());
-        this.V1 = o61Var;
-        o61Var.a.setOnClickListener(new r81(this, (byte) 29));
-        cf3 cf3Var = this.S1;
-        if (cf3Var != null) {
-            this.V1.a(cf3Var.a(), true);
+    public static void c(ee eeVar, int[] iArr, ee eeVar2, ir irVar, ir irVar2) {
+        while (true) {
+            int m = irVar.m(eeVar, iArr);
+            if (m == 256) {
+                return;
+            }
+            if (m >= 0 && m <= 255) {
+                eeVar2.m0(m);
+            } else {
+                int e = ef3.e(eeVar, iArr, m);
+                int c = ef3.c(eeVar, iArr, irVar2);
+                int i = eeVar2.b;
+                byte[] bArr = new byte[e];
+                int i2 = i - c;
+                int i3 = 0;
+                int i4 = i2;
+                while (i3 < e) {
+                    if (i <= i4) {
+                        i4 = i2;
+                    }
+                    bArr[i3] = eeVar2.g0(i4);
+                    i3++;
+                    i4++;
+                }
+                eeVar2.n0(bArr);
+            }
         }
     }
 }

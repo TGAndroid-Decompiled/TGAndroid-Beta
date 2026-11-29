@@ -1,29 +1,39 @@
 package defpackage;
+public final class ze7 implements tg3 {
+    public final cf7 a;
 
-import org.telegram.tgnet.TLRPC;
-public final class ze7 implements Runnable {
-    public final kf7 a;
-    public final String b;
-    public final long c;
-    public final TLRPC.Reaction d;
-    public final short e;
-    public final int f;
-    public final boolean h;
-    public final mcc n;
-
-    public ze7(kf7 kf7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, mcc mccVar) {
-        this.a = kf7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = mccVar;
+    public ze7(cf7 cf7Var) {
+        this.a = cf7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ze7.run():void");
+    public final void k(xg3 xg3Var) {
+        cf7 cf7Var = this.a;
+        zv1 zv1Var = cf7Var.f;
+        if (ye7.t1(cf7Var.r).P1().J(xg3Var.getDialogId())) {
+            zv1Var.getOrCreateStoryViewer().getClass();
+            zv1Var.getOrCreateStoryViewer().H(cf7Var.c, xg3Var.getDialogId(), i9b.a((u99) xg3Var.getParent()));
+        }
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void o(xg3 xg3Var) {
+    }
+
+    @Override
+    public final void u(xg3 xg3Var) {
+    }
+
+    @Override
+    public final void v(xg3 xg3Var) {
     }
 }

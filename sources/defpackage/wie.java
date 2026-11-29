@@ -1,12 +1,23 @@
 package defpackage;
-public abstract class wie {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof s13) {
-            return new s13(i1Var, str);
-        }
-        if (exc instanceof ev4) {
-            return new ev4(i1Var, str);
-        }
-        throw new Exception();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wie extends c4 {
+    public static final Parcelable.Creator<wie> CREATOR = new q6e((byte) 17);
+    public final int a;
+    public final kxd b;
+
+    public wie(int i, kxd kxdVar) {
+        this.a = i;
+        this.b = kxdVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.k(parcel, 3, this.b, i);
+        m1f.s(parcel, r);
     }
 }

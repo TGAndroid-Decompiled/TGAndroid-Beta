@@ -1,28 +1,84 @@
 package defpackage;
-public final class mkf extends okf {
-    @Override
-    public final void a(long j, Object obj) {
-        bif bifVar = (bif) ((tjf) wlf.g(obj, j));
-        if (bifVar.a) {
-            bifVar.a = false;
-        }
+
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class mkf extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
+
+    public mkf(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
     @Override
-    public final void b(long j, Object obj, Object obj2) {
-        tjf tjfVar = (tjf) wlf.g(obj, j);
-        tjf tjfVar2 = (tjf) wlf.g(obj2, j);
-        int size = tjfVar.size();
-        int size2 = tjfVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((bif) tjfVar).a) {
-                tjfVar = tjfVar.zzg(size2 + size);
-            }
-            tjfVar.addAll(tjfVar2);
-        }
-        if (size > 0) {
-            tjfVar2 = tjfVar;
-        }
-        wlf.i(obj, j, tjfVar2);
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override
+    public void close() {
+        a3.i(this);
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new dlf(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (v96) super.submit(runnable);
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        String valueOf = String.valueOf(this.a);
+        return obj + "[" + valueOf + "]";
+    }
+
+    @Override
+    public final Future submit(Runnable runnable, Object obj) {
+        return (v96) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (v96) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new dlf(callable);
     }
 }

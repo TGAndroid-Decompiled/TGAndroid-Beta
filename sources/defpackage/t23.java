@@ -1,36 +1,41 @@
 package defpackage;
 public final class t23 implements Runnable {
     public final byte a;
-    public final v23 b;
+    public final x23 b;
+    public final b23 c;
 
-    public t23(v23 v23Var, byte b) {
+    public t23(x23 x23Var, b23 b23Var, byte b) {
         this.a = b;
-        this.b = v23Var;
+        this.b = x23Var;
+        this.c = b23Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        v23 v23Var = this.b;
+        Object obj = this.c;
+        x23 x23Var = this.b;
         switch (b) {
             case 0:
-                h23 h23Var = v23Var.f;
-                if (h23Var != null) {
-                    h23Var.B(new v03("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                o33 o33Var = x23Var.f;
+                if (o33Var != null) {
+                    o33Var.a(obj);
                     return;
                 } else {
-                    ur5.e("callback");
+                    pt5.e("callback");
                     throw null;
                 }
             default:
-                h23 h23Var2 = v23Var.f;
-                if (h23Var2 != null) {
-                    h23Var2.B(new s13(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
+                o33 o33Var2 = x23Var.f;
+                if (o33Var2 != null) {
+                    if (obj == null) {
+                        obj = new a23("No provider data returned", (byte) 2);
+                    }
+                    o33Var2.a(obj);
                     return;
-                } else {
-                    ur5.e("callback");
-                    throw null;
                 }
+                pt5.e("callback");
+                throw null;
         }
     }
 }

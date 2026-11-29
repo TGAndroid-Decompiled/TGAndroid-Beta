@@ -1,107 +1,178 @@
 package defpackage;
 
-import java.util.List;
-public final class ic3 implements e84 {
-    public final byte a;
-    public final Object b;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
+public final class ic3 extends i64 implements Runnable {
+    private static volatile Thread _thread;
+    private static volatile int debugStatus;
+    public static final ic3 w;
+    public static final long x;
 
-    public ic3() {
-        this.a = (byte) 1;
-        this.b = new zh7(peb.B, 16);
-    }
-
-    @Override
-    public final e84 a() {
-        switch (this.a) {
-            case 0:
-                return this;
-            default:
-                return (zh7) this.b;
+    static {
+        Long l;
+        ?? i64Var = new i64();
+        w = i64Var;
+        i64Var.g(false);
+        try {
+            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
+        } catch (SecurityException unused) {
+            l = 1000L;
         }
+        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
     }
 
     @Override
-    public final int b(f84 f84Var, v11 v11Var) {
-        switch (this.a) {
-            case 0:
-                if (((cb3) f84Var).k(Integer.MAX_VALUE) == -1) {
-                    return -1;
+    public final lq3 a(long j, pvb pvbVar, sy2 sy2Var) {
+        long j2 = 0;
+        if (j > 0) {
+            if (j >= 9223372036854L) {
+                j2 = Long.MAX_VALUE;
+            } else {
+                j2 = 1000000 * j;
+            }
+        }
+        if (j2 < 4611686018427387903L) {
+            long nanoTime = System.nanoTime();
+            f64 f64Var = new f64(j2 + nanoTime, pvbVar);
+            p(nanoTime, f64Var);
+            return f64Var;
+        }
+        return wo7.a;
+    }
+
+    @Override
+    public final void j(Runnable runnable) {
+        if (debugStatus != 4) {
+            super.j(runnable);
+            return;
+        }
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override
+    public final Thread m() {
+        Thread thread;
+        Thread thread2 = _thread;
+        if (thread2 == null) {
+            synchronized (this) {
+                thread = _thread;
+                if (thread == null) {
+                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
+                    _thread = thread;
+                    thread.setContextClassLoader(w.getClass().getClassLoader());
+                    thread.setDaemon(true);
+                    thread.start();
                 }
-                return 0;
-            default:
-                return ((zh7) this.b).b(f84Var, v11Var);
+            }
+            return thread;
+        }
+        return thread2;
+    }
+
+    @Override
+    public final void o(long j, g64 g64Var) {
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    public final synchronized void q() {
+        boolean z;
+        int i = debugStatus;
+        if (i != 2 && i != 3) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            return;
+        }
+        debugStatus = 3;
+        Unsafe unsafe = fy.a;
+        unsafe.putObjectVolatile(this, i64.r, (Object) null);
+        unsafe.putObjectVolatile(this, i64.h, (Object) null);
+        notifyAll();
+    }
+
+    @Override
+    public final void run() {
+        boolean z;
+        boolean z2;
+        boolean n;
+        fub.a.set(this);
+        try {
+            synchronized (this) {
+                int i = debugStatus;
+                if (i != 2 && i != 3) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (z) {
+                    _thread = null;
+                    q();
+                    if (n()) {
+                    }
+                } else {
+                    debugStatus = 1;
+                    notifyAll();
+                    long j = Long.MAX_VALUE;
+                    while (true) {
+                        Thread.interrupted();
+                        long h = h();
+                        if (h == Long.MAX_VALUE) {
+                            long nanoTime = System.nanoTime();
+                            if (j == Long.MAX_VALUE) {
+                                j = x + nanoTime;
+                            }
+                            long j2 = j - nanoTime;
+                            if (j2 <= 0) {
+                                _thread = null;
+                                q();
+                                if (n()) {
+                                    return;
+                                }
+                            } else if (h > j2) {
+                                h = j2;
+                            }
+                        } else {
+                            j = Long.MAX_VALUE;
+                        }
+                        if (h > 0) {
+                            int i2 = debugStatus;
+                            if (i2 != 2 && i2 != 3) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            if (z2) {
+                                if (n) {
+                                    return;
+                                }
+                            } else {
+                                LockSupport.parkNanos(this, h);
+                            }
+                        }
+                    }
+                }
+            }
+        } finally {
+            _thread = null;
+            q();
+            if (!n()) {
+                m();
+            }
         }
     }
 
     @Override
-    public final boolean c(f84 f84Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return ((zh7) this.b).c(f84Var);
-        }
+    public final void shutdown() {
+        debugStatus = 4;
+        super.shutdown();
     }
 
     @Override
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ((zh7) this.b).d(j, j2);
-                return;
-        }
-    }
-
-    @Override
-    public final List e() {
-        switch (this.a) {
-            case 0:
-                no5 no5Var = po5.b;
-                return j99.e;
-            default:
-                return ((zh7) this.b).m;
-        }
-    }
-
-    @Override
-    public final void f(g84 g84Var) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                x1c e0 = g84Var.e0(0, 3);
-                g84Var.m0(new qc0(-9223372036854775807L));
-                g84Var.D();
-                ko4 ko4Var = (ko4) obj;
-                jo4 a = ko4Var.a();
-                a.s = eg7.n("text/x-unknown");
-                a.k = ko4Var.t;
-                xnb.v(a, e0);
-                return;
-            default:
-                ((zh7) obj).f(new j09(g84Var, (byte) 8));
-                return;
-        }
-    }
-
-    @Override
-    public final void release() {
-        byte b = this.a;
-    }
-
-    public ic3(ko4 ko4Var) {
-        this.a = (byte) 0;
-        this.b = ko4Var;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i(long j, long j2) {
+    public final String toString() {
+        return "DefaultExecutor";
     }
 }

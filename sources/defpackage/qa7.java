@@ -1,74 +1,45 @@
 package defpackage;
+public final class qa7 implements Runnable {
+    public final byte a;
+    public final ye7 b;
+    public final r54 c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qa7 implements RequestDelegate {
-    public final byte a = 2;
-    public final int b;
-    public final boolean c;
-    public final fn7 d;
-    public final Object e;
-    public final Object f;
-
-    public qa7(uc7 uc7Var, int i, TLRPC.Chat chat, TLRPC.User user, boolean z) {
-        this.d = uc7Var;
-        this.b = i;
-        this.e = chat;
-        this.f = user;
-        this.c = z;
+    public qa7(ye7 ye7Var, r54 r54Var, byte b) {
+        this.a = b;
+        this.b = ye7Var;
+        this.c = r54Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        long j;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        fn7 fn7Var = this.d;
+        r54 r54Var = this.c;
+        ye7 ye7Var = this.b;
         switch (b) {
             case 0:
-                uc7 uc7Var = (uc7) fn7Var;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                uc7Var.getClass();
-                if (tL_error == null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Integer.valueOf(this.b));
-                    kf7 messagesStorage = uc7Var.getMessagesStorage();
-                    if (chat != null) {
-                        j = -chat.id;
-                    } else {
-                        j = user.id;
-                    }
-                    messagesStorage.e2(j, arrayList, !this.c, -1, 0, false, null);
-                    uc7Var.Y3((TLRPC.Updates) tLObject, false);
-                    return;
+                zj6 zj6Var = r54Var.c;
+                int m = zj6Var.m();
+                for (int i = 0; i < m; i++) {
+                    ye7Var.getNotificationCenter().k(50, Long.valueOf(zj6Var.j(i)), zj6Var.n(i), Boolean.FALSE);
                 }
                 return;
             case 1:
-                hl.c3(new q25((lm7) fn7Var, (jm7) obj2, this.b, (String) obj, this.c, tLObject, (byte) 1));
+                zj6 zj6Var2 = r54Var.c;
+                int m2 = zj6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    ye7Var.getNotificationCenter().k(50, Long.valueOf(zj6Var2.j(i2)), zj6Var2.n(i2), Boolean.FALSE);
+                }
                 return;
             default:
-                hl.c3(new q25((l98) fn7Var, (String) obj2, this.b, tLObject, this.c, (TLRPC.User) obj, (byte) 2));
+                zj6 zj6Var3 = r54Var.c;
+                if (!zj6Var3.i()) {
+                    int m3 = zj6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        ye7Var.getNotificationCenter().k(1, Long.valueOf(zj6Var3.j(i3)), zj6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    return;
+                }
                 return;
         }
-    }
-
-    public qa7(lm7 lm7Var, jm7 jm7Var, int i, String str, boolean z) {
-        this.d = lm7Var;
-        this.e = jm7Var;
-        this.b = i;
-        this.f = str;
-        this.c = z;
-    }
-
-    public qa7(l98 l98Var, String str, int i, boolean z, TLRPC.User user) {
-        this.d = l98Var;
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.f = user;
     }
 }

@@ -1,18 +1,24 @@
 package defpackage;
-public final class wjb {
-    public s99 a;
-    public boolean b;
-    public a94[] c;
-    public char d;
 
-    public final a7d a() {
-        boolean z;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+import android.os.Message;
+import java.util.ArrayList;
+public final class wjb {
+    public Message a;
+
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = xjb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
         }
-        xve.a("execute parameter required", z);
-        return new a7d(this, this.c, this.b, this.d);
+    }
+
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

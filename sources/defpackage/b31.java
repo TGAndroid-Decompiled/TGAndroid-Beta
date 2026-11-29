@@ -1,17 +1,92 @@
 package defpackage;
-public enum b31 {
-    SAVED_TO_DOWNLOADS(2131624053, 2, "Box", "Arrow"),
-    SAVED_TO_GALLERY(2131624056, 0, "Box", "Arrow", "Mask", "Arrow 2", "Splash"),
-    SAVED_TO_MUSIC(2131624058, 2, "Box", "Arrow"),
-    SAVED_TO_GIFS(2131624057, 0, "gif");
-    
-    public final int a;
-    public final String[] b;
-    public final byte c;
 
-    b31(int i, int i2, String... strArr) {
-        this.a = i;
-        this.c = i2;
-        this.b = strArr;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class b31 extends n86 {
+    public final byte M;
+
+    public b31(Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.M = b;
+    }
+
+    @Override
+    public final int a() {
+        switch (this.M) {
+            case 6:
+                return 3;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 7:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 8:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (onTouchEvent && motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return onTouchEvent;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 1:
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 2:
+                super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+        }
     }
 }

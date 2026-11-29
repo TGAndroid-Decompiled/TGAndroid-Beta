@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class st7 {
+
+import android.view.View;
+public interface st7 {
+    t5d R(View view, t5d t5dVar);
 }

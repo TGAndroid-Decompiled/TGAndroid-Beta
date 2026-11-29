@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
-public final class tcc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static tcc c;
-    public final sae a;
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class tcc extends tg0 {
+    public ByteBuffer d;
 
-    public tcc(sae saeVar) {
-        this.a = saeVar;
+    static {
+        Logger.getLogger(tcc.class.getName());
     }
 
-    public final boolean a(ia0 ia0Var) {
-        if (!TextUtils.isEmpty(ia0Var.c)) {
-            this.a.getClass();
-            if (ia0Var.f + ia0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
+
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

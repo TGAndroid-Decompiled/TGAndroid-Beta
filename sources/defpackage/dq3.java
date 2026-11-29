@@ -1,29 +1,31 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class dq3 implements Runnable {
-    public final byte a;
-    public final eq3 b;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class dq3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final yx2 a;
 
-    public dq3(eq3 eq3Var, byte b) {
-        this.a = b;
-        this.b = eq3Var;
+    public dq3(yx2 yx2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = yx2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eq3 eq3Var = this.b;
-        switch (b) {
-            case 0:
-                if (eq3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) eq3Var.getParent()).removeView(eq3Var);
-                    return;
-                }
-                return;
-            default:
-                eq3Var.a();
-                return;
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                fd4.g(e, true);
+            }
         }
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

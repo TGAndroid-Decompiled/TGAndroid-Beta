@@ -1,21 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class prb extends c4 {
-    public static final Parcelable.Creator<prb> CREATOR = new ime((byte) 23);
-    public long a;
-    public long b;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
+public final class prb extends c01 implements tqb {
+    public int e;
+    public final f0 f;
+
+    public prb(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        long j = this.a;
-        bye.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        bye.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        bye.s(parcel, r);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.Mj));
+    }
+
+    @Override
+    public final void updateColors() {
+        b01 b01Var = this.d;
+        if (b01Var != null) {
+            try {
+                int w0 = brb.w0(null, brb.Mj, false);
+                if (w0 != this.e) {
+                    this.e = w0;
+                    b01Var.setOuterColor(w0);
+                    b01Var.invalidate();
+                }
+            } catch (Exception e) {
+                fd4.g(e, true);
+            }
+        }
     }
 }

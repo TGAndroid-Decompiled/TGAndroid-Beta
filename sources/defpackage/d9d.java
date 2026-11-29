@@ -1,97 +1,77 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
 import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class d9d extends Fragment implements g36 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final pe8 a = new pe8();
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import java.util.Set;
+public final class d9d implements p9d {
+    public final r9d a;
 
-    @Override
-    public final void a(String str, c36 c36Var) {
-        this.a.a(str, c36Var);
+    public d9d(r9d r9dVar) {
+        this.a = r9dVar;
     }
 
     @Override
-    public final c36 b(Class cls, String str) {
-        return (c36) cls.cast(((Map) this.a.b).get(str));
+    public final void F0(int i) {
+        r9d r9dVar = this.a;
+        r9dVar.h();
+        r9dVar.p.z0(i);
     }
 
     @Override
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        for (c36 c36Var : ((Map) this.a.b).values()) {
-            c36Var.dump(str, fileDescriptor, printWriter, strArr);
+    public final kh0 c(kh0 kh0Var) {
+        r9d r9dVar = this.a;
+        try {
+            m9d m9dVar = r9dVar.o;
+            nz6 nz6Var = m9dVar.N;
+            ((Set) nz6Var.b).add(kh0Var);
+            kh0Var.g.set((kad) nz6Var.c);
+            yo yoVar = kh0Var.o;
+            w15 w15Var = (w15) m9dVar.F.get(yoVar);
+            hze.i(w15Var, "Appropriate Api was not requested.");
+            if (!w15Var.q() && r9dVar.i.containsKey(yoVar)) {
+                kh0Var.o(new Status(17, null, null, null));
+                return kh0Var;
+            }
+            try {
+                kh0Var.n(w15Var);
+            } catch (DeadObjectException e) {
+                kh0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                kh0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return kh0Var;
+        } catch (DeadObjectException unused) {
+            c9d c9dVar = new c9d(this, this);
+            k9d k9dVar = r9dVar.e;
+            k9dVar.sendMessage(k9dVar.obtainMessage(1, c9dVar));
+            return kh0Var;
         }
     }
 
     @Override
-    public final Activity e() {
-        return getActivity();
+    public final boolean m1() {
+        r9d r9dVar = this.a;
+        r9dVar.o.getClass();
+        r9dVar.h();
+        return true;
     }
 
     @Override
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        for (c36 c36Var : ((Map) this.a.b).values()) {
-            c36Var.onActivityResult(i, i2, intent);
-        }
+    public final void H1() {
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
+    public final void a() {
     }
 
     @Override
-    public final void onDestroy() {
-        super.onDestroy();
-        pe8 pe8Var = this.a;
-        pe8Var.a = (byte) 5;
-        for (c36 c36Var : ((Map) pe8Var.b).values()) {
-            c36Var.onDestroy();
-        }
+    public final void J(Bundle bundle) {
     }
 
     @Override
-    public final void onResume() {
-        super.onResume();
-        pe8 pe8Var = this.a;
-        pe8Var.a = (byte) 3;
-        for (c36 c36Var : ((Map) pe8Var.b).values()) {
-            c36Var.onResume();
-        }
-    }
-
-    @Override
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        pe8 pe8Var = this.a;
-        pe8Var.a = (byte) 2;
-        for (c36 c36Var : ((Map) pe8Var.b).values()) {
-            c36Var.onStart();
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        pe8 pe8Var = this.a;
-        pe8Var.a = (byte) 4;
-        for (c36 c36Var : ((Map) pe8Var.b).values()) {
-            c36Var.onStop();
-        }
+    public final void x1(cu2 cu2Var, ap apVar, boolean z) {
     }
 }

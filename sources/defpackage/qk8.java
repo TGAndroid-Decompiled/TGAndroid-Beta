@@ -1,27 +1,27 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class qk8 extends v79 {
+import android.view.View;
+public final class qk8 implements View.OnClickListener {
     public final byte a;
-    public final xk8 b;
+    public final bw5 b;
 
-    public qk8(xk8 xk8Var, byte b) {
+    public qk8(bw5 bw5Var, byte b) {
         this.a = b;
-        this.b = xk8Var;
+        this.b = bw5Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void onClick(View view) {
         byte b = this.a;
-        xk8 xk8Var = this.b;
+        bw5 bw5Var = this.b;
         switch (b) {
             case 0:
-                xk8Var.b.invalidate();
-                xk8Var.E0();
+                v31.e();
+                bw5Var.r();
                 return;
             default:
-                xk8Var.b.invalidate();
-                xk8Var.E0();
+                v31.e();
+                bw5Var.r();
                 return;
         }
     }

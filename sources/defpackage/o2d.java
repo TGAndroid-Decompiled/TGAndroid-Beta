@@ -1,58 +1,24 @@
 package defpackage;
+public final class o2d extends d6 {
+    public final q2d a;
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-public class o2d extends c3f {
-    public final WindowInsetsController a;
-    public final Window b;
-
-    public o2d(Window window, ve9 ve9Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public o2d(q2d q2dVar) {
+        this.a = q2dVar;
     }
 
     @Override
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override
-    public final void b() {
-        g(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            f(8192);
-            this.a.setSystemBarsAppearance(8, 8);
-            return;
+    public final void b(int i) {
+        q2d q2dVar = this.a;
+        s67 s67Var = q2dVar.n;
+        if (i == -1) {
+            q2dVar.finishFragment();
+        } else if (i == 1) {
+            if (s67Var != null) {
+                s67Var.k.with_my_score = false;
+                q2dVar.showDialog(dha.H0(q2dVar.getParentActivity(), s67Var, null, false, q2dVar.h));
+            }
+        } else if (i == 2) {
+            q2d.a0(q2dVar.d, s67Var, q2dVar.getParentActivity(), q2dVar.r, q2dVar.e);
         }
-        g(8192);
-        this.a.setSystemBarsAppearance(0, 8);
-    }
-
-    @Override
-    public void d() {
-        this.b.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
-    }
-
-    @Override
-    public final void e() {
-        this.a.show(519);
-    }
-
-    public final void f(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

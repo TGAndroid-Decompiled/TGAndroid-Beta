@@ -1,151 +1,71 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class k51 implements Iterator {
-    public final byte a = 3;
-    public int b = 0;
-    public final int c;
-    public final Object d;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class k51 extends EditTextBoldCursor {
+    public final lm N1;
+    public int O1;
+    public final io P1;
+    public final wqb Q1;
 
-    public k51(vhd vhdVar) {
-        this.d = vhdVar;
-        this.c = vhdVar.size();
+    public k51(Activity activity, wqb wqbVar) {
+        super(activity);
+        this.Q1 = wqbVar;
+        this.N1 = new lm(this);
+        io ioVar = new io(false, true, true);
+        this.P1 = ioVar;
+        ioVar.n(0.2f, 160L, r53.h);
+        ioVar.w(hm.L(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.O1 < 0) {
+            i = brb.p7;
+        } else {
+            i = brb.P5;
+        }
+        int a = this.N1.a(brb.v0(i, this.Q1), false);
+        io ioVar = this.P1;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(36.0f), 1073741824));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.P1;
+        if (ioVar != null) {
+            this.O1 = 32 - charSequence.length();
+            ioVar.a();
+            if (this.O1 > 4) {
+                valueOf = "";
+            } else {
+                valueOf = String.valueOf(this.O1);
+            }
+            ioVar.t(valueOf, true, true);
         }
     }
 
     @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((n51) obj).m(i2));
-                }
-                lq5.n();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((vhd) obj).j(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((pzd) obj).i(i4));
-                }
-                lq5.n();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((gfe) obj).i(i5));
-                }
-                lq5.n();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((jne) obj).k(i6));
-                }
-                lq5.n();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((nif) obj).i(i7));
-                }
-                lq5.n();
-                return null;
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
         }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public k51(pzd pzdVar) {
-        this.d = pzdVar;
-        this.c = pzdVar.j();
-    }
-
-    public k51(gfe gfeVar) {
-        this.d = gfeVar;
-        this.c = gfeVar.k();
-    }
-
-    public k51(nif nifVar) {
-        this.d = nifVar;
-        this.c = nifVar.j();
-    }
-
-    public k51(jne jneVar) {
-        this.d = jneVar;
-        this.c = jneVar.i();
-    }
-
-    public k51(n51 n51Var) {
-        this.d = n51Var;
-        this.c = n51Var.size();
+        return true;
     }
 }

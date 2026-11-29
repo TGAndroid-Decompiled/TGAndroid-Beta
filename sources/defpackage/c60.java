@@ -1,35 +1,63 @@
 package defpackage;
-public final class c60 implements zq7 {
-    public static final c60 a = new Object();
-    public static final sa4 b = sa4.c("generator");
-    public static final sa4 c = sa4.c("identifier");
-    public static final sa4 d = sa4.c("appQualitySessionId");
-    public static final sa4 e = sa4.c("startedAt");
-    public static final sa4 f = sa4.c("endedAt");
-    public static final sa4 g = sa4.c("crashed");
-    public static final sa4 h = sa4.c("app");
-    public static final sa4 i = sa4.c("user");
-    public static final sa4 j = sa4.c("os");
-    public static final sa4 k = sa4.c("device");
-    public static final sa4 l = sa4.c("events");
-    public static final sa4 m = sa4.c("generatorType");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class c60 extends d60 {
+    public static final Parcelable.Creator<c60> CREATOR = new rpe((byte) 25);
+    public final v54 a;
+    public final String b;
+    public final int c;
+
+    public c60(int i, int i2, String str) {
+        try {
+            this.a = v54.a(i);
+            this.b = str;
+            this.c = i2;
+        } catch (u54 e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof c60)) {
+            return false;
+        }
+        c60 c60Var = (c60) obj;
+        if (!fye.a(this.a, c60Var.a) || !fye.a(this.b, c60Var.b) || !fye.a(Integer.valueOf(this.c), Integer.valueOf(c60Var.c))) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        gq9 gq9Var = new gq9(getClass().getSimpleName(), (byte) 26);
+        String valueOf = String.valueOf((int) this.a.a);
+        gq9 gq9Var2 = new gq9((byte) 25, false);
+        ((gq9) gq9Var.d).d = gq9Var2;
+        gq9Var.d = gq9Var2;
+        gq9Var2.c = valueOf;
+        gq9Var2.b = "errorCode";
+        String str = this.b;
+        if (str != null) {
+            gq9Var.B(str, "errorMessage");
+        }
+        return gq9Var.toString();
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        b03 b03Var = (b03) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ((n80) b03Var).a);
-        n80 n80Var = (n80) b03Var;
-        ar7Var.a(c, n80Var.b.getBytes(c03.a));
-        ar7Var.a(d, n80Var.c);
-        ar7Var.g(e, n80Var.d);
-        ar7Var.a(f, n80Var.e);
-        ar7Var.d(g, n80Var.f);
-        ar7Var.a(h, n80Var.g);
-        ar7Var.a(i, n80Var.h);
-        ar7Var.a(j, n80Var.i);
-        ar7Var.a(k, n80Var.j);
-        ar7Var.a(l, n80Var.k);
-        ar7Var.e(m, n80Var.l);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        byte b = this.a.a;
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(b);
+        m1f.l(parcel, 3, this.b);
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        m1f.s(parcel, r);
     }
 }

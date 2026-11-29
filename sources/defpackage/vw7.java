@@ -1,13 +1,32 @@
 package defpackage;
+public final class vw7 implements pj2 {
+    public final Class a;
 
-import android.content.Context;
-import android.graphics.PointF;
-import java.util.ArrayList;
-public final class vw7 extends b47 {
-    public final dx7 O0;
+    public vw7(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
 
-    public vw7(dx7 dx7Var, Context context, PointF pointF, ArrayList arrayList, tl0 tl0Var, boolean z, o00 o00Var) {
-        super(context, pointF, arrayList, tl0Var, z, o00Var);
-        this.O0 = dx7Var;
+    @Override
+    public final Class a() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof vw7) {
+            if (pt5.a(this.a, ((vw7) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

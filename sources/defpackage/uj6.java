@@ -1,99 +1,182 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.app.Dialog;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class uj6 extends qie {
-    public int a;
-    public int b;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.Wallet.c;
+public final class uj6 extends e {
+    public s30 a;
+    public u99 b;
     public int c;
     public int d;
     public int e;
     public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final ck6 l;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
 
-    public uj6(ck6 ck6Var) {
-        this.l = ck6Var;
-    }
-
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
-        }
-    }
-
-    @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported2;
-        int i5 = this.b;
-        ck6 ck6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = ck6Var.E) && i2 < ck6Var.F) || (i2 >= ck6Var.I && i2 < ck6Var.J))) {
-            if (i2 >= i4 && i2 < ck6Var.F) {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) ck6Var.j0.get(i2 - i4);
+    public final void Z(int i) {
+        Integer num = null;
+        if (i == this.c) {
+            int i2 = 0;
+            for (int i3 = 3; i3 >= 0; i3--) {
+                if (!aec.h(i3).o()) {
+                    i2++;
+                    if (num == null) {
+                        num = Integer.valueOf(i3);
+                    }
+                }
+            }
+            if (!aec.n()) {
+                i2--;
+            }
+            if (i2 > 0 && num != null) {
+                presentFragment(new rj6(num.intValue()));
+            } else if (!aec.n()) {
+                showDialog(new j66(7, this.currentAccount, null, getParentActivity(), this));
+            }
+        } else if (i == this.d) {
+            presentFragment(PasscodeActivity.n0());
+        } else if (i == this.e) {
+            presentFragment(new z71());
+        } else if (i == this.f) {
+            presentFragment(new u8(3));
+        } else if (i == this.h) {
+            showDialog(jk.R(this, null));
+        } else if (i == this.r && getParentActivity() != null) {
+            ie ieVar = new ie(3, null, getParentActivity());
+            ieVar.q(500L);
+            int i4 = this.currentAccount;
+            x56 x56Var = new x56(this, ieVar, (byte) 26);
+            c[] cVarArr = c.T;
+            if (!ye7.t1(i4).m4.v0.f) {
+                x56Var.run();
             } else {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) ck6Var.k0.get(i2 - ck6Var.I);
+                hm.c3(new om3(i4, x56Var, (byte) 11));
             }
-            int i6 = this.b;
-            if (i >= i6 && i < this.c) {
-                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.j.get(i - i6);
-            } else {
-                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.k.get(i - this.d);
-            }
-            return tL_chatInviteExported2.link.equals(tL_chatInviteExported.link);
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = ck6Var.V) && i2 < ck6Var.W) {
-            if (i - i7 == i2 - i3) {
-                return true;
-            }
-            return false;
-        }
-        int i8 = this.h.get(i, -1);
-        int i9 = this.i.get(i2, -1);
-        if (i8 >= 0 && i8 == i9) {
-            return true;
-        }
-        return false;
+    }
+
+    public final void a0(defpackage.ie r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj6.a0(ie):void");
     }
 
     @Override
-    public final int c() {
-        return this.l.Y;
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(brb.m6));
+        hashSet.add(Integer.valueOf(brb.z6));
+        hashSet.add(Integer.valueOf(brb.G6));
+        hashSet.add(Integer.valueOf(brb.B6));
+        hashSet.add(Integer.valueOf(brb.b7));
+        hashSet.add(Integer.valueOf(brb.L6));
+        hashSet.add(Integer.valueOf(brb.p7));
+        hashSet.add(Integer.valueOf(brb.d7));
+        hashSet.add(Integer.valueOf(brb.i6));
+        hashSet.add(Integer.valueOf(brb.t8));
+        hashSet.add(Integer.valueOf(brb.A8));
+        hashSet.add(Integer.valueOf(brb.v8));
+        hashSet.add(Integer.valueOf(brb.s8));
+        hashSet.add(Integer.valueOf(brb.d6));
+    }
+
+    public final void b0() {
+        ye7.t1(this.currentAccount).K3(1);
     }
 
     @Override
-    public final int d() {
-        return this.a;
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231244);
+        this.simpleActionBar.setTitle(nd6.M0(2131748463, null));
+        qm5 qm5Var = this.parentLayout;
+        if (qm5Var != null && ((ActionBarLayout) qm5Var).T0) {
+            this.simpleActionBar.setOccupyStatusBar(false);
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 7));
+        this.a = new s30(this, context, (byte) 7);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        u99 u99Var = new u99(context, null);
+        this.b = u99Var;
+        u99Var.setVerticalScrollBarEnabled(false);
+        this.b.setLayoutManager(new v66(1, false));
+        frameLayout.addView(this.b, dve.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new tj6(this));
+        this.b.t1();
+        this.b.setSectionsDrawBackground(true);
+        return this.fragmentView;
     }
 
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        ck6 ck6Var = this.l;
-        f(1, ck6Var.r, sparseIntArray);
-        f(2, ck6Var.s, sparseIntArray);
-        f(3, ck6Var.w, sparseIntArray);
-        f(4, ck6Var.x, sparseIntArray);
-        f(5, ck6Var.y, sparseIntArray);
-        f(6, ck6Var.M, sparseIntArray);
-        f(7, ck6Var.O, sparseIntArray);
-        f(8, ck6Var.P, sparseIntArray);
-        f(9, ck6Var.R, sparseIntArray);
-        f(10, ck6Var.S, sparseIntArray);
-        f(11, ck6Var.T, sparseIntArray);
-        f(12, ck6Var.Q, sparseIntArray);
-        f(13, ck6Var.G, sparseIntArray);
+    @Override
+    public final u99 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void onDialogDismiss(Dialog dialog) {
+        sr3.q(this.currentAccount).g();
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        this.w = 1;
+        if (aec.c() < 4) {
+            int i = this.w;
+            this.w = i + 1;
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
+        if (rha.r.length() <= 0) {
+            int i2 = this.w;
+            this.w = i2 + 1;
+            this.d = i2;
+        } else {
+            this.d = -1;
+        }
+        int i3 = this.w;
+        this.e = i3;
+        this.f = i3 + 1;
+        this.h = i3 + 2;
+        this.n = i3 + 3;
+        this.r = i3 + 4;
+        this.w = i3 + 6;
+        this.s = i3 + 5;
+        return true;
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        s30 s30Var = this.a;
+        if (s30Var != null) {
+            s30Var.f();
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

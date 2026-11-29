@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.TextView;
-public final class e6 extends TextView implements ve3 {
+public final class e6 extends TextView implements eg3 {
     public final f6 a;
 
     public e6(f6 f6Var, Context context) {
@@ -12,7 +12,7 @@ public final class e6 extends TextView implements ve3 {
 
     @Override
     public final void a() {
-        hl.B2(this);
+        hm.B2(this);
         this.a.b.F(this);
     }
 }

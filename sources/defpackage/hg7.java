@@ -1,54 +1,65 @@
 package defpackage;
-public final class hg7 {
-    public final qg7 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final pm3 e;
 
-    public hg7(pm3 pm3Var, qg7 qg7Var, int i, int i2, int i3) {
-        this.e = pm3Var;
-        this.a = qg7Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+import org.telegram.messenger.Utilities;
+public final class hg7 implements Runnable {
+    public final int E;
+    public final boolean F;
+    public final boolean G;
+    public final nh7 a;
+    public final rvb b;
+    public final svb c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final long y;
+
+    public hg7(nh7 nh7Var, rvb rvbVar, svb svbVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
+        this.a = nh7Var;
+        this.b = rvbVar;
+        this.c = svbVar;
+        this.d = j;
+        this.e = j2;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        this.s = i5;
+        this.w = i6;
+        this.x = i7;
+        this.y = j3;
+        this.E = i8;
+        this.F = z;
+        this.G = z2;
     }
 
-    public final int a() {
-        qg7 qg7Var = this.a;
-        qg7 qg7Var2 = qg7.BYTE;
-        int i = this.d;
-        if (qg7Var == qg7Var2) {
-            vh4 vh4Var = (vh4) this.e.c;
-            int i2 = this.b;
-            return ((String) vh4Var.b).substring(i2, i + i2).getBytes(((xs3) vh4Var.c).a[this.c].charset()).length;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        qg7 qg7Var = this.a;
-        sb.append(qg7Var);
-        sb.append('(');
-        vh4 vh4Var = (vh4) this.e.c;
-        if (qg7Var == qg7.ECI) {
-            sb.append(((xs3) vh4Var.c).a[this.c].charset().displayName());
-        } else {
-            int i = this.d;
-            int i2 = this.b;
-            String substring = ((String) vh4Var.b).substring(i2, i + i2);
-            StringBuilder sb2 = new StringBuilder();
-            for (int i3 = 0; i3 < substring.length(); i3++) {
-                if (substring.charAt(i3) >= ' ' && substring.charAt(i3) <= '~') {
-                    sb2.append(substring.charAt(i3));
-                } else {
-                    sb2.append('.');
-                }
-            }
-            sb.append(sb2.toString());
-        }
-        sb.append(')');
-        return sb.toString();
+    @Override
+    public final void run() {
+        nh7 nh7Var = this.a;
+        rvb rvbVar = this.b;
+        svb svbVar = this.c;
+        long j = this.d;
+        long j2 = this.e;
+        int i = this.f;
+        int i2 = this.h;
+        int i3 = this.n;
+        int i4 = this.r;
+        int i5 = this.s;
+        int i6 = this.w;
+        int i7 = this.x;
+        long j3 = this.y;
+        int i8 = this.E;
+        boolean z = this.F;
+        boolean z2 = this.G;
+        svb.a(rvbVar);
+        rvb d = svb.d(svbVar, "MessagesStorage.getMessages");
+        qg7 f0 = nh7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, svbVar);
+        svb.a(d);
+        Utilities.d.c(new sa7(svb.d(svbVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 20));
     }
 }

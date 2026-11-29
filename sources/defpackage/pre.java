@@ -1,13 +1,17 @@
 package defpackage;
-public final class pre {
-    public final byte a;
-    public final Object b;
+public final class pre implements et7 {
+    public static final pre a = new Object();
 
-    public pre(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
-    private final void a(int i) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

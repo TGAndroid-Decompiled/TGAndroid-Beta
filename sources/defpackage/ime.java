@@ -1,83 +1,186 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
-import com.google.android.gms.wallet.FullWallet;
-public final class ime implements Parcelable.Creator {
-    public final byte a;
+import java.util.Arrays;
+public final class ime {
+    public static final ime f = new ime(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
 
-    public ime(byte b) {
-        this.a = b;
+    public ime(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
     }
 
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ime.createFromParcel(android.os.Parcel):java.lang.Object");
+    public static ime b() {
+        return new ime(0, new int[8], new Object[8], true);
     }
 
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new el6[i];
-            case 1:
-                return new yge[i];
-            case 2:
-                return new ue0[i];
-            case 3:
-                return new hi6[i];
-            case 4:
-                return new bhe[i];
-            case 5:
-                return new qwe[i];
-            case 6:
-                return new hme[i];
-            case 7:
-                return new s18[i];
-            case 8:
-                return new fs9[i];
-            case 9:
-                return new te0[i];
-            case 10:
-                return new gi6[i];
-            case 11:
-                return new kme[i];
-            case 12:
-                return new b50[i];
-            case 13:
-                return new mme[i];
-            case 14:
-                return new hre[i];
-            case 15:
-                return new we0[i];
-            case 16:
-                return new llb[i];
-            case 17:
-                return new ore[i];
-            case 18:
-                return new c50[i];
-            case 19:
-                return new sre[i];
-            case 20:
-                return new rwe[i];
-            case 21:
-                return new ve0[i];
-            case 22:
-                return new FullWallet[i];
-            case 23:
-                return new prb[i];
-            case 24:
-                return new ys2[i];
-            case 25:
-                return new d50[i];
-            case 26:
-                return new wwe[i];
-            case 27:
-                return new ye0[i];
-            case 28:
-                return new LandmarkParcel[i];
-            default:
-                return new rac[i];
+    public final int a() {
+        int b;
+        int c;
+        int b2;
+        int i = this.d;
+        if (i == -1) {
+            int i2 = 0;
+            for (int i3 = 0; i3 < this.a; i3++) {
+                int i4 = this.b[i3];
+                int i5 = i4 >>> 3;
+                int i6 = i4 & 7;
+                if (i6 != 0) {
+                    if (i6 != 1) {
+                        if (i6 != 2) {
+                            if (i6 != 3) {
+                                if (i6 == 5) {
+                                    ((Integer) this.c[i3]).getClass();
+                                    b2 = c4e.b(i5 << 3) + 4;
+                                } else {
+                                    ou9.i(new obe());
+                                    return 0;
+                                }
+                            } else {
+                                b = c4e.b(i5 << 3) << 1;
+                                c = ((ime) this.c[i3]).a();
+                            }
+                        } else {
+                            int b3 = c4e.b(i5 << 3);
+                            int j = ((z2e) this.c[i3]).j();
+                            i2 = yqb.h(j, j, b3, i2);
+                        }
+                    } else {
+                        ((Long) this.c[i3]).getClass();
+                        b2 = c4e.b(i5 << 3) + 8;
+                    }
+                    i2 = b2 + i2;
+                } else {
+                    long longValue = ((Long) this.c[i3]).longValue();
+                    b = c4e.b(i5 << 3);
+                    c = c4e.c(longValue);
+                }
+                i2 = c + b + i2;
+            }
+            this.d = i2;
+            return i2;
         }
+        return i;
+    }
+
+    public final void c(int i, Object obj) {
+        if (this.e) {
+            e(this.a + 1);
+            int[] iArr = this.b;
+            int i2 = this.a;
+            iArr[i2] = i;
+            this.c[i2] = obj;
+            this.a = i2 + 1;
+            return;
+        }
+        w3d.b();
+    }
+
+    public final void d(ha9 ha9Var) {
+        if (this.a != 0) {
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 & 7;
+                int i4 = i2 >>> 3;
+                if (i3 != 0) {
+                    if (i3 != 1) {
+                        if (i3 != 2) {
+                            if (i3 != 3) {
+                                if (i3 == 5) {
+                                    ((c4e) ha9Var.b).f(i4, ((Integer) obj).intValue());
+                                } else {
+                                    okb.i(new obe());
+                                    return;
+                                }
+                            } else {
+                                ((c4e) ha9Var.b).m(i4, 3);
+                                ((ime) obj).d(ha9Var);
+                                ((c4e) ha9Var.b).m(i4, 4);
+                            }
+                        } else {
+                            ((c4e) ha9Var.b).e(i4, (z2e) obj);
+                        }
+                    } else {
+                        ((c4e) ha9Var.b).h(i4, ((Long) obj).longValue());
+                    }
+                } else {
+                    ((c4e) ha9Var.b).p(i4, ((Long) obj).longValue());
+                }
+            }
+        }
+    }
+
+    public final void e(int i) {
+        int[] iArr = this.b;
+        if (i > iArr.length) {
+            int i2 = this.a;
+            int i3 = (i2 / 2) + i2;
+            if (i3 >= i) {
+                i = i3;
+            }
+            if (i < 8) {
+                i = 8;
+            }
+            this.b = Arrays.copyOf(iArr, i);
+            this.c = Arrays.copyOf(this.c, i);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && (obj instanceof ime)) {
+                ime imeVar = (ime) obj;
+                int i = this.a;
+                if (i == imeVar.a) {
+                    int[] iArr = this.b;
+                    int[] iArr2 = imeVar.b;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < i) {
+                            if (iArr[i2] != iArr2[i2]) {
+                                break;
+                            }
+                            i2++;
+                        } else {
+                            Object[] objArr = this.c;
+                            Object[] objArr2 = imeVar.c;
+                            int i3 = this.a;
+                            for (int i4 = 0; i4 < i3; i4++) {
+                                if (objArr[i4].equals(objArr2[i4])) {
+                                }
+                            }
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = i + 527;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = ((i2 * 31) + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

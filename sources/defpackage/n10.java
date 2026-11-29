@@ -1,36 +1,33 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class n10 extends e29 {
-    public final m10 E;
-    public final m10 F;
-    public long G;
-    public final float H;
-    public final j20 I;
-    public float r;
-    public float s;
-    public int w;
-    public long x;
-    public long y;
+import android.view.TextureView;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+public final class n10 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public boolean d;
+    public int e;
+    public int f;
+    public boolean g;
 
-    public n10(j20 j20Var, Activity activity, float f) {
-        super(activity);
-        this.I = j20Var;
-        this.H = f;
-        this.w = 0;
-        this.E = new m10(this, (byte) 0);
-        this.F = new m10(this, (byte) 1);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.addAction(16);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n10.onTouchEvent(android.view.MotionEvent):boolean");
+    public final void a(TextureView textureView) {
+        TextureView textureView2 = (TextureView) this.a;
+        if (textureView2 != textureView) {
+            if (textureView2 != null) {
+                ViewParent parent = textureView2.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).removeView((TextureView) this.a);
+                }
+                this.a = null;
+            }
+            this.d = false;
+            this.a = textureView;
+            gl3 gl3Var = (gl3) this.b;
+            if (gl3Var != null) {
+                gl3Var.a(textureView);
+            }
+        }
     }
 }

@@ -9,87 +9,87 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class wv extends View implements zlb, ew {
-    public cw a;
-    public TL_iv.pageBlockTitle b;
-    public int c;
-    public int d;
-    public final xi5 e;
-    public final ex f;
+public final class wv extends View implements bpb, dx {
+    public final rk5 a;
+    public final ey b;
+    public bx c;
+    public TL_iv.pageBlockKicker d;
+    public int e;
+    public int f;
 
-    public wv(Activity activity, xi5 xi5Var, ex exVar) {
+    public wv(Activity activity, rk5 rk5Var, ey eyVar) {
         super(activity);
-        this.e = xi5Var;
-        this.f = exVar;
+        this.a = rk5Var;
+        this.b = eyVar;
     }
 
     @Override
     public int getBoundLeft() {
-        cw cwVar = this.a;
-        if (cwVar == null) {
+        bx bxVar = this.c;
+        if (bxVar == null) {
             return -1;
         }
-        int i = cwVar.s;
-        return ik8.h(this.e, 18.0f, cwVar.k() + i);
+        int i = bxVar.s;
+        return um8.h(this.a, 18.0f, bxVar.k() + i);
     }
 
     @Override
     public int getBoundRight() {
-        cw cwVar = this.a;
-        if (cwVar == null) {
+        bx bxVar = this.c;
+        if (bxVar == null) {
             return -1;
         }
-        int i = cwVar.s;
-        return ik8.C(this.e, 18.0f, cwVar.l() + i);
+        int i = bxVar.s;
+        return um8.C(this.a, 18.0f, bxVar.l() + i);
     }
 
     @Override
     public int getLastLineBoundRight() {
-        cw cwVar = this.a;
-        if (cwVar == null) {
+        bx bxVar = this.c;
+        if (bxVar == null) {
             return -1;
         }
-        int i = cwVar.s;
-        return ik8.C(this.e, 18.0f, cwVar.m() + i);
+        int i = bxVar.s;
+        return um8.C(this.a, 18.0f, bxVar.m() + i);
     }
 
     public int getMinWidth() {
-        return ik8.a(this);
+        return um8.a(this);
     }
 
     @Override
     public final void k(ArrayList arrayList) {
-        cw cwVar = this.a;
-        if (cwVar != null) {
-            arrayList.add(cwVar);
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            arrayList.add(bxVar);
         }
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        cw cwVar = this.a;
-        if (cwVar != null) {
-            cwVar.i(this);
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            bxVar.i(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        cw cwVar = this.a;
-        if (cwVar != null) {
-            cwVar.f(this);
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            bxVar.f(this);
         }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        if (this.b != null && this.a != null) {
+        if (this.d != null && this.c != null) {
             canvas.save();
-            canvas.translate(this.c, this.d);
-            o.s(this.e, canvas, this, 0);
-            this.a.d(canvas, this);
+            canvas.translate(this.e, this.f);
+            o.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
             canvas.restore();
         }
     }
@@ -101,11 +101,11 @@ public final class wv extends View implements zlb, ew {
         accessibilityNodeInfo.setEnabled(true);
         accessibilityNodeInfo.setClickable(false);
         accessibilityNodeInfo.setLongClickable(false);
-        cw cwVar = this.a;
-        if (cwVar == null) {
+        bx bxVar = this.c;
+        if (bxVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754848, o.g(this.e, this.f, cwVar)));
+        accessibilityNodeInfo.setText(o.f(2131754856, o.g(this.a, this.b, bxVar)));
     }
 
     @Override
@@ -114,40 +114,38 @@ public final class wv extends View implements zlb, ew {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        xi5 xi5Var = this.e;
-        xi5Var.getClass();
-        this.c = hl.L(18.0f);
-        TL_iv.pageBlockTitle pageblocktitle = this.b;
-        if (pageblocktitle != null) {
-            if (pageblocktitle.first) {
-                xi5Var.getClass();
-                i3 = hl.L(8.0f);
-                xi5Var.getClass();
-                this.d = hl.L(16.0f);
+        rk5 rk5Var = this.a;
+        rk5Var.getClass();
+        this.e = hm.L(18.0f);
+        TL_iv.pageBlockKicker pageblockkicker = this.d;
+        if (pageblockkicker != null) {
+            if (pageblockkicker.first) {
+                this.f = hm.L(16.0f);
+                i3 = hm.L(8.0f);
             } else {
-                xi5Var.getClass();
-                this.d = hl.L(8.0f);
+                this.f = hm.L(8.0f);
                 i3 = 0;
             }
-            TL_iv.RichText richText = this.b.text;
-            xi5 xi5Var2 = this.e;
-            int h = ik8.h(xi5Var2, 36.0f, size);
-            TL_iv.pageBlockTitle pageblocktitle2 = this.b;
-            ex exVar = this.f;
-            if (exVar != null && exVar.H) {
-                alignment = o0b.a();
+            TL_iv.RichText richText = this.d.text;
+            rk5 rk5Var2 = this.a;
+            int h = um8.h(rk5Var2, 36.0f, size);
+            int i4 = this.f;
+            TL_iv.pageBlockKicker pageblockkicker2 = this.d;
+            ey eyVar = this.b;
+            if (eyVar != null && eyVar.H) {
+                alignment = i3b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             wvVar = this;
-            cw n = o.n(xi5Var2, wvVar, null, richText, h, 0, pageblocktitle2, alignment, 0, this.f);
-            wvVar.a = n;
+            bx n = o.n(rk5Var2, wvVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
+            wvVar.c = n;
             if (n != null) {
-                xi5Var.getClass();
-                i3 += wvVar.a.d.getHeight() + hl.L(16.0f);
-                cw cwVar = wvVar.a;
-                cwVar.s = wvVar.c;
-                cwVar.w = wvVar.d;
+                rk5Var.getClass();
+                i3 += wvVar.c.d.getHeight() + hm.L(16.0f);
+                bx bxVar = wvVar.c;
+                bxVar.s = wvVar.e;
+                bxVar.w = wvVar.f;
             }
         } else {
             wvVar = this;
@@ -158,14 +156,14 @@ public final class wv extends View implements zlb, ew {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.e, this.f, motionEvent, this, this.a, this.c, this.d) && !super.onTouchEvent(motionEvent)) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.e, this.f) && !super.onTouchEvent(motionEvent)) {
             return false;
         }
         return true;
     }
 
-    public void setBlock(TL_iv.pageBlockTitle pageblocktitle) {
-        this.b = pageblocktitle;
+    public void setBlock(TL_iv.pageBlockKicker pageblockkicker) {
+        this.d = pageblockkicker;
         requestLayout();
     }
 }

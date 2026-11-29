@@ -1,32 +1,61 @@
 package defpackage;
-public final class bb4 implements Runnable {
-    public final byte a;
-    public final gb4 b;
 
-    public bb4(gb4 gb4Var, byte b) {
-        this.a = b;
-        this.b = gb4Var;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class bb4 implements Continuation, NativeLifecycleLock.NativePointerCallable, xab {
+    public final byte a;
+    public final String b;
+
+    public bb4(hn2 hn2Var, String str) {
+        this.a = (byte) 2;
+        this.b = str;
     }
 
     @Override
-    public final void run() {
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override
+    public final Bitmap g(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
         byte b = this.a;
-        gb4 gb4Var = this.b;
+        String str = this.b;
         switch (b) {
-            case 0:
-                Runnable runnable = gb4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+            case 1:
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
                 }
-                return;
+                throw new ExecutionException(task.getException());
             default:
-                Runnable runnable2 = gb4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(hn2.p(task));
                 }
-                return;
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
         }
+    }
+
+    public bb4(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

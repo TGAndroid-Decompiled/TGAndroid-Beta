@@ -1,41 +1,35 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-public final class qua extends AnimatorListenerAdapter {
+public final class qua implements rfc {
     public final byte a;
-    public final sua b;
+    public final sxa b;
+    public final ay4 c;
 
-    public qua(sua suaVar, byte b) {
+    public qua(sxa sxaVar, ay4 ay4Var, byte b) {
         this.a = b;
-        this.b = suaVar;
+        this.b = sxaVar;
+        this.c = ay4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        sua suaVar = this.b;
+        ay4 ay4Var = this.c;
+        sxa sxaVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                suaVar.k0 = false;
-                return;
-            case 1:
-                suaVar.k0 = false;
-                return;
-            case 2:
-                suaVar.P.setVisibility(4);
-                return;
-            case 3:
-                suaVar.z0 = suaVar.y0;
-                suaVar.d(suaVar.b0);
+                sxaVar.f2.setLoading(bool.booleanValue());
+                if (ay4Var != null) {
+                    ay4Var.G0(bool.booleanValue());
+                    return;
+                }
                 return;
             default:
-                suaVar.A0 = 1.0f;
-                FrameLayout frameLayout = suaVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(suaVar.A0);
-                suaVar.invalidate();
+                sxaVar.f2.setLoading(bool.booleanValue());
+                if (ay4Var != null) {
+                    ay4Var.G0(bool.booleanValue());
+                    return;
+                }
                 return;
         }
     }

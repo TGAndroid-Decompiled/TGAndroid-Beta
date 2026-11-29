@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class qke {
-    public static float a(float f) {
-        return 1.0f - ete.a(f, 0.0f, 1.0f);
+public final class qke implements et7 {
+    public static final qke a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

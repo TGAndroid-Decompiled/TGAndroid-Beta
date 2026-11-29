@@ -1,137 +1,156 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-public final class t3c implements View.OnClickListener {
-    public final byte a;
-    public final b4c b;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
+import android.os.PowerManager;
+import android.util.Log;
+import java.io.IOException;
+public final class t3c implements Runnable {
+    public static final Object f = new Object();
+    public static Boolean h;
+    public static Boolean n;
+    public final Context a;
+    public final xh7 b;
+    public final PowerManager.WakeLock c;
+    public final r3c d;
+    public final long e;
 
-    public t3c(b4c b4cVar, byte b) {
-        this.a = b;
-        this.b = b4cVar;
+    public t3c(r3c r3cVar, Context context, xh7 xh7Var, long j) {
+        this.d = r3cVar;
+        this.a = context;
+        this.e = j;
+        this.b = xh7Var;
+        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
+    }
+
+    public static boolean a(Context context) {
+        boolean booleanValue;
+        boolean booleanValue2;
+        synchronized (f) {
+            Boolean bool = n;
+            if (bool == null) {
+                booleanValue = b(context, "android.permission.ACCESS_NETWORK_STATE", bool);
+            } else {
+                booleanValue = bool.booleanValue();
+            }
+            Boolean valueOf = Boolean.valueOf(booleanValue);
+            n = valueOf;
+            booleanValue2 = valueOf.booleanValue();
+        }
+        return booleanValue2;
+    }
+
+    public static boolean b(Context context, String str, Boolean bool) {
+        boolean z;
+        if (bool != null) {
+            return bool.booleanValue();
+        }
+        if (context.checkCallingOrSelfPermission(str) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
+        }
+        return z;
+    }
+
+    public static boolean c(Context context) {
+        boolean booleanValue;
+        boolean booleanValue2;
+        synchronized (f) {
+            Boolean bool = h;
+            if (bool == null) {
+                booleanValue = b(context, "android.permission.WAKE_LOCK", bool);
+            } else {
+                booleanValue = bool.booleanValue();
+            }
+            Boolean valueOf = Boolean.valueOf(booleanValue);
+            h = valueOf;
+            booleanValue2 = valueOf.booleanValue();
+        }
+        return booleanValue2;
+    }
+
+    public final synchronized boolean d() {
+        NetworkInfo networkInfo;
+        boolean z;
+        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
+        if (connectivityManager != null) {
+            networkInfo = connectivityManager.getActiveNetworkInfo();
+        } else {
+            networkInfo = null;
+        }
+        if (networkInfo != null) {
+            if (networkInfo.isConnected()) {
+                z = true;
+            }
+        }
+        z = false;
+        return z;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        byte b = this.a;
-        b4c b4cVar = this.b;
-        switch (b) {
-            case 0:
-                b4cVar.dismiss();
-                return;
-            case 1:
-                b4cVar.dismiss();
-                return;
-            case 2:
-                b4cVar.dismiss();
-                return;
-            case 3:
-                CharSequence charSequence = b4cVar.X1;
-                if (charSequence != null) {
-                    b4cVar.Y1.a(charSequence);
-                }
-                b4cVar.dismiss();
-                return;
-            default:
-                final b4c b4cVar2 = this.b;
-                fu5 G = fu5.G(b4cVar2.c, b4cVar2.J0, view);
-                G.d0 = hl.L(450.0f);
-                int i = 0;
-                G.t = false;
-                G.e0 = true;
-                ScrollView scrollView = new ScrollView(b4cVar2.getContext());
-                LinearLayout linearLayout = new LinearLayout(b4cVar2.getContext());
-                linearLayout.setOrientation(1);
-                scrollView.addView(linearLayout);
-                G.p(scrollView);
-                for (int i2 = 0; i2 < b4cVar2.c2.length; i2++) {
-                    if (b4cVar2.b2 == i2) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b4cVar2.Z0(G, linearLayout, z, b4cVar2.d2[i2], new oe7(b4cVar2, i2, (byte) 23));
-                }
-                View k8Var = new k8(b4cVar2.getContext(), b4cVar2.J0);
-                k8Var.setTag(2131296439, 1);
-                linearLayout.addView(k8Var, tre.o(-1, 8));
-                ArrayList n = a5c.n(null);
-                ArrayList m = a5c.m();
-                if (!TextUtils.isEmpty(b4cVar2.a2)) {
-                    b4cVar2.Z0(G, linearLayout, true, r3c.F0(r3c.K0(b4cVar2.a2, null, null)), null);
-                }
-                int size = n.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    int i4 = i3 + 1;
-                    final t4c t4cVar = (t4c) n.get(i3);
-                    if (!TextUtils.equals(t4cVar.a, b4cVar2.a2)) {
-                        b4cVar2.Z0(G, linearLayout, false, t4cVar.b, new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r3;
-                                t4c t4cVar2 = t4cVar;
-                                b4c b4cVar3 = b4cVar2;
-                                switch (b2) {
-                                    case 0:
-                                        b4cVar3.a1();
-                                        String str = t4cVar2.a;
-                                        b4cVar3.a2 = str;
-                                        r3c.P0(str);
-                                        b4cVar3.b1();
-                                        return;
-                                    default:
-                                        b4cVar3.a1();
-                                        String str2 = t4cVar2.a;
-                                        b4cVar3.a2 = str2;
-                                        r3c.P0(str2);
-                                        b4cVar3.b1();
-                                        return;
-                                }
-                            }
-                        });
-                    }
-                    i3 = i4;
-                }
-                View k8Var2 = new k8(b4cVar2.getContext(), b4cVar2.J0);
-                k8Var2.setTag(2131296439, 1);
-                linearLayout.addView(k8Var2, tre.o(-1, 8));
-                int size2 = m.size();
-                while (i < size2) {
-                    Object obj = m.get(i);
-                    i++;
-                    final t4c t4cVar2 = (t4c) obj;
-                    b4cVar2.Z0(G, linearLayout, TextUtils.equals(t4cVar2.a, b4cVar2.a2), t4cVar2.b, new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            t4c t4cVar22 = t4cVar2;
-                            b4c b4cVar3 = b4cVar2;
-                            switch (b2) {
-                                case 0:
-                                    b4cVar3.a1();
-                                    String str = t4cVar22.a;
-                                    b4cVar3.a2 = str;
-                                    r3c.P0(str);
-                                    b4cVar3.b1();
-                                    return;
-                                default:
-                                    b4cVar3.a1();
-                                    String str2 = t4cVar22.a;
-                                    b4cVar3.a2 = str2;
-                                    r3c.P0(str2);
-                                    b4cVar3.b1();
-                                    return;
-                            }
+    public final void run() {
+        r3c r3cVar = this.d;
+        Context context = this.a;
+        boolean c = c(context);
+        PowerManager.WakeLock wakeLock = this.c;
+        if (c) {
+            wakeLock.acquire(180000L);
+        }
+        try {
+            try {
+                try {
+                    r3cVar.c(true);
+                    if (!this.b.e()) {
+                        r3cVar.c(false);
+                        if (!c(context)) {
+                            return;
                         }
-                    });
+                    } else if (a(context) && !d()) {
+                        new s3c(this, this).a();
+                        if (!c(context)) {
+                            return;
+                        }
+                    } else {
+                        if (r3cVar.d()) {
+                            r3cVar.c(false);
+                        } else {
+                            r3cVar.e(this.e);
+                        }
+                        if (c(context)) {
+                            wakeLock.release();
+                            return;
+                        }
+                        return;
+                    }
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                } catch (IOException e) {
+                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
+                    r3cVar.c(false);
+                    if (c(context)) {
+                        wakeLock.release();
+                    }
                 }
-                G.a0();
-                return;
+            } catch (Throwable th) {
+                if (c(context)) {
+                    try {
+                        wakeLock.release();
+                    } catch (RuntimeException unused2) {
+                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                    }
+                }
+                throw th;
+            }
+        } catch (RuntimeException unused3) {
+            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
         }
     }
 }

@@ -1,126 +1,125 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class t64 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class t64 extends s64 implements ff3 {
+    public final Executor c;
 
-    public t64(Object obj, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.b = z;
-    }
-
-    @Override
-    public final void run() {
-        String G;
-        int i;
-        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab;
-        byte b = this.a;
-        int i2 = this.c;
-        boolean z = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                c74 c74Var = (c74) obj;
-                ea3 ea3Var = c74Var.N;
-                byte b2 = c74Var.a[i2].a.b;
-                uj U = ea3Var.U();
-                ea3Var.V(U, 1033, new uy2(U, i2, b2, z));
-                return;
-            case 1:
-                d31 b0 = d31.b0((nf4) obj);
-                if (z) {
-                    G = ob6.G(i2, "FolderLinkAddedChats", new Object[0]);
-                    i = 2131624026;
-                } else {
-                    G = ob6.G(i2, "FolderLinkRemovedChats", new Object[0]);
-                    i = 2131624027;
-                }
-                v21 I = b0.I(i, G, ob6.M0(2131750628, null));
-                I.j = 5000;
-                I.j();
-                return;
-            case 2:
-                uc7 uc7Var = (uc7) obj;
-                int i3 = 0;
-                while (i3 < uc7Var.G0.size()) {
-                    if (((ac7) uc7Var.G0.get(i3)).a == i2) {
-                        uc7Var.G0.remove(i3);
-                        i3--;
-                    }
-                    i3++;
-                }
-                uc7Var.H0 = null;
-                uc7Var.I0.clear();
-                uc7Var.getNotificationCenter().k(185, new Object[0]);
-                if (z) {
-                    uc7Var.getNotificationCenter().k(3, new Object[0]);
-                    return;
-                }
-                return;
-            case 3:
-                HashMap hashMap = ((r7a) obj).I;
-                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
-                if (bool != null && bool.booleanValue() == z) {
-                    hashMap.remove(Integer.valueOf(i2));
-                    return;
-                }
-                return;
-            case 4:
-                eja ejaVar = ((dha) obj).a;
-                e eVar = ejaVar.y1;
-                if (eVar != null) {
-                    if (z) {
-                        TLRPC.TL_channels_setMainProfileTab tL_channels_setMainProfileTab = new TLRPC.TL_channels_setMainProfileTab();
-                        tL_channels_setMainProfileTab.tab = eja.Y(i2, true);
-                        tL_channels_setMainProfileTab.channel = eVar.getMessagesController().h1(ejaVar.g1.id);
-                        TLRPC.ChatFull chatFull = ejaVar.g1;
-                        chatFull.flags2 |= 4194304;
-                        chatFull.main_tab = tL_channels_setMainProfileTab.tab;
-                        tL_account_setMainProfileTab = tL_channels_setMainProfileTab;
-                    } else {
-                        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab2 = new TLRPC.TL_account_setMainProfileTab();
-                        TLRPC.ProfileTab Y = eja.Y(i2, true);
-                        tL_account_setMainProfileTab2.tab = Y;
-                        TLRPC.UserFull userFull = ejaVar.h1;
-                        tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
-                        if (userFull != null) {
-                            userFull.flags2 |= 1048576;
-                            userFull.main_tab = Y;
-                            eVar.getMessagesStorage().l2(ejaVar.h1, true);
-                            tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
-                        }
-                    }
-                    eVar.getConnectionsManager().sendRequest(tL_account_setMainProfileTab, null);
-                    ejaVar.N1(true);
-                    return;
-                }
-                return;
-            default:
-                jxa jxaVar = (jxa) obj;
-                if (z) {
-                    jxaVar.Q.remove(Integer.valueOf(i2));
-                    Runnable runnable = (Runnable) jxaVar.R.remove(Integer.valueOf(i2));
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public t64(Executor executor) {
+        this.c = executor;
+        if (executor instanceof ScheduledThreadPoolExecutor) {
+            ((ScheduledThreadPoolExecutor) executor).setRemoveOnCancelPolicy(true);
         }
     }
 
-    public t64(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    @Override
+    public final lq3 a(long j, pvb pvbVar, sy2 sy2Var) {
+        ScheduledExecutorService scheduledExecutorService;
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        if (executor instanceof ScheduledExecutorService) {
+            scheduledExecutorService = (ScheduledExecutorService) executor;
+        } else {
+            scheduledExecutorService = null;
+        }
+        if (scheduledExecutorService != null) {
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(pvbVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                ax5 ax5Var = (ax5) sy2Var.get(jh5.c);
+                if (ax5Var != null) {
+                    ax5Var.cancel(cancellationException);
+                }
+            }
+        }
+        if (scheduledFuture != null) {
+            return new kq3(scheduledFuture);
+        }
+        return ic3.w.a(j, pvbVar, sy2Var);
+    }
+
+    @Override
+    public final void b(long j, xb1 xb1Var) {
+        ScheduledExecutorService scheduledExecutorService;
+        Executor executor = this.c;
+        ScheduledFuture<?> scheduledFuture = null;
+        if (executor instanceof ScheduledExecutorService) {
+            scheduledExecutorService = (ScheduledExecutorService) executor;
+        } else {
+            scheduledExecutorService = null;
+        }
+        if (scheduledExecutorService != null) {
+            ttd ttdVar = new ttd(this, xb1Var, (byte) 8);
+            sy2 sy2Var = xb1Var.e;
+            try {
+                scheduledFuture = scheduledExecutorService.schedule(ttdVar, j, TimeUnit.MILLISECONDS);
+            } catch (RejectedExecutionException e) {
+                CancellationException cancellationException = new CancellationException("The task was rejected");
+                cancellationException.initCause(e);
+                ax5 ax5Var = (ax5) sy2Var.get(jh5.c);
+                if (ax5Var != null) {
+                    ax5Var.cancel(cancellationException);
+                }
+            }
+        }
+        if (scheduledFuture != null) {
+            xb1Var.v(new sb1(scheduledFuture, (byte) 0));
+        } else {
+            ic3.w.b(j, xb1Var);
+        }
+    }
+
+    @Override
+    public final void c(sy2 sy2Var, Runnable runnable) {
+        try {
+            this.c.execute(runnable);
+        } catch (RejectedExecutionException e) {
+            CancellationException cancellationException = new CancellationException("The task was rejected");
+            cancellationException.initCause(e);
+            ax5 ax5Var = (ax5) sy2Var.get(jh5.c);
+            if (ax5Var != null) {
+                ax5Var.cancel(cancellationException);
+            }
+            yd3 yd3Var = iq3.a;
+            yc3.c.c(sy2Var, runnable);
+        }
+    }
+
+    @Override
+    public final void close() {
+        ExecutorService executorService;
+        Executor executor = this.c;
+        if (executor instanceof ExecutorService) {
+            executorService = (ExecutorService) executor;
+        } else {
+            executorService = null;
+        }
+        if (executorService != null) {
+            executorService.shutdown();
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof t64) && ((t64) obj).c == this.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c);
+    }
+
+    @Override
+    public final String toString() {
+        return this.c.toString();
     }
 }

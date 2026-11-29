@@ -1,4 +1,6 @@
 package defpackage;
-public interface dz7 {
-    void a(fz7 fz7Var);
+public final class dz7 extends s6b {
+    @Override
+    public final void q(q49 q49Var) {
+    }
 }

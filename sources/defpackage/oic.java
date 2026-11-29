@@ -1,45 +1,38 @@
 package defpackage;
 
-import android.view.View;
-public final class oic implements s69, t69 {
-    public final uic a;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class oic implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
 
-    public oic(uic uicVar) {
-        this.a = uicVar;
+    public oic(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
     @Override
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        uic uicVar = this.a;
-        tic ticVar = uicVar.E;
-        if (ticVar == null || ticVar.b()) {
-            sic sicVar = (sic) view;
-            if (i == uicVar.G && uicVar.E != null) {
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
                 return;
-            }
-            jcc jccVar = uicVar.m0;
-            if (jccVar != null && ((Boolean) jccVar.g(Integer.valueOf(sicVar.a.a), Integer.valueOf(i))).booleanValue()) {
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
                 return;
-            }
-            uicVar.e(sicVar.a.a, i);
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
         }
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        jcc jccVar = this.a.b;
-        if (jccVar == null) {
-            return false;
-        }
-        return ((Boolean) jccVar.g(Integer.valueOf(((sic) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final void u(View view, float f, float f2) {
     }
 }

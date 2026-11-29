@@ -1,27 +1,35 @@
 package defpackage;
-public final class c68 implements Runnable {
-    public final byte a;
-    public final w9b b;
 
-    public c68(w9b w9bVar, byte b) {
-        this.a = b;
-        this.b = w9bVar;
+import androidx.recyclerview.widget.RecyclerView;
+public final class c68 extends na9 {
+    public final boolean a;
+    public final i68 b;
+
+    public c68(i68 i68Var, int i) {
+        this.b = i68Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        w9b w9bVar = this.b;
-        switch (b) {
-            case 0:
-                w9bVar.dismiss();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        vza vzaVar;
+        i68 i68Var = this.b;
+        i68Var.h();
+        if (i68Var.L != null) {
+            if (i68Var.K != null && i68Var.b()) {
+                i68Var.K.o(false);
                 return;
-            case 1:
-                w9bVar.dismiss();
-                return;
-            default:
-                w9bVar.onBackPressed();
-                return;
+            }
+            return;
+        }
+        p68 p68Var = i68Var.q0;
+        if (this.a) {
+            vzaVar = p68Var.c;
+        } else {
+            vzaVar = p68Var.b;
+        }
+        if (vzaVar != null && i68Var.b()) {
+            vzaVar.a();
         }
     }
 }

@@ -1,30 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class if2 implements md2 {
-    public final TLObject a;
-    public final bg2 b;
+import android.animation.ValueAnimator;
+public final class if2 implements ValueAnimator.AnimatorUpdateListener {
+    public boolean a = false;
+    public final wtb b;
+    public final float c;
+    public final boolean d;
+    public final uf2 e;
 
-    public if2(bg2 bg2Var, TLObject tLObject) {
-        this.b = bg2Var;
-        this.a = tLObject;
+    public if2(uf2 uf2Var, wtb wtbVar, float f, boolean z) {
+        this.e = uf2Var;
+        this.b = wtbVar;
+        this.c = f;
+        this.d = z;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        uf2 uf2Var = this.e;
+        uf2Var.L1 = floatValue;
+        if (!this.d) {
+            floatValue = 1.0f - floatValue;
+        }
+        this.b.setRadius(this.c * floatValue);
+        if (!this.a && uf2Var.L1 > 0.5f) {
+            this.a = true;
         }
     }
 }

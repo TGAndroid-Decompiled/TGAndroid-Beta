@@ -1,69 +1,18 @@
 package defpackage;
+public final class sm9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import java.util.Iterator;
-public final class sm9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final tm9 e;
-
-    public sm9(tm9 tm9Var) {
-        this.e = tm9Var;
-        this.c = tm9Var.d;
-        this.d = tm9Var.c;
-    }
-
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        tm9 tm9Var = this.e;
-        Object[] objArr = tm9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % tm9Var.b;
-        this.c = i - 1;
-        return true;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
-                return true;
-            }
-            if (b == 2) {
-                return false;
-            }
-            lq5.j("hasNext called when the iterator is in the FAILED state.");
-            return false;
-        }
-        return a();
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            lq5.n();
-            return null;
-        }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public sm9(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

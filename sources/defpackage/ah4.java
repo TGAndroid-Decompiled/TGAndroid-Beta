@@ -1,233 +1,224 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.util.Property;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ah4 extends nx0 implements fn7 {
-    public static final int w1 = 0;
-    public int l1;
-    public final gu m1;
-    public final t20 n1;
-    public final TextView o1;
-    public AnimatorSet p1;
-    public final View q1;
-    public int r1;
-    public boolean s1;
-    public ht2 t1;
-    public final ArrayList u1;
-    public final ArrayList v1;
+import android.widget.ImageView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class ah4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public ah4(uj3 uj3Var, ArrayList arrayList) {
-        super(uj3Var.getParentActivity(), false);
-        J();
-        this.v1 = arrayList;
-        this.u1 = new ArrayList(uj3Var.getMessagesController().G0);
-        int i = 0;
-        while (i < this.u1.size()) {
-            if (((ac7) this.u1.get(i)).d()) {
-                this.u1.remove(i);
-                i--;
-            }
-            i++;
-        }
-        Activity parentActivity = uj3Var.getParentActivity();
-        pa2 pa2Var = new pa2(this, parentActivity);
-        this.b = pa2Var;
-        pa2Var.setWillNotDraw(false);
-        ViewGroup viewGroup = this.b;
-        int i2 = this.u0;
-        viewGroup.setPadding(i2, 0, i2, 0);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, hl.e1(), 51);
-        layoutParams.topMargin = hl.L(48.0f);
-        View view = new View(parentActivity);
-        this.q1 = view;
-        yob.h(aob.V5, null, view);
-        view.setAlpha(0.0f);
-        view.setVisibility(4);
-        view.setTag(1);
-        this.b.addView(view, layoutParams);
-        gu guVar = new gu((byte) 20, parentActivity, this);
-        this.m1 = guVar;
-        guVar.setTag(14);
-        getContext();
-        guVar.setLayoutManager(new x46(1, false));
-        t20 t20Var = new t20(this, parentActivity, (byte) 5);
-        this.n1 = t20Var;
-        guVar.setAdapter(t20Var);
-        guVar.setVerticalScrollBarEnabled(false);
-        guVar.setPadding(hl.L(10.0f), 0, hl.L(10.0f), 0);
-        guVar.setClipToPadding(false);
-        yob.l(guVar, 21, aob.A5, null);
-        guVar.setOnScrollListener(new to2(this, (byte) 12));
-        guVar.setOnItemClickListener(new zg4(this, (byte) 0));
-        this.b.addView(guVar, tre.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(parentActivity);
-        this.o1 = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        yob.X(textView, aob.j5, null);
-        textView.setTextSize(1, 20.0f);
-        yob.G(textView, aob.k5, null);
-        yob.C(textView, aob.l5, null);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setPadding(hl.L(24.0f), 0, hl.L(24.0f), 0);
-        textView.setGravity(16);
-        textView.setText(ob6.M0(2131750758, null));
-        textView.setTypeface(hl.o());
-        this.b.addView(textView, tre.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
-        jn7.e().b(this, jn7.l4);
-    }
-
-    public static ArrayList E0(e eVar, ac7 ac7Var, ArrayList arrayList, boolean z, boolean z2) {
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (wf3.B(longValue)) {
-                TLRPC.EncryptedChat a1 = eVar.getMessagesController().a1(Integer.valueOf((int) (longValue & 4294967295L)));
-                if (a1 != null) {
-                    longValue = a1.user_id;
-                    if (arrayList2.contains(Long.valueOf(longValue))) {
-                        continue;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            if (ac7Var != null) {
-                if (z) {
-                    if (ac7Var.h.contains(Long.valueOf(longValue))) {
-                        continue;
-                    }
-                } else if (ac7Var.i.contains(Long.valueOf(longValue))) {
-                    continue;
-                }
-            }
-            arrayList2.add(Long.valueOf(longValue));
-            if (z2) {
-                break;
-            }
-        }
-        return arrayList2;
+    public ah4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean D() {
-        return false;
-    }
-
-    public final void F0(boolean z) {
-        Integer num;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         float f;
-        View view = this.q1;
-        Object tag = view.getTag();
-        if (z) {
-            if (tag != null) {
-                num = null;
-            } else {
+        float f2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                kh4 kh4Var = ((ch4) obj).F;
+                kh4Var.G.invalidate();
+                kh4Var.invalidate();
                 return;
-            }
-        } else if (tag == null) {
-            num = 1;
-        } else {
-            return;
-        }
-        view.setTag(num);
-        if (z) {
-            view.setVisibility(0);
-        }
-        AnimatorSet animatorSet = this.p1;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.p1 = animatorSet2;
-        Property property = View.ALPHA;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, property, f));
-        this.p1.setDuration(150L);
-        this.p1.addListener(new gf4((byte) 1, this, z));
-        this.p1.start();
-    }
-
-    public final void G0() {
-        gu guVar = this.m1;
-        int childCount = guVar.getChildCount();
-        View view = this.q1;
-        TextView textView = this.o1;
-        if (childCount <= 0) {
-            int paddingTop = guVar.getPaddingTop();
-            this.r1 = paddingTop;
-            guVar.setTopGlowOffset(paddingTop);
-            textView.setTranslationY(this.r1);
-            view.setTranslationY(this.r1);
-            this.b.invalidate();
-            return;
-        }
-        int i = 0;
-        View childAt = guVar.getChildAt(0);
-        n69 n69Var = (n69) guVar.H(childAt);
-        int top = childAt.getTop();
-        if (top >= 0 && n69Var != null && n69Var.b() == 0) {
-            F0(false);
-            i = top;
-        } else {
-            F0(true);
-        }
-        if (this.r1 != i) {
-            this.r1 = i;
-            guVar.setTopGlowOffset(i);
-            textView.setTranslationY(this.r1);
-            view.setTranslationY(this.r1);
-            this.b.invalidate();
-        }
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.l4) {
-            hl.d0(this.m1, new bm0((byte) 11));
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        jn7.e().n(this, jn7.l4);
-    }
-
-    @Override
-    public final void p0() {
-        super.p0();
-        gu guVar = this.m1;
-        if (guVar != null) {
-            try {
-                int v0 = aob.v0(aob.Fi, this.J0);
-                if (v0 != this.l1) {
-                    this.l1 = v0;
-                    for (int i = 0; i < guVar.getChildCount(); i++) {
-                        View childAt = guVar.getChildAt(i);
-                        if ((childAt instanceof hx0) && ((hx0) childAt).getTextView() != null) {
-                            ((hx0) childAt).getTextView().setEmojiColor(v0);
-                        }
+            case 1:
+                ji4 ji4Var = (ji4) obj;
+                ji4Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ImageView imageView = ji4Var.c;
+                imageView.setAlpha(floatValue);
+                float f3 = (floatValue * 0.5f) + 0.5f;
+                imageView.setScaleX(f3);
+                imageView.setScaleY(f3);
+                View view = ji4Var.f;
+                float f4 = 1.0f - floatValue;
+                view.setAlpha(f4);
+                float f5 = (f4 * 0.5f) + 0.5f;
+                view.setScaleX(f5);
+                view.setScaleY(f5);
+                return;
+            case 2:
+                vl4 vl4Var = (vl4) obj;
+                vl4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vl4Var.i();
+                return;
+            case 3:
+                wl4 wl4Var = (wl4) obj;
+                wl4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wl4Var.invalidate();
+                return;
+            case 4:
+                ((an4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 5:
+                ((kv4) obj).l1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 6:
+                db5 db5Var = (db5) obj;
+                db5Var.O2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                db5Var.K1(true);
+                db5Var.o1.invalidate();
+                db5Var.J1.invalidate();
+                return;
+            case 7:
+                qa5 qa5Var = (qa5) obj;
+                qa5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qa5Var.a.invalidate();
+                return;
+            case 8:
+                ta5 ta5Var = (ta5) obj;
+                ta5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                db5 db5Var2 = ta5Var.L;
+                db5Var2.J1.invalidate();
+                db5Var2.T3.invalidate();
+                db5Var2.b.invalidate();
+                db5Var2.G1();
+                return;
+            case 9:
+                mc5 mc5Var = (mc5) obj;
+                kc5 kc5Var = mc5Var.a;
+                if (!mc5Var.H) {
+                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    mc5Var.d0 = floatValue2;
+                    mc5Var.W.setPinnedProgress(floatValue2);
+                    kc5Var.setScaleX(1.0f - (mc5Var.d0 * 0.6f));
+                    kc5Var.setScaleY(1.0f - (mc5Var.d0 * 0.6f));
+                    if (mc5Var.Y) {
+                        mc5Var.j();
+                        return;
                     }
+                    return;
                 }
-            } catch (Exception e) {
-                cc4.g(e, true);
-            }
+                return;
+            case 10:
+                tc5 tc5Var = (tc5) obj;
+                tc5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tc5Var.d();
+                return;
+            case 11:
+                ue5 ue5Var = (ue5) obj;
+                df0 df0Var = ue5Var.a;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (ue5Var.I) {
+                    f = 1.0f - (0.18f * floatValue3);
+                } else {
+                    f = 0.82f + (0.18f * floatValue3);
+                }
+                df0Var.setScaleX(f);
+                df0Var.setScaleY(f);
+                if (!ue5Var.I) {
+                    floatValue3 = 1.0f - floatValue3;
+                }
+                ue5Var.J = floatValue3;
+                ue5Var.invalidate();
+                return;
+            case 12:
+                ei5 ei5Var = (ei5) obj;
+                ei5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ei5Var.invalidate();
+                return;
+            case 13:
+                vp5 vp5Var = (vp5) obj;
+                vp5Var.getClass();
+                vp5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 14:
+                gv5 gv5Var = (gv5) obj;
+                gv5Var.b2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gv5Var.b.invalidate();
+                return;
+            case 15:
+                gv5 gv5Var2 = ((fv5) obj).e;
+                gv5Var2.e2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                gv5Var2.b.invalidate();
+                return;
+            case 16:
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xv5 xv5Var = ((bw5) obj).x;
+                if (xv5Var != null) {
+                    xv5Var.setProgress(floatValue4);
+                    return;
+                }
+                return;
+            case 17:
+                ((xv5) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 18:
+                jy5 jy5Var = (jy5) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jy5Var.s = floatValue5;
+                jy5Var.d(floatValue5);
+                return;
+            case 19:
+                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
+                int i = LimitPreviewView.p0;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue6 < 0.5f) {
+                    f2 = (floatValue6 / 0.5f) * (-7.0f);
+                } else {
+                    f2 = (1.0f - ((floatValue6 - 0.5f) / 0.5f)) * (-7.0f);
+                }
+                limitPreviewView.c0 = f2;
+                return;
+            case 20:
+                ta6 ta6Var = (ta6) obj;
+                ta6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ta6Var.invalidateSelf();
+                return;
+            case 21:
+                k78 k78Var = (k78) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k78Var.c.setAlpha(floatValue7);
+                k78Var.a.setAlpha(hm.R1(0.0f, 0.5f, floatValue7));
+                k78Var.invalidate();
+                return;
+            case 22:
+                ((ob6) obj).invalidate();
+                return;
+            case 23:
+                hb6 hb6Var = (hb6) obj;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Drawable drawable = hb6Var.e;
+                if (drawable != null) {
+                    drawable.setAlpha((int) (hm.R1(hb6Var.f, 1.0f, floatValue8) * 255.0f));
+                    hb6Var.h.invalidate();
+                    return;
+                }
+                return;
+            case 24:
+                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hb6 hb6Var2 = (hb6) ((zb5) obj).b;
+                Drawable drawable2 = hb6Var2.e;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (hm.R1(1.0f, hb6Var2.f, floatValue9) * 255.0f));
+                    hb6Var2.h.invalidate();
+                    return;
+                }
+                return;
+            case 25:
+                ((te6) obj).v0();
+                return;
+            case 26:
+                ((qe8) obj).L.f0.invalidate();
+                return;
+            case 27:
+                ((rl7) obj).invalidate();
+                return;
+            case 28:
+                qo7 qo7Var = (qo7) obj;
+                qo7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qo7Var.N0();
+                return;
+            default:
+                wq7 wq7Var = (wq7) obj;
+                wq7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                wq7Var.invalidate();
+                return;
         }
     }
 }

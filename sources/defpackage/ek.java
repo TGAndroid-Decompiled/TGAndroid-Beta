@@ -1,13 +1,23 @@
 package defpackage;
-public final class ek extends d2 implements kx2 {
-    private volatile Object _preHandler;
 
-    public ek() {
-        super(qf5.b);
-        this._preHandler = this;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class ek extends FrameLayout {
+    public final ai2[] a;
+
+    public ek(Context context, ai2[] ai2VarArr) {
+        super(context);
+        this.a = ai2VarArr;
     }
 
-    public final void c(java.lang.Throwable r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek.c(java.lang.Throwable):void");
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ai2[] ai2VarArr = this.a;
+        if (ai2VarArr[0] != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            setMeasuredDimension(measuredWidth, hm.L(7.0f) + ai2VarArr[0].getMeasuredHeight() + measuredHeight);
+        }
     }
 }

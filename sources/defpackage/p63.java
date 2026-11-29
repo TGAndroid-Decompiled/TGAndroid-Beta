@@ -1,52 +1,41 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class p63 {
-    public final SharedPreferences a;
-    public final ji4 b;
-    public final Object c;
-    public TaskCompletionSource d;
-    public boolean e;
-    public boolean f;
-    public Boolean g;
-    public final TaskCompletionSource h;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class p63 extends ImageView {
+    public final byte a = 0;
+    public Object b;
+    public final ViewGroup c;
 
-    public p63(defpackage.ji4 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p63.<init>(ji4):void");
+    public p63(r63 r63Var, Context context, dj4 dj4Var) {
+        super(context);
+        this.c = r63Var;
+        this.b = dj4Var;
     }
 
-    public final synchronized boolean a() {
-        boolean z;
-        String str;
-        String str2;
-        Boolean bool = this.g;
-        if (bool != null) {
-            z = bool.booleanValue();
-        } else {
-            try {
-                z = this.b.h();
-            } catch (IllegalStateException unused) {
-                z = false;
-            }
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                r63 r63Var = (r63) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (r63Var.n || r63Var.f)) {
+                    r63Var.n = false;
+                    r63Var.f = false;
+                    removeCallbacks(r63Var.r);
+                    removeCallbacks(r63Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((dj4) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        if (z) {
-            str = "ENABLED";
-        } else {
-            str = "DISABLED";
-        }
-        if (this.g == null) {
-            str2 = "global Firebase setting";
-        } else if (this.f) {
-            str2 = "firebase_crashlytics_collection_enabled manifest flag";
-        } else {
-            str2 = "API";
-        }
-        String j = c00.j("Crashlytics automatic data collection ", str, " by ", str2, ".");
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", j, null);
-        }
-        return z;
+    }
+
+    public p63(x69 x69Var, Context context) {
+        super(context);
+        this.c = x69Var;
     }
 }

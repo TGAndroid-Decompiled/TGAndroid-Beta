@@ -1,136 +1,247 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class sq7 implements Runnable {
-    public final vnb E;
-    public final boolean F;
-    public final String G;
-    public final rv0 H;
-    public final c51 a;
-    public final c51 b;
-    public final TLRPC.TL_urlAuthResultRequest c;
-    public final TL_wallet.inputTonConnectOauthSession[] d;
-    public final TLRPC.TL_messages_requestUrlAuth e;
-    public final String[] f;
-    public final wkb h;
-    public final boolean[] n;
-    public final boolean[] r;
-    public final int[] s;
-    public final boolean[] w;
-    public final nx0 x;
-    public final String y;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.HandlerThread;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Message;
+import android.os.RemoteException;
+import android.provider.Settings;
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+public final class sq7 implements Handler.Callback, ServiceConnection {
+    public final Context a;
+    public final Handler b;
+    public final HashMap c = new HashMap();
+    public HashSet d = new HashSet();
 
-    public sq7(c51 c51Var, c51 c51Var2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String[] strArr, wkb wkbVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, nx0 nx0Var, String str, vnb vnbVar, boolean z, String str2, rv0 rv0Var) {
-        this.a = c51Var;
-        this.b = c51Var2;
-        this.c = tL_urlAuthResultRequest;
-        this.d = inputtonconnectoauthsessionArr;
-        this.e = tL_messages_requestUrlAuth;
-        this.f = strArr;
-        this.h = wkbVar;
-        this.n = zArr;
-        this.r = zArr2;
-        this.s = iArr;
-        this.w = zArr3;
-        this.x = nx0Var;
-        this.y = str;
-        this.E = vnbVar;
-        this.F = z;
-        this.G = str2;
-        this.H = rv0Var;
+    public sq7(Context context) {
+        this.a = context;
+        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper(), this);
+    }
+
+    public final void a(rq7 rq7Var) {
+        boolean z;
+        ArrayDeque arrayDeque = rq7Var.d;
+        ComponentName componentName = rq7Var.a;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
+        }
+        if (!arrayDeque.isEmpty()) {
+            if (rq7Var.b) {
+                z = true;
+            } else {
+                Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
+                Context context = this.a;
+                boolean bindService = context.bindService(component, this, 33);
+                rq7Var.b = bindService;
+                if (bindService) {
+                    rq7Var.e = 0;
+                } else {
+                    Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
+                    context.unbindService(this);
+                }
+                z = rq7Var.b;
+            }
+            if (z && rq7Var.c != null) {
+                while (true) {
+                    pq7 pq7Var = (pq7) arrayDeque.peek();
+                    if (pq7Var == null) {
+                        break;
+                    }
+                    try {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Sending task " + pq7Var);
+                        }
+                        pq7Var.a(rq7Var.c);
+                        arrayDeque.remove();
+                    } catch (DeadObjectException unused) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Remote service has died: " + componentName);
+                        }
+                    } catch (RemoteException e) {
+                        Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+                    }
+                }
+                if (!arrayDeque.isEmpty()) {
+                    b(rq7Var);
+                    return;
+                }
+                return;
+            }
+            b(rq7Var);
+        }
+    }
+
+    public final void b(rq7 rq7Var) {
+        ComponentName componentName = rq7Var.a;
+        ArrayDeque arrayDeque = rq7Var.d;
+        Handler handler = this.b;
+        if (handler.hasMessages(3, componentName)) {
+            return;
+        }
+        int i = rq7Var.e;
+        int i2 = i + 1;
+        rq7Var.e = i2;
+        if (i2 > 6) {
+            Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + rq7Var.e + " retries");
+            arrayDeque.clear();
+            return;
+        }
+        int i3 = (1 << i) * 1000;
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
+        }
+        handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
     }
 
     @Override
-    public final void run() {
-        final c51 c51Var = this.a;
-        if (!c51Var.R && !this.b.R) {
-            final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = this.c;
-            boolean z = tL_urlAuthResultRequest.request_wallet;
-            TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = this.d;
-            if (!z || inputtonconnectoauthsessionArr[0] != null) {
-                boolean z2 = true;
-                c51Var.setLoading(true);
-                final TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth = new TLRPC.TL_messages_acceptUrlAuth();
-                final TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = this.e;
-                if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 2)) {
-                    tL_messages_acceptUrlAuth.flags |= 2;
-                    tL_messages_acceptUrlAuth.peer = tL_messages_requestUrlAuth.peer;
-                    tL_messages_acceptUrlAuth.msg_id = tL_messages_requestUrlAuth.msg_id;
-                    tL_messages_acceptUrlAuth.button_id = tL_messages_requestUrlAuth.button_id;
-                }
-                if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 4)) {
-                    tL_messages_acceptUrlAuth.flags |= 4;
-                    tL_messages_acceptUrlAuth.url = tL_messages_requestUrlAuth.url;
-                }
-                String str = this.f[0];
-                if (str != null) {
-                    tL_messages_acceptUrlAuth.match_code = str;
-                }
-                wkb wkbVar = this.h;
-                if (wkbVar == null || !wkbVar.e.h) {
-                    z2 = false;
-                }
-                tL_messages_acceptUrlAuth.write_allowed = z2;
-                tL_messages_acceptUrlAuth.share_phone_number = this.n[0];
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
-                tL_messages_acceptUrlAuth.tonconnect_session = inputtonconnectoauthsession;
-                inputtonconnectoauthsessionArr[0] = null;
-                if (this.r[0]) {
-                    if (inputtonconnectoauthsession != null) {
-                        Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                        return;
+    public final boolean handleMessage(Message message) {
+        HashSet hashSet;
+        int i = message.what;
+        tm5 tm5Var = null;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return false;
                     }
-                    return;
-                }
-                final int[] iArr = this.s;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
-                ic icVar = new ic((byte) 0);
-                final boolean[] zArr = this.w;
-                final nx0 nx0Var = this.x;
-                final String str2 = this.y;
-                final vnb vnbVar = this.E;
-                final boolean z3 = this.F;
-                final String str3 = this.G;
-                final rv0 rv0Var = this.H;
-                connectionsManager.sendRequestTyped(tL_messages_acceptUrlAuth, icVar, new icc() {
-                    @Override
-                    public final void a(Object obj, Object obj2) {
-                        CharSequence L2;
-                        TLRPC.UrlAuthResult urlAuthResult = (TLRPC.UrlAuthResult) obj;
-                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                        c51.this.setLoading(false);
-                        TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth2 = tL_messages_acceptUrlAuth;
-                        TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession2 = tL_messages_acceptUrlAuth2.tonconnect_session;
-                        if (inputtonconnectoauthsession2 != null) {
-                            Arrays.fill(inputtonconnectoauthsession2.challenge_answer, (byte) 0);
+                    rq7 rq7Var = (rq7) this.c.get((ComponentName) message.obj);
+                    if (rq7Var != null) {
+                        a(rq7Var);
+                        return true;
+                    }
+                } else {
+                    rq7 rq7Var2 = (rq7) this.c.get((ComponentName) message.obj);
+                    if (rq7Var2 != null) {
+                        if (rq7Var2.b) {
+                            this.a.unbindService(this);
+                            rq7Var2.b = false;
                         }
-                        zArr[0] = true;
-                        nx0Var.dismiss();
-                        if (tL_error != null) {
-                            if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                                d31 a = uq7.a();
-                                String M0 = ob6.M0(2131753121, null);
-                                String str4 = str2;
-                                if (TextUtils.isEmpty(str4)) {
-                                    L2 = ob6.M0(2131753122, null);
-                                } else {
-                                    L2 = hl.L2(aob.v0(aob.xj, vnbVar), ob6.a0(null, null, 2131753123, str4));
-                                }
-                                a.I(2131624012, M0, L2).j();
-                                return;
+                        rq7Var2.c = null;
+                        return true;
+                    }
+                }
+            } else {
+                qq7 qq7Var = (qq7) message.obj;
+                ComponentName componentName = qq7Var.a;
+                IBinder iBinder = qq7Var.b;
+                rq7 rq7Var3 = (rq7) this.c.get(componentName);
+                if (rq7Var3 != null) {
+                    int i2 = sm5.a;
+                    if (iBinder != null) {
+                        IInterface queryLocalInterface = iBinder.queryLocalInterface(tm5.g);
+                        if (queryLocalInterface != null && (queryLocalInterface instanceof tm5)) {
+                            tm5Var = (tm5) queryLocalInterface;
+                        } else {
+                            ?? obj = new Object();
+                            obj.a = iBinder;
+                            tm5Var = obj;
+                        }
+                    }
+                    rq7Var3.c = tm5Var;
+                    rq7Var3.e = 0;
+                    a(rq7Var3);
+                    return true;
+                }
+            }
+        } else {
+            pq7 pq7Var = (pq7) message.obj;
+            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
+            synchronized (tq7.c) {
+                if (string != null) {
+                    if (!string.equals(tq7.d)) {
+                        String[] split = string.split(":", -1);
+                        HashSet hashSet2 = new HashSet(split.length);
+                        for (String str : split) {
+                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
+                            if (unflattenFromString != null) {
+                                hashSet2.add(unflattenFromString.getPackageName());
                             }
-                            uq7.a().g0(tL_error, false);
-                            return;
                         }
-                        uq7.b(z3, iArr[0], tL_messages_requestUrlAuth, urlAuthResult, str3, tL_urlAuthResultRequest, null, tL_messages_acceptUrlAuth2.share_phone_number, rv0Var);
+                        tq7.e = hashSet2;
+                        tq7.d = string;
                     }
-                });
+                }
+                hashSet = tq7.e;
+            }
+            if (!hashSet.equals(this.d)) {
+                this.d = hashSet;
+                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
+                HashSet hashSet3 = new HashSet();
+                for (ResolveInfo resolveInfo : queryIntentServices) {
+                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
+                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                        ComponentName componentName2 = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (resolveInfo.serviceInfo.permission != null) {
+                            Log.w("NotifManCompat", "Permission present on component " + componentName2 + ", not adding listener record.");
+                        } else {
+                            hashSet3.add(componentName2);
+                        }
+                    }
+                }
+                Iterator it = hashSet3.iterator();
+                while (it.hasNext()) {
+                    ComponentName componentName3 = (ComponentName) it.next();
+                    if (!this.c.containsKey(componentName3)) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Adding listener record for " + componentName3);
+                        }
+                        this.c.put(componentName3, new rq7(componentName3));
+                    }
+                }
+                Iterator it2 = this.c.entrySet().iterator();
+                while (it2.hasNext()) {
+                    Map.Entry entry = (Map.Entry) it2.next();
+                    if (!hashSet3.contains(entry.getKey())) {
+                        if (Log.isLoggable("NotifManCompat", 3)) {
+                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
+                        }
+                        rq7 rq7Var4 = (rq7) entry.getValue();
+                        if (rq7Var4.b) {
+                            this.a.unbindService(this);
+                            rq7Var4.b = false;
+                        }
+                        rq7Var4.c = null;
+                        it2.remove();
+                    }
+                }
+            }
+            for (rq7 rq7Var5 : this.c.values()) {
+                rq7Var5.d.add(pq7Var);
+                a(rq7Var5);
             }
         }
+        return true;
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Connected to service " + componentName);
+        }
+        this.b.obtainMessage(1, new qq7(componentName, iBinder)).sendToTarget();
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("NotifManCompat", 3)) {
+            Log.d("NotifManCompat", "Disconnected from service " + componentName);
+        }
+        this.b.obtainMessage(2, componentName).sendToTarget();
     }
 }

@@ -1,31 +1,21 @@
 package defpackage;
-public final class kb9 implements Runnable {
-    public final byte a;
-    public final mb9 b;
+public abstract class kb9 {
+    public static final lb9 a;
 
-    public kb9(mb9 mb9Var, byte b) {
-        this.a = b;
-        this.b = mb9Var;
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (lb9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        mb9 mb9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = mb9Var.a;
-                nb9 nb9Var = mb9Var.w;
-                if (i == 0) {
-                    nb9Var.dismiss();
-                    return;
-                } else {
-                    nb9Var.onBackPressed();
-                    return;
-                }
-            default:
-                hl.E3(mb9Var.n.d);
-                return;
-        }
+    public static rj2 a(Class cls) {
+        a.getClass();
+        return new rj2(cls);
     }
 }

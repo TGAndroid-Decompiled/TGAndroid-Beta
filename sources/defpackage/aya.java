@@ -1,42 +1,71 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class aya implements Runnable {
-    public final byte a;
-    public final EditTextBoldCursor b;
-    public final nx0[] c;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class aya extends h59 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public aya(nx0[] nx0VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = nx0VarArr;
-        this.b = editTextBoldCursor;
+    static {
+        String str = ifc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public aya(int i, float f) {
+        boolean z;
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        kze.e("maxStars must be a positive integer", z);
+        if (f >= 0.0f && f <= i) {
+            z2 = true;
+        }
+        kze.e("starRating is out of range [0, maxStars]", z2);
+        this.b = i;
+        this.c = f;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nx0[] nx0VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                nx0VarArr[0].w0(true);
-                editTextBoldCursor.requestFocus();
-                hl.c3(new l(editTextBoldCursor, (byte) 9));
-                return;
-            case 1:
-                hl.t1(editTextBoldCursor);
-                nx0VarArr[0].dismiss();
-                return;
-            default:
-                hl.t1(editTextBoldCursor);
-                nx0VarArr[0].dismiss();
-                return;
+    public final boolean b() {
+        if (this.c != -1.0f) {
+            return true;
         }
+        return false;
     }
 
-    public aya(EditTextBoldCursor editTextBoldCursor, nx0[] nx0VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = nx0VarArr;
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h59.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof aya)) {
+            return false;
+        }
+        aya ayaVar = (aya) obj;
+        if (this.b != ayaVar.b || this.c != ayaVar.c) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public aya(int i) {
+        kze.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

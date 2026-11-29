@@ -1,29 +1,60 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class at2 implements Runnable {
-    public final byte a;
-    public final ConnectionsManager b;
-    public final int c;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class at2 extends et2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public at2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+    public at2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.u(connectionsManager, i);
-                return;
-            default:
-                ConnectionsManager.A(connectionsManager, i);
-                return;
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        boolean z;
+        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
+            return false;
         }
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            boolean z = this.f;
+            boolean z2 = this.d;
+            if (z != z2) {
+                this.f = z2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            fd4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final boolean f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

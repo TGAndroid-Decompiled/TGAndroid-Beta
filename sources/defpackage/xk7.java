@@ -1,11 +1,9 @@
 package defpackage;
 
-import androidx.core.widget.NestedScrollView;
-public abstract class xk7 {
-    public static void a(NestedScrollView nestedScrollView, float f) {
-        try {
-            nestedScrollView.setFrameContentVelocity(f);
-        } catch (LinkageError unused) {
-        }
-    }
+import android.text.Layout;
+import android.view.View;
+public interface xk7 {
+    Layout a();
+
+    View e();
 }

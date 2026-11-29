@@ -1,49 +1,67 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class urb extends h2 {
-    public static final xh4 f;
-    public static final xh4 h;
-    public List e;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
+public final class urb {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public wqb f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public xrb n;
+    public yrb o;
 
-    static {
-        u84 u84Var = new u84(urb.class, "TimeToSampleBox.java");
-        u84Var.e(u84Var.d("getEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.util.List"));
-        f = u84Var.e(u84Var.d("setEntries", "com.coremedia.iso.boxes.TimeToSampleBox", "java.util.List", "entries", "void"));
-        h = u84Var.e(u84Var.d("toString", "com.coremedia.iso.boxes.TimeToSampleBox", "", "", "java.lang.String"));
-    }
-
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = cvd.a(zpe.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new trb(zpe.g(byteBuffer), zpe.g(byteBuffer)));
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        if (weakReference != null && weakReference.get() == null) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (trb trbVar : this.e) {
-            byteBuffer.putInt((int) trbVar.a);
-            byteBuffer.putInt((int) trbVar.b);
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        wqb wqbVar = this.f;
+        if (wqbVar == null) {
+            WeakReference weakReference = this.e;
+            if (weakReference != null) {
+                wqbVar = (wqb) weakReference.get();
+            } else {
+                wqbVar = null;
+            }
         }
+        return asb.P(i, i2, b, f, wqbVar);
     }
 
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
-    }
-
-    public final String toString() {
-        lyc b = u84.b(h, this, this);
-        zb9.a().getClass();
-        zb9.b(b);
-        return "TimeToSampleBox[entryCount=" + this.e.size() + "]";
+    public final void c(int i, int i2, int i3, float f, wqb wqbVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (wqbVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
+        }
+        Class<?> cls = wqbVar.getClass();
+        if (!cls.isSynthetic() && !cls.getName().contains("$$Lambda") && !cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = new WeakReference(wqbVar);
+            this.f = null;
+            return;
+        }
+        this.e = null;
+        this.f = wqbVar;
     }
 }

@@ -1,61 +1,30 @@
 package defpackage;
+public final class xya implements Runnable {
+    public final byte a;
+    public final wf2 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class xya extends FrameLayout {
-    public final in a;
-    public final ImageView b;
-    public int c;
-    public boolean d;
-
-    public xya(Context context) {
-        super(context);
-        in inVar = new in(context, false, false, false);
-        this.a = inVar;
-        inVar.getDrawable().r(true, true);
-        inVar.setTextSize(hl.L(15.0f));
-        addView(inVar, tre.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230871);
-        addView(imageView, tre.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
+    public xya(wf2 wf2Var, byte b) {
+        this.a = b;
+        this.b = wf2Var;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c = Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        super.onDraw(canvas);
-        if (this.d) {
-            if (ob6.a0) {
-                L = 0.0f;
-            } else {
-                L = hl.L(22.0f);
-            }
-            float f = L;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ob6.a0) {
-                i = hl.L(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), aob.j0);
+    public final void run() {
+        byte b = this.a;
+        wf2 wf2Var = this.b;
+        switch (b) {
+            case 0:
+                wf2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                return;
+            case 1:
+                wf2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                return;
+            case 2:
+                wf2Var.a(Boolean.FALSE, null);
+                return;
+            default:
+                hm.c3(new xya(wf2Var, (byte) 2));
+                return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(48.0f), 1073741824));
     }
 }

@@ -1,62 +1,127 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class yxa implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean[] b;
-    public final icc c;
-    public final c51 d;
-    public final EditTextBoldCursor e;
-    public final nx0[] f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class yxa {
+    public boolean B;
+    public Matrix[] C;
+    public float[][] D;
+    public int[] E;
+    public float[] F;
+    public boolean G;
+    public boolean M;
+    public wqb O;
+    public long Q;
+    public long R;
+    public boolean g;
+    public boolean h;
+    public sfc l;
+    public boolean m;
+    public final short p;
+    public boolean q;
+    public int z;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public Bitmap[] d = new Bitmap[3];
+    public boolean[] e = new boolean[3];
+    public boolean[] f = new boolean[3];
+    public final Paint i = new Paint();
+    public float j = 0.0f;
+    public float k = 0.0f;
+    public final ArrayList n = new ArrayList();
+    public float o = 1.0f;
+    public byte r = 14;
+    public byte s = 12;
+    public byte t = 10;
+    public float u = 0.85f;
+    public float v = 0.85f;
+    public float w = 0.9f;
+    public short x = 2000;
+    public short y = 1000;
+    public final float A = 1000.0f / hm.r;
+    public boolean H = false;
+    public boolean I = true;
+    public boolean J = false;
+    public boolean K = false;
+    public boolean L = true;
+    public int N = -1;
+    public int P = brb.Lk;
+    public int S = 0;
 
-    public yxa(boolean[] zArr, icc iccVar, c51 c51Var, EditTextBoldCursor editTextBoldCursor, nx0[] nx0VarArr) {
-        this.b = zArr;
-        this.c = iccVar;
-        this.d = c51Var;
-        this.e = editTextBoldCursor;
-        this.f = nx0VarArr;
+    public yxa(int i) {
+        this.p = i;
+        this.B = i < 50;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = 0;
-        nx0[] nx0VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        c51 c51Var = this.d;
-        icc iccVar = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    c51Var.setLoading(true);
-                    if (!TextUtils.isEmpty(obj)) {
-                        j = Long.parseLong(obj);
-                    }
-                    iccVar.a(Long.valueOf(j), new aya(editTextBoldCursor, nx0VarArr, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    c51Var.setLoading(true);
-                    iccVar.a(0L, new pwa(zArr, editTextBoldCursor, nx0VarArr, (byte) 1));
-                    return;
-                }
-                return;
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxa.a():void");
+    }
+
+    public int b() {
+        int i = this.N;
+        int i2 = this.P;
+        wqb wqbVar = this.O;
+        if (i == 100) {
+            return co2.p(brb.v0(i2, wqbVar), 200);
+        }
+        return brb.v0(i2, wqbVar);
+    }
+
+    public final void c() {
+        a();
+        boolean z = this.G;
+        short s = this.p;
+        if (z) {
+            int length = this.d.length;
+            this.C = new Matrix[length];
+            this.D = new float[length];
+            this.E = new int[length];
+            this.F = new float[length];
+            for (int i = 0; i < length; i++) {
+                this.C[i] = new Matrix();
+                this.D[i] = new float[s << 1];
+            }
+        }
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < s; i2++) {
+                arrayList.add(new xxa(this));
+            }
         }
     }
 
-    public yxa(boolean[] zArr, icc iccVar, EditTextBoldCursor editTextBoldCursor, c51 c51Var, nx0[] nx0VarArr) {
-        this.b = zArr;
-        this.c = iccVar;
-        this.e = editTextBoldCursor;
-        this.d = c51Var;
-        this.f = nx0VarArr;
+    public final void d(Canvas canvas) {
+        e(canvas, 1.0f);
+    }
+
+    public final void e(android.graphics.Canvas r19, float r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxa.e(android.graphics.Canvas, float):void");
+    }
+
+    public final void f() {
+        long currentTimeMillis = System.currentTimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ((xxa) arrayList.get(i)).b(currentTimeMillis);
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void g() {
+        int v0 = brb.v0(this.P, this.O);
+        if (this.z != v0) {
+            this.z = v0;
+            a();
+        }
     }
 }

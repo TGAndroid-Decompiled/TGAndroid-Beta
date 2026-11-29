@@ -1,222 +1,156 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.xml.sax.Attributes;
-import org.xml.sax.helpers.DefaultHandler;
-public final class egb extends DefaultHandler {
-    public final HashMap E;
-    public boolean F;
-    public boolean G;
-    public StringBuilder H;
-    public boolean I;
-    public int J;
-    public ArrayList K;
-    public Canvas a;
-    public Bitmap b;
-    public final ggb c;
-    public final int d;
-    public final int e;
-    public float f;
-    public final Paint h;
-    public final RectF n;
-    public final RectF r;
-    public final Integer s;
-    public final float w;
-    public final int x;
-    public boolean y;
-
-    public egb(int i, int i2, Integer num, boolean z, float f, int i3) {
-        this.f = 1.0f;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.r = new RectF();
-        this.w = 1.0f;
-        this.y = false;
-        this.E = new HashMap();
-        this.I = false;
-        this.J = 0;
-        this.w = f;
-        this.d = i;
-        this.e = i2;
-        this.s = num;
-        this.x = i3;
-        if (z) {
-            this.c = new ggb();
+public abstract class egb extends mgb {
+    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
+        String str2;
+        boolean z2;
+        boolean regionMatches;
+        charSequence.getClass();
+        str.getClass();
+        if (!z && (charSequence instanceof String)) {
+            return ((String) charSequence).indexOf(str, i);
         }
-    }
-
-    public final void a(defpackage.k7b r2, java.lang.Integer r3, boolean r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.egb.a(k7b, java.lang.Integer, boolean):void");
-    }
-
-    public final boolean b(k7b k7bVar) {
-        if (!"none".equals(k7bVar.m("display"))) {
-            String m = k7bVar.m("fill");
-            if (m != null && m.startsWith("url(#")) {
-                m.substring(5, m.length() - 1);
-                return false;
+        int length = charSequence.length();
+        if (i < 0) {
+            i = 0;
+        }
+        int length2 = charSequence.length();
+        if (length > length2) {
+            length = length2;
+        }
+        dt5 dt5Var = new dt5(i, length, 1);
+        boolean z3 = charSequence instanceof String;
+        int i2 = dt5Var.c;
+        int i3 = dt5Var.b;
+        if (z3) {
+            if ((i2 > 0 && i <= i3) || (i2 < 0 && i3 <= i)) {
+                int i4 = i;
+                while (true) {
+                    String str3 = (String) charSequence;
+                    int length3 = str.length();
+                    if (!z) {
+                        regionMatches = str.regionMatches(0, str3, i4, length3);
+                        str2 = str;
+                        z2 = z;
+                    } else {
+                        str2 = str;
+                        z2 = z;
+                        regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
+                    }
+                    if (regionMatches) {
+                        return i4;
+                    }
+                    if (i4 != i3) {
+                        i4 += i2;
+                        str = str2;
+                        z = z2;
+                    } else {
+                        return -1;
+                    }
+                }
+            } else {
+                return -1;
             }
-            Integer n = k7bVar.n("fill");
-            Paint paint = this.h;
-            if (n != null) {
-                a(k7bVar, n, true);
-                paint.setStyle(Paint.Style.FILL);
-                return true;
-            } else if (k7bVar.m("fill") == null && k7bVar.m("stroke") == null) {
-                paint.setStyle(Paint.Style.FILL);
-                Integer num = this.s;
-                if (num != null) {
-                    paint.setColor(num.intValue());
-                    return true;
-                }
-                paint.setColor(-16777216);
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean c(defpackage.k7b r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.egb.c(k7b):boolean");
-    }
-
-    @Override
-    public final void characters(char[] cArr, int i, int i2) {
-        StringBuilder sb = this.H;
-        if (sb != null) {
-            sb.append(cArr, i, i2);
-        }
-    }
-
-    public final Bitmap d() {
-        return this.b;
-    }
-
-    public final List e() {
-        return this.K;
-    }
-
-    @Override
-    public final void endElement(String str, String str2, String str3) {
-        int indexOf;
-        if (this.I) {
-            int i = this.J - 1;
-            this.J = i;
-            if (i == 0) {
-                this.I = false;
-                return;
-            }
-            return;
-        }
-        str2.getClass();
-        char c = 65535;
-        switch (str2.hashCode()) {
-            case 103:
-                if (str2.equals("g")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case 3079438:
-                if (str2.equals("defs")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 109780401:
-                if (str2.equals("style")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 917656469:
-                if (str2.equals("clipPath")) {
-                    c = 3;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-            case 1:
-            case 3:
-                this.G = false;
-                return;
-            case 2:
-                StringBuilder sb = this.H;
-                if (sb != null) {
-                    String[] split = sb.toString().split("\\}");
-                    for (int i2 = 0; i2 < split.length; i2++) {
-                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
-                        split[i2] = replace;
-                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
-                            this.E.put(split[i2].substring(1, indexOf).trim(), new fgb(split[i2].substring(indexOf + 1)));
+        } else if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
+            return -1;
+        } else {
+            while (true) {
+                int length4 = str.length();
+                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
+                    for (int i5 = 0; i5 < length4; i5++) {
+                        if (dzd.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
                         }
                     }
-                    this.H = null;
-                    return;
+                    return i;
                 }
-                return;
-            default:
-                return;
-        }
-    }
-
-    public final void f() {
-        if (this.y) {
-            ggb ggbVar = this.c;
-            if (ggbVar != null) {
-                int[] iArr = ggb.u;
-                ggbVar.a.add(null);
-                return;
+                if (i != i3) {
+                    i += i2;
+                } else {
+                    return -1;
+                }
             }
-            this.a.restore();
         }
     }
 
-    public final void g(Attributes attributes) {
-        boolean z;
-        String k = hgb.k("transform", attributes);
-        if (k != null) {
-            z = true;
-        } else {
-            z = false;
+    public static int f(int i, int i2, CharSequence charSequence, String str) {
+        if ((i2 & 2) != 0) {
+            i = 0;
         }
-        this.y = z;
-        if (z) {
-            Matrix n = hgb.n(k);
-            ggb ggbVar = this.c;
-            if (ggbVar != null) {
-                int[] iArr = ggb.u;
-                ggbVar.a.add(n);
-                return;
+        return e(i, charSequence, str, false);
+    }
+
+    public static int g(CharSequence charSequence, char c, int i, int i2) {
+        if ((i2 & 2) != 0) {
+            i = 0;
+        }
+        charSequence.getClass();
+        if (!(charSequence instanceof String)) {
+            char[] cArr = {c};
+            if (charSequence instanceof String) {
+                return ((String) charSequence).indexOf(cArr[0], i);
             }
-            this.a.save();
-            this.a.concat(n);
+            if (i < 0) {
+                i = 0;
+            }
+            int length = charSequence.length() - 1;
+            if (i <= length) {
+                while (!dzd.a(cArr[0], charSequence.charAt(i), false)) {
+                    if (i != length) {
+                        i++;
+                    } else {
+                        return -1;
+                    }
+                }
+                return i;
+            }
+            return -1;
         }
+        return ((String) charSequence).indexOf(c, i);
     }
 
-    @Override
-    public final void startElement(java.lang.String r27, java.lang.String r28, java.lang.String r29, org.xml.sax.Attributes r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.egb.startElement(java.lang.String, java.lang.String, java.lang.String, org.xml.sax.Attributes):void");
+    public static boolean h(CharSequence charSequence) {
+        charSequence.getClass();
+        for (int i = 0; i < charSequence.length(); i++) {
+            char charAt = charSequence.charAt(i);
+            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override
-    public final void endDocument() {
+    public static String i(int i, String str) {
+        CharSequence charSequence;
+        str.getClass();
+        if (i >= 0) {
+            if (i <= str.length()) {
+                charSequence = str.subSequence(0, str.length());
+            } else {
+                StringBuilder sb = new StringBuilder(i);
+                sb.append((CharSequence) str);
+                int length = i - str.length();
+                int i2 = 1;
+                if (1 <= length) {
+                    while (true) {
+                        sb.append(' ');
+                        if (i2 == length) {
+                            break;
+                        }
+                        i2++;
+                    }
+                }
+                charSequence = sb;
+            }
+            return charSequence.toString();
+        }
+        no5.i(te4.n(i, "Desired length ", " is less than zero."));
+        return null;
     }
 
-    @Override
-    public final void startDocument() {
-    }
-
-    public egb(int i, int i2, Integer num, boolean z) {
-        this(i, i2, num, z, 1.0f, 1);
+    public static String j(String str, String str2, String str3) {
+        int f = f(0, 6, str, str2);
+        if (f == -1) {
+            return str3;
+        }
+        return str.substring(str2.length() + f, str.length());
     }
 }

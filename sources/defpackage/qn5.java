@@ -1,16 +1,26 @@
 package defpackage;
+public abstract class qn5 implements wh7 {
+    public final String a;
 
-import android.graphics.drawable.Drawable;
-public final class qn5 {
-    public jn5 a;
-    public String b;
-    public jn5 c;
-    public String d;
-    public jn5 e;
-    public String f;
-    public Drawable g;
-    public long h;
-    public int i;
-    public Object j;
-    public String k;
+    public qn5(String str) {
+        this.a = str;
+    }
+
+    @Override
+    public final np4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return this.a;
+    }
+
+    @Override
+    public void b(jv6 jv6Var) {
+    }
 }

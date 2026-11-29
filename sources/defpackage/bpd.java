@@ -1,6 +1,27 @@
 package defpackage;
-public @interface bpd {
-    int zza();
 
-    vod zzb() default vod.a;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class bpd {
+    public static final int a = 0;
+
+    static {
+        bpd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    }
 }

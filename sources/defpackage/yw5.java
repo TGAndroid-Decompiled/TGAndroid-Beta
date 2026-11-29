@@ -1,6 +1,10 @@
 package defpackage;
-public class yw5 extends r8a {
-    public yw5(int i) {
-        super(uh9.k(i, "An unknown field for index "));
+
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+public final class yw5 {
+    public final JsReplyProxyBoundaryInterface a;
+
+    public yw5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
+        this.a = jsReplyProxyBoundaryInterface;
     }
 }

@@ -1,10 +1,12 @@
 package defpackage;
-public final class vrb {
-    public final long a;
-    public final long b;
 
-    public vrb(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+public final class vrb {
+    public final urb[] a = new urb[6];
+    public ArrayList b;
+    public ArrayList c;
+    public Drawable d;
+    public urb e;
+    public urb f;
 }

@@ -1,15 +1,15 @@
 package defpackage;
-public final class yvd implements zq7 {
+public final class yvd implements et7 {
     public static final yvd a = new Object();
 
     static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)));
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
+            ft7 ft7Var = (ft7) obj2;
             throw null;
         }
         throw new ClassCastException();

@@ -1,135 +1,71 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class j7d extends t6d {
-    public final TaskCompletionSource b;
-    public final byte c;
-    public final Object d;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Base64;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Iterator;
+public abstract class j7d {
+    public static final q8d a = new q8d("PhoneskyVerificationUtils");
 
-    public j7d(y76 y76Var, TaskCompletionSource taskCompletionSource) {
-        this(4, taskCompletionSource);
-        this.c = (byte) 1;
-        this.d = y76Var;
-    }
-
-    @Override
-    public final void a(Status status) {
-        this.b.trySetException(new ao(status));
-    }
-
-    @Override
-    public final void b(RuntimeException runtimeException) {
-        this.b.trySetException(runtimeException);
-    }
-
-    @Override
-    public final void c(zhc zhcVar, boolean z) {
-        byte b = this.c;
-    }
-
-    @Override
-    public final void d(l6d l6dVar) {
+    public static int a(Context context) {
         try {
-            k(l6dVar);
-        } catch (DeadObjectException e) {
-            a(o7d.e(e));
-            throw e;
-        } catch (RemoteException e2) {
-            a(o7d.e(e2));
-        } catch (RuntimeException e3) {
-            this.b.trySetException(e3);
+            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
+            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
+            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
+                return packageInfo.versionCode;
+            }
+            return 0;
+        } catch (PackageManager.NameNotFoundException unused) {
+            return 0;
         }
     }
 
-    @Override
-    public final a94[] f(l6d l6dVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((x6d) obj).a.b;
-            default:
-                x6d x6dVar = (x6d) l6dVar.f.get((y76) obj);
-                if (x6dVar == null) {
-                    return null;
+    public static boolean b(Signature[] signatureArr) {
+        String str;
+        q8d q8dVar = a;
+        if (signatureArr != null && (r2 = signatureArr.length) != 0) {
+            ArrayList arrayList = new ArrayList();
+            for (Signature signature : signatureArr) {
+                byte[] byteArray = signature.toByteArray();
+                try {
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    messageDigest.update(byteArray);
+                    str = Base64.encodeToString(messageDigest.digest(), 11);
+                } catch (NoSuchAlgorithmException unused) {
+                    str = "";
                 }
-                return x6dVar.a.b;
-        }
-    }
-
-    @Override
-    public final boolean g(l6d l6dVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((x6d) obj).a.c;
-            default:
-                x6d x6dVar = (x6d) l6dVar.f.get((y76) obj);
-                if (x6dVar != null && x6dVar.a.c) {
+                arrayList.add(str);
+                if (!"8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
+                    String str2 = Build.TAGS;
+                    if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
+                        return true;
+                    }
+                } else {
                     return true;
                 }
-                return false;
-        }
-    }
-
-    @Override
-    public final int h(l6d l6dVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((x6d) obj).a.d;
-            default:
-                x6d x6dVar = (x6d) l6dVar.f.get((y76) obj);
-                if (x6dVar != null) {
-                    return x6dVar.a.d;
+            }
+            StringBuilder sb = new StringBuilder();
+            Iterator it = arrayList.iterator();
+            if (it.hasNext()) {
+                while (true) {
+                    sb.append((CharSequence) it.next());
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    sb.append((CharSequence) ", ");
                 }
-                return -1;
+            }
+            q8dVar.c(te4.y("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
+            return false;
         }
-    }
-
-    public final void k(l6d l6dVar) {
-        switch (this.c) {
-            case 0:
-                x6d x6dVar = (x6d) this.d;
-                y6d y6dVar = x6dVar.a;
-                y6dVar.e.a.accept(l6dVar.b, this.b);
-                y76 y76Var = y6dVar.a.b;
-                if (y76Var != null) {
-                    l6dVar.f.put(y76Var, x6dVar);
-                    return;
-                }
-                return;
-            default:
-                x6d x6dVar2 = (x6d) l6dVar.f.remove((y76) this.d);
-                if (x6dVar2 != null) {
-                    ((g99) x6dVar2.b.c).b.accept(l6dVar.b, this.b);
-                    x6dVar2.a.a.b = null;
-                    return;
-                }
-                this.b.trySetResult(Boolean.FALSE);
-                return;
-        }
-    }
-
-    public j7d(int i, TaskCompletionSource taskCompletionSource) {
-        super(i);
-        this.b = taskCompletionSource;
-    }
-
-    public j7d(x6d x6dVar, TaskCompletionSource taskCompletionSource) {
-        this(3, taskCompletionSource);
-        this.c = (byte) 0;
-        this.d = x6dVar;
-    }
-
-    private final void i(zhc zhcVar, boolean z) {
-    }
-
-    private final void j(zhc zhcVar, boolean z) {
+        q8dVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
+        return false;
     }
 }

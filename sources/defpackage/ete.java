@@ -1,22 +1,17 @@
 package defpackage;
-public abstract class ete {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
+public final class ete implements et7 {
+    public static final ete a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+        throw new ClassCastException();
     }
 }

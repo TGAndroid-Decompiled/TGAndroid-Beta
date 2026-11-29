@@ -1,33 +1,63 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-public final class ulc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final HashSet c;
-    public final String d;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class ulc extends View {
+    public tlc a;
+    public int b;
+    public final RectF c;
+    public CharSequence d;
+    public qnb e;
+    public boolean f;
+    public lfa h;
+    public final mn n;
+    public final wlc r;
 
-    public ulc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+    public ulc(wlc wlcVar, Context context) {
+        super(context);
+        this.r = wlcVar;
+        this.c = new RectF();
+        this.n = new mn(360L, this, r53.h);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
-                return;
+    public int getId() {
+        return this.a.a;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ulc.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        tlc tlcVar = this.a;
+        if (tlcVar != null && (i = this.r.H) != -1 && tlcVar.a == i) {
+            z = true;
+        } else {
+            z = false;
         }
+        accessibilityNodeInfo.setSelected(z);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        tlc tlcVar = this.a;
+        wlc wlcVar = this.r;
+        setMeasuredDimension(hm.L(wlcVar.r << 1) + tlcVar.a(wlcVar.c) + wlcVar.J, View.MeasureSpec.getSize(i2));
+    }
+
+    public void setReordering(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        invalidate();
     }
 }

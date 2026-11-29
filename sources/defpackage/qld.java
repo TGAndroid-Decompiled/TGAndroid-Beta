@@ -1,18 +1,18 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class qld {
-    public static final int a = 0;
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    static {
-        qld.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new jva((byte) 21), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
         }
-        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

@@ -1,25 +1,32 @@
 package defpackage;
-public final class z50 implements zq7 {
-    public static final z50 a = new Object();
-    public static final sa4 b = sa4.c("identifier");
-    public static final sa4 c = sa4.c("version");
-    public static final sa4 d = sa4.c("displayVersion");
-    public static final sa4 e = sa4.c("organization");
-    public static final sa4 f = sa4.c("installationUuid");
-    public static final sa4 g = sa4.c("developmentPlatform");
-    public static final sa4 h = sa4.c("developmentPlatformVersion");
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class z50 extends c4 {
+    public static final Parcelable.Creator<z50> CREATOR = new rxd((byte) 13);
+    public final boolean a;
+
+    public z50(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof z50) || this.a != ((z50) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        jz2 jz2Var = (jz2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ((o80) jz2Var).a);
-        o80 o80Var = (o80) jz2Var;
-        ar7Var.a(c, o80Var.b);
-        ar7Var.a(d, o80Var.c);
-        ar7Var.a(e, null);
-        ar7Var.a(f, o80Var.d);
-        ar7Var.a(g, o80Var.e);
-        ar7Var.a(h, o80Var.f);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

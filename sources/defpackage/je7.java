@@ -1,43 +1,19 @@
 package defpackage;
-public final class je7 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
 
-    public je7(Object obj, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-    }
+import java.util.Arrays;
+public final class je7 {
+    public long a;
+    public long b;
+    public byte[] c;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                ((kf7) obj).C1(i4, i3, i2, i);
-                return;
-            default:
-                bnb bnbVar = (bnb) obj;
-                bnbVar.J = null;
-                bnbVar.h = i4;
-                bnbVar.n = i3;
-                bnbVar.e = i2;
-                bnbVar.f = i;
-                bnbVar.g();
-                bnbVar.requestLayout();
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof je7)) {
+            return false;
         }
+        je7 je7Var = (je7) obj;
+        if (this.a != je7Var.a || this.b != je7Var.b || !Arrays.equals(this.c, je7Var.c)) {
+            return false;
+        }
+        return true;
     }
 }

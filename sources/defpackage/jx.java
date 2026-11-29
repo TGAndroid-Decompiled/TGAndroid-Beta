@@ -1,62 +1,147 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.widget.FrameLayout;
-public class jx extends FrameLayout {
-    public final ix a;
-    public float b;
-    public int c;
-    public boolean d;
-    public int e;
-    public final Matrix f;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class jx implements uv0 {
+    public final m a;
 
-    public jx(Context context) {
-        super(context);
-        this.f = new Matrix();
-        this.c = 0;
-        this.a = new ix(this, (byte) 0);
-    }
-
-    public final void a(float f, int i) {
-        if (this.b != f) {
-            this.b = f;
-            this.e = i;
-            requestLayout();
-        }
-    }
-
-    public float getAspectRatio() {
-        return this.b;
-    }
-
-    public int getResizeMode() {
-        return this.c;
-    }
-
-    public int getVideoRotation() {
-        return this.e;
+    public jx(m mVar) {
+        this.a = mVar;
     }
 
     @Override
-    public void onMeasure(int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx.onMeasure(int, int):void");
+    public final xs0 A() {
+        return null;
     }
 
-    public void setDrawingReady(boolean z) {
-        if (this.d == z) {
-            return;
-        }
-        this.d = z;
-    }
-
-    public void setResizeMode(int i) {
-        if (this.c != i) {
-            this.c = i;
-            requestLayout();
+    @Override
+    public final void b() {
+        sx sxVar = this.a.M.L;
+        if (sxVar != null) {
+            sxVar.a(true);
         }
     }
 
-    public void setAspectRatioListener(hx hxVar) {
+    @Override
+    public final String g(boolean z, boolean z2) {
+        return "UNSUPPORTED";
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        sx sxVar = oVar.L;
+        if (sxVar != null) {
+            if (!sxVar.h) {
+                sxVar.h = true;
+                sxVar.release();
+                sxVar.L.p();
+            }
+        } else if (oVar.v0[0] == mVar) {
+            oVar.D();
+        }
+    }
+
+    @Override
+    public final void o(int i, boolean z) {
+        this.a.g(i, z);
+    }
+
+    @Override
+    public final void z() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        if (oVar.v0[0] == mVar) {
+            oVar.D();
+        }
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void e(String str) {
+    }
+
+    @Override
+    public final void f(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void i(boolean z) {
+    }
+
+    @Override
+    public final void k(boolean z) {
+    }
+
+    @Override
+    public final void m(int i) {
+    }
+
+    @Override
+    public final void p(boolean z) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void t(boolean z) {
+    }
+
+    @Override
+    public final void w(boolean z) {
+    }
+
+    @Override
+    public final void x(int i) {
+    }
+
+    @Override
+    public final void y(boolean z) {
+    }
+
+    @Override
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+    }
+
+    @Override
+    public final void u(int i, int i2, boolean z) {
+    }
+
+    @Override
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+    }
+
+    @Override
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+    }
+
+    @Override
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
     }
 }

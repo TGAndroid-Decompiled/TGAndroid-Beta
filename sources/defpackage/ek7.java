@@ -1,12 +1,52 @@
 package defpackage;
-public final class ek7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+public final class ek7 implements wh7 {
+    public final float a;
+    public final float b;
 
-    public ek7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ek7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        kze.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
+    }
+
+    @Override
+    public final np4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ek7.class == obj.getClass()) {
+            ek7 ek7Var = (ek7) obj;
+            if (this.a == ek7Var.a && this.b == ek7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    }
+
+    @Override
+    public final void b(jv6 jv6Var) {
     }
 }

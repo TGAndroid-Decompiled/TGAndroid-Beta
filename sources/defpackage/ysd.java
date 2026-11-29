@@ -1,21 +1,17 @@
 package defpackage;
+public final class ysd implements et7 {
+    public static final ysd a = new Object();
 
-import java.nio.charset.Charset;
-public final class ysd {
-    public static final jnd b = new jnd((byte) 1);
-    public final ntd a;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
+    }
 
-    public ysd() {
-        fvd fvdVar;
-        try {
-            fvdVar = (fvd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            fvdVar = b;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        fvd[] fvdVarArr = {jnd.b, fvdVar};
-        ?? obj = new Object();
-        obj.a = fvdVarArr;
-        Charset charset = vnd.a;
-        this.a = obj;
+        throw new ClassCastException();
     }
 }

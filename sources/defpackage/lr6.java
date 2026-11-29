@@ -1,17 +1,36 @@
 package defpackage;
 public final class lr6 implements Runnable {
     public final byte a;
-    public final ls6 b;
-    public final boolean c;
+    public final iu6 b;
+    public final long c;
+    public final long d;
+    public final int[] e;
 
-    public lr6(ls6 ls6Var, boolean z, byte b) {
+    public lr6(iu6 iu6Var, long j, long j2, int[] iArr, byte b) {
         this.a = b;
-        this.b = ls6Var;
-        this.c = z;
+        this.b = iu6Var;
+        this.c = j;
+        this.d = j2;
+        this.e = iArr;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lr6.run():void");
+        byte b = this.a;
+        int[] iArr = this.e;
+        long j = this.d;
+        long j2 = this.c;
+        iu6 iu6Var = this.b;
+        switch (b) {
+            case 0:
+                iu6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+            case 1:
+                iu6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+            default:
+                iu6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                return;
+        }
     }
 }

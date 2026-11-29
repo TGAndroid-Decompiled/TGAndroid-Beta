@@ -1,108 +1,49 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class e6c extends ef0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class e6c extends na9 {
+    public final s6c a;
 
-    @Override
-    public final boolean a() {
-        if (super.a() && this.n == 0) {
-            return true;
-        }
-        return false;
+    public e6c(s6c s6cVar) {
+        this.a = s6cVar;
     }
 
     @Override
-    public final ByteBuffer b() {
-        int i;
-        if (super.a() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
+    public final void a(RecyclerView recyclerView, int i) {
+        s6c s6cVar = this.a;
+        d6c d6cVar = s6cVar.G1;
+        if (i == 0) {
+            s6cVar.F1 = false;
+        } else if (i != 2) {
+            return;
         }
-        return super.b();
-    }
-
-    @Override
-    public final void d(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
-            }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int i3 = gcc.i(length, 0, this.n);
-            l.put(this.m, 0, i3);
-            int i4 = gcc.i(length - i3, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + i4);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i5 = i2 - i4;
-            int i6 = this.n - i3;
-            this.n = i6;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, i3, bArr, 0, i6);
-            byteBuffer.get(this.m, this.n, i5);
-            this.n += i5;
-            l.flip();
+        if (s6cVar.G0(false) > 0.0f && s6cVar.G0(false) < hm.L(96.0f) && d6cVar.canScrollVertically(1) && s6cVar.J0()) {
+            s6cVar.F1 = true;
+            d6cVar.y0(0, (int) s6cVar.G0(false), null);
         }
     }
 
     @Override
-    public final long g(long j) {
-        return Math.max(0L, j - gcc.Z(this.b.a, this.j + this.i));
-    }
-
-    @Override
-    public final m20 h(m20 m20Var) {
-        if (gcc.N(m20Var.c)) {
-            this.k = true;
-            if (this.i == 0 && this.j == 0) {
-                return m20.e;
-            }
-            return m20Var;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        float f;
+        s6c s6cVar = this.a;
+        s6cVar.b.invalidate();
+        boolean canScrollVertically = s6cVar.G1.canScrollVertically(1);
+        View view = s6cVar.K1;
+        Boolean bool = s6cVar.Q1;
+        if (bool != null && bool.booleanValue() == canScrollVertically) {
+            return;
         }
-        throw new p20(m20Var);
-    }
-
-    @Override
-    public final void i() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
+        s6cVar.Q1 = Boolean.valueOf(canScrollVertically);
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (canScrollVertically) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        this.n = 0;
-    }
-
-    @Override
-    public final void j() {
-        int i;
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += i / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override
-    public final void k() {
-        this.m = gcc.b;
+        um8.t(animate.alpha(f), r53.h, 320L);
     }
 }

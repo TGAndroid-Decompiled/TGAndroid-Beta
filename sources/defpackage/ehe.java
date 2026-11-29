@@ -1,12 +1,17 @@
 package defpackage;
+public final class ehe implements et7 {
+    public static final ehe a = new Object();
 
-import java.util.Date;
-public abstract class ehe {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)));
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

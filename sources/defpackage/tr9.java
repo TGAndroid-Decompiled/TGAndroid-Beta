@@ -1,21 +1,12 @@
 package defpackage;
+public final class tr9 {
+    public final ur9 a;
+    public final int b;
+    public final float c;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
-public final class tr9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final RtpReceiver a;
-
-    public tr9(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
-    }
-
-    @Override
-    public final void dispose(long j) {
-        RtpReceiver.f(this.a, j);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpReceiver.e(this.a, j);
+    public tr9(ur9 ur9Var, ur9 ur9Var2, int i, float f) {
+        this.a = ur9Var;
+        this.b = i;
+        this.c = f;
     }
 }

@@ -1,7 +1,3 @@
 package defpackage;
-public abstract class b0f {
-    public abstract void a(boolean z);
-
-    public void b() {
-    }
+public final class b0f extends e7d implements spe {
 }

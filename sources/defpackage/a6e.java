@@ -1,18 +1,17 @@
 package defpackage;
-public enum a6e implements sse {
-    MODE_UNKNOWN(0),
-    MODE_ACCURATE(1),
-    MODE_FAST(2),
-    MODE_SELFIE(3);
-    
-    public final byte a;
+public final class a6e implements et7 {
+    public static final a6e a = new Object();
 
-    a6e(int i) {
-        this.a = i;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + a6e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

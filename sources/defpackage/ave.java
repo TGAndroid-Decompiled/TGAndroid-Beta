@@ -1,24 +1,22 @@
 package defpackage;
-public enum ave implements pod {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
 
-    ave(int i) {
-        this.a = i;
+import android.os.Parcel;
+public abstract class ave extends d7d implements g0f {
+    public ave() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
+        }
+        rod.b(parcel);
+        t((xde) rod.a(parcel, xde.CREATOR));
+        return true;
     }
 }

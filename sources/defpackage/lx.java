@@ -1,120 +1,155 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.AssetManager;
-import android.net.Uri;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-public final class lx extends sf0 {
-    public final AssetManager a;
-    public Uri b;
-    public InputStream c;
-    public long d;
-    public boolean e;
+import android.view.View;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.o;
+public final class lx implements lf8 {
+    public final TLRPC.WebPage a;
+    public final List b;
+    public final o c;
 
-    public lx(Context context) {
-        super(false);
-        this.a = context.getAssets();
+    public lx(o oVar, TLRPC.WebPage webPage, List list) {
+        this.c = oVar;
+        this.a = webPage;
+        this.b = list;
     }
 
     @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                InputStream inputStream = this.c;
-                if (inputStream != null) {
-                    inputStream.close();
+    public final boolean a(int i) {
+        if (i < this.b.size() && i >= 0 && dy.g(this.a, get(i))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final File b(int i) {
+        TLRPC.Document a;
+        TLRPC.PhotoSize w;
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                TLRPC.Photo e = dy.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                if (e != null && (w = ad4.w(e.sizes, hm.Y0(false), false, null, false)) != null) {
+                    return dy.c(w);
                 }
-            } catch (IOException e) {
-                throw new k73(e, 2000);
+            } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = dy.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+                return dy.c(a);
             }
-        } finally {
-            this.c = null;
-            if (this.e) {
-                this.e = false;
-                transferEnded();
+        }
+        return null;
+    }
+
+    @Override
+    public final String c(int i) {
+        TLObject d = d(i);
+        if (d instanceof TLRPC.Photo) {
+            d = ad4.w(((TLRPC.Photo) d).sizes, hm.Y0(false), false, null, false);
+        }
+        return ad4.r(null, d);
+    }
+
+    @Override
+    public final TLObject d(int i) {
+        if (i < this.b.size() && i >= 0) {
+            TL_iv.PageBlock pageBlock = get(i);
+            boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+            TLRPC.WebPage webPage = this.a;
+            if (z) {
+                return dy.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
             }
+            if (pageBlock instanceof TL_iv.pageBlockVideo) {
+                return dy.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean e(int i) {
+        if (i < this.b.size() && i >= 0 && !dy.g(this.a, get(i))) {
+            ey eyVar = this.c.v0[0].c;
+            TL_iv.PageBlock pageBlock = get(i);
+            eyVar.getClass();
+            if (ey.I(pageBlock) == 5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
+        TLRPC.PhotoSize w;
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.PhotoSize w2 = ad4.w(((TLRPC.Photo) tLObject).sizes, hm.Y0(false), false, null, false);
+            if (w2 != null) {
+                int i = w2.size;
+                iArr[0] = i;
+                if (i == 0) {
+                    iArr[0] = -1;
+                }
+                return w2;
+            }
+            iArr[0] = -1;
+            return null;
+        } else if (!(tLObject instanceof TLRPC.Document) || (w = ad4.w(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            return null;
+        } else {
+            int i2 = w.size;
+            iArr[0] = i2;
+            if (i2 == 0) {
+                iArr[0] = -1;
+            }
+            return w;
         }
     }
 
     @Override
-    public final Uri getUri() {
+    public final Object g() {
+        return this.a;
+    }
+
+    @Override
+    public final TL_iv.PageBlock get(int i) {
+        return (TL_iv.PageBlock) this.b.get(i);
+    }
+
+    @Override
+    public final List getAll() {
         return this.b;
     }
 
     @Override
-    public final long open(n73 n73Var) {
-        int i;
-        try {
-            Uri uri = n73Var.a;
-            long j = n73Var.e;
-            this.b = uri;
-            String path = uri.getPath();
-            path.getClass();
-            if (path.startsWith("/android_asset/")) {
-                path = path.substring(15);
-            } else if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            transferInitializing(n73Var);
-            InputStream open = this.a.open(path, 1);
-            this.c = open;
-            if (open.skip(j) >= j) {
-                long j2 = n73Var.f;
-                if (j2 != -1) {
-                    this.d = j2;
-                } else {
-                    long available = this.c.available();
-                    this.d = available;
-                    if (available == 2147483647L) {
-                        this.d = -1L;
-                    }
+    public final void h(TL_iv.PageBlock pageBlock) {
+        o oVar = this.c;
+        int childCount = oVar.v0[0].b.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = oVar.v0[0].b.getChildAt(i);
+            if (childAt instanceof pw) {
+                pw pwVar = (pw) childAt;
+                int indexOf = pwVar.e.items.indexOf(pageBlock);
+                if (indexOf != -1) {
+                    pwVar.b.x(indexOf, false);
+                    return;
                 }
-                this.e = true;
-                transferStarted(n73Var);
-                return this.d;
             }
-            throw new k73((Exception) null, 2008);
-        } catch (kx e) {
-            throw e;
-        } catch (IOException e2) {
-            if (e2 instanceof FileNotFoundException) {
-                i = 2005;
-            } else {
-                i = 2000;
-            }
-            throw new k73(e2, i);
         }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.d;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new k73(e, 2000);
-                }
-            }
-            InputStream inputStream = this.c;
-            String str = gcc.a;
-            int read = inputStream.read(bArr, i, i2);
-            if (read != -1) {
-                long j2 = this.d;
-                if (j2 != -1) {
-                    this.d = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-        }
-        return -1;
+    public final java.lang.CharSequence i(int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx.i(int):java.lang.CharSequence");
+    }
+
+    @Override
+    public final int j() {
+        return this.b.size();
     }
 }

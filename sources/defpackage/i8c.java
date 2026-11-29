@@ -1,34 +1,70 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class i8c extends f8c {
-    public final int e;
-    public final rmb f;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class i8c {
+    public static volatile c73 e;
+    public final wk2 a;
+    public final wk2 b;
+    public final zd3 c;
+    public final bb0 d;
 
-    public i8c(String str, int i, rmb rmbVar) {
-        super(str, (rmb) null);
-        this.e = i;
-        this.f = rmbVar;
+    public i8c(wk2 wk2Var, wk2 wk2Var2, zd3 zd3Var, bb0 bb0Var, nba nbaVar) {
+        this.a = wk2Var;
+        this.b = wk2Var2;
+        this.c = zd3Var;
+        this.d = bb0Var;
+        ((Executor) nbaVar.a).execute(new n6d(nbaVar, (byte) 0));
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(aob.w0(null, aob.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(aob.w0(null, aob.Yc, false));
-        } else {
-            textPaint.setColor(aob.w0(null, aob.Xc, false));
+    public static i8c a() {
+        c73 c73Var = e;
+        if (c73Var != null) {
+            return (i8c) c73Var.f.mo4get();
         }
-        rmb rmbVar = this.f;
-        if (rmbVar != null) {
-            rmbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+        okb.g("Not initialized!");
+        return null;
+    }
+
+    public static void b(Context context) {
+        if (e == null) {
+            synchronized (i8c.class) {
+                if (e == null) {
+                    ?? obj = new Object();
+                    context.getClass();
+                    obj.a = context;
+                    e = obj.b();
+                }
+            }
         }
+    }
+
+    public final g8c c(q61 q61Var) {
+        Set singleton;
+        byte[] bytes;
+        if (um8.A(q61Var)) {
+            singleton = DesugarCollections.unmodifiableSet(q61.d);
+        } else {
+            singleton = Collections.singleton(new s44("proto"));
+        }
+        oz6 a = tb0.a();
+        q61Var.getClass();
+        a.b = "cct";
+        String str = q61Var.a;
+        String str2 = q61Var.b;
+        if (str2 == null && str == null) {
+            bytes = null;
+        } else {
+            if (str2 == null) {
+                str2 = "";
+            }
+            bytes = te4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+        }
+        a.c = bytes;
+        return new g8c(singleton, a.u(), this);
     }
 }

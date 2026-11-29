@@ -1,67 +1,106 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-public final class sq3 {
-    public final rq3 b;
-    public final rq3 c;
-    public long e;
-    public final RenderNode a = vk1.k();
-    public final Rect d = new Rect();
-
-    public sq3(tq3 tq3Var) {
-        boolean z = tq3Var.a;
-        boolean z2 = tq3Var.c;
-        if (z) {
-            if (z2) {
-                rq3 rq3Var = new rq3(tq3Var, "glass", 0, true);
-                this.c = rq3Var;
-                rq3Var.e = (byte) 4;
-                rq3Var.f = (byte) 4;
-                rq3Var.d(hl.N(6.0f), zz.m());
-            } else {
-                rq3 rq3Var2 = new rq3(tq3Var, "glass", 1, true);
-                this.c = rq3Var2;
-                rq3Var2.e = (byte) 4;
-                rq3Var2.f = (byte) 4;
-                rq3Var2.c(hl.N(6.0f));
-                rq3Var2.e(zz.m());
-            }
-            rq3 rq3Var3 = new rq3(tq3Var, "blur", 0, false);
-            this.b = rq3Var3;
-            rq3Var3.e = (byte) 8;
-            rq3Var3.f = (byte) 8;
-            rq3Var3.c(hl.N(38.34f));
-        } else if (z2) {
-            rq3 rq3Var4 = new rq3(tq3Var, "blur", 0, false);
-            this.b = rq3Var4;
-            byte b = tq3Var.b ? (byte) 16 : (byte) 8;
-            rq3Var4.e = b;
-            rq3Var4.f = b;
-            rq3Var4.d(hl.N(40.0f), zz.m());
-            this.c = null;
-        } else {
-            rq3 rq3Var5 = new rq3(tq3Var, "blur", 1, false);
-            this.b = rq3Var5;
-            rq3Var5.e = (byte) 8;
-            rq3Var5.f = (byte) 8;
-            rq3Var5.c(hl.N(40.0f));
-            rq3Var5.e(zz.m());
-            this.c = null;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class sq3 {
+    public static gjb a(int i) {
+        try {
+            gjb gjbVar = new gjb();
+            zib zibVar = new zib(256.0f, 256.0f, 204.8f);
+            gjbVar.a.add(zibVar);
+            gjbVar.b.put(zibVar, new Paint(1));
+            gjbVar.e = 512;
+            gjbVar.f = 512;
+            gjbVar.e(i, null, 0.65f, false);
+            return gjbVar;
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return null;
         }
     }
 
-    public final void a(RectF rectF) {
-        float f = rectF.left;
-        int round = Math.round(f - (f % 16.0f));
-        Rect rect = this.d;
-        rect.left = round;
-        float f2 = rectF.top;
-        rect.top = Math.round(f2 - (f2 % 16.0f));
-        float f3 = rectF.right;
-        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
-        float f4 = rectF.bottom;
-        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
+    public static gjb b(int i) {
+        Path path = new Path();
+        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
+        path.close();
+        gjb gjbVar = new gjb();
+        gjbVar.a.add(path);
+        gjbVar.b.put(path, new Paint(1));
+        gjbVar.e = 512;
+        gjbVar.f = 512;
+        gjbVar.e(i, null, 1.0f, false);
+        return gjbVar;
+    }
+
+    public static gjb c(float f, int i) {
+        gjb g = hjb.g(2131624085, -65536);
+        if (g != null) {
+            g.e(i, null, f, false);
+        }
+        return g;
+    }
+
+    public static gjb d(ArrayList arrayList, int i, float f, boolean z) {
+        int size = arrayList.size();
+        int i2 = 512;
+        int i3 = 512;
+        TLRPC.TL_photoPathSize tL_photoPathSize = null;
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
+            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
+                i2 = photoSize.w;
+                i3 = photoSize.h;
+            }
+        }
+        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
+            return null;
+        }
+        gjb i5 = hjb.i(i2, i3, tL_photoPathSize.svgPath);
+        if (i5 != null) {
+            i5.e(i, null, f, false);
+        }
+        return i5;
+    }
+
+    public static gjb e(TLRPC.Document document, int i, float f) {
+        return f(document, i, f, null);
+    }
+
+    public static gjb f(TLRPC.Document document, int i, float f, wqb wqbVar) {
+        int i2;
+        int i3;
+        if (document != null) {
+            int size = document.thumbs.size();
+            for (int i4 = 0; i4 < size; i4++) {
+                TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
+                if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                    int size2 = document.attributes.size();
+                    for (int i5 = 0; i5 < size2; i5++) {
+                        TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
+                        if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                            i2 = documentAttribute.w;
+                            i3 = documentAttribute.h;
+                            break;
+                        }
+                    }
+                    i2 = 512;
+                    i3 = 512;
+                    if (i2 != 0 && i3 != 0) {
+                        gjb i6 = hjb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                        if (i6 != null) {
+                            i6.e(i, wqbVar, f, false);
+                        }
+                        return i6;
+                    }
+                    return null;
+                }
+            }
+            return null;
+        }
+        return null;
     }
 }

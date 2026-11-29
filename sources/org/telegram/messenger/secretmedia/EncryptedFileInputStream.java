@@ -64,18 +64,18 @@ public class EncryptedFileInputStream extends FileInputStream {
         return super.skip(j);
     }
 
-    public static void decryptBytesWithKeyFile(byte[] bArr, int i, int i2, py9 py9Var) {
-        Utilities.b(bArr, py9Var.a, py9Var.b, i, i2, 0, 0);
+    public static void decryptBytesWithKeyFile(byte[] bArr, int i, int i2, i1a i1aVar) {
+        Utilities.b(bArr, i1aVar.a, i1aVar.b, i, i2, 0, 0);
     }
 
-    public EncryptedFileInputStream(File file, py9 py9Var) {
+    public EncryptedFileInputStream(File file, i1a i1aVar) {
         super(file);
         byte[] bArr = new byte[32];
         this.key = bArr;
         this.iv = new byte[16];
         this.currentMode = 1;
-        System.arraycopy(py9Var.a, 0, bArr, 0, 32);
-        byte[] bArr2 = py9Var.b;
+        System.arraycopy(i1aVar.a, 0, bArr, 0, 32);
+        byte[] bArr2 = i1aVar.b;
         byte[] bArr3 = this.iv;
         System.arraycopy(bArr2, 0, bArr3, 0, bArr3.length);
     }

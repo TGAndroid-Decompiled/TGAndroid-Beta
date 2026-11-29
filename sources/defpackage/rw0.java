@@ -1,32 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class rw0 implements RequestDelegate {
-    public final byte a;
-    public final sw0 b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.SparseIntArray;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
+public final class rw0 {
+    public final SparseIntArray a = new SparseIntArray();
+    public final SparseIntArray b = new SparseIntArray();
+    public final int[] c = {brb.G6, brb.u8, brb.G8, brb.E8, brb.F8, brb.I5, brb.zj};
+    public float d;
 
-    public rw0(sw0 sw0Var, byte b) {
-        this.a = b;
-        this.b = sw0Var;
+    public final int a(int i) {
+        return co2.f(this.d, this.a.get(i), this.b.get(i));
     }
 
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        sw0 sw0Var = this.b;
-        switch (b) {
-            case 0:
-                xw0 xw0Var = sw0Var.d;
-                if (tLObject instanceof TLRPC.TL_updates) {
-                    uc7.s1(xw0Var.I).Y3((TLRPC.TL_updates) tLObject, false);
+    public final void b(a aVar, float f) {
+        this.d = f;
+        int i = brb.G6;
+        aVar.setTitleColor(a(i));
+        aVar.setSubtitleColor(brb.p1(0.45f, a(i)));
+        aVar.I(a(i), false);
+        ImageView imageView = aVar.e;
+        if (imageView != null) {
+            imageView.setColorFilter(new PorterDuffColorFilter(a(i), PorterDuff.Mode.SRC_IN));
+        }
+        aVar.H(a(brb.u8), false);
+    }
+
+    public final void c(SparseIntArray sparseIntArray, int i, wqb wqbVar) {
+        int i2;
+        int i3;
+        int[] iArr = this.c;
+        int i4 = 0;
+        if (i == 0) {
+            while (i4 < iArr.length) {
+                int i5 = iArr[i4];
+                sparseIntArray.put(i5, brb.v0(i5, wqbVar));
+                i4++;
+            }
+            return;
+        }
+        if (co2.h(i) < 0.5d) {
+            i2 = -1;
+        } else {
+            i2 = -16777216;
+        }
+        int p = co2.p(i2, 60);
+        while (i4 < iArr.length) {
+            int i6 = iArr[i4];
+            if (i6 != brb.G8 && i6 != brb.E8 && i6 != brb.F8 && i6 != (i3 = brb.I5)) {
+                if (i6 == brb.zj) {
+                    sparseIntArray.put(i6, co2.f(0.5f, i, i2));
+                } else if (i6 != brb.u8 && i6 != i3) {
+                    sparseIntArray.put(i6, i2);
+                } else {
+                    sparseIntArray.put(i6, p);
                 }
-                hl.c3(new wv0(xw0Var, (byte) 16));
-                return;
-            default:
-                hl.c3(new tu0(sw0Var, tLObject, tL_error, (byte) 2));
-                return;
+            } else {
+                sparseIntArray.put(i6, brb.v0(i6, wqbVar));
+            }
+            i4++;
         }
     }
 }

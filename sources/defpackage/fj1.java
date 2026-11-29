@@ -1,22 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class fj1 {
-    public String b;
-    public String c;
-    public long d;
-    public long e;
-    public String f;
-    public boolean g;
-    public String h;
-    public long j;
-    public boolean a = true;
-    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class fj1 implements TextWatcher {
+    public final byte a;
 
-    public static fj1 a(String str, String str2) {
-        fj1 fj1Var = new fj1();
-        fj1Var.b = str;
-        fj1Var.c = str2;
-        return fj1Var;
+    public fj1(rac racVar) {
+        this.a = (byte) 2;
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public fj1(byte b) {
+        this.a = b;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(Editable editable) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void g(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void h(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void i(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

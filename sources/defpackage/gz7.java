@@ -1,34 +1,24 @@
 package defpackage;
 
-import org.telegram.ui.LaunchActivity;
-public final class gz7 extends fz7 {
-    public final hz7 k0;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class gz7 extends hd9 {
+    public final wdb F;
 
-    public gz7(hz7 hz7Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = hz7Var;
+    public gz7(wdb wdbVar, Context context, wz7 wz7Var, Bitmap bitmap, Bitmap bitmap2, tm0 tm0Var) {
+        super(context, wz7Var, bitmap, bitmap2, tm0Var);
+        this.F = wdbVar;
     }
 
     @Override
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
+    public final void g(v11 v11Var) {
+        int indexOf = v11.a.indexOf(v11Var);
+        int i = indexOf + 1;
+        if (i <= 1) {
+            indexOf = i;
         }
-        dr3 dr3Var = launchActivity.y0;
-        dr3Var.setScaleX(hl.R1(1.0f, 1.25f, f));
-        dr3Var.setScaleY(hl.R1(1.0f, 1.25f, f));
-    }
-
-    @Override
-    public final void j() {
-        hz7.a(this.k0);
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
-        }
-        dr3 dr3Var = launchActivity.y0;
-        dr3Var.setScaleX(1.0f);
-        dr3Var.setScaleY(1.0f);
+        wdb wdbVar = this.F;
+        wdbVar.a1.b(indexOf);
+        wdbVar.s(v11Var);
     }
 }

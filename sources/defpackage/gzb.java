@@ -1,64 +1,37 @@
 package defpackage;
-public final class gzb extends zb3 {
-    public Runnable F;
-    public int G;
-    public final tzb H;
-
-    public gzb(tzb tzbVar) {
-        this.H = tzbVar;
+public enum gzb extends szb {
+    public gzb() {
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
     }
 
     @Override
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
-            if (runnable != null) {
-                hl.r(runnable);
-                this.F = null;
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    nxb nxbVar = szb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            cxbVar.m(this);
+                            cxbVar.c = szb.D0;
+                            return;
+                        }
+                        cxbVar.l(this);
+                        cxbVar.j();
+                        cxbVar.c = nxbVar;
+                        return;
+                    }
+                    cxbVar.j();
+                    cxbVar.c = nxbVar;
+                    return;
+                }
+                cxbVar.m(this);
+                cxbVar.c = szb.B0;
+                return;
             }
-        }
-    }
-
-    @Override
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.F = null;
-        }
-        fzb fzbVar = new fzb(this, (byte) 0);
-        this.F = fzbVar;
-        hl.c3(fzbVar);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        fzb fzbVar = new fzb(this, (byte) 1);
-        this.F = fzbVar;
-        hl.c3(fzbVar);
-    }
-
-    @Override
-    public final void z(f89 f89Var) {
-        tzb tzbVar = this.H;
-        qzb qzbVar = tzbVar.d1;
-        if (qzbVar == f89Var.a) {
-            qzbVar.setTranslationX(0.0f);
-            wyb wybVar = tzbVar.P;
-            if (wybVar != null) {
-                wybVar.G.clear();
-            }
-            qzb qzbVar2 = tzbVar.d1;
-            if (ik8.A(qzbVar2)) {
-                qzbVar2.setTopicIcon(qzbVar2.d5);
-            }
-            tzbVar.d1 = null;
+            cxbVar.m(this);
+            cxbVar.c = szb.A0;
         }
     }
 }

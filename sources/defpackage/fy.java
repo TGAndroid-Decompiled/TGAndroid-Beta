@@ -1,88 +1,57 @@
 package defpackage;
 
-import java.util.Map;
-public final class fy implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public gy c;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import sun.misc.Unsafe;
+public abstract class fy {
+    public static final Unsafe a;
 
-    public final Object clone() {
+    static {
+        Field field;
         try {
-            return (fy) super.clone();
-        } catch (CloneNotSupportedException e) {
-            grb.m(e);
-            return null;
-        }
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fy.class == obj.getClass()) {
-            fy fyVar = (fy) obj;
-            String str = this.a;
-            String str2 = fyVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
+            field = Unsafe.class.getDeclaredField("theUnsafe");
+        } catch (NoSuchFieldException e) {
+            Field[] declaredFields = Unsafe.class.getDeclaredFields();
+            int length = declaredFields.length;
+            int i = 0;
+            while (true) {
+                if (i < length) {
+                    Field field2 = declaredFields[i];
+                    if (Modifier.isStatic(field2.getModifiers()) && Unsafe.class.isAssignableFrom(field2.getType())) {
+                        field = field2;
+                        break;
+                    }
+                    i++;
+                } else {
+                    field = null;
+                    break;
+                }
             }
-            String str3 = this.b;
-            String str4 = fyVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
+            if (field != null) {
+                throw new UnsupportedOperationException("Couldn't find the Unsafe", e);
             }
         }
-        return false;
+        field.setAccessible(true);
+        try {
+            a = (Unsafe) field.get(null);
+        } catch (IllegalAccessException e2) {
+            okb.i(e2);
+        }
     }
 
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        String str = this.a;
-        int i2 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+    public static Object a(long j, Object obj, Object obj2) {
+        while (true) {
+            Unsafe unsafe = a;
+            Object objectVolatile = unsafe.getObjectVolatile(obj, j);
+            long j2 = j;
+            Object obj3 = obj;
+            Object obj4 = obj2;
+            if (unsafe.compareAndSwapObject(obj3, j2, objectVolatile, obj4)) {
+                return objectVolatile;
+            }
+            obj = obj3;
+            j = j2;
+            obj2 = obj4;
         }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        gy gyVar = this.c;
-        String str3 = this.a;
-        int h = gyVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = gyVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = gyVar.h(str3);
-        if (h2 != -1) {
-            gyVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
     }
 }

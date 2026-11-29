@@ -1,31 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.TLRPC;
-public final class jr6 implements pcc {
+public final class jr6 implements Runnable {
     public final byte a;
-    public final ls6 b;
-    public final TLRPC.StickerSet c;
+    public final iu6 b;
+    public final TLRPC.Document c;
 
-    public jr6(ls6 ls6Var, TLRPC.StickerSet stickerSet, byte b) {
+    public jr6(iu6 iu6Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = ls6Var;
-        this.c = stickerSet;
+        this.b = iu6Var;
+        this.c = document;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        ls6 ls6Var = this.b;
-        ArrayList arrayList = (ArrayList) obj;
+        TLRPC.Document document = this.c;
+        iu6 iu6Var = this.b;
         switch (b) {
             case 0:
-                ls6Var.g1(stickerSet.id, false);
-                return;
+                try {
+                    SQLiteDatabase sQLiteDatabase = iu6Var.getMessagesStorage().b;
+                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
             default:
-                ls6Var.h1(stickerSet.id, false);
-                return;
+                try {
+                    SQLiteDatabase sQLiteDatabase2 = iu6Var.getMessagesStorage().b;
+                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
+                }
         }
     }
 }

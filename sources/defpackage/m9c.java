@@ -1,20 +1,45 @@
 package defpackage;
+public final class m9c {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-import android.view.View;
-import java.io.Serializable;
-public final class m9c implements ncc, occ {
-    public final n9c a;
-
-    @Override
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(b8cVar, view));
+    public m9c(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
+        } else {
+            str = bq1.n(i, "/");
+        }
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
     }
 
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.a0((b8c) obj, (View) obj2);
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
+        }
+        this.d = i;
+        this.e = this.a + this.d;
+    }
+
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
+        }
+        okb.g("generateNewId() must be called before retrieving ids.");
+    }
+
+    public m9c(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

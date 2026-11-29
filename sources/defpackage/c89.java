@@ -1,37 +1,42 @@
 package defpackage;
-public final class c89 {
-    public int a;
-    public int b;
-    public int c;
-    public byte d;
-    public int e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public long m;
-    public int n;
 
-    public final void a(int i) {
-        if ((this.d & i) != 0) {
-            return;
-        }
-        String binaryString = Integer.toBinaryString(i);
-        String binaryString2 = Integer.toBinaryString(this.d);
-        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class c89 extends dbc {
+    public static final int b = 0;
+
+    static {
+        dbc.h(new dbc());
     }
 
-    public final int b() {
-        if (this.g) {
-            return this.b - this.c;
-        }
-        return this.e;
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        a87 a87Var = (a87) view;
+        a87Var.a((TLObject) ebcVar.H, ebcVar.A, true);
+        a87Var.setOnClickListener(ebcVar.E);
     }
 
-    public final String toString() {
-        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
+    @Override
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        if (ebcVar.C == ebcVar2.C) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        a87 a87Var = new a87(context);
+        a87Var.setBackground(brb.L0(false));
+        return a87Var;
+    }
+
+    @Override
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        if (ebcVar.C == ebcVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

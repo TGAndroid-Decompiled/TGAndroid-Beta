@@ -1,64 +1,44 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public final class ro6 extends go6 {
-    public String B;
-    public String C;
-    public String D;
-    public int E;
-    public int F;
-    public int G;
-    public boolean H;
-    public CharSequence I;
-    public TLRPC.Document J;
-    public TLRPC.Photo K;
-    public TLRPC.PhotoSize L;
-    public TLRPC.PhotoSize M;
-    public TLRPC.BotInlineResult N;
-    public HashMap O;
+import android.text.TextUtils;
+public final class ro6 {
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    @Override
-    public final String a() {
-        if (this.L != null) {
-            xb4.G(yac.t0);
-            return xb4.J(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            xb4.G(yac.t0);
-            return xb4.J(this.J, null, true, true).getAbsolutePath();
-        } else {
-            return in5.w(this.C).getAbsolutePath();
-        }
+    public ro6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final ro6 clone() {
-        ?? obj = new Object();
-        obj.B = this.B;
-        obj.C = this.C;
-        obj.D = this.D;
-        obj.E = this.E;
-        obj.F = this.F;
-        obj.G = this.G;
-        obj.H = this.H;
-        obj.I = this.I;
-        obj.J = this.J;
-        obj.K = this.K;
-        obj.L = this.L;
-        obj.M = this.M;
-        obj.N = this.N;
-        obj.O = this.O;
-        return obj;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && obj.getClass() == ro6.class) {
+                ro6 ro6Var = (ro6) obj;
+                if (TextUtils.equals(this.a, ro6Var.a) && this.b == ro6Var.b && this.c == ro6Var.c) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public final String g() {
-        if (this.L != null) {
-            xb4.G(yac.t0);
-            return xb4.J(this.L, null, true, true).getAbsolutePath();
-        } else if (this.J != null) {
-            xb4.G(yac.t0);
-            return xb4.J(this.J, null, true, true).getAbsolutePath();
+    public final int hashCode() {
+        int i;
+        int j = ht2.j(31, 31, this.a);
+        int i2 = 1237;
+        if (this.b) {
+            i = 1231;
         } else {
-            return this.C;
+            i = 1237;
         }
+        int i3 = (j + i) * 31;
+        if (this.c) {
+            i2 = 1231;
+        }
+        return i3 + i2;
     }
 }

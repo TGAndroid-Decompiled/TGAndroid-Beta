@@ -1,47 +1,48 @@
 package defpackage;
-public final class iwd extends dwd {
-    public static final iwd e = new iwd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
 
-    public iwd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+public final class iwd extends ConnectivityManager.NetworkCallback {
+    public final pwd a;
+
+    public iwd(pwd pwdVar) {
+        this.a = pwdVar;
     }
 
     @Override
-    public final Object get(int i) {
-        a6f.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final void onLost(Network network) {
+        pwd pwdVar = this.a;
+        synchronized (pwdVar.h) {
+            if (pwdVar.d != null && pwdVar.e != null) {
+                pwd.j.b("the network is lost", new Object[0]);
+                if (pwdVar.e.remove(network)) {
+                    pwdVar.d.remove(network);
+                }
+                pwdVar.b();
+            }
+        }
     }
 
     @Override
-    public final int i() {
-        return this.d;
+    public final void onUnavailable() {
+        pwd pwdVar = this.a;
+        synchronized (pwdVar.h) {
+            if (pwdVar.d != null && pwdVar.e != null) {
+                pwd.j.b("all networks are unavailable.", new Object[0]);
+                pwdVar.d.clear();
+                pwdVar.e.clear();
+                pwdVar.b();
+            }
+        }
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final void onAvailable(Network network) {
     }
 }

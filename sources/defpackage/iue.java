@@ -1,49 +1,38 @@
 package defpackage;
-
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
 public abstract class iue {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
-        }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        if (b(context, componentName2) == null) {
-            return Intent.makeMainActivity(componentName2);
-        }
-        return new Intent().setComponent(componentName2);
-    }
+    public static final int[] a;
+    public static final int[] b;
 
-    public static String b(Context context, ComponentName componentName) {
-        int i;
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            i = 269222528;
-        } else if (i2 >= 24) {
-            i = 787072;
-        } else {
-            i = 640;
+    static {
+        int[] iArr = new int[pxe.values().length];
+        b = iArr;
+        try {
+            iArr[pxe.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
+        try {
+            b[pxe.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
+        try {
+            int[] iArr2 = b;
+            pxe pxeVar = pxe.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        if (string.charAt(0) == '.') {
-            return context.getPackageName() + string;
+        int[] iArr3 = new int[um8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
         }
-        return string;
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

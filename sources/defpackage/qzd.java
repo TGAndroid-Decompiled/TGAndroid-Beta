@@ -1,17 +1,19 @@
 package defpackage;
-public final class qzd implements zq7 {
-    public static final qzd a = new Object();
-
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+public abstract class qzd {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
+        }
+        throw new NullPointerException("null key in entry: null=" + obj2);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw new ClassCastException();
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

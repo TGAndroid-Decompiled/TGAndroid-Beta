@@ -1,30 +1,17 @@
 package defpackage;
+public final class tge implements et7 {
+    public static final tge a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tge extends c4 {
-    public static final Parcelable.Creator<tge> CREATOR = new g3e((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
-
-    public tge(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.b);
-        bye.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        bye.l(parcel, 4, this.a);
-        bye.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        bye.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

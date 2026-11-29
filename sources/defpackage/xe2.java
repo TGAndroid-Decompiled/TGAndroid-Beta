@@ -1,65 +1,33 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class xe2 implements RequestDelegate {
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class xe2 implements ql8 {
     public final byte a;
+    public final ViewGroup b;
 
-    public xe2(byte b) {
+    public xe2(ViewGroup viewGroup, byte b) {
         this.a = b;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void a(float f, float f2) {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
             case 0:
-                return;
-            case 1:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 2:
-                hl.c3(new ti1(tL_error, (byte) 1));
-                return;
-            case 3:
-                hl.c3(new d87(tLObject, (byte) 1));
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                return;
-            case 5:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 6:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 7:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 8:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 9:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 10:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 11:
-                hl.c3(new kc((byte) 10));
-                return;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                ye2 ye2Var = (ye2) viewGroup;
+                FrameLayout frameLayout = ye2Var.c;
+                if (frameLayout != null) {
+                    frameLayout.setAlpha(1.0f - f2);
+                }
+                ye2Var.f = f2;
+                ye2Var.b();
                 return;
             default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                ((ooa) viewGroup).invalidate();
                 return;
         }
-    }
-
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

@@ -1,48 +1,43 @@
 package defpackage;
 
-import android.media.Rating;
-public abstract class t29 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
-    }
-
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
-    }
-
-    public static float c(Rating rating) {
-        return rating.getStarRating();
-    }
-
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
-    }
-
-    public static boolean e(Rating rating) {
-        return rating.isRated();
-    }
-
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
-    }
-
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class t29 {
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public t19 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public wm c;
+    public wm d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

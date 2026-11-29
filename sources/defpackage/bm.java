@@ -1,36 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class bm extends AnimatorListenerAdapter {
-    public final byte a;
-    public final hm b;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class bm extends ClickableSpan {
+    public final boolean a;
+    public final int b;
+    public final wqb c;
+    public final Runnable d;
 
-    public bm(hm hmVar, byte b) {
-        this.a = b;
-        this.b = hmVar;
+    public bm(boolean z, int i, wqb wqbVar, Runnable runnable) {
+        this.a = z;
+        this.b = i;
+        this.c = wqbVar;
+        this.d = runnable;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hm hmVar = this.b;
-        switch (b) {
-            case 0:
-                hm.e(hmVar);
-                hm.f();
-                return;
-            case 1:
-                hm.e(hmVar);
-                if (hm.a(hmVar) != null) {
-                    hm.a(hmVar).run();
-                    hm.d(hmVar);
-                    return;
-                }
-                return;
-            default:
-                hm.b(hmVar);
-                return;
+    public final void onClick(View view) {
+        this.d.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(hm.o());
         }
+        textPaint.setColor(brb.v0(this.b, this.c));
     }
 }

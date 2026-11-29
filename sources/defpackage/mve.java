@@ -1,12 +1,17 @@
 package defpackage;
-public final class mve extends u4e {
-    public final void c(boolean z) {
-        b();
-        uve.n((uve) this.b, z);
+public final class mve implements et7 {
+    public static final mve a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
     }
 
-    public final void d() {
-        b();
-        uve.o((uve) this.b);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

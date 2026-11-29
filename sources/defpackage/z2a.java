@@ -2,43 +2,63 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
 public final class z2a extends AnimatorListenerAdapter {
     public final byte a;
-    public final ArrayList b;
-    public final a3a c;
+    public final boolean b;
+    public final g4a c;
 
-    public z2a(a3a a3aVar, ArrayList arrayList, byte b) {
+    public z2a(g4a g4aVar, boolean z, byte b) {
         this.a = b;
-        this.c = a3aVar;
-        this.b = arrayList;
+        this.c = g4aVar;
+        this.b = z;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
+        int i;
+        ArrayList arrayList;
+        ArrayList arrayList2;
         byte b = this.a;
-        a3a a3aVar = this.c;
-        ArrayList arrayList = this.b;
+        int i2 = 8;
+        boolean z = this.b;
+        g4a g4aVar = this.c;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    a3aVar.removeView((View) arrayList.get(i));
+                t2a t2aVar = g4aVar.j0;
+                if (z) {
+                    i = 0;
+                } else {
+                    i = 8;
                 }
-                a3aVar.getClass();
-                a3aVar.h.clear();
-                a3aVar.b = null;
-                a3aVar.c = false;
-                ((b3a) a3aVar.n).b.setAllowDrawCursor(true);
+                t2aVar.setVisibility(i);
+                d3a d3aVar = g4aVar.i0;
+                if (!z) {
+                    i2 = 0;
+                }
+                d3aVar.setVisibility(i2);
+                g4aVar.G1 = null;
+                if (!z && (arrayList2 = g4aVar.C1) != null) {
+                    arrayList2.clear();
+                    ArrayList arrayList3 = g4aVar.F1;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    g4aVar.r0.E(false);
+                }
+                if (!z && (arrayList = g4aVar.D1) != null) {
+                    arrayList.clear();
+                    return;
+                }
                 return;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    a3aVar.removeView((View) arrayList.get(i2));
+                FrameLayout frameLayout = g4aVar.k0;
+                if (z && g4aVar.j0.getVisibility() == 0) {
+                    i2 = 0;
                 }
-                a3aVar.h.clear();
-                a3aVar.b = null;
-                a3aVar.c = false;
-                ((b3a) a3aVar.n).b.setAllowDrawCursor(true);
+                frameLayout.setVisibility(i2);
+                g4aVar.J1 = null;
                 return;
         }
     }

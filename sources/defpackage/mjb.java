@@ -1,11 +1,28 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class mjb extends ViewOutlineProvider {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.Switch;
+public final class mjb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Switch b;
+
+    public mjb(Switch r1, byte b) {
+        this.a = b;
+        this.b = r1;
+    }
+
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), hl.L(16.0f));
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Switch r1 = this.b;
+        switch (b) {
+            case 0:
+                r1.d = null;
+                return;
+            default:
+                r1.e = null;
+                return;
+        }
     }
 }

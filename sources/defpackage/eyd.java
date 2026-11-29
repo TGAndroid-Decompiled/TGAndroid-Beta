@@ -1,17 +1,15 @@
 package defpackage;
-public final class eyd implements zq7 {
-    public static final eyd a = new Object();
+public abstract class eyd {
+    public static final yxd a;
+    public static final yxd b;
 
     static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+        yxd yxdVar = null;
+        try {
+            yxdVar = (yxd) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = yxdVar;
+        b = new Object();
     }
 }

@@ -1,36 +1,37 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class zv0 implements pcc {
+public final class zv0 implements Runnable {
     public final byte a;
-    public final xw0 b;
+    public final aw0 b;
 
-    public zv0(xw0 xw0Var, byte b) {
+    public zv0(aw0 aw0Var, byte b) {
         this.a = b;
-        this.b = xw0Var;
+        this.b = aw0Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        xw0 xw0Var = this.b;
+        aw0 aw0Var = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                pw0 pw0Var = xw0Var.E;
-                if (pw0Var != null) {
-                    if (bool.booleanValue()) {
-                        pw0Var.Q = System.currentTimeMillis();
-                        pw0Var.v("main_button_pressed", null);
-                        return;
-                    }
-                    pw0Var.Q = System.currentTimeMillis();
-                    pw0Var.v("secondary_button_pressed", null);
+                mw0 mw0Var = aw0Var.e;
+                qw0 qw0Var = mw0Var.R;
+                if (qw0Var != null) {
+                    mw0Var.h = false;
+                    qw0Var.B(false, null);
+                    return;
+                }
+                return;
+            case 1:
+                mw0 mw0Var2 = aw0Var.e;
+                qw0 qw0Var2 = mw0Var2.R;
+                if (qw0Var2 != null) {
+                    qw0Var2.G(!mw0Var2.canGoBack(), !mw0Var2.canGoForward());
                     return;
                 }
                 return;
             default:
-                hl.c3(new a30(xw0Var, (TLRPC.UserFull) obj, (byte) 20));
+                m11.u(aw0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
                 return;
         }
     }

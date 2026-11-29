@@ -1,59 +1,37 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-public final class eu2 implements Runnable {
-    public final byte a;
-    public final ContactsActivity b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class eu2 extends c4 {
+    public static final Parcelable.Creator<eu2> CREATOR = new rpe((byte) 24);
+    public final up9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public eu2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public eu2(up9 up9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = up9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
     @Override
-    public final void run() {
-        float f;
-        int i;
-        byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
-        switch (b) {
-            case 0:
-                contactsActivity.f0 = null;
-                return;
-            default:
-                t84 t84Var = contactsActivity.a;
-                if (contactsActivity.r) {
-                    f = 0.0f;
-                } else {
-                    f = 1.0f;
-                }
-                t84Var.c(f);
-                iu2 iu2Var = contactsActivity.b;
-                float f2 = t84Var.f;
-                ArrayList arrayList = iu2Var.O;
-                iu2Var.M = f2;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((t26) arrayList.get(i2)).setLetterProgress(f2);
-                }
-                iu2 iu2Var2 = contactsActivity.b;
-                if (contactsActivity.r) {
-                    i = 1;
-                } else {
-                    i = 2;
-                }
-                iu2Var2.Y(i, false);
-                contactsActivity.d.x0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(k43.h).withEndAction(new eu2(contactsActivity, (byte) 0));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    t84Var.e = (byte) 80;
-                    t84Var.a(1.0f);
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m1f.g(parcel, 4, this.d);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        m1f.g(parcel, 6, this.f);
+        m1f.s(parcel, r);
     }
 }

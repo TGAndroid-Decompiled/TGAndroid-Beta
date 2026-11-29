@@ -1,12 +1,30 @@
 package defpackage;
-public final class b74 {
-    public final asb a;
-    public final int b;
-    public final long c;
 
-    public b74(asb asbVar, int i, long j) {
-        this.a = asbVar;
-        this.b = i;
-        this.c = j;
+import java.io.InputStream;
+public final class b74 extends x64 {
+    public b74(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(Integer.MAX_VALUE);
+        } else {
+            no5.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
+    }
+
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
+        }
+        a((int) j);
+    }
+
+    public b74(byte[] bArr) {
+        super(bArr);
+        this.a.mark(Integer.MAX_VALUE);
     }
 }

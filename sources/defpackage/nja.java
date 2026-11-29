@@ -1,19 +1,18 @@
 package defpackage;
-public final class nja extends ax2 {
-    public oja a;
-    public Object b;
-    public final oja c;
-    public int d;
 
-    public nja(oja ojaVar, ax2 ax2Var) {
-        super(ax2Var);
-        this.c = ojaVar;
+import android.content.Context;
+import org.telegram.ui.Components.ClippingImageView;
+public final class nja extends ClippingImageView {
+    public final eja S;
+
+    public nja(Context context, eja ejaVar) {
+        super(context);
+        this.S = ejaVar;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(null, this);
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

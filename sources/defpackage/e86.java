@@ -1,129 +1,93 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class e86 {
-    public final Thread a;
-    public final xgb b;
-    public final c86 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class e86 extends TLObject {
+    public static final int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public TLRPC.WebPage d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    public e86(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, vgb vgbVar, c86 c86Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = c86Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper != null && vgbVar != null && c86Var != null) {
-            this.b = vgbVar.a(looper, new qo3(this, (byte) 1));
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z3 = false;
+        if ((readInt32 & 8) != 0) {
+            z2 = true;
         } else {
-            this.b = null;
+            z2 = false;
         }
-        this.i = z;
-    }
-
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.d.add(new d86(obj));
+        this.e = z2;
+        if ((readInt32 & 16) != 0) {
+            z3 = true;
         }
-    }
-
-    public final void b() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            yve.p(z);
+        this.f = z3;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        ArrayDeque arrayDeque = this.f;
-        if (!arrayDeque.isEmpty()) {
-            if (this.c != null) {
-                xgb xgbVar = this.b;
-                xgbVar.getClass();
-                Handler handler = xgbVar.a;
-                if (!handler.hasMessages(1)) {
-                    wgb a = xgbVar.a(1);
-                    Message message = a.a;
-                    message.getClass();
-                    handler.sendMessageAtFrontOfQueue(message);
-                    a.a();
-                }
-            }
-            ArrayDeque arrayDeque2 = this.e;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque2.addAll(arrayDeque);
-            arrayDeque.clear();
-            if (isEmpty) {
-                while (!arrayDeque2.isEmpty()) {
-                    ((Runnable) arrayDeque2.peekFirst()).run();
-                    arrayDeque2.removeFirst();
-                }
-            }
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
         }
     }
 
-    public final void c(int i, b86 b86Var) {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            yve.p(z);
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        outputSerializedData.writeInt32(-625858389);
+        TLRPC.WebPage webPage = this.d;
+        int i5 = this.a;
+        if (webPage != null) {
+            i = i5 | 1;
+        } else {
+            i = i5 & (-2);
         }
-        this.f.add(new l65(new CopyOnWriteArraySet(this.d), i, b86Var, (byte) 5));
-    }
-
-    public final void d() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            yve.p(z);
+        this.a = i;
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i6 = this.a;
+        if (!isEmpty) {
+            i2 = i6 | 2;
+        } else {
+            i2 = i6 & (-3);
         }
-        synchronized (this.g) {
-            this.h = true;
+        this.a = i2;
+        if (this.e) {
+            i3 = i2 | 8;
+        } else {
+            i3 = i2 & (-9);
         }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            d86 d86Var = (d86) it.next();
-            c86 c86Var = this.c;
-            d86Var.d = true;
-            if (c86Var != null && d86Var.c) {
-                d86Var.c = false;
-                c86Var.a(d86Var.a, d86Var.b.f());
-            }
+        this.a = i3;
+        if (this.f) {
+            i4 = i3 | 16;
+        } else {
+            i4 = i3 & (-17);
         }
-        this.d.clear();
-    }
-
-    public final void e(int i, b86 b86Var) {
-        c(i, b86Var);
-        b();
-    }
-
-    public e86(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
+        this.a = i4;
+        outputSerializedData.writeInt32(i4);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
+        }
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
+        }
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
+        }
     }
 }

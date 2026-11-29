@@ -1,37 +1,22 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zf4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final fg4 b;
-
-    public zf4(fg4 fg4Var, byte b) {
-        this.a = b;
-        this.b = fg4Var;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class zf4 extends ImageSpan {
+    public int a;
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fg4 fg4Var = this.b;
-        switch (b) {
-            case 0:
-                if (fg4Var.D0 == animator) {
-                    fg4Var.D0 = null;
-                    return;
-                }
-                return;
-            default:
-                fg4Var.W = fg4Var.e0;
-                fg4Var.d0 = fg4Var.h0;
-                fg4Var.a0 = fg4Var.f0;
-                fg4Var.b0 = fg4Var.g0;
-                fg4Var.e0 = -1;
-                fg4Var.f0 = -1;
-                fg4Var.g0 = -1;
-                fg4Var.h0 = -1;
-                return;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        if (paint.getColor() != this.a && getDrawable() != null) {
+            Drawable drawable = getDrawable();
+            int color = paint.getColor();
+            this.a = color;
+            drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

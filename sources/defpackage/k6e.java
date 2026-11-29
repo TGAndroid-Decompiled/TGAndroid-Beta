@@ -1,52 +1,18 @@
 package defpackage;
-public final class k6e extends ese {
-    private static final k6e zzf;
-    private static volatile u0f zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
-
-    static {
-        ?? eseVar = new ese();
-        zzf = eseVar;
-        ese.g(k6e.class, eseVar);
-    }
+public final class k6e implements et7 {
+    public static final k6e a = new Object();
+    public static final vb4 b = new vb4("inferenceCommonLogEvent", b10.n(yqb.o(kgd.class, new dfd(1))));
+    public static final vb4 c = new vb4("options", b10.n(yqb.o(kgd.class, new dfd(2))));
+    public static final vb4 d = new vb4("identifyLanguageResult", b10.n(yqb.o(kgd.class, new dfd(3))));
+    public static final vb4 e = new vb4("identifyPossibleLanguagesResult", b10.n(yqb.o(kgd.class, new dfd(4))));
 
     @Override
-    public final Object d(int i) {
-        u0f u0fVar;
-        switch (b7e.a[i - 1]) {
-            case 1:
-                return new ese();
-            case 2:
-                return new ase(zzf);
-            case 3:
-                return new j1f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                u0f u0fVar2 = zzg;
-                if (u0fVar2 == null) {
-                    synchronized (k6e.class) {
-                        u0f u0fVar3 = zzg;
-                        u0fVar = u0fVar3;
-                        if (u0fVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            u0fVar = obj;
-                        }
-                    }
-                    return u0fVar;
-                }
-                return u0fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                p3d.a();
-                break;
-        }
-        return null;
+    public final void a(Object obj, Object obj2) {
+        hwe hweVar = (hwe) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, hweVar.a);
+        ft7Var.a(c, hweVar.b);
+        ft7Var.a(d, hweVar.c);
+        ft7Var.a(e, null);
     }
 }

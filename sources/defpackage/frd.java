@@ -1,8 +1,50 @@
 package defpackage;
 
-import java.util.List;
-public interface frd extends List {
-    List c();
+import java.util.Iterator;
+import java.util.Map;
+public final class frd extends mqd {
+    public final nrd s;
 
-    frd g();
+    public frd(nrd nrdVar) {
+        super((byte) 4);
+        this.s = nrdVar;
+    }
+
+    @Override
+    public final xpd B() {
+        return new zqd(this);
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object obj2 = this.s.get(entry.getKey());
+            if (obj2 != null && obj2.equals(entry.getValue())) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        return e9f.a(this.s.entrySet());
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override
+    public final xcc u() {
+        return A().listIterator(0);
+    }
 }

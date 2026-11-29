@@ -1,17 +1,19 @@
 package defpackage;
-public final class bre implements zq7 {
-    public static final bre a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)));
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public abstract class bre {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

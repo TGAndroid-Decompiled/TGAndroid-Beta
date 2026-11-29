@@ -1,23 +1,24 @@
 package defpackage;
+public final class afe extends hfd {
+    public static final afe n = new afe(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class afe extends c4 {
-    public static final Parcelable.Creator<afe> CREATOR = new g3e((byte) 16);
-    public final int a;
-    public final String b;
-
-    public afe(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public afe(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.l(parcel, 3, this.b);
-        bye.s(parcel, r);
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.afe.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

@@ -1,16 +1,41 @@
 package defpackage;
-public enum rj8 extends vj8 {
-    public rj8() {
-        super("ALWAYS_TRUE", 0);
+
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class rj8 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final ImageReceiver b;
+
+    public rj8(ImageReceiver imageReceiver, byte b) {
+        this.a = b;
+        this.b = imageReceiver;
     }
 
     @Override
-    public final boolean apply(Object obj) {
-        return true;
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.I();
+                return;
+            default:
+                imageReceiver.I();
+                return;
+        }
     }
 
     @Override
-    public final String toString() {
-        return "Predicates.alwaysTrue()";
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        ImageReceiver imageReceiver = this.b;
+        switch (b) {
+            case 0:
+                imageReceiver.K();
+                return;
+            default:
+                imageReceiver.K();
+                return;
+        }
     }
 }

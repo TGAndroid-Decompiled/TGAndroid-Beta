@@ -1,26 +1,50 @@
 package defpackage;
+public final class aq2 extends hd3 {
+    public final bq2 F;
 
-import android.util.SparseArray;
-public final class aq2 {
-    public static final aq2 a;
-    public static final aq2[] b;
-    aq2 EF0;
-
-    static {
-        Enum r0 = new Enum("NOT_SET", 0);
-        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
-        a = r1;
-        b = new aq2[]{r0, r1};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(5, r1);
+    public aq2(bq2 bq2Var) {
+        this.F = bq2Var;
     }
 
-    public static aq2 valueOf(String str) {
-        return (aq2) Enum.valueOf(aq2.class, str);
+    @Override
+    public final void M() {
+        bq2 bq2Var = this.F;
+        dq2 dq2Var = bq2Var.f;
+        int i = dq2.P1;
+        dq2Var.b.invalidate();
+        bq2Var.c.invalidate();
     }
 
-    public static aq2[] values() {
-        return (aq2[]) b.clone();
+    @Override
+    public final void O() {
+        bq2 bq2Var = this.F;
+        dq2 dq2Var = bq2Var.f;
+        int i = dq2.P1;
+        dq2Var.b.invalidate();
+        bq2Var.c.invalidate();
+    }
+
+    @Override
+    public final void P(xa9 xa9Var) {
+        bq2 bq2Var = this.F;
+        dq2 dq2Var = bq2Var.f;
+        int i = dq2.P1;
+        dq2Var.b.invalidate();
+        bq2Var.c.invalidate();
+        bq2Var.d.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        bq2 bq2Var = this.F;
+        dq2 dq2Var = bq2Var.f;
+        int i = dq2.P1;
+        dq2Var.b.invalidate();
+        bq2Var.c.invalidate();
+    }
+
+    @Override
+    public final boolean t(xa9 xa9Var) {
+        return true;
     }
 }

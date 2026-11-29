@@ -1,72 +1,66 @@
 package defpackage;
 
-import java.io.EOFException;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 public final class kr7 {
-    public short a;
-    public long b;
-    public short c;
-    public int d;
-    public int e;
-    public final int[] f = new int[255];
-    public final ey7 g = new ey7(255);
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final bq7 g;
+    public final long h;
+    public final String i;
+    public final long[] j;
+    public final int k;
+    public final Uri l;
+    public final byte m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final byte q;
+    public final nr7 r;
 
-    public final boolean a(cb3 cb3Var, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.a = (short) 0;
-        this.b = 0L;
-        this.c = (short) 0;
-        this.d = 0;
-        this.e = 0;
-        ey7 ey7Var = this.g;
-        ey7Var.K(27);
-        try {
-            z2 = cb3Var.d(ey7Var.a, 0, 27, z);
-        } catch (EOFException e) {
-            if (z) {
-                z2 = false;
-            } else {
-                throw e;
-            }
-        }
-        if (z2 && ey7Var.C() == 1332176723) {
-            if (ey7Var.A() != 0) {
-                if (!z) {
-                    throw hy7.d("unsupported bit stream revision");
-                }
-            } else {
-                this.a = ey7Var.A();
-                this.b = ey7Var.p();
-                ey7Var.r();
-                ey7Var.r();
-                ey7Var.r();
-                ?? A = ey7Var.A();
-                this.c = A;
-                this.d = A + 27;
-                ey7Var.K(A);
-                try {
-                    z3 = cb3Var.d(ey7Var.a, 0, this.c, z);
-                } catch (EOFException e2) {
-                    if (z) {
-                        z3 = false;
-                    } else {
-                        throw e2;
-                    }
-                }
-                if (z3) {
-                    for (int i = 0; i < this.c; i++) {
-                        int A2 = ey7Var.A();
-                        this.f[i] = A2;
-                        this.e += A2;
-                    }
-                    return true;
-                }
-            }
-        }
-        return false;
+    public kr7(nr7 nr7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, bq7 bq7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = nr7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = bq7Var;
+        this.b = j;
+        this.c = z;
     }
 
-    public final boolean b(defpackage.cb3 r9, long r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr7.b(cb3, long):boolean");
+    public final void a() {
+        bq7 bq7Var = this.g;
+        boolean z = f21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder m = mk9.m(i, "show dialog notification with id ", " ");
+            m.append(this.b);
+            m.append(" user=");
+            m.append(this.e);
+            m.append(" chat=");
+            m.append(this.f);
+            fd4.l(m.toString());
+        }
+        try {
+            nr7.m0.e(null, i, bq7Var.b());
+        } catch (SecurityException e) {
+            fd4.g(e, true);
+            this.r.P(bq7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        }
     }
 }

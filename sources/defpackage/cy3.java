@@ -1,141 +1,105 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
-public final class cy3 extends fr3 {
-    public int N;
-    public ArrayList O;
-    public final ArrayList P = new ArrayList();
-    public final dy3 Q;
+import java.util.Collections;
+import java.util.Timer;
+import org.telegram.tgnet.TLRPC;
+public final class cy3 extends zx3 {
+    public f69 i;
+    public f69 j;
+    public int k;
+    public final mn l;
+    public Timer m;
+    public final zcb n;
+    public final ArrayList o;
+    public final dy3 p;
 
     public cy3(dy3 dy3Var) {
-        this.Q = dy3Var;
+        super(dy3Var);
+        ArrayList arrayList;
+        this.p = dy3Var;
+        this.i = new f69(dy3Var);
+        this.j = new f69(dy3Var);
+        this.l = new mn(dy3Var);
+        this.n = new zcb(dy3Var);
+        this.o = new ArrayList();
+        this.a = (byte) 3;
+        this.b = hm.L(44.0f);
+        this.c = hm.L(36.0f);
+        fy3 fy3Var = dy3Var.f;
+        int i = fy3.C1;
+        ArrayList arrayList2 = iu6.d0(fy3Var.a).h;
+        int i2 = 0;
+        while (true) {
+            int min = Math.min(arrayList2.size(), 8);
+            arrayList = this.o;
+            if (i2 >= min) {
+                break;
+            }
+            arrayList.add(l79.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
+            i2++;
+        }
+        Collections.sort(arrayList, new k13((byte) 15));
+        if (!this.o.isEmpty()) {
+            this.i.e((l79) this.o.get(this.k));
+        }
+        this.l.e(true, 1.0f);
     }
 
     @Override
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        boolean z;
-        ArrayList arrayList = this.O;
-        if (arrayList == null) {
-            return;
-        }
-        boolean z2 = true;
-        if (arrayList.size() > 3 && xea.o() != 0) {
-            z = false;
+    public final void a(Canvas canvas, float f, float f2) {
+        float L = f2 - hm.L(4.0f);
+        float f3 = this.b;
+        RectF rectF = this.f;
+        rectF.set((int) f, (int) L, (int) (f + f3), (int) (L + f3));
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        zcb zcbVar = this.n;
+        zcbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        zcbVar.draw(canvas);
+        Rect rect = hm.Q;
+        float L2 = hm.L(30.0f) / 2.0f;
+        rect.set((int) (rectF.centerX() - L2), (int) (rectF.centerY() - L2), (int) (rectF.centerX() + L2), (int) (rectF.centerY() + L2));
+        float e = this.l.e(false, 1.0f);
+        this.j.c(rect);
+        this.i.c(rect);
+        if (e == 1.0f) {
+            this.i.a(canvas);
         } else {
-            z = true;
+            canvas.save();
+            float f4 = 1.0f - e;
+            canvas.scale(f4, f4, rectF.centerX(), rectF.top);
+            f69 f69Var = this.j;
+            f69Var.h = f4;
+            f69Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
+            f69 f69Var2 = this.i;
+            f69Var2.h = e;
+            f69Var2.a(canvas);
+            canvas.restore();
         }
-        if (!z) {
-            for (int i3 = 0; i3 < this.O.size(); i3++) {
-                ey3 ey3Var = (ey3) this.O.get(i3);
-                if (ey3Var.e != 0.0f || ey3Var.d != null || ey3Var.getTranslationX() != 0.0f || ey3Var.getTranslationY() != 0.0f || ey3Var.getAlpha() != 1.0f) {
-                    break;
-                }
-            }
-        }
-        z2 = z;
-        if (z2) {
-            i(System.currentTimeMillis());
-            d(canvas, 1.0f);
-            k();
-            return;
-        }
-        super.a(canvas, j, i, i2, 1.0f);
+        canvas.restore();
     }
 
     @Override
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                ey3 ey3Var = (ey3) arrayList.get(i);
-                ey3Var.b.h(canvas, ey3Var.a[this.L]);
-                i++;
-            } else {
-                return;
-            }
+    public final void b(boolean z) {
+        this.i.b(z);
+        this.j.b(z);
+        Timer timer = this.m;
+        if (timer != null) {
+            timer.cancel();
+            this.m = null;
         }
-    }
-
-    @Override
-    public final void d(Canvas canvas, float f) {
-        wl wlVar;
-        if (this.O != null) {
-            for (int i = 0; i < this.O.size(); i++) {
-                ey3 ey3Var = (ey3) this.O.get(i);
-                hm hmVar = ey3Var.c;
-                if (hmVar != null && (wlVar = (wl) this.Q.E.l1.get(hmVar.getDocumentId())) != null && wlVar.k != null && ey3Var.b != null) {
-                    wlVar.setAlpha((int) (ey3Var.getAlpha() * 255.0f * f));
-                    float width = ((ey3Var.getWidth() - ey3Var.getPaddingLeft()) - ey3Var.getPaddingRight()) / 2.0f;
-                    float height = ((ey3Var.getHeight() - ey3Var.getPaddingTop()) - ey3Var.getPaddingBottom()) / 2.0f;
-                    float right = (ey3Var.getRight() + ey3Var.getLeft()) / 2.0f;
-                    float paddingTop = ey3Var.getPaddingTop() + height;
-                    float f2 = ey3Var.e;
-                    float f3 = 1.0f;
-                    if (f2 != 0.0f) {
-                        f3 = 1.0f * (((1.0f - f2) * 0.2f) + 0.8f);
-                    }
-                    wlVar.setBounds((int) (right - ((ey3Var.getScaleX() * width) * f3)), (int) (paddingTop - ((ey3Var.getScaleY() * height) * f3)), (int) ((ey3Var.getScaleX() * width * f3) + right), (int) ((ey3Var.getScaleY() * height * f3) + paddingTop));
-                    wlVar.draw(canvas);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void g() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                ((ey3) arrayList.get(i)).a[this.L].a();
-                i++;
-            } else {
-                ly3 ly3Var = this.Q.E;
-                Pattern pattern = ly3.P1;
-                ly3Var.b.invalidate();
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void i(long j) {
-        wl wlVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        ly3 ly3Var = this.Q.E;
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        for (int i = 0; i < this.O.size(); i++) {
-            ey3 ey3Var = (ey3) this.O.get(i);
-            hm hmVar = ey3Var.c;
-            ln5[] ln5VarArr = ey3Var.a;
-            if (hmVar != null && (wlVar = (wl) ly3Var.l1.get(hmVar.getDocumentId())) != null && wlVar.k != null) {
-                wlVar.s(j);
-                nl nlVar = wlVar.k;
-                int i2 = this.L;
-                ln5 Q = nlVar.Q(ln5VarArr[i2], i2);
-                ln5VarArr[i2] = Q;
-                Q.c = j;
-                wlVar.setAlpha(255);
-                Rect rect = hl.Q;
-                rect.set(ey3Var.getPaddingLeft() + ey3Var.getLeft(), ey3Var.getPaddingTop(), ey3Var.getRight() - ey3Var.getPaddingRight(), ey3Var.getMeasuredHeight() - ey3Var.getPaddingBottom());
-                ln5VarArr[i2].b(rect);
-                int v0 = aob.v0(aob.G6, ly3Var.J0);
-                if (v0 != ly3Var.O1 || (porterDuffColorFilter = ly3Var.N1) == null) {
-                    ly3Var.O1 = v0;
-                    porterDuffColorFilter = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);
-                    ly3Var.N1 = porterDuffColorFilter;
-                }
-                wlVar.setColorFilter(porterDuffColorFilter);
-                ey3Var.b = wlVar.k;
-                arrayList.add(ey3Var);
-            }
+        if (z) {
+            Timer timer2 = new Timer();
+            this.m = timer2;
+            timer2.schedule(new by3(this, (byte) 0), 2000L, 2000L);
         }
     }
 }

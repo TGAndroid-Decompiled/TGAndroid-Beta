@@ -1,65 +1,172 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ip0 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    public final Path d;
-    public boolean e;
-    public int f;
-    public final mm g;
-    public final mm h;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class ip0 extends FrameLayout {
+    public final lp0 a;
 
-    public ip0(int i) {
-        Path path = new Path();
-        this.d = path;
-        pz pzVar = new pz(this, (byte) 18);
-        k43 k43Var = k43.h;
-        this.g = new mm(pzVar, 320L, k43Var, 0);
-        this.h = new mm(new pz(this, (byte) 18), 320L, k43Var, 0);
-        this.c = i;
-        path.moveTo(-hl.L(6.5f), 0.0f);
-        path.lineTo(hl.L(6.5f), 0.0f);
-        path.lineTo(0.0f, -hl.L(6.16f));
-        path.close();
-    }
+    public ip0(lp0 lp0Var, Activity activity) {
+        super(activity);
+        this.a = lp0Var;
+        setWillNotDraw(false);
+        jp0 jp0Var = new jp0(lp0Var, getContext());
+        jp0 jp0Var2 = new jp0(lp0Var, getContext());
+        jp0 jp0Var3 = new jp0(lp0Var, getContext());
+        jp0Var.b(2131231086, nd6.M0(2131753625, null));
+        jp0Var2.b(2131231119, nd6.M0(2131749292, null));
+        jp0Var3.b(2131231129, nd6.M0(2131750763, null));
+        jp0Var.setOnClickListener(new View.OnClickListener(this) {
+            public final ip0 b;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        rectF.inset(hl.L(8.0f), hl.L(8.0f));
-        float f = this.c;
-        Paint paint = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        float d = this.g.d(this.e);
-        float L = (rectF.right + hl.L(8.0f)) - this.h.e(false, this.f);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(L, qd4.A(1.0f, d, hl.L(6.16f), hl.L(8.0f)));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                wqb wqbVar;
+                byte b = r2;
+                ip0 ip0Var = this.b;
+                switch (b) {
+                    case 0:
+                        lp0 lp0Var2 = ip0Var.a;
+                        long j = lp0Var2.S;
+                        wh1 wh1Var = lp0Var2.V;
+                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lp0Var2.U;
+                        int i = j66.R2;
+                        if (wh1Var != null && tL_premium_boostsStatus != null && lp0Var2.getParentActivity() != null) {
+                            j66 j66Var = new j66(19, lp0Var2.getCurrentAccount(), lp0Var2.getResourceProvider(), lp0Var2.getParentActivity(), lp0Var2);
+                            j66Var.s1(wh1Var);
+                            j66Var.r1(tL_premium_boostsStatus, true);
+                            j66Var.t1(j);
+                            j66Var.b2 = null;
+                            lp0Var2.showDialog(j66Var);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        lp0 lp0Var3 = ip0Var.a;
+                        lp0Var3.y0(true);
+                        long j2 = lp0Var3.S;
+                        wqbVar = ((e) lp0Var3).resourceProvider;
+                        do0.E0(lp0Var3, wqbVar, j2, null);
+                        do0.o1.I0 = new o1(ip0Var, (byte) 5);
+                        return;
+                    default:
+                        lp0 lp0Var4 = ip0Var.a;
+                        j66 j66Var2 = new j66(31, lp0Var4.T, lp0Var4.getResourceProvider(), ip0Var.getContext(), lp0Var4);
+                        j66Var2.r1(lp0Var4.U, true);
+                        j66Var2.t1(lp0Var4.S);
+                        lp0Var4.showDialog(j66Var2);
+                        return;
+                }
+            }
+        });
+        jp0Var2.setOnClickListener(new View.OnClickListener(this) {
+            public final ip0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                wqb wqbVar;
+                byte b = r2;
+                ip0 ip0Var = this.b;
+                switch (b) {
+                    case 0:
+                        lp0 lp0Var2 = ip0Var.a;
+                        long j = lp0Var2.S;
+                        wh1 wh1Var = lp0Var2.V;
+                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lp0Var2.U;
+                        int i = j66.R2;
+                        if (wh1Var != null && tL_premium_boostsStatus != null && lp0Var2.getParentActivity() != null) {
+                            j66 j66Var = new j66(19, lp0Var2.getCurrentAccount(), lp0Var2.getResourceProvider(), lp0Var2.getParentActivity(), lp0Var2);
+                            j66Var.s1(wh1Var);
+                            j66Var.r1(tL_premium_boostsStatus, true);
+                            j66Var.t1(j);
+                            j66Var.b2 = null;
+                            lp0Var2.showDialog(j66Var);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        lp0 lp0Var3 = ip0Var.a;
+                        lp0Var3.y0(true);
+                        long j2 = lp0Var3.S;
+                        wqbVar = ((e) lp0Var3).resourceProvider;
+                        do0.E0(lp0Var3, wqbVar, j2, null);
+                        do0.o1.I0 = new o1(ip0Var, (byte) 5);
+                        return;
+                    default:
+                        lp0 lp0Var4 = ip0Var.a;
+                        j66 j66Var2 = new j66(31, lp0Var4.T, lp0Var4.getResourceProvider(), ip0Var.getContext(), lp0Var4);
+                        j66Var2.r1(lp0Var4.U, true);
+                        j66Var2.t1(lp0Var4.S);
+                        lp0Var4.showDialog(j66Var2);
+                        return;
+                }
+            }
+        });
+        jp0Var3.setOnClickListener(new View.OnClickListener(this) {
+            public final ip0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                wqb wqbVar;
+                byte b = r2;
+                ip0 ip0Var = this.b;
+                switch (b) {
+                    case 0:
+                        lp0 lp0Var2 = ip0Var.a;
+                        long j = lp0Var2.S;
+                        wh1 wh1Var = lp0Var2.V;
+                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = lp0Var2.U;
+                        int i = j66.R2;
+                        if (wh1Var != null && tL_premium_boostsStatus != null && lp0Var2.getParentActivity() != null) {
+                            j66 j66Var = new j66(19, lp0Var2.getCurrentAccount(), lp0Var2.getResourceProvider(), lp0Var2.getParentActivity(), lp0Var2);
+                            j66Var.s1(wh1Var);
+                            j66Var.r1(tL_premium_boostsStatus, true);
+                            j66Var.t1(j);
+                            j66Var.b2 = null;
+                            lp0Var2.showDialog(j66Var);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        lp0 lp0Var3 = ip0Var.a;
+                        lp0Var3.y0(true);
+                        long j2 = lp0Var3.S;
+                        wqbVar = ((e) lp0Var3).resourceProvider;
+                        do0.E0(lp0Var3, wqbVar, j2, null);
+                        do0.o1.I0 = new o1(ip0Var, (byte) 5);
+                        return;
+                    default:
+                        lp0 lp0Var4 = ip0Var.a;
+                        j66 j66Var2 = new j66(31, lp0Var4.T, lp0Var4.getResourceProvider(), ip0Var.getContext(), lp0Var4);
+                        j66Var2.r1(lp0Var4.U, true);
+                        j66Var2.t1(lp0Var4.S);
+                        lp0Var4.showDialog(j66Var2);
+                        return;
+                }
+            }
+        });
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        linearLayout.addView(jp0Var, dve.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        if (ye7.t1(lp0Var.T).m4.W1.f && de2.N(lp0Var.j0)) {
+            linearLayout.addView(jp0Var2, dve.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        linearLayout.addView(jp0Var3, dve.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+        addView(linearLayout, dve.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
     }
 }

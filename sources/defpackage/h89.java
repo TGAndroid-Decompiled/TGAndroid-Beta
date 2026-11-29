@@ -1,67 +1,73 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public final class h89 extends r4 {
-    public final RecyclerView d;
-    public final g89 e = new g89(this);
+import android.os.SystemClock;
+public final class h89 implements Runnable {
+    public final byte a;
+    public final k89 b;
 
-    public h89(RecyclerView recyclerView) {
-        this.d = recyclerView;
+    public h89(k89 k89Var, byte b) {
+        this.a = b;
+        this.b = k89Var;
     }
 
     @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        if ((view instanceof RecyclerView) && !e()) {
-            RecyclerView recyclerView = (RecyclerView) view;
-            if (recyclerView.getLayoutManager() != null) {
-                x46 x46Var = (x46) recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = x46Var.b;
-                oh2 oh2Var = recyclerView2.b;
-                if (accessibilityEvent != null) {
-                    boolean z = true;
-                    if (!recyclerView2.canScrollVertically(1) && !x46Var.b.canScrollVertically(-1) && !x46Var.b.canScrollHorizontally(-1) && !x46Var.b.canScrollHorizontally(1)) {
-                        z = false;
+    public final void run() {
+        byte b = this.a;
+        k89 k89Var = this.b;
+        switch (b) {
+            case 0:
+                k89Var.s0 = false;
+                k89Var.A0 = false;
+                k89Var.w0 = SystemClock.elapsedRealtime();
+                k89Var.v0 = true;
+                k89Var.x0 = false;
+                k89Var.K.c(false);
+                k89Var.L.c(false);
+                k89Var.M.c(false);
+                ((sdb) k89Var.a).e(true);
+                return;
+            case 1:
+                k89Var.R = System.currentTimeMillis();
+                k89Var.S = 0L;
+                k89Var.s0 = true;
+                ((sdb) k89Var.a).a.K0.a(0L, true);
+                return;
+            case 2:
+                if (!k89Var.s0 && !k89Var.b()) {
+                    if (!((sdb) k89Var.a).a.Z()) {
+                        k89Var.x0 = false;
+                        k89Var.K.c(false);
+                        k89Var.L.c(false);
+                        k89Var.M.c(false);
+                        return;
                     }
-                    accessibilityEvent.setScrollable(z);
-                    j79 j79Var = x46Var.b.x;
-                    if (j79Var != null) {
-                        accessibilityEvent.setItemCount(j79Var.b());
+                    k89Var.A0 = true;
+                    k89Var.B0 = true;
+                    ((sdb) k89Var.a).f(new h89(k89Var, (byte) 4), true);
+                    return;
+                }
+                return;
+            case 3:
+                if (!k89Var.s0 && !k89Var.b()) {
+                    xdb xdbVar = ((sdb) k89Var.a).a.C0;
+                    if (xdbVar != null) {
+                        xdbVar.toggleDual();
                     }
+                    k89Var.d(360.0f);
+                    k89Var.x0 = false;
+                    k89Var.K.c(false);
+                    k89Var.L.c(false);
+                    k89Var.M.c(false);
+                    return;
                 }
-                if (x46Var.r() > 0) {
-                    accessibilityEvent.setFromIndex(x46Var.K0());
-                    accessibilityEvent.setToIndex(x46Var.M0());
-                }
-            }
+                return;
+            default:
+                k89Var.R = System.currentTimeMillis();
+                k89Var.s0 = true;
+                i89 i89Var = k89Var.a;
+                k89Var.S = 0L;
+                ((sdb) i89Var).a.K0.a(0L, true);
+                return;
         }
-    }
-
-    @Override
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-        if (!e()) {
-            RecyclerView recyclerView = this.d;
-            if (recyclerView.getLayoutManager() != null) {
-                q79 layoutManager = recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = layoutManager.b;
-                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
-            }
-        }
-    }
-
-    @Override
-    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h89.d(android.view.View, int, android.os.Bundle):boolean");
-    }
-
-    public final boolean e() {
-        RecyclerView recyclerView = this.d;
-        if (!recyclerView.b0() && !recyclerView.v0.g) {
-            return false;
-        }
-        return true;
     }
 }

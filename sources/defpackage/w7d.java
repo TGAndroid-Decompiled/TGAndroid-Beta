@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public abstract class w7d extends c36 implements DialogInterface.OnCancelListener {
-    public abstract void a(ws2 ws2Var, int i);
-
-    public abstract void b();
+public abstract class w7d {
+    public static final ap a = new ap("Fpnv.API", new mt5((byte) 1), new Object());
 }

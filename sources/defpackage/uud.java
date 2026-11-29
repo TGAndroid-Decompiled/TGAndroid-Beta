@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class uud {
-    public static final oud a;
-    public static final oud b;
+public final class uud implements et7 {
+    public static final uud a = new Object();
 
     static {
-        oud oudVar = null;
-        try {
-            oudVar = (oud) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        a = oudVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

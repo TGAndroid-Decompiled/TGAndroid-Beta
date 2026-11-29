@@ -1,17 +1,21 @@
 package defpackage;
 
-import android.app.Activity;
-public final class tf2 extends by4 {
-    public final bg2 m1;
+import android.graphics.drawable.Drawable;
+public final class tf2 {
+    public final j04 a;
+    public Drawable b;
+    public int c;
+    public boolean d;
 
-    public tf2(bg2 bg2Var, Activity activity, bg2 bg2Var2) {
-        super(activity, bg2Var2);
-        this.m1 = bg2Var;
+    public tf2(j04 j04Var) {
+        this.a = j04Var;
     }
 
-    @Override
-    public final void F0() {
-        bg2 bg2Var = this.m1;
-        bg2Var.getMessagesController().Q(bg2Var.getParentActivity(), bg2Var.n, bg2Var, new rd1(this, (byte) 27));
+    public final String a() {
+        j04 j04Var = this.a;
+        if (j04Var != null && !j04Var.a) {
+            return j04Var.e;
+        }
+        return null;
     }
 }

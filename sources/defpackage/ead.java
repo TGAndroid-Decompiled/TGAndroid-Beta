@@ -1,55 +1,46 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ead extends u3d {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public ead(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 14);
-        this.b = b;
-        this.c = taskCompletionSource;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ead {
+    static {
+        ead.class.getClassLoader();
     }
 
-    @Override
-    public final void Q(Status status, boolean z) {
-        switch (this.b) {
-            case 1:
-                vze.a(status, Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
+    }
+
+    public static void c(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
     }
 
-    @Override
-    public final void R(Status status, u18 u18Var) {
-        switch (this.b) {
-            case 0:
-                int i = n70.b;
-                boolean b = status.b();
-                TaskCompletionSource taskCompletionSource = this.c;
-                if (b) {
-                    taskCompletionSource.setResult(u18Var);
-                    return;
-                } else {
-                    taskCompletionSource.setException(sqd.a(status));
-                    return;
-                }
-            default:
-                return;
+    public static void d(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-    }
-
-    @Override
-    public final void S(int i, boolean z) {
-        switch (this.b) {
-            case 1:
-                vze.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
-                return;
-            default:
-                return;
-        }
+        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
+        sb.append("Parcel data not fully consumed, unread size: ");
+        sb.append(dataAvail);
+        throw new BadParcelableException(sb.toString());
     }
 }

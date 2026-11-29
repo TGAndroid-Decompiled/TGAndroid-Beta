@@ -1,27 +1,46 @@
 package defpackage;
 
-import android.view.View;
-public final class zv9 implements View.OnClickListener {
-    public final ox0 a;
+import j$.util.Objects;
+public final class zv9 extends ka {
+    public final bw9 c;
+    public final String d;
 
-    public zv9(ox0 ox0Var) {
-        this.a = ox0Var;
+    public zv9(int i, String str) {
+        super(i, false);
+        this.d = str;
+        this.c = null;
     }
 
-    @Override
-    public final void onClick(View view) {
-        aw9 aw9Var = (aw9) this.a.d;
-        for (int i = 0; i < aw9Var.e.size(); i++) {
-            r47 r47Var = (r47) aw9Var.e.get(i);
-            boolean z = aw9Var.I;
-            int i2 = yac.t0;
-            if (z) {
-                xb4.G(k5.a(i2).a).f(r47Var.F0());
-            } else {
-                xb4.G(k5.a(i2).a).X(r47Var.F0(), r47Var, 0, 0);
-                lq3.q(aw9Var.d).y();
-            }
+    public final boolean equals(Object obj) {
+        bw9 bw9Var;
+        if (this == obj) {
+            return true;
         }
-        aw9Var.d(true);
+        if (obj == null || zv9.class != obj.getClass()) {
+            return false;
+        }
+        zv9 zv9Var = (zv9) obj;
+        if (this.a != zv9Var.a) {
+            return false;
+        }
+        String str = this.d;
+        if (str != null) {
+            return Objects.equals(str, zv9Var.d);
+        }
+        bw9 bw9Var2 = this.c;
+        if (bw9Var2 == null || (bw9Var = zv9Var.c) == null || bw9Var2.d == bw9Var.d) {
+            return true;
+        }
+        return false;
+    }
+
+    public zv9(bw9 bw9Var) {
+        super(2, false);
+        this.c = bw9Var;
+    }
+
+    public zv9(int i) {
+        super(i, false);
+        this.c = null;
     }
 }

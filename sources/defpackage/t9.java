@@ -31,20 +31,20 @@ public final class t9 {
                         }
                         Iterator it = arrayList2.iterator();
                         Iterator it2 = arrayList.iterator();
-                        ArrayList arrayList3 = new ArrayList(Math.min(ul2.c(arrayList2, 10), ul2.c(arrayList, 10)));
+                        ArrayList arrayList3 = new ArrayList(Math.min(bn2.c(arrayList2, 10), bn2.c(arrayList, 10)));
                         while (it.hasNext() && it2.hasNext()) {
-                            arrayList3.add(new rx7(it.next(), it2.next()));
+                            arrayList3.add(new a08(it.next(), it2.next()));
                         }
-                        return uk6.e(arrayList3);
+                        return um6.e(arrayList3);
                     }
                 }
-                return y24.a;
+                return d44.a;
             case 1:
-                return new r9(intent, i);
+                return new q9(intent, i);
             case 2:
-                return new r9(intent, i);
+                return new q9(intent, i);
             default:
-                return new r9(intent, i);
+                return new q9(intent, i);
         }
     }
 }

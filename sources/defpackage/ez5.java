@@ -1,4 +1,3 @@
 package defpackage;
-public interface ez5 {
-    void a(String str);
+public interface ez5 extends yy5 {
 }

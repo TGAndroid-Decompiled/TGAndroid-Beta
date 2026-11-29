@@ -1,22 +1,69 @@
 package defpackage;
-public final class rv5 extends us4 implements ks4 {
-    public static final rv5 a = new us4(3, sv5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+
+import android.view.View;
+public final class rv5 implements View.OnClickListener {
+    public final byte a;
+    public final bw5 b;
+    public final Runnable c;
+
+    public rv5(bw5 bw5Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = bw5Var;
+        this.c = runnable;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        sv5 sv5Var = (sv5) obj;
-        if (obj2 == null) {
-            int i = sv5.c;
-            do {
-                v = sv5Var.v();
-                if (!(v instanceof hp5)) {
-                    throw null;
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        bw5 bw5Var = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    return;
                 }
-            } while (sv5Var.K(v) < 0);
-            gqe.c(sv5Var, true, new ud6());
-            throw null;
+                return;
+            case 1:
+                bw5Var.u();
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    int i = -bw5Var.K;
+                    bw5Var.K = i;
+                    hm.A3(i, view, null);
+                    xx0.APP_ERROR.a();
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 3:
+                runnable.run();
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    return;
+                }
+                return;
+            case 4:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    return;
+                }
+                return;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (bw5Var.J) {
+                    bw5Var.u();
+                    return;
+                }
+                return;
         }
-        throw new ClassCastException();
     }
 }

@@ -1,48 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
-public final class nk4 extends View {
-    public final byte a;
-    public final rk4 b;
-
-    public nk4(rk4 rk4Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = rk4Var;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        rk4 rk4Var = this.b;
-        switch (b) {
-            case 0:
-                rk4Var.q.reset();
-                rk4Var.b(canvas, true);
-                return;
-            default:
-                Matrix matrix = rk4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + hl.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                rk4Var.b(canvas, false);
-                return;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
+public final class nk4 {
+    public static w93 a(lba lbaVar, ha9 ha9Var, dy2 dy2Var, us4 us4Var) {
+        c44 c44Var = c44.a;
+        try {
+            System.loadLibrary("datastore_shared_counter");
+            return new w93(new ee4(lbaVar, new t93(dy2Var, (byte) 1), us4Var), an2.a(new ij1(c44Var, null, (byte) 3)), ha9Var, dy2Var);
+        } catch (SecurityException | UnsatisfiedLinkError unused) {
+            return new w93(new ee4(lbaVar, ce4.c, us4Var), an2.a(new ij1(c44Var, null, (byte) 3)), ha9Var, dy2Var);
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public static void b(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile != null) {
+            if (parentFile.exists() && !parentFile.isDirectory() && pt5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                bh.f(parentFile, "Failed to delete conflicting file: ");
+            } else if (!parentFile.isDirectory()) {
+                if (Build.VERSION.SDK_INT >= 26) {
+                    try {
+                        Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
+                    } catch (Exception e) {
+                        throw new IOException("Failed to create directory: " + parentFile, e);
+                    }
+                } else if (!parentFile.mkdirs() && !parentFile.isDirectory()) {
+                    bh.f(parentFile, "Failed to create directory: ");
+                }
+            }
         }
     }
 }

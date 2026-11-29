@@ -1,20 +1,18 @@
 package defpackage;
-public abstract class sde {
-    public static final void a(mx2 mx2Var, Throwable th) {
-        try {
-            ek ekVar = (ek) mx2Var.get(qf5.b);
-            if (ekVar != null) {
-                ekVar.c(th);
-            } else {
-                mde.a(mx2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                kke.a(runtimeException, th);
-                th = runtimeException;
-            }
-            mde.a(mx2Var, th);
-        }
+public final class sde implements et7 {
+    public static final sde a = new Object();
+    public static final vb4 b = new vb4("imageFormat", b10.n(yqb.q(ksd.class, new crd(1))));
+    public static final vb4 c = new vb4("originalImageSize", b10.n(yqb.q(ksd.class, new crd(2))));
+    public static final vb4 d = new vb4("compressedImageSize", b10.n(yqb.q(ksd.class, new crd(3))));
+    public static final vb4 e = new vb4("isOdmlImage", b10.n(yqb.q(ksd.class, new crd(4))));
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        tye tyeVar = (tye) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, tyeVar.a);
+        ft7Var.a(c, tyeVar.b);
+        ft7Var.a(d, null);
+        ft7Var.a(e, null);
     }
 }

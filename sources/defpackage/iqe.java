@@ -1,57 +1,156 @@
 package defpackage;
+
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.Base64;
+import android.util.Xml;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.xmlpull.v1.XmlPullParserException;
 public abstract class iqe {
-    public static final Class a(ki2 ki2Var) {
-        Class a = ki2Var.a();
-        if (a.isPrimitive()) {
-            String name = a.getName();
-            switch (name.hashCode()) {
-                case -1325958191:
-                    if (name.equals("double")) {
-                        return Double.class;
+    public static ep4 a(XmlResourceParser xmlResourceParser, Resources resources) {
+        int next;
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        xo4 xo4Var;
+        do {
+            next = xmlResourceParser.next();
+            if (next == 2) {
+                xmlResourceParser.require(2, null, "font-family");
+                if (xmlResourceParser.getName().equals("font-family")) {
+                    TypedArray obtainAttributes = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), i49.b);
+                    String string = obtainAttributes.getString(0);
+                    String string2 = obtainAttributes.getString(5);
+                    String string3 = obtainAttributes.getString(6);
+                    String string4 = obtainAttributes.getString(2);
+                    int resourceId = obtainAttributes.getResourceId(1, 0);
+                    int integer = obtainAttributes.getInteger(3, 1);
+                    int integer2 = obtainAttributes.getInteger(4, 500);
+                    String string5 = obtainAttributes.getString(7);
+                    obtainAttributes.recycle();
+                    if (string != null && string2 != null && string3 != null) {
+                        while (xmlResourceParser.next() != 3) {
+                            c(xmlResourceParser);
+                        }
+                        List b = b(resources, resourceId);
+                        if (string4 != null) {
+                            xo4Var = new xo4(string, string2, string4, b);
+                        } else {
+                            xo4Var = null;
+                        }
+                        return new hp4(new xo4(string, string2, string3, b), xo4Var, integer, integer2, string5);
                     }
-                    break;
-                case 104431:
-                    if (name.equals("int")) {
-                        return Integer.class;
+                    ArrayList arrayList = new ArrayList();
+                    while (xmlResourceParser.next() != 3) {
+                        if (xmlResourceParser.getEventType() == 2) {
+                            if (xmlResourceParser.getName().equals("font")) {
+                                TypedArray obtainAttributes2 = resources.obtainAttributes(Xml.asAttributeSet(xmlResourceParser), i49.c);
+                                int i4 = 8;
+                                if (!obtainAttributes2.hasValue(8)) {
+                                    i4 = 1;
+                                }
+                                int i5 = obtainAttributes2.getInt(i4, 400);
+                                if (obtainAttributes2.hasValue(6)) {
+                                    i = 6;
+                                } else {
+                                    i = 2;
+                                }
+                                if (1 == obtainAttributes2.getInt(i, 0)) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                int i6 = 9;
+                                if (!obtainAttributes2.hasValue(9)) {
+                                    i6 = 3;
+                                }
+                                if (obtainAttributes2.hasValue(7)) {
+                                    i2 = 7;
+                                } else {
+                                    i2 = 4;
+                                }
+                                String string6 = obtainAttributes2.getString(i2);
+                                int i7 = obtainAttributes2.getInt(i6, 0);
+                                if (obtainAttributes2.hasValue(5)) {
+                                    i3 = 5;
+                                } else {
+                                    i3 = 0;
+                                }
+                                int resourceId2 = obtainAttributes2.getResourceId(i3, 0);
+                                String string7 = obtainAttributes2.getString(i3);
+                                obtainAttributes2.recycle();
+                                while (xmlResourceParser.next() != 3) {
+                                    c(xmlResourceParser);
+                                }
+                                arrayList.add(new gp4(string7, i5, z, string6, i7, resourceId2));
+                            } else {
+                                c(xmlResourceParser);
+                            }
+                        }
                     }
-                    break;
-                case 3039496:
-                    if (name.equals("byte")) {
-                        return Byte.class;
+                    if (arrayList.isEmpty()) {
+                        return null;
                     }
-                    break;
-                case 3052374:
-                    if (name.equals("char")) {
-                        return Character.class;
+                    return new fp4((gp4[]) arrayList.toArray(new gp4[0]));
+                }
+                c(xmlResourceParser);
+                return null;
+            }
+        } while (next != 1);
+        throw new XmlPullParserException("No start tag found");
+    }
+
+    public static List b(Resources resources, int i) {
+        if (i == 0) {
+            return Collections.EMPTY_LIST;
+        }
+        TypedArray obtainTypedArray = resources.obtainTypedArray(i);
+        try {
+            if (obtainTypedArray.length() == 0) {
+                return Collections.EMPTY_LIST;
+            }
+            ArrayList arrayList = new ArrayList();
+            if (obtainTypedArray.getType(0) == 1) {
+                for (int i2 = 0; i2 < obtainTypedArray.length(); i2++) {
+                    int resourceId = obtainTypedArray.getResourceId(i2, 0);
+                    if (resourceId != 0) {
+                        String[] stringArray = resources.getStringArray(resourceId);
+                        ArrayList arrayList2 = new ArrayList();
+                        for (String str : stringArray) {
+                            arrayList2.add(Base64.decode(str, 0));
+                        }
+                        arrayList.add(arrayList2);
                     }
-                    break;
-                case 3327612:
-                    if (name.equals("long")) {
-                        return Long.class;
-                    }
-                    break;
-                case 3625364:
-                    if (name.equals("void")) {
-                        return Void.class;
-                    }
-                    break;
-                case 64711720:
-                    if (name.equals("boolean")) {
-                        return Boolean.class;
-                    }
-                    break;
-                case 97526364:
-                    if (name.equals("float")) {
-                        return Float.class;
-                    }
-                    break;
-                case 109413500:
-                    if (name.equals("short")) {
-                        return Short.class;
-                    }
-                    break;
+                }
+            } else {
+                String[] stringArray2 = resources.getStringArray(i);
+                ArrayList arrayList3 = new ArrayList();
+                for (String str2 : stringArray2) {
+                    arrayList3.add(Base64.decode(str2, 0));
+                }
+                arrayList.add(arrayList3);
+            }
+            return arrayList;
+        } finally {
+            obtainTypedArray.recycle();
+        }
+    }
+
+    public static void c(XmlResourceParser xmlResourceParser) {
+        int i = 1;
+        while (i > 0) {
+            int next = xmlResourceParser.next();
+            if (next != 2) {
+                if (next == 3) {
+                    i--;
+                }
+            } else {
+                i++;
             }
         }
-        return a;
     }
 }

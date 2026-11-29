@@ -1,295 +1,188 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Objects;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-public abstract class c2d extends i2d {
-    public static boolean i = false;
-    public static Method j;
-    public static Class k;
-    public static Field l;
-    public static Field m;
-    public final WindowInsets c;
-    public mq5[] d;
-    public mq5 e;
-    public l2d f;
-    public mq5 g;
-    public int h;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+public final class c2d {
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public boolean f;
+    public byte[] g;
 
-    public c2d(l2d l2dVar, WindowInsets windowInsets) {
-        super(l2dVar);
-        this.e = null;
-        this.c = windowInsets;
-    }
-
-    public static boolean B(int i2, int i3) {
-        if ((i2 & 6) == (i3 & 6)) {
-            return true;
+    public static c2d a(int i, String str) {
+        ?? obj = new Object();
+        obj.a = true;
+        obj.e = 8;
+        byte[] bArr = {3, (byte) (i & 255)};
+        if (str != null && str.length() != 0) {
+            byte[] a = li7.a(str);
+            byte[] bArr2 = new byte[a.length + 2];
+            System.arraycopy(bArr, 0, bArr2, 0, 2);
+            System.arraycopy(a, 0, bArr2, 2, a.length);
+            obj.c(bArr2);
+            return obj;
         }
-        return false;
+        obj.c(bArr);
+        return obj;
     }
 
-    private mq5 u(int i2, boolean z) {
-        mq5 mq5Var = mq5.e;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i2 & i3) != 0) {
-                mq5Var = mq5.a(mq5Var, v(i3, z));
-            }
+    public final int b() {
+        byte[] bArr = this.g;
+        if (bArr != null && bArr.length >= 2) {
+            return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
         }
-        return mq5Var;
+        return 1005;
     }
 
-    private mq5 w() {
-        l2d l2dVar = this.f;
-        if (l2dVar != null) {
-            return l2dVar.a.i();
+    public final void c(byte[] bArr) {
+        if (bArr != null && bArr.length == 0) {
+            bArr = null;
         }
-        return mq5.e;
+        this.g = bArr;
     }
 
-    private mq5 x(View view) {
-        if (Build.VERSION.SDK_INT < 30) {
-            if (!i) {
-                z();
-            }
-            Method method = j;
-            if (method != null && k != null && l != null) {
-                try {
-                    Object invoke = method.invoke(view, null);
-                    if (invoke == null) {
-                        Log.w("WindowInsetsCompat", "Failed to get visible insets. getViewRootImpl() returned null from the provided view. This means that the view is either not attached or the method has been overridden", new NullPointerException());
-                        return null;
-                    }
-                    Rect rect = (Rect) l.get(m.get(invoke));
-                    if (rect != null) {
-                        return mq5.b(rect.left, rect.top, rect.right, rect.bottom);
-                    }
-                } catch (ReflectiveOperationException e) {
-                    Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
-                }
-            }
-            return null;
-        }
-        qyc.c("getVisibleInsets() should not be called on API >= 30. Use WindowInsets.isVisible() instead.");
-        return null;
-    }
-
-    private static void z() {
-        try {
-            j = View.class.getDeclaredMethod("getViewRootImpl", null);
-            Class<?> cls = Class.forName("android.view.View$AttachInfo");
-            k = cls;
-            l = cls.getDeclaredField("mVisibleInsets");
-            m = Class.forName("android.view.ViewRootImpl").getDeclaredField("mAttachInfo");
-            l.setAccessible(true);
-            m.setAccessible(true);
-        } catch (ReflectiveOperationException e) {
-            Log.e("WindowInsetsCompat", "Failed to get visible insets. (Reflection error). " + e.getMessage(), e);
-        }
-        i = true;
-    }
-
-    public void A(mq5 mq5Var) {
-        this.g = mq5Var;
-    }
-
-    @Override
-    public void d(View view) {
-        mq5 x = x(view);
-        if (x == null) {
-            x = mq5.e;
-        }
-        A(x);
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (!super.equals(obj)) {
-            return false;
-        }
-        c2d c2dVar = (c2d) obj;
-        if (!Objects.equals(this.g, c2dVar.g) || !B(this.h, c2dVar.h)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public mq5 f(int i2) {
-        return u(i2, false);
-    }
-
-    @Override
-    public mq5 g(int i2) {
-        return u(i2, true);
-    }
-
-    @Override
-    public final mq5 k() {
-        mq5 mq5Var = this.e;
-        if (mq5Var == null) {
-            WindowInsets windowInsets = this.c;
-            mq5 b = mq5.b(windowInsets.getSystemWindowInsetLeft(), windowInsets.getSystemWindowInsetTop(), windowInsets.getSystemWindowInsetRight(), windowInsets.getSystemWindowInsetBottom());
-            this.e = b;
-            return b;
-        }
-        return mq5Var;
-    }
-
-    @Override
-    public l2d m(int i2, int i3, int i4, int i5) {
-        b2d x1dVar;
-        l2d h = l2d.h(null, this.c);
-        int i6 = Build.VERSION.SDK_INT;
-        if (i6 >= 34) {
-            x1dVar = new a2d(h);
-        } else if (i6 >= 30) {
-            x1dVar = new z1d(h);
-        } else if (i6 >= 29) {
-            x1dVar = new y1d(h);
+    public final String toString() {
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        int length;
+        StringBuilder r = te4.r("WebSocketFrame(FIN=");
+        String str5 = "0";
+        if (!this.a) {
+            str = "0";
         } else {
-            x1dVar = new x1d(h);
+            str = "1";
         }
-        x1dVar.g(l2d.e(k(), i2, i3, i4, i5));
-        x1dVar.e(l2d.e(i(), i2, i3, i4, i5));
-        return x1dVar.b();
-    }
-
-    @Override
-    public boolean o() {
-        return this.c.isRound();
-    }
-
-    @Override
-    public boolean p(int i2) {
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i2 & i3) != 0 && !y(i3)) {
-                return false;
-            }
+        r.append(str);
+        r.append(",RSV1=");
+        if (!this.b) {
+            str2 = "0";
+        } else {
+            str2 = "1";
         }
-        return true;
-    }
-
-    @Override
-    public void q(mq5[] mq5VarArr) {
-        this.d = mq5VarArr;
-    }
-
-    @Override
-    public void r(l2d l2dVar) {
-        this.f = l2dVar;
-    }
-
-    @Override
-    public void t(int i2) {
-        this.h = i2;
-    }
-
-    public mq5 v(int i2, boolean z) {
-        int i3;
-        cp3 e;
-        int i4;
-        int i5;
-        int i6;
-        mq5 mq5Var = mq5.e;
-        int i7 = 0;
-        if (i2 != 1) {
-            mq5 mq5Var2 = null;
-            if (i2 != 2) {
-                if (i2 != 8) {
-                    if (i2 != 16) {
-                        if (i2 != 32) {
-                            if (i2 != 64) {
-                                if (i2 == 128) {
-                                    l2d l2dVar = this.f;
-                                    if (l2dVar != null) {
-                                        e = l2dVar.a.e();
-                                    } else {
-                                        e = e();
-                                    }
-                                    if (e != null) {
-                                        if (Build.VERSION.SDK_INT >= 28) {
-                                            int n = go.n(e.a);
-                                            i5 = go.p(e.a);
-                                            i6 = go.o(e.a);
-                                            i7 = go.m(e.a);
-                                            i4 = n;
-                                        } else {
-                                            i4 = 0;
-                                            i5 = 0;
-                                            i6 = 0;
-                                        }
-                                        return mq5.b(i4, i5, i6, i7);
-                                    }
-                                }
+        r.append(str2);
+        r.append(",RSV2=");
+        if (!this.c) {
+            str3 = "0";
+        } else {
+            str3 = "1";
+        }
+        r.append(str3);
+        r.append(",RSV3=");
+        if (this.d) {
+            str5 = "1";
+        }
+        r.append(str5);
+        r.append(",Opcode=");
+        int i = this.e;
+        SecureRandom secureRandom = li7.a;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    switch (i) {
+                        case 8:
+                            str4 = "CLOSE";
+                            break;
+                        case 9:
+                            str4 = "PING";
+                            break;
+                        case 10:
+                            str4 = "PONG";
+                            break;
+                        default:
+                            if (1 <= i && i <= 7) {
+                                str4 = String.format("DATA(0x%X)", Integer.valueOf(i));
+                                break;
+                            } else if (8 <= i && i <= 15) {
+                                str4 = String.format("CONTROL(0x%X)", Integer.valueOf(i));
+                                break;
                             } else {
-                                return l();
+                                str4 = String.format("0x%X", Integer.valueOf(i));
+                                break;
                             }
-                        } else {
-                            return h();
-                        }
-                    } else {
-                        return j();
+                            break;
                     }
                 } else {
-                    mq5[] mq5VarArr = this.d;
-                    if (mq5VarArr != null) {
-                        mq5Var2 = mq5VarArr[b3f.a(8)];
-                    }
-                    if (mq5Var2 != null) {
-                        return mq5Var2;
-                    }
-                    mq5 k2 = k();
-                    mq5 w = w();
-                    int i8 = k2.d;
-                    if (i8 > w.d) {
-                        return mq5.b(0, 0, 0, i8);
-                    }
-                    mq5 mq5Var3 = this.g;
-                    if (mq5Var3 != null && !mq5Var3.equals(mq5Var) && (i3 = this.g.d) > w.d) {
-                        return mq5.b(0, 0, 0, i3);
-                    }
+                    str4 = "BINARY";
                 }
-            } else if (z) {
-                mq5 w2 = w();
-                mq5 i9 = i();
-                return mq5.b(Math.max(w2.a, i9.a), 0, Math.max(w2.c, i9.c), Math.max(w2.d, i9.d));
-            } else if ((this.h & 2) == 0) {
-                mq5 k3 = k();
-                l2d l2dVar2 = this.f;
-                if (l2dVar2 != null) {
-                    mq5Var2 = l2dVar2.a.i();
-                }
-                int i10 = k3.d;
-                if (mq5Var2 != null) {
-                    i10 = Math.min(i10, mq5Var2.d);
-                }
-                return mq5.b(k3.a, 0, k3.c, i10);
+            } else {
+                str4 = "TEXT";
             }
-        } else if (z) {
-            return mq5.b(0, Math.max(w().b, k().b), 0, 0);
         } else {
-            if ((this.h & 4) == 0) {
-                return mq5.b(0, k().b, 0, 0);
+            str4 = "CONTINUATION";
+        }
+        r.append(str4);
+        r.append(",Length=");
+        byte[] bArr = this.g;
+        if (bArr == null) {
+            length = 0;
+        } else {
+            length = bArr.length;
+        }
+        r.append(length);
+        int i2 = this.e;
+        String str6 = null;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 == 8) {
+                    r.append(",CloseCode=");
+                    r.append(b());
+                    r.append(",Reason=");
+                    byte[] bArr2 = this.g;
+                    if (bArr2 != null && bArr2.length >= 3) {
+                        try {
+                            str6 = new String(bArr2, 2, bArr2.length - 2, "UTF-8");
+                        } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                        }
+                    }
+                    if (str6 == null) {
+                        r.append("null");
+                    } else {
+                        um8.z("\"", str6, "\"", r);
+                    }
+                }
+            } else {
+                r.append(",Payload=");
+                if (this.g == null) {
+                    r.append("null");
+                } else if (this.b) {
+                    r.append("compressed");
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        byte[] bArr3 = this.g;
+                        if (i3 < bArr3.length) {
+                            r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
+                            i3++;
+                        } else if (bArr3.length != 0) {
+                            r.setLength(r.length() - 1);
+                        }
+                    }
+                }
+            }
+        } else {
+            r.append(",Payload=");
+            if (this.g == null) {
+                r.append("null");
+            } else if (this.b) {
+                r.append("compressed");
+            } else {
+                r.append("\"");
+                byte[] bArr4 = this.g;
+                if (bArr4 != null) {
+                    try {
+                        str6 = new String(bArr4, 0, bArr4.length, "UTF-8");
+                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
+                    }
+                }
+                r.append(str6);
+                r.append("\"");
             }
         }
-        return mq5Var;
-    }
-
-    public boolean y(int i2) {
-        if (i2 != 1 && i2 != 2) {
-            if (i2 == 4) {
-                return false;
-            }
-            if (i2 != 8 && i2 != 128) {
-                return true;
-            }
-        }
-        return !v(i2, false).equals(mq5.e);
+        r.append(")");
+        return r.toString();
     }
 }

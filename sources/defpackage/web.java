@@ -1,43 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class web extends d79 {
-    public boolean f3;
-    public boolean g3;
-    public final zeb h3;
+import android.animation.ValueAnimator;
+public final class web implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final zeb b;
 
-    public web(zeb zebVar, Context context) {
-        super(context, null);
-        this.h3 = zebVar;
+    public web(zeb zebVar, byte b) {
+        this.a = b;
+        this.b = zebVar;
     }
 
     @Override
-    public final void n0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
-            return;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zeb zebVar = this.b;
+        switch (b) {
+            case 0:
+                lfb lfbVar = zebVar.y0;
+                lfbVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lfbVar.V();
+                return;
+            default:
+                lfb lfbVar2 = zebVar.y0;
+                lfbVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lfbVar2.V();
+                return;
         }
-        h8b h8bVar = this.h3.d;
-        if (h8bVar != null) {
-            h8bVar.invalidate();
-        }
-        this.f3 = canScrollHorizontally;
-        this.g3 = canScrollHorizontally2;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        pw2 previewDelegate;
-        rw2 e = rw2.e();
-        zeb zebVar = this.h3;
-        web webVar = zebVar.e;
-        previewDelegate = zebVar.getPreviewDelegate();
-        boolean g = e.g(motionEvent, webVar, previewDelegate, this.o2);
-        if (!super.onInterceptTouchEvent(motionEvent) && !g) {
-            return false;
-        }
-        return true;
     }
 }

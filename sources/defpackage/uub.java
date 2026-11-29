@@ -1,11 +1,8 @@
 package defpackage;
-public enum uub extends rwb {
-    public uub() {
-        super("ScriptDataEscapedEndTagName", 26);
-    }
+public final class uub {
+    public static final uub a = new Object();
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        rwb.b(bubVar, ik1Var, rwb.L);
+    public static qub a() {
+        return new qub(System.currentTimeMillis());
     }
 }

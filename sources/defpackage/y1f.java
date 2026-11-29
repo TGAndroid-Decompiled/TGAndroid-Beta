@@ -1,17 +1,24 @@
 package defpackage;
-public final class y1f implements zq7 {
-    public static final y1f a = new Object();
+public abstract class y1f {
+    public final byte a = 1;
 
-    static {
-        xnb.y(xnb.p(xmd.class, new skd(1)));
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = kb9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

@@ -1,18 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public final class tk implements View.OnLayoutChangeListener {
-    public final d79 a;
-    public final Runnable b;
+import android.content.Context;
+import java.util.ArrayList;
+public final class tk {
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public tk(d79 d79Var, Runnable runnable) {
-        this.a = d79Var;
-        this.b = runnable;
+    public tk(fw7 fw7Var) {
+        i7f i7fVar = new i7f((byte) 18);
+        jh5 jh5Var = new jh5((byte) 28);
+        this.c = i7fVar;
+        this.b = new ArrayList();
+        this.a = jh5Var;
+        fw7Var.a(new bh(this));
     }
 
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            xod.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            return false;
+        }
+    }
+
+    public tk(Object obj) {
+        this.b = obj;
     }
 }

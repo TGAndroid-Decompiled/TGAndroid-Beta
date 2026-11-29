@@ -1,83 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.View;
-public final class g95 extends Drawable {
-    public long b;
-    public boolean d;
-    public final View e;
-    public final Paint a = new Paint(1);
-    public float c = 1.0f;
+import android.os.Bundle;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class g95 implements mb5 {
+    public final db5 a;
 
-    public g95(View view) {
-        this.e = view;
+    public g95(db5 db5Var) {
+        this.a = db5Var;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int L;
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        View view = this.e;
-        if (view instanceof ema) {
-            L = hl.L(1.0f) + centerY;
-            centerX -= hl.L(3.0f);
+    public final void a(GroupCallMessage groupCallMessage) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        boolean z = Q instanceof ProfileActivity;
+        db5 db5Var = this.a;
+        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
+            db5Var.dismiss();
+            return;
+        }
+        int G0 = db5Var.G0();
+        Bundle bundle = new Bundle();
+        long j = groupCallMessage.fromId;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
         } else {
-            L = hl.L(2.0f) + centerY;
+            bundle.putLong("chat_id", -j);
         }
-        Paint paint = this.a;
-        paint.setColor(-1147527);
-        paint.setAlpha((int) (this.c * 255.0f));
-        canvas.drawCircle(centerX, L, hl.L(4.0f), paint);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.b;
-        if (j > 17) {
-            j = 17;
+        boolean z2 = true;
+        if (groupCallMessage.fromId == aec.h(db5Var.n1.a).e()) {
+            bundle.putBoolean("my_profile", true);
         }
-        this.b = elapsedRealtime;
-        boolean z = this.d;
-        if (!z) {
-            float f = (((float) j) / 2000.0f) + this.c;
-            this.c = f;
-            if (f >= 1.0f) {
-                this.c = 1.0f;
-                this.d = true;
-            }
-        } else if (z) {
-            float f2 = this.c - (((float) j) / 2000.0f);
-            this.c = f2;
-            if (f2 < 0.5f) {
-                this.c = 0.5f;
-                this.d = false;
-            }
+        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
+        if (G0 > 0 && G0 != Integer.MAX_VALUE) {
+            z2 = false;
         }
-        view.invalidate();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.L(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.L(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        Q.presentFragment(profileActivity, false, z2);
+        db5Var.dismiss();
     }
 }

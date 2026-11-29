@@ -1,109 +1,206 @@
 package defpackage;
 
-import java.util.Collection;
+import android.util.Log;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class be3 implements ScheduledExecutorService, AutoCloseable {
-    public final ExecutorService a;
-    public final ScheduledExecutorService b;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
+public final class be3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public be3(ExecutorService executorService, ScheduledExecutorService scheduledExecutorService) {
-        this.a = executorService;
-        this.b = scheduledExecutorService;
+    public be3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
+    public final void a(ArrayList arrayList, boolean z) {
+        if (mr4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
+        }
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            ListIterator listIterator = arrayList.listIterator(arrayList.size());
+            if (!listIterator.hasPrevious()) {
+                if (mr4.K(2)) {
+                    Log.v("FragmentManager", "Executing operations from null to null");
+                }
+                if (!arrayList.isEmpty()) {
+                    lra lraVar = (lra) b10.g(1, arrayList);
+                    throw null;
+                }
+                throw new NoSuchElementException("List is empty.");
+            }
+            lra lraVar2 = (lra) listIterator.previous();
+            throw null;
+        }
+        lra lraVar3 = (lra) it.next();
+        throw null;
     }
 
-    @Override
-    public final void close() {
-        a3.c(this);
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                lra lraVar = (lra) obj;
+                if (this.b.isEmpty()) {
+                    lraVar.getClass();
+                } else {
+                    throw null;
+                }
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                lra lraVar2 = (lra) obj2;
+                if (this.d) {
+                    if (mr4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + lraVar2);
+                    }
+                    lraVar2.b();
+                    throw null;
+                }
+                if (mr4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + lraVar2);
+                }
+                lraVar2.a(this.a);
+                this.d = false;
+                this.c.add(lraVar2);
+            }
+            if (!this.b.isEmpty()) {
+                e();
+                ArrayList arrayList2 = new ArrayList(this.b);
+                if (arrayList2.isEmpty()) {
+                    return;
+                }
+                this.b.clear();
+                this.c.addAll(arrayList2);
+                if (mr4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+                }
+                a(arrayList2, this.e);
+                throw null;
+            }
+        }
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    public final void c() {
+        String str;
+        String str2;
+        if (mr4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((lra) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                lra lraVar = (lra) obj2;
+                if (mr4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + lraVar);
+                }
+                lraVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((lra) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                lra lraVar2 = (lra) obj4;
+                if (mr4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + lraVar2);
+                }
+                lraVar2.a(this.a);
+            }
+        }
     }
 
-    @Override
-    public final List invokeAll(Collection collection) {
-        return this.a.invokeAll(collection);
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            ArrayList arrayList2 = new ArrayList();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((lra) obj).getClass();
+                fn2.d(null, arrayList2);
+            }
+            List k = zm2.k(zm2.m(arrayList2));
+            int size2 = k.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                kra kraVar = (kra) k.get(i2);
+                kraVar.getClass();
+                ViewGroup viewGroup = this.a;
+                viewGroup.getClass();
+                if (!kraVar.a) {
+                    kraVar.c(viewGroup);
+                }
+                kraVar.a = true;
+            }
+            return;
+        }
+        lra lraVar = (lra) arrayList.get(0);
+        throw null;
     }
 
-    @Override
-    public final Object invokeAny(Collection collection) {
-        return this.a.invokeAny(collection);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        return new de3(new jn1(this, runnable, j, timeUnit, (byte) 1));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        return new de3(new yd3(this, runnable, j, j2, timeUnit, (byte) 0));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        return new de3(new yd3(this, runnable, j, j2, timeUnit, (byte) 1));
-    }
-
-    @Override
-    public final void shutdown() {
-        throw new UnsupportedOperationException("Shutting down is not allowed.");
-    }
-
-    @Override
-    public final List shutdownNow() {
-        throw new UnsupportedOperationException("Shutting down is not allowed.");
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return this.a.submit(callable);
-    }
-
-    @Override
-    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAll(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.a.invokeAny(collection, j, timeUnit);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return this.a.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return this.a.submit(runnable);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        return new de3(new jn1(this, callable, j, timeUnit, (byte) 2));
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((lra) obj).getClass();
+        }
     }
 }

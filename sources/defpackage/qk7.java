@@ -1,51 +1,27 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class qk7 extends eu7 implements Serializable {
-    public static final qk7 b = new qk7((byte) 0);
-    public static final qk7 c = new qk7((byte) 1);
-    public final byte a;
+import android.content.Context;
+public final class qk7 extends o5a {
+    public final byte n;
 
-    public qk7(byte b2) {
-        this.a = b2;
+    public qk7(Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.n = b;
     }
 
     @Override
-    public final eu7 a() {
-        switch (this.a) {
+    public final int getHeaderHeight() {
+        switch (this.n) {
             case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
+                if (getResources().getConfiguration().orientation == 2) {
+                    return hm.L(48.0f);
                 }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
+                return hm.L(54.0f);
             default:
-                return "Ordering.natural().reverse()";
+                if (getResources().getConfiguration().orientation == 2) {
+                    return hm.L(48.0f);
+                }
+                return hm.L(54.0f);
         }
     }
 }

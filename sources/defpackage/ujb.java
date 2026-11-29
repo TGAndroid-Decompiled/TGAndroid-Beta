@@ -1,74 +1,143 @@
 package defpackage;
-public final class ujb {
-    public static final ujb d;
-    public static final ujb e;
-    public static final ujb f;
-    public static final ujb g;
-    public static final ujb h;
-    public static final ujb i;
-    public final float[] a;
-    public final float[] b;
-    public final float[] c;
 
-    static {
-        ujb ujbVar = new ujb();
-        d = ujbVar;
-        float[] fArr = ujbVar.b;
-        fArr[0] = 0.55f;
-        fArr[1] = 0.74f;
-        float[] fArr2 = ujbVar.a;
-        fArr2[0] = 0.35f;
-        fArr2[1] = 1.0f;
-        ujb ujbVar2 = new ujb();
-        e = ujbVar2;
-        float[] fArr3 = ujbVar2.b;
-        fArr3[0] = 0.3f;
-        fArr3[1] = 0.5f;
-        fArr3[2] = 0.7f;
-        float[] fArr4 = ujbVar2.a;
-        fArr4[0] = 0.35f;
-        fArr4[1] = 1.0f;
-        ujb ujbVar3 = new ujb();
-        f = ujbVar3;
-        float[] fArr5 = ujbVar3.b;
-        fArr5[1] = 0.26f;
-        fArr5[2] = 0.45f;
-        float[] fArr6 = ujbVar3.a;
-        fArr6[0] = 0.35f;
-        fArr6[1] = 1.0f;
-        ujb ujbVar4 = new ujb();
-        g = ujbVar4;
-        float[] fArr7 = ujbVar4.b;
-        fArr7[0] = 0.55f;
-        fArr7[1] = 0.74f;
-        float[] fArr8 = ujbVar4.a;
-        fArr8[1] = 0.3f;
-        fArr8[2] = 0.4f;
-        ujb ujbVar5 = new ujb();
-        h = ujbVar5;
-        float[] fArr9 = ujbVar5.b;
-        fArr9[0] = 0.3f;
-        fArr9[1] = 0.5f;
-        fArr9[2] = 0.7f;
-        float[] fArr10 = ujbVar5.a;
-        fArr10[1] = 0.3f;
-        fArr10[2] = 0.4f;
-        ujb ujbVar6 = new ujb();
-        i = ujbVar6;
-        float[] fArr11 = ujbVar6.b;
-        fArr11[1] = 0.26f;
-        fArr11[2] = 0.45f;
-        float[] fArr12 = ujbVar6.a;
-        fArr12[1] = 0.3f;
-        fArr12[2] = 0.4f;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class ujb implements ho6 {
+    public final MediaCodec a;
+    public final fk6 b;
+
+    public ujb(MediaCodec mediaCodec, fk6 fk6Var) {
+        this.a = mediaCodec;
+        this.b = fk6Var;
+        if (Build.VERSION.SDK_INT >= 35 && fk6Var != null) {
+            fk6Var.a(mediaCodec);
+        }
     }
 
-    public ujb() {
-        this.a = r1;
-        this.b = r2;
-        this.c = r0;
-        float[] fArr = {0.0f, 0.5f, 1.0f};
-        float[] fArr2 = {0.0f, 0.5f, 1.0f};
-        float[] fArr3 = {0.24f, 0.52f, 0.24f};
+    @Override
+    public final void a(int i, n53 n53Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, n53Var.i, j, i2);
+    }
+
+    @Override
+    public final void b(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override
+    public final void d() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override
+    public final void e(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override
+    public final int f() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override
+    public final boolean h(a54 a54Var) {
+        return false;
+    }
+
+    @Override
+    public final void i(lub lubVar) {
+        lubVar.run();
+    }
+
+    @Override
+    public final void j(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override
+    public final void k(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override
+    public final void l(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void m(zo6 zo6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new py(this, zo6Var, (byte) 1), handler);
+    }
+
+    @Override
+    public final void n(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void release() {
+        fk6 fk6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
+            }
+            if (i >= 35 && fk6Var != null) {
+                fk6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && fk6Var != null) {
+                fk6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
+        }
+    }
+
+    @Override
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
     }
 }

@@ -1,66 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class t5c extends sd4 {
-    public final d6c Y;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class t5c implements tn3 {
+    public final Integer a;
+    public final s67 b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-    public t5c(d6c d6cVar, int i, s5c s5cVar) {
-        super(5, i, s5cVar);
-        this.Y = d6cVar;
+    public t5c(Integer num, s67 s67Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = s67Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
     @Override
-    public final boolean A1() {
-        d6c d6cVar = this.Y;
-        if (d6cVar.n.getAdapter() == d6cVar.w) {
-            return true;
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = v5c.T;
+            Integer num = this.a;
+            hashMap.remove(num);
+            v5c.S.remove(num);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean X0() {
-        return ob6.a0;
-    }
-
-    @Override
-    public final int n0(int i, oh2 oh2Var, c89 c89Var) {
-        int i2;
-        View m;
-        d6c d6cVar = this.Y;
-        if (d6cVar.O) {
-            return super.n0(i, oh2Var, c89Var);
+        s67 s67Var = this.b;
+        if (str == null) {
+            v5c.o(s67Var);
+            return;
         }
-        int i3 = 0;
-        if (d6cVar.M != null) {
-            return 0;
-        }
-        if (d6cVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                s5c s5cVar = d6cVar.n;
-                View q = q(i3);
-                s5cVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
+        TLRPC.Message message = s67Var.k;
+        if (!z) {
+            if (TextUtils.isEmpty(str)) {
+                return;
             }
-            if (i2 == 0 && (m = d6cVar.r.m(i2)) != null && m.getTop() - i > hl.L(58.0f)) {
-                i = m.getTop() - hl.L(58.0f);
-            }
+            message.voiceTranscription = str;
+            message.voiceTranscriptionWords = iArr;
+            message.voiceTranscriptionLocal = true;
+            message.voiceTranscriptionFinal = false;
+            message.voiceTranscriptionOpen = true;
+            v5c.r(s67Var);
+            op7.f(this.c).k(op7.A1, s67Var, null, null, Boolean.TRUE, Boolean.FALSE);
+            return;
         }
-        return super.n0(i, oh2Var, c89Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
+        hm.d3(new hf(s67Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
     }
 }

@@ -1,15 +1,13 @@
 package defpackage;
+public final class j46 {
+    public static final j46[] a = {new Enum("SYNCHRONIZED", 0), new Enum("PUBLICATION", 1), new Enum("NONE", 2)};
+    j46 EF5;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class j46 extends LinearLayout {
-    public TextView a;
-    public TextView b;
-    public final mm0 c;
-    public LinearLayout d;
-    public final l46 e;
+    public static j46 valueOf(String str) {
+        return (j46) Enum.valueOf(j46.class, str);
+    }
 
-    public j46(defpackage.l46 r44, android.content.Context r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j46.<init>(l46, android.content.Context):void");
+    public static j46[] values() {
+        return (j46[]) a.clone();
     }
 }

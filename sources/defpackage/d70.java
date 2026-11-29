@@ -1,18 +1,26 @@
 package defpackage;
-public final class d70 implements zq7 {
+public final class d70 implements et7 {
     public static final d70 a = new Object();
-    public static final sa4 b = new sa4("window", c00.n(c00.m(nw8.class, new wx(1))));
-    public static final sa4 c = new sa4("logSourceMetrics", c00.n(c00.m(nw8.class, new wx(2))));
-    public static final sa4 d = new sa4("globalMetrics", c00.n(c00.m(nw8.class, new wx(3))));
-    public static final sa4 e = new sa4("appNamespace", c00.n(c00.m(nw8.class, new wx(4))));
+    public static final vb4 b = vb4.c("baseAddress");
+    public static final vb4 c = vb4.c("size");
+    public static final vb4 d = vb4.c("name");
+    public static final vb4 e = vb4.c("uuid");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ij2 ij2Var = (ij2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ij2Var.a);
-        ar7Var.a(c, ij2Var.b);
-        ar7Var.a(d, ij2Var.c);
-        ar7Var.a(e, ij2Var.d);
+        byte[] bArr;
+        q03 q03Var = (q03) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.g(b, ((x90) q03Var).a);
+        x90 x90Var = (x90) q03Var;
+        ft7Var.g(c, x90Var.b);
+        ft7Var.a(d, x90Var.c);
+        String str = x90Var.d;
+        if (str != null) {
+            bArr = str.getBytes(h13.a);
+        } else {
+            bArr = null;
+        }
+        ft7Var.a(e, bArr);
     }
 }

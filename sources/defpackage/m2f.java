@@ -1,18 +1,26 @@
 package defpackage;
-public final class m2f implements zq7 {
-    public static final m2f a = new Object();
-    public static final sa4 b = new sa4("width", c00.n(xnb.p(xmd.class, new skd(1))));
-    public static final sa4 c = new sa4("height", c00.n(xnb.p(xmd.class, new skd(2))));
-    public static final sa4 d = new sa4("startX", c00.n(xnb.p(xmd.class, new skd(3))));
-    public static final sa4 e = new sa4("startY", c00.n(xnb.p(xmd.class, new skd(4))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        bhf bhfVar = (bhf) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, bhfVar.a);
-        ar7Var.a(c, bhfVar.b);
-        ar7Var.a(d, bhfVar.c);
-        ar7Var.a(e, bhfVar.d);
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
+public abstract class m2f {
+    public static int a(int i, int i2, int i3) {
+        return (lre.m(i) * i2) + i3;
+    }
+
+    public static int b(int i, int i2, int i3, int i4) {
+        return lre.t(i) + i2 + i3 + i4;
+    }
+
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
+    }
+
+    public static int e(int i, int i2, int i3) {
+        return gmf.o(i) + i2 + i3;
     }
 }

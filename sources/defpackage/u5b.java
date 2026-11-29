@@ -1,22 +1,30 @@
 package defpackage;
 
-import java.util.List;
-public final class u5b implements qcc {
-    public final v5b a;
-    public final boolean b;
-    public final int c;
-    public final List d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class u5b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final v5b b;
 
-    public u5b(v5b v5bVar, boolean z, int i, List list) {
-        this.a = v5bVar;
-        this.b = z;
-        this.c = i;
-        this.d = list;
+    public u5b(v5b v5bVar, byte b) {
+        this.a = b;
+        this.b = v5bVar;
     }
 
     @Override
-    public final Object a(Object obj) {
-        Integer num = (Integer) obj;
-        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        v5b v5bVar = this.b;
+        switch (b) {
+            case 0:
+                v5bVar.s.setVisibility(8);
+                return;
+            case 1:
+                v5bVar.s.setVisibility(8);
+                return;
+            default:
+                v5bVar.s.setVisibility(8);
+                return;
+        }
     }
 }

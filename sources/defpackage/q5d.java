@@ -1,95 +1,125 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
-public abstract class q5d extends u3d implements IInterface {
-    public final byte b;
+import android.os.Build;
+import android.view.View;
+import j$.util.Objects;
+public class q5d {
+    public static final t5d b;
+    public final t5d a;
 
-    public q5d(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                return;
-            default:
-                return;
+    static {
+        j5d f5dVar;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            f5dVar = new i5d();
+        } else if (i >= 30) {
+            f5dVar = new h5d();
+        } else if (i >= 29) {
+            f5dVar = new g5d();
+        } else {
+            f5dVar = new f5d();
         }
+        b = f5dVar.b().a.a().a.b().a.c();
     }
 
-    public void T(Status status, wg7 wg7Var) {
-        throw new UnsupportedOperationException();
+    public q5d(t5d t5dVar) {
+        this.a = t5dVar;
     }
 
-    public abstract void U(t7d t7dVar);
-
-    public void V(Status status, yg7 yg7Var) {
-        throw new UnsupportedOperationException();
+    public t5d a() {
+        return this.a;
     }
 
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i == 4) {
-                                Status status = (Status) v6d.a(parcel, Status.CREATOR);
-                                v6d.d(parcel);
-                                p3d.a();
-                            }
-                        } else {
-                            Status status2 = (Status) v6d.a(parcel, Status.CREATOR);
-                            xg7 xg7Var = (xg7) v6d.a(parcel, xg7.CREATOR);
-                            v6d.d(parcel);
-                            p3d.a();
-                        }
-                        return false;
-                    }
-                    v6d.d(parcel);
-                    V((Status) v6d.a(parcel, Status.CREATOR), (yg7) v6d.a(parcel, yg7.CREATOR));
-                    return true;
-                }
-                v6d.d(parcel);
-                T((Status) v6d.a(parcel, Status.CREATOR), (wg7) v6d.a(parcel, wg7.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 3:
-                        ws2 ws2Var = (ws2) v6d.a(parcel, ws2.CREATOR);
-                        r5d r5dVar = (r5d) v6d.a(parcel, r5d.CREATOR);
-                        v6d.d(parcel);
-                        break;
-                    case 4:
-                        Status status3 = (Status) v6d.a(parcel, Status.CREATOR);
-                        v6d.d(parcel);
-                        break;
-                    case 5:
-                    default:
-                        return false;
-                    case 6:
-                        Status status4 = (Status) v6d.a(parcel, Status.CREATOR);
-                        v6d.d(parcel);
-                        break;
-                    case 7:
-                        Status status5 = (Status) v6d.a(parcel, Status.CREATOR);
-                        GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) v6d.a(parcel, GoogleSignInAccount.CREATOR);
-                        v6d.d(parcel);
-                        break;
-                    case 8:
-                        v6d.d(parcel);
-                        U((t7d) v6d.a(parcel, t7d.CREATOR));
-                        break;
-                    case 9:
-                        l7d l7dVar = (l7d) v6d.a(parcel, l7d.CREATOR);
-                        v6d.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                return true;
+    public t5d b() {
+        return this.a;
+    }
+
+    public t5d c() {
+        return this.a;
+    }
+
+    public jq3 e() {
+        return null;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof q5d)) {
+            return false;
+        }
+        q5d q5dVar = (q5d) obj;
+        if (o() == q5dVar.o() && n() == q5dVar.n() && Objects.equals(k(), q5dVar.k()) && Objects.equals(i(), q5dVar.i()) && Objects.equals(e(), q5dVar.e())) {
+            return true;
+        }
+        return false;
+    }
+
+    public gs5 f(int i) {
+        return gs5.e;
+    }
+
+    public gs5 g(int i) {
+        if ((i & 8) == 0) {
+            return gs5.e;
+        }
+        no5.i("Unable to query the maximum insets for IME");
+        return null;
+    }
+
+    public gs5 h() {
+        return k();
+    }
+
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
+    }
+
+    public gs5 i() {
+        return gs5.e;
+    }
+
+    public gs5 j() {
+        return k();
+    }
+
+    public gs5 k() {
+        return gs5.e;
+    }
+
+    public gs5 l() {
+        return k();
+    }
+
+    public t5d m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
+        return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(gs5[] gs5VarArr) {
+    }
+
+    public void r(t5d t5dVar) {
+    }
+
+    public void s(gs5 gs5Var) {
+    }
+
+    public void t(int i) {
     }
 }

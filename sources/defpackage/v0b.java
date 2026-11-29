@@ -1,60 +1,42 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class v0b extends nic {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final FrameLayout d;
-    public final w1b e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class v0b implements Runnable {
+    public final byte a;
+    public final EditTextBoldCursor b;
+    public final my0[] c;
 
-    public v0b(w1b w1bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = w1bVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public v0b(my0[] my0VarArr, EditTextBoldCursor editTextBoldCursor) {
+        this.a = (byte) 0;
+        this.c = my0VarArr;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final View d(int i) {
-        w1b w1bVar = this.e;
-        if (w1bVar.o0) {
-            return w1bVar.j0;
+    public final void run() {
+        byte b = this.a;
+        my0[] my0VarArr = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                my0VarArr[0].w0(true);
+                editTextBoldCursor.requestFocus();
+                hm.c3(new l(editTextBoldCursor, (byte) 6));
+                return;
+            case 1:
+                hm.t1(editTextBoldCursor);
+                my0VarArr[0].dismiss();
+                return;
+            default:
+                hm.t1(editTextBoldCursor);
+                my0VarArr[0].dismiss();
+                return;
         }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return w1bVar.j0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return w1bVar.k0;
-        }
-        return this.d;
     }
 
-    @Override
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override
-    public final void b(View view, int i, int i2) {
+    public v0b(EditTextBoldCursor editTextBoldCursor, my0[] my0VarArr, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+        this.c = my0VarArr;
     }
 }

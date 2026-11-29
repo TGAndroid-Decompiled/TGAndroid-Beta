@@ -1,113 +1,58 @@
 package defpackage;
+public abstract class hfc {
+    public static final ffc a;
 
-import java.util.ArrayList;
-public final class hfc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
-
-    public hfc(jfc jfcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = jfcVar.b;
-        this.b = jfcVar.i;
-        this.c = jfcVar.j;
-        arrayList.add(jfcVar);
+    static {
+        ffc ffcVar;
+        if (fdc.e && fdc.d && !xk.a()) {
+            ffcVar = new ffc((byte) 1);
+        } else {
+            ffcVar = new ffc((byte) 0);
+        }
+        a = ffcVar;
     }
 
-    public final jfc a() {
-        ArrayList arrayList = this.d;
-        jfc jfcVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        int size = arrayList.size();
+    public static int a(String str) {
+        int length = str.length();
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
+        while (i < length && str.charAt(i) < 128) {
             i++;
-            jfc jfcVar2 = (jfc) obj;
-            if (jfcVar2.b()) {
-                return jfcVar2;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
             }
-        }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            jfc jfcVar3 = (jfc) arrayList.get(i2);
-            if (jfcVar3.k < j && kfc.C0(jfcVar3.m)) {
-                j = jfcVar3.k;
-                jfcVar = jfcVar3;
-            }
-        }
-        if (jfcVar != null) {
-            return jfcVar;
-        }
-        return (jfc) arrayList.get(0);
-    }
-
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
-        }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
-        }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
-        }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        if (Math.abs(min - 240) < 55) {
-            return 240;
-        }
-        if (Math.abs(min - 144) < 55) {
-            return 144;
-        }
-        return min;
-    }
-
-    public final String toString() {
-        String str;
-        boolean z = xea.N0;
-        boolean z2 = this.a;
-        String str2 = "";
-        if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b);
-            sb.append("x");
-            sb.append(this.c);
-            if (!z2) {
-                str = "";
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
             } else {
-                str = " (" + ob6.M0(2131746177, null) + ")";
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new gfc(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
-            sb.append(str);
-            sb.append("\n");
-            ArrayList arrayList = this.d;
-            sb.append(hl.i0((long) ((jfc) arrayList.get(0)).l, false, false).replace(" ", ""));
-            sb.append("/s");
-            if (((jfc) arrayList.get(0)).m != null) {
-                str2 = ", " + ((jfc) arrayList.get(0)).m;
-            }
-            sb.append(str2);
-            return sb.toString();
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(b());
-        sb2.append("p");
-        if (z2) {
-            str2 = " (" + ob6.M0(2131746177, null) + ")";
+        if (i2 >= length) {
+            return i2;
         }
-        sb2.append(str2);
-        return sb2.toString();
+        w3d.i(i2 + 4294967296L);
+        return 0;
     }
 }

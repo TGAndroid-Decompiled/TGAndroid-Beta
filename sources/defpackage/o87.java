@@ -1,36 +1,29 @@
 package defpackage;
-
-import org.telegram.tgnet.tl.TL_account;
 public final class o87 implements Runnable {
     public final byte a;
-    public final uc7 b;
-    public final TL_account.TL_webBrowserSettings c;
+    public final p87 b;
 
-    public o87(uc7 uc7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
+    public o87(p87 p87Var, byte b) {
         this.a = b;
-        this.b = uc7Var;
-        this.c = tL_webBrowserSettings;
+        this.b = p87Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
-        uc7 uc7Var = this.b;
+        p87 p87Var = this.b;
         switch (b) {
             case 0:
-                l87 l87Var = uc7Var.n5;
-                if (tL_webBrowserSettings != null) {
-                    uc7Var.o5 = tL_webBrowserSettings;
-                    uc7Var.getNotificationCenter().k(350, new Object[0]);
+                p87Var.W = null;
+                if (f21.a) {
+                    fd4.b("chatItemAnimator enable notifications");
+                    return;
                 }
-                hl.r(l87Var);
-                hl.d3(l87Var, 3600010L);
                 return;
             default:
-                if (tL_webBrowserSettings != null) {
-                    uc7Var.o5 = tL_webBrowserSettings;
-                    uc7Var.getNotificationCenter().k(350, new Object[0]);
+                p87Var.W = null;
+                if (f21.a) {
+                    fd4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;

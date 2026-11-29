@@ -1,44 +1,71 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class u25 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final TL_wallet.nftItem d;
-    public final String e;
-    public final icc f;
-    public final c h;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class u25 {
+    public static boolean b = false;
+    public static boolean c = false;
+    public static final int e = 0;
+    public static final AtomicBoolean a = new AtomicBoolean();
+    public static final AtomicBoolean d = new AtomicBoolean();
 
-    public u25(c cVar, String str, TL_wallet.nftItem nftitem, String str2, icc iccVar) {
-        this.h = cVar;
-        this.c = str;
-        this.d = nftitem;
-        this.e = str2;
-        this.f = iccVar;
+    public static int a(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
+        } catch (PackageManager.NameNotFoundException unused) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 0;
+        }
     }
 
-    @Override
-    public final synchronized void run() {
+    public static boolean b(Context context) {
+        int i;
         try {
-            try {
-                if (this.a) {
-                    return;
+            if (!c) {
+                vk0 a2 = r6d.a(context);
+                if (Build.VERSION.SDK_INT >= 28) {
+                    i = 134217792;
+                } else {
+                    i = 64;
                 }
-                WalletEngine2 walletEngine2 = this.h.b;
-                String str = this.c;
-                TL_wallet.nftItem nftitem = this.d;
-                String str2 = nftitem.address;
-                String str3 = this.e;
-                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new nu0(this, nftitem, str3, this.f, (byte) 6));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
+                PackageInfo e2 = a2.e(i, "com.google.android.gms");
+                y25.a(context);
+                if (e2 != null && !y25.b(e2, false) && y25.b(e2, true)) {
+                    b = true;
+                } else {
+                    b = false;
+                }
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (PackageManager.NameNotFoundException e3) {
+            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e3);
+        } finally {
+            c = true;
+        }
+        if (!b && "user".equals(Build.TYPE)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int c(android.content.Context r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u25.c(android.content.Context, int):int");
+    }
+
+    public static boolean d(Context context) {
+        try {
+            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
+                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
+                    return true;
+                }
+            }
+            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
+        } catch (PackageManager.NameNotFoundException | Exception unused) {
+            return false;
         }
     }
 }

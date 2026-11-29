@@ -1,37 +1,21 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-public final class x7d implements r68 {
-    public final BasePendingResult a;
-    public final TaskCompletionSource b;
-    public final s68 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class x7d extends c4 {
+    public static final Parcelable.Creator<x7d> CREATOR = new jz6((byte) 21);
+    public final String a;
 
-    public x7d(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, s68 s68Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = s68Var;
+    public x7d(String str) {
+        str.getClass();
+        this.a = str;
     }
 
     @Override
-    public final void a(Status status) {
-        if (status.b()) {
-            BasePendingResult basePendingResult = this.a;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            xve.j("Result has already been consumed.", !basePendingResult.j);
-            try {
-                if (!basePendingResult.d.await(0L, timeUnit)) {
-                    basePendingResult.e(Status.n);
-                }
-            } catch (InterruptedException unused) {
-                basePendingResult.e(Status.f);
-            }
-            xve.j("Result is not ready.", basePendingResult.g());
-            this.b.setResult(this.c.J(basePendingResult.j()));
-            return;
-        }
-        this.b.setException(sqd.a(status));
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 1, this.a);
+        m1f.s(parcel, r);
     }
 }

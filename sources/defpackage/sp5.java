@@ -1,9 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.List;
-public interface sp5 {
-    List a();
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sp5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    Object b(Context context);
+    public sp5(int i, TLObject tLObject) {
+        boolean z;
+        this.a = tLObject;
+        this.c = i;
+        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+    }
 }

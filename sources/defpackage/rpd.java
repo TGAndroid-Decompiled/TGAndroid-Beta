@@ -1,27 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class rpd implements Executor {
-    public static final rpd a;
-    public static final rpd[] b;
+public final class rpd implements et7 {
+    public static final rpd a = new Object();
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new rpd[]{r0};
-    }
-
-    public static rpd[] values() {
-        return (rpd[]) b.clone();
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

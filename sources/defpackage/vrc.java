@@ -1,29 +1,25 @@
 package defpackage;
-public final class vrc implements Runnable {
-    public final byte a;
-    public final yrc b;
 
-    public vrc(yrc yrcVar, byte b) {
-        this.a = b;
-        this.b = yrcVar;
+import java.util.Arrays;
+public final class vrc implements xo {
+    public final byte a;
+
+    public vrc(d10 d10Var) {
+        this.a = d10Var.a;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        yrc yrcVar = this.b;
-        switch (b) {
-            case 0:
-                yrcVar.i();
-                return;
-            default:
-                Runnable runnable = yrcVar.d0;
-                yrcVar.d0 = null;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof vrc) && fye.a(Integer.valueOf(this.a), Integer.valueOf(((vrc) obj).a)) && fye.a(1, 1) && fye.a(null, null)) {
+            Boolean bool = Boolean.TRUE;
+            if (fye.a(bool, bool)) {
+                return true;
+            }
+            return false;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

@@ -1,11 +1,26 @@
 package defpackage;
-public abstract class z4f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                p3d.h(uh9.k(i2, "at index "));
-                return;
-            }
+
+import android.content.Context;
+import java.util.ArrayList;
+public final class z4f implements p5f {
+    public final ArrayList a;
+
+    public z4f(Context context, h4f h4fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        h4fVar.getClass();
+        arrayList.add(new t6f(context, h4fVar));
+    }
+
+    @Override
+    public final void a(ry ryVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((p5f) obj).a(ryVar);
         }
     }
 }

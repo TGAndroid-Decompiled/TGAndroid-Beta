@@ -1,13 +1,13 @@
 package defpackage;
 public abstract class n6f {
-    public final byte a = 1;
+    public abstract void a();
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((fhf) this).b.toString();
-            default:
-                return super.toString();
-        }
+    public abstract void c(boolean z);
+
+    public abstract void d();
+
+    public abstract void e();
+
+    public void b() {
     }
 }

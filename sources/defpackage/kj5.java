@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class kj5 implements mj5, IInterface {
-    public final IBinder a;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class kj5 {
+    public final jj5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public kj5(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    public kj5(jj5 jj5Var, String str, Uri uri, int i) {
+        this.a = jj5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
         }
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final wq5 a() {
+        return wq5.q(this.b.keySet());
+    }
+
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

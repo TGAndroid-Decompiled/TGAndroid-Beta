@@ -1,183 +1,193 @@
 package defpackage;
 
-import android.view.GestureDetector;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
-public final class vbb implements GestureDetector.OnGestureListener {
-    public final lcb a;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public abstract class vbb extends FrameLayout implements ul4 {
+    public final ubb a;
+    public final FrameLayout b;
+    public final TextView c;
+    public final FrameLayout d;
+    public final TextView e;
+    public final FrameLayout f;
+    public final TextView h;
+    public float n;
+    public float r;
+    public int s;
+    public ValueAnimator w;
+    public rfc x;
+    public rfc y;
 
-    public vbb(lcb lcbVar) {
-        this.a = lcbVar;
+    public vbb(Activity activity) {
+        super(activity);
+        ubb ubbVar = new ubb(this, activity);
+        this.a = ubbVar;
+        ubbVar.setOrientation(0);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.b = frameLayout;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(hm.o());
+        textView.setTextColor(-1);
+        textView.setText(nd6.M0(2131744253, null));
+        frameLayout.addView(textView, dve.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ubbVar.addView(frameLayout, dve.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout.setOnClickListener(new View.OnClickListener(this) {
+            public final vbb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                vbb vbbVar = this.b;
+                switch (b) {
+                    case 0:
+                        vbbVar.b(-1);
+                        return;
+                    case 1:
+                        vbbVar.b(0);
+                        return;
+                    default:
+                        vbbVar.b(1);
+                        return;
+                }
+            }
+        });
+        s1f.a(frameLayout);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        this.d = frameLayout2;
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(hm.o());
+        textView2.setTextColor(-1);
+        textView2.setText(nd6.M0(2131744207, null));
+        frameLayout2.addView(textView2, dve.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ubbVar.addView(frameLayout2, dve.s(-2, -1, 112, 0.0f, 0.0f, 6.66f, 0.0f));
+        frameLayout2.setOnClickListener(new View.OnClickListener(this) {
+            public final vbb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                vbb vbbVar = this.b;
+                switch (b) {
+                    case 0:
+                        vbbVar.b(-1);
+                        return;
+                    case 1:
+                        vbbVar.b(0);
+                        return;
+                    default:
+                        vbbVar.b(1);
+                        return;
+                }
+            }
+        });
+        s1f.a(frameLayout2);
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        this.f = frameLayout3;
+        TextView textView3 = new TextView(activity);
+        this.h = textView3;
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(hm.o());
+        textView3.setTextColor(-1);
+        textView3.setText(nd6.M0(2131744072, null));
+        frameLayout3.addView(textView3, dve.d(-2, -2.0f, 80, 16.0f, 0.0f, 16.0f, 7.0f));
+        ubbVar.addView(frameLayout3, dve.t(-2, -1, 112, 0, 0, 0, 0));
+        frameLayout3.setOnClickListener(new View.OnClickListener(this) {
+            public final vbb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                vbb vbbVar = this.b;
+                switch (b) {
+                    case 0:
+                        vbbVar.b(-1);
+                        return;
+                    case 1:
+                        vbbVar.b(0);
+                        return;
+                    default:
+                        vbbVar.b(1);
+                        return;
+                }
+            }
+        });
+        s1f.a(frameLayout3);
+        addView(ubbVar, dve.e(-2, -1, 113));
+    }
+
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
+        }
+        this.s = i;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, i);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new pia(this, (byte) 19));
+        this.w.setDuration(320L);
+        this.w.setInterpolator(r53.h);
+        this.w.start();
+    }
+
+    public final void b(int i) {
+        if (this.s != i) {
+            a(i);
+            rfc rfcVar = this.x;
+            if (rfcVar != null) {
+                rfcVar.a(Integer.valueOf(i));
+            }
+        }
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        lcb lcbVar = this.a;
-        lcbVar.g1 = false;
-        if (lcbVar.v(lcbVar.s, motionEvent.getX(), motionEvent.getY(), false)) {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((pdb) this).E.H()) {
             return false;
         }
-        return true;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        boolean z;
-        lcb lcbVar = this.a;
-        if (lcbVar.a0 != 0.0f && lcbVar.u1 == null && f2 < -1000.0f && !lcbVar.b0) {
-            lcbVar.b0 = true;
-            try {
-                lcbVar.s.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
-            lcbVar.R();
-        }
-        if (lcbVar.f0 != 0.0f) {
-            if (f2 < -1000.0f) {
-                lcbVar.k(true);
-            } else if (f2 > 1000.0f) {
-                lcbVar.k(false);
-            } else {
-                if (lcbVar.x.f > 0.5f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                lcbVar.k(z);
-            }
-        }
-        lcbVar.g1 = true;
-        return false;
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
     @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        v21 v21Var;
-        lcb lcbVar = this.a;
-        if (!lcbVar.k0) {
-            return false;
-        }
-        if (lcbVar.m0) {
-            lcbVar.a0 += f2;
-            float L = hl.L(200.0f);
-            if (lcbVar.a0 > L && !lcbVar.b0) {
-                lcbVar.b0 = true;
-                lcbVar.R();
-                try {
-                    lcbVar.s.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            lcbVar.e0 = Utilities.i(lcbVar.a0 / L, 1.0f, 0.0f);
-            if (lcbVar.o0.getCurrentPeerView() != null) {
-                lcbVar.o0.getCurrentPeerView().invalidate();
-            }
-            if (lcbVar.a0 < 0.0f) {
-                lcbVar.a0 = 0.0f;
-                lcbVar.m0 = false;
-            }
-            return true;
-        }
-        if (lcbVar.d0) {
-            float f4 = lcbVar.f0;
-            if (f4 > lcbVar.x.c && f2 > 0.0f) {
-                lcbVar.f0 = (0.05f * f2) + f4;
-            } else {
-                lcbVar.f0 = f4 + f2;
-            }
-            zbb zbbVar = lcbVar.s;
-            v21 v21Var2 = v21.x;
-            if (v21Var2 != null && v21Var2.h == zbbVar) {
-                v21Var2.b();
-            }
-            if (lcbVar.o0.getCurrentPeerView() != null) {
-                lcbVar.o0.getCurrentPeerView().invalidate();
-            }
-            lcbVar.w.invalidate();
-            if (lcbVar.f0 < 0.0f) {
-                lcbVar.f0 = 0.0f;
-                lcbVar.d0 = false;
-            }
-            return true;
-        }
-        if (lcbVar.W > 0.8f) {
-            float f5 = -f2;
-            if ((f5 > 0.0f && lcbVar.X > 0.0f) || (f5 < 0.0f && lcbVar.X < 0.0f)) {
-                f3 = 0.3f;
-                lcbVar.X -= f2 * f3;
-                zbb zbbVar2 = lcbVar.s;
-                v21Var = v21.x;
-                if (v21Var != null && v21Var.h == zbbVar2) {
-                    v21Var.b();
-                }
-                lcbVar.V();
-                return true;
-            }
-        }
-        f3 = 0.6f;
-        lcbVar.X -= f2 * f3;
-        zbb zbbVar22 = lcbVar.s;
-        v21Var = v21.x;
-        if (v21Var != null) {
-            v21Var.b();
-        }
-        lcbVar.V();
-        return true;
+    public void setInvert(float f) {
+        this.n = f;
+        this.c.setTextColor(co2.f(f, -1, -16777216));
+        this.e.setTextColor(co2.f(f, -1, -16777216));
+        this.h.setTextColor(co2.f(f, -1, -16777216));
     }
 
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        o68 currentPeerView;
-        boolean z;
-        lcb lcbVar = this.a;
-        if (lcbVar.f0 == 0.0f && lcbVar.g0) {
-            if (!lcbVar.y && !lcbVar.L0 && !lcbVar.m1 && !lcbVar.i1 && !lcbVar.j1) {
-                o68 w = lcbVar.w();
-                if (w == null || !w.y1.f) {
-                    if (motionEvent.getX() > lcbVar.w.getMeasuredWidth() * 0.33f) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    o68 currentPeerView2 = lcbVar.o0.getCurrentPeerView();
-                    if (currentPeerView2 != null && !currentPeerView2.Z0(z)) {
-                        if (!lcbVar.o0.E(z)) {
-                            if (z) {
-                                lcbVar.o(true);
-                                return false;
-                            }
-                            kcb kcbVar = lcbVar.A0;
-                            if (kcbVar != null) {
-                                kcbVar.loopBack();
-                                return false;
-                            }
-                        } else {
-                            bcb bcbVar = lcbVar.o0;
-                            bcbVar.M0 = true;
-                            bcbVar.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                            bva bvaVar = bcbVar.N0;
-                            hl.r(bvaVar);
-                            hl.d3(bvaVar, 150L);
-                            return false;
-                        }
-                    }
-                }
-            } else {
-                bcb bcbVar2 = lcbVar.o0;
-                if (bcbVar2 != null && (currentPeerView = bcbVar2.getCurrentPeerView()) != null) {
-                    currentPeerView.i0();
-                }
-            }
-        }
-        return false;
+    public void setOnSwitchModeListener(rfc rfcVar) {
+        this.x = rfcVar;
     }
 
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
+    public void setOnSwitchingModeListener(rfc rfcVar) {
+        this.y = rfcVar;
     }
 }

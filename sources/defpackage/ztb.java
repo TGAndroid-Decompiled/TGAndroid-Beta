@@ -1,3 +1,8 @@
 package defpackage;
-public final class ztb extends Exception {
+
+import android.content.DialogInterface;
+public final class ztb implements DialogInterface.OnCancelListener {
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+    }
 }

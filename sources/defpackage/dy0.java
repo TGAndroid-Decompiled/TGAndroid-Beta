@@ -1,18 +1,49 @@
 package defpackage;
-public interface dy0 {
-    void a(boolean z);
 
-    void b(boolean z);
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+public final class dy0 extends ky0 {
+    public final my0 I;
 
-    xx0 c();
+    public dy0(my0 my0Var, Context context) {
+        super(my0Var, context);
+        this.I = my0Var;
+    }
 
-    ey0 mo23d();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.I.W(canvas);
+    }
 
-    int e(int i);
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            fd4.g(e, true);
+            return true;
+        }
+    }
 
-    boolean i();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(2131296353, new oz((byte) 3));
+    }
 
-    boolean k(tx0 tx0Var);
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        my0 my0Var = this.I;
+        my0Var.h = null;
+        my0Var.c.requestApplyInsets();
+    }
 
-    void release();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(2131296353, null);
+    }
 }

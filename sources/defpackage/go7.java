@@ -1,18 +1,32 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.RemoteInput;
-import android.os.Bundle;
-public abstract class go7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
-        return builder.addExtras(bundle);
+import android.view.MotionEvent;
+import android.view.View;
+public final class go7 extends kh4 {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
-        return builder.addRemoteInput(remoteInput);
-    }
-
-    public static Notification.Action c(Notification.Action.Builder builder) {
-        return builder.build();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        gh4 gh4Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (hm.L(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getTabsCount(); i5++) {
+            if (i5 >= 0 && i5 < getTabsCount()) {
+                gh4Var = (gh4) this.h.get(i5);
+            } else {
+                gh4Var = null;
+            }
+            i4 = mk9.w(24.0f, gh4Var.a(false), i4);
+        }
+        if (getTabsCount() > 0) {
+            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        }
+        setExtraTabWidth(i3);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

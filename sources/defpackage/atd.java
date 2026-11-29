@@ -1,17 +1,27 @@
 package defpackage;
-public final class atd implements zq7 {
-    public static final atd a = new Object();
+
+import java.util.concurrent.Executor;
+public final class atd implements Executor {
+    public static final atd a;
+    public static final atd[] b;
 
     static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new atd[]{r0};
+    }
+
+    public static atd[] values() {
+        return (atd[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

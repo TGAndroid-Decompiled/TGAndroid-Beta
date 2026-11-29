@@ -1,34 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.LinkedHashSet;
-import java.util.Set;
-public final class oja {
-    public final w73 a;
-    public final pja b;
-    public final Context c;
-    public final String d;
-    public final tgb e;
-    public final LinkedHashSet f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class oja extends xl4 {
+    public final bja V;
+    public final zla W;
 
-    public oja(Context context, String str, Set set, w73 w73Var, pja pjaVar) {
-        LinkedHashSet linkedHashSet;
-        set.getClass();
-        yj8 yj8Var = new yj8((byte) 1, context, str);
-        this.a = w73Var;
-        this.b = pjaVar;
-        this.c = context;
-        this.d = str;
-        this.e = new tgb(yj8Var);
-        if (set == rja.a) {
-            linkedHashSet = null;
-        } else {
-            linkedHashSet = new LinkedHashSet(set);
-        }
-        this.f = linkedHashSet;
+    public oja(zla zlaVar, Context context, bja bjaVar) {
+        super(context, null);
+        this.W = zlaVar;
+        this.V = bjaVar;
     }
 
-    public final java.lang.Object a(java.lang.Object r5, defpackage.ax2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oja.a(java.lang.Object, ax2):java.lang.Object");
+    @Override
+    public final int getColumnsCount() {
+        return this.W.p1[zla.j0(this.V.F) ? 1 : 0];
+    }
+
+    @Override
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.F;
+        if (i == 0 || i == 5) {
+            return 2;
+        }
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.L0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (zla.j0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
+        }
+        return 6;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        zla zlaVar = this.W;
+        Paint paint = zlaVar.W0;
+        paint.setColor(zlaVar.c0(brb.d6));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

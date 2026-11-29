@@ -1,13 +1,6 @@
 package defpackage;
-
-import sun.misc.Unsafe;
-public abstract class z8f {
-    public static boolean a(Unsafe unsafe, lgf lgfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(lgfVar, j, obj, obj2)) {
-            if (unsafe.getObject(lgfVar, j) != obj && unsafe.getObject(lgfVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class z8f extends IllegalArgumentException {
+    public z8f(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z8f.<init>(int, int):void");
     }
 }

@@ -1,25 +1,42 @@
 package defpackage;
+public final class c96 extends y1 {
+    public final a96 a;
+    public boolean b;
+    public int c;
 
-import android.view.View;
-public final class c96 extends zb3 {
-    public final c58 F;
-
-    public c96(c58 c58Var) {
-        this.F = c58Var;
+    public c96(a96 a96Var) {
+        this.a = a96Var;
     }
 
     @Override
-    public final float A(View view) {
-        return 0.5f;
+    public final boolean b(hl0 hl0Var) {
+        if (!(hl0Var instanceof h96)) {
+            return false;
+        }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
     }
 
     @Override
-    public final void M() {
-        this.F.c.invalidate();
+    public final hl0 e() {
+        return this.a;
     }
 
     @Override
-    public final void P(f89 f89Var) {
-        this.F.c.invalidate();
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final xl2 h(tq3 tq3Var) {
+        if (tq3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return xl2.a(tq3Var.b);
     }
 }

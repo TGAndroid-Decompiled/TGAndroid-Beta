@@ -1,45 +1,93 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.o;
-public final class nt implements RequestDelegate {
-    public final byte a = 0;
-    public final long b;
-    public final int c;
-    public final fn7 d;
+import java.util.Iterator;
+public final class nt implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final byte d;
+    public final Object e;
 
-    public nt(uc7 uc7Var, long j, int i) {
-        this.d = uc7Var;
-        this.b = j;
-        this.c = i;
-    }
-
-    @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        fn7 fn7Var = this.d;
+    public nt(qt qtVar, byte b) {
+        this(qtVar.c);
+        this.d = b;
         switch (b) {
-            case 0:
-                hl.c3(new r77((o) fn7Var, tLObject, this.c, this.b, (byte) 2));
+            case 1:
+                this.e = qtVar;
+                this(qtVar.c);
                 return;
             default:
-                uc7 uc7Var = (uc7) fn7Var;
-                HashMap hashMap = uc7Var.i5;
-                hashMap.remove(this.b + "_" + this.c);
-                if (tL_error == null && tLObject != null) {
-                    uc7Var.Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                this.e = qtVar;
                 return;
         }
     }
 
-    public nt(o oVar, int i, long j) {
-        this.d = oVar;
-        this.c = i;
-        this.b = j;
+    @Override
+    public final boolean hasNext() {
+        if (this.b < this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object f;
+        if (hasNext()) {
+            int i = this.b;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    f = ((qt) obj).f(i);
+                    break;
+                case 1:
+                    f = ((qt) obj).i(i);
+                    break;
+                default:
+                    f = ((st) obj).b[i];
+                    break;
+            }
+            this.b++;
+            this.c = true;
+            return f;
+        }
+        no5.n();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        if (this.c) {
+            int i = this.b - 1;
+            this.b = i;
+            byte b = this.d;
+            Object obj = this.e;
+            switch (b) {
+                case 0:
+                    ((qt) obj).g(i);
+                    break;
+                case 1:
+                    ((qt) obj).g(i);
+                    break;
+                default:
+                    ((st) obj).h(i);
+                    break;
+            }
+            this.a--;
+            this.c = false;
+            return;
+        }
+        okb.g("Call next() before removing an element.");
+    }
+
+    public nt(st stVar) {
+        this(stVar.c);
+        this.d = (byte) 2;
+        this.e = stVar;
+    }
+
+    public nt(int i) {
+        this.a = i;
     }
 }

@@ -1,34 +1,52 @@
 package defpackage;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class du4 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+import android.animation.ValueAnimator;
+public final class du4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final Object e;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (matcher.find()) {
-            try {
-                String group = matcher.group(1);
-                String str2 = gcc.a;
-                int parseInt = Integer.parseInt(group, 16);
-                int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-                if (parseInt > 0 || parseInt2 > 0) {
-                    this.a = parseInt;
-                    this.b = parseInt2;
-                    return true;
-                }
-                return false;
-            } catch (NumberFormatException unused) {
-                return false;
-            }
-        }
-        return false;
+    public du4(Object obj, float f, float f2, float f3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
-    public final void b(defpackage.vf7 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du4.b(vf7):void");
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                au4 au4Var = ((ku4) obj).b;
+                au4Var.d = f3 * floatValue;
+                au4Var.e = f2 * floatValue;
+                au4Var.i = floatValue * f;
+                return;
+            case 1:
+                gd5 gd5Var = (gd5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gd5Var.z0 = te4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                gd5Var.s0 = f2 * floatValue2;
+                gd5Var.t0 = f * floatValue2;
+                gd5Var.invalidate();
+                return;
+            default:
+                pnc pncVar = (pnc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pncVar.f1 = te4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                pncVar.Y0 = f2 * floatValue3;
+                pncVar.Z0 = f * floatValue3;
+                pncVar.s.invalidate();
+                return;
+        }
     }
 }

@@ -1,32 +1,25 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class ut1 implements Runnable {
-    public final byte a;
-    public final wb2 b;
-    public final RectF c;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class ut1 extends if8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final zv1 c;
 
-    public ut1(wb2 wb2Var, RectF rectF, byte b) {
-        this.a = b;
-        this.b = wb2Var;
-        this.c = rectF;
+    public ut1(zv1 zv1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = zv1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        RectF rectF = this.c;
-        wb2 wb2Var = this.b;
-        switch (b) {
-            case 0:
-                hl.d3(new ut1(wb2Var, rectF, (byte) 1), 400L);
-                return;
-            default:
-                if (wb2Var.getScrimBlockBounds() == rectF) {
-                    wb2Var.setScrimBlockBounds(null);
-                    return;
-                }
-                return;
-        }
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.G((lq6) this.b.get(0), qhcVar, z, i2, z2, 0L);
+    }
+
+    @Override
+    public final hp5 k(int i) {
+        return new hp5(this.a, null, 0);
     }
 }

@@ -1,20 +1,36 @@
 package defpackage;
-public final class b83 extends ax2 {
-    public o83 a;
-    public xj7 b;
-    public Object c;
-    public final o83 d;
-    public int e;
+public final class b83 {
+    public final a83 a;
+    public final a83 b;
+    public final double c;
 
-    public b83(o83 o83Var, ax2 ax2Var) {
-        super(ax2Var);
-        this.d = o83Var;
+    public b83(a83 a83Var, a83 a83Var2, double d) {
+        this.a = a83Var;
+        this.b = a83Var2;
+        this.c = d;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.b(this);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof b83) {
+                b83 b83Var = (b83) obj;
+                if (this.a != b83Var.a || this.b != b83Var.b || Double.compare(this.c, b83Var.c) != 0) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.b.hashCode();
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return ((hashCode + (this.a.hashCode() * 31)) * 31) + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    }
+
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

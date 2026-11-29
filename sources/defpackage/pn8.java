@@ -1,121 +1,164 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.widget.TextView;
+import android.content.DialogInterface;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.PrivacySettingsActivity;
-public final class pn8 implements fd {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.s;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ShareActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class pn8 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final PrivacySettingsActivity b;
+    public final Object b;
 
-    public pn8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+    public pn8(Object obj, byte b) {
         this.a = b;
-        this.b = privacySettingsActivity;
-    }
-
-    public final void a() {
-        int i;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 2:
-                sn8 sn8Var = privacySettingsActivity.a;
-                if (sn8Var != null && (i = privacySettingsActivity.s) >= 0) {
-                    sn8Var.g(i);
-                    return;
-                }
-                return;
-            default:
-                privacySettingsActivity.D0();
-                return;
-        }
+        this.b = obj;
     }
 
     @Override
-    public final void w(id idVar, int i) {
-        String M0;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        q49 q49Var;
         byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                privacySettingsActivity.getClass();
-                try {
-                    Dialog dialog = privacySettingsActivity.visibleDialog;
-                    if (dialog != null) {
-                        dialog.dismiss();
-                    }
-                } catch (Exception e) {
-                    cc4.g(e, true);
+                wn8 wn8Var = (wn8) obj;
+                la4 la4Var = wn8Var.m2;
+                if (la4Var != null) {
+                    la4Var.setDialogVisible(false);
                 }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
-                String M02 = ob6.M0(2131746523, "PrivacyPaymentsClearAlertTitle");
-                id idVar2 = alertDialog$Builder.a;
-                idVar2.S = M02;
-                idVar2.U = ob6.M0(2131746525, "PrivacyPaymentsClearAlert");
-                alertDialog$Builder.j(ob6.M0(2131752064, "ClearButton"), new pn8(privacySettingsActivity, (byte) 1));
-                alertDialog$Builder.g(ob6.M0(2131752570, "Cancel"), null);
-                privacySettingsActivity.showDialog(idVar2);
-                privacySettingsActivity.showDialog(idVar2);
-                TextView textView = (TextView) idVar2.c(-1);
-                if (textView != null) {
-                    yob.X(textView, aob.q7, null);
-                    return;
-                }
+                wn8Var.l2.setPaused(false);
                 return;
             case 1:
-                privacySettingsActivity.getClass();
-                TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
-                boolean[] zArr = privacySettingsActivity.a0;
-                tL_payments_clearSavedInfo.credentials = zArr[1];
-                tL_payments_clearSavedInfo.info = zArr[0];
-                privacySettingsActivity.getUserConfig().y = null;
-                privacySettingsActivity.getUserConfig().u(false);
-                privacySettingsActivity.getConnectionsManager().sendRequest(tL_payments_clearSavedInfo, new xe2((byte) 0));
-                if (zArr[0]) {
-                    if (zArr[1]) {
-                        M0 = ob6.M0(2131746521, "PrivacyPaymentsPaymentShippingCleared");
-                    } else {
-                        M0 = ob6.M0(2131746520, "PrivacyPaymentsShippingInfoCleared");
-                    }
-                } else if (zArr[1]) {
-                    M0 = ob6.M0(2131746522, "PrivacyPaymentsPaymentInfoCleared");
-                } else {
+                PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) obj;
+                boolean g = privacyControlActivity.u0.g();
+                q49 q49Var2 = privacyControlActivity.v0;
+                if (!g) {
+                    q49Var2.K(86);
+                    privacyControlActivity.w0.e.d();
                     return;
                 }
-                d31.b0(privacySettingsActivity).Q(2131623982, 36, M0).j();
+                q49Var2.I(0, false, false);
                 return;
             case 2:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.e7;
+                boolean g2 = profileActivity.r0.g();
+                q49 q49Var3 = profileActivity.V;
+                if (!g2) {
+                    q49Var3.K(86);
+                    profileActivity.W.K(86);
+                    pr8 pr8Var = profileActivity.a0;
+                    if (pr8Var != null) {
+                        mr8 i = pr8.i(14, pr8Var.a);
+                        if (i != null && (q49Var = i.k) != null) {
+                            q49Var.start();
+                        }
+                    } else {
+                        profileActivity.s.d();
+                    }
+                    tnb tnbVar = profileActivity.N2;
+                    if (tnbVar != null) {
+                        tnbVar.getImageView().d();
+                        return;
+                    }
+                    return;
+                }
+                q49Var3.I(0, false, false);
+                profileActivity.W.I(0, false, false);
+                return;
             case 3:
-            default:
-                id o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
-                privacySettingsActivity.c = o;
-                o.j0 = false;
-                if (privacySettingsActivity.T != privacySettingsActivity.U) {
-                    yac userConfig = privacySettingsActivity.getUserConfig();
-                    boolean z = privacySettingsActivity.U;
-                    userConfig.V = z;
-                    privacySettingsActivity.T = z;
-                    privacySettingsActivity.getUserConfig().u(false);
-                }
-                lv2 contactsController = privacySettingsActivity.getContactsController();
-                on8 on8Var = new on8(privacySettingsActivity, (byte) 1);
-                contactsController.K();
-                TLRPC.TL_contacts_deleteContacts tL_contacts_deleteContacts = new TLRPC.TL_contacts_deleteContacts();
-                int size = contactsController.f0.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    tL_contacts_deleteContacts.id.add(contactsController.getMessagesController().o1(((TLRPC.TL_contact) contactsController.f0.get(i2)).user_id));
-                }
-                contactsController.getConnectionsManager().sendRequest(tL_contacts_deleteContacts, new ql(contactsController, on8Var, (byte) 26));
+                hm.t1((g52) obj);
                 return;
             case 4:
-                privacySettingsActivity.getClass();
-                qh6 qh6Var = new qh6();
-                on8 on8Var2 = new on8(privacySettingsActivity, (byte) 2);
-                qh6Var.G = (byte) 3;
-                qh6Var.a = 12;
-                qh6Var.e0 = on8Var2;
-                privacySettingsActivity.presentFragment(qh6Var);
+                ((qj9) obj).P0 = null;
+                return;
+            case 5:
+                hm.t1((cz9) obj);
+                return;
+            case 6:
+                ((g4a) obj).w(0.0f);
+                return;
+            case 7:
+                ShareActivity shareActivity = (ShareActivity) obj;
+                int i2 = ShareActivity.b;
+                if (!shareActivity.isFinishing()) {
+                    shareActivity.finish();
+                }
+                shareActivity.a = null;
+                return;
+            case 8:
+                ((naa) obj).run();
+                return;
+            case 9:
+                ((wd9) obj).run();
+                return;
+            case 10:
+                lfb lfbVar = (lfb) obj;
+                if (dialogInterface == lfbVar.v0) {
+                    lfbVar.v0 = null;
+                    lfbVar.U();
+                    return;
+                }
+                return;
+            case 11:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.r = null;
+                themeActivity.h = null;
+                themeActivity.n = null;
+                return;
+            case 12:
+                ThemeEditorView themeEditorView = ((s) obj).d;
+                themeEditorView.n = null;
+                if (themeEditorView.d != null) {
+                    hm.s3(themeEditorView.j, themeEditorView.c, themeEditorView.i);
+                    try {
+                        themeEditorView.j.addView(themeEditorView.c, themeEditorView.i);
+                        themeEditorView.e();
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            case 13:
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
+                twoStepVerificationActivity.getNotificationCenter().k(54, new Object[0]);
+                twoStepVerificationActivity.finishFragment();
+                return;
+            case 14:
+                ((pnc) obj).u0.b();
+                return;
+            case 15:
+                l0c l0cVar = (l0c) obj;
+                if (l0cVar != null) {
+                    l0cVar.run();
+                    return;
+                }
+                return;
+            case 16:
+                TLRPC.User user = (TLRPC.User) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new jxc(user));
+                    return;
+                }
+                return;
+            default:
+                jxc jxcVar = (jxc) obj;
+                EditTextBoldCursor editTextBoldCursor = jxcVar.I;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    hm.E3(jxcVar.I);
+                    return;
+                }
                 return;
         }
     }

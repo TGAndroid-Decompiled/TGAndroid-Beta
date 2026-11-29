@@ -1,18 +1,12 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
+import java.io.IOException;
 public abstract class mud {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.g(bundle);
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            okb.i(e);
         }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
     }
 }

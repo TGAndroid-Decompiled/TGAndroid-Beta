@@ -1,42 +1,60 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import android.util.SparseArray;
 public final class ln7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final t99[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+    public static final SparseArray a;
+    public static final ln7[] b;
+    ln7 EF0;
 
-    public ln7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, t99[] t99VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = wn7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = t99VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
+    static {
+        Enum r0 = new Enum("MOBILE", 0);
+        Enum r1 = new Enum("WIFI", 1);
+        Enum r3 = new Enum("MOBILE_MMS", 2);
+        Enum r5 = new Enum("MOBILE_SUPL", 3);
+        Enum r7 = new Enum("MOBILE_DUN", 4);
+        Enum r9 = new Enum("MOBILE_HIPRI", 5);
+        Enum r11 = new Enum("WIMAX", 6);
+        Enum r13 = new Enum("BLUETOOTH", 7);
+        Enum r15 = new Enum("DUMMY", 8);
+        Enum r14 = new Enum("ETHERNET", 9);
+        Enum r12 = new Enum("MOBILE_FOTA", 10);
+        Enum r10 = new Enum("MOBILE_IMS", 11);
+        Enum r8 = new Enum("MOBILE_CBS", 12);
+        Enum r6 = new Enum("WIFI_P2P", 13);
+        Enum r4 = new Enum("MOBILE_IA", 14);
+        Enum r2 = new Enum("MOBILE_EMERGENCY", 15);
+        Enum r62 = new Enum("PROXY", 16);
+        Enum r42 = new Enum("VPN", 17);
+        Enum r22 = new Enum("NONE", 18);
+        b = new ln7[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r14, r12, r10, r8, r6, r4, r2, r62, r42, r22};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r62);
+        sparseArray.put(17, r42);
+        sparseArray.put(-1, r22);
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat == null && (i = this.g) != 0) {
-            IconCompat e = IconCompat.e(null, "", i);
-            this.b = e;
-            return e;
-        }
-        return iconCompat;
+    public static ln7 valueOf(String str) {
+        return (ln7) Enum.valueOf(ln7.class, str);
+    }
+
+    public static ln7[] values() {
+        return (ln7[]) b.clone();
     }
 }

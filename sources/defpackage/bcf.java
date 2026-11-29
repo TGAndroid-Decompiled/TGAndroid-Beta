@@ -1,3 +1,3 @@
 package defpackage;
-public final class bcf extends v3d implements rff {
+public final class bcf extends tmf {
 }

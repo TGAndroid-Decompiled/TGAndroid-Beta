@@ -1,58 +1,39 @@
 package defpackage;
 
-import android.view.View;
-public final class ef2 implements ff7, fd, s69, t69 {
+import org.telegram.tgnet.tl.TL_stories;
+public final class ef2 implements rfc {
     public final byte a;
-    public final bg2 b;
+    public final uf2 b;
 
-    public ef2(bg2 bg2Var, byte b) {
+    public ef2(uf2 uf2Var, byte b) {
         this.a = b;
-        this.b = bg2Var;
+        this.b = uf2Var;
     }
 
     @Override
-    public final boolean C(View view) {
-        return false;
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, View view) {
-        this.b.r0(i, view);
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        bg2 bg2Var = this.b;
-        if (bg2Var.getParentActivity() != null) {
-            j79 adapter = bg2Var.c.getAdapter();
-            xf2 xf2Var = bg2Var.a;
-            if (adapter == xf2Var) {
-                return bg2Var.h0(xf2Var.E(i), false, view);
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void run(long j) {
-        this.b.s0(j);
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
+    public final void a(Object obj) {
         byte b = this.a;
-        bg2 bg2Var = this.b;
+        uf2 uf2Var = this.b;
         switch (b) {
-            case 1:
-                bg2Var.y0();
+            case 0:
+                uf2Var.Y1 = (TL_stories.TL_premium_boostsStatus) obj;
+                uf2Var.X1 = true;
+                uf2Var.V0(true);
+                uf2Var.W1 = false;
                 return;
             default:
-                bg2Var.finishFragment();
+                wh1 wh1Var = (wh1) obj;
+                if (uf2Var.getContext() != null) {
+                    zv1 zv1Var = uf2Var.u1;
+                    j66 j66Var = new j66(22, uf2Var.a, uf2Var.J0, uf2Var.getContext(), zv1Var);
+                    j66Var.s1(wh1Var);
+                    j66Var.r1(uf2Var.Y1, true);
+                    j66Var.t1(uf2Var.u1.a());
+                    j66Var.L2 = new df2(uf2Var, (byte) 2);
+                    j66Var.show();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final void u(View view, float f, float f2) {
     }
 }

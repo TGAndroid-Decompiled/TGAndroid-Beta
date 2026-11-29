@@ -1,17 +1,35 @@
 package defpackage;
-public final class kwd implements zq7 {
-    public static final kwd a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.location.LocationRequest;
+public final class kwd extends c4 {
+    public static final Parcelable.Creator<kwd> CREATOR = new iod((byte) 28);
+    public final LocationRequest a;
+
+    public kwd(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kwd.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof kwd) {
+            return fye.a(this.a, ((kwd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.s(parcel, r);
     }
 }

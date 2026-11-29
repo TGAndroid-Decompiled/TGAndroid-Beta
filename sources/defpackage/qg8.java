@@ -1,27 +1,29 @@
 package defpackage;
-public final class qg8 extends xo4 {
-    public final zrb f;
 
-    public qg8(asb asbVar) {
-        super(asbVar);
-        this.f = new zrb();
+import android.animation.ValueAnimator;
+public final class qg8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sg8 b;
+
+    public qg8(sg8 sg8Var, byte b) {
+        this.a = b;
+        this.b = sg8Var;
     }
 
     @Override
-    public final xrb f(int i, xrb xrbVar, boolean z) {
-        asb asbVar = this.e;
-        xrb f = asbVar.f(i, xrbVar, z);
-        if (asbVar.m(f.c, this.f, 0L).a()) {
-            Object obj = xrbVar.a;
-            Object obj2 = xrbVar.b;
-            int i2 = xrbVar.c;
-            long j = xrbVar.d;
-            long j2 = xrbVar.e;
-            ea eaVar = ea.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sg8 sg8Var = this.b;
+        switch (b) {
+            case 0:
+                sg8Var.getClass();
+                sg8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sg8Var.invalidate();
+                return;
+            default:
+                sg8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sg8Var.invalidate();
+                return;
         }
-        f.f = true;
-        return f;
     }
 }

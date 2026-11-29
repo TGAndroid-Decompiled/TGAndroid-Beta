@@ -1,51 +1,24 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class zx3 extends zo {
-    public final ly3 c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public abstract class zx3 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final v51 g;
+    public final mn h;
 
-    public zx3(ly3 ly3Var) {
-        this.c = ly3Var;
+    public zx3(dy3 dy3Var) {
+        this.g = new v51(dy3Var);
+        this.h = new mn(350L, dy3Var, r53.h);
     }
 
-    @Override
-    public final int i(int i) {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        TLRPC.StickerSet stickerSet;
-        ly3 ly3Var = this.c;
-        u55 u55Var = ly3Var.x1;
-        xx3 xx3Var = ly3Var.o1;
-        iw iwVar = ly3Var.q1;
-        if (iwVar.getAdapter() != null && iwVar.getAdapter().d(i) == 1) {
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = xx3Var.c;
-                if (i2 >= arrayListArr.length) {
-                    break;
-                }
-                int size = arrayListArr[i2].size();
-                if (xx3Var.c.length > 1) {
-                    size = Math.min(u55Var.J << 1, size);
-                }
-                i3 += size + 2;
-                if (i < i3) {
-                    break;
-                }
-                i2++;
-            }
-            ArrayList arrayList = xx3Var.b;
-            if (arrayList != null && i2 < arrayList.size()) {
-                tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) xx3Var.b.get(i2);
-            } else {
-                tL_messages_stickerSet = null;
-            }
-            if (tL_messages_stickerSet != null && (stickerSet = tL_messages_stickerSet.set) != null && !stickerSet.emojis) {
-                return 8;
-            }
-            return 5;
-        }
-        return u55Var.J;
+    public abstract void a(Canvas canvas, float f, float f2);
+
+    public void b(boolean z) {
     }
 }

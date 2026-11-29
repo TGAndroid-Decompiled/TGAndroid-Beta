@@ -1,29 +1,44 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class zkf extends wbf {
-    public final llf h;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class zkf extends mkf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public zkf(llf llfVar) {
-        super((byte) 2);
-        this.h = llfVar;
+    public zkf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
     @Override
-    public final Object get(int i) {
-        llf llfVar = this.h;
-        i6f.a(i, llfVar.r ? 1 : 0);
-        Object[] objArr = llfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final void close() {
+        a3.j(this);
     }
 
     @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        dlf dlfVar = new dlf(Executors.callable(runnable, null));
+        return new okf(dlfVar, this.b.schedule(dlfVar, j, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        ykf ykfVar = new ykf(runnable);
+        return new okf(ykfVar, this.b.scheduleAtFixedRate(ykfVar, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        ykf ykfVar = new ykf(runnable);
+        return new okf(ykfVar, this.b.scheduleWithFixedDelay(ykfVar, j, j2, timeUnit));
+    }
+
+    @Override
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        dlf dlfVar = new dlf(callable);
+        return new okf(dlfVar, this.b.schedule(dlfVar, j, timeUnit));
     }
 }

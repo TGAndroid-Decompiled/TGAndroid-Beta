@@ -1,24 +1,26 @@
 package defpackage;
-public final class zj8 {
-    public final String a;
 
-    public zj8(String str) {
-        str.getClass();
-        this.a = str;
+import android.animation.ValueAnimator;
+public final class zj8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ik8 b;
+
+    public zj8(ik8 ik8Var, byte b) {
+        this.a = b;
+        this.b = ik8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zj8) {
-            return ur5.a(this.a, ((zj8) obj).a);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ik8 ik8Var = this.b;
+        switch (b) {
+            case 0:
+                ik8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                ik8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a;
     }
 }

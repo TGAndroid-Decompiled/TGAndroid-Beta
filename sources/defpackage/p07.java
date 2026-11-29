@@ -1,42 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import android.text.TextUtils;
 public final class p07 {
-    public byte a = 0;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public float f;
-    public TLRPC.Photo g;
-    public TLRPC.Document h;
-    public TLRPC.Document i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public boolean n;
+    public t07 a;
 
-    public final boolean a() {
-        if (this.a == 1) {
-            return true;
+    public p07(String str, int i, int i2) {
+        if (str != null) {
+            if (!TextUtils.isEmpty(str)) {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    t07 t07Var = new t07(str, i, i2);
+                    e55.b(i, i2, str);
+                    this.a = t07Var;
+                    return;
+                }
+                this.a = new t07(str, i, i2);
+                return;
+            }
+            no5.i("packageName should be nonempty");
+            throw null;
         }
-        return false;
+        w3d.j("package shouldn't be null");
+        throw null;
     }
 
-    public final boolean b() {
-        if (this.a == 2) {
-            if (!this.b && !this.c && !this.d) {
-                if (this.g != null) {
-                    return true;
-                }
-                return false;
-            } else if (this.h != null) {
-                return true;
-            } else {
-                return false;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return false;
+        if (!(obj instanceof p07)) {
+            return false;
+        }
+        return this.a.equals(((p07) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

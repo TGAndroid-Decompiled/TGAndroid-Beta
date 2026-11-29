@@ -1,79 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 public final class q0b implements Runnable {
     public final byte a;
-    public final w1b b;
-    public final ArrayList c;
+    public final my0[] b;
+    public final Context c;
 
-    public q0b(w1b w1bVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = w1bVar;
-        this.c = arrayList;
+    public q0b(Context context, my0[] my0VarArr) {
+        this.a = (byte) 0;
+        this.c = context;
+        this.b = my0VarArr;
     }
 
     @Override
     public final void run() {
-        boolean z;
+        my0 my0Var;
+        e eVar;
         byte b = this.a;
-        int i = 0;
-        ArrayList arrayList = this.c;
-        w1b w1bVar = this.b;
+        Context context = this.c;
+        my0[] my0VarArr = this.b;
         switch (b) {
             case 0:
-                v5b v5bVar = w1bVar.D0;
-                v5bVar.getClass();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (true) {
-                    if (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        if (!v5bVar.j.containsKey((Integer) obj)) {
-                            z = true;
-                        }
-                    } else {
-                        z = false;
-                    }
+                rta rtaVar = new rta(context);
+                if (!hm.O1() && !hm.s1(my0VarArr[0].i1) && (my0Var = my0VarArr[0]) != null && (eVar = my0Var.i1) != null) {
+                    rtaVar.Y(eVar);
                 }
-                if (!v5bVar.q(0, arrayList, z)) {
-                    w1bVar.l0();
-                    w1bVar.q0();
-                    return;
-                }
+                rtaVar.show();
+                return;
+            case 1:
+                my0VarArr[0].dismiss();
+                m11.u(context, nd6.M0(2131751968, null));
+                return;
+            case 2:
+                my0VarArr[0].dismiss();
+                m11.w(context, nd6.M0(2131751963, null), false);
                 return;
             default:
-                ArrayList arrayList2 = w1bVar.w0;
-                ArrayList arrayList3 = w1bVar.v0;
-                w1bVar.A0 = false;
-                if (!arrayList.isEmpty()) {
-                    int size2 = arrayList.size();
-                    for (int i3 = 0; i3 < size2; i3++) {
-                        r47 r47Var = (r47) arrayList.get(i3);
-                        int i4 = w1bVar.t0.get(r47Var.e1(), -1);
-                        if (i4 >= 0 && ((t1b) arrayList3.get(i4)).b() == r47Var.e1()) {
-                            ((t1b) arrayList3.get(i4)).b = r47Var;
-                        }
-                    }
-                    arrayList2.clear();
-                    int size3 = arrayList3.size();
-                    while (true) {
-                        if (i < size3) {
-                            t1b t1bVar = (t1b) arrayList3.get(i);
-                            if (t1bVar.b == null) {
-                                w1bVar.s0 = t1bVar.b();
-                            } else {
-                                arrayList2.add(t1bVar);
-                                i++;
-                            }
-                        }
-                    }
-                    w1bVar.q0();
-                    w1bVar.T.setItemAnimator(null);
-                    w1bVar.C0.e();
-                    return;
-                }
+                my0VarArr[0].dismiss();
+                m11.u(context, nd6.M0(2131751960, null));
                 return;
         }
+    }
+
+    public q0b(my0[] my0VarArr, Context context, byte b) {
+        this.a = b;
+        this.b = my0VarArr;
+        this.c = context;
     }
 }

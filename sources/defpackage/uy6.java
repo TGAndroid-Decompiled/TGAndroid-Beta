@@ -1,45 +1,49 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.os.Bundle;
 import j$.util.Objects;
-public class uy6 {
-    public final String a;
+public final class uy6 {
+    public final o07 a;
     public final int b;
     public final int c;
+    public final boolean d;
+    public final ty6 e;
+    public final Bundle f;
 
-    public uy6(String str, int i, int i2) {
-        this.a = str;
+    public uy6(o07 o07Var, int i, int i2, boolean z, ty6 ty6Var, Bundle bundle) {
+        this.a = o07Var;
         this.b = i;
         this.c = i2;
+        this.d = z;
+        this.e = ty6Var;
+        this.f = bundle;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof uy6)) {
             return false;
         }
-        uy6 uy6Var = (uy6) obj;
-        int i = uy6Var.c;
-        String str = uy6Var.a;
-        int i2 = uy6Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
+        if (this == obj) {
             return true;
-        } else {
-            return false;
         }
+        uy6 uy6Var = (uy6) obj;
+        ty6 ty6Var = uy6Var.e;
+        ty6 ty6Var2 = this.e;
+        if (ty6Var2 == null && ty6Var == null) {
+            return this.a.equals(uy6Var.a);
+        }
+        return Objects.equals(ty6Var2, ty6Var);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return Objects.hash(this.e, this.a);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        o07 o07Var = this.a;
+        sb.append(o07Var.a.a);
+        sb.append(", uid=");
+        return mk9.l(sb, o07Var.a.c, "}");
     }
 }

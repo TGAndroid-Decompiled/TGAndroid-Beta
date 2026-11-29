@@ -4,135 +4,166 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class h97 implements RequestDelegate {
-    public final byte a = 1;
-    public final uc7 b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final long o;
-    public final int p;
-    public final boolean q;
-    public final int r;
-    public final boolean s;
-    public final boolean t;
+    public final byte a;
+    public final ye7 b;
+    public final long c;
 
-    public h97(uc7 uc7Var, int i, int i2, long j, long j2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = uc7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
+    public h97(ye7 ye7Var, long j, byte b) {
+        this.a = b;
+        this.b = ye7Var;
+        this.c = j;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        switch (this.a) {
+        byte b = this.a;
+        long j = this.c;
+        ye7 ye7Var = this.b;
+        switch (b) {
             case 0:
-                uc7 uc7Var = this.b;
-                long j = this.e;
-                long j2 = this.f;
-                int i2 = this.c;
-                int i3 = this.d;
-                int i4 = this.g;
-                int i5 = this.h;
-                int i6 = this.i;
-                int i7 = this.j;
-                int i8 = this.k;
-                int i9 = this.l;
-                int i10 = this.m;
-                int i11 = this.n;
-                long j3 = this.o;
-                int i12 = this.p;
-                boolean z = this.q;
-                int i13 = this.r;
-                boolean z2 = this.s;
-                boolean z3 = this.t;
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+                    ye7Var.T3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
+                    return;
+                }
+                return;
+            case 1:
+                if (tL_error == null) {
+                    ye7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 2:
+                if (tL_error == null) {
+                    ye7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 3:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    ye7Var.X3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                }
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 4:
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 5:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    ye7Var.X3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
+                }
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 6:
+                if (tL_error == null) {
+                    hm.c3(new ya7(ye7Var, tLObject, j));
+                    return;
+                }
+                return;
+            case 7:
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                } else {
+                    ye7Var.getClass();
+                    return;
+                }
+            case 8:
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                } else {
+                    ye7Var.getClass();
+                    return;
+                }
+            case 9:
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 10:
+                ye7Var.getMessagesStorage().r1(j);
+                return;
+            case 11:
+                if (tL_error == null) {
+                    ye7Var.Z3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                    return;
+                }
+                return;
+            case 12:
                 if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    if (!(messages_messages instanceof TLRPC.TL_messages_messagesNotModified)) {
-                        uc7Var.U3(messages_messages, messages_messages.messages.size(), j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
+                    ye7 ye7Var2 = this.b;
+                    nh7 messagesStorage = ye7Var2.getMessagesStorage();
+                    int i = tL_chatOnlines.onlines;
+                    aq3 aq3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    aq3Var.c(new mf7(messagesStorage, i, j2, (byte) 7));
+                    hm.c3(new as6(ye7Var2, j2, tL_chatOnlines, (byte) 2));
+                    return;
+                }
+                return;
+            case 13:
+                if (tL_error == null) {
+                    ye7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    hm.d3(new w97(ye7Var, j, (byte) 21), 1000L);
+                    return;
+                }
+                return;
+            case 14:
+                if (tL_error == null) {
+                    ye7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    hm.d3(new w97(ye7Var, j, (byte) 20), 1000L);
+                    return;
+                }
+                ye7Var.getClass();
+                return;
+            case 15:
+                if (j != 0) {
+                    ye7Var.getMessagesStorage().r1(j);
+                }
+                if (tLObject != null) {
+                    ye7Var.Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 16:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    long j3 = -j;
+                    if (ye7Var.O0(j3) == null) {
+                        ye7Var.f3(0, j3, true);
                         return;
                     }
                     return;
-                } else if (tL_error != null && "SHORTCUT_INVALID".equals(tL_error.text)) {
-                    uc7Var.U3(new TLRPC.TL_messages_messages(), 0, j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
+                } else if (tL_error != null && tL_error.code == 400) {
+                    ye7Var.f3(0, -j, true);
                     return;
                 } else {
                     return;
                 }
             default:
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    if (!(messages_messages2 instanceof TLRPC.TL_messages_messagesNotModified)) {
-                        int i14 = this.d;
-                        if (i14 != 0 && !messages_messages2.messages.isEmpty()) {
-                            i = ((TLRPC.Message) c00.g(1, messages_messages2.messages)).id;
-                            int size = messages_messages2.messages.size() - 1;
-                            while (true) {
-                                if (size >= 0) {
-                                    TLRPC.Message message = messages_messages2.messages.get(size);
-                                    if (message.date > i14) {
-                                        i = message.id;
-                                    } else {
-                                        size--;
-                                    }
-                                }
-                            }
-                        } else {
-                            i = this.c;
-                        }
-                        this.b.U3(messages_messages2, messages_messages2.messages.size(), this.e, this.f, this.g, i, i14, false, this.h, this.i, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                        return;
-                    }
-                    return;
-                }
+                hm.c3(new ya7(ye7Var, j, tLObject));
                 return;
         }
-    }
-
-    public h97(uc7 uc7Var, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = uc7Var;
-        this.e = j;
-        this.f = j2;
-        this.c = i;
-        this.d = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
     }
 }

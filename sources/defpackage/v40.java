@@ -1,6 +1,7 @@
 package defpackage;
-public abstract class v40 {
-    public abstract void a(int i, CharSequence charSequence);
-
-    public abstract void b(gj0 gj0Var);
+public class v40 extends Exception {
+    public v40(String str) {
+        super(str);
+        hze.g(str, "Detail message must not be empty");
+    }
 }

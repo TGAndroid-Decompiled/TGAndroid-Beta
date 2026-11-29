@@ -1,69 +1,102 @@
 package defpackage;
 
-import java.util.Map;
-public final class uh5 extends ys9 {
-    public final Map K;
-    public hr3 L;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
+public final class uh5 {
+    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
+    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
+    public static final int[][] c;
+    public static final int[][] d;
 
-    public uh5(rx6 rx6Var, pr3 pr3Var, mr3 mr3Var, Map map) {
-        super(rx6Var, pr3Var, mr3Var);
-        this.K = map;
+    static {
+        int[][] iArr;
+        int[][] iArr2;
+        int[][] iArr3;
+        Class cls = Integer.TYPE;
+        int[][] iArr4 = (int[][]) Array.newInstance(cls, 5, 256);
+        c = iArr4;
+        iArr4[0][32] = 1;
+        int i = 65;
+        while (true) {
+            iArr = c;
+            if (i > 90) {
+                break;
+            }
+            iArr[0][i] = i - 63;
+            i++;
+        }
+        iArr[1][32] = 1;
+        int i2 = 97;
+        while (true) {
+            iArr2 = c;
+            if (i2 > 122) {
+                break;
+            }
+            iArr2[1][i2] = i2 - 95;
+            i2++;
+        }
+        iArr2[2][32] = 1;
+        int i3 = 48;
+        while (true) {
+            iArr3 = c;
+            if (i3 > 57) {
+                break;
+            }
+            iArr3[2][i3] = i3 - 46;
+            i3++;
+        }
+        int[] iArr5 = iArr3[2];
+        iArr5[44] = 12;
+        iArr5[46] = 13;
+        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, 124, 126, 127};
+        for (int i4 = 0; i4 < 28; i4++) {
+            c[3][iArr6[i4]] = i4;
+        }
+        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 39, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 123, 125};
+        for (int i5 = 0; i5 < 31; i5++) {
+            int i6 = iArr7[i5];
+            if (i6 > 0) {
+                c[4][i6] = i5;
+            }
+        }
+        int[][] iArr8 = (int[][]) Array.newInstance(cls, 6, 6);
+        d = iArr8;
+        for (int[] iArr9 : iArr8) {
+            Arrays.fill(iArr9, -1);
+        }
+        int[][] iArr10 = d;
+        iArr10[0][4] = 0;
+        int[] iArr11 = iArr10[1];
+        iArr11[4] = 0;
+        iArr11[0] = 28;
+        iArr10[3][4] = 0;
+        int[] iArr12 = iArr10[2];
+        iArr12[4] = 0;
+        iArr12[0] = 15;
     }
 
-    @Override
-    public final ko4 q(ko4 ko4Var) {
-        hr3 hr3Var;
-        hr3 hr3Var2 = this.L;
-        if (hr3Var2 == null) {
-            hr3Var2 = ko4Var.x;
-        }
-        if (hr3Var2 != null && (hr3Var = (hr3) this.K.get(hr3Var2.c)) != null) {
-            hr3Var2 = hr3Var;
-        }
-        vf7 vf7Var = ko4Var.m;
-        vf7 vf7Var2 = null;
-        if (vf7Var != null) {
-            tf7[] tf7VarArr = vf7Var.a;
-            int length = tf7VarArr.length;
-            int i = 0;
+    public static LinkedList a(LinkedList linkedList) {
+        LinkedList linkedList2 = new LinkedList();
+        Iterator it = linkedList.iterator();
+        while (it.hasNext()) {
+            b3b b3bVar = (b3b) it.next();
+            Iterator it2 = linkedList2.iterator();
             while (true) {
-                if (i < length) {
-                    tf7 tf7Var = tf7VarArr[i];
-                    if ((tf7Var instanceof ym8) && "com.apple.streaming.transportStreamTimestamp".equals(((ym8) tf7Var).b)) {
-                        break;
+                if (it2.hasNext()) {
+                    b3b b3bVar2 = (b3b) it2.next();
+                    if (!b3bVar2.c(b3bVar)) {
+                        if (b3bVar.c(b3bVar2)) {
+                            it2.remove();
+                        }
                     }
-                    i++;
                 } else {
-                    i = -1;
+                    linkedList2.addFirst(b3bVar);
                     break;
                 }
             }
-            if (i != -1) {
-                if (length != 1) {
-                    tf7[] tf7VarArr2 = new tf7[length - 1];
-                    for (int i2 = 0; i2 < length; i2++) {
-                        if (i2 != i) {
-                            tf7VarArr2[i2 < i ? i2 : i2 - 1] = tf7VarArr[i2];
-                        }
-                    }
-                    vf7Var2 = new vf7(tf7VarArr2);
-                }
-            }
-            if (hr3Var2 == ko4Var.x || vf7Var != ko4Var.m) {
-                jo4 a = ko4Var.a();
-                a.w = hr3Var2;
-                a.l = vf7Var;
-                ko4Var = new ko4(a);
-            }
-            return super.q(ko4Var);
         }
-        vf7Var = vf7Var2;
-        if (hr3Var2 == ko4Var.x) {
-        }
-        jo4 a2 = ko4Var.a();
-        a2.w = hr3Var2;
-        a2.l = vf7Var;
-        ko4Var = new ko4(a2);
-        return super.q(ko4Var);
+        return linkedList2;
     }
 }

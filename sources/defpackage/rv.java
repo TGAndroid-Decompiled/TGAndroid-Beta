@@ -1,163 +1,99 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.view.MotionEvent;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.webkit.WebChromeClient;
+import android.widget.FrameLayout;
+import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class rv extends View implements zlb, ew {
-    public final xi5 a;
-    public final ex b;
-    public cw c;
-    public int d;
-    public int e;
-    public TL_iv.pageBlockSubheader f;
+public final class rv extends WebChromeClient {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public rv(Activity activity, xi5 xi5Var, ex exVar) {
-        super(activity);
-        this.a = xi5Var;
-        this.b = exVar;
+    public rv(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public int getBoundLeft() {
-        cw cwVar = this.c;
-        if (cwVar == null) {
-            return -1;
-        }
-        int i = cwVar.s;
-        return ik8.h(this.a, 18.0f, cwVar.k() + i);
-    }
-
-    @Override
-    public int getBoundRight() {
-        cw cwVar = this.c;
-        if (cwVar == null) {
-            return -1;
-        }
-        int i = cwVar.s;
-        return ik8.C(this.a, 18.0f, cwVar.l() + i);
-    }
-
-    @Override
-    public int getLastLineBoundRight() {
-        cw cwVar = this.c;
-        if (cwVar == null) {
-            return -1;
-        }
-        int i = cwVar.s;
-        return ik8.C(this.a, 18.0f, cwVar.m() + i);
-    }
-
-    public int getMinWidth() {
-        return ik8.a(this);
-    }
-
-    @Override
-    public final void k(ArrayList arrayList) {
-        cw cwVar = this.c;
-        if (cwVar != null) {
-            arrayList.add(cwVar);
+    public final void onHideCustomView() {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                super.onHideCustomView();
+                o oVar = ((j) callback).y;
+                if (oVar.P != null) {
+                    oVar.Q.setVisibility(4);
+                    oVar.Q.removeView(oVar.P);
+                    WebChromeClient.CustomViewCallback customViewCallback = oVar.T;
+                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
+                        oVar.T.onCustomViewHidden();
+                    }
+                    oVar.P = null;
+                    return;
+                }
+                return;
+            default:
+                super.onHideCustomView();
+                nw3 nw3Var = (nw3) callback;
+                FrameLayout frameLayout = nw3Var.o1;
+                if (nw3Var.n1 != null) {
+                    nw3Var.b.setVisibility(0);
+                    frameLayout.setVisibility(4);
+                    frameLayout.removeView(nw3Var.n1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = nw3Var.p1;
+                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
+                        nw3Var.p1.onCustomViewHidden();
+                    }
+                    nw3Var.n1 = null;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cw cwVar = this.c;
-        if (cwVar != null) {
-            cwVar.i(this);
+    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                o oVar = ((j) callback).y;
+                if (oVar.P != null) {
+                    customViewCallback.onCustomViewHidden();
+                    return;
+                }
+                oVar.P = view;
+                oVar.T = customViewCallback;
+                hm.d3(new c1(this, (byte) 23), 100L);
+                return;
+            default:
+                nw3 nw3Var = (nw3) callback;
+                FrameLayout frameLayout = nw3Var.o1;
+                if (nw3Var.n1 == null && !nw3Var.I0()) {
+                    nw3Var.G0();
+                    nw3Var.n1 = view;
+                    nw3Var.b.setVisibility(4);
+                    frameLayout.setVisibility(0);
+                    frameLayout.addView(view, dve.c(-1.0f, -1));
+                    nw3Var.p1 = customViewCallback;
+                    return;
+                }
+                customViewCallback.onCustomViewHidden();
+                return;
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cw cwVar = this.c;
-        if (cwVar != null) {
-            cwVar.f(this);
+    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
+        switch (this.a) {
+            case 0:
+                onShowCustomView(view, customViewCallback);
+                return;
+            default:
+                onShowCustomView(view, customViewCallback);
+                return;
         }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.f != null && this.c != null) {
-            canvas.save();
-            canvas.translate(this.d, this.e);
-            o.s(this.a, canvas, this, 0);
-            this.c.d(canvas, this);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        cw cwVar = this.c;
-        if (cwVar == null) {
-            return;
-        }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, cwVar)));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        rv rvVar;
-        int i3;
-        Layout.Alignment alignment;
-        int size = View.MeasureSpec.getSize(i);
-        xi5 xi5Var = this.a;
-        xi5Var.getClass();
-        this.d = hl.L(18.0f);
-        xi5Var.getClass();
-        this.e = hl.L(8.0f);
-        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
-        if (pageblocksubheader != null) {
-            TL_iv.RichText richText = pageblocksubheader.text;
-            xi5 xi5Var2 = this.a;
-            int h = ik8.h(xi5Var2, 36.0f, size);
-            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
-            ex exVar = this.b;
-            if (exVar != null && exVar.H) {
-                alignment = o0b.a();
-            } else {
-                alignment = Layout.Alignment.ALIGN_NORMAL;
-            }
-            rvVar = this;
-            cw n = o.n(xi5Var2, rvVar, null, richText, h, 0, pageblocksubheader2, alignment, 0, this.b);
-            rvVar.c = n;
-            if (n != null) {
-                int height = n.d.getHeight() + rvVar.e;
-                int i4 = rvVar.e;
-                i3 = height + i4;
-                cw cwVar = rvVar.c;
-                cwVar.s = rvVar.d;
-                cwVar.w = i4;
-            } else {
-                i3 = 0;
-            }
-        } else {
-            rvVar = this;
-            i3 = 1;
-        }
-        rvVar.setMeasuredDimension(size, i3);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
-        this.f = pageblocksubheader;
-        requestLayout();
     }
 }

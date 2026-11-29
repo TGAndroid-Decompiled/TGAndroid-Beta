@@ -1,82 +1,35 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.HashSet;
-public final class eq2 {
-    public String a = null;
-    public final HashSet b;
-    public final HashSet c;
-    public byte d;
-    public boolean e;
-    public tq2 f;
-    public final HashSet g;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class eq2 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final Object d;
 
-    public eq2(Class cls, Class... clsArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(i09.a(cls));
-        for (Class cls2 : clsArr) {
-            bwe.a(cls2, "Null interface");
-            this.b.add(i09.a(cls2));
-        }
+    public eq2(int i, int i2, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = obj;
     }
 
-    public final void a(qe3 qe3Var) {
-        if (!this.b.contains(qe3Var.a)) {
-            this.c.add(qe3Var);
-        } else {
-            lq5.j("Components are not allowed to depend on interfaces they themselves provide.");
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((ie[]) obj)[0] = null;
+                return;
+            default:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((kfc) obj).a(null, "CANCELLED");
+                return;
         }
-    }
-
-    public final fq2 b() {
-        boolean z;
-        if (this.f != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            String str = this.a;
-            HashSet hashSet = new HashSet(this.b);
-            HashSet hashSet2 = new HashSet(this.c);
-            byte b = this.d;
-            boolean z2 = this.e;
-            return new fq2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
-        }
-        grb.i("Missing required property: factory.");
-        return null;
-    }
-
-    public final void c(int i) {
-        boolean z;
-        if (this.d == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            this.d = i;
-        } else {
-            grb.i("Instantiation type has already been set.");
-        }
-    }
-
-    public eq2(i09 i09Var, i09... i09VarArr) {
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        this.c = new HashSet();
-        this.d = (byte) 0;
-        this.e = false;
-        this.g = new HashSet();
-        hashSet.add(i09Var);
-        for (i09 i09Var2 : i09VarArr) {
-            bwe.a(i09Var2, "Null interface");
-        }
-        Collections.addAll(this.b, i09VarArr);
     }
 }

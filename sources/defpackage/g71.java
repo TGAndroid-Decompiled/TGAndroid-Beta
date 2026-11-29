@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public final class g71 implements r69 {
-    public final d79 a;
-    public final h71 b;
+import java.util.ArrayList;
+public final class g71 implements Runnable {
+    public final byte a;
+    public final z71 b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final d81 f;
 
-    public g71(h71 h71Var, d79 d79Var) {
-        this.b = h71Var;
-        this.a = d79Var;
+    public g71(z71 z71Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, d81 d81Var, byte b) {
+        this.a = b;
+        this.b = z71Var;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = d81Var;
     }
 
     @Override
-    public final void e(int i, View view) {
-        w71 w71Var = this.b.f;
-        d79 d79Var = this.a;
-        i71 i71Var = (i71) d79Var.getAdapter();
-        p71 p71Var = (p71) i71Var.e.get(i);
-        if (view instanceof jja) {
-            int i2 = w71.H;
-            w71Var.c(p71Var, (r71) i71Var, d79Var);
-            return;
-        }
-        l71 l71Var = w71Var.G;
-        if (l71Var != null) {
-            l71Var.g(p71Var.c, p71Var.d, false);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g71.run():void");
     }
 }

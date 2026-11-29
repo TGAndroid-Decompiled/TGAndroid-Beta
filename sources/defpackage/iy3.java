@@ -1,32 +1,35 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class iy3 implements Runnable {
-    public final byte a;
-    public final jy3 b;
+import java.util.ArrayList;
+public final class iy3 extends ene {
+    public final tk a;
 
-    public iy3(jy3 jy3Var, byte b) {
-        this.a = b;
-        this.b = jy3Var;
+    public iy3(tk tkVar) {
+        this.a = tkVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jy3 jy3Var = this.b;
-        switch (b) {
-            case 0:
-                jy3Var.f.dismiss();
-                return;
-            default:
-                ly3 ly3Var = jy3Var.f;
-                ly3Var.dismiss();
-                e eVar = ly3Var.m1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    xnb.x(null, 2131754428, d31.b0(eVar), null);
-                    return;
-                }
-                return;
+    public final void a(Throwable th) {
+        ((my3) this.a.b).d(th);
+    }
+
+    @Override
+    public final void b(nba nbaVar) {
+        tk tkVar = this.a;
+        tkVar.c = nbaVar;
+        tkVar.a = new si2((nba) tkVar.c, new yk2((byte) 19), ((my3) tkVar.b).h);
+        my3 my3Var = (my3) tkVar.b;
+        ArrayList arrayList = new ArrayList();
+        my3Var.a.writeLock().lock();
+        try {
+            my3Var.c = (byte) 1;
+            arrayList.addAll(my3Var.b);
+            my3Var.b.clear();
+            my3Var.a.writeLock().unlock();
+            my3Var.d.post(new ky3(arrayList, my3Var.c, null));
+        } catch (Throwable th) {
+            my3Var.a.writeLock().unlock();
+            throw th;
         }
     }
 }

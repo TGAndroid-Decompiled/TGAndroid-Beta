@@ -1,843 +1,238 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
 import android.graphics.Shader;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
-import android.os.Message;
-import android.text.TextUtils;
-import android.view.ContextThemeWrapper;
-import android.view.LayoutInflater;
+import android.graphics.SweepGradient;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ListAdapter;
-import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ed implements pw2, ifc, ka1, xj0, una {
-    public final byte a;
-    public int b;
-    public Object c;
+import java.util.Random;
+public final class ed {
+    public float[] D;
+    public float[] E;
+    public float[] F;
+    public int G;
+    public long I;
+    public final cy1 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public final mn e;
+    public final mn f;
+    public long g;
+    public LinearGradient r;
+    public SweepGradient s;
+    public int u;
+    public final Paint h = new Paint(1);
+    private final Path i = new Path();
+    public final Paint j = new Paint(1);
+    public final Paint k = new Paint(1);
+    public final Paint l = new Paint(1);
+    public final Paint m = new Paint(1);
+    public final Paint n = new Paint(1);
+    private final Path o = new Path();
+    public final RectF p = new RectF();
+    public final Matrix q = new Matrix();
+    public float t = -1.0f;
+    public final float[] v = new float[3];
+    public final float[] w = new float[3];
+    public final float[] x = new float[3];
+    public final float[] y = new float[3];
+    public final long[] z = new long[3];
+    public final int[] A = new int[3];
+    public final boolean[] B = new boolean[3];
+    public final Random C = new Random(5905022);
+    public float H = -1.0f;
+    public float J = Float.NaN;
+    public float K = Float.NaN;
+    public final float[] L = new float[5];
+    public final float[] M = new float[5];
+    public final float[] N = new float[5];
+    public final float[] O = new float[5];
+    public final float[] P = new float[5];
+    public final ArrayList Q = new ArrayList();
 
-    public ed(int i, byte b) {
-        this.a = b;
-        switch (b) {
-            case 9:
-                this.c = new long[i];
-                return;
-            case 12:
-                if (i > 0) {
-                    this.c = new Object[i];
-                    return;
-                } else {
-                    lq5.j("The max pool size must be > 0");
-                    throw null;
-                }
-            case 17:
-                this.c = new CountDownLatch(1);
-                this.b = i;
-                return;
-            default:
-                this.c = ByteBuffer.allocate(i);
-                this.b = 0;
-                return;
+    public ed(cy1 cy1Var) {
+        this.a = cy1Var;
+        Random random = new Random(31249L);
+        float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
+        for (int i = 0; i < 5; i++) {
+            this.L[i] = random.nextFloat() * 2.0f;
+            this.M[i] = um8.e(random, 0.55f, 0.75f);
+            this.N[i] = fArr[i] * hm.L(random.nextInt(5) + 9);
+            this.O[i] = hm.L((random.nextFloat() * 1.4f) + 1.6f);
+            this.P[i] = hm.L(random.nextInt(6) + 6);
         }
+        this.e = new mn(cy1Var, 0L, 420L, r53.h);
+        this.f = new mn(cy1Var, 0L, 360L, r53.g);
+        this.i.moveTo(0.0f, -1.0f);
+        this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
+        this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
+        this.i.quadTo(-0.2f, 0.2f, -1.0f, 0.0f);
+        this.i.quadTo(-0.2f, -0.2f, 0.0f, -1.0f);
+        this.i.close();
+        Paint paint = this.k;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = this.k;
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint2.setStrokeCap(cap);
+        this.m.setStyle(style);
+        this.m.setStrokeCap(cap);
     }
 
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final boolean B(String str, da1 da1Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean C(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final String E(boolean z) {
-        return null;
-    }
-
-    @Override
-    public final boolean H() {
-        return false;
-    }
-
-    @Override
-    public final String I() {
-        return null;
-    }
-
-    @Override
-    public final fu5 J(ViewGroup viewGroup) {
-        fu5 G = fu5.G(viewGroup, null, new View(((a72) this.c).getContext()));
-        G.s = (short) 0;
-        G.t = false;
-        String M0 = ob6.M0(2131745998, null);
-        final int i = this.b;
-        G.b(2131232336, M0, new Runnable(this) {
-            public final ed b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r3;
-                int i2 = i;
-                ed edVar = this.b;
-                switch (b) {
-                    case 0:
-                        ((a72) edVar.c).c0(i2);
-                        return;
-                    default:
-                        ((a72) edVar.c).g0(i2, null);
-                        return;
-                }
-            }
-        }, false);
-        G.b(2131232113, ob6.M0(2131751563, null), new Runnable(this) {
-            public final ed b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void run() {
-                byte b = r3;
-                int i2 = i;
-                ed edVar = this.b;
-                switch (b) {
-                    case 0:
-                        ((a72) edVar.c).c0(i2);
-                        return;
-                    default:
-                        ((a72) edVar.c).g0(i2, null);
-                        return;
-                }
-            }
-        }, true);
-        return G;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final boolean Q(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override
-    public final Boolean S(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override
-    public final boolean T() {
-        return true;
-    }
-
-    public final Object U() {
-        Object[] objArr = (Object[]) this.c;
-        int i = this.b;
-        if (i <= 0) {
-            return null;
+    public final void a(float f, int i) {
+        if (this.t == f && this.u == i) {
+            return;
         }
-        int i2 = i - 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        objArr[i2] = null;
-        this.b--;
-        return obj;
+        this.t = f;
+        this.u = i;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, f * 2.2f, 0.0f, new int[]{16777215, 16777215, 956301311, 16777215, 16777215}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.REPEAT);
+        this.r = linearGradient;
+        this.j.setShader(linearGradient);
+        SweepGradient sweepGradient = new SweepGradient(0.0f, 0.0f, new int[]{9497855, 9497855, -1935871745, -421988097, -1}, new float[]{0.0f, 0.55f, 0.8f, 0.95f, 1.0f});
+        this.s = sweepGradient;
+        this.k.setShader(sweepGradient);
+        int f2 = co2.f(0.55f, i, -6297345) & 16777215;
+        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + hm.L(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - hm.L(1.0f)) / (hm.L(4.0f) + f), (hm.L(0.5f) + f) / (f + hm.L(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
     }
 
-    public final void V(int i, int i2, int i3) {
-        if (i3 != 0 && i < i2) {
-            int i4 = this.b;
-            if (i4 >= 3) {
-                int[] iArr = (int[]) this.c;
-                if (iArr[i4 - 1] == i3 && iArr[i4 - 2] == i) {
-                    iArr[i4 - 2] = i2;
-                    return;
-                }
-            }
-            int i5 = i4 + 3;
-            int[] iArr2 = (int[]) this.c;
-            if (i5 > iArr2.length) {
-                iArr2 = Arrays.copyOf(iArr2, iArr2.length << 1);
-                this.c = iArr2;
-            }
-            int i6 = this.b;
-            int i7 = i6 + 1;
-            this.b = i7;
-            iArr2[i6] = i;
-            int i8 = i6 + 2;
-            this.b = i8;
-            iArr2[i7] = i2;
-            this.b = i6 + 3;
-            iArr2[i8] = i3;
+    public final void b(android.graphics.Canvas r56, android.graphics.RectF r57, int r58, int r59) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed.b(android.graphics.Canvas, android.graphics.RectF, int, int):void");
+    }
+
+    public final void c(Canvas canvas, RectF rectF, int i) {
+        float f;
+        float f2;
+        float f3;
+        float d = this.f.d(this.c);
+        if (d <= 0.003f) {
+            return;
         }
-    }
-
-    public final void W(long j) {
-        int i = this.b;
-        long[] jArr = (long[]) this.c;
-        if (i == jArr.length) {
-            jArr = Arrays.copyOf(jArr, i << 1);
-            this.c = jArr;
-        }
-        int i2 = this.b;
-        this.b = i2 + 1;
-        jArr[i2] = j;
-    }
-
-    @Override
-    public final x76 X(nt6 nt6Var) {
-        x76 X = ((xj0) this.c).X(nt6Var);
-        if (X == null) {
-            return null;
-        }
-        return e4.o(X, new dr4(this, (byte) 3));
-    }
-
-    public final void Y(long[] jArr) {
-        int length = this.b + jArr.length;
-        long[] jArr2 = (long[]) this.c;
-        if (length > jArr2.length) {
-            jArr2 = Arrays.copyOf(jArr2, Math.max(jArr2.length << 1, length));
-            this.c = jArr2;
-        }
-        System.arraycopy(jArr, 0, jArr2, this.b, jArr.length);
-        this.b = length;
-    }
-
-    public final int Z(int i, int i2) {
-        int k0 = k0();
-        if (k0 >= 0 && k0 <= i && ((k0 * i2) << 2) <= ((yzc) this.c).d - this.b) {
-            return k0;
-        }
-        throw yzc.a();
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    public final jd a0() {
-        int i;
-        Message message;
-        qc qcVar = (qc) this.c;
-        ContextThemeWrapper contextThemeWrapper = (ContextThemeWrapper) qcVar.c;
-        jd jdVar = new jd(contextThemeWrapper, this.b);
-        View view = (View) qcVar.h;
-        tc tcVar = jdVar.f;
-        if (view != null) {
-            tcVar.r = view;
-        } else {
-            CharSequence charSequence = (CharSequence) qcVar.f;
-            if (charSequence != null) {
-                tcVar.d = charSequence;
-                TextView textView = tcVar.p;
-                if (textView != null) {
-                    textView.setText(charSequence);
-                }
-            }
-            Drawable drawable = (Drawable) qcVar.e;
-            if (drawable != null) {
-                tcVar.n = drawable;
-                ImageView imageView = tcVar.o;
-                if (imageView != null) {
-                    imageView.setVisibility(0);
-                    tcVar.o.setImageDrawable(drawable);
-                }
-            }
-        }
-        CharSequence charSequence2 = (CharSequence) qcVar.g;
-        if (charSequence2 != null) {
-            lj0 lj0Var = (lj0) qcVar.j;
-            tcVar.getClass();
-            if (lj0Var != null) {
-                message = tcVar.z.obtainMessage(-2, lj0Var);
+        float height = rectF.height() / 2.0f;
+        a(height, i);
+        float f4 = f();
+        canvas.save();
+        this.o.rewind();
+        this.o.addCircle(rectF.centerX(), rectF.centerY(), height, Path.Direction.CW);
+        canvas.clipPath(this.o);
+        canvas.translate(rectF.centerX(), rectF.centerY());
+        Matrix matrix = this.q;
+        matrix.reset();
+        float f5 = -height;
+        float f6 = 1.0f;
+        matrix.setTranslate((((f4 / 1.25f) % 1.0f) * 2.2f * height) + (1.1f * f5), 0.0f);
+        matrix.postRotate(-32.0f);
+        this.r.setLocalMatrix(matrix);
+        float f7 = 255.0f;
+        Paint paint = this.j;
+        paint.setAlpha((int) (d * 255.0f));
+        canvas.drawRect(f5, f5, height, height, paint);
+        int i2 = 0;
+        while (i2 < 5) {
+            float f8 = (this.L[i2] + f4) / this.M[i2];
+            int floor = (int) Math.floor(f8);
+            float f9 = f8 - floor;
+            float f10 = ((((104729 * i2) + (floor * 7919)) & 1023) / 1023.0f) - 0.5f;
+            float L = (hm.L(3.0f) * f10) + this.N[i2];
+            float x = b10.x(f9, height, 2.1f, 1.05f * f5);
+            float f11 = (x * (-0.848f)) - (L * 0.53f);
+            float f12 = (L * (-0.848f)) + (x * 0.53f);
+            float sin = ((float) Math.sin(f9 * 3.141592653589793d)) * d * 0.5f;
+            if (sin <= 0.01f) {
+                f = d;
+                f2 = f6;
+                f3 = f7;
             } else {
-                message = null;
-            }
-            tcVar.j = charSequence2;
-            tcVar.k = message;
-        }
-        if (((ListAdapter) qcVar.l) != null) {
-            AlertController$RecycleListView alertController$RecycleListView = (AlertController$RecycleListView) ((LayoutInflater) qcVar.d).inflate(tcVar.v, (ViewGroup) null);
-            if (qcVar.a) {
-                i = tcVar.w;
-            } else {
-                i = tcVar.x;
-            }
-            ListAdapter listAdapter = (ListAdapter) qcVar.l;
-            if (listAdapter == null) {
-                listAdapter = new ArrayAdapter(contextThemeWrapper, i, 16908308, (Object[]) null);
-            }
-            tcVar.s = listAdapter;
-            tcVar.t = qcVar.b;
-            if (((DialogInterface.OnClickListener) qcVar.m) != null) {
-                alertController$RecycleListView.setOnItemClickListener(new pc(qcVar, tcVar));
-            }
-            if (qcVar.a) {
-                alertController$RecycleListView.setChoiceMode(1);
-            }
-            tcVar.e = alertController$RecycleListView;
-        }
-        View view2 = qcVar.i;
-        if (view2 != null) {
-            tcVar.f = view2;
-            tcVar.g = false;
-        }
-        jdVar.setCancelable(true);
-        jdVar.setCanceledOnTouchOutside(true);
-        jdVar.setOnCancelListener(null);
-        jdVar.setOnDismissListener(null);
-        g27 g27Var = (g27) qcVar.k;
-        if (g27Var != null) {
-            jdVar.setOnKeyListener(g27Var);
-        }
-        return jdVar;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final x76 b0(byte[] bArr) {
-        return e4.o(((xj0) this.c).b0(bArr), new dr4(this, (byte) 3));
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    public final defpackage.m6c c0(int r8, defpackage.sx8 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ed.c0(int, sx8):m6c");
-    }
-
-    @Override
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    public final void d0(int i) {
-        ByteBuffer allocate = ByteBuffer.allocate(i);
-        int position = ((ByteBuffer) this.c).position();
-        ((ByteBuffer) this.c).position(0);
-        allocate.put((ByteBuffer) this.c);
-        allocate.position(position);
-        this.c = allocate;
-    }
-
-    @Override
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    public final float e0() {
-        float intBitsToFloat = Float.intBitsToFloat(k0());
-        if (!Float.isNaN(intBitsToFloat) && !Float.isInfinite(intBitsToFloat)) {
-            return intBitsToFloat;
-        }
-        return 0.0f;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
-    }
-
-    public final void f0(int i, float[] fArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            fArr[i2] = e0();
-        }
-    }
-
-    @Override
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    public final byte g0(int i) {
-        if (i >= 0 && this.b > i) {
-            return ((ByteBuffer) this.c).get(i);
-        }
-        throw new IndexOutOfBoundsException(String.format("Bad index: index=%d, length=%d", Integer.valueOf(i), Integer.valueOf(this.b)));
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    public final long h0(int i) {
-        if (i >= 0 && i < this.b) {
-            return ((long[]) this.c)[i];
-        }
-        lq5.g(this.b, uh9.m(i, "Invalid index ", ", size is "));
-        return 0L;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    public final boolean i0(int i) {
-        if ((g0(i / 8) & (1 << (i % 8))) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean j(int i) {
-        return false;
-    }
-
-    public final List j0(sx8 sx8Var) {
-        boolean z;
-        String str;
-        int i;
-        List list;
-        boolean z2;
-        List list2 = (List) this.c;
-        if (l0(32)) {
-            return list2;
-        }
-        ey7 ey7Var = new ey7(sx8Var.b);
-        while (ey7Var.a() > 0) {
-            int A = ey7Var.A();
-            int A2 = ey7Var.b + ey7Var.A();
-            if (A == 134) {
-                ArrayList arrayList = new ArrayList();
-                int A3 = ey7Var.A() & 31;
-                for (int i2 = 0; i2 < A3; i2++) {
-                    String y = ey7Var.y(3, StandardCharsets.UTF_8);
-                    int A4 = ey7Var.A();
-                    if ((A4 & 128) != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        i = A4 & 63;
-                        str = "application/cea-708";
-                    } else {
-                        str = "application/cea-608";
-                        i = 1;
-                    }
-                    byte A5 = (byte) ey7Var.A();
-                    ey7Var.O(1);
-                    if (z) {
-                        if ((A5 & 64) != 0) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        byte[] bArr = rk2.a;
-                        list = Collections.singletonList(z2 ? new byte[]{1} : new byte[]{0});
-                    } else {
-                        list = null;
-                    }
-                    jo4 jo4Var = new jo4();
-                    jo4Var.s = eg7.n(str);
-                    jo4Var.d = y;
-                    jo4Var.S = i;
-                    jo4Var.v = list;
-                    arrayList.add(new ko4(jo4Var));
+                float z = yqb.z(f10, 0.3f, f6, this.O[i2]);
+                float f13 = this.P[i2];
+                int i3 = 0;
+                while (i3 < 4) {
+                    float f14 = i3 / 4.0f;
+                    int i4 = i3 + 1;
+                    float f15 = i4 / 4.0f;
+                    float f16 = f6;
+                    float f17 = f16 - f14;
+                    float f18 = f7;
+                    float max = Math.max(hm.L(0.5f), z * 0.55f * f17);
+                    Paint paint2 = this.m;
+                    paint2.setStrokeWidth(max);
+                    paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), 255, 255, 255));
+                    float f19 = f13 * (-0.848f);
+                    float f20 = f13 * 0.53f;
+                    float f21 = f12 - (f20 * f15);
+                    canvas.drawLine(f11 - (f19 * f14), f12 - (f14 * f20), f11 - (f19 * f15), f21, paint2);
+                    z = z;
+                    i3 = i4;
+                    f11 = f11;
+                    f12 = f12;
+                    d = d;
+                    f6 = f16;
+                    f7 = f18;
                 }
-                list2 = arrayList;
+                float f22 = f12;
+                f = d;
+                f2 = f6;
+                f3 = f7;
+                float f23 = z;
+                Paint paint3 = this.h;
+                paint3.setColor(-1);
+                paint3.setAlpha((int) (sin * f3));
+                canvas.save();
+                canvas.translate(f11, f22);
+                canvas.rotate(f9 * 30.0f);
+                canvas.scale(f23, f23);
+                canvas.drawPath(this.i, paint3);
+                canvas.restore();
             }
-            ey7Var.N(A2);
+            i2++;
+            f6 = f2;
+            f7 = f3;
+            d = f;
         }
-        return list2;
+        canvas.restore();
     }
 
-    public final int k0() {
-        int i = this.b;
-        int i2 = i + 4;
-        yzc yzcVar = (yzc) this.c;
-        if (i2 <= yzcVar.d) {
-            int i3 = yzcVar.a.getInt(i);
-            this.b += 4;
-            return i3;
-        }
-        throw yzc.a();
-    }
-
-    public final boolean l0(int i) {
-        if ((this.b & i) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void m0(int i) {
-        int capacity = ((ByteBuffer) this.c).capacity();
-        int i2 = this.b;
-        if (capacity < i2 + 1) {
-            d0(i2 + 1024);
-        }
-        ((ByteBuffer) this.c).put((byte) i);
-        this.b++;
-    }
-
-    @Override
-    public final boolean n() {
-        return false;
-    }
-
-    public final void n0(byte[] bArr) {
-        int capacity = ((ByteBuffer) this.c).capacity();
-        int i = this.b;
-        if (capacity < bArr.length + i) {
-            d0(i + bArr.length + 1024);
-        }
-        ((ByteBuffer) this.c).put(bArr);
-        this.b += bArr.length;
-    }
-
-    public final int o0(int[] iArr, int i) {
-        int i2 = iArr[0];
-        int i3 = 1;
-        int i4 = 0;
-        int i5 = 0;
-        while (i4 < i) {
-            if (i0(i2 + i4)) {
-                i5 += i3;
-            }
-            i4++;
-            i3 <<= 1;
-        }
-        iArr[0] = iArr[0] + i;
-        return i5;
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        hl.c3(new bt(this, this.b, i, (byte) 10));
-    }
-
-    @Override
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        return false;
-    }
-
-    @Override
-    public final void q(String str) {
-        String c = m01.c(str);
-        if (TextUtils.isEmpty(c)) {
-            hl.c3(new pg6((byte) 17));
-        } else {
-            uc7.s1(this.b).a2().a(c, null, new gx4((e) this.c, (byte) 1));
-        }
-    }
-
-    public final long q0(cb3 cb3Var) {
-        ey7 ey7Var = (ey7) this.c;
+    public final void d() {
+        this.a.invalidate();
         int i = 0;
-        cb3Var.d(ey7Var.a, 0, 1, false);
-        int i2 = ey7Var.a[0] & 255;
-        if (i2 == 0) {
-            return Long.MIN_VALUE;
-        }
-        int i3 = 128;
-        int i4 = 0;
-        while ((i2 & i3) == 0) {
-            i3 >>= 1;
-            i4++;
-        }
-        int i5 = i2 & (~i3);
-        cb3Var.d(ey7Var.a, 1, i4, false);
-        while (i < i4) {
-            i++;
-            i5 = (i5 << 8) + (ey7Var.a[i] & 255);
-        }
-        this.b = i4 + 1 + this.b;
-        return i5;
-    }
-
-    public final void r0(Object obj) {
-        Object[] objArr = (Object[]) this.c;
-        int i = this.b;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == obj) {
-                grb.i("Already in the pool!");
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
                 return;
             }
         }
-        int i3 = this.b;
-        if (i3 < objArr.length) {
-            objArr[i3] = obj;
-            this.b = i3 + 1;
+    }
+
+    public final void e(boolean z) {
+        long j;
+        if (this.c == z) {
+            return;
         }
-    }
-
-    public final boolean s0(int i) {
-        if (((tm2) this.c) != null && this.b == i) {
-            return false;
+        this.c = z;
+        if (z) {
+            this.g = SystemClock.uptimeMillis();
         }
-        this.b = i;
-        this.c = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{i, i}, (float[]) null, Shader.TileMode.CLAMP);
-        return true;
-    }
-
-    public final byte[] t0(int i, int i2) {
-        int i3 = i2 - i;
-        if (i3 >= 0 && i >= 0 && this.b >= i2) {
-            byte[] bArr = new byte[i3];
-            if (i3 != 0) {
-                System.arraycopy(((ByteBuffer) this.c).array(), i, bArr, 0, i3);
-            }
-            return bArr;
+        if (z) {
+            j = 300;
+        } else {
+            j = 560;
         }
-        throw new IllegalArgumentException(String.format("Bad range: beginIndex=%d, endIndex=%d, length=%d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(this.b)));
+        this.f.g = j;
+        d();
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 20:
-                lo5 lo5Var = (lo5) this.c;
-                int i = lo5Var.b;
-                ArrayList arrayList = new ArrayList(i);
-                for (int i2 = 0; i2 < i; i2++) {
-                    arrayList.add(gcc.f0(lo5Var.b(i2)));
-                }
-                return "UnsupportedBrands{major=" + gcc.f0(this.b) + ", compatible=" + arrayList + "}";
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override
-    public final boolean u() {
-        return true;
-    }
-
-    @Override
-    public final r47 x() {
-        return null;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void O() {
-    }
-
-    @Override
-    public final void onDismiss() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void D(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void K(k7a k7aVar) {
-    }
-
-    @Override
-    public final void R(String str) {
-    }
-
-    @Override
-    public final void l(String str) {
-    }
-
-    @Override
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void onRenderedFirstFrame(uj ujVar) {
-    }
-
-    @Override
-    public final void onSeekFinished(uj ujVar) {
-    }
-
-    @Override
-    public final void onSeekStarted(uj ujVar) {
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override
-    public final void p0(fi7 fi7Var) {
-    }
-
-    @Override
-    public final void s(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void w(String str) {
-    }
-
-    @Override
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void onError(kfc kfcVar, Exception exc) {
-    }
-
-    @Override
-    public final void t(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    public ed(int i, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-    }
-
-    public ed(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-    }
-
-    public ed(ws2 ws2Var, int i) {
-        this.a = (byte) 22;
-        xve.h(ws2Var);
-        this.c = ws2Var;
-        this.b = i;
-    }
-
-    public ed(byte b) {
-        this.a = b;
-        switch (b) {
-            case 7:
-                this.c = new uo3[2];
-                return;
-            case 16:
-                this.c = new ey7(8);
-                return;
-            default:
-                this.b = 0;
-                this.c = new StringBuilder();
-                return;
-        }
-    }
-
-    public ed(int[] iArr, int i) {
-        this.a = (byte) 20;
-        this.b = i;
-        lo5 lo5Var = lo5.c;
-        if (iArr != null && iArr.length != 0) {
-            int[] copyOf = Arrays.copyOf(iArr, iArr.length);
-            lo5Var = new lo5(copyOf, copyOf.length);
-        }
-        this.c = lo5Var;
-    }
-
-    @Override
-    public final void F(CharSequence charSequence, String str, rx1 rx1Var) {
-    }
-
-    public ed(byte b, boolean z) {
-        this.a = b;
-    }
-
-    public ed(yzc yzcVar) {
-        this.a = (byte) 21;
-        this.c = yzcVar;
-        this.b = 20;
-    }
-
-    public ed(Context context, byte b) {
-        this.a = b;
-        switch (b) {
-            case 5:
-                this.c = context;
-                this.b = -1;
-                return;
-            default:
-                int e = jd.e(context, 0);
-                this.c = new qc(new ContextThemeWrapper(context, jd.e(context, e)));
-                this.b = e;
-                return;
-        }
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-    }
-
-    @Override
-    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final float f() {
+        return ((float) (SystemClock.uptimeMillis() - this.g)) / 1000.0f;
     }
 }

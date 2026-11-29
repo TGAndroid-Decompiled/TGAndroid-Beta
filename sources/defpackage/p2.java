@@ -1,3 +1,3 @@
 package defpackage;
-public interface p2 extends x76 {
+public interface p2 extends v96 {
 }

@@ -1,27 +1,18 @@
 package defpackage;
-public final class ctb implements Runnable {
-    public final byte a;
-    public final ktb b;
+public final class ctb extends stb {
+    public final zv1 m2;
+    public final boolean n2;
 
-    public ctb(ktb ktbVar, byte b) {
-        this.a = b;
-        this.b = ktbVar;
+    public ctb(Object obj, zv1 zv1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = zv1Var;
+        this.n2 = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ktb ktbVar = this.b;
-        switch (b) {
-            case 0:
-                ktbVar.b(false);
-                return;
-            case 1:
-                ktbVar.c();
-                return;
-            default:
-                ktbVar.b(false);
-                return;
-        }
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        xv1 xv1Var = this.m2.Ca;
+        xv1Var.q(xv1Var.f, xv1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

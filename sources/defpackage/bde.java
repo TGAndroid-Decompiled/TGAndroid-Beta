@@ -1,6 +1,4 @@
 package defpackage;
-public interface bde {
-    lfe zzb(Class cls);
-
-    boolean zzc(Class cls);
+public abstract class bde {
+    public static final hee a = new hee();
 }

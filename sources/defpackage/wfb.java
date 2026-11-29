@@ -1,3 +1,3 @@
 package defpackage;
-public final class wfb extends IllegalArgumentException {
+public final class wfb extends n63 {
 }

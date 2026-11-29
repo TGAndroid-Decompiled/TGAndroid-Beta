@@ -1,51 +1,67 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class hb5 extends nx0 {
-    public fic l1;
-    public fb5 m1;
-    public LinearLayout n1;
-    public TextView[] o1;
-    public float p1;
-    public int q1;
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.view.View;
+public final class hb5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final View f;
 
-    public final void E0() {
-        TextView textView;
-        TextView[] textViewArr = this.o1;
-        int i = this.q1;
-        TextView textView2 = textViewArr[i];
-        if (i < textViewArr.length - 1) {
-            textView = textViewArr[i + 1];
-        } else {
-            textView = null;
-        }
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView2.getMeasuredWidth() / 2) + textView2.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView != null) {
-            measuredWidth2 -= (((textView.getMeasuredWidth() / 2) + textView.getLeft()) - measuredWidth) * this.p1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.q1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.p1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
+    public hb5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                ib5 ib5Var = (ib5) view;
+                ib5Var.M = co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                ib5Var.N = co2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ib5Var.G.setColorFilter(new PorterDuffColorFilter(ib5Var.M, PorterDuff.Mode.MULTIPLY));
+                ib5Var.F.setColor(ib5Var.M);
+                ib5Var.r.setColor(ib5Var.N);
+                ib5Var.K.d(co2.p(ib5Var.N, 38));
+                ib5Var.invalidate();
+                return;
+            case 1:
+                ec5 ec5Var = (ec5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ec5Var.B0 = co2.f(floatValue, i4, i3);
+                int f = co2.f(floatValue, i2, i);
+                ec5Var.D0 = f;
+                ec5Var.T.setColor(f);
+                if (ec5Var.S > 0.0f) {
+                    ec5Var.invalidate();
+                    return;
                 }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+                return;
+            default:
+                v2b v2bVar = (v2b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v2bVar.r = co2.f(floatValue2, i4, i3);
+                v2bVar.s = co2.f(floatValue2, i2, i);
+                v2bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{v2bVar.r, v2bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                v2bVar.invalidate();
+                return;
         }
-        this.n1.setTranslationX(measuredWidth2);
-        this.m1.invalidate();
     }
 }

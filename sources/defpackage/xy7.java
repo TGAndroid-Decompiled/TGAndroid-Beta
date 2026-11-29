@@ -2,44 +2,33 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
 public final class xy7 extends AnimatorListenerAdapter {
     public final byte a;
-    public final yy7 b;
+    public final x69 b;
 
-    public xy7(yy7 yy7Var, byte b) {
+    public xy7(x69 x69Var, byte b) {
         this.a = b;
-        this.b = yy7Var;
+        this.b = x69Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        yy7 yy7Var = this.b;
+        x69 x69Var = this.b;
         switch (b) {
             case 0:
-                fz7 fz7Var = yy7Var.d;
-                if (!fz7Var.Q) {
-                    fz7Var.b0 = 1.0f;
-                    fz7Var.h(1.0f);
-                    return;
-                }
+                hm.B2(x69Var);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                x69Var.M0.e();
                 return;
             default:
-                fz7 fz7Var2 = yy7Var.d;
-                if (!fz7Var2.Q) {
-                    tg5 tg5Var = yy7Var.c;
-                    if (tg5Var != null) {
-                        tg5Var.run();
-                    }
-                    if (xea.q == 1 && fz7Var2.y.getVisibility() != 0 && (editTextBoldCursor = fz7Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        hl.E3(fz7Var2.r);
-                        return;
-                    }
-                    return;
-                }
+                super.onAnimationEnd(animator);
+                x69Var.R = null;
+                x69Var.o0 = 0.0f;
+                x69Var.m0 = null;
+                x69Var.invalidate();
                 return;
         }
     }

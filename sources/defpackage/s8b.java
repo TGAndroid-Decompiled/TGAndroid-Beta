@@ -1,577 +1,650 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaMetadataRetriever;
-import android.text.Spanned;
-import android.view.Surface;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.nio.ByteBuffer;
+import android.text.TextUtils;
+import j$.util.Comparator$CC;
+import j$.util.Objects;
+import java.util.AbstractSet;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLParseException;
-public final class s8b implements Runnable {
-    public final byte a;
-    public final Object b;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public class s8b {
+    public static HashMap B;
+    public final int c;
+    public final long d;
+    public final byte e;
+    public final int f;
+    public final AbstractSet k;
+    public final AbstractSet l;
+    public boolean r;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public final e5b x;
+    public r8b y;
+    public boolean z;
+    public int a = 0;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final HashMap h = new HashMap();
+    public final ArrayList i = new ArrayList();
+    public final HashMap j = new HashMap();
+    public final HashSet m = new HashSet();
+    public boolean n = true;
+    public boolean o = true;
+    public final ArrayList p = new ArrayList();
+    public final p8b q = new p8b(this, (byte) 3);
+    public int s = -1;
+    public int A = -1;
 
-    public s8b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public s8b(int i, long j, int i2, int i3, rfc rfcVar) {
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.f = i3;
+        this.x = new e5b(this, rfcVar, (byte) 9);
+        if (i2 == 0 && i3 > 0) {
+            this.k = new LinkedHashSet();
+            this.l = new LinkedHashSet();
+        } else {
+            this.k = new TreeSet(Comparator$CC.reverseOrder());
+            this.l = new TreeSet(Comparator$CC.reverseOrder());
+        }
+        s();
     }
 
-    @Override
-    public final void run() {
+    public static long b(s67 s67Var) {
+        if (s67Var == null) {
+            return 0L;
+        }
+        long j = s67Var.k.date;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(j * 1000);
+        return (calendar.get(2) * 100) + (calendar.get(1) * 10000) + calendar.get(5);
+    }
+
+    public static boolean e(s67 s67Var, boolean z, boolean z2) {
+        if (s67Var != null && s67Var.w4()) {
+            if (!z || !s67.R3(s67Var.k)) {
+                if ((z2 && s67.K4(s67Var.k)) || (s67Var.l.media instanceof TLRPC.TL_messageMediaUnsupported)) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static void v(AbstractSet abstractSet, ArrayList arrayList) {
+        LinkedHashSet linkedHashSet = new LinkedHashSet();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            if (abstractSet.contains(num)) {
+                linkedHashSet.add(num);
+            }
+        }
+        Iterator it = abstractSet.iterator();
+        while (it.hasNext()) {
+            Integer num2 = (Integer) it.next();
+            if (!linkedHashSet.contains(num2)) {
+                linkedHashSet.add(num2);
+            }
+        }
+        abstractSet.clear();
+        abstractSet.addAll(linkedHashSet);
+    }
+
+    public final void A(List list) {
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        sb.append((int) this.e);
+        sb.append("{");
+        sb.append(this.d);
+        sb.append("} updateDeletedStories {");
+        sb.append(z8b.j0(list));
+        mk9.s("}", sb);
+        if (list != null) {
+            boolean z = false;
+            for (int i = 0; i < list.size(); i++) {
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) list.get(i);
+                if (storyItem != null) {
+                    Integer valueOf = Integer.valueOf(storyItem.id);
+                    AbstractSet abstractSet = this.l;
+                    boolean contains = abstractSet.contains(valueOf);
+                    AbstractSet abstractSet2 = this.k;
+                    if (contains || abstractSet2.contains(Integer.valueOf(storyItem.id))) {
+                        abstractSet.remove(Integer.valueOf(storyItem.id));
+                        abstractSet2.remove(Integer.valueOf(storyItem.id));
+                        int i2 = this.s;
+                        if (i2 != -1) {
+                            this.s = i2 - 1;
+                        }
+                        z = true;
+                    }
+                    u(storyItem.id, true);
+                }
+            }
+            if (z) {
+                d(true);
+                x();
+            }
+        }
+    }
+
+    public final void B(ArrayList arrayList, boolean z) {
+        v(this.k, arrayList);
+        v(this.l, arrayList);
+        d(false);
+        if (z) {
+            TL_stories.TL_updateAlbum tL_updateAlbum = new TL_stories.TL_updateAlbum();
+            int i = this.c;
+            tL_updateAlbum.peer = ye7.t1(i).k1(this.d);
+            tL_updateAlbum.album_id = this.f;
+            tL_updateAlbum.order = new ArrayList<>(arrayList);
+            ConnectionsManager.getInstance(i).sendRequest(tL_updateAlbum, null);
+        }
+    }
+
+    public void C(ArrayList arrayList, boolean z) {
+        if (this.f > 0) {
+            B(arrayList, z);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        int i = this.c;
+        int f = ye7.t1(i).m4.x2.f();
+        if (arrayList2.size() > f) {
+            arrayList2.subList(f, arrayList2.size()).clear();
+        }
+        ArrayList arrayList3 = this.g;
+        if (arrayList3.size() == arrayList2.size()) {
+            for (int i2 = 0; i2 < arrayList3.size() && arrayList3.get(i2) == arrayList2.get(i2); i2++) {
+            }
+        }
+        arrayList3.clear();
+        arrayList3.addAll(arrayList2);
+        d(false);
+        if (z) {
+            TL_stories.TL_togglePinnedToTop tL_togglePinnedToTop = new TL_stories.TL_togglePinnedToTop();
+            tL_togglePinnedToTop.id.addAll(arrayList3);
+            tL_togglePinnedToTop.peer = ye7.t1(i).k1(this.d);
+            ConnectionsManager.getInstance(i).sendRequest(tL_togglePinnedToTop, new dg2((byte) 10));
+        }
+    }
+
+    public final void D(List list, boolean z) {
         int i;
-        mv3[] mv3VarArr;
-        hm[] hmVarArr;
-        String[] F0;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        boolean z;
         boolean z2;
-        long j;
-        MediaCodec.BufferInfo bufferInfo;
-        int i2;
-        short s;
-        int i3 = -1;
-        Bitmap bitmap = null;
-        boolean z3 = true;
-        int i4 = 0;
-        switch (this.a) {
-            case 0:
-                t8b t8bVar = (t8b) this.b;
-                if (t8bVar.w) {
-                    t8bVar.F = true;
-                    t8bVar.G = System.currentTimeMillis();
-                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                    t8bVar.e = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 771751935, 771751935, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
-                    t8bVar.f = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 553648127, 553648127, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
-                    t8bVar.invalidate();
-                    return;
+        boolean z3;
+        s67 s67Var;
+        TL_stories.StoryItem storyItem;
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        byte b = this.e;
+        sb.append((int) b);
+        sb.append("{");
+        sb.append(this.d);
+        sb.append("} updateStories {");
+        sb.append(z8b.j0(list));
+        mk9.s("}", sb);
+        if (list != null) {
+            ArrayList arrayList = new ArrayList();
+            int i2 = 0;
+            boolean z4 = false;
+            while (true) {
+                int size = list.size();
+                i = this.f;
+                if (i2 >= size) {
+                    break;
                 }
-                return;
-            case 1:
-                c51 c51Var = (c51) this.b;
-                if (c51Var != null) {
-                    c51Var.setLoading(false);
-                    return;
-                }
-                return;
-            case 2:
-                ((t9b) ((a3a) this.b).n).fullScroll(130);
-                return;
-            case 3:
-                rbb rbbVar = (rbb) this.b;
-                rbbVar.h0.onTouchEvent(hl.R());
-                rbbVar.g0.E(hl.R());
-                return;
-            case 4:
-                sbb sbbVar = (sbb) ((zt4) this.b).m0;
-                sbbVar.t(true);
-                sbbVar.B0.setCameraThumb(sbbVar.y());
-                return;
-            case 5:
-                xab xabVar = (xab) this.b;
-                sbb sbbVar2 = xabVar.c0;
-                if (!sbbVar2.R1 && !sbbVar2.Q1 && sbbVar2.C0 != null && sbbVar2.g0 == 0 && sbbVar2.n1 != null) {
-                    if (xabVar.isFrontface()) {
-                        i = 2131744367;
+                TL_stories.StoryItem storyItem2 = (TL_stories.StoryItem) list.get(i2);
+                if (storyItem2 != null) {
+                    Integer valueOf = Integer.valueOf(storyItem2.id);
+                    AbstractSet abstractSet = this.l;
+                    boolean contains = abstractSet.contains(valueOf);
+                    AbstractSet abstractSet2 = this.k;
+                    if (!contains && !abstractSet2.contains(Integer.valueOf(storyItem2.id))) {
+                        z2 = false;
                     } else {
-                        i = 2131744366;
+                        z2 = true;
                     }
-                    String M0 = ob6.M0(i, null);
-                    kg5 kg5Var = sbbVar2.n1;
-                    kg5Var.h = kg5.a(M0, kg5Var.getTextPaint());
-                    sbbVar2.n1.t(M0);
-                    sbbVar2.n1.v();
-                    uc7.e1().edit().putInt("storysvddualhint", uc7.e1().getInt("storysvddualhint", 0) + 1).apply();
-                    return;
-                }
-                return;
-            case 6:
-                ((de0) this.b).setVisibility(8);
-                return;
-            case 7:
-                lcb lcbVar = ((ubb) this.b).b;
-                try {
-                    zbb zbbVar = lcbVar.s;
-                    if (zbbVar != null) {
-                        if (lcbVar.b) {
-                            hl.B2(zbbVar);
+                    if (b != 1 && !storyItem2.pinned) {
+                        z3 = false;
+                    } else {
+                        z3 = true;
+                    }
+                    if (i > 0) {
+                        ArrayList<Integer> arrayList2 = storyItem2.albums;
+                        if (arrayList2 != null && arrayList2.contains(Integer.valueOf(i))) {
+                            z3 = true;
                         } else {
-                            lcbVar.n.removeView(zbbVar);
+                            z3 = false;
                         }
-                        lcbVar.s = null;
-                        lcbVar.q();
-                        return;
                     }
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 8:
-                ((zbb) this.b).s0.O(true);
-                return;
-            case 9:
-                zeb zebVar = (zeb) this.b;
-                int i5 = zebVar.a;
-                zebVar.I = null;
-                xeb xebVar = zebVar.c;
-                if (xebVar != null && xebVar.getEditField() != null && zebVar.c.getFieldText() != null) {
-                    if (zebVar.c.a()) {
-                        zebVar.s = false;
-                        h8b h8bVar = zebVar.d;
-                        if (h8bVar != null) {
-                            h8bVar.invalidate();
-                            return;
-                        }
-                        return;
+                    if (storyItem2 instanceof TL_stories.TL_storyItemDeleted) {
+                        z3 = false;
                     }
-                    int selectionStart = zebVar.c.getEditField().getSelectionStart();
-                    int selectionEnd = zebVar.c.getEditField().getSelectionEnd();
-                    if (selectionStart != selectionEnd) {
-                        zebVar.s = false;
-                        h8b h8bVar2 = zebVar.d;
-                        if (h8bVar2 != null) {
-                            h8bVar2.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    CharSequence fieldText = zebVar.c.getFieldText();
-                    boolean z4 = fieldText instanceof Spanned;
-                    if (z4) {
-                        mv3VarArr = (mv3[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd - 24), selectionEnd, mv3.class);
-                    } else {
-                        mv3VarArr = null;
-                    }
-                    if (mv3VarArr != null && mv3VarArr.length > 0 && xea.E && yac.h(i5).p()) {
-                        mv3 mv3Var = mv3VarArr[mv3VarArr.length - 1];
-                        if (mv3Var != null) {
-                            Spanned spanned = (Spanned) fieldText;
-                            int spanStart = spanned.getSpanStart(mv3Var);
-                            int spanEnd = spanned.getSpanEnd(mv3Var);
-                            if (selectionStart == spanEnd) {
-                                String substring = fieldText.toString().substring(spanStart, spanEnd);
-                                zebVar.s = true;
-                                zebVar.b();
-                                zebVar.W = mv3Var;
-                                zebVar.c0 = null;
-                                zebVar.b0 = null;
-                                String str = zebVar.K;
-                                if (str != null && zebVar.J == 2 && str.equals(substring) && !zebVar.y && (arrayList2 = zebVar.x) != null && !arrayList2.isEmpty()) {
-                                    zebVar.w = false;
-                                    zebVar.b();
-                                    h8b h8bVar3 = zebVar.d;
-                                    if (h8bVar3 != null) {
-                                        h8bVar3.setVisibility(0);
-                                        zebVar.d.invalidate();
-                                    }
-                                } else {
-                                    int i6 = zebVar.L + 1;
-                                    zebVar.L = i6;
-                                    Runnable runnable = zebVar.N;
-                                    if (runnable != null) {
-                                        hl.r(runnable);
-                                    }
-                                    zebVar.N = new a39(zebVar, substring, i6, (byte) 22);
-                                    ArrayList arrayList3 = zebVar.x;
-                                    if (arrayList3 != null && !arrayList3.isEmpty()) {
-                                        zebVar.N.run();
-                                    } else {
-                                        hl.d3(zebVar.N, 600L);
-                                    }
-                                }
-                                h8b h8bVar4 = zebVar.d;
-                                if (h8bVar4 != null) {
-                                    h8bVar4.invalidate();
-                                    return;
-                                }
-                                return;
+                    HashMap hashMap = this.j;
+                    if (z2 != z3) {
+                        if (!z3) {
+                            b10.q(storyItem2.id, new StringBuilder("StoriesList remove story "));
+                            u(storyItem2.id, true);
+                            int i3 = this.s;
+                            if (i3 != -1) {
+                                this.s = i3 - 1;
                             }
+                        } else if (this.r) {
+                            fd4.b("StoriesList put story " + storyItem2.id);
+                            t(y(storyItem2), false);
+                            arrayList.add(Integer.valueOf(storyItem2.id));
+                            int i4 = this.s;
+                            if (i4 != -1) {
+                                this.s = i4 + 1;
+                            }
+                        } else if (!this.u) {
+                            fd4.b("StoriesList cannot put story " + storyItem2.id + " -> reload");
+                            if (this.A != -1) {
+                                ConnectionsManager.getInstance(this.c).cancelRequest(this.A, true);
+                                this.A = -1;
+                            }
+                            w();
+                            int size2 = this.i.size();
+                            hashMap.clear();
+                            abstractSet.clear();
+                            abstractSet2.clear();
+                            j();
+                            this.r = false;
+                            this.w = false;
+                            p(Utilities.j(size2, 50, 10), true);
                         }
-                    } else {
-                        if (z4) {
-                            hmVarArr = (hm[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd), selectionEnd, hm.class);
-                        } else {
-                            hmVarArr = null;
-                        }
-                        if ((hmVarArr == null || hmVarArr.length == 0) && selectionEnd < 52) {
-                            zebVar.s = true;
-                            zebVar.b();
-                            zebVar.W = null;
-                            String substring2 = fieldText.toString().substring(0, selectionEnd);
-                            String str2 = zebVar.K;
-                            if (str2 != null && zebVar.J == 1 && str2.equals(substring2) && !zebVar.y && (arrayList = zebVar.x) != null && !arrayList.isEmpty()) {
-                                zebVar.w = false;
-                                zebVar.b();
-                                zebVar.d.setVisibility(0);
-                                zebVar.a0 = hl.L(10.0f);
-                                zebVar.d.invalidate();
-                            } else {
-                                int i7 = zebVar.L + 1;
-                                zebVar.L = i7;
-                                long currentTimeMillis = System.currentTimeMillis();
-                                if (zebVar.M != null && Math.abs(currentTimeMillis - zebVar.O) <= 360) {
-                                    zebVar.O = currentTimeMillis;
-                                    F0 = zebVar.M;
-                                } else {
-                                    zebVar.O = currentTimeMillis;
-                                    F0 = hl.F0();
-                                }
-                                String[] strArr = zebVar.M;
-                                if (strArr == null || !Arrays.equals(F0, strArr)) {
-                                    ls6.d0(i5).O(F0, false);
-                                }
-                                zebVar.M = F0;
-                                Runnable runnable2 = zebVar.N;
-                                if (runnable2 != null) {
-                                    hl.r(runnable2);
-                                    zebVar.N = null;
-                                }
-                                zebVar.N = new efa(zebVar, F0, substring2, i7, (byte) 7);
-                                ArrayList arrayList4 = zebVar.x;
-                                if (arrayList4 != null && !arrayList4.isEmpty()) {
-                                    zebVar.N.run();
-                                } else {
-                                    hl.d3(zebVar.N, 600L);
-                                }
-                            }
-                            h8b h8bVar5 = zebVar.d;
-                            if (h8bVar5 != null) {
-                                h8bVar5.invalidate();
-                                return;
-                            }
-                            return;
-                        }
+                    } else if (z2 && z3 && ((s67Var = (s67) hashMap.get(Integer.valueOf(storyItem2.id))) == null || z || (storyItem = s67Var.l) == null || (storyItem != storyItem2 && (storyItem.id != storyItem2.id || storyItem.media != storyItem2.media || !TextUtils.equals(storyItem.caption, storyItem2.caption))))) {
+                        b10.q(storyItem2.id, new StringBuilder("StoriesList update story "));
+                        hashMap.put(Integer.valueOf(storyItem2.id), y(storyItem2));
                     }
-                    Runnable runnable3 = zebVar.N;
-                    if (runnable3 != null) {
-                        hl.r(runnable3);
-                        zebVar.N = null;
-                    }
-                    zebVar.s = false;
-                    h8b h8bVar6 = zebVar.d;
-                    if (h8bVar6 != null) {
-                        h8bVar6.invalidate();
-                        return;
-                    }
-                    return;
+                    z4 = true;
                 }
-                zebVar.s = false;
-                zebVar.w = true;
-                h8b h8bVar7 = zebVar.d;
-                if (h8bVar7 != null) {
-                    h8bVar7.invalidate();
-                    return;
+                i2++;
+            }
+            if (i > 0 && !arrayList.isEmpty()) {
+                B(arrayList, false);
+            }
+            if (z4) {
+                d(true);
+                x();
+            }
+        }
+    }
+
+    public final void E(int i, ArrayList arrayList, boolean z) {
+        TL_stories.StoryItem storyItem;
+        HashSet hashSet;
+        boolean add;
+        ArrayList<Integer> arrayList2;
+        int size = arrayList.size();
+        boolean z2 = false;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            num.getClass();
+            s67 s67Var = (s67) this.j.get(num);
+            if (s67Var != null && (storyItem = s67Var.l) != null) {
+                if (storyItem.albums != null) {
+                    hashSet = new HashSet(storyItem.albums);
+                } else {
+                    hashSet = new HashSet();
                 }
-                return;
-            case 10:
-                lgb lgbVar = (lgb) this.b;
-                lgbVar.L = null;
-                lgbVar.b();
-                return;
-            case 11:
-                TLParseException.lambda$doThrowOrLog$0((TLParseException) this.b);
-                return;
-            case 12:
-                thb thbVar = (thb) this.b;
-                wka wkaVar = thbVar.V;
-                if (wkaVar != null && thbVar.b0 != -1) {
-                    wkaVar.a();
-                    return;
+                Integer valueOf = Integer.valueOf(i);
+                if (z) {
+                    add = hashSet.remove(valueOf);
+                } else {
+                    add = hashSet.add(valueOf);
                 }
-                return;
-            case 13:
-                dkb dkbVar = (dkb) this.b;
-                rx6 rx6Var = dkbVar.b;
-                int i8 = yac.t0;
-                dkbVar.c = i8;
-                dkbVar.d = hl.a1(uc7.s1(i8).X3, "auto_lastSelectedDialog", 0L);
-                dkbVar.e = false;
-                dkbVar.f = false;
-                dkbVar.g.clear();
-                dkbVar.h.b();
-                dkbVar.i.b();
-                dkbVar.j.b();
-                dkbVar.k.b();
-                dkbVar.l.b();
-                try {
-                    rx6Var.t0(null);
-                    ((ex6) rx6Var.b).a.setQueueTitle(null);
-                    return;
-                } catch (Throwable unused2) {
-                    return;
+                if (!hashSet.isEmpty()) {
+                    arrayList2 = new ArrayList<>(hashSet);
+                } else {
+                    arrayList2 = null;
                 }
-            case 14:
-                jn7.f(((ckb) this.b).g.c).k(151, 0);
-                return;
-            case 15:
-                hl.E3(((rlb) this.b).s0);
-                return;
-            case 16:
-                mmb mmbVar = (mmb) this.b;
-                mmbVar.C.invalidate();
-                mmbVar.R();
-                return;
-            case 17:
-                ((mmb) ((ut3) this.b).c).R();
-                return;
-            case 18:
-                ((pmb) this.b).a();
-                return;
-            case 19:
-                anb anbVar = (anb) this.b;
-                anbVar.P = true;
-                anbVar.M.onFirstFrameRendered();
-                return;
-            case 20:
-                ArrayList arrayList5 = ((enb) this.b).a;
-                for (int i9 = 0; i9 < arrayList5.size(); i9++) {
-                    ((View) arrayList5.get(i9)).setVisibility(8);
-                    if (arrayList5.get(i9) instanceof wb2) {
-                        ((wb2) arrayList5.get(i9)).m3(false, false);
-                        ((wb2) arrayList5.get(i9)).o3(false, false, false);
+                storyItem.albums = arrayList2;
+                z2 |= add;
+            }
+        }
+        if (z2) {
+            d(true);
+            x();
+        }
+    }
+
+    public final boolean a() {
+        Long l;
+        if (B == null || (l = (Long) B.get(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))))) == null || System.currentTimeMillis() - l.longValue() > 120000) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(java.util.ArrayList r12, boolean r13, boolean r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s8b.c(java.util.ArrayList, boolean, boolean):void");
+    }
+
+    public final void d(boolean z) {
+        c(this.i, this.n, this.o);
+        if (z) {
+            p8b p8bVar = this.q;
+            hm.r(p8bVar);
+            hm.c3(p8bVar);
+        }
+    }
+
+    public s67 f(int i) {
+        return (s67) this.j.get(Integer.valueOf(i));
+    }
+
+    public int g() {
+        boolean z = this.o;
+        ArrayList arrayList = this.i;
+        if (z && this.n) {
+            if (this.s < 0) {
+                return arrayList.size();
+            }
+            return Math.max(arrayList.size(), this.s);
+        }
+        return arrayList.size();
+    }
+
+    public ArrayList h() {
+        HashMap hashMap = this.h;
+        ArrayList arrayList = new ArrayList(hashMap.keySet());
+        Collections.sort(arrayList, new bqa((byte) 5));
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        ArrayList arrayList3 = this.g;
+        byte b = this.e;
+        if (b == 0) {
+            if (this.f > 0) {
+                ArrayList arrayList4 = new ArrayList();
+                ArrayList arrayList5 = this.i;
+                int size = arrayList5.size();
+                while (i < size) {
+                    Object obj = arrayList5.get(i);
+                    i++;
+                    arrayList4.add(Integer.valueOf(((s67) obj).l.id));
+                }
+                arrayList2.add(arrayList4);
+                return arrayList2;
+            } else if (!arrayList3.isEmpty()) {
+                arrayList2.add(new ArrayList(arrayList3));
+            }
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList.get(i2);
+            i2++;
+            TreeSet treeSet = (TreeSet) hashMap.get((Long) obj2);
+            if (treeSet != null) {
+                ArrayList arrayList6 = new ArrayList(treeSet);
+                if (b == 0 && !arrayList3.isEmpty()) {
+                    int size3 = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        Integer num = (Integer) obj3;
+                        num.getClass();
+                        arrayList6.remove(num);
                     }
                 }
-                return;
-            case 21:
-                Drawable drawable = (Drawable) this.b;
-                aob.d = null;
-                aob.O();
-                if (!aob.b) {
-                    aob.i(drawable);
-                    aob.g(drawable);
+                if (!arrayList6.isEmpty()) {
+                    arrayList2.add(arrayList6);
                 }
-                jn7.e().k(280, new Object[0]);
-                return;
-            case 22:
-                sqb sqbVar = (sqb) this.b;
-                sqbVar.y = -1;
-                while (true) {
-                    wb2[] wb2VarArr = sqbVar.n;
-                    if (i4 < wb2VarArr.length) {
-                        wb2 wb2Var = wb2VarArr[i4];
-                        if (wb2Var != null) {
-                            wb2Var.invalidate();
-                        }
-                        i4++;
-                    } else {
-                        return;
-                    }
+            }
+        }
+        return arrayList2;
+    }
+
+    public int i() {
+        return this.l.size();
+    }
+
+    public void j() {
+        if (this.t) {
+            this.v = true;
+            return;
+        }
+        w();
+        nh7 a0 = nh7.a0(this.c);
+        a0.a.c(new q8b(this, a0, (byte) 1));
+    }
+
+    public boolean k() {
+        if (!this.t && !this.u) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean l() {
+        if (this.l.isEmpty() && a()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean m(int i) {
+        if (this.e == 0 && this.f <= 0) {
+            return this.g.contains(Integer.valueOf(i));
+        }
+        return false;
+    }
+
+    public final int n() {
+        AbstractSet abstractSet = this.l;
+        if (!abstractSet.isEmpty()) {
+            ArrayList arrayList = new ArrayList(abstractSet);
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                Integer num = (Integer) arrayList.get(size);
+                int intValue = num.intValue();
+                if (!this.g.contains(num)) {
+                    return intValue;
                 }
-            case 23:
-                zqb zqbVar = (zqb) this.b;
-                zqbVar.K = null;
-                zqbVar.I.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).setInterpolator(k43.f).start();
-                return;
-            case 24:
-                dsb dsbVar = (dsb) this.b;
-                try {
-                    int round = Math.round((((float) (dsbVar.h * dsbVar.g.getInteger("sample-rate"))) / dsbVar.b) / 5.0f);
-                    MediaCodec createDecoderByType = MediaCodec.createDecoderByType(dsbVar.g.getString("mime"));
-                    if (createDecoderByType != null) {
-                        createDecoderByType.configure(dsbVar.g, (Surface) null, (MediaCrypto) null, 0);
-                        createDecoderByType.start();
-                        createDecoderByType.getInputBuffers();
-                        createDecoderByType.getOutputBuffers();
-                        short[] sArr = new short[32];
-                        int i10 = -1;
-                        boolean z5 = false;
-                        int i11 = 0;
-                        int i12 = 0;
-                        int i13 = 0;
-                        short s2 = 0;
-                        while (true) {
-                            MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-                            int dequeueInputBuffer = createDecoderByType.dequeueInputBuffer(2500L);
-                            if (dequeueInputBuffer >= 0) {
-                                int readSampleData = dsbVar.f.readSampleData(createDecoderByType.getInputBuffer(dequeueInputBuffer), 0);
-                                if (readSampleData < 0) {
-                                    j = 2500;
-                                    i2 = 8;
-                                    try {
-                                        createDecoderByType.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
-                                        z = z3;
-                                        bufferInfo = bufferInfo2;
-                                        z5 = z;
-                                    } catch (Exception e) {
-                                        e = e;
-                                        z2 = z3;
-                                        cc4.g(e, z2);
-                                        return;
-                                    }
-                                } else {
-                                    j = 2500;
-                                    i2 = 8;
-                                    z = z3;
-                                    bufferInfo = bufferInfo2;
-                                    createDecoderByType.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, dsbVar.f.getSampleTime(), 0);
-                                    dsbVar.f.advance();
-                                }
-                            } else {
-                                z = z3;
-                                j = 2500;
-                                bufferInfo = bufferInfo2;
-                                i2 = 8;
-                            }
-                            if (i10 >= 0) {
-                                try {
-                                    createDecoderByType.getOutputBuffer(i10).position(0);
-                                } catch (Exception e2) {
-                                    e = e2;
-                                    z2 = z;
-                                    cc4.g(e, z2);
-                                    return;
-                                }
-                            }
-                            i10 = createDecoderByType.dequeueOutputBuffer(bufferInfo, j);
-                            while (true) {
-                                if (i10 != i3 && !z5) {
-                                    if (i10 >= 0) {
-                                        ByteBuffer outputBuffer = createDecoderByType.getOutputBuffer(i10);
-                                        if (outputBuffer != null && bufferInfo.size > 0) {
-                                            int i14 = i13;
-                                            while (outputBuffer.remaining() > 0) {
-                                                short s3 = (short) (((outputBuffer.get() & 255) << 8) | (outputBuffer.get() & 255));
-                                                if (i14 >= round) {
-                                                    sArr[i11 - i12] = s2;
-                                                    i11++;
-                                                    int i15 = i11 - i12;
-                                                    if (i15 >= sArr.length || i11 >= dsbVar.b) {
-                                                        hl.c3(new a39(dsbVar, sArr, i15, (byte) 26));
-                                                        i12 = i11;
-                                                        sArr = new short[sArr.length];
-                                                    }
-                                                    if (i11 >= dsbVar.d.length) {
-                                                        i13 = 0;
-                                                        s2 = 0;
-                                                    } else {
-                                                        s = 0;
-                                                        i14 = 0;
-                                                    }
-                                                } else {
-                                                    s = s2;
-                                                }
-                                                if (s < s3) {
-                                                    s2 = s3;
-                                                } else {
-                                                    s2 = s;
-                                                }
-                                                i14++;
-                                                int i16 = i2;
-                                                if (outputBuffer.remaining() >= i16) {
-                                                    outputBuffer.position(outputBuffer.position() + i16);
-                                                    i2 = 8;
-                                                } else {
-                                                    i13 = i14;
-                                                }
-                                            }
-                                            i13 = i14;
-                                        }
-                                        createDecoderByType.releaseOutputBuffer(i10, false);
-                                        if ((bufferInfo.flags & 4) != 0) {
-                                            z5 = z;
-                                        }
-                                    } else if (i10 == -3) {
-                                        createDecoderByType.getOutputBuffers();
-                                    }
-                                    i10 = createDecoderByType.dequeueOutputBuffer(bufferInfo, 2500L);
-                                    i3 = -1;
-                                    i2 = 8;
-                                }
-                            }
-                            synchronized (dsbVar.i) {
-                                if (!dsbVar.j) {
-                                    if (!z5 && i11 < dsbVar.b) {
-                                        z3 = z;
-                                        i3 = -1;
-                                    }
-                                }
-                            }
-                        }
-                        createDecoderByType.stop();
-                        createDecoderByType.release();
-                        dsbVar.f.release();
-                        return;
-                    }
-                    return;
-                } catch (Exception e3) {
-                    e = e3;
-                    z = z3;
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    public final int o() {
+        int i = this.a;
+        this.a = i + 1;
+        this.b.add(Integer.valueOf(i));
+        e5b e5bVar = this.x;
+        if (e5bVar != null) {
+            hm.r(e5bVar);
+        }
+        return i;
+    }
+
+    public final void p(int i, boolean z) {
+        q(i, Collections.EMPTY_LIST, z);
+    }
+
+    public boolean q(int i, List list, boolean z) {
+        int n;
+        TL_stories.TL_stories_getStoriesArchive tL_stories_getStoriesArchive;
+        if (this.u || ((this.r || this.w || !a()) && !z)) {
+            return false;
+        }
+        if (this.t) {
+            this.y = new r8b(this, z, i, list);
+            return false;
+        }
+        byte b = this.e;
+        long j = this.d;
+        int i2 = this.c;
+        if (b == 0) {
+            int i3 = this.f;
+            if (i3 > 0) {
+                TL_stories.TL_stories_getAlbumStories tL_stories_getAlbumStories = new TL_stories.TL_stories_getAlbumStories();
+                tL_stories_getAlbumStories.album_id = i3;
+                tL_stories_getAlbumStories.peer = ye7.t1(i2).k1(j);
+                n = this.l.size();
+                tL_stories_getAlbumStories.offset = n;
+                tL_stories_getAlbumStories.limit = i;
+                tL_stories_getStoriesArchive = tL_stories_getAlbumStories;
+            } else {
+                TL_stories.TL_stories_getPinnedStories tL_stories_getPinnedStories = new TL_stories.TL_stories_getPinnedStories();
+                tL_stories_getPinnedStories.peer = ye7.t1(i2).k1(j);
+                n = n();
+                tL_stories_getPinnedStories.offset_id = n;
+                tL_stories_getPinnedStories.limit = i;
+                tL_stories_getStoriesArchive = tL_stories_getPinnedStories;
+            }
+        } else if (b == 2) {
+            TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
+            tL_stories_getStoriesByID.peer = ye7.t1(i2).k1(j);
+            tL_stories_getStoriesByID.id.addAll(list);
+            n = -1;
+            tL_stories_getStoriesArchive = tL_stories_getStoriesByID;
+        } else {
+            TL_stories.TL_stories_getStoriesArchive tL_stories_getStoriesArchive2 = new TL_stories.TL_stories_getStoriesArchive();
+            tL_stories_getStoriesArchive2.peer = ye7.t1(i2).k1(j);
+            n = n();
+            tL_stories_getStoriesArchive2.offset_id = n;
+            tL_stories_getStoriesArchive2.limit = i;
+            tL_stories_getStoriesArchive = tL_stories_getStoriesArchive2;
+        }
+        StringBuilder sb = new StringBuilder("StoriesList ");
+        sb.append((int) b);
+        sb.append("{");
+        sb.append(j);
+        mk9.s("} load", sb);
+        this.u = true;
+        this.A = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_getStoriesArchive, new c32(this, n, (byte) 8));
+        return true;
+    }
+
+    public boolean r(int i) {
+        Integer valueOf = Integer.valueOf(i);
+        HashSet hashSet = this.m;
+        if (hashSet.contains(valueOf)) {
+            return false;
+        }
+        hashSet.add(Integer.valueOf(i));
+        x();
+        TL_stories.TL_stories_incrementStoryViews tL_stories_incrementStoryViews = new TL_stories.TL_stories_incrementStoryViews();
+        int i2 = this.c;
+        tL_stories_incrementStoryViews.peer = ye7.t1(i2).k1(this.d);
+        tL_stories_incrementStoryViews.id.add(Integer.valueOf(i));
+        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_incrementStoryViews, new dg2((byte) 0));
+        op7.f(i2).k(op7.I5, new Object[0]);
+        return true;
+    }
+
+    public void s() {
+        if (!this.t && !this.u && !this.w) {
+            this.t = true;
+            nh7 a0 = nh7.a0(this.c);
+            a0.a.c(new q8b(this, a0, (byte) 0));
+        }
+    }
+
+    public final void t(s67 s67Var, boolean z) {
+        AbstractSet abstractSet;
+        if (s67Var == null) {
+            return;
+        }
+        this.j.put(Integer.valueOf(s67Var.e1()), s67Var);
+        if (z) {
+            abstractSet = this.k;
+        } else {
+            abstractSet = this.l;
+        }
+        abstractSet.add(Integer.valueOf(s67Var.e1()));
+        long b = b(s67Var);
+        Long valueOf = Long.valueOf(b);
+        HashMap hashMap = this.h;
+        TreeSet treeSet = (TreeSet) hashMap.get(valueOf);
+        if (treeSet == null) {
+            Long valueOf2 = Long.valueOf(b);
+            TreeSet treeSet2 = new TreeSet(Comparator$CC.reverseOrder());
+            hashMap.put(valueOf2, treeSet2);
+            treeSet = treeSet2;
+        }
+        treeSet.add(Integer.valueOf(s67Var.e1()));
+    }
+
+    public final void u(int i, boolean z) {
+        s67 s67Var = (s67) this.j.remove(Integer.valueOf(i));
+        if (z) {
+            this.k.remove(Integer.valueOf(i));
+        }
+        this.l.remove(Integer.valueOf(i));
+        this.g.remove(Integer.valueOf(i));
+        if (s67Var != null) {
+            long b = b(s67Var);
+            Long valueOf = Long.valueOf(b);
+            HashMap hashMap = this.h;
+            Collection collection = (Collection) hashMap.get(valueOf);
+            if (collection != null) {
+                collection.remove(Integer.valueOf(i));
+                if (collection.isEmpty()) {
+                    hashMap.remove(Long.valueOf(b));
                 }
-                break;
-            case 25:
-                fsb fsbVar = (fsb) this.b;
-                isb isbVar = fsbVar.c;
-                if (isbVar != null) {
-                    long j2 = isbVar.a;
-                    if (j2 > 0) {
-                        fsbVar.e = j2;
-                        fsbVar.l.q();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 26:
-                isb isbVar2 = (isb) this.b;
-                MediaMetadataRetriever mediaMetadataRetriever = isbVar2.e;
-                if (mediaMetadataRetriever != null) {
-                    try {
-                        bitmap = mediaMetadataRetriever.getFrameAtTime(isbVar2.j * 1000, 2);
-                        if (bitmap != null) {
-                            Bitmap createBitmap = Bitmap.createBitmap(isbVar2.f, isbVar2.g, Bitmap.Config.ARGB_8888);
-                            Canvas canvas = new Canvas(createBitmap);
-                            float max = Math.max(isbVar2.f / bitmap.getWidth(), isbVar2.g / bitmap.getHeight());
-                            Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                            Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                            if (isbVar2.h) {
-                                Path path = isbVar2.m;
-                                if (path == null) {
-                                    path = new Path();
-                                    isbVar2.m = path;
-                                }
-                                path.rewind();
-                                isbVar2.m.addCircle(isbVar2.f / 2.0f, isbVar2.g / 2.0f, Math.min(isbVar2.f, isbVar2.g) / 2.0f, Path.Direction.CW);
-                                canvas.clipPath(isbVar2.m);
-                            }
-                            canvas.drawBitmap(bitmap, rect, rect2, isbVar2.l);
-                            bitmap.recycle();
-                            bitmap = createBitmap;
-                        }
-                    } catch (Exception e4) {
-                        cc4.g(e4, true);
-                    }
-                    hl.c3(new hab(isbVar2, bitmap, (byte) 11));
-                    return;
-                }
-                return;
-            case 27:
-                kxb kxbVar = (kxb) this.b;
-                ViewPropertyAnimator duration = kxbVar.animate().alpha(0.0f).setListener(new omb(kxbVar, (byte) 3)).setDuration(300L);
-                kxbVar.b = duration;
-                duration.start();
-                return;
-            case 28:
-                ayb aybVar = (ayb) this.b;
-                pcc pccVar = aybVar.b;
-                if (pccVar != null) {
-                    pccVar.a(Long.valueOf(aybVar.a.t));
-                    return;
-                }
-                return;
-            default:
-                ((uyb) this.b).J.r.f();
-                return;
+            }
+        }
+    }
+
+    public final void w() {
+        HashMap hashMap = B;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(Objects.hash(Integer.valueOf(this.c), Integer.valueOf(this.e), Long.valueOf(this.d), Integer.valueOf(this.f))));
+        }
+    }
+
+    public void x() {
+        if (this.z) {
+            return;
+        }
+        this.z = true;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(this.g);
+        c(arrayList, true, true);
+        nh7 a0 = nh7.a0(this.c);
+        a0.a.c(new gwa((Object) this, arrayList, (Object) a0, (Object) arrayList2, (byte) 8));
+    }
+
+    public final s67 y(TL_stories.StoryItem storyItem) {
+        storyItem.dialogId = this.d;
+        storyItem.messageId = storyItem.id;
+        s67 s67Var = new s67(this.c, storyItem);
+        s67Var.r0(false);
+        return s67Var;
+    }
+
+    public final void z(int i) {
+        e5b e5bVar;
+        Integer valueOf = Integer.valueOf(i);
+        ArrayList arrayList = this.b;
+        arrayList.remove(valueOf);
+        if (arrayList.isEmpty() && (e5bVar = this.x) != null) {
+            hm.r(e5bVar);
+            hm.d3(e5bVar, 300000L);
         }
     }
 }

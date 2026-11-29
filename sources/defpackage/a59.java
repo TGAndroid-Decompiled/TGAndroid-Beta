@@ -1,10 +1,15 @@
 package defpackage;
-public final class a59 extends i0b {
-    public final Throwable b;
+public abstract class a59 {
+    public static final s3 a;
 
-    public a59(int i, Throwable th) {
-        super(i);
-        th.getClass();
-        this.b = th;
+    static {
+        z94 z94Var;
+        Integer num = ow5.a;
+        if (num != null && num.intValue() < 34) {
+            z94Var = new z94();
+        } else {
+            z94Var = new Object();
+        }
+        a = z94Var;
     }
 }

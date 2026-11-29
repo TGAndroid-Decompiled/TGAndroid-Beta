@@ -1,25 +1,33 @@
 package defpackage;
+public final class wj9 implements Runnable {
+    public final byte a;
+    public final hl9 b;
+    public final int c;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class wj9 implements on5 {
-    public final xj9 a;
-
-    public wj9(xj9 xj9Var) {
-        this.a = xj9Var;
+    public wj9(hl9 hl9Var, int i, byte b) {
+        this.a = b;
+        this.b = hl9Var;
+        this.c = i;
     }
 
     @Override
-    public final void r(ImageReceiver imageReceiver) {
-        xj9 xj9Var = this.a;
-        xj9Var.n(xj9Var.T, true);
-    }
-
-    @Override
-    public final void z(int i, Drawable drawable) {
-    }
-
-    @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        hl9 hl9Var = this.b;
+        switch (b) {
+            case 0:
+                hl9Var.g4(i);
+                return;
+            case 1:
+                hl9Var.f4(i);
+                return;
+            case 2:
+                hl9Var.h4(i);
+                return;
+            default:
+                hl9Var.scrollBy(0, i);
+                return;
+        }
     }
 }

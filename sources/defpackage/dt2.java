@@ -1,56 +1,77 @@
 package defpackage;
 
-import java.util.concurrent.ExecutorService;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
-public final class dt2 implements Runnable {
-    public final byte a;
-    public final Runnable b;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+public final class dt2 extends et2 {
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final int h;
+    public volatile double i;
 
-    public dt2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public dt2(String str, double d, double d2, double d3, double d4, int i) {
+        super(str);
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = i;
+        this.i = d;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                ExecutorService executorService = DictationLid.a;
-                DictationAsr.Q();
-                runnable.run();
-                return;
-            case 3:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (!Double.isNaN(d) && !Double.isInfinite(d)) {
+                double max = Math.max(this.e, Math.min(this.f, d));
+                if (max != this.i && Math.abs(max - this.i) >= this.g) {
+                    this.i = max;
+                    editor.putLong(e(), Double.doubleToRawLongBits(max));
+                    return true;
                 }
-                return;
-            case 4:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                return;
-            case 5:
-                hl.r(runnable);
-                hl.c3(runnable);
-                return;
-            case 6:
-                hl.r(runnable);
-                hl.c3(runnable);
-                return;
-            default:
-                hl.r(runnable);
-                hl.c3(runnable);
-                return;
+                return false;
+            }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h == 2) {
+            double d = this.i;
+            double d2 = this.d;
+            if (d != d2) {
+                this.i = d2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        if (!sharedPreferences.contains(e())) {
+            this.i = this.d;
+            return;
+        }
+        try {
+            try {
+                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
+            } catch (ClassCastException e) {
+                fd4.g(e, true);
+                this.i = this.d;
+            }
+        } catch (ClassCastException unused) {
+            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
+        }
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.i;
     }
 }

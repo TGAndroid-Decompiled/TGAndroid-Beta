@@ -1,63 +1,42 @@
 package defpackage;
-public final class yq1 extends bb2 {
-    public Runnable W;
-    public final zu1 X;
+public final class yq1 implements Runnable {
+    public final boolean a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
+    public final x69 e;
+    public final float f;
+    public final float h;
+    public final l79 n;
+    public final s67 r;
+    public final zv1 s;
 
-    public yq1(zu1 zu1Var, zu1 zu1Var2, wq1 wq1Var, vnb vnbVar) {
-        super(zu1Var2, wq1Var, vnbVar);
-        this.X = zu1Var;
+    public yq1(zv1 zv1Var, boolean z, boolean z2, int i, boolean z3, x69 x69Var, float f, float f2, l79 l79Var, s67 s67Var) {
+        this.s = zv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = i;
+        this.d = z3;
+        this.e = x69Var;
+        this.f = f;
+        this.h = f2;
+        this.n = l79Var;
+        this.r = s67Var;
     }
 
     @Override
-    public final void F() {
-        zu1 zu1Var = this.X;
-        if (zu1Var.ea == -1) {
-            zu1Var.ea = zu1Var.getNotificationCenter().p(zu1.Gd, zu1Var.ea, false);
+    public final void run() {
+        if (!this.a) {
+            zv1 zv1Var = this.s;
+            if (zv1Var.ad != null) {
+                zv1Var.ad = null;
+                if (this.b) {
+                    zv1Var.z6(new xq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+                } else {
+                    zv1Var.z6(new vj1(this, this.r, (byte) 21));
+                }
+                zv1Var.M5(true);
+            }
         }
-    }
-
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.W = null;
-        }
-        xq1 xq1Var = new xq1(this, (byte) 1);
-        this.W = xq1Var;
-        hl.c3(xq1Var);
-    }
-
-    @Override
-    public final void V() {
-        zu1 zu1Var = this.X;
-        zu1Var.ea = zu1Var.getNotificationCenter().p(zu1.Gd, zu1Var.ea, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-            this.W = null;
-        }
-        if (f11.a) {
-            cc4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = zu1Var.a0.getAdjustPanLayoutHelper().h;
-        hl.r(p1Var);
-        p1Var.run();
-        dx1 dx1Var = zu1Var.a0.M4;
-        hl.r(dx1Var);
-        dx1Var.run();
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            hl.r(runnable);
-        }
-        xq1 xq1Var = new xq1(this, (byte) 0);
-        this.W = xq1Var;
-        hl.c3(xq1Var);
     }
 }

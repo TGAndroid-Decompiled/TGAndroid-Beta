@@ -1,512 +1,270 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcelable;
-import android.util.ArrayMap;
-import android.util.Log;
-import androidx.core.graphics.drawable.IconCompat;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
 import j$.util.Objects;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.AbstractCollection;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public abstract class v31 {
-    public static final ArrayMap a;
-    public static final ArrayMap b;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.e;
+public class v31 {
+    public static v31 x;
+    public int a;
+    public int b;
+    public i21 c;
+    public qsa d;
+    public final z21 e;
+    public final l21 f;
+    public final e g;
+    public final FrameLayout h;
+    public final Runnable i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public int p;
+    public r21 q;
+    public y21 r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public Runnable w;
 
-    static {
-        ArrayMap arrayMap = new ArrayMap();
-        arrayMap.put(Boolean.class, "bool");
-        arrayMap.put(Byte.class, "byte");
-        arrayMap.put(Short.class, "short");
-        arrayMap.put(Integer.class, "int");
-        arrayMap.put(Long.class, "long");
-        arrayMap.put(Double.class, "double");
-        arrayMap.put(Float.class, "float");
-        arrayMap.put(String.class, "string");
-        arrayMap.put(Parcelable.class, "parcelable");
-        arrayMap.put(Map.class, "map");
-        arrayMap.put(List.class, "list");
-        arrayMap.put(IconCompat.class, "image");
-        a = arrayMap;
-        ArrayMap arrayMap2 = new ArrayMap();
-        arrayMap2.put(0, "primitive");
-        arrayMap2.put(1, "iInterface");
-        arrayMap2.put(9, "iBinder");
-        arrayMap2.put(2, "map");
-        arrayMap2.put(3, "set");
-        arrayMap2.put(4, "list");
-        arrayMap2.put(5, "object");
-        arrayMap2.put(6, "image");
-        b = arrayMap2;
+    public v31(e eVar, FrameLayout frameLayout, z21 z21Var, int i) {
+        this.i = new k21(this, (byte) 2);
+        this.s = true;
+        this.v = true;
+        this.e = z21Var;
+        this.o = !(z21Var instanceof a31);
+        this.f = new l21(this, z21Var, frameLayout);
+        this.g = eVar;
+        this.h = frameLayout;
+        this.j = i;
     }
 
-    public static void a(Bundle bundle, AbstractCollection abstractCollection, t31 t31Var) {
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
-        if (parcelableArrayList != null) {
-            int size = parcelableArrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = parcelableArrayList.get(i);
-                i++;
-                abstractCollection.add(f((Bundle) ((Parcelable) obj), t31Var));
-            }
-            return;
-        }
-        throw new u31("Bundle is missing the collection", t31Var);
-    }
-
-    public static Object b(Bundle bundle, t31 t31Var) {
-        String string = bundle.getString("tag_value");
-        if (string != null) {
-            String string2 = bundle.getString("tag_class_name");
-            if (string2 != null) {
-                try {
-                    return g(Class.forName(string2), "valueOf", t31Var).invoke(null, string);
-                } catch (ClassNotFoundException e) {
-                    throw new u31(qd4.y("Enum class [", string2, "] not found"), t31Var, e);
-                } catch (IllegalArgumentException e2) {
-                    throw new u31(c00.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), t31Var, e2);
-                } catch (ReflectiveOperationException e3) {
-                    throw new u31(qd4.y("Enum of class [", string2, "] missing valueOf method"), t31Var, e3);
-                }
-            }
-            throw new u31(qd4.y("Missing enum className [", string2, "]"), t31Var);
-        }
-        throw new u31(qd4.y("Missing enum name [", string, "]"), t31Var);
-    }
-
-    public static Object c(Bundle bundle, t31 t31Var) {
-        IBinder binder = bundle.getBinder("tag_value");
-        if (binder != null) {
-            String string = bundle.getString("tag_class_name");
-            if (string != null) {
-                try {
-                    Object invoke = g(Class.forName(string), "asInterface", t31Var).invoke(null, binder);
-                    if (invoke != null) {
-                        return invoke;
-                    }
-                    throw new u31("Failed to get interface from binder", t31Var);
-                } catch (ClassNotFoundException e) {
-                    throw new u31("Binder for unknown IInterface: ".concat(string), t31Var, e);
-                } catch (ReflectiveOperationException e2) {
-                    throw new u31("Method to create IInterface from a Binder is not accessible for interface: ".concat(string), t31Var, e2);
-                }
-            }
-            throw new u31("Bundle is missing IInterface class name", t31Var);
-        }
-        throw new u31("Bundle is missing the binder", t31Var);
-    }
-
-    public static HashMap d(Bundle bundle, t31 t31Var) {
-        Object f;
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("tag_value");
-        if (parcelableArrayList != null) {
-            HashMap hashMap = new HashMap();
-            int size = parcelableArrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = parcelableArrayList.get(i);
-                i++;
-                Bundle bundle2 = (Bundle) ((Parcelable) obj);
-                Bundle bundle3 = bundle2.getBundle("tag_1");
-                Bundle bundle4 = bundle2.getBundle("tag_2");
-                if (bundle3 != null) {
-                    Object f2 = f(bundle3, t31Var);
-                    if (bundle4 == null) {
-                        f = null;
-                    } else {
-                        f = f(bundle4, t31Var);
-                    }
-                    hashMap.put(f2, f);
-                } else {
-                    throw new u31("Bundle is missing key", t31Var);
-                }
-            }
-            return hashMap;
-        }
-        throw new u31("Bundle is missing the map", t31Var);
-    }
-
-    public static Object e(Bundle bundle, t31 t31Var) {
-        String string = bundle.getString("tag_class_name");
-        if (string != null) {
-            try {
-                Class<?> cls = Class.forName(string);
-                Constructor<?> declaredConstructor = cls.getDeclaredConstructor(null);
-                declaredConstructor.setAccessible(true);
-                Object newInstance = declaredConstructor.newInstance(null);
-                ArrayList h = h(cls);
-                int size = h.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = h.get(i);
-                    i++;
-                    Field field = (Field) obj;
-                    field.setAccessible(true);
-                    String str = field.getDeclaringClass().getName() + field.getName();
-                    Object obj2 = bundle.get(str);
-                    if (obj2 == null) {
-                        obj2 = bundle.get(str.replaceAll("androidx.core.graphics.drawable.IconCompat", "androidx.core.graphics.drawable.IconCompat"));
-                    }
-                    if (obj2 instanceof Bundle) {
-                        field.set(newInstance, f((Bundle) obj2, t31Var));
-                    } else if (obj2 == null && Log.isLoggable("CarApp.Bun", 3)) {
-                        Log.d("CarApp.Bun", "Value is null for field: " + field);
-                    }
-                }
-                return newInstance;
-            } catch (ClassNotFoundException e) {
-                throw new u31("Object for unknown class: ".concat(string), t31Var, e);
-            } catch (IllegalArgumentException e2) {
-                throw new u31("Failed to deserialize class: ".concat(string), t31Var, e2);
-            } catch (NoSuchMethodException e3) {
-                throw new u31("Object missing no args constructor: ".concat(string), t31Var, e3);
-            } catch (ReflectiveOperationException e4) {
-                throw new u31("Constructor or field is not accessible: ".concat(string), t31Var, e4);
-            }
-        }
-        throw new u31("Bundle is missing the class name", t31Var);
-    }
-
-    public static Object f(Bundle bundle, t31 t31Var) {
-        Object obj;
-        AbstractCollection hashSet;
-        String str;
-        ClassLoader classLoader = v31.class.getClassLoader();
-        Objects.requireNonNull(classLoader);
-        bundle.setClassLoader(classLoader);
-        int i = bundle.getInt("tag_class_type");
-        String str2 = (String) b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-        if (str2 == null) {
-            str2 = "unknown";
-        }
-        t31 t31Var2 = new t31(bundle, str2, t31Var.b);
-        try {
-            switch (i) {
-                case 0:
-                    obj = bundle.get("tag_value");
-                    if (obj == null) {
-                        throw new u31("Bundle is missing the primitive value", t31Var2);
-                    }
-                    t31Var2.close();
-                    return obj;
-                case 1:
-                    obj = c(bundle, t31Var2);
-                    t31Var2.close();
-                    return obj;
-                case 2:
-                    obj = d(bundle, t31Var2);
-                    t31Var2.close();
-                    return obj;
-                case 3:
-                    hashSet = new HashSet();
-                    a(bundle, hashSet, t31Var2);
-                    t31Var2.close();
-                    return hashSet;
-                case 4:
-                    hashSet = new ArrayList();
-                    a(bundle, hashSet, t31Var2);
-                    t31Var2.close();
-                    return hashSet;
-                case 5:
-                    obj = e(bundle, t31Var2);
-                    t31Var2.close();
-                    return obj;
-                case 6:
-                    Bundle bundle2 = bundle.getBundle("tag_value");
-                    if (bundle2 != null) {
-                        obj = IconCompat.a(bundle2);
-                        if (obj == null) {
-                            throw new u31("Failed to create IconCompat from bundle", t31Var2);
-                        }
-                        t31Var2.close();
-                        return obj;
-                    }
-                    throw new u31("IconCompat bundle is null", t31Var2);
-                case 7:
-                    obj = b(bundle, t31Var2);
-                    t31Var2.close();
-                    return obj;
-                case 8:
-                    String string = bundle.getString("tag_value");
-                    if (string != null) {
-                        try {
-                            obj = Class.forName(string);
-                            t31Var2.close();
-                            return obj;
-                        } catch (ClassNotFoundException e) {
-                            throw new u31("Class name is unknown: ".concat(str), t31Var2, e);
-                        }
-                    }
-                    throw new u31("Class is missing the class name", t31Var2);
-                case 9:
-                    obj = bundle.getBinder("tag_value");
-                    if (obj == null) {
-                        throw new u31("Bundle is missing the binder", t31Var2);
-                    }
-                    t31Var2.close();
-                    return obj;
-                case 10:
-                    obj = b78.a(bundle);
-                    t31Var2.close();
-                    return obj;
-                default:
-                    throw new u31("Unsupported class type in bundle: " + i, t31Var2);
-            }
-        } catch (Throwable th) {
-            try {
-                t31Var2.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
+    public static void a(FrameLayout frameLayout, r21 r21Var) {
+        if (frameLayout != null) {
+            frameLayout.setTag(2131296353, r21Var);
         }
     }
 
-    public static Method g(Class cls, String str, t31 t31Var) {
-        Method[] declaredMethods;
-        if (cls != null && cls != Object.class) {
-            for (Method method : cls.getDeclaredMethods()) {
-                if (method.getName().equals(str)) {
-                    method.setAccessible(true);
-                    return method;
-                }
-            }
-            return g(cls.getSuperclass(), str, t31Var);
-        }
-        throw new u31("No method " + str + " in class " + cls, t31Var);
-    }
-
-    public static ArrayList h(Class cls) {
-        Field[] declaredFields;
-        ArrayList arrayList = new ArrayList();
-        if (cls != null && cls != Object.class) {
-            for (Field field : cls.getDeclaredFields()) {
-                if (!Modifier.isStatic(field.getModifiers())) {
-                    arrayList.add(field);
-                }
-            }
-            arrayList.addAll(h(cls.getSuperclass()));
-        }
-        return arrayList;
-    }
-
-    public static String i(Class cls) {
-        String str = (String) a.get(cls);
-        if (str == null) {
-            if (List.class.isAssignableFrom(cls)) {
-                return "<List>";
-            }
-            if (Map.class.isAssignableFrom(cls)) {
-                return "<Map>";
-            }
-            if (Set.class.isAssignableFrom(cls)) {
-                return "<Set>";
-            }
-            return cls.getSimpleName();
-        }
-        return str;
-    }
-
-    public static Bundle j(Collection collection, t31 t31Var) {
-        Bundle bundle = new Bundle(2);
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+    public static void d(FrameLayout frameLayout) {
+        v31 v31Var;
+        int childCount = frameLayout.getChildCount();
         int i = 0;
-        for (Object obj : collection) {
-            arrayList.add(o(obj, "<item " + i + ">", t31Var));
-            i++;
-        }
-        bundle.putParcelableArrayList("tag_value", arrayList);
-        return bundle;
-    }
-
-    public static Bundle k(Object obj, t31 t31Var) {
-        Bundle bundle = new Bundle(3);
-        bundle.putInt("tag_class_type", 7);
-        try {
-            bundle.putString("tag_value", (String) g(obj.getClass(), "name", t31Var).invoke(obj, null));
-            bundle.putString("tag_class_name", obj.getClass().getName());
-            return bundle;
-        } catch (ReflectiveOperationException e) {
-            throw new u31("Enum missing name method", t31Var, e);
-        }
-    }
-
-    public static Bundle l(Map map, t31 t31Var) {
-        Bundle bundle = new Bundle(2);
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-        int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
-            Bundle bundle2 = new Bundle(2);
-            Object key = entry.getKey();
-            bundle2.putBundle("tag_1", o(key, "<key " + i + ">", t31Var));
-            if (entry.getValue() != null) {
-                Object value = entry.getValue();
-                bundle2.putBundle("tag_2", o(value, "<value " + i + ">", t31Var));
-            }
-            i++;
-            arrayList.add(bundle2);
-        }
-        bundle.putInt("tag_class_type", 2);
-        bundle.putParcelableArrayList("tag_value", arrayList);
-        return bundle;
-    }
-
-    public static Bundle m(Object obj, t31 t31Var) {
-        String name = obj.getClass().getName();
-        try {
-            obj.getClass().getDeclaredConstructor(null);
-            ArrayList h = h(obj.getClass());
-            Bundle bundle = new Bundle(h.size() + 2);
-            bundle.putInt("tag_class_type", 5);
-            bundle.putString("tag_class_name", name);
-            int size = h.size();
-            int i = 0;
-            while (i < size) {
-                Object obj2 = h.get(i);
+        while (true) {
+            if (i < childCount) {
+                View childAt = frameLayout.getChildAt(i);
+                if (childAt instanceof z21) {
+                    v31Var = ((z21) childAt).bulletin;
+                    break;
+                }
                 i++;
-                Field field = (Field) obj2;
-                field.setAccessible(true);
-                String i2 = c00.i(field.getDeclaringClass().getName(), field.getName());
-                try {
-                    Object obj3 = field.get(obj);
-                    if (obj3 != null) {
-                        bundle.putParcelable(i2, o(obj3, field.getName(), t31Var));
+            } else {
+                v31Var = null;
+                break;
+            }
+        }
+        if (v31Var != null) {
+            v31Var.c(0L, ye7.f1().getBoolean("view_animations", true));
+        }
+    }
+
+    public static void e() {
+        v31 v31Var = x;
+        if (v31Var != null) {
+            v31Var.b();
+        }
+    }
+
+    public static v31 f(FrameLayout frameLayout, z21 z21Var, int i) {
+        if (frameLayout == null) {
+            return new v31();
+        }
+        return new v31(null, frameLayout, z21Var, i);
+    }
+
+    public static v31 g(e eVar, z21 z21Var, int i) {
+        if (eVar == null) {
+            return new v31();
+        }
+        if (eVar instanceof zv1) {
+            zl4 zl4Var = z21.IN_OUT_OFFSET_Y;
+            z21Var.e(-2, 1);
+        } else if (eVar instanceof bl3) {
+            zl4 zl4Var2 = z21.IN_OUT_OFFSET_Y;
+            z21Var.e(-1, 0);
+        }
+        return new v31(eVar, eVar.getBulletinLayoutContainer(), z21Var, i);
+    }
+
+    public static void h(FrameLayout frameLayout) {
+        if (frameLayout != null) {
+            frameLayout.setTag(2131296353, null);
+        }
+    }
+
+    public final void b() {
+        c(0L, ye7.f1().getBoolean("view_animations", true));
+    }
+
+    public final void c(long j, boolean z) {
+        z21 z21Var = this.e;
+        if (z21Var != null && this.m) {
+            this.m = false;
+            if (x == this) {
+                x = null;
+            }
+            WeakHashMap weakHashMap = lkc.a;
+            if (z21Var.isLaidOut() || this.u) {
+                z21Var.removeCallbacks(this.i);
+                if (z) {
+                    z21Var.transitionRunningExit = true;
+                    z21Var.delegate = this.q;
+                    z21Var.invalidate();
+                    if (j >= 0 && !this.l) {
+                        ?? obj = new Object();
+                        obj.a = j;
+                        this.r = obj;
+                    } else if (z21Var != null && this.r == null) {
+                        this.r = z21Var.createTransition();
                     }
-                } catch (IllegalAccessException e) {
-                    throw new u31("Field is not accessible: ".concat(i2), t31Var, e);
+                    y21 y21Var = this.r;
+                    Objects.requireNonNull(z21Var);
+                    y21Var.D(z21Var, new j21(z21Var, (byte) 0), new k21(this, (byte) 0), new gx(this, (byte) 2));
+                    return;
                 }
             }
-            return bundle;
-        } catch (NoSuchMethodException e2) {
-            throw new u31("Class to deserialize is missing a no args constructor: ".concat(name), t31Var, e2);
+            r21 r21Var = this.q;
+            if (r21Var != null && !z21Var.top) {
+                r21Var.b(0.0f);
+                this.q.c(this);
+            }
+            z21Var.onExitTransitionStart();
+            z21Var.onExitTransitionEnd();
+            z21Var.onHide();
+            if (this.h != null) {
+                hm.c3(new k21(this, (byte) 1));
+            }
+            z21Var.onDetach();
+            Runnable runnable = this.w;
+            if (runnable != null) {
+                runnable.run();
+            }
         }
     }
 
-    public static Bundle n(Object obj, t31 t31Var) {
-        Bundle bundle = new Bundle(2);
-        bundle.putInt("tag_class_type", 0);
-        if (obj instanceof Boolean) {
-            bundle.putBoolean("tag_value", ((Boolean) obj).booleanValue());
-            return bundle;
-        } else if (obj instanceof Byte) {
-            bundle.putByte("tag_value", ((Byte) obj).byteValue());
-            return bundle;
-        } else if (obj instanceof Character) {
-            bundle.putChar("tag_value", ((Character) obj).charValue());
-            return bundle;
-        } else if (obj instanceof Short) {
-            bundle.putShort("tag_value", ((Short) obj).shortValue());
-            return bundle;
-        } else if (obj instanceof Integer) {
-            bundle.putInt("tag_value", ((Integer) obj).intValue());
-            return bundle;
-        } else if (obj instanceof Long) {
-            bundle.putLong("tag_value", ((Long) obj).longValue());
-            return bundle;
-        } else if (obj instanceof Double) {
-            bundle.putDouble("tag_value", ((Double) obj).doubleValue());
-            return bundle;
-        } else if (obj instanceof Float) {
-            bundle.putFloat("tag_value", ((Float) obj).floatValue());
-            return bundle;
-        } else if (obj instanceof String) {
-            bundle.putString("tag_value", (String) obj);
-            return bundle;
-        } else if (obj instanceof Parcelable) {
-            bundle.putParcelable("tag_value", (Parcelable) obj);
-            return bundle;
+    public final void i(boolean z) {
+        boolean z2;
+        z21 z21Var;
+        if (z && this.o) {
+            z2 = true;
         } else {
-            throw new u31("Unsupported primitive type: ".concat(obj.getClass().getName()), t31Var);
+            z2 = false;
+        }
+        if (this.n != z2 && (z21Var = this.e) != null) {
+            this.n = z2;
+            Runnable runnable = this.i;
+            if (z2) {
+                int i = this.j;
+                if (i >= 0) {
+                    z21Var.postDelayed(runnable, i);
+                    return;
+                }
+                return;
+            }
+            z21Var.removeCallbacks(runnable);
         }
     }
 
-    public static Bundle o(Object obj, String str, t31 t31Var) {
-        Bundle n;
-        Bundle bundle;
-        ArrayDeque arrayDeque = t31Var.b;
-        if (obj != null) {
-            Iterator it = arrayDeque.iterator();
-            while (it.hasNext()) {
-                if (((s31) it.next()).a == obj) {
-                    throw new u31("Found cycle while bundling type ".concat(obj.getClass().getSimpleName()), t31Var);
-                }
+    public v31 j() {
+        k(false);
+        return this;
+    }
+
+    public final void k(final boolean z) {
+        FrameLayout frameLayout;
+        if (!this.m && (frameLayout = this.h) != 0) {
+            this.m = true;
+            z21 z21Var = this.e;
+            z21Var.setTop(z);
+            CharSequence accessibilityText = z21Var.getAccessibilityText();
+            if (accessibilityText != null) {
+                hm.g2(accessibilityText);
             }
-        }
-        t31 t31Var2 = new t31(obj, str, arrayDeque);
-        try {
-            if (obj != null) {
-                if (obj instanceof IconCompat) {
-                    bundle = new Bundle(2);
-                    bundle.putInt("tag_class_type", 6);
-                    bundle.putBundle("tag_value", ((IconCompat) obj).l());
-                } else {
-                    if (!(obj instanceof Boolean) && !(obj instanceof Byte) && !(obj instanceof Character) && !(obj instanceof Short) && !(obj instanceof Integer) && !(obj instanceof Long) && !(obj instanceof Double) && !(obj instanceof Float) && !(obj instanceof String) && !(obj instanceof Parcelable)) {
-                        if (obj instanceof IInterface) {
-                            IInterface iInterface = (IInterface) obj;
-                            bundle = new Bundle(3);
-                            String name = iInterface.getClass().getName();
-                            bundle.putInt("tag_class_type", 1);
-                            bundle.putBinder("tag_value", iInterface.asBinder());
-                            bundle.putString("tag_class_name", name);
-                        } else if (obj instanceof IBinder) {
-                            bundle = new Bundle(2);
-                            bundle.putInt("tag_class_type", 9);
-                            bundle.putBinder("tag_value", (IBinder) obj);
-                        } else if (obj instanceof Map) {
-                            n = l((Map) obj, t31Var2);
-                        } else if (obj instanceof List) {
-                            n = j((List) obj, t31Var2);
-                            n.putInt("tag_class_type", 4);
-                        } else if (obj instanceof Set) {
-                            n = j((Set) obj, t31Var2);
-                            n.putInt("tag_class_type", 3);
-                        } else if (obj.getClass().isEnum()) {
-                            n = k(obj, t31Var2);
-                        } else if (obj instanceof Class) {
-                            bundle = new Bundle(2);
-                            bundle.putInt("tag_class_type", 8);
-                            bundle.putString("tag_value", ((Class) obj).getName());
-                        } else if (!obj.getClass().isArray()) {
-                            if (obj instanceof b78) {
-                                n = ((b78) obj).b();
-                                n.putInt("tag_class_type", 10);
+            ViewParent parent = z21Var.getParent();
+            l21 l21Var = this.f;
+            if (parent == l21Var) {
+                v31 v31Var = x;
+                if (v31Var != null) {
+                    v31Var.b();
+                }
+                x = this;
+                z21Var.onAttach(this);
+                ?? r2 = new View.OnLayoutChangeListener() {
+                    @Override
+                    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+                        int i9;
+                        v31 v31Var2 = v31.this;
+                        r21 r21Var = v31Var2.q;
+                        if ((r21Var == null || r21Var.a()) && !z) {
+                            r21 r21Var2 = v31Var2.q;
+                            if (r21Var2 != null) {
+                                i9 = r21Var2.e(v31Var2.a);
                             } else {
-                                n = m(obj, t31Var2);
+                                i9 = 0;
                             }
-                        } else {
-                            throw new u31("Object serializing contains an array, use a list or a set instead", t31Var2);
+                            int i10 = v31Var2.p;
+                            if (i10 != i9) {
+                                qsa qsaVar = v31Var2.d;
+                                if (qsaVar != null && qsaVar.f) {
+                                    qsaVar.m.i = i9;
+                                } else {
+                                    qsa qsaVar2 = new qsa(new bm4(i10));
+                                    rsa rsaVar = new rsa();
+                                    rsaVar.i = i9;
+                                    rsaVar.b(900.0f);
+                                    rsaVar.a(1.0f);
+                                    qsaVar2.m = rsaVar;
+                                    v31Var2.d = qsaVar2;
+                                    qsaVar2.b(new h20(v31Var2, (byte) 1));
+                                    v31Var2.d.a(new hx0(v31Var2, (byte) 1));
+                                }
+                                v31Var2.d.h();
+                            }
                         }
-                    } else {
-                        n = n(obj, t31Var2);
                     }
-                    t31Var2.close();
-                    return n;
+                };
+                this.c = r2;
+                frameLayout.addOnLayoutChangeListener(r2);
+                z21Var.addOnLayoutChangeListener(new m21(this, z));
+                if (!this.u) {
+                    z21Var.addOnAttachStateChangeListener(new xd(this, (byte) 4));
                 }
-                t31Var2.close();
-                return bundle;
+                frameLayout.addView(l21Var);
+                return;
             }
-            throw new u31("Bundling of null object is not supported", t31Var2);
-        } catch (Throwable th) {
-            try {
-                t31Var2.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
+            okb.g("Layout has incorrect parent");
         }
+    }
+
+    public final void l() {
+        z21 z21Var = this.e;
+        if (z21Var != null) {
+            z21Var.updatePosition();
+        }
+    }
+
+    public v31() {
+        this.i = new k21(this, (byte) 2);
+        this.o = true;
+        this.s = true;
+        this.v = true;
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        this.h = null;
     }
 }

@@ -1,14 +1,26 @@
 package defpackage;
-public final class bf1 implements h69, ry4 {
-    public final wf1 a;
+public final class bf1 extends ohb implements Comparable {
+    public long s;
 
     @Override
-    public final void f() {
-        this.a.h1();
-    }
-
-    @Override
-    public final void k(int i) {
-        this.a.R0(i);
+    public final int compareTo(Object obj) {
+        bf1 bf1Var = (bf1) obj;
+        if (isEndOfStream() != bf1Var.isEndOfStream()) {
+            if (isEndOfStream()) {
+                return 1;
+            }
+            return -1;
+        }
+        long j = this.e - bf1Var.e;
+        if (j == 0) {
+            j = this.s - bf1Var.s;
+            if (j == 0) {
+                return 0;
+            }
+        }
+        if (j > 0) {
+            return 1;
+        }
+        return -1;
     }
 }

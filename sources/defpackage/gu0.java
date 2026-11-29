@@ -1,52 +1,59 @@
 package defpackage;
 
-import org.json.JSONObject;
-public final class gu0 implements Runnable {
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class gu0 implements DialogInterface.OnCancelListener {
     public final byte a;
-    public final String[] b;
-    public final int c;
-    public final nv0 d;
-    public final pv0 e;
+    public final int b;
+    public final Object c;
 
-    public gu0(String[] strArr, int i, nv0 nv0Var, pv0 pv0Var, byte b) {
+    public gu0(Object obj, int i, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = i;
-        this.d = nv0Var;
-        this.e = pv0Var;
+        this.c = obj;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        pv0 pv0Var = this.e;
-        nv0 nv0Var = this.d;
-        int i = this.c;
-        String[] strArr = this.b;
+        int i = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                if (strArr[0] != null) {
-                    try {
-                        JSONObject jSONObject = new JSONObject();
-                        jSONObject.put("status", strArr[0]);
-                        rv0.t(i, nv0Var, pv0Var, "phone_requested", jSONObject);
-                        return;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
+                ConnectionsManager.getInstance(((ku0) obj).a).cancelRequest(i, true);
+                return;
+            case 1:
+                ((vf1) obj).h0(i);
+                return;
+            case 2:
+                ((jv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 3:
+                int i2 = ChatActivityEnterView.f8;
+                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 4:
+                ja2 ja2Var = (ja2) obj;
+                ja2Var.O0 = false;
+                ja2Var.b = null;
+                ja2Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                ConnectionsManager.getInstance(((t24) ((q24) obj).c.b).G.d1).cancelRequest(i, true);
+                return;
+            case 6:
+                ConnectionsManager.getInstance(((db5) obj).n1.a).cancelRequest(i, true);
+                return;
+            case 7:
+                ((te6) obj).getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                ((p0a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                try {
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("status", strArr[0]);
-                    rv0.t(i, nv0Var, pv0Var, "write_access_requested", jSONObject2);
-                    return;
-                } catch (Exception e2) {
-                    cc4.g(e2, true);
-                    return;
-                }
+                ((aub) obj).d0(i);
+                return;
         }
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
-public final class j9e implements zq7 {
-    public static final j9e a = new Object();
+public enum j9e implements bwe {
+    CLASSIFICATION_UNKNOWN(0),
+    CLASSIFICATION_NONE(1),
+    CLASSIFICATION_ALL(2);
+    
+    public final byte a;
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
+    j9e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + j9e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

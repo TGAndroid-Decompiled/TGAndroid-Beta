@@ -1,26 +1,17 @@
 package defpackage;
-public final class k00 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
 
-    public k00() {
-        this.a = false;
-        this.b = false;
-        this.c = false;
+import android.content.Context;
+import android.view.View;
+public final class k00 extends View {
+    public final float a;
+
+    public k00(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    public final l00 a() {
-        if (!this.a && (this.b || this.c)) {
-            grb.i("Secondary offload attribute fields are true but primary isFormatSupported is false");
-            return null;
-        }
-        return new l00(this);
-    }
-
-    public k00(boolean z, boolean z2, boolean z3) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), 1073741824), i2);
     }
 }

@@ -1,8 +1,11 @@
 package defpackage;
 public abstract class amd {
-    public static final int a = 0;
+    public static final da4 a;
+    public static final da4[] b;
 
     static {
-        amd.class.getClassLoader();
+        da4 da4Var = new da4("moduleinstall", 7L);
+        a = da4Var;
+        b = new da4[]{da4Var};
     }
 }

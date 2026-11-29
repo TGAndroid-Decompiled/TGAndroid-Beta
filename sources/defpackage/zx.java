@@ -1,10 +1,7 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public interface zx {
-    void a(e29 e29Var);
-
-    void b(ImageReceiver imageReceiver);
-
-    void c(ImageReceiver imageReceiver);
+import org.telegram.tgnet.tl.TL_iv;
+public final class zx extends TL_iv.PageBlock {
+    public TL_iv.pageBlockRelatedArticles a;
+    public int b;
 }

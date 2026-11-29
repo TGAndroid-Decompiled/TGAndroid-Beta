@@ -1,37 +1,16 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class jad extends zlf {
-    public final transient vad h;
-    public final transient lad n;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class jad extends ymb {
+    public final xmb d;
 
-    public jad(vad vadVar, lad ladVar) {
-        super((byte) 3);
-        this.h = vadVar;
-        this.n = ladVar;
+    public jad(xmb xmbVar, da4[] da4VarArr, boolean z, int i) {
+        super(da4VarArr, z, i);
+        this.d = xmbVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void c(w15 w15Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(w15Var, taskCompletionSource);
     }
 }

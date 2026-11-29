@@ -7,7 +7,7 @@ import android.graphics.Rect;
 import android.text.style.ReplacementSpan;
 public final class j0 extends ReplacementSpan {
     public final Paint a;
-    public final Path b;
+    private final Path b;
     public final Rect c;
     public float d;
     public float e;
@@ -41,13 +41,12 @@ public final class j0 extends ReplacementSpan {
         float f = this.e;
         float f2 = 0.475f * f;
         float f3 = f * 0.46f;
-        Path path = this.b;
-        path.rewind();
-        path.moveTo(0.0f, 0.0f);
-        path.lineTo(this.e, 0.0f);
-        path.moveTo(this.e - f2, -f3);
-        path.lineTo(this.e, 0.0f);
-        path.lineTo(this.e - f2, f3);
+        this.b.rewind();
+        this.b.moveTo(0.0f, 0.0f);
+        this.b.lineTo(this.e, 0.0f);
+        this.b.moveTo(this.e - f2, -f3);
+        this.b.lineTo(this.e, 0.0f);
+        this.b.lineTo(this.e - f2, f3);
         this.a.setStrokeWidth(this.f);
     }
 
@@ -59,7 +58,7 @@ public final class j0 extends ReplacementSpan {
         paint2.setColor(color);
         canvas.save();
         float f2 = (this.f / 2.0f) + f;
-        uh9.n(this.n, 2.0f, i4, f2, canvas);
+        mk9.n(this.n, 2.0f, i4, f2, canvas);
         canvas.drawPath(this.b, paint2);
         canvas.restore();
     }

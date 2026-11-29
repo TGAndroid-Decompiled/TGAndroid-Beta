@@ -1,3 +1,6 @@
 package defpackage;
-public final class jeb extends q93 {
+public interface jeb {
+    neb b(long j);
+
+    void c(long j, kta ktaVar);
 }

@@ -1,38 +1,116 @@
 package defpackage;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-public final class wc3 implements ThreadFactory {
-    public final byte a;
-    public final Object b;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class wc3 extends jqe implements Map {
+    public final Map b;
 
-    public wc3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
+    public wc3(Map map) {
+        this.b = map;
     }
 
     @Override
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new r54(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new ps9(runnable, (byte) 4));
-        }
+    public final void clear() {
+        this.b.clear();
     }
 
-    public wc3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (obj != null && this.b.containsKey(obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        y5c y5cVar = new y5c(entrySet().iterator());
+        if (obj == null) {
+            while (y5cVar.hasNext()) {
+                if (y5cVar.next() == null) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        while (y5cVar.hasNext()) {
+            if (obj.equals(y5cVar.next())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return a2f.b(this.b.entrySet(), new vc3((byte) 0));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != null && iwe.b(this, obj)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return a2f.c(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        Map map = this.b;
+        if (map.isEmpty() || (map.size() == 1 && map.containsKey(null))) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        return a2f.b(this.b.keySet(), new vc3((byte) 1));
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.b.values();
     }
 }

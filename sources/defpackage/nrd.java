@@ -1,45 +1,338 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class nrd {
-    public static int a(ij0 ij0Var, hj0 hj0Var) {
-        byte b = ij0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (hj0Var != null) {
-            return 15;
-        }
-        return 255;
+import j$.util.Map;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.NavigableSet;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class nrd extends dqd implements NavigableMap, Map {
+    public static final nrd f;
+    public final transient ytd c;
+    public final transient xpd d;
+    public final transient nrd e;
+
+    static {
+        ytd E = vrd.E(ctd.b);
+        dod dodVar = xpd.n;
+        f = new nrd(E, otd.w, null);
     }
 
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
-        }
-        return false;
+    public nrd(ytd ytdVar, xpd xpdVar, nrd nrdVar) {
+        this.c = ytdVar;
+        this.d = xpdVar;
+        this.e = nrdVar;
     }
 
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
+    public static nrd c(TreeMap treeMap) {
+        boolean z;
+        ctd ctdVar = ctd.b;
+        Comparator comparator = treeMap.comparator();
+        int i = 1;
+        int i2 = 0;
+        if (comparator != null && ctdVar != comparator) {
+            z = false;
+        } else {
+            z = true;
+        }
+        Set entrySet = treeMap.entrySet();
+        if (entrySet == null) {
+            Iterator it = entrySet.iterator();
+            ArrayList arrayList = new ArrayList();
+            it.getClass();
+            while (it.hasNext()) {
+                arrayList.add(it.next());
+            }
+            entrySet = arrayList;
+        }
+        Map.Entry[] entryArr = (Map.Entry[]) entrySet.toArray(dqd.b);
+        int length = entryArr.length;
+        if (length != 0) {
+            if (length != 1) {
+                Object[] objArr = new Object[length];
+                Object[] objArr2 = new Object[length];
+                if (z) {
+                    while (i2 < length) {
+                        Map.Entry entry = entryArr[i2];
+                        Objects.requireNonNull(entry);
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        t8f.a(key, value);
+                        objArr[i2] = key;
+                        objArr2[i2] = value;
+                        i2++;
                     }
-                    return true;
+                } else {
+                    Arrays.sort(entryArr, 0, length, new lw6((byte) 15));
+                    Map.Entry entry2 = entryArr[0];
+                    Objects.requireNonNull(entry2);
+                    Object key2 = entry2.getKey();
+                    objArr[0] = key2;
+                    Object value2 = entry2.getValue();
+                    objArr2[0] = value2;
+                    t8f.a(objArr[0], value2);
+                    while (i < length) {
+                        Map.Entry entry3 = entryArr[i - 1];
+                        Objects.requireNonNull(entry3);
+                        Map.Entry entry4 = entryArr[i];
+                        Objects.requireNonNull(entry4);
+                        Object key3 = entry4.getKey();
+                        Object value3 = entry4.getValue();
+                        t8f.a(key3, value3);
+                        objArr[i] = key3;
+                        objArr2[i] = value3;
+                        if (ctdVar.compare(key2, key3) != 0) {
+                            i++;
+                            key2 = key3;
+                        } else {
+                            no5.i(te4.q("Multiple entries with same key: ", String.valueOf(entry3), " and ", String.valueOf(entry4)));
+                            return null;
+                        }
+                    }
                 }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
+                return new nrd(new ytd(xpd.A(length, objArr), ctdVar), xpd.A(length, objArr2), null);
+            }
+            Map.Entry entry5 = entryArr[0];
+            Objects.requireNonNull(entry5);
+            Object key4 = entry5.getKey();
+            Object value4 = entry5.getValue();
+            Object[] objArr3 = {key4};
+            for (int i3 = 0; i3 < 1; i3++) {
+                if (objArr3[i3] == null) {
+                    w3d.j(mk9.k(i3, "at index "));
+                    return null;
                 }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
+            }
+            ytd ytdVar = new ytd(xpd.A(1, objArr3), ctdVar);
+            Object[] objArr4 = {value4};
+            while (i2 < 1) {
+                if (objArr4[i2] != null) {
+                    i2++;
+                } else {
+                    w3d.j(mk9.k(i2, "at index "));
+                    return null;
+                }
+            }
+            return new nrd(ytdVar, xpd.A(1, objArr4), null);
+        }
+        return d(ctdVar);
+    }
+
+    public static nrd d(Comparator comparator) {
+        if (ctd.b != comparator) {
+            ytd E = vrd.E(comparator);
+            dod dodVar = xpd.n;
+            return new nrd(E, otd.w, null);
+        }
+        return f;
+    }
+
+    @Override
+    public final Map.Entry ceilingEntry(Object obj) {
+        return tailMap(obj, true).firstEntry();
+    }
+
+    @Override
+    public final Object ceilingKey(Object obj) {
+        Map.Entry ceilingEntry = ceilingEntry(obj);
+        if (ceilingEntry == null) {
+            return null;
+        }
+        return ceilingEntry.getKey();
+    }
+
+    @Override
+    public final Comparator comparator() {
+        return this.c.s;
+    }
+
+    @Override
+    public final NavigableSet descendingKeySet() {
+        return this.c.descendingSet();
+    }
+
+    @Override
+    public final NavigableMap descendingMap() {
+        ktd ondVar;
+        nrd nrdVar = this.e;
+        if (nrdVar == null) {
+            boolean isEmpty = isEmpty();
+            ytd ytdVar = this.c;
+            if (isEmpty) {
+                Comparator comparator = ytdVar.s;
+                if (comparator instanceof ktd) {
+                    ondVar = (ktd) comparator;
+                } else {
+                    ondVar = new ond(comparator);
+                }
+                return d(ondVar.a());
+            }
+            return new nrd((ytd) ytdVar.descendingSet(), this.d.y(), this);
+        }
+        return nrdVar;
+    }
+
+    @Override
+    public final nrd headMap(Object obj, boolean z) {
+        obj.getClass();
+        return h(0, this.c.F(obj, z));
+    }
+
+    @Override
+    public final nrd subMap(Object obj, boolean z, Object obj2, boolean z2) {
+        obj.getClass();
+        obj2.getClass();
+        if (this.c.s.compare(obj, obj2) <= 0) {
+            return headMap(obj2, z2).tailMap(obj, z);
+        }
+        no5.i(n8f.a("expected fromKey <= toKey but %s > %s", obj, obj2));
+        return null;
+    }
+
+    @Override
+    public final Map.Entry firstEntry() {
+        if (isEmpty()) {
+            return null;
+        }
+        return (Map.Entry) entrySet().A().get(0);
+    }
+
+    @Override
+    public final Object firstKey() {
+        return this.c.first();
+    }
+
+    @Override
+    public final Map.Entry floorEntry(Object obj) {
+        return headMap(obj, true).lastEntry();
+    }
+
+    @Override
+    public final Object floorKey(Object obj) {
+        Map.Entry floorEntry = floorEntry(obj);
+        if (floorEntry == null) {
+            return null;
+        }
+        return floorEntry.getKey();
+    }
+
+    @Override
+    public final nrd tailMap(Object obj, boolean z) {
+        obj.getClass();
+        return h(this.c.G(obj, z), this.d.size());
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nrd.get(java.lang.Object):java.lang.Object");
+    }
+
+    public final nrd h(int i, int i2) {
+        xpd xpdVar = this.d;
+        if (i == 0) {
+            if (i2 != xpdVar.size()) {
+                i = 0;
             } else {
-                return true;
+                return this;
             }
         }
-        return true;
+        ytd ytdVar = this.c;
+        if (i == i2) {
+            return d(ytdVar.s);
+        }
+        return new nrd(ytdVar.H(i, i2), xpdVar.subList(i, i2), null);
+    }
+
+    @Override
+    public final SortedMap headMap(Object obj) {
+        return headMap(obj, false);
+    }
+
+    @Override
+    public final Map.Entry higherEntry(Object obj) {
+        return tailMap(obj, false).firstEntry();
+    }
+
+    @Override
+    public final Object higherKey(Object obj) {
+        Map.Entry higherEntry = higherEntry(obj);
+        if (higherEntry == null) {
+            return null;
+        }
+        return higherEntry.getKey();
+    }
+
+    @Override
+    public final Set keySet() {
+        return this.c;
+    }
+
+    @Override
+    public final Map.Entry lastEntry() {
+        if (isEmpty()) {
+            return null;
+        }
+        return (Map.Entry) entrySet().A().get(this.d.size() - 1);
+    }
+
+    @Override
+    public final Object lastKey() {
+        return this.c.last();
+    }
+
+    @Override
+    public final Map.Entry lowerEntry(Object obj) {
+        return headMap(obj, false).lastEntry();
+    }
+
+    @Override
+    public final Object lowerKey(Object obj) {
+        Map.Entry lowerEntry = lowerEntry(obj);
+        if (lowerEntry == null) {
+            return null;
+        }
+        return lowerEntry.getKey();
+    }
+
+    @Override
+    public final NavigableSet navigableKeySet() {
+        return this.c;
+    }
+
+    @Override
+    public final Map.Entry pollFirstEntry() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Map.Entry pollLastEntry() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        return this.d.size();
+    }
+
+    @Override
+    public final SortedMap subMap(Object obj, Object obj2) {
+        return subMap(obj, true, obj2, false);
+    }
+
+    @Override
+    public final SortedMap tailMap(Object obj) {
+        return tailMap(obj, true);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.d;
     }
 }

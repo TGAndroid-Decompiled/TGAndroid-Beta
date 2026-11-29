@@ -1,14 +1,17 @@
 package defpackage;
-public final class g70 implements zq7 {
+public final class g70 implements et7 {
     public static final g70 a = new Object();
-    public static final sa4 b = new sa4("logSource", c00.n(c00.m(nw8.class, new wx(1))));
-    public static final sa4 c = new sa4("logEventDropped", c00.n(c00.m(nw8.class, new wx(2))));
+    public static final vb4 b = vb4.c("name");
+    public static final vb4 c = vb4.c("code");
+    public static final vb4 d = vb4.c("address");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ee6 ee6Var = (ee6) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.a(b, ee6Var.a);
-        ar7Var.a(c, ee6Var.b);
+        s03 s03Var = (s03) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, ((z90) s03Var).a);
+        z90 z90Var = (z90) s03Var;
+        ft7Var.a(c, z90Var.b);
+        ft7Var.g(d, z90Var.c);
     }
 }

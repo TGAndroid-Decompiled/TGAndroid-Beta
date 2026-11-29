@@ -1,235 +1,555 @@
 package defpackage;
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.os.Handler;
-import android.util.Size;
-import android.view.Surface;
-public final class jn9 extends CameraCaptureSession.StateCallback {
-    public final byte a;
-    public final on9 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_iv;
+public final class jn9 extends vm9 {
+    public final yn9 X;
+    public final yn9[] Y;
+    public final int Z;
+    public final int a0;
+    public final int b0;
+    public int c0;
+    public float d0;
+    public int e0;
+    public boolean f0;
+    public boolean g0;
+    public int h0;
+    public final Paint i0;
+    private final Path j0;
+    public final qnb k0;
+    public Drawable l0;
+    public int m0;
+    public boolean n0;
+    public final String o0;
+    public final SpannableString p0;
+    public final String q0;
+    public final int r0;
+    public int s0;
+    public int t0;
+    public VelocityTracker u0;
+    public OverScroller v0;
+    public final pk7 w0;
 
-    public jn9(on9 on9Var, byte b) {
-        this.a = b;
-        this.b = on9Var;
-    }
-
-    @Override
-    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
-        byte b = this.a;
-        on9 on9Var = this.b;
-        switch (b) {
-            case 0:
-                if (on9Var.A == cameraCaptureSession) {
-                    on9Var.A = null;
-                    on9Var.C = null;
-                    on9Var.m0 = false;
-                    return;
+    public jn9(zn9 zn9Var, Rect rect, int i, TL_iv.pageBlockPreformatted pageblockpreformatted, jn9 jn9Var) {
+        super(zn9Var, rect, i);
+        int i2;
+        qnb qnbVar;
+        int i3;
+        StaticLayout staticLayout;
+        this.i0 = new Paint(1);
+        this.j0 = new Path();
+        this.w0 = new pk7(this, (byte) 19);
+        this.Z = this.c;
+        this.q0 = pageblockpreformatted.language;
+        String w = zn9.w(pageblockpreformatted.text);
+        this.o0 = w;
+        SpannableString spannableString = new SpannableString(w);
+        this.p0 = spannableString;
+        int length = w.length();
+        if (length > 500) {
+            i2 = 3;
+        } else if (length > 220) {
+            i2 = 2;
+        } else if (length > 80) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        this.r0 = i2;
+        if (spannableString.length() > 0) {
+            wn9 wn9Var = new wn9(this.a, 8, false);
+            wn9Var.e = i2;
+            spannableString.setSpan(wn9Var, 0, spannableString.length(), 33);
+            spannableString.setSpan(new tm9(pageblockpreformatted.text, 0), 0, spannableString.length(), 33);
+            if (jn9Var != null) {
+                CharSequence charSequence = jn9Var.p0;
+                if (charSequence instanceof ol2) {
+                    ol2 ol2Var = (ol2) charSequence;
+                    if (!ol2Var.a) {
+                        charSequence = ol2Var.c;
+                    }
                 }
-                return;
-            default:
-                if (on9Var.z == cameraCaptureSession) {
-                    on9Var.z = null;
-                    on9Var.B = null;
-                    on9Var.P = false;
-                    on9Var.j.b("capture session closed");
-                    return;
+                if (charSequence != null && charSequence.length() > 0 && w.length() >= charSequence.length()) {
+                    if (charSequence instanceof ol2) {
+                        ((ol2) charSequence).c = null;
+                    }
+                    SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) w.substring(charSequence.length()));
+                    for (wn9 wn9Var2 : (wn9[]) append.getSpans(0, append.length(), wn9.class)) {
+                        append.removeSpan(wn9Var2);
+                    }
+                    wn9 wn9Var3 = new wn9(this.a, 8, false);
+                    wn9Var3.e = this.r0;
+                    append.setSpan(wn9Var3, 0, append.length(), 33);
+                    ql2[] ql2VarArr = (ql2[]) append.getSpans(0, append.length(), ql2.class);
+                    for (int i4 = 0; i4 < ql2VarArr.length; i4++) {
+                        int spanStart = append.getSpanStart(ql2VarArr[i4]);
+                        int spanStart2 = append.getSpanStart(ql2VarArr[i4]);
+                        append.removeSpan(ql2VarArr[i4]);
+                        append.setSpan(ql2VarArr[i4], spanStart, spanStart2, 33);
+                    }
+                    ?? nl2Var = new nl2(this.p0);
+                    nl2Var.c = append;
+                    this.p0 = nl2Var;
                 }
-                return;
+            }
+            if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
+                SpannableString spannableString2 = this.p0;
+                tl2.c(spannableString2, spannableString2.length(), pageblockpreformatted.language);
+            }
+        }
+        yn9 yn9Var = new yn9(zn9Var, this.p0, hm.L(5000.0f), Layout.Alignment.ALIGN_NORMAL, 1.22f);
+        this.X = yn9Var;
+        this.Y = new yn9[]{yn9Var};
+        if (!TextUtils.isEmpty(this.q0)) {
+            this.k0 = new qnb(this.q0, Math.max(8, rha.S0 - 4), null);
+        }
+        int L = hm.L(14.0f);
+        if (this.k0 != null) {
+            i3 = hm.L(12.0f) + ((int) Math.ceil(qnbVar.c));
+        } else {
+            i3 = 0;
+        }
+        int L2 = hm.L(28.0f) + L + i3;
+        int max = Math.max(0, yn9Var.h - yn9Var.f) + (hm.L(14.0f) << 1);
+        if (this.k0 == null && (staticLayout = yn9Var.b) != null && staticLayout.getLineCount() > 0) {
+            max = ow6.e(36.0f, hm.L(14.0f) + (((int) Math.ceil(yn9Var.b.getLineRight(0))) - yn9Var.f), max);
+        }
+        int max2 = Math.max(L2, max);
+        this.a0 = max2;
+        int max3 = Math.max(0, max2 - this.Z);
+        this.b0 = max3;
+        if (jn9Var != null) {
+            this.c0 = Utilities.j(jn9Var.c0, max3, 0);
         }
     }
 
     @Override
-    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
-        switch (this.a) {
-            case 0:
-                cameraCaptureSession.close();
-                on9 on9Var = this.b;
-                if (on9Var.k0 && on9Var.o0 != null && cameraCaptureSession.getDevice() == on9Var.o0) {
-                    on9Var.y("standby session configuration failed", null, true);
-                    return;
+    public final int H() {
+        Rect rect = this.b;
+        return k0() + rect.top + (hm.L(6.0f) << 1) + rect.bottom;
+    }
+
+    @Override
+    public final int I() {
+        return J();
+    }
+
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return Math.min(this.Z, this.a0) + rect.left + rect.right;
+    }
+
+    @Override
+    public final mpb[] K() {
+        return this.Y;
+    }
+
+    @Override
+    public final boolean P() {
+        if (!this.f0) {
+            OverScroller overScroller = this.v0;
+            if (overScroller == null || overScroller.isFinished()) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void S() {
+        this.X.i(this.W);
+    }
+
+    @Override
+    public final void U() {
+        this.X.f(this.W);
+    }
+
+    @Override
+    public final void V(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, hm.L(6.0f));
+        h0(canvas);
+        j0(canvas, false, 0, 0.0f);
+        i0(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void W(Canvas canvas, int i, float f) {
+        StaticLayout staticLayout = this.X.b;
+        if (staticLayout != null && i >= 0 && i < staticLayout.getLineCount()) {
+            canvas.save();
+            canvas.translate(0.0f, hm.L(6.0f));
+            h0(canvas);
+            j0(canvas, true, i, f);
+            i0(canvas);
+            canvas.restore();
+            return;
+        }
+        V(canvas);
+    }
+
+    @Override
+    public final boolean X(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        float L = hm.L(14.0f) - this.c0;
+        float m0 = m0() + hm.L(6.0f);
+        if (actionMasked == 0 && o0(motionEvent.getX(), motionEvent.getY() - hm.L(6.0f))) {
+            this.n0 = true;
+            View view2 = this.W;
+            if (view2 != null) {
+                view2.invalidate();
+                return true;
+            }
+        } else {
+            int i = 0;
+            if (this.n0) {
+                if (actionMasked == 2 && !o0(motionEvent.getX(), motionEvent.getY() - hm.L(6.0f))) {
+                    this.n0 = false;
+                    View view3 = this.W;
+                    if (view3 != null) {
+                        view3.invalidate();
+                        return true;
+                    }
+                } else if (actionMasked == 1 || actionMasked == 3) {
+                    this.n0 = false;
+                    View view4 = this.W;
+                    if (view4 != null) {
+                        view4.invalidate();
+                    }
+                    vc2 vc2Var = this.a.F;
+                    if (actionMasked == 1 && vc2Var != null) {
+                        vc2Var.K1(this.o0, this.q0);
+                        return true;
+                    }
                 }
-                return;
-            default:
-                cameraCaptureSession.close();
-                on9 on9Var2 = this.b;
-                if (on9Var2.y != null) {
-                    CameraDevice device = cameraCaptureSession.getDevice();
-                    on9 on9Var3 = this.b;
-                    if (device != on9Var3.y) {
-                        on9Var2 = on9Var3;
+            } else {
+                yn9 yn9Var = this.X;
+                if (actionMasked == 0) {
+                    if (this.h0 == 0 && (view = this.W) != null) {
+                        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                        this.h0 = viewConfiguration.getScaledTouchSlop();
+                        this.s0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                        this.t0 = viewConfiguration.getScaledMaximumFlingVelocity();
+                    }
+                    OverScroller overScroller = this.v0;
+                    if (overScroller == null && this.W != null) {
+                        overScroller = new OverScroller(this.W.getContext());
+                        this.v0 = overScroller;
+                    }
+                    if (overScroller != null && !overScroller.isFinished()) {
+                        this.v0.forceFinished(true);
+                    }
+                    this.d0 = motionEvent.getX();
+                    this.e0 = this.c0;
+                    this.f0 = false;
+                    VelocityTracker velocityTracker2 = this.u0;
+                    if (velocityTracker2 == null) {
+                        this.u0 = VelocityTracker.obtain();
                     } else {
-                        if (on9Var3.z == cameraCaptureSession) {
-                            on9Var3.z = null;
-                            on9Var3.B = null;
+                        velocityTracker2.clear();
+                    }
+                    this.u0.addMovement(motionEvent);
+                    motionEvent.offsetLocation(-L, -m0);
+                    this.g0 = yn9Var.t(motionEvent);
+                    motionEvent.offsetLocation(L, m0);
+                    return true;
+                } else if (actionMasked == 2) {
+                    VelocityTracker velocityTracker3 = this.u0;
+                    if (velocityTracker3 != null) {
+                        velocityTracker3.addMovement(motionEvent);
+                    }
+                    float x = motionEvent.getX() - this.d0;
+                    boolean z = this.f0;
+                    int i2 = this.b0;
+                    if (!z && i2 > 0 && Math.abs(x) > this.h0) {
+                        this.f0 = true;
+                        Z(true);
+                        if (this.g0) {
+                            MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                            obtain.setAction(3);
+                            obtain.offsetLocation(-L, -m0);
+                            yn9Var.t(obtain);
+                            obtain.recycle();
+                            this.g0 = false;
                         }
-                        if (on9Var3.U) {
-                            on9 on9Var4 = this.b;
-                            if (on9Var4.y != null && !on9Var4.Y) {
-                                on9 on9Var5 = this.b;
-                                if (on9Var5.k0) {
-                                    on9Var5.y("active session configuration failed", null, false);
-                                    return;
-                                } else if (on9Var5.I == ep9.FPS_60) {
-                                    on9Var5.z("60 fps session configuration failed", null);
-                                    return;
-                                } else {
-                                    on9Var5.M(new IllegalStateException("Camera capture session configuration failed"));
-                                    return;
+                    }
+                    if (this.f0) {
+                        int i3 = (int) (this.e0 - x);
+                        if (i3 >= 0) {
+                            i = i3;
+                        }
+                        if (i <= i2) {
+                            i2 = i;
+                        }
+                        if (i2 != this.c0) {
+                            this.c0 = i2;
+                            Y(this.T, this.U, this.V);
+                            View view5 = this.W;
+                            if (view5 != null) {
+                                view5.invalidate();
+                                return true;
+                            }
+                        }
+                    } else {
+                        return this.g0;
+                    }
+                } else {
+                    if (actionMasked == 1 || actionMasked == 3) {
+                        boolean z2 = this.f0;
+                        this.f0 = false;
+                        if (z2) {
+                            Z(false);
+                            if (actionMasked == 1 && (velocityTracker = this.u0) != null && this.v0 != null && this.W != null) {
+                                velocityTracker.addMovement(motionEvent);
+                                this.u0.computeCurrentVelocity(1000, this.t0);
+                                float f = -this.u0.getXVelocity();
+                                if (Math.abs(f) > this.s0) {
+                                    this.v0.fling(this.c0, 0, (int) f, 0, 0, this.b0, 0, 0);
+                                    this.W.postOnAnimation(this.w0);
                                 }
                             }
                         }
-                        this.b.j.b("stale capture session configuration failure ignored");
-                        return;
+                        if (!z2 && this.g0) {
+                            motionEvent.offsetLocation(-L, -m0);
+                            yn9Var.t(motionEvent);
+                            motionEvent.offsetLocation(L, m0);
+                        }
+                        this.g0 = false;
+                        VelocityTracker velocityTracker4 = this.u0;
+                        if (velocityTracker4 != null) {
+                            velocityTracker4.recycle();
+                            this.u0 = null;
+                        }
+                        if (z2 || actionMasked == 1) {
+                        }
                     }
+                    return false;
                 }
-                sn9 sn9Var = on9Var2.j;
-                sn9Var.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
-                return;
+            }
         }
+        return true;
     }
 
     @Override
-    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
-        Surface surface;
-        mn9 mn9Var;
-        boolean z;
-        boolean z2;
-        String str;
-        switch (this.a) {
-            case 0:
-                if (this.b.U) {
-                    on9 on9Var = this.b;
-                    if (on9Var.k0 && on9Var.o0 != null) {
-                        CameraDevice device = cameraCaptureSession.getDevice();
-                        on9 on9Var2 = this.b;
-                        CameraDevice cameraDevice = on9Var2.o0;
-                        if (device == cameraDevice && (surface = on9Var2.u) != null && (mn9Var = on9Var2.p0) != null) {
-                            try {
-                                on9Var2.A = cameraCaptureSession;
-                                on9Var2.C = on9Var2.u(cameraDevice, surface, mn9Var, false, true);
-                                CaptureRequest build = this.b.C.build();
-                                on9 on9Var3 = this.b;
-                                cameraCaptureSession.setRepeatingRequest(build, on9Var3.r1, on9Var3.n);
-                                on9 on9Var4 = this.b;
-                                on9Var4.m0 = true;
-                                on9Var4.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + on9.x(this.b.E0));
-                                this.b.n();
-                                return;
-                            } catch (Exception e) {
-                                this.b.y("standby request submission failed", e, true);
-                                return;
-                            }
-                        }
-                    }
-                }
-                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
-                return;
-            default:
-                if (this.b.U && this.b.y != null) {
-                    CameraDevice device2 = cameraCaptureSession.getDevice();
-                    on9 on9Var5 = this.b;
-                    CameraDevice cameraDevice2 = on9Var5.y;
-                    if (device2 == cameraDevice2) {
-                        on9Var5.z = cameraCaptureSession;
-                        try {
-                            on9Var5.F = on9Var5.G;
-                            if (cameraDevice2 != null && on9Var5.t != null) {
-                                on9Var5.B = on9Var5.u(cameraDevice2, on9Var5.t, on9Var5.g(), true, true);
-                                xn9 xn9Var = this.b.v;
-                                if (xn9Var != null) {
-                                    Handler handler = xn9Var.u;
-                                    if (xn9Var.r0 && handler != null) {
-                                        handler.post(new un9(xn9Var, (byte) 0));
-                                    }
-                                }
-                                on9 on9Var6 = this.b;
-                                if (on9Var6.k0 && on9Var6.q0 != null) {
-                                    z = true;
-                                } else {
-                                    z = false;
-                                }
-                                if (on9Var6.W && !z) {
-                                    z2 = true;
-                                } else {
-                                    z2 = false;
-                                }
-                                CameraCaptureSession cameraCaptureSession2 = on9Var6.z;
-                                CaptureRequest.Builder builder = on9Var6.B;
-                                if (cameraCaptureSession2 != null && builder != null) {
-                                    cameraCaptureSession2.setRepeatingRequest(builder.build(), on9Var6.r1, on9Var6.n);
-                                }
-                                on9 on9Var7 = this.b;
-                                if (on9Var7.k0) {
-                                    on9Var7.l0 = true;
-                                }
-                                if (!z) {
-                                    on9Var7.W = false;
-                                }
-                                if (z2) {
-                                    on9Var7.V = false;
-                                }
-                                on9Var7.X = z2;
-                                sn9 sn9Var = this.b.j;
-                                StringBuilder sb = new StringBuilder("capture session configured: facing=");
-                                sb.append(this.b.F);
-                                sb.append(", fpsRange=");
-                                sb.append(this.b.J);
-                                sb.append(", elapsedMs=");
-                                sb.append(on9.x(this.b.E0));
-                                sb.append(", segmentElapsedMs=");
-                                sb.append(on9.x(this.b.C0));
-                                if (z2) {
-                                    str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + on9.x(this.b.F0);
-                                } else {
-                                    str = "";
-                                }
-                                sb.append(str);
-                                sn9Var.b(sb.toString());
-                                on9 on9Var8 = this.b;
-                                on9Var8.c.post(new en9(on9Var8, (byte) 4));
-                                on9 on9Var9 = this.b;
-                                pq8 pq8Var = on9Var9.k;
-                                cp9 cp9Var = on9Var9.F;
-                                dp9 dp9Var = on9Var9.H;
-                                ep9 ep9Var = on9Var9.I;
-                                Size size = on9Var9.q;
-                                on9 on9Var10 = this.b;
-                                ((jp9) pq8Var.b).i.post(new yn6(pq8Var, new ln9(cp9Var, dp9Var, ep9Var, size, on9Var10.N, on9Var10.E()), z2, (byte) 20));
-                                on9 on9Var11 = this.b;
-                                if (z) {
-                                    on9Var11.n();
-                                    return;
-                                }
-                                cp9 cp9Var2 = on9Var11.E;
-                                on9 on9Var12 = this.b;
-                                if (cp9Var2 != on9Var12.F) {
-                                    on9Var12.Y(on9Var12.E);
-                                    return;
-                                }
-                                return;
-                            }
-                            throw new IllegalStateException("Camera request surfaces are unavailable");
-                        } catch (Exception e2) {
-                            on9 on9Var13 = this.b;
-                            if (on9Var13.k0) {
-                                on9Var13.y("active request submission failed", e2, false);
-                                return;
-                            } else if (on9Var13.I == ep9.FPS_60) {
-                                on9Var13.z("60 fps request submission rejected", e2);
-                                return;
-                            } else {
-                                on9Var13.M(e2);
-                                return;
-                            }
-                        }
-                    }
-                }
-                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
-                return;
+    public final void Y(int i, int i2, int i3) {
+        this.T = i;
+        this.U = i2;
+        this.V = i3;
+        int L = (hm.L(14.0f) + i) - this.c0;
+        yn9 yn9Var = this.X;
+        yn9Var.c = L - yn9Var.f;
+        yn9Var.d = m0() + hm.L(6.0f) + i2;
+        yn9Var.e = i3;
+    }
+
+    @Override
+    public final Layout a() {
+        return this.X.b;
+    }
+
+    public final void h0(Canvas canvas) {
+        int i;
+        zn9 zn9Var = this.a;
+        if (zn9Var.D()) {
+            i = brb.pl;
+        } else {
+            i = brb.ol;
         }
+        int v0 = brb.v0(i, zn9Var.D);
+        Paint paint = this.i0;
+        paint.setColor(v0);
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, l0(), k0());
+        canvas.drawRoundRect(rectF, hm.L(12.0f), hm.L(12.0f), paint);
+    }
+
+    public final void i0(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        int i2;
+        zn9 zn9Var = this.a;
+        if (zn9Var.D()) {
+            i = brb.Wc;
+        } else {
+            i = brb.Vc;
+        }
+        int p1 = brb.p1(0.5f, brb.v0(i, zn9Var.D));
+        qnb qnbVar = this.k0;
+        if (qnbVar != null) {
+            qnbVar.p = l0() - hm.L(54.0f);
+            canvas2 = canvas;
+            this.k0.c(hm.L(14.0f), hm.L(17.0f), 1.0f, p1, canvas2);
+        } else {
+            canvas2 = canvas;
+        }
+        Drawable drawable = this.l0;
+        if (drawable == null) {
+            drawable = b10.e(a.b, 2131232109);
+            this.l0 = drawable;
+        }
+        if (this.m0 != p1) {
+            this.m0 = p1;
+            drawable.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+        }
+        Drawable drawable2 = this.l0;
+        if (this.n0) {
+            i2 = 128;
+        } else {
+            i2 = 255;
+        }
+        drawable2.setAlpha(i2);
+        int l0 = l0() - hm.L(10.0f);
+        int n0 = n0();
+        this.l0.setBounds(l0 - hm.L(18.0f), n0, l0, hm.L(18.0f) + n0);
+        this.l0.draw(canvas2);
+    }
+
+    @Override
+    public final void j(SpannableStringBuilder spannableStringBuilder) {
+        vm9.k(spannableStringBuilder, this.X, this.Y);
+    }
+
+    public final void j0(Canvas canvas, boolean z, int i, float f) {
+        boolean z2;
+        float f2;
+        int l0 = l0();
+        int k0 = k0();
+        int i2 = this.b0;
+        if (i2 > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        canvas.save();
+        this.j0.rewind();
+        RectF rectF = hm.P;
+        float f3 = l0;
+        float f4 = k0;
+        rectF.set(0.0f, 0.0f, f3, f4);
+        this.j0.addRoundRect(rectF, hm.L(12.0f), hm.L(12.0f), Path.Direction.CW);
+        canvas.clipPath(this.j0);
+        if (z2) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, f3, f4, 255, 31);
+        }
+        canvas.save();
+        canvas.translate(hm.L(14.0f) - this.c0, m0());
+        yn9 yn9Var = this.X;
+        if (z) {
+            yn9Var.m(canvas, i, f);
+        } else {
+            yn9Var.d(canvas, yn9Var.T);
+        }
+        canvas.restore();
+        if (z2) {
+            if (this.k0 != null) {
+                f2 = hm.L(30.0f);
+            } else {
+                f2 = 0.0f;
+            }
+            int i3 = this.c0;
+            zn9 zn9Var = this.a;
+            if (i3 > 0) {
+                rectF.set(0.0f, f2, hm.L(14.0f), f4);
+                zn9Var.z.r(canvas, rectF, 0, Math.min(1.0f, this.c0 / hm.L(14.0f)));
+            }
+            if (this.c0 < i2) {
+                rectF.set(l0 - hm.L(14.0f), f2, f3, f4);
+                zn9Var.z.r(canvas, rectF, 2, Math.min(1.0f, (i2 - this.c0) / hm.L(14.0f)));
+            }
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    public final int k0() {
+        return hm.L(12.0f) + this.X.b.getHeight() + m0();
+    }
+
+    public final int l0() {
+        int i = this.a.C;
+        Rect rect = this.b;
+        return (i - rect.left) - rect.right;
+    }
+
+    public final int m0() {
+        float f;
+        if (this.k0 != null) {
+            f = 32.0f;
+        } else {
+            f = 12.0f;
+        }
+        return hm.L(f);
+    }
+
+    public final int n0() {
+        yn9 yn9Var;
+        StaticLayout staticLayout;
+        if (this.k0 == null && (staticLayout = (yn9Var = this.X).b) != null && staticLayout.getLineCount() != 0) {
+            return Math.round(((yn9Var.b.getLineBaseline(0) + m0()) - (hm.L(Math.max(Math.min(10, rha.S0 - 2), (rha.S0 - 2) - this.r0)) * 0.36f)) - (hm.L(18.0f) / 2.0f));
+        }
+        return hm.L(8.0f);
+    }
+
+    public final boolean o0(float f, float f2) {
+        int l0 = l0();
+        if (f >= l0 - hm.L(38.0f) && f <= l0 && f2 >= 0.0f) {
+            if (f2 <= hm.L(26.0f) + n0()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean t(CharacterStyle characterStyle, int i, nm9 nm9Var) {
+        yn9 yn9Var = this.X;
+        if (yn9Var.o(characterStyle, nm9Var)) {
+            Rect rect = this.b;
+            nm9Var.e = ((hm.L(14.0f) + rect.left) - this.c0) - yn9Var.f;
+            int i2 = i + rect.top;
+            nm9Var.f = m0() + hm.L(6.0f) + i2;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final CharSequence x() {
+        CharSequence x = super.x();
+        String str = this.q0;
+        if (!TextUtils.isEmpty(str)) {
+            String b = p67.b(str);
+            if (!TextUtils.isEmpty(b)) {
+                return TextUtils.concat(x, " (", b, ")");
+            }
+        }
+        return x;
     }
 }

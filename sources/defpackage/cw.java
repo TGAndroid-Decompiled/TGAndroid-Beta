@@ -1,239 +1,306 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
-public final class cw implements kmb, ti7, rib {
-    public SpannableStringBuilder E;
-    public int F = -1;
-    public int G = -1;
-    public int H = -1;
-    public dm I;
-    public ArrayList J;
-    public Stack K;
-    public AtomicReference L;
-    public View M;
-    public final xi5 a;
-    public View b;
-    public boolean c;
-    public StaticLayout d;
-    public f66 e;
-    public f66 f;
-    public f66 h;
-    public TL_iv.PageBlock n;
-    public TL_iv.RichText r;
+public final class cw extends FrameLayout implements qr3, bpb {
+    public int E;
+    public boolean F;
+    public int G;
+    public boolean H;
+    public TLRPC.PhotoSize I;
+    public String J;
+    public TLRPC.PhotoSize K;
+    public String L;
+    public TLRPC.Photo M;
+    public final int N;
+    public TL_iv.pageBlockPhoto O;
+    public TLObject P;
+    public TL_iv.PageBlock Q;
+    public boolean R;
+    public k67 S;
+    public Drawable T;
+    public boolean U;
+    public final rk5 a;
+    public final ey b;
+    public bx c;
+    public bx d;
+    public final ImageReceiver e;
+    public final RadialProgress2 f;
+    public final ev h;
+    public final byte n;
+    public boolean r;
     public int s;
     public int w;
     public int x;
-    public CharSequence y;
+    public int y;
 
-    public cw(xi5 xi5Var) {
-        this.a = xi5Var;
+    public cw(Context context, rk5 rk5Var, ey eyVar, int i) {
+        super(context);
+        this.a = rk5Var;
+        this.b = eyVar;
+        setWillNotDraw(false);
+        this.e = new ImageReceiver(this);
+        ev evVar = new ev(context, rk5Var, eyVar, 1);
+        this.h = evVar;
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
+        this.f = radialProgress2;
+        radialProgress2.d = -1;
+        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
+        this.N = sr3.q(((o) rk5Var).Y).k();
+        addView(evVar, dve.c(-2.0f, -1));
+        this.n = i;
     }
 
-    @Override
-    public final Layout a() {
-        return this.d;
-    }
-
-    @Override
-    public final int b() {
-        return 0;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final void d(Canvas canvas, View view) {
-        float width;
-        Object obj;
-        TL_iv.RichText richText;
-        this.c = true;
-        this.b = view;
-        xi5 xi5Var = this.a;
-        float f = 0.0f;
-        if (!xi5Var.F.isEmpty()) {
-            pw pwVar = (pw) xi5Var.F.get(xi5Var.H);
-            if (pwVar.c == this.n && ((obj = pwVar.b) == (richText = this.r) || ((obj instanceof String) && richText == null))) {
-                if (-1 != pwVar.a) {
-                    f66 f66Var = new f66(0);
-                    this.h = f66Var;
-                    f66Var.n = false;
-                    f66Var.d(this.d, pwVar.a, 0.0f);
-                    this.h.o = 0;
-                    StaticLayout staticLayout = this.d;
-                    int i = pwVar.a;
-                    staticLayout.getSelectionPath(i, xi5Var.G.length() + i, this.h);
-                    this.h.n = true;
-                }
-            } else {
-                this.h = null;
-            }
-        } else {
-            this.h = null;
-        }
-        f66 f66Var2 = this.h;
-        if (f66Var2 != null) {
-            canvas.drawPath(f66Var2, o.A1);
-        }
-        f66 f66Var3 = this.e;
-        if (f66Var3 != null) {
-            canvas.drawPath(f66Var3, o.z1);
-        }
-        f66 f66Var4 = this.f;
-        if (f66Var4 != null) {
-            canvas.drawPath(f66Var4, o.B1);
-        }
-        if (xi5Var.c.h(canvas, this)) {
-            view.invalidate();
-        }
-        if (xi5Var.d == this && xi5Var.b == null && xi5Var.h) {
-            int lineCount = this.d.getLineCount();
-            StaticLayout staticLayout2 = this.d;
-            if (lineCount == 1) {
-                width = staticLayout2.getLineWidth(0);
-                f = this.d.getLineLeft(0);
-            } else {
-                width = staticLayout2.getWidth();
-            }
-            canvas.drawRect((-hl.L(2.0f)) + f, 0.0f, f + width + hl.L(2.0f), this.d.getHeight(), o.y1);
-        }
-        ArrayList arrayList = this.J;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            npa.g(view, false, this.d.getPaint().getColor(), 0, this.L, 0, this.d, this.J, canvas, false);
-        } else {
-            this.d.draw(canvas);
-        }
-        this.c = false;
-    }
-
-    @Override
-    public final View e() {
-        View view = this.M;
-        if (view != null) {
-            return view;
-        }
-        return this.b;
-    }
-
-    @Override
-    public final void f(View view) {
-        if (view == null) {
-            view = this.M;
-        }
-        hm.release(view, this.I);
-        this.M = null;
-    }
-
-    @Override
-    public final void g(int i) {
-        this.x = i;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return this.y;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.x;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return this.d.getText();
-    }
-
-    @Override
-    public final int getX() {
-        return this.s;
-    }
-
-    @Override
-    public final int getY() {
-        return this.w;
-    }
-
-    @Override
-    public final void h(int i) {
-        this.w = i;
-    }
-
-    @Override
-    public final void i(View view) {
-        this.M = view;
-        StaticLayout staticLayout = this.d;
-        if (staticLayout != null) {
-            this.I = hm.update(0, view, false, this.I, staticLayout);
-        }
-    }
-
-    @Override
-    public final void j(int i) {
-        this.s = i;
-    }
-
-    public final int k() {
-        int i = this.F;
-        if (i != -1) {
-            return i;
-        }
-        this.F = this.d.getWidth();
-        int i2 = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            int i3 = this.F;
-            if (i2 < lineCount) {
-                this.F = Math.min(i3, (int) this.d.getLineLeft(i2));
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int l() {
+    private int getIconForCurrentState() {
         int i = this.G;
-        if (i != -1) {
-            return i;
+        if (i == 0) {
+            return 2;
         }
-        int i2 = 0;
-        this.G = 0;
-        while (true) {
-            int lineCount = this.d.getLineCount();
-            int i3 = this.G;
-            if (i2 < lineCount) {
-                this.G = Math.max(i3, (int) this.d.getLineRight(i2));
-                i2++;
+        if (i == 1) {
+            return 3;
+        }
+        return 4;
+    }
+
+    @Override
+    public final void A(boolean z) {
+        b(false);
+    }
+
+    @Override
+    public final void N(String str) {
+        this.f.o(true, 1.0f);
+        b(true);
+    }
+
+    public final void a(TL_iv.pageBlockPhoto pageblockphoto, TLObject tLObject, boolean z, boolean z2) {
+        this.Q = null;
+        this.O = pageblockphoto;
+        this.P = tLObject;
+        this.R = z;
+        this.r = z2;
+        this.h.setVisibility(4);
+        if (!TextUtils.isEmpty(this.O.url)) {
+            this.T = getResources().getDrawable(2131232197);
+        }
+        TL_iv.pageBlockPhoto pageblockphoto2 = this.O;
+        if (pageblockphoto2 != null) {
+            TLRPC.Photo d = dy.d(pageblockphoto2.photo_id, this.P);
+            if (d != null) {
+                this.I = ad4.w(d.sizes, hm.Y0(false), false, null, false);
             } else {
-                return i3;
+                this.I = null;
             }
+        } else {
+            this.I = null;
+        }
+        b(false);
+        requestLayout();
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        int i = ((o) this.a).Y;
+        String r = ad4.r(null, this.I);
+        ad4.G(i);
+        File J = ad4.J(this.I, null, true, true);
+        ad4.G(i);
+        File J2 = ad4.J(this.I, null, false, true);
+        if (!J.exists() && (J2 == null || !J2.exists())) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        boolean isEmpty = TextUtils.isEmpty(r);
+        RadialProgress2 radialProgress2 = this.f;
+        if (isEmpty) {
+            radialProgress2.setIcon(4, false, false);
+            return;
+        }
+        if (z2) {
+            sr3.q(i).v(this);
+            this.G = -1;
+            radialProgress2.setIcon(getIconForCurrentState(), false, z);
+        } else {
+            sr3.q(i).a(r, null, this);
+            float f = 0.0f;
+            if (!this.U && !ad4.G(i).S(r)) {
+                this.G = 0;
+            } else {
+                this.G = 1;
+                Float s = dp5.z().s(r);
+                if (s != null) {
+                    f = s.floatValue();
+                }
+            }
+            radialProgress2.setIcon(getIconForCurrentState(), true, z);
+            radialProgress2.o(false, f);
+        }
+        invalidate();
+    }
+
+    public View getChannelCell() {
+        return this.h;
+    }
+
+    public TL_iv.pageBlockPhoto getCurrentBlock() {
+        return this.O;
+    }
+
+    public TLObject getCurrentPage() {
+        return this.P;
+    }
+
+    public ImageReceiver getImageView() {
+        return this.e;
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.N;
+    }
+
+    @Override
+    public final void h(long j, long j2) {
+        this.f.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        if (this.G != 1) {
+            b(true);
         }
     }
 
-    public final int m() {
-        int i = this.H;
-        if (i != -1) {
-            return i;
+    @Override
+    public final void k(ArrayList arrayList) {
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            arrayList.add(bxVar);
         }
-        this.H = 0;
-        if (this.d.getLineCount() > 0) {
-            int i2 = this.H;
-            StaticLayout staticLayout = this.d;
-            this.H = Math.max(i2, (int) staticLayout.getLineRight(staticLayout.getLineCount() - 1));
+        bx bxVar2 = this.d;
+        if (bxVar2 != null) {
+            arrayList.add(bxVar2);
         }
-        return this.H;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e.I();
+        b(false);
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            bxVar.i(this);
+        }
+        bx bxVar2 = this.d;
+        if (bxVar2 != null) {
+            bxVar2.i(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e.K();
+        sr3.q(((o) this.a).Y).v(this);
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            bxVar.f(this);
+        }
+        bx bxVar2 = this.d;
+        if (bxVar2 != null) {
+            bxVar2.f(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.O == null) {
+            return;
+        }
+        ImageReceiver imageReceiver = this.e;
+        if (imageReceiver.B() && imageReceiver.i1 == 1.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), o.q1);
+        }
+        imageReceiver.h(canvas2, null);
+        if (imageReceiver.R0) {
+            this.f.draw(canvas2);
+        }
+        if (!TextUtils.isEmpty(this.O.url) && !(this.M instanceof y0d)) {
+            int measuredWidth = getMeasuredWidth() - hm.L(35.0f);
+            int L = (int) (imageReceiver.M0 + hm.L(11.0f));
+            this.T.setBounds(measuredWidth, L, hm.L(24.0f) + measuredWidth, hm.L(24.0f) + L);
+            this.T.draw(canvas2);
+        }
+        bx bxVar = this.c;
+        rk5 rk5Var = this.a;
+        int i = 0;
+        if (bxVar != null) {
+            canvas2.save();
+            canvas2.translate(this.s, this.w);
+            o.s(rk5Var, canvas2, this, 0);
+            this.c.d(canvas2, this);
+            canvas2.restore();
+            i = 1;
+        }
+        if (this.d != null) {
+            canvas2.save();
+            canvas2.translate(this.s, this.w + this.x);
+            o.s(rk5Var, canvas2, this, i);
+            this.d.d(canvas2, this);
+            canvas2.restore();
+        }
+        o.r(canvas2, rk5Var, this.O, getMeasuredHeight());
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        StringBuilder sb = new StringBuilder(nd6.M0(2131753909, null));
+        if (this.c != null) {
+            sb.append(", ");
+            sb.append(this.c.d.getText());
+        }
+        accessibilityNodeInfo.setText(sb.toString());
+    }
+
+    @Override
+    public final void onMeasure(int r30, int r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cw.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cw.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public void setParentBlock(TL_iv.PageBlock pageBlock) {
+        TL_iv.pageBlockChannel pageblockchannel;
+        this.Q = pageBlock;
+        ey eyVar = this.b;
+        if (eyVar != null && (pageblockchannel = eyVar.G) != null && (pageBlock instanceof TL_iv.pageBlockCover)) {
+            ev evVar = this.h;
+            evVar.setBlock(pageblockchannel);
+            evVar.setVisibility(0);
+        }
+    }
+
+    @Override
+    public final void l(long j, long j2) {
     }
 }

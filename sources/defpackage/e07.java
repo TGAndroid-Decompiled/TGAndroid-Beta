@@ -1,28 +1,49 @@
 package defpackage;
 
-import android.util.Pair;
-public final class e07 implements Runnable {
+import android.text.TextUtils;
+public final class e07 implements m07 {
     public final byte a;
-    public final f07 b;
-    public final Pair c;
+    public final n07 b;
+    public final Object c;
 
-    public e07(f07 f07Var, Pair pair, byte b) {
+    public e07(n07 n07Var, Object obj, byte b) {
         this.a = b;
-        this.b = f07Var;
-        this.c = pair;
+        this.b = n07Var;
+        this.c = obj;
     }
 
     @Override
-    public final void run() {
+    public final void a(uy6 uy6Var) {
         byte b = this.a;
-        Pair pair = this.c;
-        f07 f07Var = this.b;
+        Object obj = this.c;
+        n07 n07Var = this.b;
         switch (b) {
             case 0:
-                f07Var.b.i.I(((Integer) pair.first).intValue(), (vz6) pair.second);
+                vz6 vz6Var = n07Var.j;
+                vz6Var.t();
+                ((io2) obj).e(vz6Var.t);
                 return;
             default:
-                f07Var.b.i.y(((Integer) pair.first).intValue(), (vz6) pair.second);
+                String str = ((lu6) obj).a;
+                if (TextUtils.isEmpty(str)) {
+                    rid.f("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
+                    return;
+                }
+                vz6 vz6Var2 = n07Var.j;
+                vz6Var2.t();
+                zi8 zi8Var = vz6Var2.t;
+                if (!zi8Var.m0(17)) {
+                    rid.f("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
+                    return;
+                }
+                cvb y0 = zi8Var.y0();
+                bvb bvbVar = new bvb();
+                for (int i = 0; i < y0.o(); i++) {
+                    if (TextUtils.equals(y0.m(i, bvbVar, 0L).b.a, str)) {
+                        zi8Var.O(i);
+                        return;
+                    }
+                }
                 return;
         }
     }

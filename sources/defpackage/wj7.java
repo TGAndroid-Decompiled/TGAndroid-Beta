@@ -1,41 +1,47 @@
 package defpackage;
-public final class wj7 implements ta1, noc {
-    public final va1 a;
-    public final xj7 b;
+public final class wj7 {
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public wj7(xj7 xj7Var, va1 va1Var) {
-        this.b = xj7Var;
-        this.a = va1Var;
+    public wj7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
-    public final void a(hz9 hz9Var, int i) {
-        this.a.a(hz9Var, i);
-    }
-
-    @Override
-    public final ow5 b(Object obj, ks4 ks4Var) {
-        xj7 xj7Var = this.b;
-        ua1 ua1Var = new ua1(xj7Var, this);
-        ow5 E = this.a.E((g9c) obj, ua1Var);
-        if (E != null) {
-            xj7.h.set(xj7Var, null);
+    public static wj7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
         }
-        return E;
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new wj7((i5 * i2) / 10.0f, i3, i4);
     }
 
-    @Override
-    public final void e(Object obj) {
-        this.a.e(obj);
+    public final boolean equals(Object obj) {
+        if (obj instanceof wj7) {
+            wj7 wj7Var = (wj7) obj;
+            if (this.a == wj7Var.a && this.b == wj7Var.b && Float.compare(this.c, wj7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    @Override
-    public final mx2 getContext() {
-        return this.a.e;
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
     }
 
-    @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

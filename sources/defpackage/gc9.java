@@ -1,220 +1,281 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-public final class gc9 implements icc {
-    public final byte a;
-    public final nd9 b;
-    public final String[] c;
-    public final ArrayList d;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class gc9 extends oq5 {
+    public static final gc9 h = new gc9(null, new Object[0], 0);
+    public final transient Object d;
+    public final transient Object[] e;
+    public final transient int f;
 
-    public gc9(nd9 nd9Var, String[] strArr, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = nd9Var;
-        this.c = strArr;
-        this.d = arrayList;
+    public gc9(Object obj, Object[] objArr, int i) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = i;
+    }
+
+    public static gc9 g(int i, Object[] objArr, kq kqVar) {
+        if (i == 0) {
+            return h;
+        }
+        if (i == 1) {
+            Objects.requireNonNull(objArr[0]);
+            Objects.requireNonNull(objArr[1]);
+            return new gc9(null, objArr, 1);
+        }
+        kze.m(i, objArr.length >> 1);
+        Object h2 = h(objArr, i, wq5.o(i), 0);
+        if (h2 instanceof Object[]) {
+            Object[] objArr2 = (Object[]) h2;
+            nq5 nq5Var = (nq5) objArr2[2];
+            if (kqVar != null) {
+                kqVar.d = nq5Var;
+                Object obj = objArr2[0];
+                int intValue = ((Integer) objArr2[1]).intValue();
+                objArr = Arrays.copyOf(objArr, intValue << 1);
+                h2 = obj;
+                i = intValue;
+            } else {
+                throw nq5Var.a();
+            }
+        }
+        return new gc9(h2, objArr, i);
+    }
+
+    public static Object h(Object[] objArr, int i, int i2, int i3) {
+        int i4;
+        nq5 nq5Var = null;
+        int i5 = 1;
+        if (i == 1) {
+            Objects.requireNonNull(objArr[i3]);
+            Objects.requireNonNull(objArr[i3 ^ 1]);
+            return null;
+        }
+        int i6 = i2 - 1;
+        if (i2 <= 128) {
+            byte[] bArr = new byte[i2];
+            Arrays.fill(bArr, (byte) -1);
+            int i7 = 0;
+            for (int i8 = 0; i8 < i; i8++) {
+                int i9 = (i8 << 1) + i3;
+                int i10 = (i7 << 1) + i3;
+                Object obj = objArr[i9];
+                Objects.requireNonNull(obj);
+                Object obj2 = objArr[i9 ^ 1];
+                Objects.requireNonNull(obj2);
+                int a = kre.a(obj.hashCode());
+                while (true) {
+                    int i11 = a & i6;
+                    int i12 = bArr[i11] & 255;
+                    if (i12 == 255) {
+                        bArr[i11] = (byte) i10;
+                        if (i7 < i8) {
+                            objArr[i10] = obj;
+                            objArr[i10 ^ 1] = obj2;
+                        }
+                        i7++;
+                    } else if (obj.equals(objArr[i12])) {
+                        int i13 = i12 ^ 1;
+                        Object obj3 = objArr[i13];
+                        Objects.requireNonNull(obj3);
+                        nq5Var = new nq5(obj, obj2, obj3);
+                        objArr[i13] = obj2;
+                        break;
+                    } else {
+                        a = i11 + 1;
+                    }
+                }
+            }
+            if (i7 == i) {
+                return bArr;
+            }
+            return new Object[]{bArr, Integer.valueOf(i7), nq5Var};
+        } else if (i2 <= 32768) {
+            short[] sArr = new short[i2];
+            Arrays.fill(sArr, (short) -1);
+            int i14 = 0;
+            for (int i15 = 0; i15 < i; i15++) {
+                int i16 = (i15 << 1) + i3;
+                int i17 = (i14 << 1) + i3;
+                Object obj4 = objArr[i16];
+                Objects.requireNonNull(obj4);
+                Object obj5 = objArr[i16 ^ 1];
+                Objects.requireNonNull(obj5);
+                int a2 = kre.a(obj4.hashCode());
+                while (true) {
+                    int i18 = a2 & i6;
+                    int i19 = sArr[i18] & 65535;
+                    if (i19 == 65535) {
+                        sArr[i18] = (short) i17;
+                        if (i14 < i15) {
+                            objArr[i17] = obj4;
+                            objArr[i17 ^ 1] = obj5;
+                        }
+                        i14++;
+                    } else if (obj4.equals(objArr[i19])) {
+                        int i20 = i19 ^ 1;
+                        Object obj6 = objArr[i20];
+                        Objects.requireNonNull(obj6);
+                        nq5Var = new nq5(obj4, obj5, obj6);
+                        objArr[i20] = obj5;
+                        break;
+                    } else {
+                        a2 = i18 + 1;
+                    }
+                }
+            }
+            if (i14 == i) {
+                return sArr;
+            }
+            return new Object[]{sArr, Integer.valueOf(i14), nq5Var};
+        } else {
+            int[] iArr = new int[i2];
+            Arrays.fill(iArr, -1);
+            int i21 = 0;
+            int i22 = 0;
+            while (i21 < i) {
+                int i23 = (i21 << 1) + i3;
+                int i24 = (i22 << 1) + i3;
+                Object obj7 = objArr[i23];
+                Objects.requireNonNull(obj7);
+                Object obj8 = objArr[i23 ^ i5];
+                Objects.requireNonNull(obj8);
+                int a3 = kre.a(obj7.hashCode());
+                while (true) {
+                    int i25 = a3 & i6;
+                    int i26 = iArr[i25];
+                    if (i26 == -1) {
+                        iArr[i25] = i24;
+                        if (i22 < i21) {
+                            objArr[i24] = obj7;
+                            objArr[i24 ^ 1] = obj8;
+                        }
+                        i22++;
+                        i4 = i5;
+                    } else {
+                        i4 = i5;
+                        if (obj7.equals(objArr[i26])) {
+                            int i27 = i26 ^ 1;
+                            Object obj9 = objArr[i27];
+                            Objects.requireNonNull(obj9);
+                            nq5Var = new nq5(obj7, obj8, obj9);
+                            objArr[i27] = obj8;
+                            break;
+                        }
+                        a3 = i25 + 1;
+                        i5 = i4;
+                    }
+                }
+                i21++;
+                i5 = i4;
+            }
+            int i28 = i5;
+            if (i22 == i) {
+                return iArr;
+            }
+            Integer valueOf = Integer.valueOf(i22);
+            Object[] objArr2 = new Object[3];
+            objArr2[0] = iArr;
+            objArr2[i28] = valueOf;
+            objArr2[2] = nq5Var;
+            return objArr2;
+        }
+    }
+
+    public static Object i(Object obj, Object[] objArr, int i, int i2, Object obj2) {
+        if (obj2 != null) {
+            if (i == 1) {
+                Object obj3 = objArr[i2];
+                Objects.requireNonNull(obj3);
+                if (obj3.equals(obj2)) {
+                    Object obj4 = objArr[i2 ^ 1];
+                    Objects.requireNonNull(obj4);
+                    return obj4;
+                }
+                return null;
+            } else if (obj != null) {
+                if (obj instanceof byte[]) {
+                    byte[] bArr = (byte[]) obj;
+                    int length = bArr.length - 1;
+                    int a = kre.a(obj2.hashCode());
+                    while (true) {
+                        int i3 = a & length;
+                        int i4 = bArr[i3] & 255;
+                        if (i4 != 255) {
+                            if (obj2.equals(objArr[i4])) {
+                                return objArr[i4 ^ 1];
+                            }
+                            a = i3 + 1;
+                        } else {
+                            return null;
+                        }
+                    }
+                } else if (obj instanceof short[]) {
+                    short[] sArr = (short[]) obj;
+                    int length2 = sArr.length - 1;
+                    int a2 = kre.a(obj2.hashCode());
+                    while (true) {
+                        int i5 = a2 & length2;
+                        int i6 = sArr[i5] & 65535;
+                        if (i6 != 65535) {
+                            if (obj2.equals(objArr[i6])) {
+                                return objArr[i6 ^ 1];
+                            }
+                            a2 = i5 + 1;
+                        } else {
+                            return null;
+                        }
+                    }
+                } else {
+                    int[] iArr = (int[]) obj;
+                    int length3 = iArr.length - 1;
+                    int a3 = kre.a(obj2.hashCode());
+                    while (true) {
+                        int i7 = a3 & length3;
+                        int i8 = iArr[i7];
+                        if (i8 == -1) {
+                            return null;
+                        }
+                        if (obj2.equals(objArr[i8])) {
+                            return objArr[i8 ^ 1];
+                        }
+                        a3 = i7 + 1;
+                    }
+                }
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        int intValue;
-        int intValue2;
-        String lowerCase;
-        String str;
-        boolean z;
-        String str2;
-        int i;
-        byte b = this.a;
-        boolean z2 = false;
-        String str3 = " ";
-        ArrayList arrayList = this.d;
-        String[] strArr = this.c;
-        nd9 nd9Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList2 = (ArrayList) obj;
-                l9c l9cVar = (l9c) obj2;
-                nd9Var.getClass();
-                String lowerCase2 = strArr[0].toLowerCase();
-                String I3 = hl.I3(lowerCase2);
-                ed9 ed9Var = nd9Var.e;
-                boolean isEmpty = ed9Var.l.isEmpty();
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj3 = arrayList.get(i2);
-                    i2++;
-                    TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj3;
-                    boolean contains = ed9Var.l.contains(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
-                    boolean z3 = !contains;
-                    if (TextUtils.isEmpty(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(lowerCase2) || stargiftattributebackdrop.name.toLowerCase().startsWith(I3) || uh9.t(" ", lowerCase2, stargiftattributebackdrop.name.toLowerCase()) || stargiftattributebackdrop.name.toLowerCase().contains(" ".concat(I3))) {
-                        Integer num = (Integer) ed9Var.o.get(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
-                        if (num == null) {
-                            intValue = 0;
-                        } else {
-                            intValue = num.intValue();
-                        }
-                        int i3 = oc9.b;
-                        b8c K = b8c.K(oc9.class);
-                        K.H = stargiftattributebackdrop;
-                        K.m = lowerCase2;
-                        K.A = intValue;
-                        if (!TextUtils.isEmpty(lowerCase2)) {
-                            if (!isEmpty && !contains) {
-                                z3 = true;
-                            } else {
-                                z3 = false;
-                            }
-                        }
-                        K.L(z3);
-                        arrayList2.add(K);
-                    }
-                }
-                if (arrayList2.isEmpty()) {
-                    arrayList2.add(uc9.i(ob6.M0(2131749963, null)));
-                    return;
-                }
-                return;
-            case 1:
-                ArrayList arrayList3 = (ArrayList) obj;
-                l9c l9cVar2 = (l9c) obj2;
-                nd9Var.getClass();
-                String lowerCase3 = strArr[0].toLowerCase();
-                String I32 = hl.I3(lowerCase3);
-                ed9 ed9Var2 = nd9Var.e;
-                boolean isEmpty2 = ed9Var2.k.isEmpty();
-                int size2 = arrayList.size();
-                int i4 = 0;
-                while (i4 < size2) {
-                    Object obj4 = arrayList.get(i4);
-                    i4++;
-                    TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj4;
-                    boolean contains2 = ed9Var2.k.contains(Long.valueOf(stargiftattributemodel.document.id));
-                    boolean z4 = !contains2;
-                    if (TextUtils.isEmpty(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(lowerCase3) || stargiftattributemodel.name.toLowerCase().startsWith(I32) || uh9.t(" ", lowerCase3, stargiftattributemodel.name.toLowerCase()) || stargiftattributemodel.name.toLowerCase().contains(" ".concat(I32))) {
-                        Integer num2 = (Integer) ed9Var2.n.get(Long.valueOf(stargiftattributemodel.document.id));
-                        if (num2 == null) {
-                            intValue2 = 0;
-                        } else {
-                            intValue2 = num2.intValue();
-                        }
-                        int i5 = yc9.b;
-                        b8c K2 = b8c.K(yc9.class);
-                        K2.H = stargiftattributemodel;
-                        K2.m = lowerCase3;
-                        K2.A = intValue2;
-                        if (!TextUtils.isEmpty(lowerCase3)) {
-                            if (!isEmpty2 && !contains2) {
-                                z4 = true;
-                            } else {
-                                z4 = false;
-                            }
-                        }
-                        K2.L(z4);
-                        arrayList3.add(K2);
-                    }
-                }
-                if (arrayList3.isEmpty()) {
-                    arrayList3.add(uc9.i(ob6.M0(2131749957, null)));
-                    return;
-                }
-                return;
-            case 2:
-                String str4 = " ";
-                ArrayList arrayList4 = (ArrayList) obj;
-                l9c l9cVar3 = (l9c) obj2;
-                nd9Var.getClass();
-                String lowerCase4 = strArr[0].toLowerCase();
-                String I33 = hl.I3(lowerCase4);
-                int size3 = arrayList.size();
-                int i6 = 0;
-                while (i6 < size3) {
-                    Object obj5 = arrayList.get(i6);
-                    i6++;
-                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj5;
-                    String str5 = starGift.title;
-                    if (str5 == null) {
-                        lowerCase = "";
-                    } else {
-                        lowerCase = str5.toLowerCase();
-                    }
-                    if (!TextUtils.isEmpty(lowerCase4) && !lowerCase.startsWith(lowerCase4) && !lowerCase.startsWith(I33)) {
-                        str = str4;
-                        if (!uh9.t(str, lowerCase4, lowerCase) && !lowerCase.contains(str.concat(I33))) {
-                            str4 = str;
-                        }
-                    } else {
-                        str = str4;
-                    }
-                    int i7 = sc9.b;
-                    b8c K3 = b8c.K(sc9.class);
-                    K3.H = starGift;
-                    K3.m = lowerCase4;
-                    K3.L(nd9Var.e.b.contains(Long.valueOf(starGift.id)));
-                    arrayList4.add(K3);
-                    str4 = str;
-                }
-                if (arrayList4.isEmpty()) {
-                    arrayList4.add(uc9.i(ob6.M0(2131749961, null)));
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                l9c l9cVar4 = (l9c) obj2;
-                nd9Var.getClass();
-                String lowerCase5 = strArr[0].toLowerCase();
-                String I34 = hl.I3(lowerCase5);
-                ed9 ed9Var3 = nd9Var.e;
-                boolean isEmpty3 = ed9Var3.m.isEmpty();
-                int size4 = arrayList.size();
-                int i8 = 0;
-                while (i8 < size4) {
-                    Object obj6 = arrayList.get(i8);
-                    i8++;
-                    TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj6;
-                    boolean contains3 = ed9Var3.m.contains(Long.valueOf(stargiftattributepattern.document.id));
-                    boolean z5 = !contains3;
-                    if (!TextUtils.isEmpty(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(lowerCase5) && !stargiftattributepattern.name.toLowerCase().startsWith(I34) && !uh9.t(str3, lowerCase5, stargiftattributepattern.name.toLowerCase())) {
-                        z = z2;
-                        if (!stargiftattributepattern.name.toLowerCase().contains(str3.concat(I34))) {
-                            str2 = str3;
-                            z2 = z;
-                            str3 = str2;
-                        }
-                    } else {
-                        z = z2;
-                    }
-                    str2 = str3;
-                    Integer num3 = (Integer) ed9Var3.p.get(Long.valueOf(stargiftattributepattern.document.id));
-                    if (num3 == null) {
-                        i = z;
-                    } else {
-                        i = num3.intValue();
-                    }
-                    int i9 = bd9.b;
-                    b8c K4 = b8c.K(bd9.class);
-                    K4.H = stargiftattributepattern;
-                    K4.m = lowerCase5;
-                    K4.A = i;
-                    if (!TextUtils.isEmpty(lowerCase5)) {
-                        if (!isEmpty3 && !contains3) {
-                            z5 = true;
-                        } else {
-                            z5 = z;
-                        }
-                    }
-                    K4.L(z5);
-                    arrayList5.add(K4);
-                    z2 = z;
-                    str3 = str2;
-                }
-                if (arrayList5.isEmpty()) {
-                    arrayList5.add(uc9.i(ob6.M0(2131749955, null)));
-                    return;
-                }
-                return;
+    public final dc9 c() {
+        return new dc9(this, this.e, 0, this.f);
+    }
+
+    @Override
+    public final ec9 d() {
+        return new ec9(this, new fc9(0, this.f, this.e));
+    }
+
+    @Override
+    public final eq5 e() {
+        return new fc9(1, this.f, this.e);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Object i = i(this.d, this.e, this.f, 0, obj);
+        if (i == null) {
+            return null;
         }
+        return i;
+    }
+
+    @Override
+    public final int size() {
+        return this.f;
     }
 }

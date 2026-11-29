@@ -1,51 +1,37 @@
 package defpackage;
-public final class rp5 extends rh2 {
-    public final o31 s;
-    public lh2 w;
-    public long x;
-    public volatile boolean y;
 
-    public rp5(h73 h73Var, n73 n73Var, ko4 ko4Var, int i, Object obj, o31 o31Var) {
-        super(h73Var, n73Var, 2, ko4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = o31Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class rp5 extends if8 {
+    public final ArrayList a;
+    public final up5 b;
+
+    public rp5(up5 up5Var, ArrayList arrayList) {
+        this.b = up5Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void a() {
-        boolean z;
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
-        try {
-            n73 b = this.b.b(this.x);
-            b2b b2bVar = this.r;
-            cb3 cb3Var = new cb3(b2bVar, b.e, b2bVar.open(b));
-            while (!this.y) {
-                int b2 = this.s.a.b(cb3Var, o31.s);
-                boolean z2 = false;
-                if (b2 != 1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                yve.p(z);
-                if (b2 == 0) {
-                    z2 = true;
-                    continue;
-                }
-                if (!z2) {
-                    break;
-                }
-            }
-            this.x = cb3Var.d - this.b.e;
-            this.s.a();
-        } finally {
-            lge.a(this.r);
-        }
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((lq6) this.a.get(0));
     }
 
     @Override
-    public final void c() {
-        this.y = true;
+    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        tp5 tp5Var = this.b.b;
+        if (tp5Var == null) {
+            return null;
+        }
+        return tp5Var.getCloseIntoObject();
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

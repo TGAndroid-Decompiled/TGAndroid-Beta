@@ -1,54 +1,110 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.util.SparseArray;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yc9 extends a8c {
-    public static final int b = 0;
+import org.telegram.ui.ActionBar.e;
+public final class yc9 {
+    public final RenderNode a;
+    public final n41 b;
+    public final rhb c = new Object();
+    public long d = 0;
+    public int e;
+    public int f;
 
-    static {
-        a8c.h(new a8c());
+    public yc9(RenderNode renderNode, n41 n41Var) {
+        this.a = renderNode;
+        this.b = n41Var;
     }
 
-    @Override
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        zc9 zc9Var = (zc9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) b8cVar.H;
-        int i = b8cVar.A;
-        String str = (String) b8cVar.m;
-        boolean z2 = b8cVar.e;
-        e29 e29Var = zc9Var.c;
-        xc9 xc9Var = zc9Var.b0;
-        if (xc9Var == null || zc9Var.a0 != stargiftattributemodel.document.id) {
-            zc9Var.a0 = stargiftattributemodel.document.id;
-            if (xc9Var != null) {
-                xc9Var.o(e29Var);
+    public final void a() {
+        long j;
+        boolean z;
+        RecordingCanvas recordingCanvas;
+        k15 z2;
+        k15 z3;
+        int width = this.a.getWidth();
+        int height = this.a.getHeight();
+        rhb rhbVar = this.c;
+        rhbVar.a = 0L;
+        int i = 0;
+        rhbVar.b = false;
+        n41 n41Var = this.b;
+        boolean z4 = n41Var.b;
+        fl6 fl6Var = (fl6) n41Var.c;
+        int themedColor = fl6Var.getThemedColor(brb.d6);
+        RectF rectF = fl6Var.X;
+        rhbVar.a(themedColor);
+        rhbVar.b(rha.f());
+        SparseArray sparseArray = fl6Var.a;
+        int size = sparseArray.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            e eVar = ((ilc) sparseArray.valueAt(i2)).a;
+            View view = eVar.fragmentView;
+            if (view != null && amc.c(view, fl6Var.b, rectF) && rectF.right > 0.0f && rectF.left < fl6Var.fragmentView.getMeasuredWidth()) {
+                el6 el6Var = (el6) eVar;
+                if (z4) {
+                    z3 = el6Var.j();
+                } else {
+                    z3 = el6Var.z();
+                }
+                if (z3 != null) {
+                    rhbVar.c(rectF.left);
+                    rhbVar.c(rectF.top);
+                    rhbVar.a(eVar.getClassGuid());
+                }
             }
-            zc9Var.b0 = new wl(3, zc9Var.W, stargiftattributemodel.document);
         }
-        if (e29Var.isAttachedToWindow()) {
-            zc9Var.b0.b(e29Var);
+        if (rhbVar.b) {
+            j = -1;
+        } else {
+            j = rhbVar.a;
         }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = hl.u1(spannableStringBuilder, str, zc9Var.P);
+        if (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) {
+            z = false;
+        } else {
+            z = true;
         }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new y7c(hl.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
+        this.e = width;
+        this.f = height;
+        this.d = j;
+        if (z) {
+            RecordingCanvas beginRecording = this.a.beginRecording();
+            View view2 = fl6Var.fragmentView;
+            SparseArray sparseArray2 = fl6Var.a;
+            RectF rectF2 = fl6Var.X;
+            int measuredWidth = view2.getMeasuredWidth();
+            int measuredHeight = fl6Var.fragmentView.getMeasuredHeight();
+            beginRecording.drawColor(fl6Var.getThemedColor(brb.d6));
+            int size2 = sparseArray2.size();
+            while (i < size2) {
+                e eVar2 = ((ilc) sparseArray2.valueAt(i)).a;
+                View view3 = eVar2.fragmentView;
+                if (view3 != null && amc.c(view3, fl6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < fl6Var.fragmentView.getMeasuredWidth()) {
+                    el6 el6Var2 = (el6) eVar2;
+                    if (z4) {
+                        z2 = el6Var2.j();
+                    } else {
+                        z2 = el6Var2.z();
+                    }
+                    k15 k15Var = z2;
+                    if (k15Var != null) {
+                        beginRecording.save();
+                        beginRecording.translate(rectF2.left, rectF2.top);
+                        recordingCanvas = beginRecording;
+                        k15Var.e(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
+                        recordingCanvas.restore();
+                        i++;
+                        beginRecording = recordingCanvas;
+                    }
+                }
+                recordingCanvas = beginRecording;
+                i++;
+                beginRecording = recordingCanvas;
+            }
+            this.a.endRecording();
         }
-        zc9Var.j(spannableStringBuilder, 0, zc9Var.b0);
-        zc9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new zc9(i, vnbVar, context);
     }
 }

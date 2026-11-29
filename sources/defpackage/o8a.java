@@ -1,24 +1,41 @@
 package defpackage;
 
-import java.util.List;
-public interface o8a {
-    String a();
+import org.telegram.tgnet.TLRPC;
+public final class o8a implements Runnable {
+    public final byte a;
+    public final jaa b;
+    public final TLRPC.Message c;
+    public final int d;
 
-    boolean c();
+    public o8a(jaa jaaVar, TLRPC.Message message, int i, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = message;
+        this.d = i;
+    }
 
-    int d(String str);
-
-    nye e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    o8a i(int i);
-
-    boolean isInline();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        jaa jaaVar = this.b;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                message.send_state = 2;
+                jaaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                jaaVar.c0(message.id);
+                int i2 = message.id;
+                if (i == 0) {
+                    z = false;
+                }
+                jaaVar.h0(i2, z);
+                return;
+            default:
+                message.send_state = 0;
+                jaaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                return;
+        }
+    }
 }

@@ -1,93 +1,93 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public final class a34 implements Set, Serializable {
-    public static final a34 a = new Object();
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.RadialProgressView;
+public final class a34 extends FrameLayout implements tqb {
+    public final ImageView a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public boolean d;
+    public final t34 e;
 
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public a34(t34 t34Var, Context context) {
+        super(context);
+        this.e = t34Var;
+        zrb zrbVar = asb.a;
+        ImageView imageView = new ImageView(getContext());
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231219);
+        int i = brb.Df;
+        wqb wqbVar = t34Var.a2;
+        asb.s(imageView, i, wqbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, dve.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        te4.u(16.0f, 2131747906, 1, textView, null);
+        asb.X(textView, i, wqbVar);
+        addView(textView, dve.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, wqbVar);
+        this.c = radialProgressView;
+        radialProgressView.setVisibility(8);
+        radialProgressView.setProgressColor(t34Var.x(brb.h6));
+        addView(radialProgressView, dve.e(-2, -2, 17));
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void clear() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        collection.getClass();
-        return collection.isEmpty();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if ((obj instanceof Set) && ((Set) obj).isEmpty()) {
-            return true;
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        if (this.d != z) {
+            this.d = z;
+            int i3 = 0;
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            this.a.setVisibility(i);
+            if (z) {
+                i2 = 8;
+            } else {
+                i2 = 0;
+            }
+            this.b.setVisibility(i2);
+            if (!z) {
+                i3 = 8;
+            }
+            this.c.setVisibility(i3);
         }
-        return false;
     }
 
     @Override
-    public final int hashCode() {
-        return 0;
+    public final void onMeasure(int i, int i2) {
+        int L;
+        t34 t34Var = this.e;
+        int measuredHeight = t34Var.i0.getMeasuredHeight();
+        if (!this.d) {
+            L = (int) (um8.D(8.0f, measuredHeight - t34Var.c1, 3) * 1.7f);
+        } else {
+            L = measuredHeight - hm.L(80.0f);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(L, 1073741824));
     }
 
     @Override
-    public final boolean isEmpty() {
-        return true;
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(this.e.x(brb.h6));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
     }
 
     @Override
-    public final Iterator iterator() {
-        return w24.a;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final int size() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        return l93.c(this, objArr);
-    }
-
-    public final String toString() {
-        return "[]";
-    }
-
-    @Override
-    public final Object[] toArray() {
-        return l93.b(this);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

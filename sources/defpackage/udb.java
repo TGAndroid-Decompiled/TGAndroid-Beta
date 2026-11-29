@@ -1,73 +1,50 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Objects;
-public final class udb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final q90 i;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class udb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final seb b;
 
-    public udb(q90 q90Var, int i) {
-        this.i = q90Var;
-        this.a = i;
+    public udb(seb sebVar, byte b) {
+        this.a = b;
+        this.b = sebVar;
     }
 
-    public final void a() {
-        Object l;
-        Object obj;
-        q90 q90Var = this.i;
-        xgb xgbVar = (xgb) q90Var.f;
-        s64 s64Var = (s64) q90Var.a;
-        if (s64Var.h() == 2 && s64Var.s() && s64Var.v0() == 0) {
-            asb y0 = s64Var.y0();
-            if (y0.p()) {
-                l = null;
-            } else {
-                l = y0.l(s64Var.A());
-            }
-            int k0 = s64Var.k0();
-            int L = s64Var.L();
-            long b0 = s64Var.b0();
-            long max = Math.max(0L, s64Var.o() - Math.max(0L, b0 - s64Var.k()));
-            if (l != null && k0 == -1) {
-                b0 -= gcc.i0(y0.g(l, (xrb) q90Var.e).e);
-            }
-            ((vgb) q90Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.g;
-            int i = this.a;
-            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-                obj = l;
-                if (b0 == this.e && max == this.f) {
-                    if (elapsedRealtime - this.h >= i) {
-                        ((n64) q90Var.c).a.t1(new e64(2, new ydb(1, i), 1003));
-                        return;
-                    }
-                    return;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        seb sebVar = this.b;
+        switch (b) {
+            case 0:
+                sebVar.k2 = null;
+                sebVar.r.setTranslationY(0.0f);
+                sebVar.r.b(0.0f);
+                return;
+            case 1:
+                sebVar.n.removeView(sebVar.N0);
+                sebVar.N0 = null;
+                sebVar.o2 = null;
+                sebVar.q2 = null;
+                nz5 nz5Var = sebVar.d1.M;
+                boolean z = true;
+                if (sebVar.g0 == 1) {
+                    z = false;
                 }
-            } else {
-                obj = l;
-            }
-            this.g = true;
-            this.h = elapsedRealtime;
-            this.b = obj;
-            this.c = k0;
-            this.d = L;
-            this.e = b0;
-            this.f = max;
-            xgbVar.g(1);
-            xgbVar.a.sendEmptyMessageDelayed(1, i);
-            return;
+                nz5Var.b(z);
+                return;
+            default:
+                ceb cebVar = sebVar.E2;
+                if (cebVar != null) {
+                    if (cebVar.getParent() != null) {
+                        ((ViewGroup) sebVar.E2.getParent()).removeView(sebVar.E2);
+                    }
+                    sebVar.E2 = null;
+                }
+                sebVar.G2 = null;
+                super.onAnimationEnd(animator);
+                return;
         }
-        if (this.g) {
-            xgbVar.g(1);
-        }
-        this.g = false;
     }
 }

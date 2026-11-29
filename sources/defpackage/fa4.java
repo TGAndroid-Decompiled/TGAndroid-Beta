@@ -1,45 +1,25 @@
 package defpackage;
-public final class fa4 {
-    public final Long a;
-    public final int b;
-    public final String c;
 
-    public fa4(Long l, int i, String str) {
-        this.a = l;
-        this.b = i;
-        this.c = str;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class fa4 extends dbc {
+    public static final int b = 0;
+
+    static {
+        dbc.h(new dbc());
     }
 
-    public final boolean equals(Object obj) {
-        if ((obj instanceof fa4) && obj.toString().equals(toString())) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ga4 ga4Var = (ga4) view;
+        ga4Var.a((TLRPC.StickerSetCovered) ebcVar.H, z, ebcVar.u, false);
+        ga4Var.f.a(ebcVar.u, false);
+        ga4Var.setAddOnClickListener(ebcVar.E);
     }
 
-    public final int hashCode() {
-        return toString().hashCode();
-    }
-
-    public final String toString() {
-        String l;
-        StringBuilder sb = new StringBuilder();
-        String str = "-";
-        Long l2 = this.a;
-        if (l2 == null) {
-            l = "-";
-        } else {
-            l = l2.toString();
-        }
-        sb.append(l);
-        sb.append("#");
-        sb.append(this.b);
-        sb.append(" ");
-        String str2 = this.c;
-        if (str2 != null) {
-            str = str2;
-        }
-        sb.append(str);
-        return sb.toString();
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new ga4(context, wqbVar);
     }
 }

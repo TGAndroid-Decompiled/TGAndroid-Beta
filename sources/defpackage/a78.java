@@ -1,249 +1,177 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class a78 {
-    public static final List m;
-    public static final List n;
-    public static final int o;
-    public static final int p;
-    public static final int q;
-    public static final a78[] r;
-    public final SharedPreferences a;
-    public final ArrayList b;
-    public final HashMap c;
-    public List d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public float i;
-    public String j;
-    public boolean k;
-    public boolean l;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class a78 implements fe, w51 {
+    public final byte a;
+    public final x88 b;
 
-    static {
-        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
-        m = asList;
-        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
-        n = asList2;
-        int size = asList.size();
-        o = size;
-        int size2 = asList2.size();
-        p = size2;
-        q = size + size2;
-        r = new a78[4];
+    public a78(x88 x88Var, byte b) {
+        this.a = b;
+        this.b = x88Var;
     }
 
-    public a78(int i) {
-        List list;
-        int i2 = q;
-        this.b = new ArrayList(i2);
-        HashMap hashMap = new HashMap(v01.a.size());
-        this.c = hashMap;
-        this.d = new ArrayList(i2);
-        int i3 = 0;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
-        this.a = sharedPreferences;
-        this.f = sharedPreferences.getInt("brush", 0);
-        this.i = sharedPreferences.getFloat("weight", 0.5f);
-        this.j = sharedPreferences.getString("typeface", "roboto");
-        this.g = sharedPreferences.getInt("text_alignment", 0);
-        this.h = sharedPreferences.getInt("text_type", 0);
-        this.k = sharedPreferences.getBoolean("fill_shapes", false);
-        int i4 = 0;
-        while (i4 < o) {
-            i4 = qd4.g((int) sharedPreferences.getLong(uh9.k(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
-        }
-        while (true) {
-            if (i3 < v01.a.size()) {
-                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(uh9.k(i3, "brush_color_"), ((v01) list.get(i3)).b())));
-                i3++;
-            } else {
-                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
-                return;
-            }
+    @Override
+    public final void h(int i) {
+        if (i == 0) {
+            this.b.J0();
         }
     }
 
-    public static a78 e(int i) {
-        a78[] a78VarArr = r;
-        if (a78VarArr[i] == null) {
-            a78VarArr[i] = new a78(i);
-        }
-        return a78VarArr[i];
-    }
-
-    public final void a() {
-        this.d.clear();
-        this.d.addAll(m);
-        SharedPreferences.Editor edit = this.a.edit();
-        for (int i = 0; i < v01.a.size(); i++) {
-            edit.remove("brush_color_" + i);
-        }
-        edit.remove("brush_color_-1");
-        this.c.clear();
-        edit.apply();
-        g();
-    }
-
-    public final int b(int i) {
-        int i2 = q;
-        if (i >= 0 && i < i2) {
-            List list = n;
-            ArrayList arrayList = new ArrayList(list);
-            arrayList.addAll(this.b);
-            if (i >= arrayList.size()) {
-                int i3 = p;
-                if (i < i3) {
-                    return ((Integer) list.get(i)).intValue();
+    @Override
+    public final void v(ie ieVar, int i) {
+        TLRPC.ChatFull chatFull;
+        TL_stories.PeerStories peerStories;
+        TLRPC.UserFull userFull;
+        TL_stories.StoryItem storyItem;
+        byte b = this.a;
+        x88 x88Var = this.b;
+        switch (b) {
+            case 0:
+                w88 w88Var = x88Var.E1;
+                TLRPC.ChatFull chatFull2 = null;
+                if (w88Var.f && (storyItem = w88Var.a) != null) {
+                    TLRPC.MessageMedia messageMedia = storyItem.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                        wb6 wb6Var = wb6.N;
+                        if (wb6Var != null && wb6Var.i(inputGroupCall)) {
+                            wb6.N.h();
+                            if (wb6.N != null) {
+                                wb6.N = null;
+                                op7.f(x88Var.s2).k(176, Long.valueOf(wb6.N.j()));
+                            }
+                        }
+                    }
                 }
-                return ((Integer) m.get(i - i3)).intValue();
-            }
-            return ((Integer) arrayList.get(i)).intValue();
-        }
-        su3.g(uh9.k(i2, "Color palette index should be in range 0 ... "));
-        return 0;
-    }
-
-    public final int c() {
-        long b;
-        Integer valueOf = Integer.valueOf(this.f);
-        HashMap hashMap = this.c;
-        Integer num = (Integer) hashMap.get(valueOf);
-        if (num == null) {
-            String str = "brush_color_" + this.f;
-            int i = this.f;
-            if (i == -1) {
-                b = -1;
-            } else {
-                b = ((v01) v01.a.get(i)).b();
-            }
-            num = Integer.valueOf((int) this.a.getLong(str, b));
-            hashMap.put(Integer.valueOf(this.f), num);
-        }
-        return num.intValue();
-    }
-
-    public final int d() {
-        int c = c();
-        ArrayList arrayList = new ArrayList(n);
-        arrayList.addAll(this.b);
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((Integer) arrayList.get(i)).intValue() == c) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    public final float f(String str, float f) {
-        return this.a.getFloat("weight_" + str, f);
-    }
-
-    public final void g() {
-        Integer num;
-        List list;
-        if (this.d.isEmpty() && !this.e) {
-            return;
-        }
-        SharedPreferences.Editor edit = this.a.edit();
-        if (!this.d.isEmpty()) {
-            for (int i = 0; i < o; i++) {
-                String k = uh9.k(i, "color_");
-                if (i < this.d.size()) {
-                    list = this.d;
+                TL_stories.StoryItem storyItem2 = w88Var.a;
+                if (storyItem2 instanceof l8b) {
+                    m8b m8bVar = ((l8b) storyItem2).a;
+                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
+                    m8bVar.getClass();
+                    m8bVar.F(new ArrayList(Arrays.asList(messageMedia2)));
+                } else if (storyItem2 != null) {
+                    x88 x88Var2 = w88Var.k;
+                    z8b z8bVar = x88Var2.I1;
+                    long j = x88Var2.r1;
+                    zj6 zj6Var = z8bVar.i;
+                    int i2 = z8bVar.a;
+                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
+                        int i3 = 0;
+                        while (i3 < 2) {
+                            if (i3 == 0) {
+                                TLRPC.ChatFull chatFull3 = chatFull2;
+                                chatFull = chatFull3;
+                                peerStories = (TL_stories.PeerStories) zj6Var.f(j);
+                                userFull = chatFull3;
+                            } else if (j >= 0) {
+                                TLRPC.UserFull Z1 = ye7.t1(i2).Z1(j);
+                                if (Z1 != null) {
+                                    userFull = Z1;
+                                    peerStories = Z1.stories;
+                                    chatFull = chatFull2;
+                                } else {
+                                    chatFull = chatFull2;
+                                    userFull = Z1;
+                                    peerStories = chatFull;
+                                }
+                            } else {
+                                TLRPC.ChatFull O0 = ye7.t1(i2).O0(-j);
+                                if (O0 != null) {
+                                    chatFull = O0;
+                                    peerStories = O0.stories;
+                                    userFull = chatFull2;
+                                } else {
+                                    TLRPC.ChatFull chatFull4 = chatFull2;
+                                    chatFull = O0;
+                                    peerStories = chatFull4;
+                                    userFull = chatFull4;
+                                }
+                            }
+                            if (peerStories != null) {
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 < peerStories.stories.size()) {
+                                        if (peerStories.stories.get(i4).id == storyItem2.id) {
+                                            peerStories.stories.remove(i4);
+                                            if (peerStories.stories.size() == 0) {
+                                                if (!z8bVar.L(j)) {
+                                                    zj6Var.l(j);
+                                                    z8bVar.g.remove(peerStories);
+                                                    z8bVar.h.remove(peerStories);
+                                                }
+                                                if (j > 0) {
+                                                    TLRPC.User Y1 = ye7.t1(i2).Y1(Long.valueOf(j));
+                                                    if (Y1 != null) {
+                                                        Y1.stories_unavailable = true;
+                                                    }
+                                                } else {
+                                                    TLRPC.Chat N0 = ye7.t1(i2).N0(Long.valueOf(-j));
+                                                    if (N0 != null) {
+                                                        N0.stories_unavailable = true;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            i4++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (chatFull != null) {
+                                nh7.a0(i2).P1(chatFull, false);
+                            }
+                            if (userFull != 0) {
+                                nh7.a0(i2).l2(userFull, false);
+                            }
+                            i3++;
+                            chatFull2 = null;
+                        }
+                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
+                        tL_stories_deleteStories.peer = ye7.t1(i2).k1(j);
+                        tL_stories_deleteStories.id.add(Integer.valueOf(storyItem2.id));
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_deleteStories, new d8b(z8bVar, (byte) 3));
+                        l9b l9bVar = z8bVar.k;
+                        l9bVar.b.a.c(new j9b(l9bVar, j, storyItem2.id, (byte) 0));
+                        op7.f(i2).k(328, new Object[0]);
+                        ye7.t1(i2).B();
+                        z8bVar.n0(j, Arrays.asList(storyItem2));
+                    }
                 } else {
-                    list = m;
+                    y8b y8bVar = w88Var.b;
+                    if (y8bVar != null) {
+                        y8bVar.a();
+                    }
                 }
-                edit.putLong(k, ((Integer) list.get(i)).intValue());
-            }
-            ArrayList arrayList = this.b;
-            arrayList.clear();
-            arrayList.addAll(this.d);
-            this.d.clear();
-        }
-        if (this.e) {
-            if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
-                edit.putLong("brush_color_" + this.f, num.intValue());
-            }
-            this.e = false;
-        }
-        edit.apply();
-    }
-
-    public final void h(int i, boolean z) {
-        List list;
-        ArrayList arrayList = new ArrayList(n);
-        Collection collection = this.b;
-        arrayList.addAll(collection);
-        int indexOf = arrayList.indexOf(Integer.valueOf(i));
-        HashMap hashMap = this.c;
-        if (indexOf != -1) {
-            if (z) {
-                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
-                this.e = true;
+                x88Var.h1();
+                if (x88Var.A1 && x88Var.q1 == 0) {
+                    ((cfb) x88Var.G1).j();
+                    return;
+                }
+                int i5 = x88Var.z1;
+                int i6 = x88Var.q1;
+                if (i5 >= i6) {
+                    x88Var.z1 = i6 - 1;
+                } else if (i5 < 0) {
+                    x88Var.z1 = 0;
+                }
+                x88Var.c1(false);
+                lfb lfbVar = x88Var.z0;
+                if (lfbVar != null) {
+                    lfbVar.m();
+                    return;
+                }
                 return;
-            }
-            return;
+            default:
+                p78 p78Var = x88Var.R1;
+                if (p78Var != null) {
+                    p78Var.G();
+                    return;
+                }
+                return;
         }
-        if (!this.d.isEmpty()) {
-            collection = this.d;
-        }
-        ArrayList arrayList2 = new ArrayList(collection);
-        this.d.clear();
-        this.d.add(Integer.valueOf(i));
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size() - 1;
-            list = this.d;
-            if (i2 >= size) {
-                break;
-            }
-            list.add((Integer) arrayList2.get(i2));
-            i2++;
-        }
-        int size2 = list.size();
-        List list2 = m;
-        int size3 = list2.size();
-        List list3 = this.d;
-        if (size2 < size3) {
-            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
-                this.d.add((Integer) list2.get(size4));
-            }
-        } else if (list3.size() > list2.size()) {
-            this.d = this.d.subList(0, list2.size());
-        }
-        if (z) {
-            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
-            this.e = true;
-        }
-    }
-
-    public final void i(int i, boolean z) {
-        this.f = i;
-        if (z) {
-            this.a.edit().putInt("brush", i).apply();
-        }
-        Integer num = (Integer) this.c.get(Integer.valueOf(i));
-        if (num != null) {
-            h(num.intValue(), false);
-            g();
-        }
-    }
-
-    public final void j(float f) {
-        this.i = f;
-        this.a.edit().putFloat("weight", f).apply();
-    }
-
-    public final void k(String str, float f) {
-        SharedPreferences.Editor edit = this.a.edit();
-        edit.putFloat("weight_" + str, f).apply();
     }
 }

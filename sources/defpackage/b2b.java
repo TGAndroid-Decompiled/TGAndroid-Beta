@@ -1,64 +1,21 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public final class b2b implements h73 {
-    public final h73 a;
-    public long b;
-    public Uri c;
-    public Map d;
+import android.content.Context;
+import android.view.View;
+public final class b2b extends dbc {
+    public static final int b = 0;
 
-    public b2b(h73 h73Var) {
-        h73Var.getClass();
-        this.a = h73Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final void addTransferListener(v2c v2cVar) {
-        v2cVar.getClass();
-        this.a.addTransferListener(v2cVar);
+    public final void b(android.view.View r32, defpackage.ebc r33, boolean r34, defpackage.ncc r35, defpackage.scc r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b2b.b(android.view.View, ebc, boolean, ncc, scc):void");
     }
 
     @Override
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(n73 n73Var) {
-        h73 h73Var = this.a;
-        this.c = n73Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return h73Var.open(n73Var);
-        } finally {
-            Uri uri = h73Var.getUri();
-            if (uri != null) {
-                this.c = uri;
-            }
-            this.d = h73Var.getResponseHeaders();
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
-        }
-        return read;
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new c2b(i, wqbVar, context);
     }
 }

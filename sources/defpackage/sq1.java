@@ -1,31 +1,19 @@
 package defpackage;
-public final class sq1 implements p7, jt1 {
-    public final zu1 a;
 
-    public sq1(zu1 zu1Var) {
-        this.a = zu1Var;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class sq1 extends qz3 {
+    public final zv1 Q1;
+
+    public sq1(zv1 zv1Var, e eVar, Activity activity, wqb wqbVar, ArrayList arrayList) {
+        super(eVar, activity, wqbVar, arrayList);
+        this.Q1 = zv1Var;
     }
 
     @Override
-    public final void O(String str) {
-        this.a.ta(str, false);
-    }
-
-    @Override
-    public final void W() {
-        mu9.d(new pl1(this.a, (byte) 0));
-    }
-
-    @Override
-    public final void c0(int i) {
-        this.a.J(i, 0, 0, 0, true, true);
-    }
-
-    @Override
-    public final void A() {
-    }
-
-    @Override
-    public final void F(boolean z, boolean z2) {
+    public final void dismiss() {
+        super.dismiss();
+        this.Q1.y6(false, true, 0.0f);
     }
 }

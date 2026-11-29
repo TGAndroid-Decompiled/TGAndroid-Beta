@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class xk5 implements zk5 {
-    public IBinder a;
+import java.nio.charset.Charset;
+public enum xk5 {
+    ISO_8859_1(Charset.forName("ISO-8859-1"), 1),
+    UTF_16(Charset.forName("UTF-16"), 2),
+    UTF_16BE(Charset.forName("UTF-16BE"), 2),
+    UTF_8(Charset.forName("UTF-8"), 1);
+    
+    public final Charset a;
+    public final byte b;
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    xk5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

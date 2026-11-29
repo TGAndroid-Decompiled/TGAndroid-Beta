@@ -1,37 +1,32 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class vg7 extends FutureTask {
-    public final ox a;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+public final class vg7 implements Runnable {
+    public final nh7 a;
+    public final int b;
+    public final ArrayList c;
+    public final boolean d;
+    public final zj6 e;
+    public final zj6 f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final CountDownLatch r;
 
-    public vg7(ox oxVar, ug7 ug7Var) {
-        super(ug7Var);
-        this.a = oxVar;
+    public vg7(nh7 nh7Var, int i, ArrayList arrayList, int i2, zj6 zj6Var, zj6 zj6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
+        this.a = nh7Var;
+        this.b = i;
+        this.c = arrayList;
+        this.d = i2;
+        this.e = zj6Var;
+        this.f = zj6Var2;
+        this.h = arrayList2;
+        this.n = arrayList3;
+        this.r = countDownLatch;
     }
 
     @Override
-    public final void done() {
-        ox oxVar = this.a;
-        AtomicBoolean atomicBoolean = oxVar.d;
-        try {
-            Object obj = get();
-            if (!atomicBoolean.get()) {
-                oxVar.b(obj);
-            }
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (!atomicBoolean.get()) {
-                oxVar.b(null);
-            }
-        } catch (ExecutionException e2) {
-            grb.j("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            grb.j("An error occurred while executing doInBackground()", th);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vg7.run():void");
     }
 }

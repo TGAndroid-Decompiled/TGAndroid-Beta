@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ez2 {
+public final class ez2 extends Error {
 }

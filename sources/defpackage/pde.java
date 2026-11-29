@@ -1,17 +1,29 @@
 package defpackage;
-public final class pde implements zq7 {
-    public static final pde a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)));
+import java.util.AbstractMap;
+public final class pde extends vbe {
+    public final vde r;
+
+    public pde(vde vdeVar) {
+        super((byte) 5);
+        this.r = vdeVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        vde vdeVar = this.r;
+        r9f.a(i, vdeVar.x);
+        Object[] objArr = vdeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

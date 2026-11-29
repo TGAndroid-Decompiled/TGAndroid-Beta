@@ -1,28 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
-public final class c4b extends z5c {
-    public final StickersActivity b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+public final class c4b {
+    public boolean a;
+    public String b;
+    public long c;
+    public ol1 d;
+    public ol1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    public c4b(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    public c4b(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        ls6.d0(i).h2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
-    }
-
-    @Override
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        ls6.d0(i).h2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
+    public final void a(int i, int i2, int i3, jfc jfcVar) {
+        if (!this.k) {
+            this.k = true;
+            TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+            tL_loadAsyncGraph.token = this.f;
+            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new dva(this, jfcVar, (byte) 4), null, null, 0, i3, 1, true), i2);
+        }
     }
 }

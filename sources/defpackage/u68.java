@@ -1,58 +1,35 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class u68 extends s29 {
-    public static final String c;
-    public final float b;
+import org.webrtc.MediaConstraints;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+public final class u68 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final MediaConstraints d;
 
-    static {
-        String str = gcc.a;
-        c = "1";
-    }
-
-    public u68(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+    public u68(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = mediaConstraints;
     }
 
     @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        MediaConstraints mediaConstraints = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                return;
+            default:
+                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(s29.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof u68)) {
-            return false;
-        }
-        if (this.b != ((u68) obj).b) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public u68() {
-        this.b = -1.0f;
     }
 }

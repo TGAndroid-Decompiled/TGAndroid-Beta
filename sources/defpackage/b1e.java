@@ -1,17 +1,14 @@
 package defpackage;
-public final class b1e implements zq7 {
-    public static final b1e a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
-    }
+import android.os.IInterface;
+public interface b1e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    int getIntFlagValue(String str, int i, int i2);
+
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(um5 um5Var);
 }

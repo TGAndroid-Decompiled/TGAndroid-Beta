@@ -1,39 +1,29 @@
 package defpackage;
+public final class bf6 implements Runnable {
+    public final byte a;
+    public final hf6 b;
+    public final Integer c;
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
-public final class bf6 extends bk2 {
-    public final byte h;
-    public final Object n;
-
-    public bf6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public bf6(hf6 hf6Var, Integer num, byte b) {
+        this.a = b;
+        this.b = hf6Var;
+        this.c = num;
     }
 
     @Override
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
+    public final void run() {
+        byte b = this.a;
+        Integer num = this.c;
+        hf6 hf6Var = this.b;
         switch (b) {
             case 0:
-                ((df6) obj).h(null);
-                return;
-            case 1:
-                ((vf6) obj).h(null);
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new ge7(this, (byte) 19), 260L);
-                    return;
-                } else {
-                    passcodeActivity.t0();
+                if (!hf6Var.b.isEmpty()) {
+                    hm.c3(new bf6(hf6Var, num, (byte) 1));
                     return;
                 }
+                return;
             default:
-                ((o7c) obj).H0();
+                hf6Var.getNotificationCenter().k(77, num);
                 return;
         }
     }

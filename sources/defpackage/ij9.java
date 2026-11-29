@@ -1,156 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
+import android.text.SpannableString;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ij9 extends ze9 implements snb, zlb {
-    public vh9 E;
-    public boolean F;
-    public final int[] G;
-    public final vnb n;
-    public final Paint r;
-    public final HorizontalScrollView s;
-    public final ImageView w;
-    public Bitmap x;
-    public int y;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class ij9 implements u24 {
+    public final qj9 a;
 
-    public ij9(Context context, vnb vnbVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.y = 0;
-        this.G = new int[4];
-        this.n = vnbVar;
-        setWillNotDraw(false);
-        f(hl.L(16.0f), hl.L(6.0f), hl.L(16.0f), hl.L(6.0f));
-        ImageView imageView = new ImageView(context);
-        this.w = imageView;
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
-        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
-        this.s = horizontalScrollView;
-        horizontalScrollView.setHorizontalScrollBarEnabled(false);
-        horizontalScrollView.setClipToPadding(false);
-        horizontalScrollView.setPadding(0, 0, 0, 0);
-        horizontalScrollView.setFillViewport(true);
-        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
-        addView(horizontalScrollView, tre.e(-1, -2, 16));
-        updateColors();
-    }
-
-    private String getSource() {
-        mk0 mk0Var = this.a;
-        if (mk0Var != null) {
-            TL_iv.PageBlock pageBlock = mk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockMath) {
-                return ((TL_iv.pageBlockMath) pageBlock).source;
-            }
-            return null;
-        }
-        return null;
+    public ij9(qj9 qj9Var) {
+        this.a = qj9Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.lg));
-        hashSet.add(Integer.valueOf(aob.G6));
-    }
-
-    public final void g(mk0 mk0Var, vh9 vh9Var) {
-        qz5 a;
-        this.a = mk0Var;
-        this.E = vh9Var;
-        c(mk0Var);
-        this.x = null;
-        this.s.scrollTo(0, 0);
-        String source = getSource();
-        if (!TextUtils.isEmpty(source) && (a = qz5.a(source, hl.L(xea.S0 + 4), false)) != null) {
-            this.x = a.a;
-        }
-        this.w.setImageBitmap(this.x);
-        invalidate();
-    }
-
-    public mk0 getRow() {
-        return this.a;
-    }
-
-    public final void h(int[] iArr) {
-        int max;
-        int paddingTop = getPaddingTop();
-        int height = getHeight() - getPaddingBottom();
-        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
-            iArr[0] = getPaddingLeft();
-            iArr[1] = paddingTop;
-            iArr[2] = getWidth() - getPaddingRight();
-            iArr[3] = height;
-            return;
-        }
-        Bitmap bitmap = this.x;
-        if (bitmap != null) {
-            max = bitmap.getWidth();
-        } else {
-            max = Math.max(1, getWidth() / 2);
-        }
-        int width = (getWidth() - max) / 2;
-        iArr[0] = width - hl.L(4.0f);
-        iArr[1] = paddingTop;
-        iArr[2] = hl.L(4.0f) + width + max;
-        iArr[3] = height;
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final void k(ArrayList arrayList) {
-        int[] iArr = this.G;
-        h(iArr);
-        arrayList.add(oxe.a(iArr[0], iArr[1], iArr[2], iArr[3]));
+    public final long a() {
+        return 0L;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        vh9 vh9Var;
-        amb textSelectionHelper;
-        if (this.y != aob.v0(aob.G6, this.n)) {
-            updateColors();
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        vi9 focusedEditTextOrNull;
+        boolean z = false;
+        qj9 qj9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = qj9Var.Q.getFocusedEditTextOrNull()) != null) {
+            qj9Var.S0 = focusedEditTextOrNull;
+            qj9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
         }
-        if (this.x != null && (vh9Var = this.E) != null && (textSelectionHelper = vh9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
-                int[] iArr = this.G;
-                h(iArr);
-                canvas.drawRoundRect(iArr[0], iArr[1], iArr[2], iArr[3], hl.L(4.0f), hl.L(4.0f), this.r);
+        if (i != 0) {
+            z = true;
+        }
+        qj9Var.D0 = z;
+        qj9Var.b0(z);
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        vi9 t0 = this.a.t0();
+        if (t0 == null || t0.length() == 0) {
+            return false;
+        }
+        t0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        qj9 qj9Var = this.a;
+        vi9 t0 = qj9Var.t0();
+        if (t0 != null) {
+            int u0 = qj9Var.u0(t0);
+            try {
+                CharSequence m = uw3.m(str, t0.getPaint().getFontMetricsInt(), false, null, 0);
+                t0.setText(t0.getText().insert(u0, m));
+                int length = u0 + m.length();
+                t0.setSelection(length, length);
+                if (t0 == qj9Var.S0) {
+                    qj9Var.T0 = length;
+                }
+            } catch (Exception unused) {
             }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final float o() {
+        return 0.0f;
     }
 
     @Override
-    public final void updateColors() {
-        int i = aob.lg;
-        vnb vnbVar = this.n;
-        this.r.setColor(aob.v0(i, vnbVar));
-        int v0 = aob.v0(aob.G6, vnbVar);
-        if (!this.F || v0 != this.y) {
-            this.F = true;
-            this.y = v0;
-            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        hn hnVar;
+        qj9 qj9Var = this.a;
+        vi9 t0 = qj9Var.t0();
+        if (t0 != null) {
+            int u0 = qj9Var.u0(t0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    hnVar = new hn(document, t0.getPaint().getFontMetricsInt());
+                } else {
+                    hnVar = new hn(j, t0.getPaint().getFontMetricsInt());
+                }
+                hnVar.cacheType = wm.f();
+                spannableString.setSpan(hnVar, 0, spannableString.length(), 33);
+                t0.setText(t0.getText().insert(u0, spannableString));
+                int length = u0 + spannableString.length();
+                t0.setSelection(length, length);
+                if (t0 == qj9Var.S0) {
+                    qj9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
         }
-        invalidate();
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.D0;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void g(e9c e9cVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, int i) {
     }
 }

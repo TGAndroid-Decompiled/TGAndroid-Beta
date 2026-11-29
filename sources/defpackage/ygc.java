@@ -1,18 +1,15 @@
 package defpackage;
+public final class ygc {
+    public final byte a;
+    public final byte b;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class ygc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = khc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+    public ygc(int i) {
+        this.a = (byte) (i & 224);
+        this.b = (byte) (i & 31);
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+    public ygc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

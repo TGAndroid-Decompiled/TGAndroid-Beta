@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class zx7 {
+
+import java.util.ArrayList;
+public final class zx7 {
+    public ArrayList a;
 }

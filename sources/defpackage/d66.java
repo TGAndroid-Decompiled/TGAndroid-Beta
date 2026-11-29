@@ -1,26 +1,25 @@
 package defpackage;
+public class d66 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class d66 extends zu1 {
-    public boolean Jd;
-    public final TLRPC.User Kd;
-    public final TLRPC.User[] Ld;
-    public final long Md;
-
-    public d66(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
-        super(bundle);
-        this.Kd = user;
-        this.Ld = userArr;
-        this.Md = j;
+    public d66(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Jd) {
-            this.Jd = true;
-            d31.b0(this).I(2131623990, ob6.a0(null, null, 2131751704, lbc.r(this.Kd)), hl.N2(ob6.a0(null, null, 2131751705, lbc.r(this.Ld[0])), -1, 0, new kt(this, this.Md, (byte) 18), null)).j();
-        }
+    public static d66 a(int i, int i2) {
+        return new d66(i, i2, -1, null, null);
+    }
+
+    public static d66 b(int i, int i2, String str) {
+        return new d66(i, -1, i2, null, str);
     }
 }

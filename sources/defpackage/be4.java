@@ -1,61 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class be4 extends FrameLayout implements snb {
-    public Paint a;
-    public float[] b;
-    public Path c;
-    public float d;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class be4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final s67 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
+    public be4(int i, s67 s67Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = s67Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? ad4.r(null, document) : str;
+        a();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        Path path = this.c;
-        path.rewind();
-        RectF rectF = hl.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - hl.U1(this.d, 0, hl.L(4.0f)), getMeasuredHeight());
-        a(hl.L(8.0f), hl.U1(this.d, 0, hl.L(8.0f)));
-        float[] fArr = this.b;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, fArr, direction);
-        Paint paint = this.a;
-        canvas.drawPath(path, paint);
-        path.rewind();
-        rectF.set(measuredWidth + hl.U1(this.d, 0, hl.L(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(hl.U1(this.d, 0, hl.L(8.0f)), hl.L(8.0f));
-        path.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(path, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(aob.w0(null, aob.Fi, false));
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+    public final void a() {
+        boolean z;
+        boolean z2 = false;
+        String str = this.c;
+        if (str != null) {
+            z = bq1.t(str);
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        int i = this.a;
+        if (!z) {
+            ad4.G(i);
+            z = ad4.I(this.b).exists();
+        }
+        this.f = z;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && ad4.G(i).S(str2)) {
+            z2 = true;
+        }
+        this.g = z2;
     }
 }

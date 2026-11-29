@@ -1,78 +1,83 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class la5 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final ViewGroup c;
-    public final FrameLayout d;
-    public final Object e;
-    public final Object f;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.LaunchActivity;
+public final class la5 extends u99 {
+    public final LongSparseIntArray f3;
+    public final db5 g3;
 
-    public la5(klb klbVar, m12 m12Var, wb2 wb2Var, nr1 nr1Var, zu1 zu1Var) {
-        this.f = klbVar;
-        this.b = m12Var;
-        this.c = wb2Var;
-        this.d = nr1Var;
-        this.e = zu1Var;
+    public la5(db5 db5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.g3 = db5Var;
+        this.f3 = new LongSparseIntArray();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.e;
-        FrameLayout frameLayout = this.d;
-        ViewGroup viewGroup = this.c;
-        View view = this.b;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                zc zcVar = (zc) viewGroup;
-                WindowManager windowManager = (WindowManager) obj;
-                pa5 pa5Var = (pa5) view;
-                if (pa5Var.getParent() != null) {
-                    pa5Var.setVisibility(8);
-                    zcVar.setVisibility(8);
-                    frameLayout.setVisibility(8);
-                    windowManager.removeView(pa5Var);
-                    windowManager.removeView(zcVar);
-                    windowManager.removeView(frameLayout);
-                    windowManager.removeView((z71) obj2);
-                    return;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.la5.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.g3.M4) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        ta5 ta5Var = this.g3.Q1;
+        HashSet hashSet = ta5Var.I;
+        db5 db5Var = ta5Var.L;
+        HashSet hashSet2 = ta5Var.H;
+        if (ta5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(ta5Var.q);
+            hashSet.clear();
+            hashSet.addAll(ta5Var.p);
+            ta5Var.J = 0.0f;
+            ta5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+                return;
+            }
+            la5 la5Var = db5Var.J1;
+            int childCount = la5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = la5Var.getChildAt(i6);
+                xa9 H = la5Var.H(childAt);
+                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
+                    ta5Var.J = Math.max(ta5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    ta5Var.K = Math.min(ta5Var.K, Math.max(0.0f, childAt.getY()));
                 }
-                return;
-            default:
-                klb klbVar = (klb) obj2;
-                klbVar.E.e();
-                m12 m12Var = (m12) view;
-                ((ArrayList) m12Var.c).remove(klbVar);
-                m12Var.a();
-                ((ViewGroup) m12Var.d).invalidate();
-                wb2 wb2Var = (wb2) viewGroup;
-                wb2Var.setEnterTransitionInProgress(false);
-                wb2Var.getTransitionParams().E0.set(wb2Var.getBackgroundDrawableLeft(), wb2Var.getBackgroundDrawableTop(), wb2Var.getBackgroundDrawableRight(), wb2Var.getBackgroundDrawableBottom());
-                nr1 nr1Var = (nr1) frameLayout;
-                nr1Var.setTextTransitionIsRunning(false);
-                nr1Var.getEditField().setAlpha(1.0f);
-                zu1 zu1Var = (zu1) obj;
-                ((fd2[]) zu1Var.c0.b)[0].c.setAlpha(1.0f);
-                ((fd2[]) zu1Var.c0.b)[0].d.setAlpha(1.0f);
-                hm.release((View) null, klbVar.I);
-                return;
+            }
+            ta5Var.F = 0.0f;
+            la5Var.invalidate();
         }
     }
 
-    public la5(pa5 pa5Var, zc zcVar, FrameLayout frameLayout, WindowManager windowManager, z71 z71Var) {
-        this.b = pa5Var;
-        this.c = zcVar;
-        this.d = frameLayout;
-        this.e = windowManager;
-        this.f = z71Var;
+    @Override
+    public final void setVisibility(int i) {
+        boolean z;
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof kb5) {
+                    kb5 kb5Var = (kb5) childAt;
+                    if (childAt.isAttachedToWindow() && i == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    this.g3.F0(kb5Var, z);
+                }
+            }
+        }
+        super.setVisibility(i);
     }
 }

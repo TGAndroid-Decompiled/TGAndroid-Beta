@@ -1,34 +1,24 @@
 package defpackage;
 
-import java.io.InputStream;
-public abstract class cj5 extends h00 {
-    public static String b(int i, int i2, byte[] bArr) {
-        try {
-            String str = new String(bArr, i, i2, "ISO-8859-1");
-            int indexOf = str.indexOf(0);
-            if (indexOf < 0) {
-                return str;
-            }
-            return str.substring(0, indexOf);
-        } catch (Exception unused) {
-            return "";
-        }
-    }
+import android.net.Uri;
+public final class cj5 {
+    public final Uri a;
+    public final np4 b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public static boolean c(InputStream inputStream) {
-        boolean z;
-        inputStream.mark(3);
-        try {
-            if (inputStream.read() == 84 && inputStream.read() == 65) {
-                if (inputStream.read() == 71) {
-                    z = true;
-                    return z;
-                }
-            }
-            z = false;
-            return z;
-        } finally {
-            inputStream.reset();
-        }
+    public cj5(Uri uri, np4 np4Var, String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = uri;
+        this.b = np4Var;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        this.g = str5;
+        this.h = str6;
     }
 }

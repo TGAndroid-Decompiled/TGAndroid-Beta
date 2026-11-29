@@ -1,175 +1,211 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.graphics.RenderNode;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
-public final class rm0 implements dq7, fd, occ, zla, ama, lz0, yma, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ea9, uka, wic, q69, nl0, hj, on5 {
-    public final byte a;
+import android.os.Build;
+import java.util.HashSet;
+public final class rm0 extends Drawable implements tqb {
+    public final Paint E;
+    public int F;
+    public boolean G;
+    public int H;
+    public final Paint a;
+    public final jm0 b;
+    public final Matrix c;
+    public LinearGradient d;
+    public final Matrix e;
+    public LinearGradient f;
+    public BitmapShader h;
+    public ComposeShader n;
+    public final Matrix r;
+    public final Paint s;
+    public Bitmap w;
+    public int x;
+    public boolean y;
 
-    public static RenderNode g(Object obj) {
-        return (RenderNode) obj;
+    public rm0(jm0 jm0Var) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new Matrix();
+        this.e = new Matrix();
+        this.r = new Matrix();
+        Paint paint2 = new Paint(1);
+        this.s = paint2;
+        ko koVar = new ko(this, (byte) 1);
+        this.E = new Paint(1);
+        this.H = 255;
+        this.b = jm0Var;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint2.setFilterBitmap(true);
+        b(hm.L(40.0f), false);
+        jm0Var.setCallback(koVar);
     }
 
-    public static void k(String str) {
-        throw new ParseException(str);
+    public static LinearGradient a(int i, boolean z) {
+        int alpha = Color.alpha(i);
+        if (z) {
+            return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{co2.p(i, 0), co2.p(i, (alpha * 96) / 285), co2.p(i, (alpha * 176) / 285), co2.p(i, (alpha * 232) / 285)}, (float[]) null, Shader.TileMode.CLAMP);
+        }
+        return new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{co2.p(i, 0), co2.p(i, (alpha * 96) / 255), co2.p(i, (alpha * 176) / 255), co2.p(i, (alpha * 232) / 255), co2.p(i, (alpha * 255) / 255)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
-    @Override
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
-    }
-
-    @Override
-    public final float b(RecyclerView recyclerView) {
-        return wka.j(recyclerView);
-    }
-
-    @Override
-    public final String c(int i) {
-        return String.format("%02d", Integer.valueOf(i * 5));
-    }
-
-    @Override
-    public final void mo15call() {
-        throw null;
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        xw0 xw0Var = (xw0) obj;
-        xw0Var.c = f;
-        xw0Var.f.invalidate();
-        xw0Var.Y.setAlpha(f);
-        xw0Var.J();
-        xw0Var.H();
-    }
-
-    @Override
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override
-    public final Boolean e(b8c b8cVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((xw0) obj).c;
-    }
-
-    @Override
-    public final RecyclerView h(View view) {
-        return ((cj1) view).a;
+    public final void b(int i, boolean z) {
+        if (this.x == i && this.y == z) {
+            return;
+        }
+        this.x = i;
+        this.y = z;
+        LinearGradient a = a(-16777216, z);
+        this.d = a;
+        this.a.setShader(a);
+        this.E.setShader(null);
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, i);
+        if (i < 0) {
+            matrix.postTranslate(0.0f, -i);
+        }
+        this.d.setLocalMatrix(matrix);
     }
 
     @Override
-    public final void j(int i) {
-        if (i == 0) {
-            xea.z(3);
-        } else if (i == 1) {
-            xea.z(0);
-        } else if (i == 2) {
-            xea.z(1);
-        } else if (i == 3) {
-            xea.z(2);
+    public final void draw(Canvas canvas) {
+        int i;
+        boolean z;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty() && this.H != 0) {
+            jm0 jm0Var = this.b;
+            f15 w = jm0.w(jm0Var.r);
+            int i2 = 0;
+            if (!this.G) {
+                boolean z2 = w instanceof h15;
+                Matrix matrix = this.c;
+                Matrix matrix2 = this.e;
+                if (z2) {
+                    int i3 = ((h15) w).b;
+                    int i4 = this.F;
+                    Paint paint = this.E;
+                    if (i4 != i3 || this.f == null) {
+                        LinearGradient a = a(i3, this.y);
+                        this.f = a;
+                        this.F = i3;
+                        paint.setShader(a);
+                    }
+                    if (this.x < 0) {
+                        i2 = bounds.height() + this.x;
+                    }
+                    matrix2.set(matrix);
+                    matrix2.postTranslate(bounds.left, bounds.top + i2);
+                    this.f.setLocalMatrix(matrix2);
+                    paint.setAlpha(this.H);
+                    canvas.drawRect(bounds, paint);
+                    return;
+                } else if ((w instanceof g15) && (i = Build.VERSION.SDK_INT) >= 28) {
+                    g15 g15Var = (g15) w;
+                    Bitmap bitmap = g15Var.d;
+                    if (bitmap != null) {
+                        boolean z3 = true;
+                        if (this.F == -16777216 && this.f != null) {
+                            z = false;
+                        } else {
+                            this.f = a(-16777216, this.y);
+                            this.F = -16777216;
+                            z = true;
+                        }
+                        if (this.h != null && this.w == bitmap) {
+                            z3 = z;
+                        } else {
+                            this.w = bitmap;
+                            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                            BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                            this.h = bitmapShader;
+                            if (i >= 33) {
+                                bitmapShader.setFilterMode(2);
+                            }
+                        }
+                        Paint paint2 = this.s;
+                        if (z3 || this.n == null) {
+                            ComposeShader composeShader = new ComposeShader(this.h, this.f, PorterDuff.Mode.DST_IN);
+                            this.n = composeShader;
+                            paint2.setShader(composeShader);
+                        }
+                        if (this.x < 0) {
+                            i2 = bounds.height() + this.x;
+                        }
+                        matrix2.set(matrix);
+                        matrix2.postTranslate(bounds.left, bounds.top + i2);
+                        this.f.setLocalMatrix(matrix2);
+                        Matrix matrix3 = g15Var.b;
+                        Matrix matrix4 = this.r;
+                        matrix4.set(matrix3);
+                        matrix4.postTranslate(-jm0Var.d, -jm0Var.e);
+                        this.h.setLocalMatrix(matrix4);
+                        paint2.setAlpha(this.H);
+                        canvas.drawRect(bounds, paint2);
+                        return;
+                    }
+                    return;
+                }
+            }
+            int saveLayerAlpha = canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, this.H);
+            if (this.x < 0) {
+                i2 = bounds.height() + this.x;
+            }
+            jm0Var.draw(canvas);
+            canvas.translate(bounds.left, bounds.top + i2);
+            canvas.drawRect(0.0f, -i2, bounds.width(), bounds.height() - i2, this.a);
+            canvas.restoreToCount(saveLayerAlpha);
         }
     }
 
     @Override
-    public final int l(vnb vnbVar, boolean z) {
-        return Integer.MIN_VALUE;
+    public final int getAlpha() {
+        return this.H;
     }
 
     @Override
-    public final void o(RecyclerView recyclerView) {
-        uh9.d(recyclerView);
+    public final int getOpacity() {
+        return 0;
     }
 
     @Override
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$1(audioSamples);
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.b.setBounds(rect);
     }
 
     @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        Drawable t = imageReceiver.t();
-        if (t instanceof b29) {
-            b29 b29Var = (b29) t;
-            b29Var.K(0);
-            b29Var.stop();
-            b29Var.O(false, 0.0f);
+    public final void setAlpha(int i) {
+        this.H = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.updateColors();
+            invalidateSelf();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 
     @Override
-    public final void w(id idVar, int i) {
-        switch (this.a) {
-            case 1:
-                idVar.dismiss();
-                return;
-            case 2:
-                idVar.dismiss();
-                return;
-            case 6:
-                idVar.dismiss();
-                return;
-            case 7:
-                idVar.dismiss();
-                return;
-            case 14:
-                idVar.dismiss();
-                return;
-            default:
-                idVar.dismiss();
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 27:
-                MediaController.z().F0(1, i, z, false);
-                return;
-            default:
-                MediaController.z().F0(1, i, z, false);
-                return;
-        }
-    }
-
-    public rm0(byte b) {
-        this.a = b;
-    }
-
-    public rm0(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void cancel() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void z(int i, Drawable drawable) {
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

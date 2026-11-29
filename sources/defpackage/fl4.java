@@ -1,24 +1,26 @@
 package defpackage;
-public final class fl4 implements Runnable {
-    public final byte a;
-    public final znb b;
+public final class fl4 extends ir {
+    public static final fl4 e;
 
-    public fl4(znb znbVar, byte b) {
-        this.a = b;
-        this.b = znbVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        znb znbVar = this.b;
-        switch (b) {
-            case 0:
-                jn7.e().k(274, znbVar, Boolean.TRUE, null, -1);
-                return;
-            default:
-                znbVar.r();
-                return;
+    static {
+        int[] iArr = new int[288];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
+        }
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
+        }
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
+        }
+        e = new ir(iArr);
     }
 }

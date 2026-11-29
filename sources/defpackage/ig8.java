@@ -1,32 +1,33 @@
 package defpackage;
+public final class ig8 implements Runnable {
+    public final byte a;
+    public final kg8 b;
 
-import android.media.metrics.LogSessionId;
-import android.os.Build;
-public final class ig8 {
-    public static final ig8 c;
-    public final String a;
-    public final hg8 b;
-
-    static {
-        new ig8("");
-        c = new ig8("preload");
+    public ig8(kg8 kg8Var, byte b) {
+        this.a = b;
+        this.b = kg8Var;
     }
 
-    public ig8(String str) {
-        hg8 hg8Var;
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 31) {
-            hg8Var = new hg8();
-        } else {
-            hg8Var = null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        kg8 kg8Var = this.b;
+        switch (b) {
+            case 0:
+                kg8Var.d.a(false);
+                return;
+            default:
+                Runnable runnable = kg8Var.I;
+                kg8Var.I = null;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                Runnable runnable2 = kg8Var.J;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
         }
-        this.b = hg8Var;
-    }
-
-    public final synchronized LogSessionId a() {
-        hg8 hg8Var;
-        hg8Var = this.b;
-        hg8Var.getClass();
-        return hg8Var.a;
     }
 }

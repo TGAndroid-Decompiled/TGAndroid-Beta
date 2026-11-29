@@ -1,32 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
-public final class hu2 extends lv9 {
-    public final ContactsActivity L;
+import org.telegram.tgnet.ConnectionsManager;
+public final class hu2 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final int d;
 
-    public hu2(ContactsActivity contactsActivity, Context context, zh6 zh6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = zh6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        sv9 sv9Var = new sv9(true);
-        this.f = sv9Var;
-        sv9Var.a = new jv9(this);
+    public hu2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void F() {
-        if (!this.E && !this.f.e() && b() == 0) {
-            this.L.c.e(false, true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                return;
+            default:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                return;
         }
+    }
+
+    public hu2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

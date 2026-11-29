@@ -1,85 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public class d22 extends View implements snb {
-    public final bma a;
-    public final Paint b;
-    public float c;
-    public vpa d;
-    public final vnb e;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class d22 implements qb8 {
+    public boolean a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final o22 d;
 
-    public d22(Context context, vnb vnbVar) {
-        super(context);
-        bma bmaVar = new bma(new c22((byte) 0), new c22((byte) 1));
-        bmaVar.c = 100.0f;
-        this.a = bmaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = vnbVar;
-        paint.setColor(aob.v0(aob.Fi, vnbVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public d22(o22 o22Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = o22Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            Paint paint = this.b;
-            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final void s(int i, boolean z, boolean z2) {
+        String str;
+        if (!z) {
+            HashMap hashMap = this.b;
+            if (!hashMap.isEmpty() && !this.a) {
+                this.a = true;
+                ArrayList arrayList = new ArrayList();
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList2 = this.c;
+                    if (i2 < arrayList2.size()) {
+                        Object obj = hashMap.get(arrayList2.get(i2));
+                        ?? obj2 = new Object();
+                        arrayList.add(obj2);
+                        pq6 pq6Var = (pq6) obj;
+                        String str2 = pq6Var.h;
+                        if (str2 != null) {
+                            obj2.c = str2;
+                        } else {
+                            obj2.l = pq6Var;
+                        }
+                        obj2.e = pq6Var.c;
+                        obj2.k = pq6Var.s;
+                        CharSequence charSequence = pq6Var.I;
+                        if (charSequence != null) {
+                            str = charSequence.toString();
+                        } else {
+                            str = null;
+                        }
+                        obj2.d = str;
+                        obj2.i = pq6Var.n;
+                        obj2.j = pq6Var.r;
+                        obj2.h = pq6Var.x;
+                        TLRPC.BotInlineResult botInlineResult = pq6Var.N;
+                        if (botInlineResult != null && pq6Var.H) {
+                            obj2.m = botInlineResult;
+                            obj2.n = pq6Var.O;
+                        }
+                        System.currentTimeMillis();
+                        i2++;
+                    } else {
+                        ((zv1) this.d.Z1).v6(i, arrayList, z2);
+                        return;
+                    }
+                }
+            }
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        vpa vpaVar = new vpa(this, this.a);
-        wpa wpaVar = new wpa();
-        wpaVar.b(400.0f);
-        wpaVar.a(1.0f);
-        vpaVar.m = wpaVar;
-        this.d = vpaVar;
+    public final void k() {
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        vpa vpaVar = this.d;
-        if (vpaVar == null) {
-            setLoadProgress(f);
-            return;
-        }
-        vpaVar.m.i = f * 100.0f;
-        vpaVar.h();
+    public final void p() {
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.b.setColor(aob.v0(aob.Fi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void l(Editable editable) {
     }
 }

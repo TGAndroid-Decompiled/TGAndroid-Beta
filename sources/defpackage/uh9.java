@@ -2,196 +2,69 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ThemeActivity;
-public abstract class uh9 {
-    public static String A(int i) {
-        switch (i) {
-            case 1:
-                return "IDLE";
-            case 2:
-                return "STARTING";
-            case 3:
-                return "RECORDING";
-            case 4:
-                return "PAUSING";
-            case 5:
-                return "PREVIEWING";
-            case 6:
-                return "RESUMING";
-            case 7:
-                return "FINISHING";
-            case 8:
-                return "COMPLETED";
-            case 9:
-                return "ERROR";
-            case 10:
-                return "RELEASED";
-            default:
-                return "null";
-        }
+public final class uh9 extends View {
+    public final wm9 a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final rg7 e;
+    public final xh9 f;
+
+    public uh9(xh9 xh9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
+        super(context);
+        this.f = xh9Var;
+        this.b = i;
+        int i2 = xh9Var.n;
+        int d = b10.d(32.0f, hm.q.x, hm.L(240.0f));
+        wqb wqbVar = xh9Var.r;
+        j89 j89Var = new j89(this, (byte) 7);
+        zn9 zn9Var = new zn9(i2, d, wqbVar);
+        SpannableStringBuilder l = zn9Var.l(pageButton.text, zn9.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
+        wm9 wm9Var = new wm9(zn9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, j89Var);
+        this.a = wm9Var;
+        this.e = new rg7(this, i, (byte) 14);
+        wm9Var.e = wm9Var.i();
+        setContentDescription(ep9.l(pageButton.text));
+        setClickable(true);
+        setLongClickable(true);
     }
 
-    public static byte[] a(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
-            return ((TL_keyboard.TL_inlineButtonTypeCallback) type).data;
-        }
-        return null;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a(this);
     }
 
-    public static String b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrl) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeUrlAuth) {
-            return ((TL_keyboard.TL_inlineButtonTypeUrlAuth) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_inlineButtonTypeWebView) {
-            return ((TL_keyboard.TL_inlineButtonTypeWebView) type).url;
-        }
-        if (type instanceof TL_keyboard.TL_buttonTypeSimpleWebView) {
-            return ((TL_keyboard.TL_buttonTypeSimpleWebView) type).url;
-        }
-        return null;
+    @Override
+    public final void onDetachedFromWindow() {
+        hm.r(this.e);
+        this.a.a.f(this);
+        super.onDetachedFromWindow();
     }
 
-    public static q43 c(reb rebVar, byte[] bArr, int i) {
-        mo5 p = po5.p();
-        rebVar.l(bArr, 0, i, qeb.c, new hja(p, (byte) 22));
-        return new q43(p.f());
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        int height = getHeight();
+        wm9 wm9Var = this.a;
+        canvas.translate(0.0f, (height - wm9Var.d()) / 2.0f);
+        wm9Var.b(canvas);
+        canvas.restore();
     }
 
-    public static void d(RecyclerView recyclerView) {
-        recyclerView.E0();
-        q79 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof x46) {
-            ((x46) layoutManager).g1(0, 0);
-        } else {
-            recyclerView.x0(0);
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        wm9 wm9Var = this.a;
+        setMeasuredDimension(wm9Var.e, hm.L(8.0f) + wm9Var.d());
     }
 
-    public static float e(float f, float f2, float f3, float f4) {
-        return (f3 - (f / f2)) * f4;
-    }
-
-    public static int f(float f, int i, int i2) {
-        return i2 - (i - hl.L(f));
-    }
-
-    public static int g(int i, int i2, int i3, int i4) {
-        return Math.max(i4, Math.min(Math.min(i, i2), i3));
-    }
-
-    public static nx0 h(int i, vnb vnbVar, Context context, boolean z) {
-        nx0 nx0Var = new nx0(i, vnbVar, context, z);
-        nx0Var.J();
-        return nx0Var;
-    }
-
-    public static TextPaint i(TextPaint textPaint, int i) {
-        textPaint.setTypeface(hl.o());
-        return new TextPaint(i);
-    }
-
-    public static LinearLayout j(Context context, int i) {
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(i);
-        return linearLayout;
-    }
-
-    public static String k(int i, String str) {
-        return str + i;
-    }
-
-    public static String l(StringBuilder sb, int i, String str) {
-        sb.append(i);
-        sb.append(str);
-        return sb.toString();
-    }
-
-    public static StringBuilder m(int i, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static void n(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.translate(f4, f3 - (f / f2));
-    }
-
-    public static void o(int i, e eVar) {
-        eVar.presentFragment(new ThemeActivity(i));
-    }
-
-    public static void p(TextPaint textPaint, float f) {
-        textPaint.setTextSize(f);
-        textPaint.setTypeface(hl.o());
-    }
-
-    public static void q(TextView textView, int i, String str, int i2) {
-        textView.setGravity(i);
-        textView.setText(ob6.M0(i2, str));
-    }
-
-    public static void r(String str, String str2, int i, Object[] objArr, TextView textView) {
-        textView.setText(hl.S2(ob6.a0(str, str2, i, objArr)));
-    }
-
-    public static void s(String str, StringBuilder sb) {
-        sb.append(str);
-        cc4.b(sb.toString());
-    }
-
-    public static boolean t(String str, String str2, String str3) {
-        return str3.contains(str + str2);
-    }
-
-    public static boolean u(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
-        if (tL_inputMediaUploadedDocument != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static float v(float f, float f2, float f3, float f4) {
-        return ((f + f2) * f3) + f4;
-    }
-
-    public static int w(float f, int i, int i2) {
-        return hl.L(f) + i + i2;
-    }
-
-    public static float x(float f, float f2, float f3, float f4) {
-        return f4 - ((f / f2) * f3);
-    }
-
-    public static int y(float f, int i, int i2) {
-        return (hl.L(f) * i) + i2;
-    }
-
-    public static String z(int i) {
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return "null";
-                    }
-                    return "ERROR";
-                }
-                return "CANCELLED";
-            }
-            return "AUDIO_REMOVED";
-        }
-        return "TRIMMED";
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uh9.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

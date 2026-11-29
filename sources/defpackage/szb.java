@@ -1,113 +1,331 @@
 package defpackage;
+public abstract class szb {
+    public static final jzb A0;
+    public static final kzb B0;
+    public static final lzb C0;
+    public static final mzb D0;
+    public static final ixb E;
+    public static final nzb E0;
+    public static final jxb F;
+    public static final char[] F0;
+    public static final kxb G;
+    public static final char[] G0;
+    public static final lxb H;
+    public static final char[] H0;
+    public static final mxb I;
+    public static final char[] I0;
+    public static final oxb J;
+    public static final String J0;
+    public static final pxb K;
+    public static final szb[] K0;
+    public static final qxb L;
+    public static final rxb M;
+    public static final sxb N;
+    public static final txb O;
+    public static final uxb P;
+    public static final vxb Q;
+    public static final wxb R;
+    public static final xxb S;
+    public static final zxb T;
+    public static final ayb U;
+    public static final byb V;
+    public static final cyb W;
+    public static final dyb X;
+    public static final eyb Y;
+    public static final fyb Z;
+    public static final nxb a;
+    public static final gyb a0;
+    public static final yxb b;
+    public static final hyb b0;
+    public static final jyb c;
+    public static final iyb c0;
+    public static final uyb d;
+    public static final kyb d0;
+    public static final fzb e;
+    public static final lyb e0;
+    public static final ozb f;
+    public static final myb f0;
+    public static final nyb g0;
+    public static final qzb h;
+    public static final oyb h0;
+    public static final pyb i0;
+    public static final qyb j0;
+    public static final ryb k0;
+    public static final syb l0;
+    public static final tyb m0;
+    public static final rzb n;
+    public static final vyb n0;
+    public static final wyb o0;
+    public static final xyb p0;
+    public static final yyb q0;
+    public static final dxb r;
+    public static final zyb r0;
+    public static final exb s;
+    public static final azb s0;
+    public static final bzb t0;
+    public static final czb u0;
+    public static final dzb v0;
+    public static final fxb w;
+    public static final ezb w0;
+    public static final gxb x;
+    public static final gzb x0;
+    public static final hxb y;
+    public static final hzb y0;
+    public static final izb z0;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class szb extends iu5 {
-    public boolean e;
-    public final tzb f;
-
-    public szb(tzb tzbVar) {
-        this.f = tzbVar;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, f89 f89Var) {
-        super.a(recyclerView, f89Var);
-        f89Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, f89 f89Var) {
-        tzb tzbVar = this.f;
-        ArrayList arrayList = tzbVar.b;
-        int m = iu5.m(0, 0);
-        int b = f89Var.b();
-        if (b >= 0 && b < arrayList.size() && ((kzb) arrayList.get(b)).c != null && xc2.y(15, tzbVar.e())) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((kzb) arrayList.get(b)).c;
-            if (tzbVar.b0.isEmpty()) {
-                View view = f89Var.a;
-                if ((view instanceof qzb) && tL_forumTopic.id == 1) {
-                    this.e = true;
-                    ((qzb) view).setSliding(true);
-                    return iu5.m(0, 4);
+    static {
+        nxb nxbVar = new nxb();
+        a = nxbVar;
+        yxb yxbVar = new yxb();
+        b = yxbVar;
+        jyb jybVar = new jyb();
+        c = jybVar;
+        uyb uybVar = new uyb();
+        d = uybVar;
+        fzb fzbVar = new fzb();
+        e = fzbVar;
+        ozb ozbVar = new ozb();
+        f = ozbVar;
+        szb szbVar = new szb() {
+            @Override
+            public final void c(cxb cxbVar, il1 il1Var) {
+                char i = il1Var.i();
+                if (i != 0) {
+                    if (i != 65535) {
+                        cxbVar.h(il1Var.f((char) 0));
+                        return;
+                    } else {
+                        cxbVar.g(new uwb());
+                        return;
+                    }
                 }
+                cxbVar.m(this);
+                il1Var.a();
+                cxbVar.f((char) 65533);
             }
-            if (tL_forumTopic.pinned) {
-                return iu5.m(3, 0);
-            }
-        }
-        return m;
+        };
+        qzb qzbVar = new qzb();
+        h = qzbVar;
+        rzb rzbVar = new rzb();
+        n = rzbVar;
+        dxb dxbVar = new dxb();
+        r = dxbVar;
+        exb exbVar = new exb();
+        s = exbVar;
+        fxb fxbVar = new fxb();
+        w = fxbVar;
+        gxb gxbVar = new gxb();
+        x = gxbVar;
+        hxb hxbVar = new hxb();
+        y = hxbVar;
+        ixb ixbVar = new ixb();
+        E = ixbVar;
+        jxb jxbVar = new jxb();
+        F = jxbVar;
+        kxb kxbVar = new kxb();
+        G = kxbVar;
+        lxb lxbVar = new lxb();
+        H = lxbVar;
+        mxb mxbVar = new mxb();
+        I = mxbVar;
+        oxb oxbVar = new oxb();
+        J = oxbVar;
+        pxb pxbVar = new pxb();
+        K = pxbVar;
+        qxb qxbVar = new qxb();
+        L = qxbVar;
+        rxb rxbVar = new rxb();
+        M = rxbVar;
+        sxb sxbVar = new sxb();
+        N = sxbVar;
+        txb txbVar = new txb();
+        O = txbVar;
+        uxb uxbVar = new uxb();
+        P = uxbVar;
+        vxb vxbVar = new vxb();
+        Q = vxbVar;
+        wxb wxbVar = new wxb();
+        R = wxbVar;
+        xxb xxbVar = new xxb();
+        S = xxbVar;
+        zxb zxbVar = new zxb();
+        T = zxbVar;
+        ayb aybVar = new ayb();
+        U = aybVar;
+        byb bybVar = new byb();
+        V = bybVar;
+        cyb cybVar = new cyb();
+        W = cybVar;
+        dyb dybVar = new dyb();
+        X = dybVar;
+        eyb eybVar = new eyb();
+        Y = eybVar;
+        fyb fybVar = new fyb();
+        Z = fybVar;
+        gyb gybVar = new gyb();
+        a0 = gybVar;
+        hyb hybVar = new hyb();
+        b0 = hybVar;
+        iyb iybVar = new iyb();
+        c0 = iybVar;
+        kyb kybVar = new kyb();
+        d0 = kybVar;
+        lyb lybVar = new lyb();
+        e0 = lybVar;
+        myb mybVar = new myb();
+        f0 = mybVar;
+        nyb nybVar = new nyb();
+        g0 = nybVar;
+        oyb oybVar = new oyb();
+        h0 = oybVar;
+        pyb pybVar = new pyb();
+        i0 = pybVar;
+        qyb qybVar = new qyb();
+        j0 = qybVar;
+        ryb rybVar = new ryb();
+        k0 = rybVar;
+        syb sybVar = new syb();
+        l0 = sybVar;
+        tyb tybVar = new tyb();
+        m0 = tybVar;
+        vyb vybVar = new vyb();
+        n0 = vybVar;
+        wyb wybVar = new wyb();
+        o0 = wybVar;
+        xyb xybVar = new xyb();
+        p0 = xybVar;
+        yyb yybVar = new yyb();
+        q0 = yybVar;
+        zyb zybVar = new zyb();
+        r0 = zybVar;
+        azb azbVar = new azb();
+        s0 = azbVar;
+        bzb bzbVar = new bzb();
+        t0 = bzbVar;
+        czb czbVar = new czb();
+        u0 = czbVar;
+        dzb dzbVar = new dzb();
+        v0 = dzbVar;
+        ezb ezbVar = new ezb();
+        w0 = ezbVar;
+        gzb gzbVar = new gzb();
+        x0 = gzbVar;
+        hzb hzbVar = new hzb();
+        y0 = hzbVar;
+        izb izbVar = new izb();
+        z0 = izbVar;
+        jzb jzbVar = new jzb();
+        A0 = jzbVar;
+        kzb kzbVar = new kzb();
+        B0 = kzbVar;
+        lzb lzbVar = new lzb();
+        C0 = lzbVar;
+        mzb mzbVar = new mzb();
+        D0 = mzbVar;
+        nzb nzbVar = new nzb();
+        E0 = nzbVar;
+        K0 = new szb[]{nxbVar, yxbVar, jybVar, uybVar, fzbVar, ozbVar, szbVar, qzbVar, rzbVar, dxbVar, exbVar, fxbVar, gxbVar, hxbVar, ixbVar, jxbVar, kxbVar, lxbVar, mxbVar, oxbVar, pxbVar, qxbVar, rxbVar, sxbVar, txbVar, uxbVar, vxbVar, wxbVar, xxbVar, zxbVar, aybVar, bybVar, cybVar, dybVar, eybVar, fybVar, gybVar, hybVar, iybVar, kybVar, lybVar, mybVar, nybVar, oybVar, pybVar, qybVar, rybVar, sybVar, tybVar, vybVar, wybVar, xybVar, yybVar, zybVar, azbVar, bzbVar, czbVar, dzbVar, ezbVar, gzbVar, hzbVar, izbVar, jzbVar, kzbVar, lzbVar, mzbVar, nzbVar};
+        F0 = new char[]{0, '&', '\''};
+        G0 = new char[]{0, '\"', '&'};
+        H0 = new char[]{0, '\t', '\n', '\f', '\r', ' ', '\"', '\'', '/', '<', '=', '>'};
+        I0 = new char[]{0, '\t', '\n', '\f', '\r', ' ', '\"', '&', '\'', '<', '=', '>', '`'};
+        J0 = String.valueOf((char) 65533);
     }
 
-    @Override
-    public final boolean l() {
-        return !this.f.b0.isEmpty();
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, f89 f89Var, f89 f89Var2) {
-        int b;
-        tzb tzbVar = this.f;
-        ArrayList arrayList = tzbVar.b;
-        if (f89Var.f == f89Var2.f && (b = f89Var2.b()) >= 0 && b < arrayList.size() && ((kzb) arrayList.get(b)).c != null && ((kzb) arrayList.get(b)).c.pinned) {
-            jzb jzbVar = tzbVar.r;
-            int b2 = f89Var.b();
-            int b3 = f89Var2.b();
-            tzb tzbVar2 = jzbVar.d;
-            ArrayList arrayList2 = tzbVar2.b;
-            arrayList2.add(b3, (kzb) arrayList2.remove(b2));
-            o79 itemAnimator = tzbVar2.O.getItemAnimator();
-            gzb gzbVar = tzbVar2.J0;
-            if (itemAnimator != gzbVar) {
-                tzbVar2.O.setItemAnimator(gzbVar);
-            }
-            jzbVar.j(b2, b3);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(f89 f89Var, int i) {
-        tzb tzbVar = this.f;
-        if (i == 0) {
-            ArrayList arrayList = tzbVar.b;
-            ArrayList arrayList2 = new ArrayList();
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                TLRPC.TL_forumTopic tL_forumTopic = ((kzb) arrayList.get(i2)).c;
-                if (tL_forumTopic != null && tL_forumTopic.pinned) {
-                    arrayList2.add(Integer.valueOf(tL_forumTopic.id));
-                }
-            }
-            tzbVar.getMessagesController().h4.w(arrayList2, tzbVar.a);
+    public static void a(cxb cxbVar, il1 il1Var, szb szbVar, szb szbVar2) {
+        StringBuilder sb = cxbVar.h;
+        if (il1Var.o()) {
+            String e2 = il1Var.e();
+            sb.append(e2);
+            cxbVar.h(e2);
             return;
         }
-        tzbVar.O.K0(false);
-        f89Var.a.setPressed(true);
+        char d2 = il1Var.d();
+        if (d2 != '\t' && d2 != '\n' && d2 != '\f' && d2 != '\r' && d2 != ' ' && d2 != '/' && d2 != '>') {
+            il1Var.q();
+            cxbVar.c = szbVar2;
+            return;
+        }
+        if (sb.toString().equals("script")) {
+            cxbVar.c = szbVar;
+        } else {
+            cxbVar.c = szbVar2;
+        }
+        cxbVar.f(d2);
     }
 
-    @Override
-    public final void r(f89 f89Var) {
-        if (f89Var != null) {
-            qzb qzbVar = (qzb) f89Var.a;
-            TLRPC.TL_forumTopic tL_forumTopic = qzbVar.O;
-            tzb tzbVar = this.f;
-            if (tL_forumTopic != null) {
-                qyb qybVar = tzbVar.getMessagesController().h4;
-                long j = tzbVar.a;
-                TLRPC.TL_forumTopic tL_forumTopic2 = qzbVar.O;
-                qybVar.A(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
-            }
-            tzbVar.d1 = qzbVar;
-            int i = rzb.o3;
-            tzbVar.O.C1(!qzbVar.O.hidden, qzbVar);
-            tzbVar.Z0(true, true);
-            TLRPC.TL_forumTopic tL_forumTopic3 = qzbVar.d5;
-            if (tL_forumTopic3 != null) {
-                qzbVar.setTopicIcon(tL_forumTopic3);
+    public static void b(cxb cxbVar, il1 il1Var, szb szbVar) {
+        StringBuilder sb = cxbVar.h;
+        if (il1Var.o()) {
+            String e2 = il1Var.e();
+            cxbVar.i.y(e2);
+            sb.append(e2);
+            return;
+        }
+        if (cxbVar.n() && !il1Var.j()) {
+            char d2 = il1Var.d();
+            if (d2 != '\t' && d2 != '\n' && d2 != '\f' && d2 != '\r' && d2 != ' ') {
+                if (d2 != '/') {
+                    if (d2 != '>') {
+                        sb.append(d2);
+                    } else {
+                        cxbVar.k();
+                        cxbVar.c = a;
+                        return;
+                    }
+                } else {
+                    cxbVar.c = f0;
+                    return;
+                }
+            } else {
+                cxbVar.c = X;
+                return;
             }
         }
+        cxbVar.h("</".concat(sb.toString()));
+        cxbVar.c = szbVar;
+    }
+
+    public static void d(cxb cxbVar, il1 il1Var, szb szbVar, szb szbVar2) {
+        char i = il1Var.i();
+        if (i != 0) {
+            if (i != '<') {
+                if (i != 65535) {
+                    cxbVar.h(il1Var.g('<', 0));
+                    return;
+                } else {
+                    cxbVar.g(new uwb());
+                    return;
+                }
+            }
+            cxbVar.a(szbVar2);
+            return;
+        }
+        cxbVar.m(szbVar);
+        il1Var.a();
+        cxbVar.f((char) 65533);
+    }
+
+    public static szb valueOf(String str) {
+        return (szb) Enum.valueOf(szb.class, str);
+    }
+
+    public static szb[] values() {
+        return (szb[]) K0.clone();
+    }
+
+    public void c(cxb cxbVar, il1 il1Var) {
+        if (il1Var.o()) {
+            cxbVar.d(false);
+            xwb xwbVar = cxbVar.i;
+            char i = il1Var.i();
+            xwbVar.getClass();
+            xwbVar.y(String.valueOf(i));
+            cxbVar.h.append(il1Var.i());
+            cxbVar.a(x);
+            return;
+        }
+        cxbVar.h("</");
+        cxbVar.c = c;
     }
 }

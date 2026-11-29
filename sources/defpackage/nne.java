@@ -1,73 +1,123 @@
 package defpackage;
+
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import sun.misc.Unsafe;
 public abstract class nne {
-    public static yu4 a(String str, String str2) {
-        Exception a;
-        try {
-            ev4 ev4Var = new ev4(new i1((byte) 26), null);
-            if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ABORT_ERROR")) {
-                a = wie.a(new i1((byte) 0), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_CONSTRAINT_ERROR")) {
-                a = wie.a(new i1((byte) 1), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_CLONE_ERROR")) {
-                a = wie.a(new i1((byte) 2), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_DATA_ERROR")) {
-                a = wie.a(new i1((byte) 3), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_ENCODING_ERROR")) {
-                a = wie.a(new i1((byte) 4), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR")) {
-                a = wie.a(new i1((byte) 5), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR")) {
-                a = wie.a(new i1((byte) 6), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_CHARACTER_ERROR")) {
-                a = wie.a(new i1((byte) 7), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR")) {
-                a = wie.a(new i1((byte) 8), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR")) {
-                a = wie.a(new i1((byte) 9), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_INVALID_STATE_ERROR")) {
-                a = wie.a(new i1((byte) 10), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NAMESPACE_ERROR")) {
-                a = wie.a(new i1((byte) 11), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NETWORK_ERROR")) {
-                a = wie.a(new i1((byte) 12), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR")) {
-                a = wie.a(new i1((byte) 13), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_ALLOWED_ERROR")) {
-                a = wie.a(new i1((byte) 14), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_FOUND_ERROR")) {
-                a = wie.a(new i1((byte) 15), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_READABLE_ERROR")) {
-                a = wie.a(new i1((byte) 16), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_NOT_SUPPORTED_ERROR")) {
-                a = wie.a(new i1((byte) 17), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPERATION_ERROR")) {
-                a = wie.a(new i1((byte) 18), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_OPT_OUT_ERROR")) {
-                a = wie.a(new i1((byte) 19), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR")) {
-                a = wie.a(new i1((byte) 20), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_READ_ONLY_ERROR")) {
-                a = wie.a(new i1((byte) 21), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SECURITY_ERROR")) {
-                a = wie.a(new i1((byte) 22), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_SYNTAX_ERROR")) {
-                a = wie.a(new i1((byte) 23), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TIMEOUT_ERROR")) {
-                a = wie.a(new i1((byte) 24), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR")) {
-                a = wie.a(new i1((byte) 25), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_UNKNOWN_ERROR")) {
-                a = wie.a(new i1((byte) 26), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_VERSION_ERROR")) {
-                a = wie.a(new i1((byte) 27), str2, ev4Var);
-            } else if (str.equals("androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR")) {
-                a = wie.a(new i1((byte) 28), str2, ev4Var);
-            } else {
-                throw new Exception();
-            }
-            return (yu4) a;
-        } catch (nr4 unused) {
-            return new xu4(str2, str);
+    public static final Unsafe a;
+    public static final Class b;
+    public static final edc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
+
+    static {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nne.<clinit>():void");
+    }
+
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = e0e.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field == null) {
+            try {
+                field2 = Buffer.class.getDeclaredField("address");
+            } catch (Throwable unused2) {
+                field2 = null;
+            }
+            if (field2 == null || field2.getType() != Long.TYPE) {
+                return null;
+            }
+            return field2;
+        }
+        return field;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        Unsafe unsafe = c.a;
+        long j2 = (-4) & j;
+        int i = unsafe.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        unsafe.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        Unsafe unsafe = c.a;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static boolean j(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean k(Object obj, long j) {
+        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean l(Class cls) {
+        int i = e0e.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 }

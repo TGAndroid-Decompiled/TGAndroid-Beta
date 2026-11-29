@@ -1,10 +1,11 @@
 package defpackage;
-public abstract class vjb implements Runnable {
-    public long a;
-    public boolean b;
 
-    public vjb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+import android.os.Handler;
+import android.os.Looper;
+public final class vjb {
+    public static final vjb a = new Object();
+
+    public final xjb a(Looper looper, Handler.Callback callback) {
+        return new xjb(new Handler(looper, callback));
     }
 }

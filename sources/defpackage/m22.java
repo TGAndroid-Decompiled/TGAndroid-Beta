@@ -1,76 +1,24 @@
 package defpackage;
 
-import android.view.View;
-public final class m22 extends f12 {
-    public gu n;
-    public int r;
-    public ar0 s;
-    public ly0 w;
-    public byte x;
-    public pt2 y;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface m22 {
+    void E0(TLRPC.User user);
 
-    @Override
-    public final void C(int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m22.C(int, int):void");
-    }
+    void H0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    @Override
-    public final void H(f12 f12Var) {
-        n12 n12Var = this.b;
-        try {
-            n12Var.U2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        n12Var.U2.setTitle(ob6.M0(2131745391, null));
-        this.s.g1(0, 0);
-    }
+    boolean J();
 
-    @Override
-    public final void J() {
-        this.n.A0(0);
-    }
+    boolean O0();
 
-    @Override
-    public int getCurrentItemTop() {
-        gu guVar = this.n;
-        if (guVar.getChildCount() <= 0) {
-            guVar.setTopGlowOffset(guVar.getPaddingTop());
-            return Integer.MAX_VALUE;
-        }
-        View childAt = guVar.getChildAt(0);
-        n69 n69Var = (n69) guVar.H(childAt);
-        int top = childAt.getTop();
-        int L = hl.L(7.0f);
-        if (top < hl.L(7.0f) || n69Var == null || n69Var.b() != 0) {
-            top = L;
-        }
-        guVar.setTopGlowOffset(top);
-        return top;
-    }
+    void c1(vr0 vr0Var);
 
-    @Override
-    public int getFirstOffset() {
-        return hl.L(56.0f) + getListTopPadding();
-    }
+    void f0();
 
-    @Override
-    public int getListTopPadding() {
-        return this.n.getPaddingTop();
-    }
+    void m0();
 
-    @Override
-    public final int j() {
-        return 1;
-    }
+    void v0(Object obj);
 
-    public void setDelegate(pt2 pt2Var) {
-        this.y = pt2Var;
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.b.b.invalidate();
-        invalidate();
-    }
+    void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 }

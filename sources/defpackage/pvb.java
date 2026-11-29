@@ -1,38 +1,20 @@
 package defpackage;
-public enum pvb extends rwb {
-    public pvb() {
-        super("CommentStartDash", 45);
+public final class pvb extends cx9 implements Runnable {
+    public final long f;
+
+    public pvb(long j, fy2 fy2Var) {
+        super(fy2Var, fy2Var.getContext());
+        this.f = j;
     }
 
     @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        rtb rtbVar = bubVar.n;
-        char d = ik1Var.d();
-        qvb qvbVar = rwb.k0;
-        if (d != 0) {
-            if (d != '-') {
-                mub mubVar = rwb.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        rtbVar.e.append(d);
-                        bubVar.c = qvbVar;
-                        return;
-                    }
-                    bubVar.l(this);
-                    bubVar.i();
-                    bubVar.c = mubVar;
-                    return;
-                }
-                bubVar.m(this);
-                bubVar.i();
-                bubVar.c = mubVar;
-                return;
-            }
-            bubVar.c = rwb.j0;
-            return;
-        }
-        bubVar.m(this);
-        rtbVar.e.append((char) 65533);
-        bubVar.c = qvbVar;
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override
+    public final void run() {
+        mle.b(this.d);
+        i(new ovb("Timed out waiting for " + this.f + " ms", this));
     }
 }

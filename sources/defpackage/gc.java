@@ -1,24 +1,25 @@
 package defpackage;
 public final class gc implements Runnable {
     public final byte a;
-    public final hc b;
+    public final kc b;
 
-    public gc(hc hcVar, byte b) {
+    public gc(kc kcVar, byte b) {
         this.a = b;
-        this.b = hcVar;
+        this.b = kcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        hc hcVar = this.b;
+        kc kcVar = this.b;
         switch (b) {
             case 0:
-                hcVar.invalidateSelf();
+                kcVar.a1();
                 return;
-            case 1:
             default:
-                hcVar.a();
+                iv3 iv3Var = kcVar.g2;
+                iv3Var.d.requestFocus();
+                hm.E3(iv3Var.d);
                 return;
         }
     }

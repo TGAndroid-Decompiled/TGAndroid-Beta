@@ -1,27 +1,29 @@
 package defpackage;
-public final class afa implements Runnable {
-    public final byte a;
-    public final cfa b;
 
-    public afa(cfa cfaVar, byte b) {
+import org.telegram.tgnet.TLRPC;
+public final class afa implements rfc {
+    public final byte a;
+    public final yu0 b;
+    public final TLRPC.Document c;
+
+    public afa(yu0 yu0Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = cfaVar;
+        this.b = yu0Var;
+        this.c = document;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        cfa cfaVar = this.b;
+        TLRPC.Document document = this.c;
+        yu0 yu0Var = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                cfaVar.post(new afa(cfaVar, (byte) 1));
+                yu0Var.a(str, document);
                 return;
             default:
-                cfaVar.c0.N0 = true;
-                cfaVar.I.clear();
-                cfaVar.J.clear();
-                cfaVar.K.clear();
-                cfaVar.invalidate();
+                yu0Var.a(str, document);
                 return;
         }
     }

@@ -1,14 +1,10 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-public final class p74 extends BitmapDrawable {
+public final class p74 implements gt4 {
     public final int a;
-    public final int b;
 
-    public p74(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+    @Override
+    public final Object apply(Object obj) {
+        Integer num = (Integer) obj;
+        return Integer.valueOf(this.a);
     }
 }

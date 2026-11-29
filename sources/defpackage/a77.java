@@ -1,205 +1,112 @@
 package defpackage;
 
-import android.view.ViewPropertyAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class a77 extends nx0 {
-    public boolean A1;
-    public final ie0 l1;
-    public final boolean m1;
-    public final boolean n1;
-    public final lu7 o1;
-    public final EditTextBoldCursor p1;
-    public final xs0 q1;
-    public final c51 r1;
-    public final in s1;
-    public final oj t1;
-    public final oj u1;
-    public oj v1;
-    public long w1;
-    public int x1;
-    public boolean y1;
-    public final wm2[] z1;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class a77 extends FrameLayout implements tqb {
+    public final wqb a;
+    public final io b;
+    public final io c;
 
-    public a77(android.content.Context r38, int r39, long r40, defpackage.b77 r42, defpackage.zu1 r43, defpackage.vnb r44, int r45, defpackage.pcc r46) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a77.<init>(android.content.Context, int, long, b77, zu1, vnb, int, pcc):void");
+    public a77(Context context, wqb wqbVar) {
+        super(context);
+        this.a = wqbVar;
+        io ioVar = new io(true, true, true);
+        this.b = ioVar;
+        r53 r53Var = r53.h;
+        ioVar.n(0.3f, 430L, r53Var);
+        ioVar.x(hm.o());
+        ioVar.u(brb.v0(brb.A8, wqbVar));
+        ioVar.w(hm.L(18.0f));
+        ioVar.q(!nd6.a0);
+        ioVar.setCallback(this);
+        Point point = hm.q;
+        ioVar.N = point.x;
+        io ioVar2 = new io(true, true, true);
+        this.c = ioVar2;
+        ioVar2.n(0.3f, 430L, r53Var);
+        ioVar2.u(brb.v0(brb.B8, wqbVar));
+        ioVar2.w(hm.L(14.0f));
+        ioVar2.q(!nd6.a0);
+        ioVar2.setCallback(this);
+        ioVar2.N = point.x;
     }
 
-    public static String G0(long j) {
-        if (j <= 0) {
-            return ob6.M0(2131746819, null);
-        }
-        String x = ob6.x(j, true);
-        if (!x.isEmpty()) {
-            return Character.toUpperCase(x.charAt(0)) + x.substring(1);
-        }
-        return x;
-    }
-
-    public final void E0() {
-        boolean z;
-        float f;
-        boolean z2 = this.A1;
-        ie0 ie0Var = this.l1;
-        if (z2 && !this.J && ie0Var != null && this.b.getY() > hl.L(32.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.y1 != z) {
-            this.y1 = z;
-            if (ie0Var != null) {
-                ie0Var.setEnabled(z);
-                ie0Var.setClickable(z);
-                ViewPropertyAnimator animate = ie0Var.animate();
-                float f2 = 0.6f;
-                float f3 = 1.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.6f;
-                }
-                ViewPropertyAnimator scaleX = animate.scaleX(f);
-                if (z) {
-                    f2 = 1.0f;
-                }
-                ViewPropertyAnimator scaleY = scaleX.scaleY(f2);
-                if (!z) {
-                    f3 = 0.0f;
-                }
-                ik8.s(scaleY, f3, 180L);
-            }
-        }
-    }
-
-    public final void F0(boolean z) {
+    public final void a(CharSequence charSequence, boolean z) {
         boolean z2;
-        if (this.x1 == 0 && (this.v1.b >= 0 || this.w1 > 0)) {
+        if (z && !nd6.a0) {
             z2 = true;
         } else {
             z2 = false;
         }
-        c51 c51Var = this.r1;
-        if (c51Var.e0 != z2) {
-            c51Var.setEnabled(z2);
-            c51Var.setClickable(z2);
-            float f = 0.6f;
-            if (z) {
-                ViewPropertyAnimator animate = c51Var.animate();
-                if (z2) {
-                    f = 1.0f;
-                }
-                ik8.s(animate, f, 180L);
-                return;
-            }
-            if (z2) {
-                f = 1.0f;
-            }
-            c51Var.setAlpha(f);
-        }
+        this.c.t(charSequence, z2, true);
     }
 
-    public final void H0(oj ojVar, boolean z, boolean z2, boolean z3) {
-        int i;
-        boolean z4;
-        boolean z5;
-        float f;
-        oj ojVar2 = this.v1;
-        int i2 = this.x1;
-        this.x1 = 0;
-        if (ojVar != null) {
-            this.v1 = ojVar;
-            i = 0;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.A8));
+        hashSet.add(Integer.valueOf(brb.B8));
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        boolean z2;
+        if (z && !nd6.a0) {
+            z2 = true;
         } else {
-            ojVar = oj.j(0L, pj.a);
-            this.v1 = ojVar;
-            i = this.x1 | 1;
-            this.x1 = i;
+            z2 = false;
         }
-        if (this.u1.b < ojVar.b) {
-            this.x1 = i | 4;
-        }
-        if (!ojVar.l() && this.t1.b > this.v1.b) {
-            this.x1 |= 2;
-        }
-        if (!z2 && ojVar2.b == this.v1.b) {
-            z4 = false;
-        } else {
-            z4 = true;
-        }
-        if (!z2 && i2 == this.x1) {
-            z5 = false;
-        } else {
-            z5 = true;
-        }
-        if (z5) {
-            lu7 lu7Var = this.o1;
-            if (this.x1 == 0) {
-                f = 0.0f;
-            } else {
-                f = 1.0f;
+        this.b.t(charSequence, z2, true);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int L = hm.L(29.0f);
+        int L2 = hm.L(18.83f);
+        io ioVar = this.c;
+        int paddingLeft = getPaddingLeft();
+        int L3 = r0 - hm.L(32.0f);
+        int measuredWidth = getMeasuredWidth() - getPaddingRight();
+        int L4 = hm.L(32.0f) + r0;
+        io ioVar2 = this.b;
+        ioVar2.setBounds(paddingLeft, L3, measuredWidth, L4);
+        ioVar2.draw(canvas);
+        ioVar.setBounds(getPaddingLeft(), r0 - hm.L(32.0f), getMeasuredWidth() - getPaddingRight(), hm.L(32.0f) + r0);
+        ioVar.draw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(56.0f), 1073741824));
+        setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            io ioVar = this.b;
+            wqb wqbVar = this.a;
+            if (ioVar != null) {
+                ioVar.u(brb.v0(brb.A8, wqbVar));
             }
-            lu7Var.a(f);
-            lu7 lu7Var2 = this.o1;
-            int i3 = this.x1;
-            if ((i3 & 4) != 0) {
-                lu7Var2.setText(ob6.a0(null, null, 2131744071, this.u1.g()));
-            } else if ((i3 & 2) != 0) {
-                lu7Var2.setText(ob6.a0(null, null, 2131744070, this.t1.g()));
-            } else {
-                lu7Var2.setText(ob6.M0(2131746804, null));
+            io ioVar2 = this.c;
+            if (ioVar2 != null) {
+                ioVar2.u(brb.v0(brb.B8, wqbVar));
             }
-        }
-        if (z4 || z5) {
-            c51 c51Var = this.r1;
-            if (!this.n1) {
-                if (!this.v1.l()) {
-                    c51Var.i(nza.Z0(false, ob6.a0(null, null, 2131746808, ob6.E(this.v1.a(), ',')), this.z1), z3, true);
-                } else {
-                    c51Var.i(ob6.M0(2131746809, null), z3, true);
-                }
-            } else {
-                c51Var.i(ob6.M0(2131746810, null), z3, true);
-            }
-            F0(z3);
-        }
-        if (z4) {
-            StringBuilder sb = new StringBuilder(10);
-            sb.append('~');
-            di0.h();
-            sb.append(di0.f("USD", 2, (long) (this.v1.c() * uc7.s1(this.a).l4.A3.i * 1.0E-5d * 100.0d), false));
-            this.s1.c(sb, z3, true);
-        }
-        if (z && z4) {
-            String b = this.v1.b();
-            this.p1.setText(b);
-            this.p1.setSelection(b.length());
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 
     @Override
-    public final boolean U(float f, float f2) {
-        ie0 ie0Var;
-        if (this.y1 && (ie0Var = this.l1) != null && f >= ie0Var.getX() && f <= ie0Var.getX() + ie0Var.getWidth() && f2 >= ie0Var.getY() && f2 <= ie0Var.getY() + ie0Var.getHeight()) {
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
             return false;
         }
-        return super.U(f, f2);
-    }
-
-    @Override
-    public final void d0(float f) {
-        super.d0(f);
-        E0();
-    }
-
-    @Override
-    public final void show() {
-        super.show();
-        hl.d3(new z96(this, (byte) 27), 50L);
-    }
-
-    @Override
-    public final void x() {
-        this.A1 = true;
-        E0();
+        return true;
     }
 }

@@ -1,17 +1,15 @@
 package defpackage;
-public final class jqe implements zq7 {
-    public static final jqe a = new Object();
+public abstract class jqe {
+    public final byte a = 1;
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)));
-    }
+    public abstract Object d();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
-        throw new ClassCastException();
     }
 }

@@ -1,6 +1,15 @@
 package defpackage;
+public final class a79 extends w3a {
+    public final c79 e;
 
-import java.util.ArrayList;
-public abstract class a79 {
-    public static final ArrayList a = new ArrayList();
+    public a79(c79 c79Var, z69 z69Var) {
+        super(z69Var);
+        this.e = c79Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
+    }
 }

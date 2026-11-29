@@ -1,119 +1,69 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class vl0 implements View.OnAttachStateChangeListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import org.telegram.messenger.Utilities;
+public final class vl0 implements Runnable {
+    public boolean a;
+    public int b;
+    public int c;
+    public final wl0 d;
 
-    public vl0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public vl0(wl0 wl0Var) {
+        this.d = wl0Var;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                tl0 tl0Var = (tl0) obj;
-                if (tl0Var != null) {
-                    tl0Var.d.add((xl0) obj2);
-                    return;
-                }
-                return;
-            case 1:
-                pkb pkbVar = (pkb) obj2;
-                pkbVar.k = hm.update(pkbVar.l, (View) obj, pkbVar.k, pkbVar.b);
-                return;
-            default:
-                zoc zocVar = (zoc) obj2;
-                yoc yocVar = zocVar.m;
-                if (yocVar != null) {
-                    yocVar.setPaused(!zocVar.n);
-                }
-                zocVar.a.isAttachedToWindow();
-                int i = zocVar.v0;
-                if (-1 != i) {
-                    if (i >= 0) {
-                        jn7.f(i).n(zocVar.x0, 68);
-                    }
-                    zocVar.v0 = -1;
-                    return;
-                }
-                return;
+    public final void run() {
+        int i;
+        Bitmap bitmap;
+        wl0 wl0Var = this.d;
+        Paint paint = wl0Var.w;
+        if (wl0Var.f == null) {
+            wl0Var.f = new Bitmap[2];
+            wl0Var.i = new Canvas[2];
         }
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                xl0 xl0Var = (xl0) obj2;
-                tl0 tl0Var = (tl0) obj;
-                if (tl0Var != null) {
-                    ArrayList arrayList = tl0Var.d;
-                    arrayList.remove(xl0Var);
-                    if (tl0Var.e.isEmpty() && arrayList.isEmpty()) {
-                        tl0Var.n.a();
-                    }
+        int i2 = (int) (this.b / 15.0f);
+        for (int i3 = 0; i3 < 2; i3++) {
+            if (i3 == 0) {
+                i = wl0Var.s;
+            } else {
+                i = this.c;
+            }
+            int i4 = (int) (i / 15.0f);
+            Bitmap bitmap2 = wl0Var.f[i3];
+            if (bitmap2 != null && ((bitmap2.getHeight() != i4 || wl0Var.f[i3].getWidth() != i2) && (bitmap = wl0Var.f[i3]) != null)) {
+                bitmap.recycle();
+                wl0Var.f[i3] = null;
+            }
+            System.currentTimeMillis();
+            Bitmap[] bitmapArr = wl0Var.f;
+            if (bitmapArr[i3] == null) {
+                try {
+                    bitmapArr[i3] = Bitmap.createBitmap(i2, i4, Bitmap.Config.ARGB_8888);
+                    wl0Var.i[i3] = new Canvas(wl0Var.f[i3]);
+                    wl0Var.i[i3].scale(i2 / wl0Var.e[i3].getWidth(), i4 / wl0Var.e[i3].getHeight());
+                } catch (Throwable th) {
+                    fd4.g(th, true);
                 }
-                xl0Var.n = null;
-                Paint paint = xl0Var.h;
-                xl0Var.o = null;
-                paint.setShader(null);
+            }
+            Bitmap[] bitmapArr2 = wl0Var.f;
+            if (i3 == 1) {
+                bitmapArr2[i3].eraseColor(brb.v0(brb.d6, wl0Var.y));
+            } else {
+                bitmapArr2[i3].eraseColor(0);
+            }
+            paint.setAlpha(255);
+            Utilities.stackBlurBitmap(wl0Var.e[i3], 15);
+            Canvas canvas = wl0Var.i[i3];
+            if (canvas != null) {
+                canvas.drawBitmap(wl0Var.e[i3], 0.0f, 0.0f, paint);
+            }
+            if (this.a) {
                 return;
-            case 1:
-                hm.release((View) obj, ((pkb) obj2).k);
-                return;
-            default:
-                zoc zocVar = (zoc) obj2;
-                dl1 dl1Var = zocVar.a;
-                zocVar.f();
-                zocVar.M = false;
-                zocVar.N = 0L;
-                zocVar.k();
-                vpa vpaVar = zocVar.Z;
-                if (vpaVar != null) {
-                    vpaVar.d();
-                    zocVar.Z = null;
-                }
-                zocVar.a0 = 1.0f;
-                dl1Var.invalidate();
-                if (dl1Var.getParent() instanceof View) {
-                    ((View) dl1Var.getParent()).invalidate();
-                }
-                zocVar.l();
-                hrc hrcVar = zocVar.k;
-                WeakHashMap weakHashMap = hrcVar.e;
-                weakHashMap.remove((dl1) obj);
-                if (weakHashMap.isEmpty()) {
-                    hrcVar.a();
-                }
-                dl1Var.isAttachedToWindow();
-                int i = zocVar.v0;
-                if (-1 != i) {
-                    if (i >= 0) {
-                        jn7.f(i).n(zocVar.x0, 68);
-                    }
-                    zocVar.v0 = -1;
-                }
-                yoc yocVar = zocVar.m;
-                if (yocVar != null) {
-                    yocVar.setPaused(true);
-                }
-                zocVar.l.stop();
-                zocVar.H = false;
-                return;
+            }
         }
+        hm.c3(new f00(this, (byte) 12));
     }
 }

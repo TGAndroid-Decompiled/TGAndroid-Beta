@@ -1,25 +1,25 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
-public final class bc5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final FrameLayout a;
-    public final dc5 b;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
+public final class bc5 implements RendererCommon.RendererEvents {
+    public final ec5 a;
 
-    public bc5(dc5 dc5Var, FrameLayout frameLayout) {
-        this.b = dc5Var;
-        this.a = frameLayout;
+    public bc5(ec5 ec5Var) {
+        this.a = ec5Var;
     }
 
     @Override
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        dc5 dc5Var = this.b;
-        ph1 ph1Var = dc5Var.A0;
-        if (ph1Var == null) {
-            ph1Var = (ph1) dc5Var.C0(dc5Var.a0);
-            dc5Var.A0 = ph1Var;
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            hm.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
-        ph1Var.f.setOnClickListener(new sa5(this, (byte) 4));
+        arrayList.clear();
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

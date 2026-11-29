@@ -1,21 +1,25 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class m2c extends c4 {
-    public static final Parcelable.Creator<m2c> CREATOR = new m9d((byte) 25);
-    public int a;
-    public String b;
-    public String c;
+import org.telegram.tgnet.TLRPC;
+public final class m2c extends ka {
+    public final TLRPC.TL_forumTopic c;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        int i2 = this.a;
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        bye.l(parcel, 2, this.b);
-        bye.l(parcel, 3, this.c);
-        bye.s(parcel, r);
+    public m2c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && m2c.class == obj.getClass()) {
+            m2c m2cVar = (m2c) obj;
+            int i = this.a;
+            if (i == m2cVar.a && i == 0 && this.c.id == m2cVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,24 +1,21 @@
 package defpackage;
 public final class z64 {
-    public boolean a;
-    public nf8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-    public z64(nf8 nf8Var) {
-        this.b = nf8Var;
+    public z64(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public final void a(int i) {
-        boolean z;
-        boolean z2 = this.a;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z2 | z;
-        this.c += i;
+    public z64(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

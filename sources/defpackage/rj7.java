@@ -1,149 +1,111 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Map;
-public class rj7 {
-    public static final Object k = new Object();
-    public final Object a = new Object();
-    public final os9 b = new os9();
-    public int c = 0;
-    public boolean d;
-    public volatile Object e;
-    public volatile Object f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final zz3 j;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class rj7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final mn f;
 
     public rj7() {
-        Object obj = k;
-        this.f = obj;
-        this.j = new zz3(this, (byte) 21);
-        this.e = obj;
-        this.g = -1;
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new mn(new c97(this, (byte) 4), 320L, r53.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(hm.N(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-hm.N(3.75f), -hm.N(5.4166f));
+        path.lineTo(hm.N(3.75f), 0.0f);
+        path.lineTo(-hm.N(3.75f), hm.N(5.4166f));
+        path.close();
     }
 
-    public static void a(String str) {
-        yr.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
+    @Override
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float N = hm.N(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(N);
+        float N2 = hm.N(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(N2);
+        float d = this.f.d(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float N3 = hm.N(10.66f);
+        RectF rectF = hm.P;
+        rectF.set(centerX - N3, centerY - N3, centerX + N3, N3 + centerY);
+        canvas.drawRoundRect(rectF, hm.N(8.33f), hm.N(8.33f), paint);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas.saveLayerAlpha(rectF, 255, 31);
+        } else {
+            canvas.save();
         }
-        grb.i(qd4.y("Cannot invoke ", str, " on a background thread"));
-    }
-
-    public final void b(r96 r96Var) {
-        if (r96Var.b) {
-            if (!r96Var.e()) {
-                r96Var.a(false);
-                return;
-            }
-            int i = r96Var.c;
-            int i2 = this.g;
-            if (i >= i2) {
-                return;
-            }
-            r96Var.c = i2;
-            r96Var.a.S0(this.e);
-        }
-    }
-
-    public final void c(r96 r96Var) {
-        if (this.h) {
-            this.i = true;
-            return;
-        }
-        this.h = true;
-        do {
-            this.i = false;
-            if (r96Var != null) {
-                b(r96Var);
-                r96Var = null;
+        canvas.save();
+        canvas.translate(hm.N(1.0f) + centerX, centerY - hm.N(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (i > 0) {
+            if (this.e) {
+                canvas2 = canvas;
+                canvas2.drawLine(centerX - hm.N(8.33f), centerY - hm.N(8.33f), bq1.e(16.66f, d, centerX - hm.N(8.33f)), bq1.e(16.66f, d, centerY - hm.N(8.33f)), paint2);
+                canvas2.drawLine(centerX - hm.N(8.33f), centerY - hm.N(8.33f), bq1.e(16.66f, d, centerX - hm.N(8.33f)), bq1.e(16.66f, d, centerY - hm.N(8.33f)), paint);
             } else {
-                os9 os9Var = this.b;
-                ms9 ms9Var = new ms9(os9Var);
-                os9Var.c.put(ms9Var, Boolean.FALSE);
-                while (ms9Var.hasNext()) {
-                    b((r96) ((Map.Entry) ms9Var.next()).getValue());
-                    if (this.i) {
-                        break;
-                    }
-                }
+                canvas2 = canvas;
+                canvas2.drawLine(hm.N(8.33f) + centerX, hm.N(8.33f) + centerY, (hm.N(8.33f) + centerX) - (hm.N(16.66f) * d), (hm.N(8.33f) + centerY) - (hm.N(16.66f) * d), paint2);
+                canvas2.drawLine(hm.N(8.33f) + centerX, hm.N(8.33f) + centerY, (hm.N(8.33f) + centerX) - (hm.N(16.66f) * d), (hm.N(8.33f) + centerY) - (hm.N(16.66f) * d), paint);
             }
-        } while (this.i);
-        this.h = false;
-    }
-
-    public final void d(i36 i36Var, cr7 cr7Var) {
-        Object obj;
-        a("observe");
-        if (i36Var.m().b != z26.a) {
-            q96 q96Var = new q96(this, i36Var, cr7Var);
-            os9 os9Var = this.b;
-            ls9 h = os9Var.h(cr7Var);
-            if (h != null) {
-                obj = h.b;
-            } else {
-                ls9 ls9Var = new ls9(cr7Var, q96Var);
-                os9Var.d++;
-                ls9 ls9Var2 = os9Var.b;
-                if (ls9Var2 == null) {
-                    os9Var.a = ls9Var;
-                    os9Var.b = ls9Var;
-                } else {
-                    ls9Var2.c = ls9Var;
-                    ls9Var.d = ls9Var2;
-                    os9Var.b = ls9Var;
-                }
-                obj = null;
-            }
-            r96 r96Var = (r96) obj;
-            if (r96Var != null) {
-                if (r96Var.d(i36Var)) {
-                    return;
-                }
-                lq5.j("Cannot add the same observer with different lifecycles");
-                return;
-            }
-            i36Var.m().a(q96Var);
+        } else {
+            canvas2 = canvas;
         }
+        canvas2.restore();
     }
 
-    public final void g(Object obj) {
-        boolean z;
-        synchronized (this.a) {
-            if (this.f == k) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = obj;
-        }
-        if (!z) {
-            return;
-        }
-        yr.a().b(this.j);
+    @Override
+    public final int getIntrinsicHeight() {
+        return hm.L(24.0f);
     }
 
-    public void h(cr7 cr7Var) {
-        a("removeObserver");
-        r96 r96Var = (r96) this.b.i(cr7Var);
-        if (r96Var == null) {
-            return;
-        }
-        r96Var.c();
-        r96Var.a(false);
+    @Override
+    public final int getIntrinsicWidth() {
+        return hm.L(24.0f);
     }
 
-    public final void i(Object obj) {
-        a("setValue");
-        this.g++;
-        this.e = obj;
-        c(null);
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public void e() {
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
     }
 
-    public void f() {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

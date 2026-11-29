@@ -1,16 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-public final class pic extends y46 {
-    public final of2 r;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class pic implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
 
-    public pic(of2 of2Var, Context context) {
-        super(context);
-        this.r = of2Var;
+    public pic(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.a89 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pic.g(android.view.View, a89):void");
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                return;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                return;
+        }
     }
 }

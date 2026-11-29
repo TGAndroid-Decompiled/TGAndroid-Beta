@@ -1,19 +1,123 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tz0 {
-    public final long a;
-    public final int b;
-    public final byte[] c;
-    public final int d;
-    public final int e;
-    public final ArrayList f = new ArrayList();
+import android.os.SystemClock;
+public final class tz0 implements qt7 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
 
-    public tz0(long j, int i, byte[] bArr, int i2, int i3) {
+    public tz0(long j, int i) {
+        boolean z;
+        if (((nk) this.c) == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        kze.p(z);
         this.a = j;
-        this.b = i;
-        this.c = bArr;
-        this.d = i2;
-        this.e = i3;
+        this.b = j + i;
+    }
+
+    @Override
+    public final s1a D() {
+        boolean z;
+        if (this.a != -1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        kze.p(z);
+        return new qd0((kl4) this.c, this.a, (byte) 1);
+    }
+
+    public final ib4 a(int i, long j) {
+        boolean z;
+        String str;
+        boolean z2;
+        if (j != 0 && j == this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        for (int i2 : (int[]) this.d) {
+            if (i2 == i) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            z |= z2;
+        }
+        ib4 ib4Var = (ib4) this.c;
+        if (z) {
+            str = "opened";
+        } else {
+            str = "neighbour";
+        }
+        return new ib4(ib4Var.a, ib4Var.b, str);
+    }
+
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
+        }
+        if (this.a == -9223372036854775807L) {
+            ((m50) ((rb3) this.d).r).getClass();
+            synchronized (k50.s) {
+                if (k50.u > 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
+            }
+        }
+        long j = this.a;
+        if (j != -9223372036854775807L && elapsedRealtime >= j) {
+            Exception exc2 = (Exception) this.c;
+            if (exc2 != exc) {
+                exc2.addSuppressed(exc);
+            }
+            Exception exc3 = (Exception) this.c;
+            this.c = null;
+            this.a = -9223372036854775807L;
+            this.b = -9223372036854775807L;
+            throw exc3;
+        }
+        this.b = elapsedRealtime + 50;
+    }
+
+    @Override
+    public final long p(kc3 kc3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    @Override
+    public final void p0(long j) {
+        long[] jArr = (long[]) ((nz6) this.d).b;
+        this.b = jArr[ifc.f(jArr, j, true)];
+    }
+
+    public tz0(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public tz0(rb3 rb3Var) {
+        this.d = rb3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

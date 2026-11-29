@@ -1,17 +1,15 @@
 package defpackage;
-public final class a2e implements zq7 {
+public final class a2e implements et7 {
     public static final a2e a = new Object();
-
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
-    }
+    public static final vb4 b = new vb4("identifyLanguageConfidenceThreshold", b10.n(yqb.o(kgd.class, new dfd(1))));
+    public static final vb4 c = new vb4("identifyAllLanguagesConfidenceThreshold", b10.n(yqb.o(kgd.class, new dfd(2))));
+    public static final vb4 d = new vb4("confidenceThreshold", b10.n(yqb.o(kgd.class, new dfd(3))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, null);
+        ft7Var.a(c, null);
+        ft7Var.a(d, ((moe) obj).a);
     }
 }

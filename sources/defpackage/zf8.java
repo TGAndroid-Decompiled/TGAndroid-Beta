@@ -1,52 +1,79 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.webkit.JavascriptInterface;
 public final class zf8 {
-    public static final zf8 b = new yf8().b();
-    public static final String c;
-    public final lk4 a;
+    public final xe8 a;
 
-    static {
-        String str = gcc.a;
-        c = "0";
+    public zf8(xe8 xe8Var) {
+        this.a = xe8Var;
     }
 
-    public zf8(lk4 lk4Var) {
-        this.a = lk4Var;
+    @JavascriptInterface
+    public void onPlayerError(String str) {
+        hm.c3(new rg7(this, Integer.parseInt(str), (byte) 7));
     }
 
-    public final boolean a(int i) {
-        return this.a.a.get(i);
+    @JavascriptInterface
+    public void onPlayerLoaded() {
+        hm.c3(new xf8(this, (byte) 0));
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            lk4 lk4Var = this.a;
-            if (i < lk4Var.a.size()) {
-                arrayList.add(Integer.valueOf(lk4Var.a(i)));
-                i++;
+    @JavascriptInterface
+    public void onPlayerNotifyBufferedPosition(float f) {
+        this.a.K = f;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyCurrentPosition(int i) {
+        this.a.J = i * 1000;
+    }
+
+    @JavascriptInterface
+    public void onPlayerNotifyDuration(int i) {
+        xe8 xe8Var = this.a;
+        xe8Var.I = i * 1000;
+        String str = xe8Var.s;
+        if (str != null) {
+            xe8Var.g(str);
+            xe8Var.s = null;
+        }
+    }
+
+    @JavascriptInterface
+    public void onPlayerStateChange(String str) {
+        boolean z;
+        int i;
+        int parseInt = Integer.parseInt(str);
+        xe8 xe8Var = this.a;
+        boolean z2 = xe8Var.H;
+        boolean z3 = false;
+        if (parseInt != 1 && parseInt != 3) {
+            z = false;
+        } else {
+            z = true;
+        }
+        xe8Var.H = z;
+        xe8Var.a(z2);
+        if (parseInt != 0) {
+            if (parseInt != 1) {
+                i = 2;
+                if (parseInt != 2) {
+                    if (parseInt != 3) {
+                        i = 1;
+                    }
+                } else {
+                    i = 3;
+                }
             } else {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
+                i = 3;
             }
+            z3 = true;
+        } else {
+            i = 4;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (i == 3 && xe8Var.h.getVisibility() != 4) {
+            hm.d3(new xf8(this, (byte) 1), 300L);
         }
-        if (!(obj instanceof zf8)) {
-            return false;
-        }
-        return this.a.equals(((zf8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        hm.c3(new ut6(this, z3, i, (byte) 1));
     }
 }

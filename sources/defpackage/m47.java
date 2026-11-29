@@ -1,77 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class m47 {
-    public long a;
-    public boolean b;
-    public boolean c;
-    public r47 h;
-    public boolean i;
-    public boolean j;
-    public final l47 m;
-    public boolean n;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final HashMap f = new HashMap();
-    public final zh6 g = new zh6();
-    public int k = -1;
-    public int l = 800;
+import android.graphics.RectF;
+import android.view.View;
+public interface m47 {
+    boolean a();
 
-    public m47() {
-        ?? obj = new Object();
-        obj.n = 1.0f;
-        this.m = obj;
-    }
+    void b(ooa ooaVar, r7 r7Var);
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m47.a():void");
-    }
+    boolean c(r7 r7Var, RectF rectF);
 
-    public final r47 b(int i) {
-        ArrayList arrayList = this.d;
-        boolean isEmpty = arrayList.isEmpty();
-        HashMap hashMap = this.f;
-        if (!isEmpty && hashMap.isEmpty()) {
-            a();
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            r47 r47Var = (r47) arrayList.get(i2);
-            j47 j47Var = (j47) hashMap.get(r47Var);
-            if (j47Var != null && (j47Var.l & i) == i) {
-                return r47Var;
-            }
-        }
-        return null;
-    }
+    boolean d();
 
-    public final r47 c() {
-        int i;
-        if (this.n) {
-            i = 10;
-        } else {
-            i = 5;
-        }
-        return b(i);
-    }
+    boolean e();
 
-    public final j47 d(r47 r47Var) {
-        if (r47Var == null) {
-            return null;
-        }
-        j47 j47Var = (j47) this.f.get(r47Var);
-        if (j47Var == null) {
-            return (j47) this.g.f(r47Var.e1());
-        }
-        return j47Var;
-    }
+    boolean g();
 
-    public final float e(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
-        }
-        return this.l / f;
-    }
+    int getButtonsGlassBackgroundColor();
+
+    bm0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    bm0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuMaxHeight();
+
+    wqb getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    View getMenuView();
+
+    ooa getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    jm0 j(ooa ooaVar);
+
+    void setMenuGlassFrostedProgress(float f);
 }

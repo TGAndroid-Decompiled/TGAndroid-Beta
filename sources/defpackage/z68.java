@@ -1,29 +1,31 @@
 package defpackage;
-public final class z68 implements fn7 {
-    public final int a;
-    public final pcc b;
-    public final fn7[] c;
 
-    public z68(int i, pcc pccVar, fn7[] fn7VarArr) {
-        this.a = i;
-        this.b = pccVar;
-        this.c = fn7VarArr;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
+public final class z68 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final long b;
+    public final String c;
+
+    public z68(long j, String str, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = str;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = jn7.s5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            String[] strArr = (String[]) objArr[1];
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                pcc pccVar = this.b;
-                if (pccVar != null) {
-                    pccVar.a(iArr);
-                }
-                jn7.e().n(this.c[0], i3);
-            }
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
+            case 0:
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
+            default:
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
     }
 }

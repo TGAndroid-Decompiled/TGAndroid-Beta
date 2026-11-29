@@ -1,97 +1,75 @@
 package defpackage;
+public final class my implements yf3 {
+    public final char a;
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class my implements View.OnClickListener {
-    public final byte a;
-    public final long b;
-    public final Object c;
-
-    public my(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public my(byte b) {
+        this('*');
+        switch (b) {
+            case 1:
+                this('_');
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                uy uyVar = (uy) obj;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (!lbc.C(j)) {
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                            if (j == yac.h(uyVar.a).e()) {
-                                bundle.putBoolean("my_profile", true);
-                            }
-                        } else {
-                            bundle.putLong("chat_id", -j);
-                        }
-                        bundle.putBoolean("open_gifts", true);
-                        S.presentFragment(new ProfileActivity(bundle, null));
-                    } else {
-                        return;
-                    }
-                }
-                Runnable runnable = uyVar.i2;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                uyVar.dismiss();
-                return;
-            case 1:
-                uj3 uj3Var = (uj3) obj;
-                uc7 messagesController = uj3Var.getMessagesController();
-                long j2 = this.b;
-                boolean p2 = messagesController.p2(j2, 0L, null);
-                if (!p2) {
-                    uj3Var.getNotificationsController().T(j2, 3, 0L);
-                } else {
-                    uj3Var.getNotificationsController().T(j2, 4, 0L);
-                }
-                d31.A(uj3Var, !p2, null).j();
-                uj3Var.finishPreviewFragment();
-                return;
-            case 2:
-                yx4 yx4Var = (yx4) obj;
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    yx4Var.dismiss();
-                    S2.presentFragment(ProfileActivity.Q2(j));
-                    return;
-                }
-                return;
-            case 3:
-                jw5 jw5Var = (jw5) obj;
-                jw5Var.dismiss();
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = jw5Var.m1;
-                ConnectionsManager.getInstance(jw5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new iv4(jw5Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
-                return;
-            case 4:
-                o68 o68Var = (o68) obj;
-                Bundle bundle2 = new Bundle();
-                if (j >= 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
-                o68Var.t0.L(new ProfileActivity(bundle2, null));
-                return;
-            default:
-                ((q59) obj).f.a(Long.valueOf(j));
-                return;
+    public final void a(rnb rnbVar, rnb rnbVar2, int i) {
+        u34 u34Var;
+        String.valueOf(this.a);
+        if (i == 1) {
+            u34Var = new u34((byte) 0);
+        } else {
+            u34Var = new u34((byte) 3);
         }
+        for (yk6 yk6Var = (yk6) rnbVar.f; yk6Var != null && yk6Var != rnbVar2; yk6Var = (yk6) yk6Var.f) {
+            u34Var.b(yk6Var);
+        }
+        u34Var.g();
+        yk6 yk6Var2 = (yk6) rnbVar.f;
+        u34Var.f = yk6Var2;
+        if (yk6Var2 != null) {
+            yk6Var2.e = u34Var;
+        }
+        u34Var.e = rnbVar;
+        rnbVar.f = u34Var;
+        yk6 yk6Var3 = (yk6) rnbVar.b;
+        u34Var.b = yk6Var3;
+        if (((yk6) u34Var.f) == null) {
+            yk6Var3.d = u34Var;
+        }
+    }
+
+    @Override
+    public final char b() {
+        return this.a;
+    }
+
+    @Override
+    public final int c() {
+        return 1;
+    }
+
+    @Override
+    public final int d(xf3 xf3Var, xf3 xf3Var2) {
+        if (xf3Var.d || xf3Var2.c) {
+            int i = xf3Var2.h;
+            if (i % 3 != 0 && (xf3Var.h + i) % 3 == 0) {
+                return 0;
+            }
+        }
+        if (xf3Var.g >= 2 && xf3Var2.g >= 2) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public final char e() {
+        return this.a;
+    }
+
+    public my(char c) {
+        this.a = c;
     }
 }

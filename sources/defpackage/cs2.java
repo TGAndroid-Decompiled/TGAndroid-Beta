@@ -1,49 +1,64 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class cs2 extends vr2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+public final class cs2 implements kz8 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public final void u() {
-        this.h = 25;
+    public cs2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final ds2 v(js2 js2Var) {
-        boolean z;
-        oq9 oq9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            oq9Var = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
-            }
-            r(z, Integer.valueOf(i));
-            oq9Var = new oq9(this.d);
+    @Override
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                lr2 lr2Var = (lr2) obj;
+                return lr2Var.f.b0(new hn2(lr2Var, (ds2) obj2));
+            case 1:
+                return new nh5((Context) obj2, (String) obj);
+            default:
+                oj4 oj4Var = (oj4) obj2;
+                Context context = (Context) obj;
+                String d = oj4Var.d();
+                r09 r09Var = (r09) oj4Var.d.a(r09.class);
+                ?? obj3 = new Object();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    if (i >= 24) {
+                        context = li0.d(context);
+                    } else {
+                        context = null;
+                    }
+                }
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                obj3.a = z;
+                return obj3;
         }
-        ds2 ds2Var = new ds2(s(), oq9Var, this.f, this.g, this.h, this.a);
-        q(js2Var, ds2Var);
-        return ds2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
-        }
-        lq5.j(c00.h(i, i2, "range ", ".."));
     }
 }

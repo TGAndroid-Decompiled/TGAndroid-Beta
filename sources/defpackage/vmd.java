@@ -1,17 +1,26 @@
 package defpackage;
-public final class vmd implements zq7 {
-    public static final vmd a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)), 6)));
+import java.io.Serializable;
+import java.util.Arrays;
+public final class vmd implements Serializable {
+    public final Object a;
+
+    public vmd(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof vmd) {
+            return i8f.a(this.a, ((vmd) obj).a);
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return te4.y("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

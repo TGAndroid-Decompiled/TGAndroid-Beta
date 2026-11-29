@@ -1,16 +1,9 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class yd4 extends FrameLayout {
-    public tpa a;
-
-    public tpa getSubtitleTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class yd4 {
+    public TLRPC.InputFileLocation a;
+    public Object[] b;
+    public String c;
+    public boolean d;
 }

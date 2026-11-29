@@ -1,12 +1,45 @@
 package defpackage;
-public final class df7 {
-    public int a;
-    public int b;
-    public final int c;
 
-    public df7(int i, int i2, int i3) {
-        this.c = i;
-        this.a = i2;
-        this.b = i3;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class df7 implements Runnable {
+    public final byte a = 1;
+    public final boolean b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
+    public final Object s;
+
+    public df7(nh7 nh7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
+        this.f = nh7Var;
+        this.c = j;
+        this.b = z;
+        this.h = str;
+        this.e = j2;
+        this.d = i;
+        this.n = str2;
+        this.r = str3;
+        this.s = str4;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.df7.run():void");
+    }
+
+    public df7(e0b e0bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, s67 s67Var, long j2) {
+        this.f = e0bVar;
+        this.h = tLObject;
+        this.n = runnable;
+        this.r = tL_error;
+        this.b = z;
+        this.c = j;
+        this.d = i;
+        this.s = s67Var;
+        this.e = j2;
     }
 }

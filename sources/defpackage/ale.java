@@ -1,17 +1,15 @@
 package defpackage;
-public final class ale implements zq7 {
-    public static final ale a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.util.Calendar;
+import java.util.Locale;
+public abstract class ale {
+    public static int a(int i) {
+        if (i < 100 && i >= 0) {
+            if (i7f.G == null) {
+                i7f.G = new i7f((byte) 15);
+            }
+            return Integer.parseInt(String.format(Locale.US, "%s%02d", ht2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
         }
-        throw new ClassCastException();
+        return i;
     }
 }

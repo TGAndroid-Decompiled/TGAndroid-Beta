@@ -1,30 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class mf2 implements md2 {
-    public final TLObject a;
-    public final bg2 b;
+public final class mf2 implements rtb {
+    public final byte a;
+    public final nf2 b;
 
-    public mf2(bg2 bg2Var, TLObject tLObject) {
-        this.b = bg2Var;
-        this.a = tLObject;
+    public mf2(nf2 nf2Var, byte b) {
+        this.a = b;
+        this.b = nf2Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        nf2 nf2Var = this.b;
+        switch (b) {
+            case 0:
+                uf2 uf2Var = nf2Var.a;
+                uf2Var.R1.H();
+                uf2Var.dismiss();
+                return;
+            default:
+                uf2 uf2Var2 = nf2Var.a;
+                uf2Var2.R1.H();
+                uf2Var2.dismiss();
+                return;
         }
     }
 }

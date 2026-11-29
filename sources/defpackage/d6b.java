@@ -1,11 +1,8 @@
 package defpackage;
-public final class d6b extends o15 {
-    public int n;
-    public int o;
 
-    @Override
-    public final void e() {
-        d(aob.w0(null, this.n, false), aob.w0(null, this.o, false), 0, 0);
-        super.e();
+import android.graphics.Point;
+public final class d6b extends Point {
+    public d6b(float f, int i, int i2) {
+        super((int) (i * f), (int) (i2 * f));
     }
 }

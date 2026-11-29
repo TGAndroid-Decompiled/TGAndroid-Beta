@@ -1,71 +1,45 @@
 package defpackage;
-public final class jod extends o5f {
-    @Override
-    public final dod a(jtd jtdVar) {
-        dod dodVar;
-        dod dodVar2 = dod.d;
-        synchronized (jtdVar) {
-            dodVar = jtdVar.b;
-            if (dodVar != dodVar2) {
-                jtdVar.b = dodVar2;
-            }
+
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class jod {
+    public static final int a = 0;
+
+    static {
+        jod.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return dodVar;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final lod b(jtd jtdVar) {
-        lod lodVar;
-        lod lodVar2 = lod.c;
-        synchronized (jtdVar) {
-            lodVar = jtdVar.c;
-            if (lodVar != lodVar2) {
-                jtdVar.c = lodVar2;
-            }
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
         }
-        return lodVar;
+        throw new BadParcelableException(mk9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final void c(lod lodVar, lod lodVar2) {
-        lodVar.b = lodVar2;
-    }
-
-    @Override
-    public final void d(lod lodVar, Thread thread) {
-        lodVar.a = thread;
-    }
-
-    @Override
-    public final boolean e(jtd jtdVar, dod dodVar, dod dodVar2) {
-        synchronized (jtdVar) {
-            if (jtdVar.b == dodVar) {
-                jtdVar.b = dodVar2;
-                return true;
-            }
-            return false;
+    public static void c(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 
-    @Override
-    public final boolean f(rod rodVar, Object obj, Object obj2) {
-        synchronized (rodVar) {
-            if (rodVar.a == obj) {
-                rodVar.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean g(rod rodVar, lod lodVar, lod lodVar2) {
-        synchronized (rodVar) {
-            if (rodVar.c == lodVar) {
-                rodVar.c = lodVar2;
-                return true;
-            }
-            return false;
+    public static void d(Parcel parcel, IInterface iInterface) {
+        if (iInterface == null) {
+            parcel.writeStrongBinder(null);
+        } else {
+            parcel.writeStrongBinder(iInterface.asBinder());
         }
     }
 }

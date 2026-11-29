@@ -1,11 +1,18 @@
 package defpackage;
+public final class mq3 extends ex5 {
+    public final lq3 e;
 
-import org.telegram.tgnet.TLObject;
-public final class mq3 {
-    public TLObject a;
-    public int b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
+    public mq3(lq3 lq3Var) {
+        this.e = lq3Var;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        this.e.dispose();
+    }
 }

@@ -1,37 +1,60 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class u24 implements mx2, Serializable {
-    public static final u24 a = new Object();
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public interface u24 {
+    boolean A();
 
-    @Override
-    public final kx2 get(lx2 lx2Var) {
-        lx2Var.getClass();
-        return null;
-    }
+    long a();
 
-    public final int hashCode() {
-        return 0;
-    }
+    boolean b();
 
-    @Override
-    public final mx2 minusKey(lx2 lx2Var) {
-        lx2Var.getClass();
-        return this;
-    }
+    boolean c();
 
-    @Override
-    public final mx2 plus(mx2 mx2Var) {
-        mx2Var.getClass();
-        return mx2Var;
-    }
+    void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z);
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
-    }
+    void e(Object obj, Object obj2);
 
-    @Override
-    public final Object fold(Object obj, is4 is4Var) {
-        return obj;
-    }
+    int f();
+
+    void g(e9c e9cVar);
+
+    boolean h();
+
+    void i(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void j(int i);
+
+    boolean k();
+
+    boolean l();
+
+    void m(String str);
+
+    void n();
+
+    float o();
+
+    void p();
+
+    void q(TLRPC.StickerSetCovered stickerSetCovered);
+
+    void r(int i);
+
+    void s(ArrayList arrayList);
+
+    void t();
+
+    void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2);
+
+    void v();
+
+    void w(long j, TLRPC.Document document, String str, boolean z);
+
+    void x(View view, TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, int i);
+
+    void y(long j);
+
+    boolean z();
 }

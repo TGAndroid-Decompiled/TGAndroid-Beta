@@ -1,108 +1,70 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hp6 implements RequestDelegate {
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class hp6 implements Runnable {
     public final byte a;
-    public final ls6 b;
-    public final SharedPreferences c;
+    public final boolean[] b;
+    public final ie c;
 
-    public hp6(ls6 ls6Var, SharedPreferences sharedPreferences, byte b) {
+    public hp6(ie ieVar, boolean[] zArr, byte b) {
         this.a = b;
-        this.b = ls6Var;
-        this.c = sharedPreferences;
+        this.c = ieVar;
+        this.b = zArr;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final ls6 ls6Var = this.b;
+        boolean[] zArr = this.b;
+        ie ieVar = this.c;
         switch (b) {
             case 0:
-                hl.c3(new g65(this.b, tL_error, tLObject, this.c, (byte) 25));
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (!zArr[0]) {
+                    ieVar.show();
+                    return;
+                }
                 return;
             case 1:
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        ls6 ls6Var2 = ls6Var;
-                        switch (b2) {
-                            case 0:
-                                ls6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    ls6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    ls6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                if (!zArr[0]) {
+                    ieVar.show();
+                    return;
+                }
                 return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
+                try {
+                    if (ieVar.isShowing()) {
+                        ieVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
             default:
-                ls6Var.getClass();
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        ls6 ls6Var2 = ls6Var;
-                        switch (b2) {
-                            case 0:
-                                ls6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    ls6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    ls6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
+                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
+                try {
+                    if (ieVar.isShowing()) {
+                        ieVar.dismiss();
+                    } else {
+                        zArr[0] = true;
                     }
-                });
-                return;
+                    return;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
+                    return;
+                }
         }
+    }
+
+    public hp6(boolean[] zArr, ie ieVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = ieVar;
     }
 }

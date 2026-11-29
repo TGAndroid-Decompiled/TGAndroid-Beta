@@ -1,13 +1,23 @@
 package defpackage;
-public final class nw2 implements Runnable {
-    public final rw2 a;
 
-    public nw2(rw2 rw2Var) {
-        this.a = rw2Var;
+import java.text.CollationKey;
+import java.text.Collator;
+public final class nw2 extends Collator {
+    @Override
+    public final int compare(String str, String str2) {
+        if (str != null && str2 != null) {
+            return str.compareTo(str2);
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nw2.run():void");
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
     }
 }

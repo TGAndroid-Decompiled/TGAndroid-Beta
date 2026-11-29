@@ -1,25 +1,41 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public abstract class w0d {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new y20((byte) 12));
-    public static File b;
+import org.telegram.tgnet.TLRPC;
+public final class w0d implements rfc {
+    public final byte a;
+    public final x0d b;
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[16384];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read != -1) {
-                byteArrayOutputStream.write(bArr, 0, read);
-            } else {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
-            }
+    public w0d(x0d x0dVar, byte b) {
+        this.a = b;
+        this.b = x0dVar;
+    }
+
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        x0d x0dVar = this.b;
+        z0d z0dVar = (z0d) obj;
+        switch (b) {
+            case 0:
+                x0dVar.l = null;
+                x0dVar.i = true;
+                TLRPC.TL_webPage tL_webPage = x0dVar.j;
+                if (tL_webPage != null) {
+                    z0d.o(tL_webPage);
+                }
+                x0dVar.j = z0dVar.c;
+                x0dVar.c();
+                return;
+            default:
+                x0dVar.l = null;
+                x0dVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = x0dVar.j;
+                if (tL_webPage2 != null) {
+                    z0d.o(tL_webPage2);
+                }
+                x0dVar.j = z0dVar.c;
+                x0dVar.c();
+                return;
         }
     }
 }

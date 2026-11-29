@@ -1,45 +1,59 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class lw1 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean b;
-    public final fn7 c;
+import android.view.View;
+import android.widget.FrameLayout;
+public abstract class lw1 extends FrameLayout {
+    public zd a;
+    public jw1 b;
+    public boolean c;
 
-    public lw1(fn7 fn7Var, boolean z, byte b) {
-        this.a = b;
-        this.c = fn7Var;
-        this.b = z;
+    public final void a(jw1 jw1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = jw1Var;
+            jw1Var.setVisibility(8);
+            addView(jw1Var, layoutParams);
+        }
     }
 
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = true;
-        boolean z2 = this.b;
-        fn7 fn7Var = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) fn7Var;
-                int i = ChatActivityEnterView.X7;
-                if (fc.b(chatActivityEnterView.R, chatActivityEnterView.l()) == null) {
-                    z = false;
-                }
-                if (z || z2) {
-                    hl.d3(new vv1(chatActivityEnterView, z, (byte) 0), 180L);
-                    return;
-                }
-                return;
-            default:
-                sbb sbbVar = (sbb) fn7Var;
-                sbbVar.A2 = false;
-                sbbVar.Y0.x(7, true);
-                if (z2) {
-                    sbbVar.o(true);
-                    return;
-                }
-                return;
+    public final void b(zd zdVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = zdVar;
+            addView(zdVar, layoutParams);
         }
+    }
+
+    public jw1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
+        return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        int i;
+        this.c = z;
+        zd zdVar = this.a;
+        int i2 = 0;
+        if (z) {
+            i = 8;
+        } else {
+            i = 0;
+        }
+        zdVar.setVisibility(i);
+        jw1 jw1Var = this.b;
+        if (!z) {
+            i2 = 8;
+        }
+        jw1Var.setVisibility(i2);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
+        }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

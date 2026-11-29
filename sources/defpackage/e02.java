@@ -1,55 +1,50 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class e02 implements mcc {
+import java.util.HashMap;
+public final class e02 extends HashMap {
     public final byte a;
-    public final KeyEvent.Callback b;
+    public final Object b;
 
-    public e02(KeyEvent.Callback callback, byte b) {
+    public e02(Object obj, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                n12 n12Var = (n12) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
-                p02 p02Var = n12Var.B2;
-                p02Var.setText(charSequence);
-                p02Var.w(charSequence.length(), charSequence.length());
-                n12Var.j1();
-                return;
-            case 1:
-                n12 n12Var2 = (n12) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
-                r02 r02Var = n12Var2.M2;
-                r02Var.setText(charSequence2);
-                r02Var.w(charSequence2.length(), charSequence2.length());
-                n12Var2.j1();
-                return;
+                byte b = ((h02) this.b).w;
+                q49 q49Var = (q49) super.get(obj);
+                if (q49Var == null) {
+                    g02 g02Var = (g02) obj;
+                    q49 q49Var2 = new q49(g02Var.c, hm.L(b), hm.L(b));
+                    put(g02Var, q49Var2);
+                    return q49Var2;
+                }
+                return q49Var;
             default:
-                ub1 ub1Var = (ub1) callback;
-                Integer num5 = (Integer) obj2;
-                Integer num6 = (Integer) obj3;
-                Boolean bool3 = (Boolean) obj4;
-                kb1 kb1Var = ub1Var.f;
-                kb1Var.setText((CharSequence) obj);
-                kb1Var.d();
-                kb1Var.k(true);
-                hb1 hb1Var = ub1Var.d0;
-                hl.r(hb1Var);
-                hb1Var.run();
-                return;
+                return super.get(obj);
+        }
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        String lowerCase;
+        switch (this.a) {
+            case 1:
+                String str = (String) obj;
+                String str2 = (String) obj2;
+                HashMap hashMap = ((rm7) this.b).f;
+                if (str == null) {
+                    lowerCase = str;
+                } else {
+                    lowerCase = str.toLowerCase();
+                }
+                hashMap.put(lowerCase, str2);
+                return (String) super.put(str, str2);
+            default:
+                return super.put(obj, obj2);
         }
     }
 }

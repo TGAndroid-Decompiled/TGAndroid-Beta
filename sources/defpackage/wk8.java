@@ -1,111 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class wk8 extends LinearLayout {
-    public int a;
-    public final TextView b;
-    public final p66 c;
-    public LinearLayout d;
-    public final wu7 e;
-    public final ViewGroup f;
-    public boolean h;
-    public final xk8 n;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class wk8 {
+    public final TLRPC.TL_messageMediaPoll a;
+    public final TLRPC.TL_inputMediaPoll b;
+    public final long c;
+    public final String d;
+    public final ArrayList e;
 
-    public wk8(xk8 xk8Var, Context context, int i) {
-        super(context);
-        int i2;
-        m94 m94Var;
-        this.n = xk8Var;
-        setOrientation(1);
-        sl8 sl8Var = (sl8) xk8Var.n1.get(i);
-        byte b = sl8Var.a;
-        if (b == 0) {
-            ?? lg0Var = new lg0(context, xk8Var.J0);
-            lg0Var.b.setOnScrollListener(new qk8(xk8Var, (byte) 1));
-            m94Var = lg0Var;
-        } else if (b != 14 && b != 28) {
-            if (b == 5) {
-                m94Var = new dm8(context, xk8Var.a);
-            } else if (b == 10) {
-                m94Var = new lk8(context, xk8Var.J0);
-            } else {
-                m94Var = new yfc(context, xk8Var.w1, xk8Var.a, sl8Var.a, xk8Var.J0);
+    public wk8(uj8 uj8Var, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, long j, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.c = j;
+        this.d = str;
+        this.e = arrayList;
+        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
+        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+        tL_inputMediaPoll.poll = tL_poll;
+        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        tL_poll.id = poll.id;
+        tL_poll.flags = poll.flags;
+        tL_poll.closed = poll.closed;
+        tL_poll.public_voters = poll.public_voters;
+        tL_poll.multiple_choice = poll.multiple_choice;
+        tL_poll.open_answers = poll.open_answers;
+        tL_poll.revoting_disabled = poll.revoting_disabled;
+        tL_poll.shuffle_answers = poll.shuffle_answers;
+        tL_poll.subscribers_only = poll.subscribers_only;
+        tL_poll.countries_iso2 = poll.countries_iso2;
+        tL_poll.hide_results_until_close = poll.hide_results_until_close;
+        tL_poll.creator = poll.creator;
+        tL_poll.quiz = poll.quiz;
+        tL_poll.answers = new ArrayList<>(tL_messageMediaPoll.poll.answers);
+        ArrayList<TLRPC.PollAnswer> arrayList3 = tL_messageMediaPoll.poll.answers;
+        int size = arrayList3.size();
+        int i = 0;
+        while (i < size) {
+            TLRPC.PollAnswer pollAnswer = arrayList3.get(i);
+            i++;
+            new TLRPC.TL_inputPollAnswer().text = pollAnswer.text;
+        }
+        TLRPC.Poll poll2 = tL_inputMediaPoll.poll;
+        TLRPC.Poll poll3 = tL_messageMediaPoll.poll;
+        poll2.question = poll3.question;
+        poll2.close_period = poll3.close_period;
+        poll2.close_date = poll3.close_date;
+        poll2.hash = poll3.hash;
+        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
+            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
+            tL_inputMediaPoll.solution = pollResults2.solution;
+            tL_inputMediaPoll.solution_entities = pollResults2.solution_entities;
+            tL_inputMediaPoll.flags |= 2;
+        }
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            tL_inputMediaPoll.correct_answers = new ArrayList<>(arrayList2);
+            tL_inputMediaPoll.flags |= 1;
+        }
+        if (uj8Var != null) {
+            SparseArray sparseArray = uj8Var.a;
+            int size2 = sparseArray.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                int keyAt = sparseArray.keyAt(i2);
+                lj8 lj8Var = (lj8) sparseArray.valueAt(i2);
+                if (lj8Var instanceof qj8) {
+                    TLRPC.TL_inputMediaWebPage tL_inputMediaWebPage = new TLRPC.TL_inputMediaWebPage();
+                    tL_inputMediaWebPage.url = ((qj8) lj8Var).b;
+                    tL_inputMediaWebPage.optional = true;
+                    uj8.k(tL_inputMediaPoll, keyAt, tL_inputMediaWebPage);
+                } else if (lj8Var instanceof sj8) {
+                    uj8.k(tL_inputMediaPoll, keyAt, cwb.h(((sj8) lj8Var).b));
+                } else if (lj8Var instanceof vj8) {
+                    TLRPC.TL_inputMediaDocument tL_inputMediaDocument = new TLRPC.TL_inputMediaDocument();
+                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                    TLRPC.Document document = ((vj8) lj8Var).b;
+                    tL_inputDocument.id = document.id;
+                    tL_inputDocument.access_hash = document.access_hash;
+                    tL_inputDocument.file_reference = document.file_reference;
+                    tL_inputMediaDocument.id = tL_inputDocument;
+                    uj8.k(tL_inputMediaPoll, keyAt, tL_inputMediaDocument);
+                }
             }
-        } else {
-            if (b == 28) {
-                i2 = 1;
-            } else {
-                i2 = 0;
+            int size3 = sparseArray.size();
+            for (int i3 = 0; i3 < size3; i3++) {
+                int keyAt2 = sparseArray.keyAt(i3);
+                lj8 lj8Var2 = (lj8) sparseArray.valueAt(i3);
+                if (lj8Var2 instanceof qj8) {
+                    TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = new TLRPC.TL_messageMediaWebPage();
+                    TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
+                    tL_messageMediaWebPage.webpage = tL_webPage;
+                    String str2 = ((qj8) lj8Var2).b;
+                    tL_webPage.display_url = str2;
+                    tL_webPage.url = str2;
+                    uj8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaWebPage);
+                } else if (lj8Var2 instanceof sj8) {
+                    uj8.l(tL_messageMediaPoll, keyAt2, ((sj8) lj8Var2).b);
+                } else if (lj8Var2 instanceof vj8) {
+                    TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                    tL_messageMediaDocument.document = ((vj8) lj8Var2).b;
+                    uj8.l(tL_messageMediaPoll, keyAt2, tL_messageMediaDocument);
+                }
             }
-            m94 m94Var2 = new m94(i2, xk8Var.J0, context);
-            m94Var2.b.setOnScrollListener(new qk8(xk8Var, (byte) 0));
-            m94Var = m94Var2;
         }
-        this.f = m94Var;
-        addView(m94Var);
-        this.e = m94Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setGravity(1);
-        int i3 = aob.j5;
-        qd4.w(textView, i3, xk8Var.J0, 1, 20.0f);
-        addView(textView, tre.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
-        p66 p66Var = new p66(context, null);
-        this.c = p66Var;
-        p66Var.setGravity(1);
-        p66Var.setTextSize(1, 15.0f);
-        yob.X(p66Var, i3, xk8Var.J0);
-        if (!xk8Var.y1) {
-            p66Var.setLines(2);
-        }
-        addView(p66Var, tre.t(-1, -2, 1, 21, 10, 21, 16));
-        setImportantForAccessibility(2);
-        setClipChildren(false);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.f) {
-            if (view instanceof lg0) {
-                setTranslationY(0.0f);
-                return super.drawChild(canvas, view, j);
-            }
-            setTranslationY(this.n.F1);
-            canvas.save();
-            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        ViewGroup viewGroup = this.f;
-        boolean z = viewGroup instanceof lg0;
-        xk8 xk8Var = this.n;
-        if (z) {
-            ((lg0) viewGroup).setTopOffset(xk8Var.F1);
-        }
-        viewGroup.getLayoutParams().height = xk8Var.t1;
-        p66 p66Var = this.c;
-        p66Var.setVisibility(0);
-        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-        if (this.h) {
-            viewGroup.getLayoutParams().height = getMeasuredHeight() - hl.L(16.0f);
-            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = hl.L(16.0f);
-            textView.setVisibility(8);
-            p66Var.setVisibility(8);
-            super.onMeasure(i, i2);
-        }
+        this.a = tL_messageMediaPoll;
+        this.b = tL_inputMediaPoll;
     }
 }

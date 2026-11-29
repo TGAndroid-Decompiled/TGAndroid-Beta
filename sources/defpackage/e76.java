@@ -1,42 +1,24 @@
 package defpackage;
-public final class e76 extends y1 {
-    public final c76 a;
-    public boolean b;
-    public int c;
 
-    public e76(c76 c76Var) {
-        this.a = c76Var;
+import android.content.Context;
+import android.view.View;
+public final class e76 extends jd0 {
+    public final d91 e;
+
+    public e76(d91 d91Var, Context context) {
+        super(context, false);
+        this.e = d91Var;
     }
 
     @Override
-    public final boolean b(hk0 hk0Var) {
-        if (!(hk0Var instanceof j76)) {
-            return false;
+    public final void onMeasure(int i, int i2) {
+        int h;
+        int min = Math.min(3, ((g76) this.e.d).x);
+        if (min == 0) {
+            h = 0;
+        } else {
+            h = bq1.h(min, 1, 20, 32);
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
-    }
-
-    @Override
-    public final qk2 h(mp3 mp3Var) {
-        if (mp3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return qk2.a(mp3Var.b);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hm.L(h), 1073741824), i2);
     }
 }

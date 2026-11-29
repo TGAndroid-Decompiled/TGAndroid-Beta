@@ -2,45 +2,45 @@ package defpackage;
 
 import android.os.Bundle;
 import java.util.HashMap;
-public final class u9 implements f36 {
+public final class u9 implements c56 {
     public final String a;
-    public final s9 b;
+    public final r9 b;
     public final t9 c;
-    public final jq2 d;
+    public final pr2 d;
 
-    public u9(jq2 jq2Var, String str, s9 s9Var, t9 t9Var) {
-        this.d = jq2Var;
+    public u9(pr2 pr2Var, String str, r9 r9Var, t9 t9Var) {
+        this.d = pr2Var;
         this.a = str;
-        this.b = s9Var;
+        this.b = r9Var;
         this.c = t9Var;
     }
 
     @Override
-    public final void b(i36 i36Var, y26 y26Var) {
-        boolean equals = y26.ON_START.equals(y26Var);
+    public final void b(f56 f56Var, v46 v46Var) {
+        boolean equals = v46.ON_START.equals(v46Var);
         String str = this.a;
-        jq2 jq2Var = this.d;
+        pr2 pr2Var = this.d;
         if (equals) {
-            HashMap hashMap = jq2Var.e;
-            Bundle bundle = jq2Var.g;
-            HashMap hashMap2 = jq2Var.f;
-            s9 s9Var = this.b;
+            HashMap hashMap = pr2Var.e;
+            Bundle bundle = pr2Var.g;
+            HashMap hashMap2 = pr2Var.f;
+            r9 r9Var = this.b;
             t9 t9Var = this.c;
-            hashMap.put(str, new w9(s9Var, t9Var));
+            hashMap.put(str, new w9(r9Var, t9Var));
             if (hashMap2.containsKey(str)) {
                 Object obj = hashMap2.get(str);
                 hashMap2.remove(str);
-                s9Var.k(obj);
+                r9Var.c(obj);
             }
-            r9 r9Var = (r9) bundle.getParcelable(str);
-            if (r9Var != null) {
+            q9 q9Var = (q9) bundle.getParcelable(str);
+            if (q9Var != null) {
                 bundle.remove(str);
-                s9Var.k(t9Var.a(r9Var.b, r9Var.a));
+                r9Var.c(t9Var.a(q9Var.b, q9Var.a));
             }
-        } else if (y26.ON_STOP.equals(y26Var)) {
-            jq2Var.e.remove(str);
-        } else if (y26.ON_DESTROY.equals(y26Var)) {
-            jq2Var.e(str);
+        } else if (v46.ON_STOP.equals(v46Var)) {
+            pr2Var.e.remove(str);
+        } else if (v46.ON_DESTROY.equals(v46Var)) {
+            pr2Var.e(str);
         }
     }
 }

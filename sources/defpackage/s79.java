@@ -1,8 +1,39 @@
 package defpackage;
+public final class s79 implements r21 {
+    @Override
+    public final boolean a() {
+        return true;
+    }
 
-import android.view.View;
-public interface s79 {
-    void b(View view);
+    @Override
+    public final boolean d() {
+        return true;
+    }
 
-    void c();
+    @Override
+    public final int e(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return hm.m;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(v31 v31Var) {
+    }
+
+    @Override
+    public final void g(v31 v31Var) {
+    }
 }

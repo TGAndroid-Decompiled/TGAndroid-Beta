@@ -1,39 +1,35 @@
 package defpackage;
-public final class nf1 extends bb2 {
-    public int W;
-    public fv0 X;
-    public final wf1 Y;
 
-    public nf1(wf1 wf1Var, d79 d79Var, vnb vnbVar) {
-        super(null, d79Var, vnbVar);
-        this.Y = wf1Var;
-        this.W = -1;
+import android.app.Activity;
+import android.content.Context;
+public final class nf1 extends rf1 {
+    public final byte K = 0;
+    public final t99 L;
+
+    public nf1(of1 of1Var, Activity activity, wqb wqbVar) {
+        super(activity, wqbVar);
+        this.L = of1Var;
+        this.a = true;
     }
 
     @Override
-    public final void N() {
-        super.N();
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
+    public final String getUsernameEditable() {
+        byte b = this.K;
+        t99 t99Var = this.L;
+        switch (b) {
+            case 0:
+                return ((of1) t99Var).c.r;
+            default:
+                l7 l7Var = ((wa2) t99Var).c.i3.b;
+                if (l7Var == null) {
+                    return null;
+                }
+                return l7Var.getText().toString();
         }
-        fv0 fv0Var2 = new fv0(this, (byte) 24);
-        this.X = fv0Var2;
-        hl.c3(fv0Var2);
     }
 
-    @Override
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(wf1.R0, this.W, false);
-        }
-        fv0 fv0Var = this.X;
-        if (fv0Var != null) {
-            hl.r(fv0Var);
-            this.X = null;
-        }
-        if (f11.a) {
-            cc4.b("admin logs chatItemAnimator disable notifications");
-        }
+    public nf1(wa2 wa2Var, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.L = wa2Var;
     }
 }

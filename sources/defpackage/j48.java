@@ -1,45 +1,64 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class j48 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import org.telegram.ui.p;
+public final class j48 implements OnCompleteListener, fe, pz2 {
     public final byte a;
-    public final PeerConnection b;
-    public final MediaStream c;
+    public final p b;
 
-    public j48(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+    public j48(p pVar, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+        this.b = pVar;
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override
-    public final void run() {
+    public final void E(mz2 mz2Var) {
         byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
+        p pVar = this.b;
         switch (b) {
-            case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
+            case 2:
+                pVar.B0 = mz2Var;
+                pVar.f[4].setText(mz2Var.a);
                 return;
             default:
-                peerConnection.lambda$dispose$47(mediaStream);
+                pVar.B0 = mz2Var;
+                pVar.f[4].setText(mz2Var.a);
+                pVar.C0 = mz2Var.d;
                 return;
         }
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
+    public final void onComplete(Task task) {
+        if (task.isSuccessful()) {
+            FrameLayout frameLayout = this.b.P;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(0);
+                return;
+            }
+            return;
+        }
+        fd4.e("isReadyToPay failed", task.getException());
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.O0(pVar.S0[0]);
+                return;
+            case 2:
+            default:
+                pVar.J0(true);
+                pVar.E0();
+                return;
+            case 3:
+                pVar.G0(true);
+                return;
+        }
     }
 }

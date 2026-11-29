@@ -1,30 +1,36 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class iv2 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public final ArrayList e = new ArrayList(4);
-    public final ArrayList f = new ArrayList(4);
-    public final ArrayList g = new ArrayList(4);
-    public final ArrayList h = new ArrayList(4);
-    public String i;
-    public String j;
-    public boolean k;
-    public int l;
-    public TLRPC.User m;
+import org.telegram.ui.ContactsActivity;
+public final class iv2 implements hh7 {
+    public final byte a;
+    public final ContactsActivity b;
 
-    public static String a(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return str.substring(0, 1);
+    public iv2(ContactsActivity contactsActivity, byte b) {
+        this.a = b;
+        this.b = contactsActivity;
+    }
+
+    @Override
+    public final void a(int i) {
+        boolean z;
+        byte b = this.a;
+        ContactsActivity contactsActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                contactsActivity.Y = z;
+                if (i != 0) {
+                    contactsActivity.c0(false);
+                    return;
+                }
+                return;
+            default:
+                contactsActivity.j0(i);
+                return;
         }
-        if (!TextUtils.isEmpty(str2)) {
-            return str2.substring(0, 1);
-        }
-        return "#";
     }
 }

@@ -1,13 +1,11 @@
 package defpackage;
-public final class fq4 implements oq4 {
-    public final gp4 a;
-
-    public fq4(gp4 gp4Var) {
-        this.a = gp4Var;
-    }
-
-    @Override
-    public final void a() {
-        this.a.getClass();
-    }
+public final class fq4 {
+    public float[] a;
+    public byte b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 }

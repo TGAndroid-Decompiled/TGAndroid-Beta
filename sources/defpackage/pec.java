@@ -1,35 +1,28 @@
 package defpackage;
-
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class pec implements Runnable {
+public final class pec implements rfc {
     public final byte a;
-    public final VideoEncodingService b;
+    public final uec b;
 
-    public pec(VideoEncodingService videoEncodingService, byte b) {
+    public pec(uec uecVar, byte b) {
         this.a = b;
-        this.b = videoEncodingService;
+        this.b = uecVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
+        uec uecVar = this.b;
         switch (b) {
             case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
+                ((Boolean) obj).getClass();
+                uecVar.dismiss();
                 return;
             default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                so6 so6Var = MediaController.z().b0;
-                if (so6Var != null) {
-                    videoEncodingService.a(so6Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
+                uecVar.i2 = (String) obj;
+                mpa mpaVar = uecVar.p2;
+                hm.r(mpaVar);
+                hm.d3(mpaVar, 350L);
+                return;
         }
     }
 }

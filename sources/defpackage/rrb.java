@@ -1,145 +1,109 @@
 package defpackage;
-public final class rrb implements xt6, wt6 {
-    public final xt6 a;
-    public final long b;
-    public wt6 c;
 
-    public rrb(xt6 xt6Var, long j) {
-        this.a = xt6Var;
-        this.b = j;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Cells.f;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+public final class rrb extends f {
+    public final byte r3 = 1;
+    public final Object s3;
+
+    public rrb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
+        super(context, eVar, i, arrayList, arrayList2);
+        this.s3 = f0Var;
     }
 
     @Override
-    public final void a(xt6 xt6Var) {
-        wt6 wt6Var = this.c;
-        wt6Var.getClass();
-        wt6Var.a(this);
-    }
-
-    @Override
-    public final long c(e74[] e74VarArr, boolean[] zArr, at9[] at9VarArr, boolean[] zArr2, long j) {
-        at9[] at9VarArr2 = new at9[at9VarArr.length];
-        int i = 0;
-        while (true) {
-            at9 at9Var = null;
-            if (i >= at9VarArr.length) {
-                break;
-            }
-            qrb qrbVar = (qrb) at9VarArr[i];
-            if (qrbVar != null) {
-                at9Var = qrbVar.a;
-            }
-            at9VarArr2[i] = at9Var;
-            i++;
-        }
-        xt6 xt6Var = this.a;
-        long j2 = this.b;
-        long c = xt6Var.c(e74VarArr, zArr, at9VarArr2, zArr2, j - j2);
-        for (int i2 = 0; i2 < at9VarArr.length; i2++) {
-            at9 at9Var2 = at9VarArr2[i2];
-            if (at9Var2 == null) {
-                at9VarArr[i2] = null;
-            } else {
-                at9 at9Var3 = at9VarArr[i2];
-                if (at9Var3 == null || ((qrb) at9Var3).a != at9Var2) {
-                    at9VarArr[i2] = new qrb(at9Var2, j2);
+    public final void E1(arb arbVar) {
+        boolean z;
+        String M0;
+        String str;
+        String str2;
+        CharSequence[] charSequenceArr;
+        boolean z2;
+        int[] iArr;
+        switch (this.r3) {
+            case 0:
+                f0 f0Var = ((f0) this.s3).e.a;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if ((arbVar.G == null || arbVar.V) && themeActivity.f != 1) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                        if (arbVar.b == null) {
+                            charSequenceArr = new CharSequence[]{null, nd6.M0(2131750791, "ExportTheme")};
+                            iArr = new int[]{0, 2131232371};
+                            z2 = false;
+                        } else {
+                            TLRPC.TL_theme tL_theme = arbVar.G;
+                            if (tL_theme != null && tL_theme.isDefault) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            String M02 = nd6.M0(2131745155, "ShareFile");
+                            String M03 = nd6.M0(2131750791, "ExportTheme");
+                            TLRPC.TL_theme tL_theme2 = arbVar.G;
+                            if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
+                                M0 = null;
+                            } else {
+                                M0 = nd6.M0(2131751268, "Edit");
+                            }
+                            TLRPC.TL_theme tL_theme3 = arbVar.G;
+                            if (tL_theme3 != null && tL_theme3.creator) {
+                                str = nd6.M0(2131743766, "ThemeSetUrl");
+                            } else {
+                                str = null;
+                            }
+                            if (z) {
+                                str2 = nd6.M0(2131751531, "Delete");
+                            } else {
+                                str2 = null;
+                            }
+                            boolean z3 = z;
+                            charSequenceArr = new CharSequence[]{M02, M03, M0, str, str2};
+                            z2 = z3;
+                            iArr = new int[]{2131232369, 2131232371, 2131232122, 2131232209, 2131232114};
+                        }
+                        oi oiVar = new oi(f0Var, arbVar, (byte) 14);
+                        ie ieVar = alertDialog$Builder.a;
+                        ieVar.Q = charSequenceArr;
+                        ieVar.R = iArr;
+                        ieVar.N = oiVar;
+                        themeActivity.showDialog(ieVar);
+                        if (z2) {
+                            ieVar.l(ieVar.O0.size() - 1, brb.w0(null, brb.q7, false), brb.w0(null, brb.p7, false));
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-            }
+                return;
+            default:
+                return;
         }
-        return c + j2;
     }
 
     @Override
-    public final void d() {
-        String str = gcc.a;
-        this.a.d();
-    }
-
-    @Override
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override
-    public final void f(i8a i8aVar) {
-        xt6 xt6Var = (xt6) i8aVar;
-        wt6 wt6Var = this.c;
-        wt6Var.getClass();
-        wt6Var.f(this);
-    }
-
-    @Override
-    public final long h() {
-        long h = this.a.h();
-        if (h == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
+    public final void F1() {
+        byte b = this.r3;
+        Object obj = this.s3;
+        switch (b) {
+            case 0:
+                ((f0) obj).e.F0(false);
+                return;
+            default:
+                ((my0) ((jcd) obj).b).y0.run();
+                return;
         }
-        return h + this.b;
     }
 
-    @Override
-    public final long j(long j, az9 az9Var) {
-        long j2 = this.b;
-        return this.a.j(j - j2, az9Var) + j2;
-    }
-
-    @Override
-    public final void l() {
-        this.a.l();
-    }
-
-    @Override
-    public final long m(long j) {
-        long j2 = this.b;
-        return this.a.m(j - j2) + j2;
-    }
-
-    @Override
-    public final void n(long j) {
-        this.a.n(j - this.b);
-    }
-
-    @Override
-    public final long p() {
-        long p = this.a.p();
-        if (p == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        return p + this.b;
-    }
-
-    @Override
-    public final void q(wt6 wt6Var, long j) {
-        this.c = wt6Var;
-        this.a.q(this, j - this.b);
-    }
-
-    @Override
-    public final u1c r() {
-        return this.a.r();
-    }
-
-    @Override
-    public final boolean s(xa6 xa6Var) {
-        ?? obj = new Object();
-        long j = xa6Var.a;
-        obj.b = xa6Var.b;
-        obj.c = xa6Var.c;
-        obj.a = j - this.b;
-        return this.a.s(new xa6(obj));
-    }
-
-    @Override
-    public final long t() {
-        long t = this.a.t();
-        if (t == Long.MIN_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return t + this.b;
-    }
-
-    @Override
-    public final void u(long j) {
-        this.a.u(j - this.b);
+    public rrb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, jcd jcdVar) {
+        super(context, eVar, 2, arrayList, arrayList2);
+        this.s3 = jcdVar;
     }
 }

@@ -11,13 +11,13 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ThemeEditorView;
-public class BubbleActivity extends ug0 implements sk5 {
+public class BubbleActivity extends uh0 implements mm5 {
     public static BubbleActivity b0;
     public boolean Q;
     public final ArrayList R = new ArrayList();
-    public fz7 S;
+    public o18 S;
     public ActionBarLayout T;
-    public dr3 U;
+    public ls3 U;
     public Intent V;
     public boolean W;
     public int X;
@@ -29,17 +29,17 @@ public class BubbleActivity extends ug0 implements sk5 {
         if (this.S == null) {
             return;
         }
-        xea.w = true;
+        rha.w = true;
         if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
             SecretMediaViewer.d().c(false, false);
-        } else if (PhotoViewer.C0() && PhotoViewer.q0().V0()) {
-            PhotoViewer.q0().A(false, true);
+        } else if (PhotoViewer.C0() && PhotoViewer.r0().V0()) {
+            PhotoViewer.r0().z(false, true);
         } else if (o.F() && o.u().W) {
             o.u().l(false, true);
         }
         this.S.m(false, -1, -1, null);
-        xea.B = true;
-        this.S.setDelegate(new tg0(this, (byte) 16));
+        rha.B = true;
+        this.S.setDelegate(new zg0(this, (byte) 18));
     }
 
     @Override
@@ -60,7 +60,7 @@ public class BubbleActivity extends ug0 implements sk5 {
         if (!this.Q) {
             p1 p1Var = this.Z;
             if (p1Var != null) {
-                hl.r(p1Var);
+                hm.r(p1Var);
                 this.Z = null;
             }
             this.Q = true;
@@ -71,18 +71,18 @@ public class BubbleActivity extends ug0 implements sk5 {
     }
 
     @Override
-    public final boolean l(ActionBarLayout actionBarLayout, tk5 tk5Var) {
-        org.telegram.ui.ActionBar.e eVar = tk5Var.a;
+    public final boolean l(ActionBarLayout actionBarLayout, nm5 nm5Var) {
+        org.telegram.ui.ActionBar.e eVar = nm5Var.a;
         return true;
     }
 
     @Override
     public final void onActivityResult(int i, int i2, Intent intent) {
-        am2 am2Var;
+        hn2 hn2Var;
         super.onActivityResult(i, i2, intent);
         ThemeEditorView themeEditorView = ThemeEditorView.p;
-        if (themeEditorView != null && (am2Var = themeEditorView.m) != null) {
-            am2Var.E(i, i2, intent);
+        if (themeEditorView != null && (hn2Var = themeEditorView.m) != null) {
+            hn2Var.v(i, i2, intent);
         }
         if (!this.T.getFragmentStack().isEmpty()) {
             ((org.telegram.ui.ActionBar.e) this.T.getFragmentStack().get(this.T.getFragmentStack().size() - 1)).onActivityResultFragment(i, i2, intent);
@@ -95,8 +95,8 @@ public class BubbleActivity extends ug0 implements sk5 {
             super.onBackPressed();
         } else if (this.S.getVisibility() == 0) {
             finish();
-        } else if (PhotoViewer.q0().V0()) {
-            PhotoViewer.q0().A(true, false);
+        } else if (PhotoViewer.r0().V0()) {
+            PhotoViewer.r0().z(true, false);
         } else {
             this.T.G();
         }
@@ -104,8 +104,8 @@ public class BubbleActivity extends ug0 implements sk5 {
 
     @Override
     public final void onConfigurationChanged(Configuration configuration) {
-        hl.v(this, configuration);
-        hl.r3(getWindow());
+        hm.v(this, configuration);
+        hm.r3(getWindow());
         super.onConfigurationChanged(configuration);
     }
 
@@ -116,39 +116,39 @@ public class BubbleActivity extends ug0 implements sk5 {
         requestWindowFeature(1);
         setTheme(2131755318);
         getWindow().setBackgroundDrawable(new y9((byte) 0));
-        if (!xea.r.isEmpty() && !xea.z) {
+        if (!rha.r.isEmpty() && !rha.z) {
             try {
                 getWindow().setFlags(8192, 8192);
-                hl.f2();
+                hm.f2();
             } catch (Exception e) {
-                cc4.g(e, true);
+                fd4.g(e, true);
             }
         }
         super.onCreate(bundle);
-        if (!xea.r.isEmpty() && xea.w) {
-            xea.A = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (!rha.r.isEmpty() && rha.w) {
+            rha.A = (int) (SystemClock.elapsedRealtime() / 1000);
         }
-        Typeface typeface = hl.a;
-        aob.S(this);
-        aob.J(this, false);
+        Typeface typeface = hm.a;
+        brb.S(this);
+        brb.J(this, false);
         ActionBarLayout actionBarLayout = new ActionBarLayout(this, false);
         this.T = actionBarLayout;
         actionBarLayout.setInBubbleMode(true);
         this.T.setRemoveActionBarExtraHeight(true);
-        dr3 dr3Var = new dr3(this);
-        this.U = dr3Var;
-        setContentView(dr3Var, new ViewGroup.LayoutParams(-1, -1));
+        ls3 ls3Var = new ls3(this);
+        this.U = ls3Var;
+        setContentView(ls3Var, new ViewGroup.LayoutParams(-1, -1));
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        this.U.addView(relativeLayout, tre.c(-1.0f, -1));
-        relativeLayout.addView(this.T.getView(), tre.w(-1, -1));
+        this.U.addView(relativeLayout, dve.c(-1.0f, -1));
+        relativeLayout.addView(this.T.getView(), dve.w(-1, -1));
         this.U.setParentActionBarLayout(this.T);
         this.T.setDrawerLayoutContainer(this.U);
         this.T.setFragmentStack(this.R);
         this.T.setDelegate(this);
-        fz7 fz7Var = new fz7(this);
-        this.S = fz7Var;
-        this.U.addView(fz7Var, tre.c(-1.0f, -1));
-        jn7.e().k(jn7.n4, this);
+        o18 o18Var = new o18(this);
+        this.S = o18Var;
+        this.U.addView(o18Var, dve.c(-1.0f, -1));
+        op7.e().k(op7.n4, this);
         this.T.Z();
         Intent intent = getIntent();
         if (bundle != null) {
@@ -156,7 +156,7 @@ public class BubbleActivity extends ug0 implements sk5 {
         } else {
             z = false;
         }
-        z(intent, false, z, false, yac.t0);
+        z(intent, false, z, false, aec.t0);
         b0 = this;
     }
 
@@ -165,13 +165,13 @@ public class BubbleActivity extends ug0 implements sk5 {
         super.onDestroy();
         int i = this.P;
         if (i != -1) {
-            ip7.l0.c(new dp2((fn7) ip7.n(k5.a(i).a), false, this.a0, (byte) 1));
+            nr7.l0.c(new jq2((kp7) nr7.n(k5.a(i).a), false, this.a0, (byte) 1));
             ConnectionsManager.getInstance(k5.a(this.P).a).setAppPaused(false, false);
         }
         if (!this.Q) {
             p1 p1Var = this.Z;
             if (p1Var != null) {
-                hl.r(p1Var);
+                hm.r(p1Var);
                 this.Z = null;
             }
             this.Q = true;
@@ -189,7 +189,7 @@ public class BubbleActivity extends ug0 implements sk5 {
     @Override
     public final void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        z(intent, true, false, false, yac.t0);
+        z(intent, true, false, false, aec.t0);
     }
 
     @Override
@@ -199,28 +199,28 @@ public class BubbleActivity extends ug0 implements sk5 {
         org.telegram.messenger.a.E = true;
         p1 p1Var = this.Z;
         if (p1Var != null) {
-            hl.r(p1Var);
+            hm.r(p1Var);
             this.Z = null;
         }
-        if (!xea.r.isEmpty()) {
-            xea.A = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (!rha.r.isEmpty()) {
+            rha.A = (int) (SystemClock.elapsedRealtime() / 1000);
             p1 p1Var2 = new p1(this, (byte) 10);
             this.Z = p1Var2;
-            if (xea.w) {
-                hl.d3(p1Var2, 1000L);
+            if (rha.w) {
+                hm.d3(p1Var2, 1000L);
             } else {
-                int i = xea.x;
+                int i = rha.x;
                 if (i != 0) {
-                    hl.d3(p1Var2, (i * 1000) + 1000);
+                    hm.d3(p1Var2, (i * 1000) + 1000);
                 }
             }
         } else {
-            xea.A = 0;
+            rha.A = 0;
         }
-        xea.x();
-        fz7 fz7Var = this.S;
-        if (fz7Var != null) {
-            fz7Var.k();
+        rha.x();
+        o18 o18Var = this.S;
+        if (o18Var != null) {
+            o18Var.k();
         }
         b0 = null;
     }
@@ -234,7 +234,7 @@ public class BubbleActivity extends ug0 implements sk5 {
         if (!this.T.getFragmentStack().isEmpty()) {
             ((org.telegram.ui.ActionBar.e) this.T.getFragmentStack().get(this.T.getFragmentStack().size() - 1)).onRequestPermissionsResultFragment(i, strArr, iArr);
         }
-        mkc.h(iArr, i);
+        pnc.h(iArr, i);
     }
 
     @Override
@@ -244,15 +244,15 @@ public class BubbleActivity extends ug0 implements sk5 {
         org.telegram.messenger.a.E = false;
         p1 p1Var = this.Z;
         if (p1Var != null) {
-            hl.r(p1Var);
+            hm.r(p1Var);
             this.Z = null;
         }
-        if (hl.n2(true)) {
+        if (hm.n2(true)) {
             A();
         }
-        if (xea.A != 0) {
-            xea.A = 0;
-            xea.x();
+        if (rha.A != 0) {
+            rha.A = 0;
+            rha.x();
         }
         int visibility = this.S.getVisibility();
         ActionBarLayout actionBarLayout = this.T;
@@ -266,19 +266,19 @@ public class BubbleActivity extends ug0 implements sk5 {
     }
 
     public final void z(Intent intent, boolean z, boolean z2, boolean z3, int i) {
-        zu1 zu1Var;
-        if (!z3 && (hl.n2(true) || xea.B)) {
+        zv1 zv1Var;
+        if (!z3 && (hm.n2(true) || rha.B)) {
             A();
             this.V = intent;
             this.W = z;
             this.Y = z2;
             this.X = i;
-            yac.h(i).u(false);
+            aec.h(i).u(false);
             return;
         }
-        int intExtra = intent.getIntExtra("currentAccount", yac.t0);
+        int intExtra = intent.getIntExtra("currentAccount", aec.t0);
         this.P = intExtra;
-        if (!yac.q(intExtra)) {
+        if (!aec.q(intExtra)) {
             finish();
             return;
         }
@@ -293,20 +293,20 @@ public class BubbleActivity extends ug0 implements sk5 {
                 this.a0 = -longExtra;
                 bundle.putLong("chat_id", longExtra);
             }
-            zu1Var = new zu1(bundle);
-            zu1Var.setInBubbleMode(true);
-            zu1Var.setCurrentAccount(this.P);
+            zv1Var = new zv1(bundle);
+            zv1Var.setInBubbleMode(true);
+            zv1Var.setCurrentAccount(this.P);
         } else {
-            zu1Var = null;
+            zv1Var = null;
         }
-        if (zu1Var == null) {
+        if (zv1Var == null) {
             finish();
             return;
         }
-        jn7.f(this.P).k(jn7.s, Long.valueOf(this.a0));
+        op7.f(this.P).k(op7.s, Long.valueOf(this.a0));
         this.T.Z();
-        this.T.b(-1, zu1Var);
-        ip7.l0.c(new dp2((fn7) ip7.n(k5.a(this.P).a), true, this.a0, (byte) 1));
+        this.T.b(-1, zv1Var);
+        nr7.l0.c(new jq2((kp7) nr7.n(k5.a(this.P).a), true, this.a0, (byte) 1));
         ConnectionsManager.getInstance(k5.a(this.P).a).setAppPaused(false, false);
         this.T.e0();
     }

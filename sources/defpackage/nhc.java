@@ -1,24 +1,33 @@
 package defpackage;
-public abstract class nhc {
-    public final ohc a = new ohc();
 
-    public final void a() {
-        ohc ohcVar = this.a;
-        if (!ohcVar.d) {
-            ohcVar.d = true;
-            synchronized (ohcVar.a) {
-                for (AutoCloseable autoCloseable : ohcVar.b.values()) {
-                    ohc.a(autoCloseable);
-                }
-                for (AutoCloseable autoCloseable2 : ohcVar.c) {
-                    ohc.a(autoCloseable2);
-                }
-                ohcVar.c.clear();
-            }
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class nhc extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public ohc b;
+    public byte c;
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
         }
-        b();
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
-    public void b() {
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (!TextUtils.isEmpty(this.a)) {
+            outputSerializedData.writeString(this.a);
+        }
     }
 }

@@ -1,39 +1,88 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.TextView;
-public final class uy7 implements ValueAnimator.AnimatorUpdateListener {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class uy7 extends FrameLayout {
     public final byte a;
-    public final fz7 b;
+    public final wdb b;
 
-    public uy7(fz7 fz7Var, byte b) {
+    public uy7(wdb wdbVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = fz7Var;
+        switch (b) {
+            case 1:
+                this.b = wdbVar;
+                super(context);
+                return;
+            default:
+                this.b = wdbVar;
+                setWillNotDraw(false);
+                return;
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fz7 fz7Var = this.b;
-        switch (b) {
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 1:
+                if (this.b.g2) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fz7Var.b0 = floatValue;
-                fz7Var.h(floatValue);
-                fz7Var.setAlpha(fz7Var.b0);
+                super.onDraw(canvas);
+                wdb wdbVar = this.b;
+                Paint paint = wdbVar.h1;
+                ux7 ux7Var = wdbVar.b1;
+                paint.setAlpha((int) ((1.0f - wdbVar.j1) * ux7Var.getAlpha() * 20.0f));
+                RectF rectF = hm.P;
+                ux7Var.b(rectF);
+                iz7 iz7Var = wdbVar.J0;
+                int top = iz7Var.getTop();
+                float translationY = ux7Var.getTranslationY() + iz7Var.getTranslationY() + ux7Var.getTop() + top;
+                float f = rectF.left;
+                fy7 fy7Var = wdbVar.c1;
+                rectF.set(hm.R1(f, fy7Var.getLeft(), wdbVar.j1), hm.R1(rectF.top + translationY, fy7Var.getTop() - fy7Var.getTranslationY(), wdbVar.j1), hm.R1(rectF.right, fy7Var.getRight(), wdbVar.j1), hm.R1(translationY + rectF.bottom, fy7Var.getBottom() - fy7Var.getTranslationY(), wdbVar.j1));
+                float L = hm.L(hm.U1(wdbVar.j1, 32, 16));
+                Paint paint2 = wdbVar.i1;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * wdbVar.j1));
+                canvas.drawRoundRect(rectF, L, L, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, L, L, paint);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = fz7Var.e;
-                b6Var.setScaleX(hl.R1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(hl.R1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(hl.R1(0.0f, 1.0f, floatValue2));
-                TextView textView = fz7Var.x;
-                textView.setScaleX(hl.R1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(hl.R1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(hl.R1(1.0f, 0.0f, floatValue2));
-                fz7Var.s.setAlpha(hl.R1(0.0f, 1.0f, floatValue2));
+                super.onDraw(canvas);
                 return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0) {
+                    wdb wdbVar = this.b;
+                    if (wdbVar.k1) {
+                        wdbVar.O0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return false;
         }
     }
 }

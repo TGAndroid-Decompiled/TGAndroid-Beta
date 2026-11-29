@@ -1,5 +1,17 @@
 package defpackage;
+public final class xre implements et7 {
+    public static final xre a = new Object();
 
-import java.util.RandomAccess;
-public abstract class xre extends fje implements p0f, RandomAccess {
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,76 +1,42 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qp7 extends ka {
-    public int c;
-    public int d;
-    public String e;
-    public String f;
-    public vp7 g;
-    public int h;
-    public boolean i;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
+public final class qp7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final lc9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
 
-    public static qp7 b(int i, String str, boolean z) {
-        ?? kaVar = new ka(1, true);
-        kaVar.c = i;
-        kaVar.e = str;
-        kaVar.i = z;
-        return kaVar;
-    }
-
-    public static qp7 c(int i, String str, String str2) {
-        ?? kaVar = new ka(5, true);
-        kaVar.c = i;
-        kaVar.e = str;
-        kaVar.f = str2;
-        return kaVar;
-    }
-
-    public static qp7 d(int i, String str) {
-        ?? kaVar = new ka(4, true);
-        kaVar.c = i;
-        kaVar.e = str;
-        return kaVar;
-    }
-
-    @Override
-    public final boolean a(ka kaVar) {
-        if (this != kaVar) {
-            if (qp7.class == kaVar.getClass()) {
-                qp7 qp7Var = (qp7) kaVar;
-                if (this.c == qp7Var.c && this.d == qp7Var.d && this.h == qp7Var.h && this.i == qp7Var.i && Objects.equals(this.e, qp7Var.e) && Objects.equals(this.f, qp7Var.f) && this.g == qp7Var.g) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public qp7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, lc9[] lc9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
         }
-        return true;
+        this.h = bq7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = lc9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && qp7.class == obj.getClass()) {
-                qp7 qp7Var = (qp7) obj;
-                if (this.c == qp7Var.c && this.h == qp7Var.h) {
-                    if (this.a != 8) {
-                        if (this.d == qp7Var.d && Objects.equals(this.e, qp7Var.e)) {
-                            if (this.a != 6 && !Objects.equals(this.f, qp7Var.f)) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    if (this.g == qp7Var.g) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat == null && (i = this.g) != 0) {
+            IconCompat e = IconCompat.e(null, "", i);
+            this.b = e;
+            return e;
         }
-        return true;
+        return iconCompat;
     }
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class eqe implements et7 {
+    public static final eqe a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class eqe {
-    public static final Object a(sj7 sj7Var, zj8 zj8Var, Serializable serializable) {
-        sj7Var.getClass();
-        zj8Var.getClass();
-        Object obj = sj7Var.a.get(zj8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

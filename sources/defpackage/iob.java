@@ -1,39 +1,60 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class iob implements Runnable {
-    public final byte a;
-    public final ThemeActivity b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+public final class iob extends job {
+    public Drawable E;
+    public int F;
+    public boolean G;
+    public final wqb x;
+    public ColorDrawable y;
 
-    public iob(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    public iob(Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.x = wqbVar;
+    }
+
+    public void setBackground(boolean z) {
+        int i;
+        Context context = getContext();
+        if (z) {
+            i = 2131231234;
+        } else {
+            i = 2131231233;
+        }
+        int i2 = brb.b7;
+        wqb wqbVar = this.x;
+        Drawable V0 = brb.V0(context, i, brb.v0(i2, wqbVar));
+        ColorDrawable colorDrawable = new ColorDrawable(brb.v0(brb.a7, wqbVar));
+        this.y = colorDrawable;
+        this.E = V0;
+        go2 go2Var = new go2(colorDrawable, V0, 0, 0);
+        go2Var.x = true;
+        setBackground(go2Var);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 0:
-                themeActivity.b.g1(new job(themeActivity, (byte) 0), 700, true);
-                return;
-            default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(aob.x, aob.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
-                    }
-                } catch (Exception unused) {
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            ColorDrawable colorDrawable = this.y;
+            wqb wqbVar = this.x;
+            if (colorDrawable != null) {
+                colorDrawable.setColor(brb.v0(brb.a7, wqbVar));
+            }
+            if (this.E != null) {
+                int v0 = brb.v0(brb.b7, wqbVar);
+                if (v0 != this.F || !this.G) {
+                    this.F = v0;
+                    this.G = true;
+                    this.E.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
                 }
-                hl.c3(new hab(themeActivity, str, (byte) 5));
-                return;
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
     }
 }

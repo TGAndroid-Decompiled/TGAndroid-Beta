@@ -1,42 +1,24 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class k44 {
-    public final String a;
-    public final Enum b;
-    public volatile boolean c;
-    public volatile Enum d;
+import android.content.Context;
+import android.view.View;
+public final class k44 extends dbc {
+    public static final int b = 0;
 
-    public k44(String str, Enum r2) {
-        this.a = str;
-        this.b = r2;
+    static {
+        dbc.h(new dbc());
     }
 
-    public final Enum a() {
-        if (!this.c) {
-            synchronized (this) {
-                if (!this.c) {
-                    SharedPreferences sharedPreferences = aca.a;
-                    String str = this.a;
-                    Enum r2 = this.b;
-                    String string = sharedPreferences.getString(str, r2.name());
-                    if (string != null) {
-                        try {
-                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
-                        } catch (IllegalArgumentException unused) {
-                        }
-                    }
-                    this.d = r2;
-                    this.c = true;
-                }
-            }
-        }
-        return this.d;
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        l44 l44Var = (l44) view;
+        l44Var.n = (rfc) ebcVar.H;
+        l44Var.r = ebcVar;
+        l44Var.b(ebcVar.A, false);
     }
 
-    public final synchronized void b(Enum r3) {
-        this.d = r3;
-        this.c = true;
-        aca.a.edit().putString(this.a, r3.name()).apply();
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new l44(context, wqbVar);
     }
 }

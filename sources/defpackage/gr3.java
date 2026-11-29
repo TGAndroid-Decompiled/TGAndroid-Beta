@@ -1,89 +1,43 @@
 package defpackage;
+public final class gr3 implements Runnable {
+    public final byte a;
+    public final mr3 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
-public final class gr3 implements Parcelable {
-    public static final Parcelable.Creator<gr3> CREATOR = new g31((byte) 16);
-    public int a;
-    public final UUID b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-
-    public gr3(Parcel parcel) {
-        this.b = new UUID(parcel.readLong(), parcel.readLong());
-        this.c = parcel.readString();
-        String readString = parcel.readString();
-        String str = gcc.a;
-        this.d = readString;
-        this.e = parcel.createByteArray();
-    }
-
-    public final boolean a(UUID uuid) {
-        UUID uuid2 = o51.b;
-        UUID uuid3 = this.b;
-        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
-            return false;
-        }
-        return true;
+    public gr3(mr3 mr3Var, byte b) {
+        this.a = b;
+        this.b = mr3Var;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gr3)) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        mr3 mr3Var = this.b;
+        switch (b) {
+            case 0:
+                mr3Var.b();
+                return;
+            case 1:
+                mr3Var.e = false;
+                jr3 jr3Var = mr3Var.s;
+                if (jr3Var != null) {
+                    jr3Var.a(true);
+                    mr3Var.s = null;
+                }
+                lr3 lr3Var = mr3Var.n;
+                if (lr3Var != null) {
+                    lr3Var.a();
+                }
+                mr3Var.c = false;
+                mr3Var.d();
+                return;
+            default:
+                if (mr3Var.c && mr3Var.r != null) {
+                    mr3Var.n.b(2131624012, 3500, nd6.N0("VideoConvertFail"));
+                    mr3Var.c = false;
+                    mr3Var.d();
+                    return;
+                }
+                return;
         }
-        if (obj == this) {
-            return true;
-        }
-        gr3 gr3Var = (gr3) obj;
-        if (!Objects.equals(this.c, gr3Var.c) || !Objects.equals(this.d, gr3Var.d) || !Objects.equals(this.b, gr3Var.b) || !Arrays.equals(this.e, gr3Var.e)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = this.a;
-        if (i == 0) {
-            int hashCode2 = this.b.hashCode() * 31;
-            String str = this.c;
-            if (str == null) {
-                hashCode = 0;
-            } else {
-                hashCode = str.hashCode();
-            }
-            int hashCode3 = Arrays.hashCode(this.e) + bs2.j((hashCode2 + hashCode) * 31, 31, this.d);
-            this.a = hashCode3;
-            return hashCode3;
-        }
-        return i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        UUID uuid = this.b;
-        parcel.writeLong(uuid.getMostSignificantBits());
-        parcel.writeLong(uuid.getLeastSignificantBits());
-        parcel.writeString(this.c);
-        parcel.writeString(this.d);
-        parcel.writeByteArray(this.e);
-    }
-
-    public gr3(UUID uuid, String str, String str2, byte[] bArr) {
-        uuid.getClass();
-        this.b = uuid;
-        this.c = str;
-        str2.getClass();
-        this.d = eg7.n(str2);
-        this.e = bArr;
     }
 }

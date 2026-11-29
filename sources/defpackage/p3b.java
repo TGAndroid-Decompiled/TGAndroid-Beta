@@ -1,42 +1,60 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class p3b extends a8c {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+public final class p3b extends plc {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final q4b e;
 
-    static {
-        a8c.h(new a8c());
+    public p3b(q4b q4bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = q4bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void a(d79 d79Var, View view, b8c b8cVar) {
-        boolean z;
-        q3b q3bVar = (q3b) view;
-        boolean z2 = false;
-        if (b8cVar != null && b8cVar.e) {
-            z = true;
-        } else {
-            z = false;
+    public final View d(int i) {
+        q4b q4bVar = this.e;
+        if (q4bVar.o0) {
+            return q4bVar.j0;
         }
-        q3bVar.b(z, true);
-        if ((d79Var instanceof q9c) && ((q9c) d79Var).k3) {
-            z2 = true;
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
         }
-        q3bVar.c(z2);
+        if (this.b) {
+            if (i == 0) {
+                return q4bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return q4bVar.k0;
+        }
+        return this.d;
     }
 
     @Override
-    public final void b(android.view.View r4, defpackage.b8c r5, boolean r6, defpackage.l9c r7, defpackage.q9c r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p3b.b(android.view.View, b8c, boolean, l9c, q9c):void");
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
     }
 
     @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        q3b q3bVar = new q3b(context, 1);
-        if (d79Var instanceof q9c) {
-            q3bVar.setOnReorderButtonTouchListener(new g8((q9c) d79Var, q3bVar, (byte) 7));
-        }
-        return q3bVar;
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

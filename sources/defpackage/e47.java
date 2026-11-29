@@ -1,85 +1,65 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class e47 {
-    public static final char[] a;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.Window;
+public final class e47 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, w47 {
+    public d47 a;
+    public je b;
+    public k96 c;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    @Override
+    public final void f(d47 d47Var, boolean z) {
+        je jeVar;
+        if ((z || d47Var == this.a) && (jeVar = this.b) != null) {
+            jeVar.dismiss();
         }
     }
 
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        d47 d47Var = this.a;
+        k96 k96Var = this.c;
+        j96 j96Var = k96Var.f;
+        if (j96Var == null) {
+            j96Var = new j96(k96Var);
+            k96Var.f = j96Var;
+        }
+        d47Var.q(j96Var.getItem(i), null, 0);
+    }
+
+    @Override
+    public final void onDismiss(DialogInterface dialogInterface) {
+        this.c.f(this.a, true);
+    }
+
+    @Override
+    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
+        Window window;
+        View decorView;
+        KeyEvent.DispatcherState keyDispatcherState;
+        View decorView2;
+        KeyEvent.DispatcherState keyDispatcherState2;
+        d47 d47Var = this.a;
+        if (i == 82 || i == 4) {
+            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
+                Window window2 = this.b.getWindow();
+                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
+                    keyDispatcherState2.startTracking(keyEvent, this);
+                    return true;
                 }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                n51 n51Var = n51.c;
-                sb.append(yze.a(new n51(((String) obj).getBytes(pr5.a))));
-                sb.append('\"');
-            } else if (obj instanceof n51) {
-                sb.append(": \"");
-                sb.append(yze.a((n51) obj));
-                sb.append('\"');
-            } else if (obj instanceof ju4) {
-                sb.append(" {");
-                c((ju4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
+            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
+                d47Var.c(true);
+                dialogInterface.dismiss();
+                return true;
             }
         }
+        return d47Var.performShortcut(i, keyEvent, 0);
     }
 
-    public static void c(defpackage.ju4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.e47.c(ju4, java.lang.StringBuilder, int):void");
+    @Override
+    public final boolean x0(d47 d47Var) {
+        return false;
     }
 }

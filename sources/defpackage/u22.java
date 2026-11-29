@@ -1,34 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class u22 implements z22 {
-    public final byte a;
-    public final TLRPC.User b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class u22 extends FragmentContextView {
+    public final FrameLayout X0;
+    public final y22 Y0;
 
-    public u22(TLRPC.User user, byte b) {
-        this.a = b;
-        this.b = user;
+    public u22(y22 y22Var, Context context, e eVar, FrameLayout frameLayout, wqb wqbVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, wqbVar);
+        this.Y0 = y22Var;
+        this.X0 = frameLayout2;
     }
 
     @Override
-    public final String run() {
-        f78 f;
-        StringBuilder sb;
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
-            case 0:
-                f = f78.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
-            default:
-                f = f78.f();
-                sb = new StringBuilder("+");
-                str = user.phone;
-                break;
+    public final void setVisibility(int i) {
+        boolean z;
+        el3 el3Var = this.Y0.y;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        return xnb.k(sb, str, f);
+        el3Var.j(this.X0, z, true);
     }
 }

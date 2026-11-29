@@ -1,37 +1,39 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class fsc implements Runnable {
-    public final byte a = 0;
-    public final WalletEngine2 b;
-    public final pcc c;
-    public final String d;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.messenger.a;
+public final class fsc implements fe, pfc, qfc {
+    public final ytc a;
 
-    public fsc(WalletEngine2 walletEngine2, pcc pccVar, String str) {
-        this.b = walletEngine2;
-        this.c = pccVar;
-        this.d = str;
+    public fsc(ytc ytcVar) {
+        this.a = ytcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        pcc pccVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, pccVar);
-                return;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(pccVar, str);
-                return;
-        }
+    public final Boolean d(ebc ebcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(ebcVar, view));
     }
 
-    public fsc(WalletEngine2 walletEngine2, String str, pcc pccVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = pccVar;
+    @Override
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.b0((ebc) obj, (View) obj2);
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        ytc ytcVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            ytcVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
     }
 }

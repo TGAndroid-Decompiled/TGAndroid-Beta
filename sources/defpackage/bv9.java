@@ -1,12 +1,10 @@
 package defpackage;
+public abstract class bv9 {
+    public static final mt4 a;
 
-import android.view.View;
-public interface bv9 {
-    boolean B0(int i, View view);
-
-    void a(float f);
-
-    void c(int i, boolean z);
-
-    void e();
+    static {
+        av9 av9Var = av9.a;
+        tac.a(3, av9Var);
+        a = av9Var;
+    }
 }

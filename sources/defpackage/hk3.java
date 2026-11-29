@@ -1,81 +1,93 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hk3 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final boolean d;
-    public final Object e;
-    public final Object f;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class hk3 extends h0a {
+    public final f35 b1;
+    public final f35 c1;
+    public final bl3 d1;
 
-    public hk3(int i, String str, boolean z, TLRPC.WallPaper wallPaper, m62 m62Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.f = str;
-        this.d = z;
-        this.c = wallPaper;
-        this.e = m62Var;
+    public hk3(bl3 bl3Var, Activity activity, bl3 bl3Var2, int i, int i2, int i3, long j, jcd jcdVar) {
+        super(activity, bl3Var2, i, i2, i3, j, jcdVar);
+        this.d1 = bl3Var;
+        this.b1 = new f35(2);
+        this.c1 = new f35(8);
+    }
+
+    public final void U() {
+        o05 o05Var;
+        o05Var = ((e) this.d1).glassEngine;
+        o05Var.g++;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hk3.run():void");
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        int i;
+        int i2;
+        super.dispatchDraw(canvas);
+        bl3 bl3Var = this.d1;
+        if (bl3Var.b0 != null || bl3Var.a3 != 0) {
+            int L = hm.L(54.0f);
+            aVar = ((e) bl3Var).actionBar;
+            int L2 = (hm.L(bl3Var.a) + aVar.getMeasuredHeight()) - hm.L(2.0f);
+            if (bl3Var.a3 != 0) {
+                i = L;
+            } else {
+                i = 0;
+            }
+            int i3 = L2 - i;
+            el3 el3Var = bl3Var.L1;
+            if (el3Var != null) {
+                i2 = (int) el3Var.c(hm.L(7.0f));
+            } else {
+                i2 = 0;
+            }
+            int i4 = i3 + i2;
+            int p1 = brb.p1(0.7f, bl3Var.getThemedColor(brb.d6));
+            f35 f35Var = this.b1;
+            f35Var.b(p1);
+            f35Var.c(i4, 0);
+            f35Var.setBounds(0, 0, getMeasuredWidth(), i4 + L);
+            f35Var.draw(canvas);
+        }
+        if (bl3Var.m4 > hm.L(32.0f)) {
+            int p12 = brb.p1(0.9f, bl3Var.getThemedColor(brb.d6));
+            f35 f35Var2 = this.c1;
+            f35Var2.b(p12);
+            f35Var2.setBounds(0, getMeasuredHeight() - bl3Var.m4, getMeasuredWidth(), getMeasuredHeight());
+            f35Var2.draw(canvas);
+        }
     }
 
-    public hk3(qy6 qy6Var, ry6 ry6Var, int i, py6 py6Var, boolean z) {
-        this.a = (byte) 2;
-        this.f = qy6Var;
-        this.c = ry6Var;
-        this.b = i;
-        this.e = py6Var;
-        this.d = z;
+    @Override
+    public final void setAlpha(float f) {
+        o05 o05Var;
+        super.setAlpha(f);
+        o05Var = ((e) this.d1).glassEngine;
+        o05Var.g();
     }
 
-    public hk3(uc7 uc7Var, TLRPC.Chat chat, boolean z, int i, tm1 tm1Var) {
-        this.a = (byte) 3;
-        this.f = uc7Var;
-        this.c = chat;
-        this.d = z;
-        this.b = i;
-        this.e = tm1Var;
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        wy9 wy9Var = this.d1.a0;
+        if (wy9Var != null) {
+            wy9Var.setTranslationY(f);
+        }
     }
 
-    public hk3(nx7 nx7Var, j18 j18Var, int i, boolean z, yp5 yp5Var) {
-        this.a = (byte) 4;
-        this.f = nx7Var;
-        this.c = j18Var;
-        this.b = i;
-        this.d = z;
-        this.e = yp5Var;
-    }
-
-    public hk3(r7a r7aVar, TLObject tLObject, d7a d7aVar, boolean z, int i) {
-        this.a = (byte) 5;
-        this.f = r7aVar;
-        this.e = tLObject;
-        this.c = d7aVar;
-        this.d = z;
-        this.b = i;
-    }
-
-    public hk3(l9c l9cVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
-        this.a = b;
-        this.f = l9cVar;
-        this.b = i;
-        this.c = tL_messages_searchGlobal;
-        this.d = z;
-        this.e = tLObject;
-    }
-
-    public hk3(boolean z, int i, String str, ImageReceiver imageReceiver, boolean[] zArr) {
-        this.a = (byte) 6;
-        this.d = z;
-        this.b = i;
-        this.f = str;
-        this.c = imageReceiver;
-        this.e = zArr;
+    @Override
+    public final void z(int i) {
+        boolean z;
+        bo0 bo0Var = this.W;
+        if (bo0Var != null && bo0Var.h(i) == 2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d1.A5(z);
     }
 }

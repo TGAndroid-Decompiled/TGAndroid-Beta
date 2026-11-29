@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
-public final class h implements pcc {
+public final class h implements rfc {
     public final byte a;
     public final b1 b;
 
@@ -21,14 +21,14 @@ public final class h implements pcc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.u2;
-                kg5 kg5Var = b1Var.y2;
-                if (kg5Var != null) {
-                    kg5Var.f(true);
+                ei5 ei5Var = b1Var.y2;
+                if (ei5Var != null) {
+                    ei5Var.f(true);
                 }
                 if (aiComposeTone instanceof u0) {
                     a1Var.d(aiComposeTone, true);
                     b1Var.Q2.O(true);
-                    hl.d3(new a(b1Var, (byte) 3), 150L);
+                    hm.d3(new a(b1Var, (byte) 3), 150L);
                     return;
                 } else if (aiComposeTone == null) {
                     ArrayList arrayList = b1Var.r2.b;
@@ -40,15 +40,15 @@ public final class h implements pcc {
                         i++;
                     }
                     int i3 = i2 + 1;
-                    boolean p = yac.h(b1Var.a).p();
+                    boolean p = aec.h(b1Var.a).p();
                     int i4 = b1Var.a;
                     if (p) {
-                        f = uc7.s1(i4).l4.e0.f();
+                        f = ye7.t1(i4).m4.e0.f();
                     } else {
-                        f = uc7.s1(i4).l4.d0.f();
+                        f = ye7.t1(i4).m4.d0.f();
                     }
                     if (i3 > f) {
-                        b1.s1(new d31(b1Var.D2, b1Var.J0), b1Var.a);
+                        b1.s1(new d41(b1Var.D2, b1Var.J0), b1Var.a);
                         return;
                     }
                     s0 s0Var = new s0(b1Var.getContext(), b1Var.J0);
@@ -64,11 +64,11 @@ public final class h implements pcc {
                     b1Var.Y1 = null;
                     b1Var.Z1 = null;
                     b1Var.Y2[1] = null;
-                    if (b1Var.i1() && fc.b(b1Var.a, b1Var.g2) != null) {
-                        fc.e(b1Var.a, b1Var.g2, null);
-                        fw1 fw1Var = b1Var.T2;
-                        if (fw1Var != null) {
-                            fw1Var.run();
+                    if (b1Var.i1() && gd.b(b1Var.a, b1Var.g2) != null) {
+                        gd.e(b1Var.a, b1Var.g2, null);
+                        ix1 ix1Var = b1Var.T2;
+                        if (ix1Var != null) {
+                            ix1Var.run();
                         }
                     }
                     b1Var.u1(true);
@@ -85,19 +85,19 @@ public final class h implements pcc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.r2.b.add(0, aiComposeTone2);
                 b1Var.w1();
-                new d31(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, ob6.a0(null, null, 2131754953, aiComposeTone2.title), ob6.M0(2131754954, null)).j();
+                new d41(b1Var.D2, b1Var.J0).p(aiComposeTone2.emoji_id, nd6.a0(null, null, 2131754953, aiComposeTone2.title), nd6.M0(2131754954, null)).j();
                 return;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    jc jcVar = b1Var.r2;
+                    jd jdVar = b1Var.r2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = jcVar.b;
+                    ArrayList arrayList2 = jdVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                jcVar.c();
+                                jdVar.c();
                             } else {
                                 i++;
                             }
@@ -110,9 +110,9 @@ public final class h implements pcc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.t2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    kg5 kg5Var2 = b1Var.y2;
-                    if (kg5Var2 != null) {
-                        kg5Var2.f(true);
+                    ei5 ei5Var2 = b1Var.y2;
+                    if (ei5Var2 != null) {
+                        ei5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.m1();

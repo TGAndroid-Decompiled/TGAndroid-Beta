@@ -1,5 +1,6 @@
 package defpackage;
-
-import android.widget.LinearLayout;
-public final class z13 extends LinearLayout {
+public final class z13 extends b23 {
+    public z13(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_USER_CANCELED");
+    }
 }

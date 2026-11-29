@@ -1,31 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class j14 extends q9c {
-    public j14(Context context, int i, icc iccVar, ncc nccVar, vnb vnbVar) {
-        super(context, i, -1, false, iccVar, nccVar, null, vnbVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+import android.view.MotionEvent;
+import android.widget.ImageView;
+public final class j14 extends ImageView {
+    public final t34 a;
+
+    public j14(t34 t34Var, Context context) {
+        super(context);
+        this.a = t34Var;
     }
 
-    public final void M1(View view) {
-        int i;
-        if (view != null) {
-            float L = hl.L(92.0f);
-            float width = getWidth() - L;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            if (x < L) {
-                i = (int) (x - L);
-            } else if (width2 > width) {
-                i = (int) (width2 - width);
-            } else {
-                i = 0;
-            }
-            if (i != 0) {
-                hl.J(this, new bf7(this, view, i, (byte) 28));
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        u24 u24Var;
+        int action = motionEvent.getAction();
+        t34 t34Var = this.a;
+        if (action == 0) {
+            t34Var.Q1 = true;
+            t34Var.R1 = false;
+            hm.d3(new om3(t34Var, 350, (byte) 4), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            t34Var.Q1 = false;
+            if (!t34Var.R1 && (u24Var = t34Var.u1) != null && u24Var.l()) {
+                try {
+                    t34Var.y.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
             }
         }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

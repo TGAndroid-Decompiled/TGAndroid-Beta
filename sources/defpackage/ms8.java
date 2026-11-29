@@ -1,5 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class ms8 extends ImageReceiver {
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class ms8 implements Runnable {
+    public final byte a;
+    public final TLRPC.User b;
+
+    public ms8(TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = user;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.User user = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.e7;
+                hm.g("@" + nec.p(user));
+                return;
+            case 1:
+                mo8.h1(new ArrayList(Arrays.asList(user)));
+                return;
+            case 2:
+                mo8.h1(new ArrayList(Arrays.asList(user)));
+                return;
+            default:
+                mo8.h1(new ArrayList(Arrays.asList(user)));
+                return;
+        }
+    }
 }

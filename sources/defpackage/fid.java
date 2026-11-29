@@ -1,54 +1,92 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
-public abstract class fid extends BasePendingResult {
-    public l09 o;
-    public final boolean p;
-    public final v99 q;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class fid extends AbstractList implements msd {
+    public boolean a = true;
 
-    public fid(v99 v99Var, boolean z) {
-        super(null);
-        this.q = v99Var;
-        this.p = z;
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        return super.add(obj);
     }
 
     @Override
-    public final ie9 d(Status status) {
-        return new ohd(status, (byte) 1);
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
     }
 
-    public abstract void n();
-
-    public final ydd o() {
-        l09 l09Var = this.o;
-        if (l09Var == null) {
-            l09 l09Var2 = new l09(this, (byte) 26);
-            this.o = l09Var2;
-            return l09Var2;
-        }
-        return l09Var;
+    @Override
+    public void clear() {
+        h();
+        super.clear();
     }
 
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((u99) it2.next()).f();
-                }
-            } else {
-                throw qu6.l(it);
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
             }
         }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (fdd unused) {
-            a(new ohd(new Status(2100, null, null, null), (byte) 1));
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
         }
+        w3d.b();
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

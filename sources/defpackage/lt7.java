@@ -1,40 +1,33 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class lt7 implements Runnable {
-    public final byte a;
-    public final ot7 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+public final class lt7 extends c4 {
+    public static final Parcelable.Creator<lt7> CREATOR = new wnf((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    public lt7(ot7 ot7Var, byte b) {
-        this.a = b;
-        this.b = ot7Var;
+    public lt7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i < 3) {
+            CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+            commonWalletObject2.a = str;
+            this.c = commonWalletObject2;
+            return;
+        }
+        this.c = commonWalletObject;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ot7 ot7Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = ot7Var.r1;
-                editTextBoldCursor.requestFocus();
-                hl.E3(editTextBoldCursor);
-                return;
-            case 1:
-                jra jraVar = ot7Var.n1;
-                if (jraVar != null) {
-                    jraVar.run();
-                }
-                ot7Var.dismiss();
-                return;
-            default:
-                int i = ot7Var.a;
-                String str = ot7Var.l1.slug;
-                HashMap hashMap = vs7.a;
-                kf7 a0 = kf7.a0(i);
-                a0.a.c(new t87(a0, str, (byte) 23));
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.k(parcel, 4, this.c, i);
+        m1f.s(parcel, r);
     }
 }

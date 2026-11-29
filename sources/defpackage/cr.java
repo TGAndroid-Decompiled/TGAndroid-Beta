@@ -1,66 +1,118 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.View;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public final class cr implements View.OnClickListener {
-    public final View a;
-    public final String b;
-    public Method c;
-    public Context d;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.ViewTreeObserver;
+import android.widget.ListAdapter;
+public final class cr extends q96 implements er {
+    public CharSequence T;
+    public zq U;
+    public final Rect V;
+    public int W;
+    public final fr X;
 
-    public cr(View view, String str) {
-        this.a = view;
-        this.b = str;
+    public cr(fr frVar, Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968938);
+        this.X = frVar;
+        this.V = new Rect();
+        this.F = frVar;
+        this.O = true;
+        this.P.setFocusable(true);
+        this.G = new ar(this, (byte) 0);
     }
 
     @Override
-    public final void onClick(View view) {
-        int id;
-        String str;
-        Method method;
-        Method method2 = this.c;
-        if (method2 == null) {
-            View view2 = this.a;
-            Context context = view2.getContext();
-            while (true) {
-                String str2 = this.b;
-                if (context != null) {
-                    try {
-                        if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
-                            this.c = method;
-                            this.d = context;
-                            method2 = method;
-                            break;
-                        }
-                    } catch (NoSuchMethodException unused) {
-                    }
-                    if (context instanceof ContextWrapper) {
-                        context = ((ContextWrapper) context).getBaseContext();
-                    } else {
-                        context = null;
-                    }
-                } else {
-                    if (view2.getId() == -1) {
-                        str = "";
-                    } else {
-                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
-                    }
-                    StringBuilder p = ik8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
-                    p.append(view2.getClass());
-                    p.append(str);
-                    throw new IllegalStateException(p.toString());
-                }
+    public final CharSequence e() {
+        return this.T;
+    }
+
+    @Override
+    public final void h(CharSequence charSequence) {
+        this.T = charSequence;
+    }
+
+    @Override
+    public final void k(int i) {
+        this.W = i;
+    }
+
+    @Override
+    public final void l(int i, int i2) {
+        ViewTreeObserver viewTreeObserver;
+        nq nqVar = this.P;
+        boolean isShowing = nqVar.isShowing();
+        q();
+        nqVar.setInputMethodMode(2);
+        g();
+        dt3 dt3Var = this.c;
+        dt3Var.setChoiceMode(1);
+        wq.d(dt3Var, i);
+        wq.c(dt3Var, i2);
+        fr frVar = this.X;
+        int selectedItemPosition = frVar.getSelectedItemPosition();
+        dt3 dt3Var2 = this.c;
+        if (nqVar.isShowing() && dt3Var2 != null) {
+            dt3Var2.setListSelectionHidden(false);
+            dt3Var2.setSelection(selectedItemPosition);
+            if (dt3Var2.getChoiceMode() != 0) {
+                dt3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
-        try {
-            method2.invoke(this.d, view);
-        } catch (IllegalAccessException e) {
-            su3.f("Could not execute non-public method for android:onClick", e);
-        } catch (InvocationTargetException e2) {
-            su3.f("Could not execute method for android:onClick", e2);
+        if (!isShowing && (viewTreeObserver = frVar.getViewTreeObserver()) != null) {
+            uq uqVar = new uq(this, (byte) 1);
+            viewTreeObserver.addOnGlobalLayoutListener(uqVar);
+            nqVar.setOnDismissListener(new br(this, uqVar, (byte) 0));
         }
+    }
+
+    @Override
+    public final void n(ListAdapter listAdapter) {
+        super.n(listAdapter);
+        this.U = (zq) listAdapter;
+    }
+
+    public final void q() {
+        int i;
+        int i2;
+        nq nqVar = this.P;
+        Drawable background = nqVar.getBackground();
+        fr frVar = this.X;
+        Rect rect = frVar.n;
+        if (background != null) {
+            background.getPadding(rect);
+            if (hmc.a(frVar)) {
+                i = rect.right;
+            } else {
+                i = -rect.left;
+            }
+        } else {
+            i = 0;
+            rect.right = 0;
+            rect.left = 0;
+        }
+        int paddingLeft = frVar.getPaddingLeft();
+        int paddingRight = frVar.getPaddingRight();
+        int width = frVar.getWidth();
+        int i3 = frVar.h;
+        if (i3 == -2) {
+            int a = frVar.a(this.U, nqVar.getBackground());
+            int i4 = (frVar.getContext().getResources().getDisplayMetrics().widthPixels - rect.left) - rect.right;
+            if (a > i4) {
+                a = i4;
+            }
+            p(Math.max(a, (width - paddingLeft) - paddingRight));
+        } else if (i3 == -1) {
+            p((width - paddingLeft) - paddingRight);
+        } else {
+            p(i3);
+        }
+        if (hmc.a(frVar)) {
+            i2 = (((width - paddingRight) - this.e) - this.W) + i;
+        } else {
+            i2 = paddingLeft + this.W + i;
+        }
+        this.f = i2;
     }
 }

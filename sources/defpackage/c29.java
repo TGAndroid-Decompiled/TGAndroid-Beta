@@ -1,20 +1,40 @@
 package defpackage;
+public final class c29 implements Runnable {
+    public final byte a;
+    public final i29 b;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class c29 extends ImageReceiver {
-    public final e29 K1;
-
-    public c29(e29 e29Var) {
-        super(null);
-        this.K1 = e29Var;
+    public c29(i29 i29Var, byte b) {
+        this.a = b;
+        this.b = i29Var;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
+    public final void run() {
+        byte b = this.a;
+        i29 i29Var = this.b;
+        switch (b) {
+            case 0:
+                if (i29Var.h == null && i29Var.d != null && !i29Var.isFinished && i29Var.getParentActivity() != null) {
+                    i29Var.g0(i29Var.d.H0(), 0.0f, true);
+                    i29Var.h.setVisibility(4);
+                    sz3 sz3Var = i29Var.y;
+                    if (sz3Var != null) {
+                        sz3Var.setVisibility(4);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                sz3 sz3Var2 = i29Var.y;
+                if (sz3Var2 != null) {
+                    sz3Var2.invalidate();
+                }
+                i29Var.n0();
+                return;
+            default:
+                i29Var.l0();
+                return;
         }
-        return super.h0(drawable, str, i, z, i2);
     }
 }

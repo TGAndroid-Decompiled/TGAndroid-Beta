@@ -1,40 +1,56 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.TLRPC;
-public final class ug4 implements bfa {
-    public final vg4 a;
+import org.telegram.utils.twidget.z;
+public final class ug4 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
 
-    public ug4(vg4 vg4Var) {
-        this.a = vg4Var;
+    public ug4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, r47 r47Var) {
-        yg4 yg4Var = this.a.w;
-        SpannableStringBuilder[] spannableStringBuilderArr = yg4.t0;
-        iv3.J0(yg4Var.M, r47Var, yg4Var.h0, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.w.p0.u();
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        yg4 yg4Var = this.a.w;
-        if (z) {
-            nx0 i = ik8.i(yg4Var.L, false, 1, null);
-            i.P = str;
-            i.Q = false;
-            oh ohVar = new oh(this, str, (byte) 5);
-            i.M = new CharSequence[]{ob6.M0(2131747544, null), ob6.M0(2131751732, null)};
-            i.L = ohVar;
-            yg4Var.M.showDialog(i);
-            return;
+    public final void run() {
+        y3d y3dVar;
+        d4d d4dVar;
+        switch (this.a) {
+            case 0:
+                vg4 vg4Var = (vg4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    yg4 yg4Var = vg4Var.K;
+                    yg4Var.a = true;
+                    yg4Var.b = true;
+                }
+                if (z2) {
+                    vg4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(vg4Var.b0 - currentTimeMillis) > 30) {
+                    vg4Var.b0 = currentTimeMillis;
+                    vg4Var.e0.run();
+                    return;
+                }
+                return;
+            default:
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (y3dVar = zVar.R) != null && (d4dVar = y3dVar.g) != null && d4dVar.w && !d4dVar.x) {
+                    d4dVar.l(z4, z5, z6);
+                    return;
+                }
+                return;
         }
-        SpannableStringBuilder[] spannableStringBuilderArr = yg4.t0;
-        yg4Var.g(str);
     }
 }

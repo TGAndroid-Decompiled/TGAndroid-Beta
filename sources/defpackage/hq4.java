@@ -1,6 +1,6 @@
 package defpackage;
-
-import java.util.ArrayList;
-public interface hq4 {
-    boolean a(ArrayList arrayList, ArrayList arrayList2);
+public final class hq4 implements c56 {
+    @Override
+    public final void b(f56 f56Var, v46 v46Var) {
+    }
 }

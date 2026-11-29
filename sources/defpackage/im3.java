@@ -1,71 +1,31 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class im3 implements om3 {
-    public final byte a = 1;
-    public final boolean[] b;
-    public final float[] c;
-    public final pm3 d;
-    public final mm3 e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class im3 extends LinearLayout {
+    Path a;
+    public Paint b;
 
-    public im3(boolean[] zArr, pm3 pm3Var, s2c s2cVar, float[] fArr) {
-        this.b = zArr;
-        this.d = pm3Var;
-        this.e = s2cVar;
-        this.c = fArr;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int w0 = brb.w0(null, brb.d6, false);
+        Paint paint = this.b;
+        if (paint.getColor() != w0) {
+            paint.setColor(w0);
+        }
+        canvas.drawPath(this.a, paint);
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void a(boolean z) {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                pm3 pm3Var = this.d;
-                s2c s2cVar = (s2c) this.e;
-                float[] fArr = this.c;
-                nm3[] nm3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (!z) {
-                        nm3 nm3Var = (nm3) pm3Var.b;
-                        if (nm3Var != null && nm3Var.f == 0 && !DictationAsr.z(nm3Var) && !qn3.b()) {
-                            HashMap hashMap = u2c.S;
-                            Integer num = s2cVar.a;
-                            hashMap.remove(num);
-                            u2c.R.remove(num);
-                            u2c.o(s2cVar.b);
-                            return;
-                        }
-                        s2cVar.a(null, null, true);
-                        return;
-                    }
-                    new Thread(new fm3(fArr, pm3Var, s2cVar, zArr), "DictationAsrFile").start();
-                    return;
-                }
-                return;
-            default:
-                boolean[] zArr2 = this.b;
-                j7b j7bVar = (j7b) this.e;
-                float[] fArr2 = this.c;
-                pm3 pm3Var2 = this.d;
-                nm3[] nm3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    if (!z) {
-                        j7bVar.a(null, null, true);
-                        return;
-                    } else {
-                        new Thread(new ao1(fArr2, pm3Var2, j7bVar, zArr2, (byte) 13), "DictationAsrFile").start();
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    public im3(boolean[] zArr, j7b j7bVar, float[] fArr, pm3 pm3Var) {
-        this.b = zArr;
-        this.e = j7bVar;
-        this.c = fArr;
-        this.d = pm3Var;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        RectF rectF = hm.P;
+        rectF.set(hm.L(12.0f), hm.L(6.0f), getMeasuredWidth() - hm.L(12.0f), getMeasuredHeight() - hm.L(12.0f));
+        this.a.addRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), Path.Direction.CW);
     }
 }

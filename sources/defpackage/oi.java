@@ -1,7 +1,26 @@
 package defpackage;
-public final class oi extends hq7 {
+
+import android.content.DialogInterface;
+import java.util.ArrayList;
+public final class oi implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public oi(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
     @Override
-    public final CharSequence d(int i) {
-        return ob6.G(i, "Hours", new Object[0]);
+    public final void onClick(android.content.DialogInterface r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oi.onClick(android.content.DialogInterface, int):void");
+    }
+
+    public oi(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

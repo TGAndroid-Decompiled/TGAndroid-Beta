@@ -1,3 +1,9 @@
 package defpackage;
-public abstract class cla {
+
+import org.telegram.tgnet.TLRPC;
+public final class cla extends s67 {
+    @Override
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
+    }
 }

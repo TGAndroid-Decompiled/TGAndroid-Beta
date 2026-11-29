@@ -1,49 +1,68 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qd5 implements rv9 {
-    public final rd5 a;
+import android.content.Context;
+public final class qd5 extends yoa {
+    public float N0;
+    public final int O0;
+    public final td5 P0;
 
-    public qd5(rd5 rd5Var) {
-        this.a = rd5Var;
+    public qd5(td5 td5Var, Context context, int i) {
+        super(context);
+        this.P0 = td5Var;
+        this.O0 = i;
     }
 
     @Override
-    public final boolean C1(int i) {
-        return true;
+    public final float getAlpha() {
+        return this.N0;
     }
 
     @Override
-    public final zh6 D0() {
-        return this.a.x.Y1;
-    }
-
-    @Override
-    public final zh6 Z0() {
-        return null;
-    }
-
-    @Override
-    public final void p(int i) {
-        rd5 rd5Var = this.a;
-        sd5 sd5Var = rd5Var.x;
-        if (i >= 0 && i == rd5Var.n && !rd5Var.h) {
-            boolean z = true;
-            int i2 = rd5Var.f - 1;
-            if (sd5Var.t1.getVisibility() != 0) {
-                z = false;
+    public final void setAlpha(float f) {
+        this.N0 = f;
+        td5 td5Var = this.P0;
+        yoa[] yoaVarArr = td5Var.d;
+        if (this.O0 == 4) {
+            float fullAlpha = yoaVarArr[4].getFullAlpha();
+            if (td5Var.c()) {
+                float f2 = td5Var.f0;
+                if (f2 > 0.0f) {
+                    super.setAlpha(1.0f - f2);
+                    return;
+                }
             }
-            rd5Var.f();
-            if (rd5Var.f > i2) {
-                sd5Var.K0(i2);
+            if (fullAlpha > 0.0f) {
+                super.setAlpha(Math.max(f, fullAlpha));
+                return;
+            } else {
+                super.setAlpha(f);
+                return;
             }
-            if (!rd5Var.d.e() && sd5Var.n1.T0()) {
-                sd5Var.t1.e(false, z);
+        }
+        super.setAlpha((1.0f - yoaVarArr[4].getFullAlpha()) * f);
+    }
+
+    @Override
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            yoa[] yoaVarArr = this.P0.d;
+            if (i < yoaVarArr.length) {
+                yoa yoaVar = yoaVarArr[i];
+                yoaVar.setAlpha(yoaVar.getAlpha());
+                i++;
+            } else {
+                return;
             }
         }
     }
 
     @Override
-    public final void X1(ArrayList arrayList) {
+    public final void setTranslationY(float f) {
+        if (this.O0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
+        }
+        super.setTranslationY(f);
     }
 }

@@ -1,37 +1,25 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.util.List;
-public final class qg5 extends wg0 {
-    public int h;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
+public final class qg5 extends TextView {
+    public boolean a;
 
     @Override
-    public final void b(long j, long j2, long j3, List list, gm6[] gm6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!a(this.h, elapsedRealtime)) {
-            return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, brb.j0);
         }
-        for (int i = this.b - 1; i >= 0; i--) {
-            if (!a(i, elapsedRealtime)) {
-                this.h = i;
-                return;
-            }
-        }
-        grb.g();
     }
 
     @Override
-    public final int d() {
-        return this.h;
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(48.0f) + 1);
     }
 
-    @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

@@ -1,11 +1,22 @@
 package defpackage;
-public final class ox2 implements lx2 {
-    public final ur4 a;
-    public final lx2 b;
 
-    public ox2(lx2 lx2Var, ur4 ur4Var) {
-        lx2Var.getClass();
-        this.a = ur4Var;
-        this.b = lx2Var instanceof ox2 ? ((ox2) lx2Var).b : lx2Var;
+import android.view.ViewGroup;
+public final class ox2 extends m8 {
+    public final tx2 o;
+
+    public ox2(tx2 tx2Var, ViewGroup viewGroup) {
+        super(viewGroup, -2, -2);
+        this.o = tx2Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        xx2 xx2Var = this.o.a;
+        xx2Var.k = null;
+        xx2Var.K = false;
+        if (xx2Var.R) {
+            xx2Var.b();
+        }
     }
 }

@@ -1,19 +1,53 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class b39 {
-    public final TLObject a;
-    public final long b;
+public class b39 {
+    public static final b39 d = new b39(0, 0, (byte) 0);
+    public final byte a;
+    public int b;
     public int c;
 
-    public b39(int i, TLObject tLObject) {
-        this.a = tLObject;
-        this.c = i;
-        if (tLObject instanceof TLRPC.User) {
-            this.b = ((TLRPC.User) tLObject).id;
-        } else if (tLObject instanceof TLRPC.Chat) {
-            this.b = -((TLRPC.Chat) tLObject).id;
+    public b39(int i, int i2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final int a() {
+        int i = this.c;
+        if (i != 2) {
+            if (i != 5) {
+                if (i != 29) {
+                    if (i != 42) {
+                        if (i != 22) {
+                            if (i != 23) {
+                                return 0;
+                            }
+                            return 15;
+                        }
+                        return 1073741824;
+                    }
+                    return 16;
+                }
+                return 12;
+            }
+            return 11;
+        }
+        return 10;
+    }
+
+    public final int b() {
+        return this.b | this.c;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder(b39.class.getSimpleName());
+                sb.append("[position = ");
+                sb.append(this.b);
+                sb.append(", length = ");
+                return mk9.l(sb, this.c, "]");
+            default:
+                return super.toString();
         }
     }
 }

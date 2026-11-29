@@ -1,45 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class d92 extends yc8 {
-    public final g92 a;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class d92 extends n9b {
+    public final byte S = 0;
+    public final View T;
 
-    public d92(g92 g92Var) {
-        this.a = g92Var;
+    public d92(xdc xdcVar) {
+        super(null, false);
+        this.T = xdcVar;
     }
 
     @Override
-    public final void F() {
-        this.a.e.getImageReceiver().v0(true, true);
-    }
-
-    @Override
-    public final defpackage.fd8 M(defpackage.r47 r7, org.telegram.tgnet.TLRPC.FileLocation r8, int r9, boolean r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d92.M(r47, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):fd8");
-    }
-
-    @Override
-    public final boolean N() {
-        g92 g92Var = this.a;
-        long j = g92Var.C0;
-        if (j == 0) {
-            return true;
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
+        switch (b) {
+            case 0:
+                e92 e92Var = (e92) view;
+                e92Var.I.getOrCreateStoryViewer().H(e92Var.getContext(), j, new yc1(this, (byte) 23));
+                return;
+            case 1:
+                ((t59) view).b(j);
+                return;
+            default:
+                xdc xdcVar = (xdc) view;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    Q.getOrCreateStoryViewer().getClass();
+                    Q.getOrCreateStoryViewer().H(xdcVar.getContext(), j, i9b.a((u99) xdcVar.getParent()));
+                    return;
+                }
+                return;
         }
-        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
-        tL_photos_updateProfilePhoto.bot = g92Var.getMessagesController().o1(j);
-        tL_photos_updateProfilePhoto.flags |= 2;
-        tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
-        g92Var.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new ye(this, (byte) 12));
-        return false;
     }
 
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.s.p(str, str2, z);
+    public d92(t59 t59Var, wqb wqbVar) {
+        super(wqbVar, false);
+        this.T = t59Var;
     }
 
-    @Override
-    public final int x() {
-        return 1;
+    public d92(e92 e92Var) {
+        super(null, true);
+        this.T = e92Var;
     }
 }

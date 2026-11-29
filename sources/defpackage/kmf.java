@@ -1,56 +1,46 @@
 package defpackage;
+public final class kmf extends inf {
+    public final transient int h;
+    public final transient int n;
+    public final inf r;
 
-import java.util.HashSet;
-import java.util.Iterator;
-public final class kmf {
-    public final md1 a;
-
-    public kmf(md1 md1Var) {
-        this.a = md1Var;
+    public kmf(inf infVar, int i, int i2) {
+        super((byte) 3);
+        this.r = infVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public final void a() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).a();
-        }
+    @Override
+    public final Object get(int i) {
+        abf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public final void b(int i) {
-        md1 md1Var = this.a;
-        md1.g(md1Var, i);
-        md1Var.d(i);
-        Iterator it = new HashSet(md1Var.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).b(i);
-        }
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
     }
 
-    public final void c() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).c();
-        }
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
     }
 
-    public final void d() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).d();
-        }
+    @Override
+    public final Object[] k() {
+        return this.r.k();
     }
 
-    public final void e() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).e();
-        }
+    @Override
+    public final inf subList(int i, int i2) {
+        abf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
     }
 
-    public final void f() {
-        Iterator it = new HashSet(this.a.d).iterator();
-        while (it.hasNext()) {
-            ((kmf) it.next()).f();
-        }
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,23 +1,39 @@
 package defpackage;
 
-import android.view.View;
-public final class am1 implements View.OnLongClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public interface am1 {
+    void C(dm1 dm1Var, int i);
 
-    public am1(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
+    void I(long j);
 
-    @Override
-    public final boolean onLongClick(android.view.View r50) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.am1.onLongClick(android.view.View):boolean");
-    }
+    void J(dm1 dm1Var);
+
+    void X(dm1 dm1Var);
+
+    long a();
+
+    long c();
+
+    void f0(dm1 dm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    boolean h();
+
+    boolean i0(dm1 dm1Var, float f, float f2);
+
+    void j(dm1 dm1Var);
+
+    void l(dm1 dm1Var, String str);
+
+    void n(dm1 dm1Var, int i, int i2);
+
+    void o(dm1 dm1Var);
+
+    void r(dm1 dm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+
+    e w();
+
+    void x(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void y(dm1 dm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 }

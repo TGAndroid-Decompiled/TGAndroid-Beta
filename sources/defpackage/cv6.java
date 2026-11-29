@@ -1,51 +1,89 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.res.Configuration;
-public class cv6 extends tf3 {
-    public boolean B0 = false;
-    public ep C0;
-    public dw6 D0;
+import android.net.Uri;
+import j$.util.Objects;
+public class cv6 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public cv6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    static {
+        String str = ifc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    @Override
-    public final void I() {
-        super.I();
-        ep epVar = this.C0;
-        if (epVar != null && !this.B0) {
-            ((bv6) epVar).i(false);
-        }
+    public cv6(bv6 bv6Var) {
+        this.a = bv6Var.a;
+        this.b = bv6Var.b;
+        this.c = bv6Var.c;
+        this.d = bv6Var.d;
+        this.e = bv6Var.e;
+        this.f = bv6Var.f;
+        this.g = bv6Var.g;
     }
 
-    @Override
-    public final Dialog P() {
-        if (this.B0) {
-            wv6 wv6Var = new wv6(n());
-            this.C0 = wv6Var;
-            wv6Var.i(this.D0);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cv6)) {
+            return false;
+        }
+        cv6 cv6Var = (cv6) obj;
+        if (this.a.equals(cv6Var.a) && Objects.equals(this.b, cv6Var.b) && Objects.equals(this.c, cv6Var.c) && this.d == cv6Var.d && this.e == cv6Var.e && Objects.equals(this.f, cv6Var.f) && Objects.equals(this.g, cv6Var.g)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = this.a.hashCode() * 31;
+        int i2 = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            this.C0 = new bv6(n());
+            hashCode = str.hashCode();
         }
-        return this.C0;
-    }
-
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        ep epVar = this.C0;
-        if (epVar != null) {
-            if (this.B0) {
-                ((wv6) epVar).j();
-            } else {
-                ((bv6) epVar).s();
-            }
+        int i3 = (hashCode4 + hashCode) * 31;
+        String str2 = this.c;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
         }
+        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i5 = (i4 + hashCode3) * 31;
+        String str4 = this.g;
+        if (str4 != null) {
+            i2 = str4.hashCode();
+        }
+        return i5 + i2;
     }
 }

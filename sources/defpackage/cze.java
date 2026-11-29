@@ -1,33 +1,17 @@
 package defpackage;
+public final class cze implements et7 {
+    public static final cze a = new Object();
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public abstract class cze {
-    public static FrameLayout a(Activity activity, vnb vnbVar, int i, int i2, String str, String str2) {
-        FrameLayout frameLayout = new FrameLayout(activity);
-        ImageView imageView = new ImageView(activity);
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, tre.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        textView.setTextColor(aob.v0(aob.j5, vnbVar));
-        textView.setTypeface(hl.o());
-        textView.setTextSize(0, hl.L(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, tre.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextColor(aob.v0(aob.z6, vnbVar));
-        textView2.setTextSize(0, hl.L(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, tre.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, tre.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

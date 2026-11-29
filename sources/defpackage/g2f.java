@@ -1,4 +1,17 @@
 package defpackage;
-public interface g2f {
-    void a(rx rxVar);
+public final class g2f implements et7 {
+    public static final g2f a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,9 +1,5 @@
 package defpackage;
 
-import android.view.MenuItem;
-public final class yl4 implements MenuItem.OnMenuItemClickListener {
-    @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        return false;
-    }
+import java.util.RandomAccess;
+public abstract class yl4 extends t3 implements RandomAccess {
 }

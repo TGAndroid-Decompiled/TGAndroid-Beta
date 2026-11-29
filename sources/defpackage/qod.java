@@ -1,13 +1,27 @@
 package defpackage;
+
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class qod {
-    public static final a94 a;
-    public static final a94[] b;
+    public static final int a = 0;
 
     static {
-        a94 a94Var = new a94("wallet", 1L);
-        a94 a94Var2 = new a94("wallet_biometric_auth_keys", 1L);
-        a94 a94Var3 = new a94("wallet_payment_dynamic_update", 2L);
-        a = a94Var3;
-        b = new a94[]{a94Var, a94Var2, a94Var3, new a94("wallet_1p_initialize_buyflow", 1L), new a94("wallet_warm_up_ui_process", 1L), new a94("wallet_get_setup_wizard_intent", 4L), new a94("wallet_get_payment_card_recognition_intent", 1L)};
+        qod.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
+        }
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

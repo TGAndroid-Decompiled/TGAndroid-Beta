@@ -1,68 +1,68 @@
 package defpackage;
 
-import android.webkit.PermissionRequest;
-public final class bv0 implements pt2 {
+import org.json.JSONObject;
+import org.telegram.ui.LaunchActivity;
+public final class bv0 implements Runnable {
     public final byte a;
-    public final kv0 b;
-    public final PermissionRequest c;
-    public final String d;
+    public final qw0 b;
 
-    public bv0(kv0 kv0Var, PermissionRequest permissionRequest, String str, byte b) {
+    public bv0(qw0 qw0Var, byte b) {
         this.a = b;
-        this.b = kv0Var;
-        this.c = permissionRequest;
-        this.d = str;
+        this.b = qw0Var;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void run() {
         byte b = this.a;
-        String str = this.d;
-        PermissionRequest permissionRequest = this.c;
-        kv0 kv0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        boolean z = false;
+        qw0 qw0Var = this.b;
         switch (b) {
             case 0:
-                if (kv0Var.a != null) {
-                    kv0Var.a = null;
-                    if (bool.booleanValue()) {
-                        bv0 bv0Var = new bv0(kv0Var, permissionRequest, str, (byte) 2);
-                        boolean z = rv0.R0;
-                        kv0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, bv0Var);
-                        return;
-                    }
-                    permissionRequest.deny();
-                    return;
+                uv0 uv0Var = qw0Var.c;
+                if (uv0Var != null) {
+                    uv0Var.b();
                 }
+                LaunchActivity.K();
                 return;
             case 1:
-                if (kv0Var.a != null) {
-                    kv0Var.a = null;
-                    if (bool.booleanValue()) {
-                        bv0 bv0Var2 = new bv0(kv0Var, permissionRequest, str, (byte) 3);
-                        boolean z2 = rv0.R0;
-                        kv0Var.e.R.R(new String[]{"android.permission.CAMERA"}, bv0Var2);
-                        return;
+                if (qw0Var.T) {
+                    qw0Var.T = false;
+                    uv0 uv0Var2 = qw0Var.c;
+                    if (uv0Var2 != null) {
+                        uv0Var2.t(false);
                     }
-                    permissionRequest.deny();
+                }
+                qw0Var.a();
+                qw0Var.O = false;
+                qw0Var.Q = 0L;
+                qw0Var.U = false;
+                mw0 mw0Var = qw0Var.a;
+                if (mw0Var != null) {
+                    mw0Var.onResume();
+                    qw0Var.a.reload();
                     return;
                 }
-                return;
-            case 2:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    kv0Var.e.R.U = true;
-                    return;
-                }
-                permissionRequest.deny();
                 return;
             default:
-                if (bool.booleanValue()) {
-                    permissionRequest.grant(new String[]{str});
-                    kv0Var.e.R.U = true;
-                    return;
+                ow0 ow0Var = qw0Var.K0;
+                tr0 tr0Var = qw0Var.l0;
+                tr0Var.getClass();
+                JSONObject jSONObject = new JSONObject();
+                try {
+                    jSONObject.put("available", tr0Var.c());
+                    if (tr0Var.c()) {
+                        jSONObject.put("access_requested", tr0Var.d);
+                        if (tr0Var.d) {
+                            if (tr0Var.e && tr0Var.a()) {
+                                z = true;
+                            }
+                            jSONObject.put("access_granted", z);
+                        }
+                    }
+                } catch (Exception e) {
+                    fd4.g(e, true);
                 }
-                permissionRequest.deny();
+                qw0Var.u(ow0Var, "location_checked", jSONObject);
                 return;
         }
     }

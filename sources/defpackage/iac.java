@@ -1,38 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.core.widget.NestedScrollView;
-public final class iac extends NestedScrollView {
-    public boolean W;
-    public final jac a0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class iac implements RequestDelegate {
+    public final byte a;
+    public final rac b;
 
-    public iac(jac jacVar, Context context) {
-        super(context);
-        this.a0 = jacVar;
+    public iac(rac racVar, byte b) {
+        this.a = b;
+        this.b = racVar;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.F0();
-    }
-
-    @Override
-    public final void onMeasure(int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iac.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.F0();
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.W) {
-            return;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final rac racVar = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        rac racVar2 = racVar;
+                        switch (b2) {
+                            case 0:
+                                racVar2.p0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                racVar2.q0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                hm.c3(new lac(racVar, tL_error, (byte) 0));
+                return;
+            case 2:
+                hm.c3(new lac(racVar, tL_error, (byte) 1));
+                return;
+            case 3:
+                hm.c3(new lac(racVar, tL_error, (byte) 2));
+                return;
+            default:
+                racVar.getClass();
+                hm.c3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        rac racVar2 = racVar;
+                        switch (b2) {
+                            case 0:
+                                racVar2.p0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                racVar2.q0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
-        super.requestLayout();
     }
 }

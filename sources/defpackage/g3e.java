@@ -1,83 +1,63 @@
 package defpackage;
 
-import android.os.Parcelable;
-import com.google.android.gms.common.internal.BinderWrapper;
-import com.google.android.gms.maps.model.LatLng;
-public final class g3e implements Parcelable.Creator {
-    public final byte a;
+import java.util.Arrays;
+public abstract class g3e {
+    public static final Class a;
+    public static final j6e b;
+    public static final j6e c;
+    public static final j6e d;
 
-    public g3e(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g3e.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new pp5[i];
-            case 1:
-                return new pe0[i];
-            case 2:
-                return new cyd[i];
-            case 3:
-                return new zy5[i];
-            case 4:
-                return new qqe[i];
-            case 5:
-                return new x9e[i];
-            case 6:
-                return new LatLng[i];
-            case 7:
-                return new qp5[i];
-            case 8:
-                return new h3e[i];
-            case 9:
-                return new se0[i];
-            case 10:
-                return new cd1[i];
-            case 11:
-                return new j3e[i];
-            case 12:
-                return new m3e[i];
-            case 13:
-                return new qde[i];
-            case 14:
-                return new cee[i];
-            case 15:
-                return new mee[i];
-            case 16:
-                return new afe[i];
-            case 17:
-                return new mfe[i];
-            case 18:
-                return new kge[i];
-            case 19:
-                return new lae[i];
-            case 20:
-                return new mae[i];
-            case 21:
-                return new hm5[i];
-            case 22:
-                return new kk6[i];
-            case 23:
-                return new g74[i];
-            case 24:
-                return new re0[i];
-            case 25:
-                return new BinderWrapper[i];
-            case 26:
-                return new jhe[i];
-            case 27:
-                return new vhe[i];
-            case 28:
-                return new nie[i];
-            default:
-                return new tge[i];
+    static {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new Object();
+    }
+
+    public static void a(j6e j6eVar, vqd vqdVar, vqd vqdVar2) {
+        j6eVar.getClass();
+        d6e d6eVar = vqdVar.zzjp;
+        d6e d6eVar2 = vqdVar2.zzjp;
+        if (!d6eVar2.equals(d6e.e)) {
+            int i = d6eVar.a + d6eVar2.a;
+            int[] copyOf = Arrays.copyOf(d6eVar.b, i);
+            System.arraycopy(d6eVar2.b, 0, copyOf, d6eVar.a, d6eVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(d6eVar.c, i);
+            System.arraycopy(d6eVar2.c, 0, copyOf2, d6eVar.a, d6eVar2.a);
+            d6eVar = new d6e(i, copyOf, copyOf2, true);
+        }
+        vqdVar.zzjp = d6eVar;
+    }
+
+    public static j6e b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (j6e) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
     }
 }

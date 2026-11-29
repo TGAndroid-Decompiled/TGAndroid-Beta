@@ -1,22 +1,37 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public final class n14 implements Runnable {
-    public final o14 a;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class n14 extends qz3 {
+    public final TLRPC.StickerSet Q1;
+    public final t34 R1;
 
-    public n14(o14 o14Var) {
-        this.a = o14Var;
+    public n14(t34 t34Var, e eVar, Context context, wqb wqbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, wqbVar, arrayList);
+        this.R1 = t34Var;
+        this.Q1 = stickerSet;
     }
 
     @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        vx3 vx3Var = new vx3(this, str, (byte) 5);
-        if (pv3.d(str)) {
-            t2b.G3.c(yac.t0, str, new rx1(linkedHashSet, vx3Var, (byte) 17));
+    public final void G0(boolean z) {
+        t34 t34Var = this.R1;
+        ArrayList arrayList = t34Var.q1;
+        TLRPC.StickerSet stickerSet = this.Q1;
+        if (z) {
+            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+                arrayList.add(Long.valueOf(stickerSet.id));
+            }
         } else {
-            vx3Var.run();
+            arrayList.remove(Long.valueOf(stickerSet.id));
         }
+        t34Var.T();
+    }
+
+    @Override
+    public final void dismiss() {
+        this.R1.w2 = false;
+        super.dismiss();
     }
 }

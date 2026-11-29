@@ -1,29 +1,84 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yy implements Runnable {
-    public final byte a;
-    public final Context b;
-    public final vnb c;
-    public final TL_stars.StarGift d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class yy extends View {
+    public final ImageReceiver a;
+    public final Drawable b;
+    public final Paint c;
+    public final Paint d;
 
-    public yy(Context context, vnb vnbVar, TL_stars.StarGift starGift, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = vnbVar;
-        this.d = starGift;
+    public yy(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        imageReceiver.setAlpha(0.0f);
+        imageReceiver.h1 = new m0(this, (byte) 23);
+        this.b = context.getDrawable(2131231499).mutate().getConstantState().newDrawable();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(hm.L(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                fz.c1(this.c, this.b, this.d);
-                return;
-            default:
-                fz.c1(this.c, this.b, this.d);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), hm.L(10.0f) + getHeight());
+        canvas.drawRoundRect(rectF, hm.L(10.0f), hm.L(10.0f), this.d);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0((getWidth() / 2.0f) - hm.L(66.0f), (getHeight() / 2.0f) - (hm.L(42.0f) / 2.0f), hm.L(42.0f), hm.L(42.0f));
+        imageReceiver.h(canvas, null);
+        Paint paint = this.c;
+        canvas.drawLine((getWidth() / 2.0f) - hm.L(8.0f), getHeight() / 2.0f, (getWidth() / 2.0f) + hm.L(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(getWidth() / 2.0f, (getHeight() / 2.0f) - hm.L(8.0f), getWidth() / 2.0f, hm.L(8.0f) + (getHeight() / 2.0f), paint);
+        int L = hm.L(24.0f);
+        int L2 = hm.L(66.0f);
+        int L3 = hm.L(42.0f) / 2;
+        Drawable drawable = this.b;
+        drawable.setBounds(L + (getWidth() / 2), (getHeight() / 2) - (hm.L(42.0f) / 2), L2 + (getWidth() / 2), L3 + (getHeight() / 2));
+        drawable.draw(canvas);
+    }
+
+    public void setAttachBot(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+        TLRPC.TL_attachMenuBotIcon l0 = iu6.l0(tL_attachMenuBot);
+        if (l0 != null) {
+            this.a.d0(ep5.b(l0.icon), "42_42", sq3.f(l0.icon, brb.q5, 1.0f, null), "svg", tL_attachMenuBot, 0);
         }
+    }
+
+    @Override
+    public void setBackgroundColor(int i) {
+        this.d.setColor(i);
+    }
+
+    public void setColor(int i) {
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.b.setColorFilter(i, mode);
+        this.c.setColor(i);
+        this.a.p1 = new PorterDuffColorFilter(i, mode);
     }
 }

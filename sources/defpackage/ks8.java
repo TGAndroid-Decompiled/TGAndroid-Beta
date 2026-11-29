@@ -1,110 +1,71 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class ks8 {
-    public final int a;
-    public boolean b;
-    public ms8 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+import org.telegram.ui.ProfileActivity;
+public final class ks8 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
+    public final TLRPC.TL_error c;
+    public final TLObject d;
+    public final TLRPC.TL_channels_getParticipants e;
 
-    public ks8(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = ns8.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            ls6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new w58(this, hashSet, arrayList, (byte) 3));
-        }
-        String str = ns8.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        ls6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new v35(this, str, (byte) 22));
+    public ks8(ProfileActivity profileActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = tL_error;
+        this.d = tLObject;
+        this.e = tL_channels_getParticipants;
     }
 
-    public static ks8 c(int i, TLRPC.UserFull userFull, ks8 ks8Var) {
-        int i2;
-        TL_account.TL_birthday tL_birthday;
-        if (i86.e(2) && pj0.d(userFull)) {
-            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
-                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-            } else {
-                i2 = 0;
-            }
-            if (ks8Var != null) {
-                if (ks8Var.a == i2) {
-                    return ks8Var;
-                }
-                ks8Var.b(false);
-            }
-            return new ks8(i, i2);
-        } else if (ks8Var != null) {
-            ks8Var.b(false);
-            return null;
-        } else {
-            return null;
-        }
-    }
-
-    public final void a() {
-        if (!this.b && this.f.size() >= this.e.size()) {
-            boolean[] zArr = this.g;
-            int i = 0;
-            if (zArr[0] && zArr[1]) {
-                this.b = true;
-                ArrayList arrayList = this.h;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((Runnable) obj).run();
-                }
-                arrayList.clear();
-            }
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                ((ms8) arrayList.get(i)).K();
-                i++;
-            } else {
-                arrayList.clear();
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                RectF rectF = ProfileActivity.e7;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.getNotificationCenter().d(new ks8(profileActivity, this.c, this.d, this.e, (byte) 1));
                 return;
-            }
+            default:
+                RectF rectF2 = ProfileActivity.e7;
+                ProfileActivity profileActivity2 = this.b;
+                if (this.c == null) {
+                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) this.d;
+                    profileActivity2.getMessagesController().k4(tL_channels_channelParticipants.users, false);
+                    profileActivity2.getMessagesController().d4(tL_channels_channelParticipants.chats, false);
+                    if (tL_channels_channelParticipants.users.size() < 200) {
+                        profileActivity2.D1 = true;
+                    }
+                    if (this.e.offset == 0) {
+                        profileActivity2.C1.b();
+                        profileActivity2.v2.participants = new TLRPC.TL_chatParticipants();
+                        profileActivity2.getMessagesStorage().n1(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+                        nh7 messagesStorage = profileActivity2.getMessagesStorage();
+                        messagesStorage.a.c(new wg7(messagesStorage, profileActivity2.f1, tL_channels_channelParticipants.participants, (byte) 6));
+                    }
+                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
+                        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+                        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+                        long B1 = s67.B1(channelParticipant.peer);
+                        tL_chatChannelParticipant.user_id = B1;
+                        tL_chatChannelParticipant.date = tL_chatChannelParticipant.channelParticipant.date;
+                        if (profileActivity2.C1.h(B1) < 0) {
+                            TLRPC.ChatFull chatFull = profileActivity2.v2;
+                            if (chatFull.participants == null) {
+                                chatFull.participants = new TLRPC.TL_chatParticipants();
+                            }
+                            profileActivity2.v2.participants.participants.add(tL_chatChannelParticipant);
+                            profileActivity2.C1.k(tL_chatChannelParticipant.user_id, tL_chatChannelParticipant);
+                        }
+                    }
+                }
+                profileActivity2.B1 = false;
+                profileActivity2.m3();
+                profileActivity2.c4(true, false);
+                return;
         }
     }
 }

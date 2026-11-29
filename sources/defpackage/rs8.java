@@ -1,67 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class rs8 implements kf3 {
-    public final e a;
-    public final Context b;
-    public final mr8 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rs8 implements RequestDelegate {
+    public final byte a;
+    public final ts8 b;
 
-    public rs8(mr8 mr8Var, e eVar, Context context) {
-        this.c = mr8Var;
-        this.a = eVar;
-        this.b = context;
+    public rs8(ts8 ts8Var, byte b) {
+        this.a = b;
+        this.b = ts8Var;
     }
 
     @Override
-    public final void k(of3 of3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().O1().J(of3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), of3Var.getDialogId(), new l6b(this.c));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ts8 ts8Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                ts8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new rs8(ts8Var, (byte) 1));
+                return;
+            default:
+                ts8Var.c.getMessagesController().b3(true);
+                return;
         }
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
-        boolean z;
-        e eVar = this.a;
-        c6b O1 = eVar.getMessagesController().O1();
-        ArrayList arrayList = O1.h;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        if (O1.D(0, wf3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = wf3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || O1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
-        }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new l6b(this.c), false);
-    }
-
-    @Override
-    public final void o(of3 of3Var) {
-    }
-
-    @Override
-    public final void v(of3 of3Var) {
-    }
-
-    @Override
-    public final void w(of3 of3Var) {
     }
 }

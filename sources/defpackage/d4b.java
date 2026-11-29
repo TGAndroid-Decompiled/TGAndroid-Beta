@@ -1,276 +1,197 @@
 package defpackage;
 
-import android.content.Context;
+import android.util.SparseIntArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class d4b implements View.OnClickListener {
-    public final byte a;
-    public final s4b b;
+public final class d4b extends eme {
+    public int a;
+    public final v3b b;
+    public final v66 c;
+    public final SparseIntArray d = new SparseIntArray();
+    public int e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int k = -1;
+    public int l = -1;
+    public int m = -1;
+    public int n = -1;
+    public int o = -1;
+    public int p = -1;
+    public int q = -1;
+    public int r = -1;
+    public int s = -1;
+    public int t = -1;
+    public int u = -1;
+    public int v = -1;
+    public int w = -1;
+    public int x = -1;
 
-    public d4b(s4b s4bVar, byte b) {
-        this.a = b;
-        this.b = s4bVar;
+    public d4b(v3b v3bVar, v66 v66Var) {
+        this.b = v3bVar;
+        this.c = v66Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        TLRPC.StickerSet stickerSet;
+    public final boolean a(int i, int i2) {
+        if (this.d.get(i) == this.b.d(i2)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        SparseIntArray sparseIntArray = this.d;
+        int i3 = sparseIntArray.get(i);
+        v3b v3bVar = this.b;
+        if (i3 == 13 && v3bVar.d(i2) == 13) {
+            return true;
+        }
+        if (sparseIntArray.get(i) == 10 && v3bVar.d(i2) == 10) {
+            return true;
+        }
+        int i4 = this.w;
+        if (i >= i4 && i <= this.x) {
+            if (i - i4 == i2 - v3bVar.J) {
+                return true;
+            }
+            return false;
+        } else if (i == this.e && i2 == v3bVar.e) {
+            return true;
+        } else {
+            if (i == this.f && i2 == v3bVar.h) {
+                return true;
+            }
+            if (i == this.g && i2 == v3bVar.r) {
+                return true;
+            }
+            if (i == this.h && i2 == v3bVar.s) {
+                return true;
+            }
+            if (i == this.i && i2 == v3bVar.w) {
+                return true;
+            }
+            if (i == this.j && i2 == v3bVar.x) {
+                return true;
+            }
+            if (i == this.k && i2 == v3bVar.y) {
+                return true;
+            }
+            if (i == this.l && i2 == v3bVar.n) {
+                return true;
+            }
+            if (i == this.m && i2 == v3bVar.E) {
+                return true;
+            }
+            if (i == this.q && i2 == v3bVar.L) {
+                return true;
+            }
+            if (i == this.r && i2 == v3bVar.M) {
+                return true;
+            }
+            if (i == this.s && i2 == v3bVar.N) {
+                return true;
+            }
+            if (i == this.t && i2 == v3bVar.O) {
+                return true;
+            }
+            if (i == this.u && i2 == v3bVar.P) {
+                return true;
+            }
+            if (i == this.v && i2 == v3bVar.Q) {
+                return true;
+            }
+            if (i == this.n && i2 == v3bVar.F) {
+                return true;
+            }
+            if (i == this.o && i2 == v3bVar.G) {
+                return true;
+            }
+            if (i == this.p && i2 == v3bVar.H) {
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final int c() {
+        return this.b.d0;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e() {
         int i;
-        jla jlaVar;
-        byte b = this.a;
-        s4b s4bVar = this.b;
-        switch (b) {
-            case 0:
-                s4bVar.dismiss();
-                return;
-            case 1:
-                ls6 d0 = ls6.d0(s4bVar.a);
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = s4bVar.M1;
-                if (tL_messages_stickerSet != null && d0.D0(tL_messages_stickerSet.set.id, true)) {
-                    z = false;
-                } else {
-                    z = true;
+        long j;
+        View m;
+        SparseIntArray sparseIntArray = this.d;
+        sparseIntArray.clear();
+        v3b v3bVar = this.b;
+        this.a = v3bVar.d0;
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            sparseIntArray.put(i3, v3bVar.d(i3));
+        }
+        this.e = v3bVar.e;
+        this.f = v3bVar.h;
+        this.g = v3bVar.r;
+        this.h = v3bVar.s;
+        this.i = v3bVar.w;
+        this.j = v3bVar.x;
+        this.k = v3bVar.y;
+        this.l = v3bVar.n;
+        this.m = v3bVar.E;
+        this.w = v3bVar.J;
+        this.x = v3bVar.K;
+        this.n = v3bVar.F;
+        this.o = v3bVar.G;
+        this.p = v3bVar.H;
+        this.q = v3bVar.L;
+        this.r = v3bVar.M;
+        this.s = v3bVar.N;
+        this.t = v3bVar.O;
+        this.u = v3bVar.P;
+        this.v = v3bVar.Q;
+        v3bVar.E();
+        v66 v66Var = this.c;
+        int K0 = v66Var.K0();
+        int M0 = v66Var.M0();
+        while (true) {
+            if (K0 <= M0) {
+                if (v3bVar.c(K0) != -1 && (m = v66Var.m(K0)) != null) {
+                    j = v3bVar.c(K0);
+                    i = m.getTop();
+                    break;
                 }
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = s4bVar.M1;
-                if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && s4bVar.s1 == null) {
-                    s4bVar.r1.e(3, 2131232797, ob6.M0(2131744508, null));
-                    s4bVar.r1.e(4, 2131232121, ob6.M0(2131751229, null));
-                    if (z) {
-                        s4bVar.s1 = s4bVar.r1.e(5, 2131232113, ob6.M0(2131751563, null));
-                    } else {
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, s4bVar.J0, s4bVar.getContext());
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-                        s7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232062, ob6.M0(2131753749, null), false, s4bVar.J0).setOnClickListener(new d4b(s4bVar, (byte) 4));
-                        b8 c = s7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ob6.M0(2131744518, null), false, s4bVar.J0);
-                        int i2 = aob.q7;
-                        s4bVar.T(i2);
-                        c.c(i2, i2);
-                        c.h(0.1f, i2);
-                        s7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ob6.M0(2131744511, null), false, s4bVar.J0).setOnClickListener(new d4b(s4bVar, (byte) 5));
-                        c.setOnClickListener(new d4b(s4bVar, (byte) 6));
-                        s4bVar.s1 = s4bVar.r1.i(2131232113, null, ob6.M0(2131751563, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
+                K0++;
+            } else {
+                i = 0;
+                j = -1;
+                break;
+            }
+        }
+        l08.a(this, true).c(v3bVar);
+        if (j != -1) {
+            while (true) {
+                if (i2 < v3bVar.d0) {
+                    if (v3bVar.c(i2) == j) {
+                        break;
                     }
-                    s4bVar.r1.a(-1);
-                    q37 q37Var = new q37(s4bVar.a, 4, s4bVar.J0, s4bVar.getContext(), new ArrayList());
-                    q37Var.setOnClickListener(new d4b(s4bVar, (byte) 7));
-                    q37Var.setTag(2131296439, 1);
-                    s7 s7Var = s4bVar.r1;
-                    s7Var.q();
-                    s7Var.b.a(q37Var, new LinearLayout.LayoutParams(-1, -2));
-                    int v0 = aob.v0(aob.q7, s4bVar.J0);
-                    s4bVar.s1.d(v0, v0);
-                    s4bVar.s1.setSelectorColor(aob.p1(0.1f, v0));
-                    if (s4bVar.s1.getRightIcon() != null) {
-                        s4bVar.s1.getRightIcon().setColorFilter(v0);
-                    }
-                }
-                if (s4bVar.r1.getPopupLayout() != null) {
-                    s4bVar.r1.getPopupLayout().requestLayout();
-                }
-                s4bVar.r1.U(null, null);
-                return;
-            case 2:
-                s4bVar.J0();
-                return;
-            case 3:
-                if (s4bVar.S1 != null) {
-                    s4bVar.N0(s4bVar.O1);
-                    s4bVar.J0();
-                    s4bVar.O1 = null;
-                    return;
-                }
-                s4bVar.V1.e(s4bVar.N1, null, s4bVar.M1, null, s4bVar.c2, true, 0, 0);
-                s4bVar.dismiss();
-                return;
-            case 4:
-                s4bVar.r1.getPopupLayout().getSwipeBack().b(true);
-                return;
-            case 5:
-                s4bVar.r1.p();
-                s4bVar.dismiss();
-                ls6.d0(s4bVar.a).h2(s4bVar.getContext(), s4bVar.M1, 1, s4bVar.F1, true, true);
-                return;
-            case 6:
-                s4bVar.r1.p();
-                x4b.b(s4bVar.M1.set, s4bVar.J0, s4bVar.getContext(), new f4b(s4bVar, (byte) 4));
-                return;
-            case 7:
-                s4bVar.r1.p();
-                s4bVar.dismiss();
-                hl.d3(new f4b(s4bVar, (byte) 3), 200L);
-                return;
-            case 8:
-                e eVar = s4bVar.F1;
-                if (eVar != null) {
-                    new xk8(eVar, 11, false).show();
-                    return;
-                } else if (s4bVar.getContext() instanceof LaunchActivity) {
-                    ((LaunchActivity) s4bVar.getContext()).t0(new PremiumPreviewFragment(0, null));
-                    return;
+                    i2++;
                 } else {
-                    return;
+                    i2 = -1;
+                    break;
                 }
-            case 9:
-                id5 id5Var = s4bVar.X1;
-                nd5 nd5Var = id5Var.c;
-                x46 x46Var = nd5Var.h;
-                boolean z2 = nd5Var.O;
-                int K0 = x46Var.K0();
-                n69 n69Var = (n69) nd5Var.d.L(K0);
-                if (n69Var != null) {
-                    i = n69Var.a.getTop();
-                } else {
-                    i = Integer.MAX_VALUE;
-                }
-                int i3 = nd5Var.n;
-                if (id5Var.a) {
-                    nd5Var.r = null;
-                    nd5Var.s = true;
-                } else {
-                    nd5Var.r = id5Var.b;
-                    nd5Var.s = false;
-                }
-                if (z2) {
-                    hl.d3(new ea5(id5Var, (byte) 5), 350L);
-                }
-                nd5Var.l0();
-                nd5Var.j0(nd5Var.r, true);
-                if (i3 != -1) {
-                    if (!nd5Var.N) {
-                        for (int i4 = 0; i4 < nd5Var.d.getChildCount(); i4++) {
-                            View childAt = nd5Var.d.getChildAt(i4);
-                            if (nd5Var.d.U(childAt).b() == nd5Var.F + i3) {
-                                ((q3b) childAt).b(false, true);
-                            }
-                        }
-                    }
-                    nd5Var.e.g(i3);
-                }
-                if (nd5Var.n != -1) {
-                    if (!nd5Var.N) {
-                        for (int i5 = 0; i5 < nd5Var.d.getChildCount(); i5++) {
-                            View childAt2 = nd5Var.d.getChildAt(i5);
-                            if (nd5Var.d.U(childAt2).b() == nd5Var.F + nd5Var.n) {
-                                ((q3b) childAt2).b(true, true);
-                            }
-                        }
-                    }
-                    nd5Var.e.g(nd5Var.n);
-                }
-                if (i != Integer.MAX_VALUE && !z2) {
-                    nd5Var.h.g1(K0 + 1, i);
-                }
-                if (nd5Var.N) {
-                    nd5Var.M.P("", false);
-                    jlaVar = ((e) nd5Var).simpleActionBar;
-                    jlaVar.o(true);
-                }
-                s4bVar.dismiss();
-                return;
-            case 10:
-                s4bVar.dismiss();
-                q4b q4bVar = s4bVar.W1;
-                if (q4bVar != null) {
-                    q4bVar.a();
-                }
-                if (s4bVar.P1 != null) {
-                    Runnable runnable = (Runnable) ls6.d0(s4bVar.a).U.f(s4bVar.P1.id);
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    TLRPC.TL_messages_installStickerSet tL_messages_installStickerSet = new TLRPC.TL_messages_installStickerSet();
-                    tL_messages_installStickerSet.stickerset = s4bVar.P1;
-                    ConnectionsManager.getInstance(s4bVar.a).sendRequest(tL_messages_installStickerSet, new yp9(s4bVar, (byte) 7));
-                    return;
-                }
-                return;
-            case 11:
-                if (s4bVar.L1) {
-                    s4bVar.G0();
-                    return;
-                } else {
-                    s4bVar.I0();
-                    return;
-                }
-            case 12:
-                s4bVar.dismiss();
-                ls6.d0(s4bVar.a).h2(s4bVar.getContext(), s4bVar.M1, 1, s4bVar.F1, true, s4bVar.d2);
-                return;
-            case 13:
-                s4bVar.dismiss();
-                ls6.d0(s4bVar.a).h2(s4bVar.getContext(), s4bVar.M1, 0, s4bVar.F1, true, s4bVar.d2);
-                return;
-            default:
-                s4b s4bVar2 = this.b;
-                Context context = s4bVar2.getContext();
-                int[] iArr = {0};
-                FrameLayout frameLayout = new FrameLayout(context);
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                String M0 = ob6.M0(2131748993, null);
-                id idVar = alertDialog$Builder.a;
-                idVar.S = M0;
-                alertDialog$Builder.j(ob6.M0(2131747981, null), new vr9((byte) 16));
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(1);
-                alertDialog$Builder.n(linearLayout);
-                linearLayout.addView(frameLayout, tre.t(-1, 36, 51, 24, 6, 24, 0));
-                TextView textView = new TextView(context);
-                TextView textView2 = new TextView(context);
-                textView2.setTextSize(1, 16.0f);
-                yob.X(textView2, aob.t5, s4bVar2.J0);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setText("t.me/addstickers/");
-                textView2.setInputType(16385);
-                textView2.setGravity(51);
-                textView2.setSingleLine(true);
-                textView2.setVisibility(4);
-                textView2.setImeOptions(6);
-                textView2.setPadding(0, hl.L(4.0f), 0, 0);
-                frameLayout.addView(textView2, tre.e(-2, 36, 51));
-                EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-                editTextBoldCursor.setBackground(null);
-                yob.F(editTextBoldCursor, aob.u5, aob.v5, aob.q7, null);
-                editTextBoldCursor.setTextSize(1, 16.0f);
-                yob.X(editTextBoldCursor, aob.j5, s4bVar2.J0);
-                editTextBoldCursor.setMaxLines(1);
-                editTextBoldCursor.setLines(1);
-                editTextBoldCursor.setInputType(16385);
-                editTextBoldCursor.setGravity(51);
-                editTextBoldCursor.setSingleLine(true);
-                editTextBoldCursor.setImeOptions(5);
-                yob.l(editTextBoldCursor, 30, aob.G6, s4bVar2.J0);
-                editTextBoldCursor.setCursorSize(hl.L(20.0f));
-                editTextBoldCursor.setCursorWidth(1.5f);
-                editTextBoldCursor.setPadding(0, hl.L(4.0f), 0, 0);
-                editTextBoldCursor.addTextChangedListener(new e08(s4bVar2, iArr, textView, editTextBoldCursor));
-                frameLayout.addView(editTextBoldCursor, tre.e(-1, 36, 51));
-                editTextBoldCursor.setOnEditorActionListener(new de4(alertDialog$Builder, (byte) 3));
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                alertDialog$Builder.g(ob6.M0(2131752570, null), new bu3(editTextBoldCursor, (byte) 6));
-                textView.setText(hl.S2(ob6.M0(2131748992, null)));
-                textView.setTextSize(1, 14.0f);
-                textView.setPadding(hl.L(23.0f), hl.L(12.0f), hl.L(23.0f), hl.L(6.0f));
-                yob.X(textView, aob.q5, s4bVar2.J0);
-                linearLayout.addView(textView, tre.o(-1, -2));
-                idVar.setOnShowListener(new ee4(editTextBoldCursor, (byte) 3));
-                idVar.show();
-                editTextBoldCursor.requestFocus();
-                idVar.c(-1).setOnClickListener(new xf(s4bVar2, iArr, editTextBoldCursor, textView, textView2, alertDialog$Builder, (byte) 4));
-                return;
+            }
+            if (i2 > 0) {
+                v66Var.g1(i2, i);
+            }
         }
     }
 }

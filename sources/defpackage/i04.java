@@ -1,37 +1,51 @@
 package defpackage;
 
-import android.content.Context;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class i04 extends ly3 {
-    public final TLRPC.StickerSet Q1;
-    public final o24 R1;
+public final class i04 implements bn5 {
+    public arb a;
+    public TLRPC.TL_theme b;
+    public TLRPC.TL_chatThemeUniqueGift c;
+    public int d;
+    public int e = -1;
+    public SparseIntArray f;
+    public String g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
 
-    public i04(o24 o24Var, e eVar, Context context, vnb vnbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, vnbVar, arrayList);
-        this.R1 = o24Var;
-        this.Q1 = stickerSet;
-    }
-
-    @Override
-    public final void G0(boolean z) {
-        o24 o24Var = this.R1;
-        ArrayList arrayList = o24Var.q1;
-        TLRPC.StickerSet stickerSet = this.Q1;
-        if (z) {
-            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-                arrayList.add(Long.valueOf(stickerSet.id));
-            }
-        } else {
-            arrayList.remove(Long.valueOf(stickerSet.id));
+    public final long a() {
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme != null) {
+            return tL_theme.id;
         }
-        o24Var.T();
+        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+        if (tL_chatThemeUniqueGift != null) {
+            return tL_chatThemeUniqueGift.gift.gift_id;
+        }
+        return 0L;
     }
 
-    @Override
-    public final void dismiss() {
-        this.R1.w2 = false;
-        super.dismiss();
+    public final TLRPC.ThemeSettings b(int i) {
+        ArrayList<TLRPC.ThemeSettings> arrayList;
+        TLRPC.TL_theme tL_theme = this.b;
+        if (tL_theme != null) {
+            arrayList = tL_theme.settings;
+        } else {
+            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
+            if (tL_chatThemeUniqueGift != null) {
+                arrayList = tL_chatThemeUniqueGift.theme_settings;
+            }
+            return null;
+        }
+        if (arrayList != null && i >= 0 && arrayList.size() > i) {
+            return arrayList.get(i);
+        }
+        return null;
     }
 }

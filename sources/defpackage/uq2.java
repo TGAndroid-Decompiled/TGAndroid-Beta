@@ -1,9 +1,35 @@
 package defpackage;
 
-import com.google.firebase.components.ComponentRegistrar;
-import java.util.List;
-public interface uq2 {
-    public static final c22 q = new c22((byte) 27);
+import java.util.Comparator;
+public final class uq2 extends vq2 {
+    public final int d;
 
-    List f(ComponentRegistrar componentRegistrar);
+    public uq2(int i) {
+        this.d = i;
+    }
+
+    @Override
+    public final int e() {
+        return this.d;
+    }
+
+    @Override
+    public final vq2 a(int i, int i2) {
+        return this;
+    }
+
+    @Override
+    public final vq2 c(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final vq2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override
+    public final vq2 b(Object obj, Object obj2, Comparator comparator) {
+        return this;
+    }
 }

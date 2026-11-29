@@ -6,12 +6,12 @@ import org.telegram.tgnet.TLRPC;
 public final class qb implements RequestDelegate {
     public final byte a;
     public final cc b;
-    public final id c;
+    public final ie c;
 
-    public qb(cc ccVar, id idVar, byte b) {
+    public qb(cc ccVar, ie ieVar, byte b) {
         this.a = b;
         this.b = ccVar;
-        this.c = idVar;
+        this.c = ieVar;
     }
 
     @Override
@@ -20,21 +20,21 @@ public final class qb implements RequestDelegate {
             case 0:
                 final cc ccVar = this.b;
                 ccVar.getClass();
-                final id idVar = this.c;
-                hl.c3(new Runnable() {
+                final ie ieVar = this.c;
+                hm.c3(new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r5;
                         TLRPC.TL_error tL_error2 = tL_error;
                         TLObject tLObject2 = tLObject;
-                        id idVar2 = idVar;
+                        ie ieVar2 = ieVar;
                         cc ccVar2 = ccVar;
                         switch (b) {
                             case 0:
-                                ccVar2.F0(idVar2, tLObject2, tL_error2);
+                                ccVar2.F0(ieVar2, tLObject2, tL_error2);
                                 return;
                             default:
-                                ccVar2.I0(idVar2, tLObject2, tL_error2);
+                                ccVar2.I0(ieVar2, tLObject2, tL_error2);
                                 return;
                         }
                     }
@@ -42,21 +42,21 @@ public final class qb implements RequestDelegate {
                 return;
             default:
                 final cc ccVar2 = this.b;
-                final id idVar2 = this.c;
-                hl.c3(new Runnable() {
+                final ie ieVar2 = this.c;
+                hm.c3(new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r5;
                         TLRPC.TL_error tL_error2 = tL_error;
                         TLObject tLObject2 = tLObject;
-                        id idVar22 = idVar2;
+                        ie ieVar22 = ieVar2;
                         cc ccVar22 = ccVar2;
                         switch (b) {
                             case 0:
-                                ccVar22.F0(idVar22, tLObject2, tL_error2);
+                                ccVar22.F0(ieVar22, tLObject2, tL_error2);
                                 return;
                             default:
-                                ccVar22.I0(idVar22, tLObject2, tL_error2);
+                                ccVar22.I0(ieVar22, tLObject2, tL_error2);
                                 return;
                         }
                     }

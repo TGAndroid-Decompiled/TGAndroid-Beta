@@ -1,39 +1,27 @@
 package defpackage;
-public final class h4d implements l4d {
-    public static final Object c = new Object();
-    public volatile i4d a;
-    public volatile Object b;
 
-    public static h4d b(i4d i4dVar) {
-        if (i4dVar instanceof h4d) {
-            return (h4d) i4dVar;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = i4dVar;
-        return obj;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class h4d implements lp4 {
+    public final Context a;
+
+    public h4d(Context context) {
+        this.a = context;
     }
 
     @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
+    public final void a() {
+        x xVar = x.v;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
-        return obj2;
+        xVar.b.removeCallbacks(xVar.u);
+        xVar.b.postDelayed(xVar.u, 30000L);
+    }
+
+    @Override
+    public final void b() {
+        Utilities.e.c(new xg1(this.a, (byte) 29));
     }
 }

@@ -1,16 +1,57 @@
 package defpackage;
-public final class gw6 implements Runnable {
-    public final byte a;
-    public final hw6 b;
 
-    public gw6(hw6 hw6Var, byte b) {
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
+public final class gw6 extends MediaRouter2$RouteCallback {
+    public final byte a;
+    public final iw6 b;
+
+    public gw6(iw6 iw6Var, byte b) {
         this.a = b;
-        this.b = hw6Var;
+        this.b = iw6Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.j();
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesAdded(list);
+                return;
+        }
+    }
+
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesChanged(list);
+                return;
+        }
+    }
+
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesRemoved(list);
+                return;
+        }
+    }
+
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesUpdated(list);
+                return;
+        }
     }
 }

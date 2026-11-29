@@ -1,37 +1,39 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
-public class qfb extends tf3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class qfb extends ip5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    @Override
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog == null) {
-            this.s0 = false;
-            AlertDialog alertDialog2 = this.D0;
-            if (alertDialog2 == null) {
-                Context n = n();
-                xve.h(n);
-                AlertDialog create = new AlertDialog.Builder(n).create();
-                this.D0 = create;
-                return create;
+    public qfb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new nfb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new pfb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
             }
-            return alertDialog2;
         }
-        return alertDialog;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((mfb) arrayList.get(i)).c(imageReceiver.e);
+                ((mfb) arrayList.get(i)).b(true);
+            }
         }
     }
 }

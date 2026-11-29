@@ -1,39 +1,41 @@
 package defpackage;
-public final class ap1 implements Runnable {
-    public final byte a = 1;
-    public final byte b;
-    public final zu1 c;
-    public final boolean d;
 
-    public ap1(int i, zu1 zu1Var, boolean z) {
-        this.b = i;
-        this.c = zu1Var;
-        this.d = z;
+import android.content.DialogInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.LaunchActivity;
+public final class ap1 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final boolean[] b;
+
+    public ap1(boolean[] zArr, byte b) {
+        this.a = b;
+        this.b = zArr;
     }
 
     @Override
-    public final void run() {
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        boolean z = this.d;
-        zu1 zu1Var = this.c;
-        byte b2 = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                zu1Var.gd(b2, z);
+                zArr[0] = true;
+                return;
+            case 1:
+                String str = LaunchActivity.C1;
+                zArr[0] = true;
+                return;
+            case 2:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                zArr[0] = true;
+                return;
+            case 3:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                zArr[0] = true;
                 return;
             default:
-                if (b2 != 2) {
-                    zu1Var.ka();
-                    zu1Var.Dc();
-                }
-                gp2.f(d31.b0(zu1Var), b2, z);
+                zArr[0] = true;
                 return;
         }
-    }
-
-    public ap1(zu1 zu1Var, boolean z, int i) {
-        this.c = zu1Var;
-        this.d = z;
-        this.b = i;
     }
 }

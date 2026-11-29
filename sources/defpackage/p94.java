@@ -1,193 +1,85 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class p94 extends TextView implements snb {
-    public ul a;
-    public final Paint b;
-    public final Path c;
-    public final RectF d;
-    public ValueAnimator e;
-    public float f;
-    public float h;
-    public float n;
-    public boolean r;
-    public int s;
-    public final q94 w;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class p94 extends gv3 {
+    public final lm f2;
+    public int g2;
+    public final io h2;
+    public final int i2;
+    public final wqb j2;
 
-    public p94(q94 q94Var, Context context) {
-        super(context);
-        this.w = q94Var;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new RectF();
-        this.h = -1.0f;
-        int L = hl.L(14.0f);
-        int p1 = aob.p1(0.25f, aob.v0(aob.n6, q94Var.a));
-        setForeground(aob.i0(L, L, L, L, 0, p1, p1));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z2 && isSelected() == z) {
-            return;
-        }
-        setSelected(z);
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.f = f;
-            b();
-            invalidate();
-            return;
-        }
-        float f2 = this.f;
-        if (z) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e = ofFloat;
-        ofFloat.setDuration(280L);
-        this.e.setInterpolator(k43.h);
-        this.e.addUpdateListener(new az1(this, (byte) 26));
-        this.e.start();
-    }
-
-    public final void b() {
-        this.r = true;
-        int i = aob.n6;
-        vnb vnbVar = this.w.a;
-        int f = vm2.f(this.f, aob.v0(i, vnbVar), aob.v0(aob.Ji, vnbVar));
-        if (getCurrentTextColor() != f) {
-            setTextColor(f);
-        }
+    public p94(Activity activity, wqb wqbVar, int i, wqb wqbVar2) {
+        super(activity, wqbVar);
+        this.i2 = i;
+        this.j2 = wqbVar2;
+        this.f2 = new lm(this);
+        io ioVar = new io(false, true, true);
+        this.h2 = ioVar;
+        ioVar.n(0.2f, 160L, r53.h);
+        ioVar.w(hm.L(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ul ulVar = this.a;
-        if (ulVar != null) {
-            ulVar.a();
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (isSelected()) {
-            f = 1.0f;
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.g2 < 0) {
+            i = brb.p7;
         } else {
-            f = 0.0f;
+            i = brb.P5;
         }
-        this.f = f;
-        b();
-        ul ulVar = this.a;
-        if (ulVar != null) {
-            ulVar.b();
-        }
-        super.onDetachedFromWindow();
+        int a = this.f2.a(brb.v0(i, this.j2), false);
+        io ioVar = this.h2;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int i = aob.n6;
-        vnb vnbVar = this.w.a;
-        int v0 = aob.v0(i, vnbVar);
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.c;
-        path.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, hl.L(14.0f), hl.L(14.0f), direction);
-        canvas.save();
-        canvas.clipPath(path);
-        int p1 = aob.p1(0.1f, v0);
-        Paint paint = this.b;
-        paint.setColor(p1);
-        canvas.drawRect(rectF, paint);
-        if (this.f > 0.0f) {
-            float f2 = this.h;
-            if (f2 < 0.0f) {
-                f2 = getWidth() / 2.0f;
-            }
-            if (this.h < 0.0f) {
-                f = getHeight() / 2.0f;
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(2131296493) != null) {
+            return;
+        }
+        menu.removeItem(16908341);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nd6.M0(2131753632, null));
+        spannableStringBuilder.setSpan(new bbc(hm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(nd6.M0(2131748809, null));
+        spannableStringBuilder2.setSpan(new bbc(hm.n1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 7, spannableStringBuilder2);
+        menu.add(2131296498, 2131296500, 8, nd6.M0(2131751677, null));
+        menu.add(2131296498, 2131296505, 9, nd6.M0(2131746032, null));
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String valueOf;
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.h2;
+        if (ioVar != null) {
+            this.g2 = this.i2 - charSequence.length();
+            ioVar.a();
+            if (this.g2 > 4) {
+                valueOf = "";
             } else {
-                f = this.n;
+                valueOf = String.valueOf(this.g2);
             }
-            path.rewind();
-            path.addCircle(f2, f, ((float) Math.hypot(Math.max(f2, getWidth() - f2), Math.max(f, getHeight() - f))) * this.f, direction);
-            canvas.clipPath(path);
-            paint.setColor(aob.v0(aob.Fi, vnbVar));
-            canvas.drawRect(rectF, paint);
-        }
-        canvas.restore();
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(isSelected());
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.h = motionEvent.getX();
-            this.n = motionEvent.getY();
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.r) {
-                b();
-            }
-            int p1 = aob.p1(0.25f, aob.v0(aob.n6, this.w.a));
-            if (p1 != this.s) {
-                this.s = p1;
-                aob.F1(getForeground(), p1, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            cc4.g(e, true);
+            ioVar.t(valueOf, true, true);
         }
     }
 
     @Override
     public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
+        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
             return false;
         }
         return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

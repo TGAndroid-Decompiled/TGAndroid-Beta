@@ -1,30 +1,39 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class x54 extends t54 {
-    public x54(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            lq5.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+public class x54 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
+
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
+    @Override
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog == null) {
+            setShowsDialog(false);
+            AlertDialog alertDialog2 = this.c;
+            if (alertDialog2 == null) {
+                Activity activity = getActivity();
+                hze.h(activity);
+                AlertDialog create = new AlertDialog.Builder(activity).create();
+                this.c = create;
+                return create;
+            }
+            return alertDialog2;
         }
-        a((int) j);
-    }
-
-    public x54(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+        return alertDialog;
     }
 }

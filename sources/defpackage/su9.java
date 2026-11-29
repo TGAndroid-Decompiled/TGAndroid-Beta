@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.view.View;
-public final class su9 implements View.OnClickListener {
-    public final byte a;
-    public final xu9 b;
-
-    public su9(xu9 xu9Var, byte b) {
-        this.a = b;
-        this.b = xu9Var;
-    }
+import java.nio.ByteBuffer;
+public final class su9 extends tg0 {
+    public int d;
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        xu9 xu9Var = this.b;
-        switch (b) {
-            case 0:
-                xu9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-            default:
-                xu9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = jte.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && su9.class == obj.getClass() && this.d == ((su9) obj).d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.d;
+    }
+
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

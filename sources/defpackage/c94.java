@@ -1,25 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class c94 extends a8c {
-    public static final int b = 0;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class c94 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final int[] c;
 
-    static {
-        a8c.h(new a8c());
+    public c94(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
     }
 
     @Override
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        d94 d94Var = (d94) view;
-        d94Var.a((TLRPC.StickerSetCovered) b8cVar.H, z, b8cVar.u, false);
-        d94Var.f.a(b8cVar.u, false);
-        d94Var.setAddOnClickListener(b8cVar.E);
-    }
-
-    @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new d94(context, vnbVar);
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
+            default:
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
+        }
     }
 }

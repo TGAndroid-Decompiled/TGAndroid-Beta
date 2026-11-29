@@ -1,25 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class n1b extends pd2 {
-    public final boolean[] d1;
-    public final w1b e1;
-    public final p1b f1;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class n1b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final qw7 d;
+    public final long e;
+    public final boolean f;
+    public final c61 h;
+    public final TextView n;
 
-    public n1b(p1b p1bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, w1b w1bVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.f1 = p1bVar;
-        this.d1 = zArr;
-        this.e1 = w1bVar;
+    public n1b(EditTextBoldCursor editTextBoldCursor, qw7 qw7Var, long j, boolean z, c61 c61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = qw7Var;
+        this.e = j;
+        this.f = z;
+        this.h = c61Var;
+        this.n = textView;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            w1b w1bVar = this.e1;
-            if (d31.a(w1bVar)) {
-                d31.C(this.f1.a.first_name, w1bVar).j();
-            }
-        }
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n1b.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

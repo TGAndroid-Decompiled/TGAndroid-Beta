@@ -1,48 +1,17 @@
 package defpackage;
+public final class xsd implements et7 {
+    public static final xsd a = new Object();
 
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-public final class xsd extends ConnectivityManager.NetworkCallback {
-    public final etd a;
-
-    public xsd(etd etdVar) {
-        this.a = etdVar;
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
-        this.a.a(network, linkProperties);
-    }
-
-    @Override
-    public final void onLost(Network network) {
-        etd etdVar = this.a;
-        synchronized (etdVar.h) {
-            if (etdVar.d != null && etdVar.e != null) {
-                etd.j.b("the network is lost", new Object[0]);
-                if (etdVar.e.remove(network)) {
-                    etdVar.d.remove(network);
-                }
-                etdVar.b();
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void onUnavailable() {
-        etd etdVar = this.a;
-        synchronized (etdVar.h) {
-            if (etdVar.d != null && etdVar.e != null) {
-                etd.j.b("all networks are unavailable.", new Object[0]);
-                etdVar.d.clear();
-                etdVar.e.clear();
-                etdVar.b();
-            }
-        }
-    }
-
-    @Override
-    public final void onAvailable(Network network) {
+        throw new ClassCastException();
     }
 }

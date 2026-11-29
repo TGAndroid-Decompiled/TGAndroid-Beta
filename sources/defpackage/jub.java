@@ -1,24 +1,15 @@
 package defpackage;
-public enum jub extends rwb {
-    public jub() {
-        super("ScriptDataLessthanSign", 16);
-    }
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                bubVar.h("<");
-                ik1Var.q();
-                bubVar.c = rwb.f;
-                return;
-            }
-            bubVar.e();
-            bubVar.c = rwb.H;
-            return;
+import android.os.Handler;
+import android.os.Looper;
+public abstract class jub {
+    public static final Handler a = new Handler(Looper.getMainLooper());
+
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
+        } else {
+            a.post(runnable);
         }
-        bubVar.h("<!");
-        bubVar.c = rwb.J;
     }
 }

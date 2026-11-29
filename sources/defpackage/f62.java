@@ -1,34 +1,33 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class f62 implements r42, fd {
+public final class f62 implements rfc {
     public final byte a;
-    public final pcc b;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-    public f62(pcc pccVar, byte b) {
+    public f62(Object obj, Object obj2, boolean z, byte b) {
         this.a = b;
-        this.b = pccVar;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
     }
 
     @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new gh8(messageMedia));
+    public final void a(java.lang.Object r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f62.a(java.lang.Object):void");
     }
 
-    @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        pcc pccVar = this.b;
-        switch (b) {
-            case 1:
-                if (pccVar != null) {
-                    pccVar.a(Boolean.FALSE);
-                    return;
-                }
-                return;
-            default:
-                pccVar.a(idVar.g(i, true, true));
-                return;
-        }
+    public f62(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
+    }
+
+    public f62(boolean z, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = obj;
+        this.d = obj2;
     }
 }

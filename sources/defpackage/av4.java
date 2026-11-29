@@ -1,36 +1,44 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
-public final class av4 {
-    public final List a;
-    public final boolean b;
+import android.content.Context;
+import android.view.View;
+public final class av4 extends df0 {
+    public final byte H;
 
-    public av4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (!list.isEmpty()) {
-            if (list.size() > 1) {
-                List<j23> list2 = list;
-                int i = 0;
-                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                    for (j23 j23Var : list2) {
-                        if ((j23Var instanceof cv4) && (i = i + 1) < 0) {
-                            throw new ArithmeticException("Count overflow has happened.");
-                        }
-                    }
-                }
-                if (i > 0 && i != this.a.size()) {
-                    lq5.j("Digital Credential Option cannot be used with other credential option.");
-                    throw null;
-                }
-                for (j23 j23Var2 : this.a) {
-                }
+    public av4(Context context, byte b) {
+        super(context);
+        this.H = b;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.H) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
                 return;
-            }
-            return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        lq5.j("credentialOptions should not be empty");
-        throw null;
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        switch (this.H) {
+            case 1:
+                super.setAlpha(f);
+                if (f > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                setVisibility(i);
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
     }
 }

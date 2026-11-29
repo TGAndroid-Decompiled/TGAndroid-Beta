@@ -1,8 +1,17 @@
 package defpackage;
+public enum lxb extends szb {
+    public lxb() {
+        super("ScriptDataEndTagOpen", 17);
+    }
 
-import android.view.View;
-public abstract class lxb {
-    public static void a(View view, CharSequence charSequence) {
-        view.setTooltipText(charSequence);
+    @Override
+    public final void c(cxb cxbVar, il1 il1Var) {
+        if (il1Var.o()) {
+            cxbVar.d(false);
+            cxbVar.c = szb.I;
+            return;
+        }
+        cxbVar.h("</");
+        cxbVar.c = szb.f;
     }
 }

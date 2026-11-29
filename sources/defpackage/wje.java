@@ -1,17 +1,13 @@
 package defpackage;
-public final class wje implements zq7 {
-    public static final wje a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class wje {
+    public static void a(p83 p83Var) {
+        if (p83Var != null) {
+            try {
+                p83Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

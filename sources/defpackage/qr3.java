@@ -1,8 +1,12 @@
 package defpackage;
+public interface qr3 {
+    void A(boolean z);
 
-import android.view.View;
-public abstract class qr3 {
-    public static void a(View view, float f, float f2) {
-        view.drawableHotspotChanged(f, f2);
-    }
+    void N(String str);
+
+    int getObserverTag();
+
+    void h(long j, long j2);
+
+    void l(long j, long j2);
 }

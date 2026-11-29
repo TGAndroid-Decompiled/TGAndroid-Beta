@@ -1,59 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class cf5 {
-    public final int c;
-    public a39 e;
-    public boolean f;
-    public int g;
-    public int h;
-    public TLRPC.Peer i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = Integer.MAX_VALUE;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class cf5 implements TextWatcher {
+    public final df5 a;
 
-    public cf5(int i) {
-        this.c = i;
+    public cf5(df5 df5Var) {
+        this.a = df5Var;
     }
 
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
+        df5 df5Var = this.a;
+        gf5 gf5Var = df5Var.h;
+        if (df5Var.c != 0) {
+            gf5Var.getConnectionsManager().cancelRequest(df5Var.c, true);
+            df5Var.c = 0;
         }
-        a39 a39Var = this.e;
-        if (a39Var != null) {
-            a39Var.run();
-            this.e = null;
+        vf4 vf4Var = df5Var.d;
+        if (vf4Var != null) {
+            hm.r(vf4Var);
         }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
+        df5Var.e = null;
+        if (trim.isEmpty()) {
+            gf5Var.i0(null);
+            return;
+        }
+        vf4 vf4Var2 = new vf4(this, trim, (byte) 28);
+        df5Var.d = vf4Var2;
+        hm.d3(vf4Var2, 300L);
     }
 
-    public final int b() {
-        int i = 1;
-        if (this.l >= this.a.size() - 1) {
-            i = 0;
-        }
-        if (this.l > 0) {
-            return i | 2;
-        }
-        return i;
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

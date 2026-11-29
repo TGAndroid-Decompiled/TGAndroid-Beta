@@ -1,47 +1,34 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-public final class n91 implements VideoSink {
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class n91 implements View.OnClickListener {
     public final byte a;
-    public final ViewGroup b;
+    public final ka1 b;
 
-    public n91(ViewGroup viewGroup, byte b) {
+    public n91(ka1 ka1Var, byte b) {
         this.a = b;
-        this.b = viewGroup;
+        this.b = ka1Var;
     }
 
     @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        boolean z;
+    public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                if (SystemClock.elapsedRealtime() - ((o91) this.b).r > 1000) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                ((o91) this.b).r = SystemClock.elapsedRealtime();
-                ((o91) this.b).s = videoFrame.getRotatedWidth();
-                ((o91) this.b).w = videoFrame.getRotatedHeight();
-                ((o91) this.b).b.d.onFrame(videoFrame);
-                if (z && !((o91) this.b).x) {
-                    ((o91) this.b).x = true;
-                    hl.c3(((o91) this.b).y);
+                Long l = (Long) view.getTag();
+                ka1 ka1Var = this.b;
+                be2 h1 = ka1Var.getMessagesController().h1(l.longValue(), false, null);
+                TLRPC.Chat N0 = ka1Var.getMessagesController().N0(l);
+                ka1Var.M = N0;
+                if (h1 != null) {
+                    aoc.l(N0, null, false, null, ka1Var.getParentActivity(), ka1Var, ka1Var.getAccountInstance());
                     return;
                 }
+                ka1Var.N = l;
+                ka1Var.getMessagesController().f3(0, l.longValue(), true);
                 return;
             default:
-                ((bb5) this.b).s = SystemClock.elapsedRealtime();
-                ((bb5) this.b).w = videoFrame.getRotatedWidth();
-                ((bb5) this.b).x = videoFrame.getRotatedHeight();
-                hmc hmcVar = ((bb5) this.b).c;
-                if (hmcVar != null) {
-                    hmcVar.d.onFrame(videoFrame);
-                    return;
-                }
+                ka1.k0(this.b);
                 return;
         }
     }

@@ -1,32 +1,25 @@
 package defpackage;
-public final class z6 implements Runnable {
-    public final byte a;
-    public final s7 b;
-    public final int c;
 
-    public z6(s7 s7Var, int i, byte b) {
+import android.view.View;
+public final class z6 implements View.OnClickListener {
+    public final byte a;
+    public final a8 b;
+
+    public z6(a8 a8Var, byte b) {
         this.a = b;
-        this.b = s7Var;
-        this.c = i;
+        this.b = a8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        s7 s7Var = this.b;
+        a8 a8Var = this.b;
         switch (b) {
             case 0:
-                if (s7Var.b.getSwipeBack() != null) {
-                    s7Var.b.getSwipeBack().e(i);
-                    return;
-                }
+                a8Var.b();
                 return;
             default:
-                if (s7Var.b.getSwipeBack() != null) {
-                    s7Var.b.getSwipeBack().e(i);
-                    return;
-                }
+                a8Var.b();
                 return;
         }
     }

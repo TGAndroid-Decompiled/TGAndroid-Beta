@@ -1,17 +1,25 @@
 package defpackage;
-public final class k1e implements zq7 {
-    public static final k1e a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)));
+import android.content.Context;
+public final class k1e extends k33 {
+    public final ni7 b;
+
+    public k1e(ni7 ni7Var) {
+        super((byte) 4);
+        this.b = ni7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        pjd q41Var;
+        fo5 fo5Var = (fo5) obj;
+        Context b = this.b.b();
+        b25.b.getClass();
+        if (u25.a(b) >= 204700000) {
+            q41Var = new urc(b, fo5Var);
+        } else {
+            q41Var = new q41(b, fo5Var);
         }
-        throw new ClassCastException();
+        return new kke(fo5Var, q41Var, ldf.c());
     }
 }

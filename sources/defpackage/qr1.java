@@ -1,81 +1,66 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class qr1 extends FrameLayout {
-    public final byte a;
-    public final zu1 b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class qr1 extends i92 {
+    public final zv1 B0;
 
-    public qr1(zu1 zu1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = zu1Var;
+    public qr1(zv1 zv1Var, Context context, zv1 zv1Var2, boolean z, wqb wqbVar) {
+        super(context, zv1Var2, z, wqbVar);
+        this.B0 = zv1Var;
     }
 
     @Override
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        int i5;
-        switch (this.a) {
-            case 1:
-                zu1 zu1Var = this.b;
-                if (view == zu1Var.j3) {
-                    ImageView imageView = zu1Var.h3;
-                    if (imageView != null && imageView.getVisibility() != 8) {
-                        i5 = 66;
-                    } else {
-                        i5 = 18;
-                    }
-                    ImageView imageView2 = zu1Var.i3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
-                    }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = hl.L(i5);
-                }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.m1.invalidate();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
+    public final boolean a() {
         boolean z;
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                ykf ykfVar = this.b.xd;
-                boolean z2 = false;
-                if (i == 0) {
-                    z = true;
-                } else {
-                    z = false;
+        zv1 zv1Var = this.B0;
+        if (!zv1Var.nb && !zv1Var.isInPreviewMode()) {
+            z = ((e) zv1Var).inBubbleMode;
+            if (!z && zv1Var.k0 != null && !zv1Var.H3) {
+                if (!zv1Var.k8() || zv1Var.x4) {
+                    return true;
                 }
-                if (getMeasuredWidth() > 0) {
-                    z2 = true;
-                }
-                ykfVar.s(2, z, z2);
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+                return false;
+            }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        zv1 zv1Var = this.B0;
+        TLRPC.User user = zv1Var.f;
+        if (user != null && user.linked_community_id != 0) {
+            zv1Var.showDialog(new dq2(zv1Var, zv1Var.f.linked_community_id, null, null));
+            return true;
+        }
+        TLRPC.Chat chat = zv1Var.e;
+        if (chat != null && chat.linked_community_id != 0) {
+            zv1Var.showDialog(new dq2(zv1Var, zv1Var.e.linked_community_id, null, null));
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        String str;
+        zv1 zv1Var = this.B0;
+        if (zv1Var.j8()) {
+            str = "";
+        } else {
+            str = null;
+        }
+        zv1Var.Ca(str);
+    }
+
+    @Override
+    public final boolean o() {
+        if (this.B0.g4 == 3) {
+            return true;
+        }
+        return false;
     }
 }

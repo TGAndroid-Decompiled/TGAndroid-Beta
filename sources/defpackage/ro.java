@@ -1,52 +1,45 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class ro implements Runnable {
-    public final byte a;
-    public final cp b;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+public final class ro extends so {
+    public final byte b;
 
-    public ro(cp cpVar, byte b) {
-        this.a = b;
-        this.b = cpVar;
+    public ro(String str, byte b) {
+        super(str, (byte) 1);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        cp cpVar = this.b;
-        switch (b) {
+    public final void b(int i, Object obj) {
+        switch (this.b) {
             case 0:
-                if ((cpVar.j0 & 1) != 0) {
-                    cpVar.j(0);
-                }
-                if ((cpVar.j0 & 4096) != 0) {
-                    cpVar.j(108);
-                }
-                cpVar.i0 = false;
-                cpVar.j0 = 0;
+                ((Paint) obj).setAlpha(i);
+                return;
+            case 1:
+                ((Paint) obj).setColor(i);
+                return;
+            case 2:
+                ((Drawable) obj).setAlpha(i);
                 return;
             default:
-                cpVar.F.showAtLocation(cpVar.E, 55, 0, 0);
-                zic zicVar = cpVar.H;
-                if (zicVar != null) {
-                    zicVar.b();
-                }
-                if (cpVar.J && (viewGroup = cpVar.K) != null) {
-                    WeakHashMap weakHashMap = ihc.a;
-                    if (viewGroup.isLaidOut()) {
-                        cpVar.E.setAlpha(0.0f);
-                        zic a = ihc.a(cpVar.E);
-                        a.a(1.0f);
-                        cpVar.H = a;
-                        a.d(new so(this, (byte) 0));
-                        return;
-                    }
-                }
-                cpVar.E.setAlpha(1.0f);
-                cpVar.E.setVisibility(0);
+                ((ShapeDrawable) obj).getPaint().setAlpha(i);
                 return;
+        }
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Integer.valueOf(((Paint) obj).getAlpha());
+            case 1:
+                return Integer.valueOf(((Paint) obj).getColor());
+            case 2:
+                return Integer.valueOf(((Drawable) obj).getAlpha());
+            default:
+                return Integer.valueOf(((ShapeDrawable) obj).getPaint().getAlpha());
         }
     }
 }

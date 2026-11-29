@@ -1,17 +1,10 @@
 package defpackage;
-public enum hub extends rwb {
-    public hub() {
-        super("RawtextEndTagOpen", 14);
-    }
+public final class hub {
+    public final Object[] a;
+    public final oy2[] b;
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.o()) {
-            bubVar.d(false);
-            bubVar.c = rwb.F;
-            return;
-        }
-        bubVar.h("</");
-        bubVar.c = rwb.e;
+    public hub(int i, sy2 sy2Var) {
+        this.a = new Object[i];
+        this.b = new oy2[i];
     }
 }

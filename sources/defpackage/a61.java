@@ -1,35 +1,41 @@
 package defpackage;
-public final class a61 implements lx5 {
-    public final byte a;
-    public final d61 b;
-    public final u51 c;
 
-    public a61(d61 d61Var, u51 u51Var, byte b) {
+import android.animation.ValueAnimator;
+public final class a61 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final c61 b;
+
+    public a61(c61 c61Var, byte b) {
         this.a = b;
-        this.b = d61Var;
-        this.c = u51Var;
+        this.b = c61Var;
     }
 
     @Override
-    public final void a(int i) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        u51 u51Var = this.c;
-        d61 d61Var = this.b;
+        c61 c61Var = this.b;
         switch (b) {
             case 0:
-                u51Var.b = i;
-                d61Var.getMessagesController().i4.h(d61Var.e, d61Var.d);
-                hl.V3(d61Var.b);
+                c61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                c61Var.invalidate();
+                return;
+            case 1:
+                c61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c61Var.invalidate();
+                return;
+            case 2:
+                c61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c61Var.invalidate();
+                return;
+            case 3:
+                c61Var.getClass();
+                c61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c61Var.invalidate();
                 return;
             default:
-                if (i == 4) {
-                    d61Var.d.remove(u51Var);
-                    d61Var.Y();
-                } else {
-                    u51Var.b = i;
-                    hl.V3(d61Var.b);
-                }
-                d61Var.getMessagesController().i4.h(d61Var.e, d61Var.d);
+                c61Var.getClass();
+                c61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c61Var.invalidate();
                 return;
         }
     }

@@ -1,12 +1,8 @@
 package defpackage;
+public final class wk6 extends i61 {
+    public int d;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class wk6 {
-    public final TL_iv.PageBlock a;
-    public final int b;
-
-    public wk6(int i, TL_iv.PageBlock pageBlock) {
-        this.a = pageBlock;
-        this.b = i;
+    public final String toString() {
+        return ow6.p(new StringBuilder("mp3[pos="), this.b, "]");
     }
 }

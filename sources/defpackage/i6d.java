@@ -1,123 +1,46 @@
 package defpackage;
+public class i6d {
+    public static final e6d c;
+    public static final f6d d;
+    public static final g6d e;
+    public static final i6d[] f;
+    public final j6d a;
+    public final byte b;
+    i6d EF0;
+    i6d EF1;
+    i6d EF2;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
-public final class i6d implements q6d, k05 {
-    public final ReentrantLock a;
-    public final Condition b;
-    public final Context c;
-    public final j05 d;
-    public final b6d e;
-    public final qs f;
-    public final HashMap i = new HashMap();
-    public final oxb j;
-    public final qs k;
-    public final rr5 l;
-    public volatile g6d m;
-    public int n;
-    public final d6d o;
-    public final p6d p;
-
-    public i6d(Context context, d6d d6dVar, ReentrantLock reentrantLock, Looper looper, j05 j05Var, qs qsVar, oxb oxbVar, qs qsVar2, rr5 rr5Var, ArrayList arrayList, p6d p6dVar) {
-        this.c = context;
-        this.a = reentrantLock;
-        this.d = j05Var;
-        this.f = qsVar;
-        this.j = oxbVar;
-        this.k = qsVar2;
-        this.l = rr5Var;
-        this.o = d6dVar;
-        this.p = p6dVar;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((y7d) arrayList.get(i)).c = this;
-        }
-        this.e = new b6d(this, looper, (byte) 1);
-        this.b = reentrantLock.newCondition();
-        this.m = new l09(this, (byte) 21);
+    static {
+        i6d i6dVar = new i6d("DOUBLE", 0, j6d.d, 1);
+        i6d i6dVar2 = new i6d("FLOAT", 1, j6d.c, 5);
+        j6d j6dVar = j6d.b;
+        i6d i6dVar3 = new i6d("INT64", 2, j6dVar, 0);
+        i6d i6dVar4 = new i6d("UINT64", 3, j6dVar, 0);
+        j6d j6dVar2 = j6d.a;
+        i6d i6dVar5 = new i6d("INT32", 4, j6dVar2, 0);
+        i6d i6dVar6 = new i6d("FIXED64", 5, j6dVar, 1);
+        i6d i6dVar7 = new i6d("FIXED32", 6, j6dVar2, 5);
+        i6d i6dVar8 = new i6d("BOOL", 7, j6d.e, 0);
+        ?? i6dVar9 = new i6d("STRING", 8, j6d.f, 2);
+        c = i6dVar9;
+        j6d j6dVar3 = j6d.r;
+        ?? i6dVar10 = new i6d("GROUP", 9, j6dVar3, 3);
+        d = i6dVar10;
+        ?? i6dVar11 = new i6d("MESSAGE", 10, j6dVar3, 2);
+        e = i6dVar11;
+        f = new i6d[]{i6dVar, i6dVar2, i6dVar3, i6dVar4, i6dVar5, i6dVar6, i6dVar7, i6dVar8, i6dVar9, i6dVar10, i6dVar11, new i6d("BYTES", 11, j6d.h, 2), new i6d("UINT32", 12, j6dVar2, 0), new i6d("ENUM", 13, j6d.n, 0), new i6d("SFIXED32", 14, j6dVar2, 5), new i6d("SFIXED64", 15, j6dVar, 1), new i6d("SINT32", 16, j6dVar2, 0), new i6d("SINT64", 17, j6dVar, 0)};
     }
 
-    @Override
-    public final void a() {
-        this.m.a();
+    public i6d(String str, int i, j6d j6dVar, int i2) {
+        this.a = j6dVar;
+        this.b = i2;
     }
 
-    @Override
-    public final boolean b(m8d m8dVar) {
-        return false;
+    public static i6d valueOf(String str) {
+        return (i6d) Enum.valueOf(i6d.class, str);
     }
 
-    @Override
-    public final jg0 c(jg0 jg0Var) {
-        jg0Var.l();
-        return this.m.c(jg0Var);
-    }
-
-    @Override
-    public final void d() {
-        if (this.m.m1()) {
-            this.i.clear();
-        }
-    }
-
-    @Override
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        printWriter.append((CharSequence) str).append("mState=").println(this.m);
-        Iterator it = ((os) this.k.keySet()).iterator();
-        while (it.hasNext()) {
-            zn znVar = (zn) it.next();
-            printWriter.append((CharSequence) str).append((CharSequence) znVar.c).println(":");
-            d05 d05Var = (d05) this.f.get(znVar.b);
-            xve.h(d05Var);
-            d05Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
-        }
-    }
-
-    @Override
-    public final boolean g() {
-        return this.m instanceof u5d;
-    }
-
-    public final void h() {
-        this.a.lock();
-        try {
-            this.m = new l09(this, (byte) 21);
-            this.m.H1();
-            this.b.signalAll();
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override
-    public final void onConnected(Bundle bundle) {
-        this.a.lock();
-        try {
-            this.m.J(bundle);
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override
-    public final void onConnectionSuspended(int i) {
-        this.a.lock();
-        try {
-            this.m.F0(i);
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override
-    public final void f() {
+    public static i6d[] values() {
+        return (i6d[]) f.clone();
     }
 }

@@ -1,81 +1,90 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import org.telegram.tgnet.TLRPC;
-public final class is2 extends yr2 {
-    public final Set d;
-    public final int e;
-    public volatile Set f;
-
-    public is2(String str, Set set, int i) {
-        super(str);
-        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
-        this.d = unmodifiableSet;
-        this.e = i;
-        this.f = unmodifiableSet;
-    }
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public abstract class is2 extends sh0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonArray) {
-            TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
-            HashSet hashSet = new HashSet();
-            int size = tL_jsonArray.value.size();
-            for (int i = 0; i < size; i++) {
-                TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
-                if (jSONValue2 instanceof TLRPC.TL_jsonNumber) {
-                    double d = ((TLRPC.TL_jsonNumber) jSONValue2).value;
-                    if (d == Math.rint(d) && Math.abs(d) < 9.223372036854776E18d) {
-                        hashSet.add(Long.valueOf((long) d));
-                    }
-                } else if (jSONValue2 instanceof TLRPC.TL_jsonString) {
-                    String str = ((TLRPC.TL_jsonString) jSONValue2).value;
-                    Long l = null;
-                    if (str != null) {
-                        try {
-                            l = Long.valueOf(Long.parseLong(str));
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    if (l != null) {
-                        hashSet.add(l);
-                    }
-                }
-            }
-            if (!hashSet.equals(this.f)) {
-                this.f = DesugarCollections.unmodifiableSet(hashSet);
-                HashSet hashSet2 = new HashSet();
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    hashSet2.add(Long.toString(((Long) it.next()).longValue()));
-                }
-                editor.putStringSet(e(), hashSet2);
-                return true;
-            }
+    public final void e() {
+        for (hs2 hs2Var : this.i.values()) {
+            hs2Var.a.d(hs2Var.b);
         }
-        return false;
     }
 
     @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2 && !this.f.equals(this.d)) {
-            this.f = this.d;
-            editor.remove(e());
-            return true;
+    public final void g() {
+        for (hs2 hs2Var : this.i.values()) {
+            hs2Var.a.f(hs2Var.b);
         }
-        return false;
     }
 
     @Override
-    public final void d(android.content.SharedPreferences r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.is2.d(android.content.SharedPreferences):void");
+    public void k() {
+        for (hs2 hs2Var : this.i.values()) {
+            hs2Var.a.k();
+        }
     }
 
-    public final String toString() {
-        return this.a + "=" + this.f;
+    @Override
+    public void q() {
+        HashMap hashMap = this.i;
+        for (hs2 hs2Var : hashMap.values()) {
+            sh0 sh0Var = hs2Var.a;
+            gs2 gs2Var = hs2Var.c;
+            sh0Var.p(hs2Var.b);
+            sh0Var.s(gs2Var);
+            sh0Var.r(gs2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract s17 u(Integer num, s17 s17Var);
+
+    public abstract void x(Integer num, sh0 sh0Var, cvb cvbVar);
+
+    public final void y(final Integer num, sh0 sh0Var) {
+        HashMap hashMap = this.i;
+        kze.f(!hashMap.containsKey(num));
+        ?? r1 = new t17() {
+            @Override
+            public final void a(sh0 sh0Var2, cvb cvbVar) {
+                is2.this.x(num, sh0Var2, cvbVar);
+            }
+        };
+        gs2 gs2Var = new gs2(this, num);
+        hashMap.put(num, new hs2(sh0Var, r1, gs2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        sh0Var.getClass();
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = gs2Var;
+        ((CopyOnWriteArrayList) sh0Var.c.d).add(obj);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = sh0Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = gs2Var;
+        copyOnWriteArrayList.add(obj2);
+        ti8 ti8Var = this.g;
+        ti8Var.getClass();
+        tb3 tb3Var = this.h;
+        tb3Var.getClass();
+        sh0Var.l(r1, ti8Var, tb3Var);
+        if (this.b.isEmpty()) {
+            sh0Var.d(r1);
+        }
+    }
+
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

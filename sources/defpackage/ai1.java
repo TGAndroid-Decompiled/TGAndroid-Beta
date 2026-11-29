@@ -1,51 +1,35 @@
 package defpackage;
 
-import android.view.View;
-public final class ai1 implements View.OnClickListener {
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ai1 implements rfc {
     public final byte a;
-    public final gi1 b;
+    public final wi1 b;
 
-    public ai1(gi1 gi1Var, byte b) {
+    public ai1(wi1 wi1Var, byte b) {
         this.a = b;
-        this.b = gi1Var;
+        this.b = wi1Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = true;
-        gi1 gi1Var = this.b;
+        wi1 wi1Var = this.b;
         switch (b) {
             case 0:
-                gi1Var.g0(view);
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                wi1Var.F = wallPaper;
+                wi1Var.G = wallPaper;
+                wi1Var.H = wallPaper;
+                wi1Var.e1(false);
+                wi1Var.h1(false);
+                hm.d3(new bi1(wi1Var, (byte) 0), 350L);
                 return;
             case 1:
-                zn5 zn5Var = gi1Var.x;
-                if (gi1Var.E == null) {
-                    z = false;
-                }
-                zn5Var.n(z, new xh1(gi1Var, (byte) 2), new o1(gi1Var, (byte) 11), 0);
-                gi1Var.L.H(0);
-                gi1Var.L.K(43);
-                gi1Var.n.d();
+                wi1Var.X0((wh1) obj);
                 return;
-            case 2:
-                if (!gi1Var.l0) {
-                    gi1Var.k0();
-                    return;
-                } else if (gi1Var.c0) {
-                    gi1Var.c0 = false;
-                    gi1Var.m0();
-                    return;
-                } else {
-                    return;
-                }
             default:
-                if (!gi1Var.c0) {
-                    gi1Var.c0 = true;
-                    gi1Var.m0();
-                    return;
-                }
+                wi1Var.d1((TL_stories.TL_premium_boostsStatus) obj);
                 return;
         }
     }

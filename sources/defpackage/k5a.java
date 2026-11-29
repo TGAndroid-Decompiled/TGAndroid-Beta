@@ -1,29 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class k5a implements Runnable {
-    public final byte a;
-    public final r7a b;
-    public final TLRPC.Updates c;
+import android.content.Context;
+public final class k5a extends t5a {
+    public final l5a L;
 
-    public k5a(r7a r7aVar, TLRPC.Updates updates, byte b) {
-        this.a = b;
-        this.b = r7aVar;
-        this.c = updates;
+    public k5a(l5a l5aVar, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.L = l5aVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        r7a r7aVar = this.b;
-        switch (b) {
-            case 0:
-                r7aVar.getMessagesController().Y3(updates, false);
-                return;
-            default:
-                r7aVar.getMessagesController().Y3(updates, false);
-                return;
-        }
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int measuredHeight = getMeasuredHeight();
+        l5a l5aVar = this.L;
+        l5aVar.k2 = hm.L(78.0f) + measuredHeight;
+        l5aVar.j2.G();
     }
 }

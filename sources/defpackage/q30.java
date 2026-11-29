@@ -1,9 +1,22 @@
 package defpackage;
 
-import java.nio.ShortBuffer;
-public interface q30 {
-    public static final faf m = new faf((byte) 18);
-    public static final z3f o = new z3f((byte) 28);
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
+public final class q30 {
+    public static final AtomicLong d = new AtomicLong(1);
+    public final long a = d.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+    public final d40 c;
 
-    void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
+    public q30(d40 d40Var) {
+        this.c = d40Var;
+    }
+
+    public final void a(String str, Throwable th) {
+        this.c.s("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+    }
+
+    public final void b(String str) {
+        this.c.c("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str);
+    }
 }

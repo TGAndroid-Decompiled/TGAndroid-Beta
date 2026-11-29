@@ -1,63 +1,83 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 public final class fsb {
-    public int a;
-    public boolean b;
-    public isb c;
-    public String d;
-    public long e;
-    public long f;
-    public float g;
-    public float h;
-    public float i;
-    public final RectF j = new RectF();
-    public final mm k;
-    public final ksb l;
+    public final String a;
+    public final String b;
 
-    public fsb(ksb ksbVar) {
-        this.l = ksbVar;
-        this.k = new mm(360L, ksbVar, k43.h);
+    public fsb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public final void a(boolean z) {
-        ksb ksbVar = this.l;
-        if (ksbVar.getMeasuredWidth() > 0) {
-            isb isbVar = this.c;
-            if (isbVar != null) {
-                if (z) {
-                    isbVar.a();
-                    this.c = null;
-                } else {
-                    return;
-                }
-            }
-            Long l = null;
-            boolean z2 = this.b;
-            String str = this.d;
-            int i = ksbVar.w1;
-            int i2 = ksbVar.z1;
-            int i3 = (i - i2) - i2;
-            int L = hl.L(38.0f);
-            long j = this.e;
-            if (j > 2) {
-                l = Long.valueOf(j);
-            }
-            this.c = new isb(ksbVar, z2, str, i3, L, l, ksbVar.getMaxScrollDuration(), ksbVar.a1, ksbVar.b1, new s8b(this, (byte) 25));
+    public static boolean a(fsb fsbVar, fsb fsbVar2) {
+        if (fsbVar == fsbVar2) {
+            return true;
         }
+        if (fsbVar != null && fsbVar2 != null) {
+            return fsbVar.equals(fsbVar2);
+        }
+        return false;
     }
 
-    public final void b() {
-        ksb ksbVar = this.l;
-        ArrayList arrayList = ksbVar.r;
-        int i = this.a;
-        if (i >= 0 && i < arrayList.size()) {
-            dsb dsbVar = (dsb) arrayList.get(this.a);
-            if (ksbVar.getMeasuredWidth() <= 0 || dsbVar != null) {
-                return;
-            }
-            arrayList.set(this.a, new dsb(ksbVar, this.d, (ksbVar.getMeasuredWidth() - ksbVar.getPaddingLeft()) - ksbVar.getPaddingRight()));
+    public static fsb c(TLRPC.ChatTheme chatTheme) {
+        if (chatTheme instanceof TLRPC.TL_chatTheme) {
+            return new fsb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
         }
+        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
+            return null;
+        }
+        return new fsb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+    }
+
+    public static fsb d(String str) {
+        return new fsb(str, null);
+    }
+
+    public final boolean b() {
+        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        String replace;
+        if (obj instanceof fsb) {
+            fsb fsbVar = (fsb) obj;
+            String str = null;
+            String str2 = this.a;
+            if (str2 == null) {
+                replace = null;
+            } else {
+                replace = str2.replace("️", "");
+            }
+            String str3 = fsbVar.a;
+            if (str3 != null) {
+                str = str3.replace("️", "");
+            }
+            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, fsbVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.replace("️", "").hashCode();
+        } else {
+            i = 0;
+        }
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return i ^ i2;
     }
 }

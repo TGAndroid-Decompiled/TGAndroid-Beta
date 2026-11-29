@@ -9,8 +9,8 @@ public final class ba extends c4 {
     public final String c;
     public final String d;
     public final long e;
-    public static final he6 f = new he6("AdBreakStatus", null);
-    public static final Parcelable.Creator<ba> CREATOR = new zkd((byte) 8);
+    public static final hg6 f = new hg6("AdBreakStatus", null);
+    public static final Parcelable.Creator<ba> CREATOR = new iod((byte) 8);
 
     public ba(long j, long j2, String str, String str2, long j3) {
         this.a = j;
@@ -28,7 +28,7 @@ public final class ba extends c4 {
             return false;
         }
         ba baVar = (ba) obj;
-        if (this.a == baVar.a && this.b == baVar.b && qd1.d(this.c, baVar.c) && qd1.d(this.d, baVar.d) && this.e == baVar.e) {
+        if (this.a == baVar.a && this.b == baVar.b && re1.d(this.c, baVar.c) && re1.d(this.d, baVar.d) && this.e == baVar.e) {
             return true;
         }
         return false;
@@ -40,15 +40,15 @@ public final class ba extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 8);
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        bye.q(parcel, 3, 8);
+        m1f.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        bye.l(parcel, 4, this.c);
-        bye.l(parcel, 5, this.d);
-        bye.q(parcel, 6, 8);
+        m1f.l(parcel, 4, this.c);
+        m1f.l(parcel, 5, this.d);
+        m1f.q(parcel, 6, 8);
         parcel.writeLong(this.e);
-        bye.s(parcel, r);
+        m1f.s(parcel, r);
     }
 }

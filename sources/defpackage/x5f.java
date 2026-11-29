@@ -1,40 +1,36 @@
 package defpackage;
+
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 public abstract class x5f {
-    public void a(p4f p4fVar, p4f p4fVar2) {
-        p4fVar.b = p4fVar2;
-    }
-
-    public void b(p4f p4fVar, Thread thread) {
-        p4fVar.a = thread;
-    }
-
-    public boolean c(p9f p9fVar, wge wgeVar, wge wgeVar2) {
-        synchronized (p9fVar) {
-            if (p9fVar.b == wgeVar) {
-                p9fVar.b = wgeVar2;
-                return true;
-            }
-            return false;
+    public static wkc a(View view, ykc ykcVar) {
+        wkc wkcVar = ykcVar.b;
+        if (wkcVar != null) {
+            return wkcVar;
         }
-    }
-
-    public boolean d(p9f p9fVar, Object obj, Object obj2) {
-        synchronized (p9fVar) {
-            if (p9fVar.a == obj) {
-                p9fVar.a = obj2;
-                return true;
+        View rootView = view.getRootView();
+        if (view != rootView) {
+            if (!(rootView instanceof ViewGroup)) {
+                return null;
             }
-            return false;
-        }
-    }
-
-    public boolean e(p9f p9fVar, p4f p4fVar, p4f p4fVar2) {
-        synchronized (p9fVar) {
-            if (p9fVar.c == p4fVar) {
-                p9fVar.c = p4fVar2;
-                return true;
+            ViewGroup viewGroup = (ViewGroup) rootView;
+            wkc wkcVar2 = (wkc) viewGroup.getTag(2131296698);
+            if (wkcVar2 == null) {
+                zc zcVar = new zc(viewGroup.getContext());
+                wkc wkcVar3 = new wkc(zcVar);
+                viewGroup.setTag(2131296698, wkcVar3);
+                if (viewGroup instanceof FrameLayout) {
+                    viewGroup.addView(zcVar, new FrameLayout.LayoutParams(1, 1, 17));
+                } else {
+                    viewGroup.addView(zcVar, new ViewGroup.LayoutParams(1, 1));
+                }
+                wkcVar2 = wkcVar3;
             }
-            return false;
+            ykcVar.b = wkcVar2;
+            return wkcVar2;
         }
+        no5.i("Cannot add OnPostDrawListener to root view");
+        return null;
     }
 }

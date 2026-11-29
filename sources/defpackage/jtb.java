@@ -1,442 +1,144 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class jtb implements rb2 {
-    public final ktb a;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import android.view.View;
+public final class jtb extends View {
+    public qnb a;
+    public qnb b;
+    public boolean c;
+    public final mn d;
+    public final hg0 e;
+    public final ColorMatrixColorFilter f;
+    public final Paint h;
+    public final Paint n;
+    public final stb r;
 
-    public jtb(ktb ktbVar) {
-        this.a = ktbVar;
+    public jtb(stb stbVar, Context context) {
+        super(context);
+        this.r = stbVar;
+        this.d = new mn(this, 0L, 350L, r53.h);
+        hg0 Y = brb.Y(285212671, 8, 8);
+        this.e = Y;
+        this.h = new Paint(1);
+        this.n = new Paint(1);
+        Y.setCallback(this);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        hm.i(colorMatrix, 0.35f);
+        hm.l2(colorMatrix, 0.9f);
+        this.f = new ColorMatrixColorFilter(colorMatrix);
+    }
+
+    public final CharSequence a() {
+        qnb qnbVar = this.a;
+        if (qnbVar != null) {
+            return qnbVar.i();
+        }
+        return null;
+    }
+
+    public final void b(SpannableStringBuilder spannableStringBuilder, boolean z) {
+        boolean z2;
+        if (spannableStringBuilder != null) {
+            this.b = new qnb(spannableStringBuilder, 12.0f, null);
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.c = z2;
+        if (!z) {
+            this.d.f(z2, true);
+        }
+        invalidate();
+    }
+
+    public final void c(CharSequence charSequence) {
+        this.a = new qnb(charSequence, 14.0f, hm.o());
     }
 
     @Override
-    public final boolean A1(hm hmVar) {
-        return false;
+    public final void onDraw(Canvas canvas) {
+        float height = getHeight() / 2.0f;
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        stb stbVar = this.r;
+        itb itbVar = stbVar.z0;
+        tsb tsbVar = stbVar.a;
+        brb.s(this, itbVar, tsbVar);
+        Paint d = tsbVar.d("paintChatActionBackground");
+        ColorFilter colorFilter = d.getColorFilter();
+        d.setColorFilter(this.f);
+        canvas.drawRoundRect(rectF, height, height, d);
+        d.setColorFilter(colorFilter);
+        if (stbVar.O1) {
+            float f = stbVar.p1;
+            if (f > 0.0f) {
+                int p = co2.p(-16777216, (int) (f * 255.0f * stbVar.q1));
+                Paint paint = this.n;
+                paint.setColor(p);
+                canvas.drawRoundRect(rectF, height, height, paint);
+            }
+        }
+        Paint paint2 = this.h;
+        paint2.setColor(520093695);
+        canvas.drawRoundRect(rectF, height, height, paint2);
+        float d2 = this.d.d(this.c);
+        qnb qnbVar = this.a;
+        if (qnbVar != null) {
+            qnbVar.p = getWidth() - hm.L(14.0f);
+            qnbVar.c((getWidth() - this.a.j()) / 2.0f, ((hm.L(24.0f) * 0.0f) + (getHeight() / 2.0f)) - (hm.L(7.0f) * d2), 1.0f, -1, canvas);
+        }
+        if (this.b != null) {
+            canvas.save();
+            canvas.scale(d2, d2, getWidth() / 2.0f, (getHeight() / 2.0f) + hm.L(11.0f));
+            qnb qnbVar2 = this.b;
+            qnbVar2.p = getWidth() - hm.L(14.0f);
+            float L = 0.0f * hm.L(24.0f);
+            qnbVar2.c((getWidth() - this.b.j()) / 2.0f, hm.L(11.0f) + L + (getHeight() / 2.0f), 1.0f, brb.p1(0.75f, -1), canvas);
+            canvas.restore();
+        }
+        int width = getWidth();
+        int height2 = getHeight();
+        hg0 hg0Var = this.e;
+        hg0Var.setBounds(0, 0, width, height2);
+        hg0Var.draw(canvas);
     }
 
     @Override
-    public final boolean E(wb2 wb2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override
-    public final boolean G0(wb2 wb2Var, TLRPC.TodoItem todoItem, boolean z) {
-        ktb ktbVar = this.a;
-        if (ktbVar.L.getDelegate() != null) {
-            return ktbVar.L.getDelegate().G0(ktbVar.L, todoItem, z);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int action = motionEvent.getAction();
+        hg0 hg0Var = this.e;
+        if (action == 0) {
+            hg0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            hg0Var.setState(new int[]{16842910, 16842919});
+            z = true;
+        } else {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                hg0Var.setState(StateSet.NOTHING);
+            }
+            z = false;
+        }
+        if (super.onTouchEvent(motionEvent) || z) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final de8 J1() {
-        return null;
-    }
-
-    @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final boolean L1(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final String M0(wb2 wb2Var) {
-        return null;
-    }
-
-    @Override
-    public final int N() {
-        return 0;
-    }
-
-    @Override
-    public final int P(wb2 wb2Var) {
-        return 0;
-    }
-
-    @Override
-    public final boolean P0(wb2 wb2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override
-    public final boolean R1(r47 r47Var) {
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e && !super.verifyDrawable(drawable)) {
+            return false;
+        }
         return true;
-    }
-
-    @Override
-    public final iv1 S() {
-        return null;
-    }
-
-    @Override
-    public final boolean V1(wb2 wb2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override
-    public final boolean W1(wb2 wb2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override
-    public final CharacterStyle a0(wb2 wb2Var) {
-        return null;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override
-    public final boolean j1(r47 r47Var) {
-        return bp1.a(r47Var);
-    }
-
-    @Override
-    public final boolean j2(wb2 wb2Var, r47 r47Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean k0(wb2 wb2Var, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean k1(wb2 wb2Var, int i) {
-        return false;
-    }
-
-    @Override
-    public final bmb l2() {
-        return null;
-    }
-
-    @Override
-    public final boolean o0(wb2 wb2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override
-    public final boolean s0(wb2 wb2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override
-    public final String u(long j) {
-        return null;
-    }
-
-    @Override
-    public final void u1(wb2 wb2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m01.u(wb2Var.getContext(), str);
-    }
-
-    @Override
-    public final boolean w0(wb2 wb2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final void Q0() {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void d2() {
-    }
-
-    @Override
-    public final void i() {
-    }
-
-    @Override
-    public final void k2() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void r0() {
-    }
-
-    @Override
-    public final void z1() {
-    }
-
-    @Override
-    public final void A(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void C0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void G(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void G1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void I1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void J0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void N0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void N1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void O(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void Q(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void T(r47 r47Var) {
-    }
-
-    @Override
-    public final void U0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void Y(int i) {
-    }
-
-    @Override
-    public final void Y0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void a1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void d0(r47 r47Var) {
-    }
-
-    @Override
-    public final void e2(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void g0(String str) {
-    }
-
-    @Override
-    public final void h1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void j0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void l(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void m2(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void n1(o47 o47Var) {
-    }
-
-    @Override
-    public final void v1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void A0(wb2 wb2Var, boolean z) {
-    }
-
-    @Override
-    public final void I0(wb2 wb2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void K1(String str, String str2) {
-    }
-
-    @Override
-    public final void M1(wb2 wb2Var, q38 q38Var) {
-    }
-
-    @Override
-    public final void U(wb2 wb2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override
-    public final void U1(wb2 wb2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override
-    public final void h0(wb2 wb2Var, int i) {
-    }
-
-    @Override
-    public final void l0(wb2 wb2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void l1(wb2 wb2Var, boolean z) {
-    }
-
-    @Override
-    public final void q1(wb2 wb2Var, int i) {
-    }
-
-    @Override
-    public final void u0(wb2 wb2Var, long j) {
-    }
-
-    @Override
-    public final void y1(wb2 wb2Var, iq0 iq0Var) {
-    }
-
-    @Override
-    public final void F(wb2 wb2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override
-    public final void F1(wb2 wb2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override
-    public final void K0(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void L(wb2 wb2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override
-    public final void a2(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void f1(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void h2(wb2 wb2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void n0(wb2 wb2Var, int i, int i2) {
-    }
-
-    @Override
-    public final void r1(wb2 wb2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void v(wb2 wb2Var, float f, float f2) {
-    }
-
-    @Override
-    public final void W(wb2 wb2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override
-    public final void m(wb2 wb2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override
-    public final void q0(wb2 wb2Var, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void z(wb2 wb2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override
-    public final void H(wb2 wb2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void V0(wb2 wb2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override
-    public final void c1(wb2 wb2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void T1(wb2 wb2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override
-    public final void t1(r47 r47Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

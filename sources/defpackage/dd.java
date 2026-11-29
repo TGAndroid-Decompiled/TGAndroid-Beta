@@ -2,217 +2,156 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.MotionEvent;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class dd extends LinearLayout implements snb {
-    public boolean a;
-    public final mm b;
-    public final Paint c;
-    public final id d;
+import android.widget.TextView;
+public final class dd extends FrameLayout {
+    public final wqb a;
+    public final df0 b;
+    public final rc0 c;
+    public final um d;
+    public final TextView e;
+    public final TextView f;
+    public final ImageView h;
+    public final ImageView n;
+    public boolean r;
 
-    public dd(id idVar, Context context) {
+    public dd(int i, wqb wqbVar, Context context) {
         super(context);
-        this.d = idVar;
-        ?? obj = new Object();
-        obj.f = (short) 0;
-        obj.g = 200L;
-        obj.h = k43.f;
-        obj.a = this;
-        obj.d = 0.0f;
-        obj.c = 0.0f;
-        obj.e = false;
-        this.b = obj;
-        this.c = new Paint(1);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float L;
-        RectF rectF;
+        int i2;
+        int i3;
+        int i4;
         float f;
-        id idVar = this.d;
-        if (idVar.U0) {
-            if (idVar.g0 == 3 && idVar.r != null) {
-                L = hl.L(18.0f);
-                float scaleX = idVar.r.getScaleX() * idVar.r.getWidth();
-                float scaleY = idVar.r.getScaleY() * idVar.r.getHeight();
-                rectF = hl.P;
-                rectF.set((getWidth() - scaleX) / 2.0f, (getHeight() - scaleY) / 2.0f, (getWidth() + scaleX) / 2.0f, (getHeight() + scaleY) / 2.0f);
-            } else {
-                L = hl.L(20.0f);
-                rectF = hl.P;
-                rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
-            }
-            if (idVar.G0 != null) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            float e = this.b.e(false, f);
-            Paint paint = idVar.G0;
-            if (paint != null) {
-                paint.setAlpha((int) (e * 255.0f));
-                canvas.drawRoundRect(rectF, L, L, idVar.G0);
-            }
-            if (idVar.H0 == null) {
-                Paint paint2 = new Paint(1);
-                idVar.H0 = paint2;
-                paint2.setColor(vm2.o(-16777216, (int) (idVar.R0 * 255.0f)));
-            }
-            canvas.drawRoundRect(rectF, L, L, idVar.H0);
-            int i = idVar.V0;
-            Paint paint3 = this.c;
-            paint3.setColor(i);
-            paint3.setAlpha((int) ((((idVar.C0 - 1.0f) * e) + 1.0f) * paint3.getAlpha()));
-            canvas.drawRoundRect(rectF, L, L, paint3);
-        }
-        super.draw(canvas);
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        id idVar = this.d;
-        if (idVar.I) {
-            idVar.p();
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        id idVar = this.d;
-        int[] iArr = idVar.y0;
-        if (idVar.g0 == 3) {
-            int measuredWidth = ((i3 - i) - idVar.r.getMeasuredWidth()) / 2;
-            int measuredHeight = ((i4 - i2) - idVar.r.getMeasuredHeight()) / 2;
-            FrameLayout frameLayout = idVar.r;
-            frameLayout.layout(measuredWidth, measuredHeight, frameLayout.getMeasuredWidth() + measuredWidth, idVar.r.getMeasuredHeight() + measuredHeight);
+        float f2;
+        int i5;
+        rc0 rc0Var = new rc0((wqb) null);
+        this.c = rc0Var;
+        this.a = wqbVar;
+        df0 df0Var = new df0(context);
+        this.b = df0Var;
+        df0Var.setRoundRadius(hm.L(8.0f));
+        rc0Var.r = hm.L(8.0f);
+        if (nd6.a0) {
+            i2 = 5;
         } else {
-            yc ycVar = idVar.w;
-            if (ycVar != null) {
-                if (idVar.y == null) {
-                    idVar.y = new cd(this, (byte) 0);
-                    ycVar.getViewTreeObserver().addOnScrollChangedListener(idVar.y);
-                }
-                idVar.y.onScrollChanged();
-            }
+            i2 = 3;
         }
-        getLocationOnScreen(iArr);
-        Matrix matrix = idVar.E0;
-        if (matrix != null && idVar.F0 != null) {
-            matrix.reset();
-            idVar.E0.postScale(8.0f, 8.0f);
-            idVar.E0.postTranslate(-iArr[0], -iArr[1]);
-            idVar.F0.setLocalMatrix(idVar.E0);
+        addView(df0Var, dve.d(28, 28.0f, i2 | 16, 15.0f, 0.0f, 15.0f, 0.0f));
+        um umVar = new um(hm.L(28.0f), 7, df0Var, false);
+        this.d = umVar;
+        umVar.y = Integer.valueOf(i);
+        LinearLayout j = mk9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 16.0f);
+        textView.setTextColor(brb.v0(brb.G6, wqbVar));
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        if (nd6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
         }
+        textView.setGravity(i3);
+        j.addView(textView, dve.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.f = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setTextColor(brb.v0(brb.y6, wqbVar));
+        textView2.setSingleLine();
+        textView2.setEllipsize(truncateAt);
+        if (nd6.a0) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        textView2.setGravity(i4);
+        j.addView(textView2, dve.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        boolean z = nd6.a0;
+        if (z) {
+            f = 56.0f;
+        } else {
+            f = 61.0f;
+        }
+        if (z) {
+            f2 = 61.0f;
+        } else {
+            f2 = 56.0f;
+        }
+        addView(j, dve.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.h = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(2131231007);
+        int v0 = brb.v0(brb.Di, wqbVar);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(v0, mode));
+        if (nd6.a0) {
+            i5 = 3;
+        } else {
+            i5 = 5;
+        }
+        addView(imageView, dve.d(24, 24.0f, i5 | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.n = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(2131232065);
+        imageView2.setColorFilter(new PorterDuffColorFilter(brb.v0(brb.m6, wqbVar), mode));
+        if (nd6.a0) {
+            imageView2.setScaleX(-1.0f);
+        }
+        addView(imageView2, dve.d(24, 24.0f, (nd6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        setWillNotDraw(false);
+    }
+
+    public final void a(org.telegram.tgnet.tl.TL_agent.agentProvider r10, java.lang.String r11, boolean r12, boolean r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd.a(org.telegram.tgnet.tl.TL_agent$agentProvider, java.lang.String, boolean, boolean, boolean, boolean):void");
     }
 
     @Override
-    public final void onMeasure(int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd.onMeasure(int, int):void");
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.a();
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        id idVar = this.d;
-        if (idVar.I) {
-            idVar.p();
-            return false;
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.b();
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override
-    public final void updateColors() {
+    public final void onDraw(Canvas canvas) {
+        float L;
         int i;
-        int e;
-        int e2;
-        id idVar = this.d;
-        try {
-            idVar.r();
-            int i2 = idVar.c1;
-            if (i2 >= 0 && (e2 = idVar.e(i2)) != idVar.V0) {
-                idVar.V0 = e2;
-                Drawable drawable = idVar.A0;
-                if (drawable != null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(idVar.V0, PorterDuff.Mode.MULTIPLY));
-                }
-                FrameLayout frameLayout = idVar.r;
-                if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    aob.A1(idVar.V0, idVar.r.getBackground());
-                }
-                dd ddVar = idVar.b1;
-                if (ddVar != null) {
-                    ddVar.invalidate();
-                }
+        super.onDraw(canvas);
+        if (this.r) {
+            if (nd6.a0) {
+                L = 0.0f;
+            } else {
+                L = hm.L(61.0f);
             }
-            n46 n46Var = idVar.v0;
-            if (n46Var != null) {
-                n46Var.setProgressColor(idVar.e(aob.F5));
-                idVar.v0.setBackColor(idVar.e(aob.G5));
-                idVar.v0.invalidate();
+            float f = L;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (nd6.a0) {
+                i = hm.L(61.0f);
+            } else {
+                i = 0;
             }
-            if (idVar.w != null && (e = idVar.e(aob.A5)) != idVar.e1) {
-                idVar.e1 = e;
-                hl.u3(idVar.w, e);
-            }
-            if (!idVar.h1) {
-                tpa tpaVar = idVar.f;
-                if (tpaVar != null && tpaVar.getCurrentTextColor() == idVar.f1) {
-                    tpa tpaVar2 = idVar.f;
-                    int e3 = idVar.e(aob.j5);
-                    idVar.f1 = e3;
-                    tpaVar2.setTextColor(e3);
-                }
-                uu3 uu3Var = idVar.n;
-                if (uu3Var != null && uu3Var.getCurrentTextColor() == idVar.g1) {
-                    uu3 uu3Var2 = idVar.n;
-                    if (idVar.X) {
-                        i = aob.y6;
-                    } else {
-                        i = aob.j5;
-                    }
-                    int e4 = idVar.e(i);
-                    idVar.g1 = e4;
-                    uu3Var2.setTextColor(e4);
-                }
-            }
-        } catch (Exception e5) {
-            cc4.g(e5, true);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, brb.U0("paintDivider", this.a));
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(60.0f) + (this.r ? 1 : 0), 1073741824));
     }
 }

@@ -1,31 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.fingerprint.FingerprintManager;
-public abstract class ei4 {
-    public static boolean a(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.hasEnrolledFingerprints();
-        } catch (Exception e) {
-            cc4.g(e, true);
-            return false;
-        }
-    }
+import android.view.View;
+public interface ei4 {
+    boolean d(wh4 wh4Var);
 
-    public static boolean b(Context context) {
-        try {
-            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
-            if (fingerprintManager == null) {
-                return false;
-            }
-            return fingerprintManager.isHardwareDetected();
-        } catch (Exception e) {
-            cc4.g(e, true);
-            return false;
-        }
-    }
+    void e();
+
+    void h(s67 s67Var, View view, int i);
+
+    void r(s67 s67Var);
+
+    boolean u();
 }

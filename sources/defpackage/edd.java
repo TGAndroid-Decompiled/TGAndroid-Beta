@@ -2,16 +2,16 @@ package defpackage;
 
 import java.util.Iterator;
 import java.util.Map;
-public final class edd extends kcd {
-    public final transient ybd r;
-    public final transient Object[] s;
-    public final transient int w;
+public final class edd extends ipf {
+    public final transient hfd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public edd(ybd ybdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = ybdVar;
-        this.s = objArr;
-        this.w = i;
+    public edd(hfd hfdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = hfdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class edd extends kcd {
             Map.Entry entry = (Map.Entry) obj;
             Object key = entry.getKey();
             Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
+            if (value != null && value.equals(this.h.get(key))) {
                 return true;
             }
         }
@@ -28,27 +28,17 @@ public final class edd extends kcd {
     }
 
     @Override
-    public final Iterator iterator() {
-        kbd kbdVar = this.n;
-        if (kbdVar == null) {
-            kbdVar = new add(this);
-            this.n = kbdVar;
-        }
-        return kbdVar.listIterator(0);
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
     }
 
     @Override
-    public final int p(Object[] objArr) {
-        kbd kbdVar = this.n;
-        if (kbdVar == null) {
-            kbdVar = new add(this);
-            this.n = kbdVar;
-        }
-        return kbdVar.p(objArr);
+    public final Iterator iterator() {
+        return l().listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.w;
+        return this.r ? 1 : 0;
     }
 }

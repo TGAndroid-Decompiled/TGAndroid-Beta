@@ -1,46 +1,37 @@
 package defpackage;
-public final class x04 implements Runnable {
-    public final byte a;
-    public final float b;
-    public final int c;
-    public final Object d;
 
-    public x04(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class x04 extends ga9 {
+    public final t34 a;
+
+    public x04(t34 t34Var) {
+        this.a = t34Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                o24 o24Var = ((y04) obj).G;
-                try {
-                    z46 z46Var = new z46(o24Var.Q.getContext(), 0, f);
-                    z46Var.a = i;
-                    o24Var.R.v0(z46Var);
-                    return;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-            default:
-                n1a n1aVar = (n1a) obj;
-                try {
-                    z46 z46Var2 = new z46(n1aVar.i0.getContext(), 0, f);
-                    z46Var2.a = i;
-                    n1aVar.s0.v0(z46Var2);
-                    return;
-                } catch (Exception e2) {
-                    cc4.g(e2, true);
-                    return;
-                }
+    public final void d(Rect rect, View view, RecyclerView recyclerView, ua9 ua9Var) {
+        int S = RecyclerView.S(view);
+        t34 t34Var = this.a;
+        aa9 adapter = t34Var.i0.getAdapter();
+        y24 y24Var = t34Var.o0;
+        int i = 0;
+        if (adapter == y24Var && S == y24Var.J) {
+            rect.set(0, 0, 0, 0);
+            return;
         }
+        if (S == 0) {
+            y24Var.getClass();
+        }
+        rect.left = 0;
+        rect.bottom = 0;
+        rect.top = hm.L(2.0f);
+        z24 z24Var = t34Var.j0;
+        y24Var.getClass();
+        if (!z24Var.C1(S)) {
+            i = hm.L(2.0f);
+        }
+        rect.right = i;
     }
 }

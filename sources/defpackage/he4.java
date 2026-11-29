@@ -1,124 +1,37 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class he4 extends ce4 {
-    public final ie4 F;
+import java.io.File;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class he4 implements al2 {
+    public final File a;
+    public final lba b;
+    public final it5 c;
+    public final de4 d;
+    public final AtomicBoolean e;
+    public final cm7 f;
 
-    public he4(ie4 ie4Var, Activity activity, e eVar) {
-        super(activity);
-        this.F = ie4Var;
-        this.E = new float[2];
-        this.r = eVar;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        int L = hl.L(8.0f);
-        int i = aob.e7;
-        int w0 = aob.w0(null, i, false);
-        int w02 = aob.w0(null, i, false);
-        int i2 = aob.i6;
-        int v = aob.v(w02, aob.w0(null, i2, false));
-        Drawable i0 = aob.i0(L, L, L, L, w0, v, v);
-        uob M = yob.M(i);
-        uob p = yob.p(i, i2);
-        frameLayout.setBackground(i0);
-        yob.j(frameLayout, i0, M, p, null);
-        frameLayout.setOnClickListener(new zd4(this, (byte) 0));
-        addView(frameLayout, tre.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
-        ema emaVar = new ema(activity);
-        this.b = emaVar;
-        emaVar.setTextSize(16);
-        int i3 = aob.G6;
-        yob.W(emaVar, i3, null);
-        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
-        ?? obj = new Object();
-        obj.a |= 256;
-        spannableString.setSpan(new smb(obj, 0), 0, spannableString.length(), 33);
-        emaVar.l(spannableString, false);
-        emaVar.setAlpha(1.0f);
-        frameLayout.addView(emaVar, tre.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ema emaVar2 = new ema(activity);
-        this.c = emaVar2;
-        emaVar2.setTextSize(16);
-        yob.W(emaVar2, i3, null);
-        emaVar2.l(spannableString, false);
-        emaVar2.setAlpha(0.0f);
-        frameLayout.addView(emaVar2, tre.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        this.d = imageView;
-        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231247));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        yob.s(imageView, aob.r5, null, PorterDuff.Mode.SRC_IN);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(8);
-        imageView.setContentDescription(ob6.M0(2131754834, null));
-        imageView.setOnClickListener(new zd4(this, (byte) 1));
-        frameLayout.addView(imageView, tre.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
-        ?? frameLayout2 = new FrameLayout(activity);
-        Paint paint = new Paint();
-        frameLayout2.a = paint;
-        frameLayout2.b = new float[8];
-        frameLayout2.c = new Path();
-        frameLayout2.setWillNotDraw(false);
-        paint.setColor(aob.w0(null, aob.Fi, false));
-        this.e = frameLayout2;
-        addView((View) frameLayout2, tre.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
-        xb xbVar = new xb(activity, (byte) 19);
-        this.f = xbVar;
-        xbVar.setGravity(17);
-        int i4 = aob.Ji;
-        yob.X(xbVar, i4, null);
-        xbVar.setBackground(aob.Y(822083583, 8, 8));
-        xbVar.setTypeface(hl.o());
-        xbVar.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "..").setSpan(new wm2(0, activity.getDrawable(2131232109)), 0, 1, 0);
-        spannableStringBuilder.setSpan(new mf3(hl.L(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) ob6.M0(2131748680, null));
-        spannableStringBuilder.append((CharSequence) ".").setSpan(new mf3(hl.L(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-        xbVar.setText(spannableStringBuilder);
-        xbVar.setOnClickListener(new zd4(this, (byte) 2));
-        xbVar.setAlpha(0.0f);
-        xbVar.setVisibility(8);
-        frameLayout2.addView(xbVar, tre.e(-1, -1, 3));
-        xb xbVar2 = new xb(activity, (byte) 20);
-        this.h = xbVar2;
-        xbVar2.setGravity(17);
-        yob.X(xbVar2, i4, null);
-        xbVar2.setBackground(aob.Y(822083583, 8, 8));
-        xbVar2.setTypeface(hl.o());
-        xbVar2.setTextSize(14.0f);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) "..").setSpan(new wm2(0, activity.getDrawable(2131232369)), 0, 1, 0);
-        spannableStringBuilder2.setSpan(new mf3(hl.L(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) ob6.M0(2131748679, null));
-        spannableStringBuilder2.append((CharSequence) ".").setSpan(new mf3(hl.L(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
-        xbVar2.setText(spannableStringBuilder2);
-        xbVar2.setOnClickListener(new zd4(this, (byte) 3));
-        xbVar2.setAlpha(0.0f);
-        xbVar2.setVisibility(8);
-        frameLayout2.addView(xbVar2, tre.e(-1, -1, 5));
-        TextView textView = new TextView(activity);
-        this.n = textView;
-        textView.setGravity(17);
-        yob.X(textView, i4, null);
-        textView.setBackground(aob.Y(822083583, 8, 8));
-        textView.setTypeface(hl.o());
-        textView.setTextSize(14.0f);
-        textView.setText("Generate Invite Link");
-        textView.setOnClickListener(new y00(this, (byte) 6));
-        textView.setAlpha(1.0f);
-        textView.setVisibility(0);
-        frameLayout2.addView(textView, tre.c(-1.0f, -1));
+    public he4(File file, lba lbaVar, it5 it5Var, de4 de4Var) {
+        lbaVar.getClass();
+        it5Var.getClass();
+        this.a = file;
+        this.b = lbaVar;
+        this.c = it5Var;
+        this.d = de4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new cm7();
+    }
+
+    public final java.lang.Object a(defpackage.f93 r8, defpackage.gy2 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.he4.a(f93, gy2):java.lang.Object");
+    }
+
+    public final java.lang.Object b(defpackage.v93 r10, defpackage.gy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.he4.b(v93, gy2):java.lang.Object");
+    }
+
+    @Override
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

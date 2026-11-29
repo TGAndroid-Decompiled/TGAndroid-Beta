@@ -1,49 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class ln2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    public final vnb e;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.p;
+public final class ln2 extends EditTextBoldCursor {
+    public final byte N1;
+    public final int O1;
+    public final p P1;
 
-    public ln2(Context context, vnb vnbVar) {
+    public ln2(p pVar, Context context, int i, byte b) {
         super(context);
-        this.e = vnbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        paint2.setColor(-1);
-        paint.setColor(aob.v0(aob.d6, vnbVar));
-        paint3.setColor(aob.v0(aob.nk, vnbVar));
+        this.N1 = b;
+        this.P1 = pVar;
+        this.O1 = i;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = aob.d6;
-        vnb vnbVar = this.e;
-        int v0 = aob.v0(i, vnbVar);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        int v02 = aob.v0(aob.nk, vnbVar);
-        Paint paint2 = this.c;
-        paint2.setColor(v02);
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(hl.L(1.33f), hl.L(1.33f));
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(hl.N(4.67f), hl.N(9.066f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
+    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
+        switch (this.N1) {
+            case 1:
+                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
+                rect.bottom = hm.L(40.0f) + rect.bottom;
+                return globalVisibleRect;
+            default:
+                return super.getGlobalVisibleRect(rect, point);
+        }
+    }
+
+    @Override
+    public final void invalidate() {
+        switch (this.N1) {
+            case 1:
+                super.invalidate();
+                this.P1.F[this.O1 - 1].invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 0:
+                EditTextBoldCursor[] editTextBoldCursorArr = this.P1.F;
+                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
+                    int i = this.O1 + 1;
+                    if (editTextBoldCursorArr[i].isFocused()) {
+                        hm.E3(editTextBoldCursorArr[i]);
+                    } else {
+                        editTextBoldCursorArr[i].requestFocus();
+                    }
+                }
+                return false;
+            default:
+                if (getAlpha() != 1.0f) {
+                    return false;
+                }
+                if (!isFocused()) {
+                    requestFocus();
+                    return false;
+                }
+                hm.E3(this);
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

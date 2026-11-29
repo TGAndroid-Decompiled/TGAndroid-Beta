@@ -1,83 +1,117 @@
 package defpackage;
 
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.concurrent.Callable;
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
-import org.webrtc.TextureBufferImpl;
-import org.webrtc.VideoFrame;
-public final class mk implements Callable {
-    public final byte a;
-    public final Object b;
+import java.util.ArrayList;
+public final class mk {
+    public final rk0 a;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final float g;
+    public final ArrayList b = new ArrayList(5);
+    public final int[] h = new int[3];
 
-    public mk(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mk(rk0 rk0Var, int i, int i2, int i3, int i4, float f) {
+        this.a = rk0Var;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = f;
     }
 
-    @Override
-    public final Object call() {
-        VideoFrame.I420Buffer lambda$toI420$1;
-        byte b = this.a;
-        boolean z = true;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    return (Boolean) ((rk) obj).run();
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return Boolean.FALSE;
-                }
-            case 1:
-                yy2 yy2Var = (yy2) ((zc1) obj).f;
-                yy2Var.getClass();
-                rx6.v();
-                lh2 lh2Var = yy2Var.c;
-                String str = (String) lh2Var.b;
-                if (!new File((File) ((gd4) lh2Var.c).c, str).exists()) {
-                    if (yy2Var.e() == null || !yy2Var.j.c()) {
-                        z = false;
-                    }
-                } else {
-                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                        Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
-                    }
-                    new File((File) ((gd4) lh2Var.c).c, str).delete();
-                }
-                return Boolean.valueOf(z);
-            case 2:
-                return new cv5((JsReplyProxyBoundaryInterface) obj);
-            case 3:
-                oy8 oy8Var = (oy8) ((um4) obj).c;
-                sc3 sc3Var = (sc3) oy8Var.f;
-                cca ccaVar = (cca) oy8Var.c;
-                String str2 = sc3Var.a;
-                rx6.w();
-                try {
-                    HashMap b2 = sc3.b(ccaVar);
-                    pm3 pm3Var = new pm3(str2, b2);
-                    pm3Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
-                    pm3Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    sc3.a(pm3Var, ccaVar);
-                    String concat = "Requesting settings from ".concat(str2);
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", concat, null);
-                    }
-                    String str3 = "Settings query params were: " + b2;
-                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-                        Log.v("FirebaseCrashlytics", str3, null);
-                    }
-                    return sc3Var.c(pm3Var.s());
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
-                    return null;
-                }
-            default:
-                lambda$toI420$1 = ((TextureBufferImpl) obj).lambda$toI420$1();
-                return lambda$toI420$1;
+    public final boolean a(int[] iArr) {
+        float f = this.g;
+        float f2 = f / 2.0f;
+        for (int i = 0; i < 3; i++) {
+            if (Math.abs(f - iArr[i]) >= f2) {
+                return false;
+            }
         }
+        return true;
+    }
+
+    public final lk b(int i, int i2, int[] iArr) {
+        int i3;
+        int i4 = 0;
+        int i5 = iArr[0];
+        int i6 = iArr[1];
+        int i7 = i5 + i6 + iArr[2];
+        float f = (i2 - i3) - (i6 / 2.0f);
+        int i8 = (int) f;
+        int i9 = i6 << 1;
+        rk0 rk0Var = this.a;
+        int i10 = rk0Var.b;
+        int[] iArr2 = this.h;
+        iArr2[0] = 0;
+        iArr2[1] = 0;
+        iArr2[2] = 0;
+        int i11 = i;
+        while (i11 >= 0 && rk0Var.b(i8, i11)) {
+            int i12 = iArr2[1];
+            if (i12 > i9) {
+                break;
+            }
+            iArr2[1] = i12 + 1;
+            i11--;
+        }
+        float f2 = Float.NaN;
+        if (i11 >= 0 && iArr2[1] <= i9) {
+            while (i11 >= 0 && !rk0Var.b(i8, i11)) {
+                int i13 = iArr2[0];
+                if (i13 > i9) {
+                    break;
+                }
+                iArr2[0] = i13 + 1;
+                i11--;
+            }
+            if (iArr2[0] <= i9) {
+                int i14 = i + 1;
+                while (i14 < i10 && rk0Var.b(i8, i14)) {
+                    int i15 = iArr2[1];
+                    if (i15 > i9) {
+                        break;
+                    }
+                    iArr2[1] = i15 + 1;
+                    i14++;
+                }
+                if (i14 != i10 && iArr2[1] <= i9) {
+                    while (i14 < i10 && !rk0Var.b(i8, i14)) {
+                        int i16 = iArr2[2];
+                        if (i16 > i9) {
+                            break;
+                        }
+                        iArr2[2] = i16 + 1;
+                        i14++;
+                    }
+                    int i17 = iArr2[2];
+                    if (i17 <= i9 && Math.abs(((iArr2[0] + iArr2[1]) + i17) - i7) * 5 < (i7 << 1) && a(iArr2)) {
+                        f2 = (i14 - iArr2[2]) - (iArr2[1] / 2.0f);
+                    }
+                }
+            }
+        }
+        if (!Float.isNaN(f2)) {
+            float f3 = ((iArr[0] + iArr[1]) + iArr[2]) / 3.0f;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                lk lkVar = (lk) obj;
+                float f4 = lkVar.c;
+                float f5 = lkVar.a;
+                float f6 = lkVar.b;
+                if (Math.abs(f2 - f6) <= f3 && Math.abs(f - f5) <= f3) {
+                    float abs = Math.abs(f3 - f4);
+                    if (abs <= 1.0f || abs <= f4) {
+                        return new lk((f5 + f) / 2.0f, (f6 + f2) / 2.0f, (lkVar.c + f3) / 2.0f);
+                    }
+                }
+            }
+            arrayList.add(new lk(f, f2, f3));
+            return null;
+        }
+        return null;
     }
 }

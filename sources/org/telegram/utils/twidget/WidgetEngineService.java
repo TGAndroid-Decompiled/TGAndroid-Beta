@@ -22,7 +22,7 @@ import java.util.zip.ZipFile;
 public class WidgetEngineService extends Service {
     public static volatile String b;
     public static String c;
-    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new y20((byte) 11));
+    public static final ThreadPoolExecutor d = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), new y30((byte) 11));
     public static volatile boolean e;
     public static boolean f;
     public static volatile boolean h;
@@ -31,26 +31,26 @@ public class WidgetEngineService extends Service {
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(ftb ftbVar, String str) {
+    public static byte[] c(lrb lrbVar, String str) {
         if (!str.contains("..") && !str.startsWith("/")) {
-            InputStream l = ftbVar.l("WidgetJS/".concat(str));
+            InputStream j = lrbVar.j("WidgetJS/".concat(str));
             try {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 byte[] bArr = new byte[16384];
                 while (true) {
-                    int read = l.read(bArr);
+                    int read = j.read(bArr);
                     if (read != -1) {
                         byteArrayOutputStream.write(bArr, 0, read);
                     } else {
                         byte[] byteArray = byteArrayOutputStream.toByteArray();
-                        l.close();
+                        j.close();
                         return byteArray;
                     }
                 }
             } catch (Throwable th) {
-                if (l != null) {
+                if (j != null) {
                     try {
-                        l.close();
+                        j.close();
                     } catch (Throwable th2) {
                         th.addSuppressed(th2);
                     }
@@ -58,7 +58,7 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         } else {
-            lq5.j("Invalid bundle path");
+            no5.i("Invalid bundle path");
             return null;
         }
     }
@@ -93,7 +93,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             ZipFile zipFile = new ZipFile(str);
             try {
-                f(new ftb(zipFile, (byte) 21));
+                f(new lrb(zipFile, (byte) 24));
                 zipFile.close();
                 String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
                 for (int i = 0; i < 6; i++) {
@@ -113,15 +113,15 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         }
-        grb.i("libtwidget is missing");
+        okb.g("libtwidget is missing");
     }
 
     public static native void exitNow(int i);
 
-    public static synchronized String f(ftb ftbVar) {
+    public static synchronized String f(lrb lrbVar) {
         String[] strArr;
         int i;
-        ftb ftbVar2 = ftbVar;
+        lrb lrbVar2 = lrbVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -129,10 +129,10 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream l = ftbVar2.l("manifest.txt");
+                    InputStream j = lrbVar2.j("manifest.txt");
                     try {
-                        String a = w0d.a(l);
-                        l.close();
+                        String a = e4d.a(j);
+                        j.close();
                         String[] split = a.split("\n");
                         int length = split.length;
                         byte[] bArr = null;
@@ -146,7 +146,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(ftbVar2, split2[1]);
+                                byte[] c2 = c(lrbVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -178,7 +178,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            ftbVar2 = ftbVar;
+                            lrbVar2 = lrbVar;
                             split = strArr;
                             length = i;
                         }
@@ -195,9 +195,9 @@ public class WidgetEngineService extends Service {
                         }
                         throw new IllegalStateException("Widget bundles are missing");
                     } catch (Throwable th) {
-                        if (l != null) {
+                        if (j != null) {
                             try {
-                                l.close();
+                                j.close();
                             } catch (Throwable th2) {
                                 th.addSuppressed(th2);
                             }
@@ -231,10 +231,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                gid.a();
+                qld.a();
                 d.prestartCoreThread();
                 try {
-                    f(new ftb(assets, (byte) 22));
+                    f(new lrb(assets, (byte) 25));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }
@@ -266,7 +266,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             SystemClock.uptimeMillis();
         } else {
-            grb.i("libtwidget is missing");
+            okb.g("libtwidget is missing");
         }
     }
 

@@ -1,3 +1,3 @@
 package defpackage;
-public final class vy8 extends f89 {
+public abstract class vy8 implements xd1 {
 }

@@ -1,14 +1,19 @@
 package defpackage;
-public final class b35 {
-    public final String a;
-    public int b;
-    public long c = -1;
-    public boolean d = true;
-    public boolean e = false;
-    public final k35 f;
+public final class b35 extends mn8 {
+    public final byte r;
 
-    public b35(k35 k35Var) {
-        this.f = k35Var;
-        this.a = k35Var.c;
+    public b35(int i, int i2, int i3, int i4, wqb wqbVar, byte b) {
+        super(i, i2, i3, i4, wqbVar);
+        this.r = b;
+    }
+
+    @Override
+    public final int c(int i) {
+        switch (this.r) {
+            case 0:
+                return brb.D0(i);
+            default:
+                return brb.D0(i);
+        }
     }
 }

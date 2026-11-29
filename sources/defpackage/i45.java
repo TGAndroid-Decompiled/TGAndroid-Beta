@@ -1,46 +1,17 @@
 package defpackage;
-public final class i45 implements pcc {
-    public final w45 a;
-    public final boolean[] b;
-    public final c51 c;
-    public final c51 d;
-    public final a55 e;
-    public final tk7 f;
-    public final boolean[] g;
-    public final vnb h;
+public final class i45 implements rfc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public i45(w45 w45Var, boolean[] zArr, c51 c51Var, c51 c51Var2, a55 a55Var, tk7 tk7Var, boolean[] zArr2, vnb vnbVar) {
-        this.a = w45Var;
-        this.b = zArr;
-        this.c = c51Var;
-        this.d = c51Var2;
-        this.e = a55Var;
-        this.f = tk7Var;
-        this.g = zArr2;
-        this.h = vnbVar;
+    public i45(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void a(Object obj) {
-        c51 c51Var;
-        Boolean bool = (Boolean) obj;
-        w45 w45Var = this.a;
-        if (!w45Var.m && !w45Var.n) {
-            boolean booleanValue = bool.booleanValue();
-            boolean[] zArr = this.b;
-            if (booleanValue || zArr[0]) {
-                c51 c51Var2 = this.c;
-                c51Var2.setEnabled(false);
-                c51 c51Var3 = this.d;
-                c51Var3.setEnabled(false);
-                if (bool.booleanValue()) {
-                    c51Var = c51Var3;
-                } else {
-                    c51Var = c51Var2;
-                }
-                c51Var.setLoading(true);
-                this.e.e(w45Var, bool.booleanValue(), new m45(c51Var2, c51Var3, this.f, this.g, this.h, w45Var, zArr));
-            }
-        }
+    public final void a(java.lang.Object r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i45.a(java.lang.Object):void");
     }
 }

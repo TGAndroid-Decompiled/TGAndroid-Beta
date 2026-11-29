@@ -1,96 +1,59 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class ms extends AbstractSet {
-    public final byte a;
-    public final Map b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+public class ms extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public ms(Map map, byte b) {
-        this.a = b;
-        this.b = map;
+    public ms(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = hm.L(5.0f);
+        this.d = hm.L(42.0f);
     }
 
     @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (!contains(entry)) {
-                    ((ona) this.b).put((Comparable) entry.getKey(), entry.getValue());
-                    return true;
-                }
-                return false;
-            default:
-                return super.add(obj);
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
     }
 
     @Override
-    public final void clear() {
-        switch (this.a) {
-            case 1:
-                ((ona) this.b).clear();
-                return;
-            default:
-                super.clear();
-                return;
-        }
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((ona) this.b).get(entry.getKey());
-                Object value = entry.getValue();
-                if (obj2 != value && (obj2 == null || !obj2.equals(value))) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.contains(obj);
-        }
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
     }
 
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return new ps((qs) map);
-            default:
-                return new qna((ona) map);
-        }
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
     }
 
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                if (contains(entry)) {
-                    ((ona) this.b).remove(entry.getKey());
-                    return true;
-                }
-                return false;
-            default:
-                return super.remove(obj);
-        }
+    public void setOuterPadding(int i) {
+        this.c = i;
     }
 
-    @Override
-    public final int size() {
-        byte b = this.a;
-        Map map = this.b;
-        switch (b) {
-            case 0:
-                return ((qs) map).c;
-            default:
-                return ((ona) map).size();
-        }
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

@@ -1,34 +1,22 @@
 package defpackage;
 
+import android.view.View;
 import java.io.Serializable;
-public final class mp2 extends eu7 implements Serializable {
-    public final f03 a;
+public final class mp2 implements pfc, st7 {
+    public final op2 a;
 
-    public mp2(f03 f03Var) {
-        this.a = f03Var;
+    @Override
+    public final t5d R(View view, t5d t5dVar) {
+        this.a.Z(t5dVar.a.f(519).d);
+        return t5d.b;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof mp2) && this.a == ((mp2) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.a0((ebc) obj);
     }
 }

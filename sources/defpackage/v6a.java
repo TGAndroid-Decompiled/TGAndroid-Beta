@@ -1,46 +1,48 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class v6a implements Runnable {
-    public final byte a = 0;
-    public final r7a b;
-    public final boolean c;
-    public final TLRPC.TL_error d;
-    public final TLRPC.Message e;
-    public final TLObject f;
-    public final r47 h;
-    public final HashMap n;
-    public final String r;
-    public final TLObject s;
+import android.content.Context;
+import android.view.View;
+public final class v6a extends bx7 {
+    public final lfb c;
+    public final Context d;
+    public final y6a e;
 
-    public v6a(r7a r7aVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, r47 r47Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
-        this.b = r7aVar;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = r47Var;
-        this.r = str;
-        this.n = hashMap;
-        this.c = z;
-        this.s = tLObject2;
+    public v6a(y6a y6aVar, lfb lfbVar, Context context) {
+        this.e = y6aVar;
+        this.c = lfbVar;
+        this.d = context;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v6a.run():void");
+    public final void a(hlc hlcVar, Object obj) {
+        hlcVar.removeView((View) obj);
+        this.e.H.remove(obj);
     }
 
-    public v6a(r7a r7aVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, r47 r47Var, HashMap hashMap, String str, TLObject tLObject2) {
-        this.b = r7aVar;
-        this.c = z;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = r47Var;
-        this.n = hashMap;
-        this.r = str;
-        this.s = tLObject2;
+    @Override
+    public final int b() {
+        return this.e.G.size();
+    }
+
+    @Override
+    public final Object e(hlc hlcVar, int i) {
+        y6a y6aVar = this.e;
+        u6a u6aVar = new u6a(this, this.c, this.d, y6aVar.I, new kk9(this, (byte) 5));
+        u6aVar.setTag(Integer.valueOf(i));
+        u6aVar.setShadowDrawable(y6aVar.s);
+        u6aVar.setPadding(0, hm.L(16.0f), 0, 0);
+        u6aVar.f(y6aVar.E, (x6a) y6aVar.G.get(i));
+        u6aVar.setListBottomPadding(y6aVar.d);
+        hlcVar.addView(u6aVar);
+        y6aVar.H.add(u6aVar);
+        return u6aVar;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

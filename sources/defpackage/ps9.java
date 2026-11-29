@@ -1,63 +1,60 @@
 package defpackage;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import j$.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.a;
 public final class ps9 implements Runnable {
     public final byte a;
-    public final Runnable b;
+    public final vs9 b;
 
-    public ps9(Runnable runnable, byte b) {
+    public ps9(vs9 vs9Var, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = vs9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Runnable runnable = this.b;
+        vs9 vs9Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    runnable.run();
+                ku9 ku9Var = vs9Var.V;
+                if (ku9Var != null && vs9Var.X) {
+                    vs9Var.X = false;
+                    x01 x01Var = ku9Var.e;
+                    Objects.requireNonNull(x01Var);
+                    ku9Var.b.post(new g01(x01Var, (byte) 7));
                     return;
-                } catch (Exception e) {
-                    pse.b("Executor", "Background execution failure.", e);
+                } else if (!vs9Var.w && vs9Var.P != null && ku9Var == null) {
+                    vs9Var.V = new ku9(vs9Var.e, vs9Var.f, vs9Var.k(), new us9(vs9Var));
+                    lu9 lu9Var = new lu9();
+                    vs9Var.W = lu9Var;
+                    ss9 ss9Var = vs9Var.Q;
+                    if (ss9Var != null) {
+                        CopyOnWriteArrayList copyOnWriteArrayList = lu9Var.a;
+                        if (!copyOnWriteArrayList.contains(ss9Var)) {
+                            copyOnWriteArrayList.add(ss9Var);
+                        }
+                    }
+                    vs9Var.V.l(vs9Var.W, null);
+                    ku9 ku9Var2 = vs9Var.V;
+                    float f = vs9Var.H;
+                    ku9Var2.getClass();
+                    ku9Var2.b.post(new iu(ku9Var2, f, (byte) 5));
+                    vs9Var.V.k(a.o());
+                    ku9 ku9Var3 = vs9Var.V;
+                    ku9Var3.getClass();
+                    ku9Var3.b.post(new zs9(ku9Var3, (byte) 3));
+                    return;
+                } else {
                     return;
                 }
             case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) mg7.b.get();
-                xve.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
+                vs9Var.C(true);
                 return;
             default:
-                mg7.b.set(new ArrayDeque());
-                runnable.run();
+                vs9Var.C(true);
                 return;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
         }
     }
 }

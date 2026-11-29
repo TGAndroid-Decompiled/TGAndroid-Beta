@@ -1,24 +1,17 @@
 package defpackage;
+public final class vae implements et7 {
+    public static final vae a = new Object();
 
-import android.os.Bundle;
-public final class vae extends e9d {
-    public final hg0 g;
-
-    public vae(hg0 hg0Var, int i, Bundle bundle) {
-        super(hg0Var, i, bundle);
-        this.g = hg0Var;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(ws2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(ws2 ws2Var) {
-        hg0 hg0Var = this.g;
-        hg0Var.o.a(ws2Var);
-        hg0Var.s(ws2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

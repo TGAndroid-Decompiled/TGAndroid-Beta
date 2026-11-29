@@ -1,75 +1,58 @@
 package defpackage;
-public abstract class i3d extends cr2 {
-    public final rg0 k;
 
-    public i3d(rg0 rg0Var) {
-        this.k = rg0Var;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+public final class i3d extends k3d {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public void A(asb asbVar) {
-        n(new ci6(asbVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override
-    public boolean a(ft6 ft6Var) {
-        return this.k.a(ft6Var);
-    }
-
-    @Override
-    public asb h() {
-        return this.k.h();
+    public i3d(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
     @Override
-    public final ft6 i() {
-        return this.k.i();
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
     }
 
     @Override
-    public boolean j() {
-        return this.k.j();
+    public final void b() {
+        this.e.discardDisplayList();
     }
 
     @Override
-    public final void m(v2c v2cVar) {
-        this.j = gcc.q(null);
-        B();
+    public final void c(android.graphics.Canvas r28, float r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i3d.c(android.graphics.Canvas, float):void");
     }
 
     @Override
-    public void t(ft6 ft6Var) {
-        this.k.t(ft6Var);
+    public final void d() {
+        this.e.endRecording();
     }
 
     @Override
-    public final vz6 u(Integer num, vz6 vz6Var) {
-        Void r1 = (Void) num;
-        return z(vz6Var);
+    public final boolean e() {
+        return this.e.hasDisplayList();
     }
 
     @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, rg0 rg0Var, asb asbVar) {
-        Void r1 = (Void) num;
-        A(asbVar);
-    }
-
-    public vz6 z(vz6 vz6Var) {
-        return vz6Var;
+    public final void f() {
+        boolean z;
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        if (j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e.setUseCompositingLayer(z, null);
     }
 }

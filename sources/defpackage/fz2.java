@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class fz2 {
+
+import java.io.IOException;
+public final class fz2 extends IOException {
 }

@@ -1,33 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.PhotoViewer;
-public final class wa8 implements mz4, kl0 {
-    public final xl0 a;
-    public final PhotoViewer b;
+import android.animation.AnimatorSet;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class wa8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ya8 c;
+    public AnimatorSet d;
+    public pk7 e;
 
-    public wa8(PhotoViewer photoViewer) {
-        this.b = photoViewer;
-        this.a = new xl0(photoViewer.c0, photoViewer.f0, 0, false);
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        hm.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
+        } else {
+            textView2.setText(String.valueOf((int) f));
+        }
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        ya8 ya8Var = this.c;
+        ya8Var.h = i;
+        ya8Var.n = (byte) 100;
+        ya8Var.a((int) f, false);
     }
 
     @Override
-    public final jl0 b() {
-        jl0 jl0Var = new jl0(this, this, this);
-        this.b.a0.add(jl0Var);
-        return jl0Var;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(40.0f), 1073741824));
+    }
+
+    public void setSeekBarDelegate(xa8 xa8Var) {
+        this.c.setDelegate(new va8(this, xa8Var, (byte) 0));
     }
 
     @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        this.b.P(canvas, this.a, -14277082, 855638016, false, true, true);
-        canvas.drawColor(637534208);
-        canvas.restore();
-    }
-
-    @Override
-    public final void c(jl0 jl0Var) {
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

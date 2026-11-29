@@ -1,26 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-public final class i9d implements ihd, ts3, tq2, pjf {
-    @Override
-    public final int a(Context context, String str, boolean z) {
-        return vs3.d(context, str, z);
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+public final class i9d implements c25, d25 {
+    public final j9d a;
+
+    public i9d(j9d j9dVar) {
+        this.a = j9dVar;
     }
 
     @Override
-    public final int b(Context context, String str) {
-        return vs3.a(context, str);
+    public final void onConnected(Bundle bundle) {
+        j9d j9dVar = this.a;
+        hze.h(j9dVar.I);
+        sna snaVar = j9dVar.w;
+        hze.h(snaVar);
+        snaVar.B(new h9d(j9dVar));
     }
 
     @Override
-    public final Object b0(am2 am2Var) {
-        return new x99(am2Var.d(sae.class));
+    public final void onConnectionFailed(cu2 cu2Var) {
+        boolean z;
+        j9d j9dVar = this.a;
+        ReentrantLock reentrantLock = j9dVar.b;
+        reentrantLock.lock();
+        try {
+            if (j9dVar.x && !cu2Var.b()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                j9dVar.f();
+                j9dVar.b();
+            } else {
+                j9dVar.g(cu2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
+        }
     }
 
     @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public final void onConnectionSuspended(int i) {
     }
 }

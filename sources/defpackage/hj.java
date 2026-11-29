@@ -1,4 +1,7 @@
 package defpackage;
-public interface hj {
-    void y(int i, int i2, boolean z);
+public final class hj extends ns7 {
+    @Override
+    public final CharSequence d(int i) {
+        return nd6.G(i, "Minutes", new Object[0]);
+    }
 }

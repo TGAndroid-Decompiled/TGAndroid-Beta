@@ -1,99 +1,114 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ExternalActionActivity;
-public final class u81 implements RequestDelegate {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+public final class u81 extends j81 {
+    public final x81 n;
 
-    public u81(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, p66 p66Var, nx0 nx0Var, vnb vnbVar) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = inputGroupCall;
-        this.d = strArr;
-        this.e = frameLayout;
-        this.f = p66Var;
-        this.g = nx0Var;
-        this.h = vnbVar;
+    public u81(x81 x81Var) {
+        super(x81Var, 3);
+        this.n = x81Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
-        switch (b) {
-            case 0:
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
-                String[] strArr = (String[]) obj5;
-                FrameLayout frameLayout = (FrameLayout) obj4;
-                p66 p66Var = (p66) obj3;
-                nx0 nx0Var = (nx0) obj2;
-                vnb vnbVar = (vnb) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                int i = this.b;
-                if (z) {
-                    uc7.s1(i).Y3((TLRPC.Updates) tLObject, false);
-                }
-                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
-                exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new in0(strArr, frameLayout, p66Var, nx0Var, vnbVar, (byte) 2));
-                return;
-            case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
-                int[] iArr = (int[]) obj5;
-                id idVar = (id) obj4;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
-                String str = (String) obj2;
-                String str2 = (String) obj;
-                ArrayList arrayList = ExternalActionActivity.y;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                if (authorizationform != null) {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new u81(externalActionActivity, idVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
-                    return;
-                }
-                hl.c3(new cv2(externalActionActivity, idVar, tL_error, (byte) 23));
-                return;
-            case 2:
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                hl.c3(new a84((ExternalActionActivity) obj6, (id) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
-                return;
-            default:
-                hl.c3(new zx1((zg6) obj6, tLObject, tL_error, (to8) obj5, this.b, (wo8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
-                return;
+    public final void t(xa9 xa9Var, int i) {
+        boolean z;
+        boolean z2;
+        float f;
+        o81 o81Var = (o81) xa9Var.a;
+        pha phaVar = (pha) o81Var.b.getChildAt(0);
+        c81 c81Var = ((q81) this.e.get(i)).d;
+        if (c81Var == o81Var.getTag()) {
+            z = true;
+        } else {
+            z = false;
         }
+        if (i != this.e.size() - 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        o81Var.setTag(c81Var);
+        x81 x81Var = this.n;
+        s67 s67Var = c81Var.f;
+        if (s67Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            tL_message.id = i;
+            tL_message.peer_id = new TLRPC.TL_peerUser();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_message.from_id = tL_peerUser;
+            TLRPC.Peer peer = tL_message.peer_id;
+            long e = aec.h(x81Var.e.getCurrentAccount()).e();
+            tL_peerUser.user_id = e;
+            peer.user_id = e;
+            tL_message.date = (int) (System.currentTimeMillis() / 1000);
+            tL_message.message = "";
+            tL_message.attachPath = c81Var.a.getPath();
+            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+            tL_message.media = tL_messageMediaDocument;
+            tL_messageMediaDocument.flags |= 3;
+            tL_messageMediaDocument.document = new TLRPC.TL_document();
+            tL_message.flags |= 768;
+            tL_message.dialog_id = c81Var.b;
+            String D = ad4.D(c81Var.a);
+            TLRPC.Document document = tL_message.media.document;
+            document.id = 0L;
+            document.access_hash = 0L;
+            document.file_reference = new byte[0];
+            document.date = tL_message.date;
+            if (D.length() <= 0) {
+                D = "mp3";
+            }
+            document.mime_type = "audio/".concat(D);
+            TLRPC.Document document2 = tL_message.media.document;
+            document2.size = c81Var.c;
+            document2.dc_id = 0;
+            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+            if (c81Var.e == null) {
+                er5 er5Var = new er5();
+                c81Var.e = er5Var;
+                er5Var.b = true;
+                Utilities.e.c(new tv0(x81Var, c81Var, tL_documentAttributeAudio, (byte) 11));
+            }
+            tL_documentAttributeAudio.flags |= 3;
+            tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+            tL_documentAttributeFilename.file_name = c81Var.a.getName();
+            tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+            s67 s67Var2 = new s67(x81Var.e.getCurrentAccount(), tL_message, false, false);
+            c81Var.f = s67Var2;
+            s67Var2.z0 = true;
+            s67Var = s67Var2;
+        }
+        phaVar.f(s67Var, z2);
+        boolean z3 = c81Var.e.b;
+        boolean z4 = !z3;
+        if (!z) {
+            if (!z3) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            phaVar.h0 = f;
+        }
+        if (phaVar.g0 != z4) {
+            phaVar.g0 = z4;
+            phaVar.invalidate();
+        }
+        o81Var.d = z2;
+        o81Var.c.setText(hm.i0(c81Var.c, false, false));
+        o81Var.a.a(this.n.h.j.contains(c81Var), z);
     }
 
-    public u81(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = tLObject;
-        this.g = str;
-        this.h = obj3;
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        o81 o81Var = new o81(this, viewGroup.getContext(), (byte) 1);
+        o81Var.e = (byte) 3;
+        t81 t81Var = new t81(this, viewGroup.getContext(), o81Var);
+        t81Var.setCheckForButtonPress(true);
+        o81Var.b.addView(t81Var);
+        return new xa9(o81Var);
     }
 }

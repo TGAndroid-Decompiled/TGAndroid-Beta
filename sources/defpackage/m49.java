@@ -1,70 +1,61 @@
 package defpackage;
+public final class m49 extends kk6 {
+    public final byte[] c;
+    public final int d;
+    public final int e;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class m49 extends FrameLayout {
-    public final ul a;
-    public final n49 b;
-
-    public m49(n49 n49Var, Context context) {
-        super(context);
-        this.b = n49Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        yob.X(textView, aob.G6, n49Var.getResourceProvider());
-        textView.setText(ob6.M0(2131751315, null));
-        addView(textView, tre.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new ul(hl.L(24.0f), this);
-    }
-
-    public final void a(boolean z) {
-        n49 n49Var = this.b;
-        String S = ls6.d0(n49.b0(n49Var)).S();
-        ul ulVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                ulVar.j(Long.parseLong(S.substring(9)), z);
-                return;
-            } catch (Exception unused) {
+    public m49(int i, int i2, int[] iArr) {
+        super(i, i2);
+        int i3 = i * i2;
+        if (iArr.length >= i3) {
+            byte[] bArr = new byte[i3];
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr[i4];
+                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
             }
+            this.c = bArr;
+            this.d = i;
+            this.e = i2;
+            return;
         }
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ls6.d0(n49.c0(n49Var)).r.get(S);
-        if (tL_availableReaction != null) {
-            ulVar.i(tL_availableReaction.static_icon, z);
+        no5.i("Pixel array length is less than width * height");
+        throw null;
+    }
+
+    @Override
+    public final byte[] a() {
+        byte[] bArr = this.c;
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.d;
+        if (i == i3 && i2 == this.e) {
+            return bArr;
         }
-    }
-
-    public final void b() {
-        int width = getWidth();
-        ul ulVar = this.a;
-        ulVar.setBounds((width - ulVar.s) - hl.L(21.0f), (getHeight() - ulVar.s) / 2, getWidth() - hl.L(21.0f), (getHeight() + ulVar.s) / 2);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
+        int i4 = i * i2;
+        byte[] bArr2 = new byte[i4];
+        if (i == i3) {
+            System.arraycopy(bArr, 0, bArr2, 0, i4);
+            return bArr2;
+        }
+        int i5 = 0;
+        for (int i6 = 0; i6 < i2; i6++) {
+            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
+            i5 += i3;
+        }
+        return bArr2;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(50.0f), 1073741824));
+    public final byte[] b(int i, byte[] bArr) {
+        if (i >= 0 && i < this.b) {
+            int i2 = this.a;
+            if (bArr == null || bArr.length < i2) {
+                bArr = new byte[i2];
+            }
+            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
+            return bArr;
+        }
+        no5.i(mk9.k(i, "Requested row is outside the image: "));
+        return null;
     }
 }

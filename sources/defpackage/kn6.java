@@ -1,32 +1,20 @@
 package defpackage;
+public final class kn6 extends cvb {
+    public final dv6 e;
 
-import android.net.Uri;
-import org.telegram.messenger.MediaController;
-public final class kn6 implements Runnable {
-    public final byte a;
-    public final pcc b;
-    public final Uri c;
-
-    public kn6(pcc pccVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = pccVar;
-        this.c = uri;
+    public kn6(dv6 dv6Var) {
+        this.e = dv6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        pcc pccVar = this.b;
-        switch (b) {
-            case 0:
-                String[] strArr = MediaController.W1;
-                pccVar.a(uri);
-                return;
-            default:
-                String[] strArr2 = MediaController.W1;
-                pccVar.a(uri);
-                return;
-        }
+    public final bvb m(int i, bvb bvbVar, long j) {
+        bvbVar.b(bvb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        bvbVar.j = true;
+        return bvbVar;
+    }
+
+    @Override
+    public final int o() {
+        return 1;
     }
 }

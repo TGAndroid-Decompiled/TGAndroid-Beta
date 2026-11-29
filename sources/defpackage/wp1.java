@@ -1,19 +1,16 @@
 package defpackage;
-
-import android.app.Activity;
-public final class wp1 extends dl1 {
-    public final zu1 z2;
-
-    public wp1(zu1 zu1Var, vnb vnbVar, Activity activity) {
-        super(vnbVar, activity, false);
-        this.z2 = zu1Var;
+public final class wp1 implements jfc {
+    public wp1(zv1 zv1Var) {
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        zu1 zu1Var = this.z2;
-        j0(zu1Var.g1.getY() + y, zu1Var.m1.getBackgroundSizeY());
+    public final Object run() {
+        boolean z;
+        if (iqb.c() && ga6.e(65536)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
     }
 }

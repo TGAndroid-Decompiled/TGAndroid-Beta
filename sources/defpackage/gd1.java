@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.UUID;
-public final class gd1 implements wn {
-    public final CastDevice a;
-    public final kmf b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+import android.text.TextPaint;
+public final class gd1 implements juc {
+    public final byte a;
+    public final TextPaint b;
 
-    public gd1(rx6 rx6Var) {
-        this.a = (CastDevice) rx6Var.b;
-        this.b = (kmf) rx6Var.c;
-        this.c = (Bundle) rx6Var.d;
+    public gd1(TextPaint textPaint, byte b) {
+        this.a = b;
+        this.b = textPaint;
     }
 
-    public final boolean equals(java.lang.Object r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gd1.equals(java.lang.Object):boolean");
+    public final float a(CharSequence charSequence) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        switch (b) {
+            case 0:
+                return textPaint.measureText(charSequence, 0, charSequence.length());
+            default:
+                return textPaint.measureText(charSequence, 0, charSequence.length());
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    @Override
+    public final void b(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
     }
 }

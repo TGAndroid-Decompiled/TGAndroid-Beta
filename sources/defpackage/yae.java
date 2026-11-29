@@ -1,35 +1,17 @@
 package defpackage;
+public final class yae implements et7 {
+    public static final yae a = new Object();
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-public final class yae extends q6f implements Serializable {
-    public final MessageDigest b;
-    public final int c;
-    public final boolean d;
-    public final String e;
-
-    public yae() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.b = messageDigest;
-            this.c = messageDigest.getDigestLength();
-            this.e = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.d = z;
-        } catch (NoSuchAlgorithmException e) {
-            hz6.e(e);
-            throw null;
-        }
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final String toString() {
-        return this.e;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

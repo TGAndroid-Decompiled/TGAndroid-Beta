@@ -1,145 +1,76 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.ui.LaunchActivity;
-public final class p35 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+import org.telegram.SQLite.SQLitePreparedStatement;
+public final class p35 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public final void a() {
-        if (!this.f && f()) {
-            this.f = true;
-            e();
-            try {
-                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-                Intent intent = null;
-                if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(ob6.M0(2131742601, null), null);
-                }
-                if (intent == null) {
-                    c("AUTH_UNAVAILABLE");
+    public p35(int i, long j, long j2, int i2, fq2 fq2Var) {
+        this.a = (byte) 0;
+        this.d = i;
+        this.b = j;
+        this.c = j2;
+        this.e = i2;
+        this.f = fq2Var;
+    }
+
+    @Override
+    public final void run() {
+        SQLitePreparedStatement executeFast;
+        int i;
+        byte b = this.a;
+        int i2 = this.e;
+        long j = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                r35.a(this.d, this.b, this.c, i2 + 1, (fq2) obj);
+                return;
+            case 1:
+                iu6 iu6Var = (iu6) obj;
+                long j2 = this.c;
+                int i3 = this.d;
+                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                try {
+                    if (i4 != 0) {
+                        executeFast = iu6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
+                    } else {
+                        executeFast = iu6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
+                    }
+                    executeFast.requery();
+                    executeFast.bindLong(1, j2);
+                    if (i4 != 0) {
+                        executeFast.bindLong(2, j);
+                        i = 3;
+                    } else {
+                        i = 2;
+                    }
+                    executeFast.bindInteger(i, i3);
+                    executeFast.bindInteger(i + 1, i2);
+                    executeFast.bindInteger(i + 2, 0);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
                     return;
                 }
-                int i = tne.a;
-                int i2 = i + 1;
-                tne.a = i2;
-                this.g = i;
-                if (i2 > 22399) {
-                    tne.a = 22336;
-                }
-                this.e.startActivityForResult(intent, i);
-            } catch (Exception e) {
-                cc4.g(e, true);
-                c("AUTH_UNAVAILABLE");
-            }
+            default:
+                ((nh7) obj).g2(this.d, this.e, -j, this.c);
+                return;
         }
     }
 
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
-            this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(ob6.M0(2131742601, null)).setMessage(ob6.M0(2131742620, null)).setNegativeButton(ob6.M0(2131752570, null), new DialogInterface.OnClickListener(this) {
-                public final p35 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    p35 p35Var = this.b;
-                    switch (b) {
-                        case 0:
-                            p35Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            p35Var.a();
-                            return;
-                    }
-                }
-            }).setPositiveButton(ob6.M0(2131742596, null), new DialogInterface.OnClickListener(this) {
-                public final p35 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    p35 p35Var = this.b;
-                    switch (b) {
-                        case 0:
-                            p35Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            p35Var.a();
-                            return;
-                    }
-                }
-            }).setOnCancelListener(new cs0(this, (byte) 9)).show();
-            fingerprintManager.authenticate(null, this.h, 0, new o35(this), new Handler(Looper.getMainLooper()));
-            return;
-        }
-        a();
-    }
-
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
-        }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(ob6.M0(2131742601, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new n35(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            cc4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        if (!this.b && this.a.getCount() != 0) {
-            return true;
-        }
-        return false;
+    public p35(rg0 rg0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = rg0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = i;
+        this.e = i2;
     }
 }

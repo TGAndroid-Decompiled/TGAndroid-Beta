@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class gbd extends d05 {
-    public final Context F;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
+public final class gbd implements a98 {
+    public final BasePendingResult a;
+    public final TaskCompletionSource b;
+    public final b98 c;
 
-    public gbd(k05 k05Var, l05 l05Var, oxb oxbVar, Context context, Looper looper) {
-        super(45, k05Var, l05Var, oxbVar, context, looper);
-        this.F = context;
+    public gbd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, b98 b98Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = b98Var;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Status status) {
+        if (status.b()) {
+            BasePendingResult basePendingResult = this.a;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            hze.j("Result has already been consumed.", !basePendingResult.j);
+            try {
+                if (!basePendingResult.d.await(0L, timeUnit)) {
+                    basePendingResult.e(Status.n);
+                }
+            } catch (InterruptedException unused) {
+                basePendingResult.e(Status.f);
+            }
+            hze.j("Result is not ready.", basePendingResult.g());
+            this.b.setResult(this.c.V(basePendingResult.j()));
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof xge) {
-            return (xge) queryLocalInterface;
-        }
-        return new xge(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        this.b.setException(gud.a(status));
     }
 }

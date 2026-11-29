@@ -1,21 +1,26 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.WallpapersListActivity;
-public final class tvc implements fd, oqb {
-    public final WallpapersListActivity a;
+import android.view.animation.OvershootInterpolator;
+public final class tvc implements Runnable {
+    public final byte a;
+    public final qvc b;
 
-    public tvc(WallpapersListActivity wallpapersListActivity) {
-        this.a = wallpapersListActivity;
+    public tvc(qvc qvcVar, byte b) {
+        this.a = b;
+        this.b = qvcVar;
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        this.a.removeSelfFromStack();
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        this.a.C0();
+    public final void run() {
+        byte b = this.a;
+        qvc qvcVar = this.b;
+        switch (b) {
+            case 0:
+                qvcVar.animate().rotation(0.0f).setDuration(120L).start();
+                return;
+            default:
+                qvcVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                return;
+        }
     }
 }

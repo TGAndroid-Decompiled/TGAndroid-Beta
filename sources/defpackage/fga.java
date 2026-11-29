@@ -1,49 +1,34 @@
 package defpackage;
+public final class fga extends yp {
+    public final byte c;
+    public final dha d;
 
-import android.content.Context;
-import android.graphics.Rect;
-public final class fga extends gv8 {
-    public final eja x;
-
-    public fga(eja ejaVar, Context context, r5b r5bVar, ega egaVar) {
-        super(context, r5bVar, egaVar);
-        this.x = ejaVar;
+    public fga(dha dhaVar, byte b) {
+        this.c = b;
+        this.d = dhaVar;
     }
 
     @Override
-    public final void b() {
-        jga jgaVar;
-        Rect rect = this.s;
-        rect.set(0, 0, getMeasuredWidth(), (int) getVisualHeight());
-        setClipBounds(rect);
-        invalidate();
-        eja ejaVar = this.x;
-        zha[] zhaVarArr = ejaVar.n0;
-        if (zhaVarArr != null) {
-            for (zha zhaVar : zhaVarArr) {
-                if (zhaVar != null && (jgaVar = zhaVar.h) != null) {
-                    int paddingTop = jgaVar.getPaddingTop();
-                    jga jgaVar2 = zhaVar.h;
-                    int paddingLeft = jgaVar2.getPaddingLeft();
-                    int T = ejaVar.T(zhaVar.F);
-                    int paddingRight = zhaVar.h.getPaddingRight();
-                    jga jgaVar3 = zhaVar.h;
-                    int S = ejaVar.S(ejaVar.s0());
-                    jgaVar3.i3 = S;
-                    jgaVar2.setPadding(paddingLeft, T, paddingRight, S);
-                    int paddingTop2 = paddingTop - zhaVar.h.getPaddingTop();
-                    if (paddingTop2 != 0) {
-                        hl.J(zhaVar.h, new jfa(zhaVar, paddingTop2, (byte) 2));
-                    }
+    public final int i(int i) {
+        byte b = this.c;
+        dha dhaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i != 0) {
+                    return 1;
                 }
-                if (zhaVar != null && zhaVar.s != null) {
-                    ejaVar.I1(zhaVar);
+                return dhaVar.C1.J;
+            case 1:
+                aha ahaVar = dhaVar.H1;
+                if (i != ahaVar.x && i != ahaVar.y && i != ahaVar.E && i != ahaVar.G && ahaVar.d(i) != 0) {
+                    return 1;
                 }
-            }
-        }
-        xj3 xj3Var = ejaVar.S0;
-        if (xj3Var != null) {
-            xj3Var.setTranslationY(ejaVar.O1);
+                return 4;
+            default:
+                if (i != 0) {
+                    return 1;
+                }
+                return dhaVar.D1.J;
         }
     }
 }

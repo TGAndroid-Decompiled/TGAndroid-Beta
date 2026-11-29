@@ -1,3 +1,7 @@
 package defpackage;
-public interface mtb {
+public final class mtb extends s67 {
+    @Override
+    public final boolean j5() {
+        return false;
+    }
 }

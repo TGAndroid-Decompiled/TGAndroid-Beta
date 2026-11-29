@@ -1,40 +1,41 @@
 package defpackage;
-public final class hz1 {
-    public static final hz1 d;
-    public static final hz1 e;
-    public static final hz1[] f;
-    public final gz1 a;
-    public final gz1 b;
-    public final int c;
 
-    static {
-        gz1 gz1Var = gz1.a;
-        gz1 gz1Var2 = gz1.b;
-        hz1 hz1Var = new hz1("VOICE_TO_VIDEO", 0, gz1Var, gz1Var2, 2131624326);
-        d = hz1Var;
-        gz1 gz1Var3 = gz1.c;
-        gz1 gz1Var4 = gz1.d;
-        hz1 hz1Var2 = new hz1("STICKER_TO_KEYBOARD", 1, gz1Var3, gz1Var4, 2131624224);
-        gz1 gz1Var5 = gz1.e;
-        hz1 hz1Var3 = new hz1("SMILE_TO_KEYBOARD", 2, gz1Var5, gz1Var4, 2131624191);
-        hz1 hz1Var4 = new hz1("VIDEO_TO_VOICE", 3, gz1Var2, gz1Var, 2131624326);
-        e = hz1Var4;
-        hz1 hz1Var5 = new hz1("KEYBOARD_TO_STICKER", 4, gz1Var4, gz1Var3, 2131624076);
-        gz1 gz1Var6 = gz1.f;
-        f = new hz1[]{hz1Var, hz1Var2, hz1Var3, hz1Var4, hz1Var5, new hz1("KEYBOARD_TO_GIF", 5, gz1Var4, gz1Var6, 2131624074), new hz1("KEYBOARD_TO_SMILE", 6, gz1Var4, gz1Var5, 2131624075), new hz1("GIF_TO_KEYBOARD", 7, gz1Var6, gz1Var4, 2131624032), new hz1("GIF_TO_SMILE", 8, gz1Var6, gz1Var5, 2131624033), new hz1("SMILE_TO_GIF", 9, gz1Var5, gz1Var6, 2131624190), new hz1("SMILE_TO_STICKER", 10, gz1Var5, gz1Var3, 2131624192), new hz1("STICKER_TO_SMILE", 11, gz1Var3, gz1Var5, 2131624225)};
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class hz1 implements ViewTreeObserver.OnPreDrawListener {
+    public final ty1 a;
+    public final float b;
+    public final float c;
+    public final ChatActivityEnterView d;
+
+    public hz1(ChatActivityEnterView chatActivityEnterView, ty1 ty1Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = ty1Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    public hz1(String str, int i, gz1 gz1Var, gz1 gz1Var2, int i2) {
-        this.a = gz1Var;
-        this.b = gz1Var2;
-        this.c = i2;
-    }
-
-    public static hz1 valueOf(String str) {
-        return (hz1) Enum.valueOf(hz1.class, str);
-    }
-
-    public static hz1[] values() {
-        return (hz1[]) f.clone();
+    @Override
+    public final boolean onPreDraw() {
+        vaa vaaVar;
+        ty1 ty1Var = this.a;
+        ty1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        ux1 ux1Var = chatActivityEnterView.R0;
+        if (chatActivityEnterView.F0 == ty1Var && (vaaVar = chatActivityEnterView.q0) != null && vaaVar.getVisibility() != 0) {
+            float left = (this.b - ty1Var.getLeft()) - chatActivityEnterView.I;
+            float left2 = this.c - ux1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(r53.f);
+            duration.addUpdateListener(new gz1(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 11));
+            chatActivityEnterView.q0.setTag(duration);
+            chatActivityEnterView.H = left;
+            chatActivityEnterView.F2();
+            ux1Var.setTranslationX(left2);
+            duration.start();
+        }
+        return true;
     }
 }

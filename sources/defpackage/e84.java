@@ -1,18 +1,12 @@
 package defpackage;
+public final class e84 {
+    public final cvb a;
+    public final int b;
+    public final long c;
 
-import java.util.List;
-public interface e84 {
-    e84 a();
-
-    int b(f84 f84Var, v11 v11Var);
-
-    boolean c(f84 f84Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(g84 g84Var);
-
-    void release();
+    public e84(cvb cvbVar, int i, long j) {
+        this.a = cvbVar;
+        this.b = i;
+        this.c = j;
+    }
 }

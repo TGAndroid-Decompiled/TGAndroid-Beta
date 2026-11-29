@@ -1,29 +1,17 @@
 package defpackage;
+public final class op4 extends q79 {
+    public static final op4 c;
 
-import org.telegram.ui.Components.FragmentContextView;
-public final class op4 implements Runnable {
-    public final byte a;
-    public final FragmentContextView b;
-
-    public op4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(q79.b);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                float[] fArr = FragmentContextView.W0;
-                fragmentContextView.O.g = 0.0f;
-                fragmentContextView.M.invalidate();
-                return;
-            default:
-                float[] fArr2 = FragmentContextView.W0;
-                fragmentContextView.o(true);
-                return;
+    public static op4 a() {
+        if (q79.a) {
+            return new Exception();
         }
+        return c;
     }
 }

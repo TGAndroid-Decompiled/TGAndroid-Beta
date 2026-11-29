@@ -1,38 +1,63 @@
 package defpackage;
-public final class hw0 extends d6 {
-    public final byte a;
-    public final xw0 b;
 
-    public hw0(xw0 xw0Var, byte b) {
+import android.view.KeyEvent;
+import android.view.View;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
+public final class hw0 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public hw0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = xw0Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
     @Override
-    public final void b(int i) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        xw0 xw0Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                if (i == -1) {
-                    if (!xw0Var.E.A()) {
-                        xw0Var.v();
-                        return;
-                    }
-                    return;
-                } else if (i == 2131296494) {
-                    xw0Var.z0 = true;
-                    xw0Var.m(true);
-                    return;
-                } else {
-                    return;
+                if (i != 6) {
+                    return false;
                 }
+                boolean[] zArr = (boolean[]) obj4;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    ((JsPromptResult) obj3).confirm(((gv3) obj2).getText().toString());
+                    ((ie) obj).dismiss();
+                }
+                return true;
             default:
-                if (i == -1) {
-                    xw0Var.v();
-                    return;
+                ew8 ew8Var = (ew8) obj4;
+                if (i != 6) {
+                    return false;
                 }
-                return;
+                String obj5 = ew8Var.getText().toString();
+                if (obj5.length() > 0 && obj5.length() <= 12) {
+                    ((rfc) obj3).a(obj5);
+                    ie ieVar = ((ie[]) obj2)[0];
+                    if (ieVar != null) {
+                        ieVar.dismiss();
+                    }
+                    View view = (View) obj;
+                    if (view != null) {
+                        view.requestFocus();
+                    }
+                } else {
+                    hm.z3(ew8Var);
+                }
+                return true;
         }
     }
 }

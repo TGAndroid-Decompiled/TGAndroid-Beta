@@ -1,17 +1,19 @@
 package defpackage;
+public final class uq9 {
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class uq9 extends ViewOutlineProvider {
-    public final er9 a;
-
-    public uq9(er9 er9Var) {
-        this.a = er9Var;
+    public uq9(long j) {
+        this.d = j;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * hl.L(12.0f));
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
+        }
+        return Math.max(1L, this.d) + j;
     }
 }

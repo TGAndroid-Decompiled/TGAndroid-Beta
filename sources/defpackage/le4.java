@@ -1,53 +1,61 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class le4 implements Comparator {
-    public final byte a;
-    public final LongSparseIntArray b;
+import java.nio.ByteBuffer;
+import java.util.LinkedList;
+public final class le4 extends z1 {
+    public static final tk3 d;
+    public static final tk3 e;
+    public String a;
+    public long b;
+    public LinkedList c;
 
-    public le4(LongSparseIntArray longSparseIntArray, byte b) {
-        this.a = b;
-        this.b = longSparseIntArray;
+    static {
+        x94 x94Var = new x94(le4.class, "FileTypeBox.java");
+        d = x94Var.e(x94Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        x94Var.e(x94Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        x94Var.e(x94Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = x94Var.e(x94Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        x94Var.e(x94Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        x94Var.e(x94Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
-        switch (b) {
-            case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
-                }
-                if (i >= i2) {
-                    return 0;
-                }
-                return -1;
-            case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
-            default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = jte.b(byteBuffer);
+        this.b = jte.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(jte.b(byteBuffer));
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(lv5.d(this.a));
+        byteBuffer.putInt((int) this.b);
+        for (String str : this.c) {
+            byteBuffer.put(lv5.d(str));
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        bq1.r(x94.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        bq1.r(x94.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

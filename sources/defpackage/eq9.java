@@ -1,33 +1,20 @@
 package defpackage;
-public final class eq9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
 
-    public final void a(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        this.h = true;
-        if (this.g) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.a = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.b = i;
-                return;
-            }
-            return;
-        }
-        if (i != Integer.MIN_VALUE) {
-            this.a = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.b = i2;
-        }
+import android.util.Size;
+public final class eq9 {
+    public final ur9 a;
+    public final vr9 b;
+    public final wr9 c;
+    public final Size d;
+    public final float e;
+    public final boolean f;
+
+    public eq9(ur9 ur9Var, vr9 vr9Var, wr9 wr9Var, Size size, float f, boolean z) {
+        this.a = ur9Var;
+        this.b = vr9Var;
+        this.c = wr9Var;
+        this.d = size;
+        this.e = f;
+        this.f = z;
     }
 }

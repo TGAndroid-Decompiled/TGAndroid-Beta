@@ -1,59 +1,96 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public abstract class lv1 extends FrameLayout {
-    public zc a;
-    public jv1 b;
-    public boolean c;
+import java.util.ArrayList;
+import java.util.Collections;
+public final class lv1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final zv1 c;
 
-    public final void a(jv1 jv1Var, FrameLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = jv1Var;
-            jv1Var.setVisibility(8);
-            addView(jv1Var, layoutParams);
-        }
+    public lv1(zv1 zv1Var, Context context) {
+        super(context);
+        this.c = zv1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
     }
 
-    public final void b(zc zcVar, FrameLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = zcVar;
-            addView(zcVar, layoutParams);
-        }
+    public final void a() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        zv1 zv1Var = this.c;
+        arrayList.add(zv1Var.Z1);
+        arrayList.add(zv1Var.A0);
+        arrayList.add(zv1Var.Z);
+        arrayList.add(zv1Var.Z3);
+        arrayList.add(zv1Var.X1);
+        arrayList.add(zv1Var.m3);
+        arrayList.add(zv1Var.a0);
+        arrayList.add(zv1Var.y1);
+        arrayList.add(zv1Var.U);
+        arrayList.add(zv1Var.g2);
+        arrayList.removeAll(Collections.singleton(null));
     }
 
-    public jv1 getEditView() {
-        return this.b;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    public View getReplyView() {
-        return this.a;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        zv1 zv1Var = this.c;
+        zv1Var.qd = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
+        }
+        arrayList.clear();
+        zv1Var.qd = false;
     }
 
-    public void setEditMode(boolean z) {
-        int i;
-        this.c = z;
-        zc zcVar = this.a;
-        int i2 = 0;
-        if (z) {
-            i = 8;
-        } else {
-            i = 0;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        zv1 zv1Var = this.c;
+        zv1Var.qd = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
+            }
         }
-        zcVar.setVisibility(i);
-        jv1 jv1Var = this.b;
-        if (!z) {
-            i2 = 8;
-        }
-        jv1Var.setVisibility(i2);
+        zv1Var.qd = false;
     }
 
-    public void setEditSuggestionMode(boolean z) {
-        setEditMode(z);
-        if (z) {
-            this.a.setVisibility(0);
+    @Override
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
+            }
         }
-        this.b.a[0].setOnlyIconMode(z);
-        this.b.a[1].setOnlyIconMode(z);
     }
 }

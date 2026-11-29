@@ -1,25 +1,66 @@
 package defpackage;
-public final class bs extends ka {
-    public final String c;
-    public final byte d;
 
-    public bs(int i, int i2, String str) {
-        super(i, false);
-        this.d = i2;
-        this.c = str;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.View;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class bs implements View.OnClickListener {
+    public final View a;
+    public final String b;
+    public Method c;
+    public Context d;
+
+    public bs(View view, String str) {
+        this.a = view;
+        this.b = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bs.class == obj.getClass()) {
-                bs bsVar = (bs) obj;
-                if (this.d == bsVar.d && this.c.equals(bsVar.c)) {
-                    return true;
+    @Override
+    public final void onClick(View view) {
+        int id;
+        String str;
+        Method method;
+        Method method2 = this.c;
+        if (method2 == null) {
+            View view2 = this.a;
+            Context context = view2.getContext();
+            while (true) {
+                String str2 = this.b;
+                if (context != null) {
+                    try {
+                        if (!context.isRestricted() && (method = context.getClass().getMethod(str2, View.class)) != null) {
+                            this.c = method;
+                            this.d = context;
+                            method2 = method;
+                            break;
+                        }
+                    } catch (NoSuchMethodException unused) {
+                    }
+                    if (context instanceof ContextWrapper) {
+                        context = ((ContextWrapper) context).getBaseContext();
+                    } else {
+                        context = null;
+                    }
+                } else {
+                    if (view2.getId() == -1) {
+                        str = "";
+                    } else {
+                        str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
+                    }
+                    StringBuilder p = um8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
+                    p.append(view2.getClass());
+                    p.append(str);
+                    throw new IllegalStateException(p.toString());
                 }
-                return false;
             }
-            return false;
         }
-        return true;
+        try {
+            method2.invoke(this.d, view);
+        } catch (IllegalAccessException e) {
+            et3.f("Could not execute non-public method for android:onClick", e);
+        } catch (InvocationTargetException e2) {
+            et3.f("Could not execute method for android:onClick", e2);
+        }
     }
 }

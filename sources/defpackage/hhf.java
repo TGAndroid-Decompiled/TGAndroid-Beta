@@ -1,65 +1,67 @@
 package defpackage;
 
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class hhf extends c4 {
-    public static final Parcelable.Creator<hhf> CREATOR = new t4f((byte) 26);
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final int d;
-    public final boolean e;
-    public final String f;
-    public final n4f[] h;
-    public final String n;
-    public final yjf r;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class hhf extends ymb implements lh0 {
+    public TaskCompletionSource d;
+    public final fpd[] e;
 
-    public hhf(String str, String str2, boolean z, int i, boolean z2, String str3, n4f[] n4fVarArr, String str4, yjf yjfVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = i;
-        this.e = z2;
-        this.f = str3;
-        this.h = n4fVarArr;
-        this.n = str4;
-        this.r = yjfVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hhf)) {
-            return false;
-        }
-        hhf hhfVar = (hhf) obj;
-        if (this.c == hhfVar.c && this.d == hhfVar.d && this.e == hhfVar.e && vue.a(this.a, hhfVar.a) && vue.a(this.b, hhfVar.b) && vue.a(this.f, hhfVar.f) && vue.a(this.n, hhfVar.n) && vue.a(this.r, hhfVar.r) && Arrays.equals(this.h, hhfVar.h)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
+    public hhf(fpd[] fpdVarArr) {
+        super(null, false, 9004);
+        this.e = fpdVarArr;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 1, this.a);
-        bye.l(parcel, 2, this.b);
-        bye.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        bye.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        bye.l(parcel, 6, this.f);
-        bye.o(parcel, 7, this.h, i);
-        bye.l(parcel, 11, this.n);
-        bye.k(parcel, 12, this.r, i);
-        bye.s(parcel, r);
+    public final void a(ch9 ch9Var) {
+        v40 v40Var;
+        Status status = (Status) ch9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
+        }
+        String str = status.b;
+        str = (str == null || str.isEmpty()) ? "User Action indexing error, please try again." : "User Action indexing error, please try again.";
+        switch (status.a) {
+            case 17510:
+                v40Var = new v40(str);
+                break;
+            case 17511:
+                v40Var = new v40(str);
+                break;
+            case 17512:
+            default:
+                v40Var = new v40(str);
+                break;
+            case 17513:
+                v40Var = new v40(str);
+                break;
+            case 17514:
+                v40Var = new v40(str);
+                break;
+        }
+        taskCompletionSource.setException(v40Var);
+    }
+
+    @Override
+    public final void c(w15 w15Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        jdd jddVar = (jdd) ((ked) w15Var).k();
+        w63 w63Var = new w63(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = pod.a;
+        obtain.writeStrongBinder(w63Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            jddVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
+        }
     }
 }

@@ -1,55 +1,45 @@
 package defpackage;
-public abstract class hu4 implements Cloneable {
-    public final ju4 a;
-    public ju4 b;
 
-    public hu4(ju4 ju4Var) {
-        this.a = ju4Var;
-        if (!ju4Var.g()) {
-            this.b = ju4Var.i();
-        } else {
-            lq5.j("Default instance must be immutable.");
-            throw null;
-        }
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class hu4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ku4 b;
+
+    public hu4(ku4 ku4Var, byte b) {
+        this.a = b;
+        this.b = ku4Var;
     }
 
-    public final ju4 a() {
-        ju4 b = b();
-        b.getClass();
-        if (ju4.f(b, true)) {
-            return b;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ku4 ku4Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                ku4Var.b.d = 0.0f;
+                ku4Var.e0 = null;
+                ku4Var.j(ku4Var.M);
+                return;
         }
-        throw new f9c();
-    }
-
-    public final ju4 b() {
-        boolean g = this.b.g();
-        ju4 ju4Var = this.b;
-        if (!g) {
-            return ju4Var;
-        }
-        ju4Var.getClass();
-        ow8 ow8Var = ow8.c;
-        ow8Var.getClass();
-        ow8Var.a(ju4Var.getClass()).c(ju4Var);
-        ju4Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (!this.b.g()) {
-            ju4 i = this.a.i();
-            ju4 ju4Var = this.b;
-            ow8 ow8Var = ow8.c;
-            ow8Var.getClass();
-            ow8Var.a(i.getClass()).b(i, ju4Var);
-            this.b = i;
-        }
-    }
-
-    public final Object clone() {
-        hu4 hu4Var = (hu4) this.a.c(5);
-        hu4Var.b = b();
-        return hu4Var;
     }
 }

@@ -1,72 +1,76 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import java.util.ArrayList;
-public final class kn7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+import android.util.SparseArray;
+public enum kn7 {
+    UNKNOWN_MOBILE_SUBTYPE(0),
+    GPRS(1),
+    EDGE(2),
+    UMTS(3),
+    CDMA(4),
+    EVDO_0(5),
+    EVDO_A(6),
+    RTT(7),
+    HSDPA(8),
+    HSUPA(9),
+    HSPA(10),
+    IDEN(11),
+    EVDO_B(12),
+    LTE_CA(13),
+    TD_SCDMA(14),
+    IWLAN(15),
+    LTE_CA(16),
+    TD_SCDMA(17),
+    IWLAN(18),
+    LTE_CA(19),
+    COMBINED(100);
+    
+    public static final SparseArray a;
 
-    public kn7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e;
-        if (i == 0) {
-            e = null;
-        } else {
-            e = IconCompat.e(null, "", i);
-        }
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = wn7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
+    static {
+        kn7 kn7Var;
+        kn7 kn7Var2;
+        kn7 kn7Var3;
+        kn7 kn7Var4;
+        kn7 kn7Var5;
+        kn7 kn7Var6;
+        kn7 kn7Var7;
+        kn7 kn7Var8;
+        kn7 kn7Var9;
+        kn7 kn7Var10;
+        kn7 kn7Var11;
+        kn7 kn7Var12;
+        kn7 kn7Var13;
+        kn7 kn7Var14;
+        kn7 kn7Var15;
+        kn7 kn7Var16;
+        kn7 kn7Var17;
+        kn7 kn7Var18;
+        kn7 kn7Var19;
+        kn7 kn7Var20;
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, kn7Var);
+        sparseArray.put(1, kn7Var2);
+        sparseArray.put(2, kn7Var3);
+        sparseArray.put(3, kn7Var4);
+        sparseArray.put(4, kn7Var5);
+        sparseArray.put(5, kn7Var6);
+        sparseArray.put(6, kn7Var7);
+        sparseArray.put(7, kn7Var8);
+        sparseArray.put(8, kn7Var9);
+        sparseArray.put(9, kn7Var10);
+        sparseArray.put(10, kn7Var11);
+        sparseArray.put(11, kn7Var12);
+        sparseArray.put(12, kn7Var13);
+        sparseArray.put(13, kn7Var14);
+        sparseArray.put(14, kn7Var15);
+        sparseArray.put(15, kn7Var16);
+        sparseArray.put(16, kn7Var17);
+        sparseArray.put(17, kn7Var18);
+        sparseArray.put(18, kn7Var19);
+        sparseArray.put(19, kn7Var20);
     }
 
-    public final void a(t99 t99Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
-        }
-        arrayList.add(t99Var);
-    }
-
-    public final ln7 b() {
-        t99[] t99VarArr;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                t99 t99Var = (t99) obj;
-                t99Var.getClass();
-                arrayList2.add(t99Var);
-            }
-        }
-        if (!arrayList.isEmpty()) {
-            t99[] t99VarArr2 = (t99[]) arrayList.toArray(new t99[arrayList.size()]);
-        }
-        if (arrayList2.isEmpty()) {
-            t99VarArr = null;
-        } else {
-            t99VarArr = (t99[]) arrayList2.toArray(new t99[arrayList2.size()]);
-        }
-        return new ln7(this.a, this.b, this.c, this.e, t99VarArr, this.d, this.g, this.h);
+    kn7(int i) {
     }
 }

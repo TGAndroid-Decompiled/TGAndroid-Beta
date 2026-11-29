@@ -1,43 +1,142 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class qn1 implements View.OnClickListener {
+import android.view.WindowManager;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class qn1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final fu5 b;
+    public final float b;
+    public final Object c;
 
-    public qn1(fu5 fu5Var, kc kcVar) {
-        this.a = (byte) 1;
-        this.b = fu5Var;
+    public qn1(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
         byte b = this.a;
-        fu5 fu5Var = this.b;
+        boolean z = false;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                fu5Var.r();
-                return;
-            case 1:
-                if (fu5Var.J) {
-                    fu5Var.u();
+                zv1 zv1Var = (zv1) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zv1Var.Y8 = floatValue;
+                zv1Var.c9 = floatValue / f;
+                View view = zv1Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                     return;
                 }
                 return;
+            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                int i2 = ChatActivityEnterView.f8;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ty1 ty1Var = chatActivityEnterView.F0;
+                if (ty1Var != null) {
+                    ty1Var.setAlpha(1.0f - floatValue2);
+                }
+                rx1 rx1Var = chatActivityEnterView.N4;
+                float R1 = hm.R1(1.0f, 0.6f, floatValue2);
+                rx1Var.getClass();
+                ChatActivityEnterView chatActivityEnterView2 = rx1Var.b;
+                chatActivityEnterView2.h = R1;
+                chatActivityEnterView2.B2();
+                rx1 rx1Var2 = chatActivityEnterView.P4;
+                rx1Var2.getClass();
+                ChatActivityEnterView chatActivityEnterView3 = rx1Var2.b;
+                chatActivityEnterView3.n = (1.0f - floatValue2) * f;
+                chatActivityEnterView3.B2();
+                return;
             case 2:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                fu5Var.r();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((t7) obj).c;
+                rx1 rx1Var3 = chatActivityEnterView4.N4;
+                float R12 = hm.R1(0.6f, 1.0f, floatValue3);
+                rx1Var3.getClass();
+                ChatActivityEnterView chatActivityEnterView5 = rx1Var3.b;
+                chatActivityEnterView5.h = R12;
+                chatActivityEnterView5.B2();
+                rx1 rx1Var4 = chatActivityEnterView4.P4;
+                rx1Var4.getClass();
+                ChatActivityEnterView chatActivityEnterView6 = rx1Var4.b;
+                chatActivityEnterView6.n = f * floatValue3;
+                chatActivityEnterView6.B2();
+                return;
+            case 3:
+                ((d82) obj).F.setTranslationY(hm.R1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                return;
+            case 4:
+                ArrayList arrayList = (ArrayList) obj;
+                float floatValue4 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    View view2 = (View) arrayList.get(i3);
+                    if (view2 != null) {
+                        view2.setTranslationY(f * floatValue4);
+                    }
+                }
+                return;
+            case 5:
+                an4 an4Var = (an4) obj;
+                WindowManager.LayoutParams layoutParams = an4Var.f;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                an4Var.E = floatValue5;
+                layoutParams.x = (int) floatValue5;
+                an4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                an4Var.v();
+                return;
+            case 6:
+                ((ik8) obj).S.setTranslationY(hm.R1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                return;
+            case 7:
+                wz8 wz8Var = (wz8) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float R13 = hm.R1(0.0f, f, floatValue6);
+                wz8Var.a.setTranslationX(R13);
+                wz8Var.b.setTranslationX(R13);
+                ImageView imageView = wz8Var.c;
+                imageView.setTranslationX(R13);
+                vh2 vh2Var = wz8Var.f;
+                if (nd6.a0) {
+                    i = hm.L(32.0f);
+                } else {
+                    i = -hm.L(32.0f);
+                }
+                vh2Var.setTranslationX(i + R13);
+                float f2 = (floatValue6 * 0.5f) + 0.5f;
+                vh2Var.setScaleX(f2);
+                vh2Var.setScaleY(f2);
+                vh2Var.setAlpha(floatValue6);
+                float f3 = 1.0f - floatValue6;
+                float f4 = (f3 * 0.5f) + 0.5f;
+                imageView.setScaleX(f4);
+                imageView.setScaleY(f4);
+                imageView.setAlpha(f3);
+                return;
+            case 8:
+                dsc dscVar = (dsc) obj;
+                dscVar.getClass();
+                dscVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                dscVar.a.invalidate();
                 return;
             default:
-                fu5Var.r();
+                owc owcVar = (owc) obj;
+                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                owcVar.c = owcVar.c();
+                owcVar.d = f * floatValue7;
+                if (floatValue7 > 0.0f) {
+                    z = true;
+                }
+                owcVar.s = z;
                 return;
         }
-    }
-
-    public qn1(fu5 fu5Var, byte b) {
-        this.a = b;
-        this.b = fu5Var;
     }
 }

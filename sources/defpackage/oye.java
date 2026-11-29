@@ -1,17 +1,37 @@
 package defpackage;
-public final class oye implements zq7 {
-    public static final oye a = new Object();
+public final class oye extends dae {
+    private static final oye zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        xnb.y(xnb.p(xmd.class, new skd(1)));
+        ?? daeVar = new dae();
+        zzb = daeVar;
+        dae.k(oye.class, daeVar);
+    }
+
+    public static oye n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new f8e(zzb);
+                }
+                return new dae();
+            }
+            return new vie(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", yyd.i});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

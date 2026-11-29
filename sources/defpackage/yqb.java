@@ -1,225 +1,750 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class yqb {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public Drawable d;
-    public Drawable e;
-    public final zqb f;
-
-    public yqb(zqb zqbVar) {
-        this.f = zqbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.L(2.0f));
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.drm.DrmManagerClient;
+import android.media.MediaDrm;
+import android.media.MediaMetadataRetriever;
+import android.os.Parcel;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+public abstract class yqb {
+    public static int A(int i, int i2, int i3) {
+        return lre.t(i) + i2 + i3;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        StaticLayout noThemeStaticLayout;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        byte b;
-        float f10;
-        zqb zqbVar = this.f;
-        ImageReceiver imageReceiver = zqbVar.Q;
-        float f11 = zqbVar.e;
-        t37 t37Var = zqbVar.T;
-        t37 t37Var2 = zqbVar.S;
-        float f12 = zqbVar.d;
-        float f13 = zqbVar.c;
-        byte b2 = zqbVar.L;
-        RectF rectF = zqbVar.w;
-        if (!zqbVar.a0 && zqbVar.E == null) {
-            f4 = 0.5f;
-            f2 = 255.0f;
-            f3 = 4.0f;
+    public static float B(float f, float f2, float f3, float f4) {
+        return (f3 - (f * f2)) * f4;
+    }
+
+    public static float C(float f, float f2, float f3, float f4) {
+        return f * f2 * f3 * f4;
+    }
+
+    public static qkc a(tkc tkcVar, rj2 rj2Var, k33 k33Var) {
+        k33Var.getClass();
+        Class a = rj2Var.a();
+        a.getClass();
+        return tkcVar.f(a, k33Var);
+    }
+
+    public static void b(y4c y4cVar, n08 n08Var, int i) {
+        y4cVar.b(n08Var, i, 0);
+    }
+
+    public static final void c(int i, Runnable runnable) {
+        ((tb9) rk6.q().b).post(runnable);
+    }
+
+    public static int d(int i) {
+        if (i != 90) {
+            if (i != 91) {
+                if (i != 93) {
+                    if (i != 94) {
+                        switch (i) {
+                            case 0:
+                                return 1;
+                            case 1:
+                                return 2;
+                            case 2:
+                                return 3;
+                            case 3:
+                                return 4;
+                            case 4:
+                                return 5;
+                            case 5:
+                                return 6;
+                            case 6:
+                                return 7;
+                            case 7:
+                                return 8;
+                            case 8:
+                                return 9;
+                            case 9:
+                                return 10;
+                            case 10:
+                                return 11;
+                            case 11:
+                                return 12;
+                            case 12:
+                                return 13;
+                            case 13:
+                                return 14;
+                            case 14:
+                                return 15;
+                            case 15:
+                                return 16;
+                            case 16:
+                                return 17;
+                            case 17:
+                                return 18;
+                            case 18:
+                                return 19;
+                            case 19:
+                                return 20;
+                            case 20:
+                                return 21;
+                            case 21:
+                                return 22;
+                            case 22:
+                                return 23;
+                            case 23:
+                                return 24;
+                            case 24:
+                                return 25;
+                            case 25:
+                                return 26;
+                            case 26:
+                                return 27;
+                            case 27:
+                                return 28;
+                            case 28:
+                                return 29;
+                            case 29:
+                                return 30;
+                            case 30:
+                                return 31;
+                            case 31:
+                                return 32;
+                            case 32:
+                                return 33;
+                            case 33:
+                                return 34;
+                            case 34:
+                                return 35;
+                            case 35:
+                                return 36;
+                            case 36:
+                                return 37;
+                            case 37:
+                                return 38;
+                            case 38:
+                                return 39;
+                            case 39:
+                                return 40;
+                            case 40:
+                                return 41;
+                            case 41:
+                                return 42;
+                            case 42:
+                                return 43;
+                            case 43:
+                                return 44;
+                            case 44:
+                                return 45;
+                            case 45:
+                                return 46;
+                            case 46:
+                                return 47;
+                            case 47:
+                                return 48;
+                            case 48:
+                                return 49;
+                            case 49:
+                                return 50;
+                            case 50:
+                                return 51;
+                            case 51:
+                                return 52;
+                            case 52:
+                                return 53;
+                            case 53:
+                                return 54;
+                            case 54:
+                                return 55;
+                            case 55:
+                                return 56;
+                            case 56:
+                                return 57;
+                            case 57:
+                                return 58;
+                            case 58:
+                                return 59;
+                            case 59:
+                                return 60;
+                            case 60:
+                                return 61;
+                            case 61:
+                                return 62;
+                            case 62:
+                                return 63;
+                            case 63:
+                                return 64;
+                            case 64:
+                                return 65;
+                            case 65:
+                                return 66;
+                            case 66:
+                                return 67;
+                            case 67:
+                                return 68;
+                            case 68:
+                                return 69;
+                            case 69:
+                                return 70;
+                            case 70:
+                                return 71;
+                            case 71:
+                                return 72;
+                            case 72:
+                                return 73;
+                            case 73:
+                                return 74;
+                            case 74:
+                                return 75;
+                            case 75:
+                                return 76;
+                            case 76:
+                                return 77;
+                            case 77:
+                                return 78;
+                            case 78:
+                                return 79;
+                            case 79:
+                                return 80;
+                            default:
+                                switch (i) {
+                                    case 96:
+                                        return 87;
+                                    case 97:
+                                        return 88;
+                                    case 98:
+                                        return 89;
+                                    case 99:
+                                        return 90;
+                                    case 100:
+                                        return 91;
+                                    case 101:
+                                        return 92;
+                                    case 102:
+                                        return 83;
+                                    case 103:
+                                        return 86;
+                                    case 104:
+                                        return 93;
+                                    case 105:
+                                        return 94;
+                                    case 106:
+                                        return 95;
+                                    case 107:
+                                        return 96;
+                                    case 108:
+                                        return 97;
+                                    case 109:
+                                        return 98;
+                                    case 110:
+                                        return 99;
+                                    case 111:
+                                        return 100;
+                                    case 112:
+                                        return 101;
+                                    case 113:
+                                        return 102;
+                                    case 114:
+                                        return 103;
+                                    case 115:
+                                        return 104;
+                                    case 116:
+                                        return 105;
+                                    case 117:
+                                        return 106;
+                                    case 118:
+                                        return 107;
+                                    case 119:
+                                        return 108;
+                                    case 120:
+                                        return 109;
+                                    case 121:
+                                        return 110;
+                                    case 122:
+                                        return 111;
+                                    case 123:
+                                        return 112;
+                                    case 124:
+                                        return 113;
+                                    case 125:
+                                        return 114;
+                                    case 126:
+                                        return 117;
+                                    case 127:
+                                        return 119;
+                                    case 128:
+                                        return 120;
+                                    case 129:
+                                        return 121;
+                                    case 130:
+                                        return 122;
+                                    case 131:
+                                        return 123;
+                                    case 132:
+                                        return 124;
+                                    case 133:
+                                        return 125;
+                                    case 134:
+                                        return 126;
+                                    case 135:
+                                        return 127;
+                                    case 136:
+                                        return 128;
+                                    case 137:
+                                        return 129;
+                                    case 138:
+                                        return 130;
+                                    case 139:
+                                        return 131;
+                                    case 140:
+                                        return 132;
+                                    case 141:
+                                        return 133;
+                                    case 142:
+                                        return 134;
+                                    case 143:
+                                        return 135;
+                                    case 144:
+                                        return 136;
+                                    case 145:
+                                        return 115;
+                                    case 146:
+                                        return 116;
+                                    case 147:
+                                        return 118;
+                                    case 148:
+                                        return 137;
+                                    case 149:
+                                        return 138;
+                                    default:
+                                        return 0;
+                                }
+                        }
+                    }
+                    return 85;
+                }
+                return 84;
+            }
+            return 82;
+        }
+        return 81;
+    }
+
+    public static short e(int i) {
+        switch (i) {
+            case 1:
+                return (short) 0;
+            case 2:
+                return (short) 1;
+            case 3:
+                return (short) 2;
+            case 4:
+                return (short) 3;
+            case 5:
+                return (short) 4;
+            case 6:
+                return (short) 5;
+            case 7:
+                return (short) 6;
+            case 8:
+                return (short) 7;
+            case 9:
+                return (short) 8;
+            case 10:
+                return (short) 9;
+            case 11:
+                return (short) 10;
+            case 12:
+                return (short) 11;
+            case 13:
+                return (short) 12;
+            case 14:
+                return (short) 13;
+            case 15:
+                return (short) 14;
+            case 16:
+                return (short) 15;
+            case 17:
+                return (short) 16;
+            case 18:
+                return (short) 17;
+            case 19:
+                return (short) 18;
+            case 20:
+                return (short) 19;
+            case 21:
+                return (short) 20;
+            case 22:
+                return (short) 21;
+            case 23:
+                return (short) 22;
+            case 24:
+                return (short) 23;
+            case 25:
+                return (short) 24;
+            case 26:
+                return (short) 25;
+            case 27:
+                return (short) 26;
+            case 28:
+                return (short) 27;
+            case 29:
+                return (short) 28;
+            case 30:
+                return (short) 29;
+            case 31:
+                return (short) 30;
+            case 32:
+                return (short) 31;
+            case 33:
+                return (short) 32;
+            case 34:
+                return (short) 33;
+            case 35:
+                return (short) 34;
+            case 36:
+                return (short) 35;
+            case 37:
+                return (short) 36;
+            case 38:
+                return (short) 37;
+            case 39:
+                return (short) 38;
+            case 40:
+                return (short) 39;
+            case 41:
+                return (short) 40;
+            case 42:
+                return (short) 41;
+            case 43:
+                return (short) 42;
+            case 44:
+                return (short) 43;
+            case 45:
+                return (short) 44;
+            case 46:
+                return (short) 45;
+            case 47:
+                return (short) 46;
+            case 48:
+                return (short) 47;
+            case 49:
+                return (short) 48;
+            case 50:
+                return (short) 49;
+            case 51:
+                return (short) 50;
+            case 52:
+                return (short) 51;
+            case 53:
+                return (short) 52;
+            case 54:
+                return (short) 53;
+            case 55:
+                return (short) 54;
+            case 56:
+                return (short) 55;
+            case 57:
+                return (short) 56;
+            case 58:
+                return (short) 57;
+            case 59:
+                return (short) 58;
+            case 60:
+                return (short) 59;
+            case 61:
+                return (short) 60;
+            case 62:
+                return (short) 61;
+            case 63:
+                return (short) 62;
+            case 64:
+                return (short) 63;
+            case 65:
+                return (short) 64;
+            case 66:
+                return (short) 65;
+            case 67:
+                return (short) 66;
+            case 68:
+                return (short) 67;
+            case 69:
+                return (short) 68;
+            case 70:
+                return (short) 69;
+            case 71:
+                return (short) 70;
+            case 72:
+                return (short) 71;
+            case 73:
+                return (short) 72;
+            case 74:
+                return (short) 73;
+            case 75:
+                return (short) 74;
+            case 76:
+                return (short) 75;
+            case 77:
+                return (short) 76;
+            case 78:
+                return (short) 77;
+            case 79:
+                return (short) 78;
+            case 80:
+                return (short) 79;
+            case 81:
+                return (short) 90;
+            case 82:
+                return (short) 91;
+            case 83:
+                return (short) 102;
+            case 84:
+                return (short) 93;
+            case 85:
+                return (short) 94;
+            case 86:
+                return (short) 103;
+            case 87:
+                return (short) 96;
+            case 88:
+                return (short) 97;
+            case 89:
+                return (short) 98;
+            case 90:
+                return (short) 99;
+            case 91:
+                return (short) 100;
+            case 92:
+                return (short) 101;
+            case 93:
+                return (short) 104;
+            case 94:
+                return (short) 105;
+            case 95:
+                return (short) 106;
+            case 96:
+                return (short) 107;
+            case 97:
+                return (short) 108;
+            case 98:
+                return (short) 109;
+            case 99:
+                return (short) 110;
+            case 100:
+                return (short) 111;
+            case 101:
+                return (short) 112;
+            case 102:
+                return (short) 113;
+            case 103:
+                return (short) 114;
+            case 104:
+                return (short) 115;
+            case 105:
+                return (short) 116;
+            case 106:
+                return (short) 117;
+            case 107:
+                return (short) 118;
+            case 108:
+                return (short) 119;
+            case 109:
+                return (short) 120;
+            case 110:
+                return (short) 121;
+            case 111:
+                return (short) 122;
+            case 112:
+                return (short) 123;
+            case 113:
+                return (short) 124;
+            case 114:
+                return (short) 125;
+            case 115:
+                return (short) 145;
+            case 116:
+                return (short) 146;
+            case 117:
+                return (short) 126;
+            case 118:
+                return (short) 147;
+            case 119:
+                return (short) 127;
+            case 120:
+                return (short) 128;
+            case 121:
+                return (short) 129;
+            case 122:
+                return (short) 130;
+            case 123:
+                return (short) 131;
+            case 124:
+                return (short) 132;
+            case 125:
+                return (short) 133;
+            case 126:
+                return (short) 134;
+            case 127:
+                return (short) 135;
+            case 128:
+                return (short) 136;
+            case 129:
+                return (short) 137;
+            case 130:
+                return (short) 138;
+            case 131:
+                return (short) 139;
+            case 132:
+                return (short) 140;
+            case 133:
+                return (short) 141;
+            case 134:
+                return (short) 142;
+            case 135:
+                return (short) 143;
+            case 136:
+                return (short) 144;
+            case 137:
+                return (short) 148;
+            case 138:
+                return (short) 149;
+            default:
+                throw null;
+        }
+    }
+
+    public static float f(float f, float f2, float f3, float f4) {
+        return Math.max(f4, Math.min(f3, f + f2));
+    }
+
+    public static int g(int i, int i2, int i3) {
+        return c4e.b(i) + i2 + i3;
+    }
+
+    public static int h(int i, int i2, int i3, int i4) {
+        return c4e.b(i) + i2 + i3 + i4;
+    }
+
+    public static c61 i(int i, wqb wqbVar, Context context, boolean z) {
+        c61 c61Var = new c61(wqbVar, context, z);
+        c61Var.setRoundRadius(i);
+        return c61Var;
+    }
+
+    public static vb4 j(int i, nz6 nz6Var) {
+        Map unmodifiableMap;
+        bod bodVar = new bod(i);
+        HashMap hashMap = (HashMap) nz6Var.c;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            nz6Var.c = hashMap;
+        }
+        hashMap.put(gqd.class, bodVar);
+        String str = (String) nz6Var.b;
+        if (((HashMap) nz6Var.c) == null) {
+            unmodifiableMap = Collections.EMPTY_MAP;
         } else {
-            ne2 ne2Var = zqbVar.H;
-            f2 = 255.0f;
-            dz3 dz3Var = (dz3) ne2Var.a.f.get(ne2Var.c);
-            if (zqbVar.H.a.l()) {
-                i = aob.v0(aob.Fi, zqbVar.y);
-            } else {
-                i = dz3Var.j;
-            }
-            Paint paint = this.a;
-            paint.setColor(i);
-            paint.setAlpha((int) (zqbVar.N * f * 255.0f));
-            f3 = 4.0f;
-            f4 = 0.5f;
-            float A = qd4.A(1.0f, zqbVar.N, hl.L(4.0f), paint.getStrokeWidth() * 0.5f);
-            rectF.set(A, A, zqbVar.getWidth() - A, zqbVar.getHeight() - A);
-            float f14 = zqbVar.a;
-            canvas.drawRoundRect(rectF, f14, f14, paint);
+            unmodifiableMap = DesugarCollections.unmodifiableMap(new HashMap((HashMap) nz6Var.c));
         }
-        int i2 = (int) (f * f2);
-        Paint paint2 = this.b;
-        paint2.setAlpha(i2);
-        Paint paint3 = this.c;
-        paint3.setAlpha(i2);
-        rectF.set(f13, f13, zqbVar.getWidth() - f13, zqbVar.getHeight() - f13);
-        ez3 ez3Var = zqbVar.H.a;
-        if (ez3Var != null) {
-            if (ez3Var.l()) {
-                zqbVar.H.a.getClass();
-            } else if (b2 != 4) {
-                if (b2 == 2) {
-                    zqbVar.H.getClass();
-                    return;
-                }
-                float L = hl.L(8.0f) + f13;
-                if (b2 == 3) {
-                    f5 = 5.0f;
-                } else {
-                    f5 = 22.0f;
-                }
-                float L2 = hl.L(f5) + f13;
-                if (b2 != 0 && b2 != 3) {
-                    L = 0.12f * zqbVar.getMeasuredHeight();
-                    f6 = f11;
-                    rectF.set(zqbVar.getMeasuredWidth() - (zqbVar.getMeasuredWidth() * 0.65f), L, zqbVar.getMeasuredWidth() - (zqbVar.getMeasuredWidth() * 0.1f), zqbVar.getMeasuredHeight() * 0.32f);
-                } else {
-                    f6 = f11;
-                    if (b2 == 3) {
-                        f7 = 1.2f;
-                    } else {
-                        f7 = 1.0f;
-                    }
-                    rectF.set(L2, L, (f7 * f6) + L2, L + f12);
-                }
-                if (b2 == 3) {
-                    paint2 = paint3;
-                }
-                if (b2 != 0 && b2 != 3) {
-                    f9 = 2.0f;
-                    f8 = f12;
-                    t37Var2.setBounds((int) rectF.left, ((int) rectF.top) - hl.L(2.0f), hl.L(f3) + ((int) rectF.right), hl.L(2.0f) + ((int) rectF.bottom));
-                    t37Var2.Q = (int) (rectF.height() * f4);
-                    t37Var2.c(canvas, paint2);
-                } else {
-                    f8 = f12;
-                    f9 = 2.0f;
-                    canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint2);
-                }
-                if (b2 != 0 && b2 != 3) {
-                    rectF.set(zqbVar.getMeasuredWidth() * 0.1f, zqbVar.getMeasuredHeight() * 0.35f, zqbVar.getMeasuredWidth() * 0.65f, zqbVar.getMeasuredHeight() * 0.55f);
-                    b = 3;
-                } else {
-                    float L3 = f13 + hl.L(5.0f);
-                    float L4 = f8 + hl.L(f3) + L;
-                    b = 3;
-                    if (b2 == 3) {
-                        f10 = 0.8f;
-                    } else {
-                        f10 = 1.0f;
-                    }
-                    rectF.set(L3, L4, (f6 * f10) + L3, L4 + f8);
-                }
-                if (b2 != 0 && b2 != b) {
-                    t37Var.setBounds(((int) rectF.left) - hl.L(f3), ((int) rectF.top) - hl.L(f9), (int) rectF.right, hl.L(f9) + ((int) rectF.bottom));
-                    t37Var.Q = (int) (rectF.height() * f4);
-                    t37Var.c(canvas, paint3);
-                    return;
-                }
-                canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
-                if (zqbVar.V != 0) {
-                    float centerY = rectF.centerY();
-                    float height = (rectF.height() / f9) + rectF.left;
-                    float height2 = rectF.right - (rectF.height() / f9);
-                    rectF.set(height - hl.L(8.0f), centerY - hl.L(8.0f), height + hl.L(8.0f), hl.L(8.0f) + centerY);
-                    imageReceiver.k0(rectF);
-                    imageReceiver.h(canvas, null);
-                    Drawable drawable = this.e;
-                    if (drawable == null) {
-                        drawable = zqbVar.getContext().getDrawable(2131231972).mutate();
-                        this.e = drawable;
-                    }
-                    int i3 = (int) height2;
-                    int i4 = (int) centerY;
-                    drawable.setBounds(i3 - hl.L(8.0f), i4 - hl.L(8.0f), hl.L(8.0f) + i3, hl.L(8.0f) + i4);
-                    this.e.draw(canvas);
-                    return;
-                }
-                return;
-            } else {
-                return;
-            }
-        }
-        if (zqbVar.U == null) {
-            float f15 = zqbVar.b;
-            canvas.drawRoundRect(rectF, f15, f15, zqbVar.s);
-            canvas.save();
-            noThemeStaticLayout = zqbVar.getNoThemeStaticLayout();
-            canvas.translate((zqbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, hl.L(18.0f));
-            noThemeStaticLayout.draw(canvas);
-            canvas.restore();
+        return new vb4(str, unmodifiableMap);
+    }
+
+    public static String k(StringBuilder sb, String str, o98 o98Var) {
+        sb.append(str);
+        return o98Var.e(sb.toString());
+    }
+
+    public static StringBuilder l(String str, String str2, String str3, String str4, String str5) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+        sb.append(str5);
+        return sb;
+    }
+
+    public static UnsupportedOperationException m(Parcel parcel) {
+        bpd.b(parcel);
+        return new UnsupportedOperationException();
+    }
+
+    public static HashMap n(Class cls, fed fedVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, fedVar);
+        return hashMap;
+    }
+
+    public static HashMap o(Class cls, dfd dfdVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, dfdVar);
+        return hashMap;
+    }
+
+    public static HashMap p(Class cls, bod bodVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, bodVar);
+        return hashMap;
+    }
+
+    public static HashMap q(Class cls, crd crdVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, crdVar);
+        return hashMap;
+    }
+
+    public static fed r(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new fed(i);
+    }
+
+    public static dfd s(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new dfd(i);
+    }
+
+    public static bod t(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new bod(i);
+    }
+
+    public static crd u(HashMap hashMap, int i) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return new crd(i);
+    }
+
+    public static void v(mp4 mp4Var, y4c y4cVar) {
+        y4cVar.g(new np4(mp4Var));
+    }
+
+    public static void w(AutoCloseable autoCloseable) {
+        if (autoCloseable instanceof AutoCloseable) {
+            autoCloseable.close();
+        } else if (autoCloseable instanceof ExecutorService) {
+            a3.k((ExecutorService) autoCloseable);
+        } else if (autoCloseable instanceof TypedArray) {
+            ((TypedArray) autoCloseable).recycle();
+        } else if (autoCloseable instanceof MediaMetadataRetriever) {
+            ((MediaMetadataRetriever) autoCloseable).release();
+        } else if (autoCloseable instanceof MediaDrm) {
+            ((MediaDrm) autoCloseable).release();
+        } else if (autoCloseable instanceof DrmManagerClient) {
+            ((DrmManagerClient) autoCloseable).release();
+        } else if (autoCloseable instanceof ContentProviderClient) {
+            ((ContentProviderClient) autoCloseable).release();
+        } else {
+            vr8.c();
         }
     }
 
-    public final void b(Canvas canvas, float f) {
-        ez3 ez3Var;
-        int[] iArr;
-        int i;
-        zqb zqbVar = this.f;
-        float f2 = zqbVar.b;
-        Paint paint = zqbVar.r;
-        if (this.d != null) {
-            canvas.save();
-            canvas.clipPath(zqbVar.x);
-            Drawable drawable = this.d;
-            if (drawable instanceof BitmapDrawable) {
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = this.d.getIntrinsicHeight();
-                if (intrinsicWidth / intrinsicHeight > zqbVar.getWidth() / zqbVar.getHeight()) {
-                    int width = (int) ((zqbVar.getWidth() * intrinsicHeight) / intrinsicWidth);
-                    int width2 = (width - zqbVar.getWidth()) / 2;
-                    this.d.setBounds(width2, 0, width + width2, zqbVar.getHeight());
-                } else {
-                    int height = (int) ((zqbVar.getHeight() * intrinsicHeight) / intrinsicWidth);
-                    int height2 = (zqbVar.getHeight() - height) / 2;
-                    this.d.setBounds(0, height2, zqbVar.getWidth(), height + height2);
-                }
-            } else {
-                drawable.setBounds(0, 0, zqbVar.getWidth(), zqbVar.getHeight());
-            }
-            this.d.setAlpha((int) (255.0f * f));
-            this.d.draw(canvas);
-            Drawable drawable2 = this.d;
-            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof ih7) && (i = (iArr = ((ih7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
-                int alpha = paint.getAlpha();
-                paint.setAlpha((int) (alpha * f));
-                float f3 = zqbVar.c;
-                RectF rectF = hl.P;
-                rectF.set(f3, f3, zqbVar.getWidth() - f3, zqbVar.getHeight() - f3);
-                canvas.drawRoundRect(rectF, f2, f2, paint);
-                paint.setAlpha(alpha);
-            }
-            canvas.restore();
-            return;
-        }
-        ne2 ne2Var = zqbVar.H;
-        if (ne2Var != null && (ez3Var = ne2Var.a) != null && ez3Var.l() && zqbVar.O != null) {
-            return;
-        }
-        canvas.drawRoundRect(zqbVar.w, f2, f2, zqbVar.s);
+    public static void x(String str, int i, d41 d41Var, wqb wqbVar) {
+        d41Var.t(nd6.M0(i, str), wqbVar).j();
+    }
+
+    public static void y(HashMap hashMap) {
+        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return ((f * f2) + f3) * f4;
     }
 }

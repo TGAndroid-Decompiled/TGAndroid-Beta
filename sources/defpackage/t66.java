@@ -1,108 +1,68 @@
 package defpackage;
 
+import android.view.View;
 import java.util.List;
-public final class t66 implements o8a {
-    public final o8a a;
-    public final o8a b;
+public final class t66 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public t66(o8a o8aVar, o8a o8aVar2) {
-        o8aVar.getClass();
-        o8aVar2.getClass();
-        this.a = o8aVar;
-        this.b = o8aVar2;
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((xa9) this.k.get(i2)).a;
+            ja9 ja9Var = (ja9) view3.getLayoutParams();
+            if (view3 != view && !ja9Var.a.j() && (b = (ja9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
+                }
+                i = b;
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((ja9) view2.getLayoutParams()).b();
+        }
     }
 
-    @Override
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override
-    public final boolean c() {
+    public final boolean b(ua9 ua9Var) {
+        int i = this.d;
+        if (i >= 0 && i < ua9Var.b()) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer b = kdb.b(str);
-        if (b != null) {
-            return b.intValue();
-        }
-        lq5.j(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override
-    public final nye e() {
-        return tdb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof t66) {
-                t66 t66Var = (t66) obj;
-                if (!ur5.a(this.a, t66Var.a) || !ur5.a(this.b, t66Var.b)) {
-                    return false;
+    public final View c(vi2 vi2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((xa9) this.k.get(i)).a;
+                ja9 ja9Var = (ja9) view.getLayoutParams();
+                if (!ja9Var.a.j() && this.d == ja9Var.b()) {
+                    a(view);
+                    return view;
                 }
-                return true;
             }
-            return false;
+            return null;
         }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return 2;
-    }
-
-    @Override
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return x24.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        if (i >= 0) {
-            return x24.a;
-        }
-        bya.a(qd4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override
-    public final o8a i(int i) {
-        if (i >= 0) {
-            int i2 = i % 2;
-            if (i2 != 0) {
-                if (i2 == 1) {
-                    return this.b;
-                }
-                grb.i("Unreached");
-                return null;
-            }
-            return this.a;
-        }
-        bya.a(qd4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
+        View view2 = vi2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

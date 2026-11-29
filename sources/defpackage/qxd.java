@@ -1,3 +1,3 @@
 package defpackage;
-public interface qxd {
+public final class qxd extends f8e {
 }

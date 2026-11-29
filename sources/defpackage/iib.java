@@ -1,5 +1,5 @@
 package defpackage;
-public final class iib extends g53 {
-    public boolean g;
-    public gib h;
+
+import android.util.AndroidRuntimeException;
+public final class iib extends AndroidRuntimeException {
 }

@@ -1,8 +1,6 @@
 package defpackage;
-public final class w83 extends y51 {
-    public int d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
+public interface w83 {
+    Object a(kt4 kt4Var, gy2 gy2Var);
+
+    pn4 getData();
 }

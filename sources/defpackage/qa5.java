@@ -1,28 +1,102 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class qa5 extends AnimatorListenerAdapter {
-    public final pa5 a;
-    public final zc b;
-    public final WindowManager c;
-    public final FrameLayout d;
-    public final z71 e;
-    public final ra5 f;
+import org.telegram.ui.LaunchActivity;
+public final class qa5 extends Dialog {
+    public final zc a;
+    public final tb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    public qa5(ra5 ra5Var, pa5 pa5Var, zc zcVar, WindowManager windowManager, FrameLayout frameLayout, z71 z71Var) {
-        this.f = ra5Var;
-        this.a = pa5Var;
-        this.b = zcVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = z71Var;
+    public qa5(LaunchActivity launchActivity, tb tbVar) {
+        super(launchActivity, 2131755352);
+        this.f = new Matrix();
+        this.b = tbVar;
+        tbVar.setVisibility(4);
+        hm.j2(new i45(this, tbVar, (byte) 6), 14.0f);
+        zc zcVar = new zc(this, launchActivity, tbVar);
+        this.a = zcVar;
+        zcVar.setOnClickListener(new jg3(this, (byte) 28));
+    }
+
+    public final void a(float f, pa5 pa5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new ah4(this, (byte) 7));
+        this.n.addListener(new sl4(this, f, pa5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(r53.h);
+        this.n.start();
+    }
+
+    public final void b() {
+        super.dismiss();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        jn7.f(this.f.h).d(new tw4(this.a, this.b, this.c, this.d, this.e, (byte) 7));
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new pa5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = f21.a;
+        attributes.flags = i | (-2013060864);
+        hm.f2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        hm.d3(new pa5(this, (byte) 1), 16L);
     }
 }

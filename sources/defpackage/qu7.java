@@ -1,8 +1,9 @@
 package defpackage;
 
-import android.content.pm.PackageManager;
-public abstract class qu7 {
-    public static boolean a(PackageManager packageManager) {
-        return packageManager.hasSystemFeature("android.hardware.fingerprint");
+import android.view.MotionEvent;
+public final class qu7 extends lz4 {
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

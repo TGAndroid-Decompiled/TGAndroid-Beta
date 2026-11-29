@@ -1,12 +1,12 @@
 package defpackage;
-public final class xc9 extends wl {
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.L(24.0f);
+public final class xc9 {
+    public final uf6 a;
+
+    public xc9(uf6 uf6Var) {
+        this.a = uf6Var;
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.L(24.0f);
+    public final String toString() {
+        return "Removed[" + this.a + ']';
     }
 }

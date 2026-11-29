@@ -1,113 +1,67 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-public final class n73 {
-    public static final int i = 0;
-    public final Uri a;
-    public final byte b;
-    public final byte[] c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final String g;
-    public final byte h;
+import java.io.IOException;
+public final class n73 implements kc6 {
+    public final q73 a;
 
-    static {
-        gt6.a("media3.datasource");
+    public n73(q73 q73Var) {
+        this.a = q73Var;
     }
 
-    public n73(Uri uri, int i2, byte[] bArr, Map map, long j, long j2, String str, int i3) {
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.f(z);
-        if (j >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        yve.f(z2);
-        yve.f((j2 > 0 || j2 == -1) ? true : z3);
-        uri.getClass();
-        this.a = uri;
-        this.b = i2;
-        this.c = (bArr == null || bArr.length == 0) ? null : null;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
-        this.e = j;
-        this.f = j2;
-        this.g = str;
-        this.h = i3;
-    }
-
-    public final m73 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.c = this.c;
-        obj.d = this.d;
-        obj.e = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        obj.h = this.h;
-        return obj;
-    }
-
-    public final n73 b(long j) {
-        long j2 = this.f;
-        long j3 = -1;
-        if (j2 != -1) {
-            j3 = j2 - j;
-        }
-        long j4 = j3;
-        if (j == 0 && j2 == j4) {
-            return this;
-        }
-        String str = this.g;
-        byte b = this.h;
-        return new n73(this.a, this.b, this.c, this.d, this.e + j, j4, str, b);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("DataSpec[");
-        byte b = this.b;
-        if (b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    str = "HEAD";
-                } else {
-                    grb.g();
-                    return null;
-                }
+    public final void a() {
+        long j;
+        q73 q73Var = this.a;
+        synchronized (bld.b) {
+            if (bld.c) {
+                j = bld.d;
             } else {
-                str = "POST";
+                j = -9223372036854775807L;
             }
-        } else {
-            str = "GET";
         }
-        sb.append(str);
-        sb.append(" ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.e);
-        sb.append(", ");
-        sb.append(this.f);
-        sb.append(", ");
-        sb.append(this.g);
-        sb.append(", ");
-        return uh9.l(sb, this.h, "]");
+        q73Var.N = j;
+        q73Var.z(true);
     }
 
-    public n73(long j, Uri uri) {
-        this(uri, 1, null, Collections.EMPTY_MAP, j, -1L, null, 0);
+    @Override
+    public final lc6 c2(nc6 nc6Var, long j, long j2, IOException iOException, int i) {
+        s08 s08Var = (s08) nc6Var;
+        q73 q73Var = this.a;
+        kq kqVar = q73Var.r;
+        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
+        v4b v4bVar = s08Var.d;
+        hc6Var.d = v4bVar.c;
+        hc6Var.e = v4bVar.d;
+        hc6Var.f = j2;
+        hc6Var.g = v4bVar.b;
+        kqVar.s(new ic6(hc6Var), s08Var.c, iOException, true);
+        q73Var.n.getClass();
+        q73Var.y(iOException);
+        return oz6.y;
+    }
+
+    @Override
+    public final void f0(nc6 nc6Var, long j, long j2) {
+        s08 s08Var = (s08) nc6Var;
+        q73 q73Var = this.a;
+        hc6 hc6Var = new hc6(s08Var.a, s08Var.b, j);
+        v4b v4bVar = s08Var.d;
+        hc6Var.d = v4bVar.c;
+        hc6Var.e = v4bVar.d;
+        hc6Var.f = j2;
+        hc6Var.g = v4bVar.b;
+        ic6 ic6Var = new ic6(hc6Var);
+        q73Var.n.getClass();
+        q73Var.r.p(ic6Var, s08Var.c);
+        q73Var.N = ((Long) s08Var.f).longValue() - j;
+        q73Var.z(true);
+    }
+
+    @Override
+    public final void w(nc6 nc6Var, long j, long j2, boolean z) {
+        this.a.x((s08) nc6Var, j, j2);
+    }
+
+    @Override
+    public final void R0(nc6 nc6Var, long j, long j2, int i) {
     }
 }

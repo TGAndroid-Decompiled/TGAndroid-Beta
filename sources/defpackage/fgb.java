@@ -1,15 +1,22 @@
 package defpackage;
-
-import java.util.HashMap;
-public final class fgb {
-    public final HashMap a = new HashMap();
-
-    public fgb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
-            }
+public abstract class fgb {
+    public static void a(StringBuilder sb, Object obj, ws4 ws4Var) {
+        boolean z;
+        if (ws4Var != null) {
+            sb.append((CharSequence) ws4Var.invoke(obj));
+            return;
+        }
+        if (obj == null) {
+            z = true;
+        } else {
+            z = obj instanceof CharSequence;
+        }
+        if (z) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
         }
     }
 }

@@ -1,32 +1,39 @@
 package defpackage;
+public final class xq3 implements jz8 {
+    public static final Object c = new Object();
+    public volatile jz8 a;
+    public volatile Object b;
 
-import java.util.ArrayList;
-public final class xq3 implements Runnable {
-    public final byte a;
-    public final pcc b;
-    public final ArrayList c;
-
-    public xq3(pcc pccVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = pccVar;
-        this.c = arrayList;
+    public static jz8 a(jz8 jz8Var) {
+        if (jz8Var instanceof xq3) {
+            return jz8Var;
+        }
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = jz8Var;
+        return obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        pcc pccVar = this.b;
-        switch (b) {
-            case 0:
-                pccVar.a(arrayList);
-                return;
-            default:
-                if (pccVar != null) {
-                    pccVar.a(arrayList);
-                    return;
+    public final Object mo4get() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.mo4get();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
                 }
-                return;
+            }
+            return obj;
         }
+        return obj2;
     }
 }

@@ -1,71 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class k41 extends EditTextBoldCursor {
-    public final ll N1;
-    public int O1;
-    public final hn P1;
-    public final vnb Q1;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
+public final class k41 {
+    public static final int b = o61.a;
+    public final f41 a;
 
-    public k41(Activity activity, vnb vnbVar) {
-        super(activity);
-        this.Q1 = vnbVar;
-        this.N1 = new ll(this);
-        hn hnVar = new hn(false, true, true);
-        this.P1 = hnVar;
-        hnVar.n(0.2f, 160L, k43.h);
-        hnVar.w(hl.L(15.33f));
-        hnVar.setCallback(this);
-        hnVar.b = 5;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = aob.p7;
-        } else {
-            i = aob.P5;
+    public k41(byte[] bArr) {
+        hq5 p = kq5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = ifc.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
         }
-        int a = this.N1.a(aob.v0(i, this.Q1), false);
-        hn hnVar = this.P1;
-        hnVar.u(a);
-        hnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        hnVar.draw(canvas);
+        this.a = new f41(p.f());
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        hn hnVar = this.P1;
-        if (hnVar != null) {
-            this.O1 = 32 - charSequence.length();
-            hnVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(l41.g);
+        if (binder != null) {
+            try {
+                kq5 a = f41.a(binder);
+                if (a.isEmpty()) {
+                    return ifc.b;
+                }
+                byte[] byteArray = ((Bundle) nte.b(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                rid.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
             }
-            hnVar.t(valueOf, true, true);
         }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+        return null;
     }
 }

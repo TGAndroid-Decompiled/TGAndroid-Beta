@@ -1,6 +1,9 @@
 package defpackage;
-public interface d9 {
-    boolean b();
-
-    boolean c();
+public final class d9 extends p66 {
+    public boolean a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 }

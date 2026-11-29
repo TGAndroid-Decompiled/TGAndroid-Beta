@@ -1,36 +1,39 @@
 package defpackage;
-public final class vra implements pcc {
-    public final byte a;
-    public final wua b;
-    public final hw4 c;
 
-    public vra(wua wuaVar, hw4 hw4Var, byte b) {
-        this.a = b;
-        this.b = wuaVar;
-        this.c = hw4Var;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class vra {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final wra g;
+
+    public vra(wra wraVar) {
+        this.g = wraVar;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        hw4 hw4Var = this.c;
-        wua wuaVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                wuaVar.f2.setLoading(bool.booleanValue());
-                if (hw4Var != null) {
-                    hw4Var.G0(bool.booleanValue());
-                    return;
-                }
-                return;
-            default:
-                wuaVar.f2.setLoading(bool.booleanValue());
-                if (hw4Var != null) {
-                    hw4Var.G0(bool.booleanValue());
-                    return;
-                }
-                return;
+    public final void a(long j, boolean z) {
+        RectF rectF;
+        wra wraVar = this.g;
+        RectF rectF2 = wraVar.a;
+        y6d y6dVar = Utilities.c;
+        this.e = j + 2000 + y6dVar.nextInt(1000);
+        if (z) {
+            rectF = wraVar.b;
+        } else {
+            rectF = rectF2;
         }
+        float abs = Math.abs(((int) y6dVar.nextLong()) % rectF.width()) + rectF.left;
+        float f = rectF.top;
+        this.a = abs;
+        this.b = Math.abs(((int) y6dVar.nextLong()) % rectF.height()) + f;
+        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        y6dVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

@@ -1,35 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class f0a extends View {
+import androidx.recyclerview.widget.RecyclerView;
+public final class f0a extends na9 {
     public final byte a;
-    public final Integer b;
+    public final bo0 b;
 
-    public f0a(Context context, Integer num, byte b) {
-        super(context);
+    public f0a(bo0 bo0Var, byte b) {
         this.a = b;
-        this.b = num;
+        this.b = bo0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        Integer num = this.b;
+        bo0 bo0Var = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
+                ((hk3) bo0Var.c).U();
                 return;
             default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
+                ((hk3) bo0Var.c).U();
                 return;
         }
     }

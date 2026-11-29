@@ -1,47 +1,79 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class rmf extends c4 {
-    public static final Parcelable.Creator<rmf> CREATOR = new m9d((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+import android.content.Context;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class rmf {
+    public static uld k;
+    public static final mmd l;
+    public final String a;
+    public final String b;
+    public final mmf c;
+    public final fma d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    public rmf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new mmd(objArr);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public rmf(Context context, fma fmaVar, mmf mmfVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = oo2.a(context);
+        this.d = fmaVar;
+        this.c = mmfVar;
+        bnf.R();
+        this.g = "subject-segmentation";
+        rk6.q();
+        this.e = rk6.F(new xi7(this, (byte) 9));
+        rk6.q();
+        fmaVar.getClass();
+        this.f = rk6.F(new i5f(fmaVar, (byte) 4));
+        mmd mmdVar = l;
+        if (mmdVar.containsKey("subject-segmentation")) {
+            i = eu3.d(context, (String) mmdVar.get("subject-segmentation"), false);
+        } else {
+            i = -1;
         }
-        if (!(obj instanceof rmf)) {
-            return false;
+        this.h = i;
+    }
+
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    }
+
+    public final void b(pmf pmfVar, pdf pdfVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!d(pdfVar, elapsedRealtime)) {
+            return;
         }
-        rmf rmfVar = (rmf) obj;
-        if (this.a == rmfVar.a && this.b == rmfVar.b && this.c == rmfVar.c) {
+        this.i.put(pdfVar, Long.valueOf(elapsedRealtime));
+        yqb.c(1, new ee1(this, pmfVar.zza(), pdfVar, c(), (byte) 4));
+    }
+
+    public final String c() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
+        }
+        return s46.c.a(this.g);
+    }
+
+    public final boolean d(pdf pdfVar, long j) {
+        HashMap hashMap = this.i;
+        if (hashMap.get(pdfVar) == null || j - ((Long) hashMap.get(pdfVar)).longValue() > 30000) {
             return true;
         }
         return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        bye.s(parcel, r);
     }
 }

@@ -1,28 +1,40 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class gqa extends o46 {
-    public final Paint q;
-    public int r;
-    public final vnb s;
+import org.telegram.tgnet.TLRPC;
+public final class gqa implements Runnable {
+    public final byte a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final s67 d;
+    public final bd2 e;
+    public final TLRPC.TL_messages_stickerSet f;
 
-    public gqa(nk1 nk1Var, vnb vnbVar) {
-        super(nk1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = vnbVar;
-        this.c.setStrokeWidth(hl.N(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public gqa(TLRPC.Document document, int i, s67 s67Var, bd2 bd2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = document;
+        this.c = i;
+        this.d = s67Var;
+        this.e = bd2Var;
+        this.f = tL_messages_stickerSet;
     }
 
     @Override
-    public final void a() {
-        super.a();
-        this.r = vm2.f(0.3f, aob.v0(aob.d6, this.s), this.m);
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
+        bd2 bd2Var = this.e;
+        s67 s67Var = this.d;
+        int i = this.c;
+        TLRPC.Document document = this.b;
+        switch (b) {
+            case 0:
+                sr3.q(i).a(ad4.r(null, document), s67Var, bd2Var);
+                ad4.G(i).X(document, tL_messages_stickerSet, 1, 1);
+                return;
+            default:
+                sr3.q(i).a(ad4.r(null, document), s67Var, bd2Var);
+                ad4.G(i).X(document, tL_messages_stickerSet, 1, 1);
+                return;
+        }
     }
 }

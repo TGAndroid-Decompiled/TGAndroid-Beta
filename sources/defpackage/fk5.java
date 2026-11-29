@@ -1,25 +1,45 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-public final class fk5 implements gk5 {
-    public IBinder a;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.net.SocketTimeoutException;
+public class fk5 extends s83 {
+    public final byte b;
 
-    public final void a(int i, Bundle bundle) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            qoe.a(obtain, bundle);
-            this.a.transact(3001, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public fk5(java.io.IOException r2, int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fk5.<init>(java.io.IOException, int, int):void");
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public static fk5 a(IOException iOException, int i) {
+        int i2;
+        String message = iOException.getMessage();
+        if (iOException instanceof SocketTimeoutException) {
+            i2 = 2002;
+        } else if (iOException instanceof InterruptedIOException) {
+            i2 = 1004;
+        } else if (message != null && wud.c(message).matches("cleartext.*not permitted.*")) {
+            i2 = 2007;
+        } else {
+            i2 = 2001;
+        }
+        if (i2 == 2007) {
+            return new fk5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        }
+        return new fk5(iOException, i2, i);
+    }
+
+    public fk5(String str, int i) {
+        super(str, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
+    }
+
+    public fk5() {
+        super(2008);
+        this.b = (byte) 1;
+    }
+
+    public fk5(String str, IOException iOException, int i) {
+        super(str, iOException, i == 2000 ? 2001 : i);
+        this.b = (byte) 1;
     }
 }

@@ -1,47 +1,75 @@
 package defpackage;
-public final class h02 implements Runnable {
-    public final byte a;
-    public final n12 b;
-    public final boolean c;
 
-    public h02(n12 n12Var, boolean z, byte b) {
-        this.a = b;
-        this.b = n12Var;
-        this.c = z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public class h02 extends t49 {
+    public final mn E;
+    public final e02 F;
+    public f02 r;
+    public g02 s;
+    public final byte w;
+    public boolean x;
+    public Drawable y;
+
+    public h02(Context context, int i) {
+        super(context);
+        this.E = new mn(this, 0L, 320L, r53.h);
+        this.F = new e02(this, (byte) 0);
+        this.w = i;
+    }
+
+    public f02 getCurrentState() {
+        return this.r;
+    }
+
+    public final void j(defpackage.f02 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h02.j(f02, boolean):void");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        n12 n12Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    n12Var.Z2.setVisibility(8);
-                    return;
-                }
-                return;
-            case 1:
-                if (!z) {
-                    n12Var.v1.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                if (!z) {
-                    n12Var.x1.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    n12Var.u3.setVisibility(4);
-                    return;
-                } else {
-                    n12Var.getClass();
-                    return;
-                }
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.E.d(this.x);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        if (d < 1.0f) {
+            if (d > 0.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+                canvas2.save();
+            }
+            float A = te4.A(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(A, A, width, height);
+            super.onDraw(canvas);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
+        if (d > 0.0f) {
+            Drawable drawable = this.y;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131232122).mutate();
+                this.y = drawable;
+            }
+            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
+            int i = (int) width;
+            int i2 = (int) height;
+            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
+            this.y.setColorFilter(getColorFilter());
+            this.y.setAlpha((int) (255.0f * d));
+            canvas2.save();
+            float f = (d * 0.6f) + 0.4f;
+            canvas2.scale(f, f, width, height);
+            this.y.draw(canvas2);
+            canvas2.restore();
+        }
+    }
+
+    public h02(Context context) {
+        this(context, 32);
     }
 }

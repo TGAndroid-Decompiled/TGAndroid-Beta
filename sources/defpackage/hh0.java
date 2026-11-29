@@ -1,32 +1,22 @@
 package defpackage;
+public final class hh0 implements gh0 {
+    public final sna a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class hh0 extends c4 {
-    public static final Parcelable.Creator<hh0> CREATOR = new s5d((byte) 22);
-    public final boolean a;
-
-    public hh0(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hh0) || this.a != ((hh0) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public hh0(sna snaVar) {
+        this.a = snaVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    public final void a(cu2 cu2Var) {
+        boolean c = cu2Var.c();
+        sna snaVar = this.a;
+        if (c) {
+            snaVar.j(null, snaVar.E);
+            return;
+        }
+        e29 e29Var = snaVar.u;
+        if (e29Var != null) {
+            ((d25) e29Var.b).onConnectionFailed(cu2Var);
+        }
     }
 }

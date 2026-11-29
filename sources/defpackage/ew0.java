@@ -1,28 +1,25 @@
 package defpackage;
-
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.SecretMediaViewer;
-public final class ew0 implements View.OnApplyWindowInsetsListener {
+public final class ew0 implements rfc {
     public final byte a;
-    public final Object b;
+    public final gv3 b;
 
-    public ew0(Object obj, byte b) {
+    public ew0(gv3 gv3Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = gv3Var;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        gv3 gv3Var = this.b;
         switch (b) {
             case 0:
-                return ((xw0) obj).r(view, windowInsets);
-            case 1:
-                return ((nx0) obj).V(windowInsets);
+                hm.t1(gv3Var);
+                hm.d3((Runnable) obj, 80L);
+                return;
             default:
-                return ((SecretMediaViewer) obj).f(windowInsets);
+                gv3Var.H(((Integer) obj).intValue());
+                return;
         }
     }
 }

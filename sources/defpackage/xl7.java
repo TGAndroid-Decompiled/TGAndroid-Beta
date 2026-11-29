@@ -1,30 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class xl7 implements RequestDelegate {
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+public final class xl7 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final lm7 b;
+    public final yl7 b;
 
-    public xl7(lm7 lm7Var, byte b) {
+    public xl7(yl7 yl7Var, byte b) {
         this.a = b;
-        this.b = lm7Var;
+        this.b = yl7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        lm7 lm7Var = this.b;
+        yl7 yl7Var = this.b;
         switch (b) {
             case 0:
-                hl.c3(new ql7(lm7Var, tLObject, (byte) 2));
+                yl7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    lm7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yl7Var.n = floatValue;
+                View view = yl7Var.b;
+                view.setAlpha(1.0f - floatValue);
+                view.setScaleX(1.0f - yl7Var.n);
+                view.setScaleY(1.0f - yl7Var.n);
+                yl7Var.c.setColorFilter(new PorterDuffColorFilter(co2.f(yl7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+                yl7Var.a.invalidate();
                 return;
         }
     }

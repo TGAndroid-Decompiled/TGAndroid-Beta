@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class sce {
-    public static final int a = 0;
+public final class sce implements et7 {
+    public static final sce a = new Object();
 
     static {
-        zee zeeVar = zee.c;
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

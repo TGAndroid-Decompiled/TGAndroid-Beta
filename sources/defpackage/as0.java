@@ -1,79 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class as0 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final long c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
-    public final Object r;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public final class as0 extends m75 {
+    public final byte Q;
+    public final KeyEvent.Callback R;
 
-    public as0(int i, TLRPC.TL_error tL_error, qs0 qs0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, wy wyVar, e eVar, long j) {
-        this.d = i;
-        this.b = tL_error;
-        this.e = qs0Var;
-        this.f = tL_inputCheckPasswordSRP;
-        this.h = twoStepVerificationActivity;
-        this.n = wyVar;
-        this.r = eVar;
-        this.c = j;
+    public as0(p7b p7bVar) {
+        super(5);
+        this.Q = (byte) 4;
+        this.R = p7bVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as0.run():void");
+    public final boolean X0() {
+        switch (this.Q) {
+            case 4:
+                if (((p7b) this.R).Q1 != null && nd6.a0) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.X0();
+        }
     }
 
-    public as0(sm5 sm5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = sm5Var;
-        this.d = i;
-        this.e = str;
-        this.f = inputFile;
-        this.h = inputEncryptedFile;
-        this.n = bArr;
-        this.r = bArr2;
-        this.c = j;
+    @Override
+    public final void a0(vi2 vi2Var, ua9 ua9Var) {
+        switch (this.Q) {
+            case 3:
+                super.a0(vi2Var, ua9Var);
+                cv4 cv4Var = (cv4) this.R;
+                if (cv4Var.V) {
+                    cv4Var.V = false;
+                    cv4Var.a();
+                    return;
+                }
+                return;
+            default:
+                super.a0(vi2Var, ua9Var);
+                return;
+        }
     }
 
-    public as0(TLObject tLObject, int i, id idVar, Context context, long j, vnb vnbVar, bu0 bu0Var, p pVar) {
-        this.b = tLObject;
-        this.d = i;
-        this.e = idVar;
-        this.f = context;
-        this.c = j;
-        this.h = vnbVar;
-        this.n = bu0Var;
-        this.r = pVar;
+    @Override
+    public final int n0(int i, vi2 vi2Var, ua9 ua9Var) {
+        switch (this.Q) {
+            case 0:
+                if (((gs0) this.R).b) {
+                    i = 0;
+                }
+                return super.n0(i, vi2Var, ua9Var);
+            default:
+                return super.n0(i, vi2Var, ua9Var);
+        }
     }
 
-    public as0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, qs0 qs0Var, wy wyVar, int i) {
-        this.e = tL_error;
-        this.b = tLObject;
-        this.f = twoStepVerificationActivity;
-        this.h = eVar;
-        this.c = j;
-        this.n = qs0Var;
-        this.r = wyVar;
-        this.d = i;
+    @Override
+    public final void u0(RecyclerView recyclerView, ua9 ua9Var, int i) {
+        switch (this.Q) {
+            case 1:
+                l32 l32Var = new l32(this, recyclerView.getContext());
+                l32Var.a = i;
+                v0(l32Var);
+                return;
+            case 2:
+                q62 q62Var = new q62(this, recyclerView.getContext());
+                q62Var.a = i;
+                v0(q62Var);
+                return;
+            default:
+                super.u0(recyclerView, ua9Var, i);
+                return;
+        }
     }
 
-    public as0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.e = launchActivity;
-        this.b = tLObject;
-        this.d = i;
-        this.f = str;
-        this.h = str2;
-        this.n = user;
-        this.r = str3;
-        this.c = j;
+    @Override
+    public final boolean x0() {
+        switch (this.Q) {
+            case 0:
+            case 1:
+            case 2:
+                return false;
+            default:
+                return super.x0();
+        }
+    }
+
+    public as0(FrameLayout frameLayout, byte b) {
+        super(3);
+        this.Q = b;
+        this.R = frameLayout;
+    }
+
+    public as0(g22 g22Var, int i, byte b) {
+        super(i);
+        this.Q = b;
+        this.R = g22Var;
     }
 }

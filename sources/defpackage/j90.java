@@ -1,34 +1,41 @@
 package defpackage;
-public final class j90 extends vz2 {
-    public final String a;
-    public final String b;
 
-    public j90(String str, String str2) {
+import java.util.Arrays;
+public final class j90 extends j03 {
+    public final String a;
+    public final byte[] b;
+
+    public j90(String str, byte[] bArr) {
         this.a = str;
-        this.b = str2;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof vz2) {
-            j90 j90Var = (j90) ((vz2) obj);
-            if (this.a.equals(j90Var.a) && this.b.equals(j90Var.b)) {
-                return true;
+        if (obj != this) {
+            if (obj instanceof j03) {
+                j03 j03Var = (j03) obj;
+                j90 j90Var = (j90) j03Var;
+                if (this.a.equals(j90Var.a)) {
+                    if (j03Var instanceof j90) {
+                        j90Var = (j90) j03Var;
+                    }
+                    if (Arrays.equals(this.b, j90Var.b)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
-        sb.append(this.a);
-        sb.append(", variantId=");
-        return c00.k(sb, this.b, "}");
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

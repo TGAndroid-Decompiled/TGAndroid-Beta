@@ -1,6 +1,5 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface oqb {
-    void a(TLRPC.WallPaper wallPaper);
+import android.graphics.drawable.StateListDrawable;
+public final class oqb extends StateListDrawable {
 }

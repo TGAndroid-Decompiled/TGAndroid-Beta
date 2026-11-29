@@ -1,35 +1,30 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sw7 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final dx7 b;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.animation.Interpolator;
+public final class sw7 {
+    public final BitmapDrawable a;
+    public final Rect c;
+    public Interpolator d;
+    public long e;
+    public final Rect f;
+    public int g;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public do4 l;
+    public float b = 1.0f;
+    public float h = 1.0f;
 
-    public sw7(dx7 dx7Var, byte b) {
-        this.a = b;
-        this.b = dx7Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dx7 dx7Var = this.b;
-        switch (b) {
-            case 0:
-                dx7Var.L1 = 0.0f;
-                dx7Var.J1.setAlpha(1.0f);
-                dx7Var.J1.setVisibility(8);
-                dx7Var.J1.k();
-                return;
-            case 1:
-                dx7Var.d2.setTranslationY(0.0f);
-                return;
-            default:
-                dx7Var.g2 = false;
-                dx7Var.d2.setTranslationY(0.0f);
-                dx7Var.t0();
-                return;
+    public sw7(BitmapDrawable bitmapDrawable, Rect rect) {
+        this.a = bitmapDrawable;
+        this.f = rect;
+        Rect rect2 = new Rect(rect);
+        this.c = rect2;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
+            bitmapDrawable.setBounds(rect2);
         }
     }
 }

@@ -1,19 +1,14 @@
 package defpackage;
+public final class go4 extends gy2 {
+    public hb9 a;
+    public fo4 b;
+    public Object c;
+    public int d;
 
-import android.net.Uri;
-public final class go4 {
-    public final Uri a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final int e;
-
-    public go4(Uri uri, int i, int i2, boolean z, int i3) {
-        uri.getClass();
-        this.a = uri;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = i3;
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= Integer.MIN_VALUE;
+        return cqe.a(null, this);
     }
 }

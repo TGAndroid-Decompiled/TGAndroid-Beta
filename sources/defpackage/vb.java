@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class vb extends eva {
+public final class vb extends zxa {
     public final byte r;
 
     public vb(Context context, byte b) {
@@ -14,77 +14,77 @@ public final class vb extends eva {
         switch (this.r) {
             case 0:
                 super.a();
-                dva dvaVar = this.a;
-                dvaVar.q = true;
-                dvaVar.J = false;
-                dvaVar.K = true;
-                dvaVar.H = true;
-                dvaVar.c();
+                yxa yxaVar = this.a;
+                yxaVar.q = true;
+                yxaVar.J = false;
+                yxaVar.K = true;
+                yxaVar.H = true;
+                yxaVar.c();
                 return;
             case 1:
                 super.a();
-                dva dvaVar2 = this.a;
-                dvaVar2.q = true;
-                dvaVar2.J = false;
-                dvaVar2.K = true;
-                dvaVar2.H = true;
-                dvaVar2.c();
+                yxa yxaVar2 = this.a;
+                yxaVar2.q = true;
+                yxaVar2.J = false;
+                yxaVar2.K = true;
+                yxaVar2.H = true;
+                yxaVar2.c();
                 return;
             case 2:
-                dva dvaVar3 = this.a;
-                dvaVar3.q = true;
-                dvaVar3.J = false;
-                dvaVar3.H = true;
-                dvaVar3.I = true;
-                dvaVar3.k = hl.L(-14.0f);
-                dva dvaVar4 = this.a;
-                dvaVar4.x = (short) 2000;
-                dvaVar4.y = (short) 3000;
-                dvaVar4.r = (byte) 16;
-                dvaVar4.G = false;
-                dvaVar4.N = 28;
-                dvaVar4.P = aob.Dk;
-                dvaVar4.c();
+                yxa yxaVar3 = this.a;
+                yxaVar3.q = true;
+                yxaVar3.J = false;
+                yxaVar3.H = true;
+                yxaVar3.I = true;
+                yxaVar3.k = hm.L(-14.0f);
+                yxa yxaVar4 = this.a;
+                yxaVar4.x = (short) 2000;
+                yxaVar4.y = (short) 3000;
+                yxaVar4.r = (byte) 16;
+                yxaVar4.G = false;
+                yxaVar4.N = 28;
+                yxaVar4.P = brb.Dk;
+                yxaVar4.c();
                 return;
             case 3:
-                dva dvaVar5 = new dva(50);
-                this.a = dvaVar5;
-                dvaVar5.N = 100;
-                dvaVar5.L = false;
-                dvaVar5.G = false;
-                dvaVar5.J = true;
-                dvaVar5.H = true;
-                dvaVar5.I = false;
-                dvaVar5.r = (byte) 4;
-                dvaVar5.w = 0.98f;
-                dvaVar5.v = 0.98f;
-                dvaVar5.u = 0.98f;
-                dvaVar5.c();
+                yxa yxaVar5 = new yxa(50);
+                this.a = yxaVar5;
+                yxaVar5.N = 100;
+                yxaVar5.L = false;
+                yxaVar5.G = false;
+                yxaVar5.J = true;
+                yxaVar5.H = true;
+                yxaVar5.I = false;
+                yxaVar5.r = (byte) 4;
+                yxaVar5.w = 0.98f;
+                yxaVar5.v = 0.98f;
+                yxaVar5.u = 0.98f;
+                yxaVar5.c();
                 return;
             case 4:
-                dva dvaVar6 = this.a;
-                dvaVar6.q = true;
-                dvaVar6.J = false;
-                dvaVar6.H = true;
-                dvaVar6.I = true;
-                dvaVar6.k = hl.L(-14.0f);
-                dva dvaVar7 = this.a;
-                dvaVar7.x = (short) 2000;
-                dvaVar7.y = (short) 3000;
-                dvaVar7.r = (byte) 16;
-                dvaVar7.G = false;
-                dvaVar7.N = 28;
-                dvaVar7.P = aob.Dk;
-                dvaVar7.c();
+                yxa yxaVar6 = this.a;
+                yxaVar6.q = true;
+                yxaVar6.J = false;
+                yxaVar6.H = true;
+                yxaVar6.I = true;
+                yxaVar6.k = hm.L(-14.0f);
+                yxa yxaVar7 = this.a;
+                yxaVar7.x = (short) 2000;
+                yxaVar7.y = (short) 3000;
+                yxaVar7.r = (byte) 16;
+                yxaVar7.G = false;
+                yxaVar7.N = 28;
+                yxaVar7.P = brb.Dk;
+                yxaVar7.c();
                 return;
             default:
                 super.a();
-                dva dvaVar8 = this.a;
-                dvaVar8.q = true;
-                dvaVar8.J = false;
-                dvaVar8.K = true;
-                dvaVar8.H = true;
-                dvaVar8.c();
+                yxa yxaVar8 = this.a;
+                yxaVar8.q = true;
+                yxaVar8.J = false;
+                yxaVar8.K = true;
+                yxaVar8.H = true;
+                yxaVar8.c();
                 return;
         }
     }
@@ -109,7 +109,7 @@ public final class vb extends eva {
         switch (this.r) {
             case 2:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hl.L(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hm.L(52.0f));
                 return;
             case 3:
             default:
@@ -117,11 +117,11 @@ public final class vb extends eva {
                 return;
             case 4:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hl.L(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hm.L(52.0f));
                 return;
             case 5:
                 super.onMeasure(i, i2);
-                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hl.L(52.0f));
+                this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - hm.L(52.0f));
                 return;
         }
     }

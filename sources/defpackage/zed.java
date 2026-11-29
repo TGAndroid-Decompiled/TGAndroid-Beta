@@ -1,5 +1,12 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface zed extends IInterface {
+import android.os.IBinder;
+public final class zed extends e7d {
+    public zed(IBinder iBinder) {
+        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+    }
+
+    public final void Z() {
+        W(R(), 1);
+    }
 }

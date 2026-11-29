@@ -1,117 +1,87 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class f54 implements tf7 {
-    public static final ko4 g;
-    public static final ko4 h;
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class f54 extends FrameLayout {
+    public boolean a;
+    public final e54 b;
+    public boolean c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    static {
-        jo4 jo4Var = new jo4();
-        jo4Var.s = eg7.n("application/id3");
-        g = new ko4(jo4Var);
-        jo4 jo4Var2 = new jo4();
-        jo4Var2.s = eg7.n("application/x-scte35");
-        h = new ko4(jo4Var2);
-    }
-
-    public f54(String str, String str2, long j, long j2, byte[] bArr) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
+    public f54(Context context, e54 e54Var) {
+        super(context);
+        this.b = e54Var;
     }
 
     @Override
-    public final ko4 a() {
-        String str = this.a;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1468477611:
-                if (str.equals("urn:scte:scte35:2014:bin")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -795945609:
-                if (str.equals("https://aomedia.org/emsg/ID3")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1303648457:
-                if (str.equals("https://developer.apple.com/streaming/emsg-id3")) {
-                    c = 2;
-                    break;
-                }
-                break;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (this.a && (view instanceof i69)) {
+            return true;
         }
-        switch (c) {
-            case 0:
-                return h;
-            case 1:
-            case 2:
-                return g;
-            default:
-                return null;
-        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
+    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        if (view instanceof tob) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            view.measure(ViewGroup.getChildMeasureSpec(i, getPaddingRight() + getPaddingLeft() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin + i2, marginLayoutParams.width), 0);
+            return;
         }
-        return null;
+        super.measureChildWithMargins(view, i, i2, i3, i4);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && f54.class == obj.getClass()) {
-                f54 f54Var = (f54) obj;
-                if (this.c == f54Var.c && this.d == f54Var.d && Objects.equals(this.a, f54Var.a) && this.b.equals(f54Var.b) && Arrays.equals(this.e, f54Var.e)) {
-                    return true;
-                }
-                return false;
-            }
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        e54 e54Var = this.b;
+        m54 H = e54Var.H();
+        if (H == null) {
             return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = this.f;
-        if (i2 == 0) {
-            String str = this.a;
-            if (str != null) {
-                i = str.hashCode();
-            } else {
-                i = 0;
+        if (motionEvent.getPointerCount() == 1) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                this.c = false;
+                H.n = false;
+                H.r = false;
+                this.d = motionEvent.getX();
+                this.e = motionEvent.getY();
+                this.f = false;
+                return true;
             }
-            int j = bs2.j((527 + i) * 31, 31, this.b);
-            long j2 = this.c;
-            long j3 = this.d;
-            int hashCode = Arrays.hashCode(this.e) + ((((j + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31);
-            this.f = hashCode;
-            return hashCode;
+            if (!this.f && actionMasked == 2) {
+                float x = motionEvent.getX();
+                float y = motionEvent.getY();
+                if (this.c || nwe.a(x, y, this.d, this.e) > hm.e) {
+                    this.c = true;
+                    H.n = true;
+                    H.e(x - this.d, y - this.e);
+                    this.d = x;
+                    this.e = y;
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                H.n = false;
+                H.r = true;
+                if (!this.c) {
+                    e54Var.d();
+                }
+                invalidate();
+                return false;
+            }
+            return true;
         }
-        return i2;
-    }
-
-    public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
-
-    @Override
-    public final void b(lt6 lt6Var) {
+        H.n = false;
+        H.r = true;
+        this.c = false;
+        this.f = true;
+        invalidate();
+        return true;
     }
 }

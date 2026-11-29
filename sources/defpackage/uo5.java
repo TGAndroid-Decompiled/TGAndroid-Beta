@@ -1,42 +1,59 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Map;
-public final class uo5 extends v9c {
-    public final v9c b;
-    public Object c;
-    public v9c d;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class uo5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final dp5 i;
 
-    public uo5(qo5 qo5Var) {
-        super((byte) 0);
-        o99 o99Var = qo5Var.e;
-        bp5 bp5Var = o99Var.a;
-        if (bp5Var == null) {
-            bp5Var = o99Var.c();
-            o99Var.a = bp5Var;
+    public uo5(dp5 dp5Var, String str, File file, String str2, int i) {
+        this.i = dp5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
         }
-        this.b = bp5Var.n();
-        this.c = null;
-        this.d = ou5.e;
+        this.g = elapsedRealtime;
+        Utilities.d.c(new to5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.d.hasNext() && !this.b.hasNext()) {
-            return false;
-        }
-        return true;
+    public final java.lang.Object doInBackground(java.lang.Object[] r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uo5.doInBackground(java.lang.Object[]):java.lang.Object");
     }
 
     @Override
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((jo5) entry.getValue()).n();
+    public final void onCancelled() {
+        hm.c3(new vc4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
         }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new ko5(obj, this.d.next());
+        hm.c3(new vc4(this.i, this, i, (byte) 4));
     }
 }

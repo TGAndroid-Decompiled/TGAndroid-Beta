@@ -1,35 +1,48 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class r40 {
-    public static void a() {
-        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
-        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+import j$.util.Objects;
+public final class r40 {
+    public final np4 a;
+    public final gq5 b;
+    public final cvb c;
+    public final s17 d;
+
+    public r40(nba nbaVar) {
+        this.a = (np4) nbaVar.a;
+        this.b = (gq5) nbaVar.b;
+        this.c = (cvb) nbaVar.c;
+        this.d = (s17) nbaVar.d;
     }
 
-    public static ArrayList b() {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
-        int i = sharedPreferences.getInt("count", 0);
-        if (i == 0) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (int i2 = 0; i2 < i; i2++) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_in_token_" + i2, "")));
-                TLRPC.auth_Authorization TLdeserialize = TLRPC.auth_Authorization.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                if (TLdeserialize instanceof TLRPC.TL_auth_authorization) {
-                    arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof r40) {
+                r40 r40Var = (r40) obj;
+                if (this.a.equals(r40Var.a) && Objects.equals(this.b, r40Var.b) && this.c.equals(r40Var.c) && Objects.equals(this.d, r40Var.d)) {
+                    return true;
                 }
-            } catch (Exception e) {
-                cc4.g(e, true);
+                return false;
             }
+            return false;
         }
-        return arrayList;
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = this.a.hashCode() * 961;
+        int i = 0;
+        gq5 gq5Var = this.b;
+        if (gq5Var == null) {
+            hashCode = 0;
+        } else {
+            hashCode = gq5Var.hashCode();
+        }
+        int hashCode3 = (this.c.hashCode() + ((hashCode2 + hashCode) * 31)) * 31;
+        s17 s17Var = this.d;
+        if (s17Var != null) {
+            i = s17Var.hashCode();
+        }
+        return hashCode3 + i;
     }
 }

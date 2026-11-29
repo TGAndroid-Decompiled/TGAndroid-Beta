@@ -1,9 +1,7 @@
 package defpackage;
-
-import android.widget.TextView;
-public final class zi extends p66 {
+public final class zi extends ns7 {
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final CharSequence d(int i) {
+        return nd6.G(i, "Hours", new Object[0]);
     }
 }

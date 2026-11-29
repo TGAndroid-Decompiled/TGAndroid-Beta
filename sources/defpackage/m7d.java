@@ -1,93 +1,46 @@
 package defpackage;
+public final class m7d extends n7d {
+    public final transient int r;
+    public final transient int s;
+    public final n7d w;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Map;
-public final class m7d extends t6d {
-    public final xjb b;
-    public final TaskCompletionSource c;
-    public final uif d;
-
-    public m7d(int i, xjb xjbVar, TaskCompletionSource taskCompletionSource, uif uifVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = xjbVar;
-        this.d = uifVar;
-        if (i == 2 && xjbVar.b) {
-            lq5.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    public m7d(n7d n7dVar, int i, int i2) {
+        super((byte) 0);
+        this.w = n7dVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = sqd.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i == 8) {
-                    if (str == null) {
-                        str = qwd.a(i2);
-                    }
-                    a = new w30(str);
-                    break;
-                } else {
-                    if (str == null) {
-                        str = qwd.a(i2);
-                    }
-                    a = new w30(str);
-                    break;
-                }
-        }
-        this.c.trySetException(a);
+    public final Object get(int i) {
+        u6f.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
+    public final int i() {
+        return this.w.j() + this.r + this.s;
     }
 
     @Override
-    public final void c(zhc zhcVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        TaskCompletionSource taskCompletionSource = this.c;
-        ((Map) zhcVar.c).put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new k7b(zhcVar, taskCompletionSource));
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
     @Override
-    public final void d(l6d l6dVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
-        try {
-            this.b.c(l6dVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(o7d.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
-        }
+    public final Object[] k() {
+        return this.w.k();
     }
 
     @Override
-    public final a94[] f(l6d l6dVar) {
-        return this.b.a;
+    public final int size() {
+        return this.s;
     }
 
     @Override
-    public final boolean g(l6d l6dVar) {
-        return this.b.b;
-    }
-
-    @Override
-    public final int h(l6d l6dVar) {
-        return this.b.c;
+    public final n7d subList(int i, int i2) {
+        u6f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

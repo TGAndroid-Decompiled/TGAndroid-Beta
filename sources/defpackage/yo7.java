@@ -1,19 +1,17 @@
 package defpackage;
-public final class yo7 implements Runnable {
-    public final byte a;
-    public final ip7 b;
-    public final long c;
-    public final int d;
+public final class yo7 extends q79 {
+    public static final yo7 c;
 
-    public yo7(ip7 ip7Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = ip7Var;
-        this.c = j;
-        this.d = i;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(q79.b);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yo7.run():void");
+    public static yo7 a() {
+        if (q79.a) {
+            return new Exception();
+        }
+        return c;
     }
 }

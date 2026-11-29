@@ -1,4 +1,14 @@
 package defpackage;
-public interface erc {
-    void b(float f, float f2, int i);
+public final class erc {
+    public static final String b;
+    public final String a;
+
+    static {
+        String str = ifc.a;
+        b = "0";
+    }
+
+    public erc(String str) {
+        this.a = str;
+    }
 }

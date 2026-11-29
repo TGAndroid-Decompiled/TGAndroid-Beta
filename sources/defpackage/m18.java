@@ -1,7 +1,4 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class m18 {
-    public ArrayList a;
-    public float b;
+public interface m18 {
+    void b(o18 o18Var);
 }

@@ -1,21 +1,36 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-public abstract class cu9 {
-    public final String a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class cu9 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public cu9(String str) {
-        this.a = str;
+    public cu9(sxa sxaVar, Runnable runnable, l11 l11Var, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.a = (byte) 24;
+        this.d = runnable;
+        this.b = l11Var;
+        this.c = twoStepVerificationActivity;
     }
 
-    public String a() {
-        return ob6.M0(2131743198, null);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cu9.run():void");
     }
 
-    public abstract String b();
+    public cu9(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
 
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
+    public cu9(Runnable runnable, TLRPC.Document document, CharSequence charSequence) {
+        this.a = (byte) 25;
+        this.d = runnable;
+        this.b = document;
+        this.c = charSequence;
+    }
 }

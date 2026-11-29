@@ -1,12 +1,17 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class gbb extends kl2 {
-    public final sbb y0;
+import android.content.Context;
+public final class gbb extends f86 {
+    public final ibb u0;
 
-    public gbb(sbb sbbVar, Activity activity, tl0 tl0Var, FrameLayout frameLayout, x53 x53Var) {
-        super(activity, tl0Var, frameLayout, x53Var);
-        this.y0 = sbbVar;
+    public gbb(ibb ibbVar, Context context, float f) {
+        super(context, f);
+        this.u0 = ibbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

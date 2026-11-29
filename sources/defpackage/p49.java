@@ -1,62 +1,181 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class p49 extends FrameLayout {
-    public final e a;
-    public final View b;
-    public final boolean c;
-    public final r47 d;
-    public final zu1 e;
-    public final int f;
-    public final int h;
-    public final boolean n;
-    public final float r;
-    public final float s;
-    public final float w;
-    public final w49 x;
-    public final s49 y;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RLottieNative;
+public class p49 extends q49 {
+    public volatile RLottieNative V0;
+    public boolean W0;
+    public boolean X0;
+    public volatile boolean Y0;
+    public boolean Z0;
+    public final int a1;
+    public int b1;
 
-    public p49(s49 s49Var, Context context, e eVar, View view, boolean z, r47 r47Var, zu1 zu1Var, int i, int i2, boolean z2, float f, float f2, float f3, w49 w49Var) {
-        super(context);
-        this.y = s49Var;
-        this.a = eVar;
-        this.b = view;
-        this.c = z;
-        this.d = r47Var;
-        this.e = zu1Var;
-        this.f = i;
-        this.h = i2;
-        this.n = z2;
-        this.r = f;
-        this.s = f2;
-        this.w = f3;
-        this.x = w49Var;
+    public p49(String str, int i, int i2) {
+        super(i, i2);
+        String str2;
+        this.a1 = -1;
+        this.K = (byte) 1;
+        if ("🎲".equals(str)) {
+            str2 = hm.v2(null, 2131623999);
+            this.a1 = 60;
+        } else if ("🎯".equals(str)) {
+            str2 = hm.v2(null, 2131623996);
+        } else {
+            str2 = null;
+        }
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(str2)) {
+            return;
+        }
+        this.n0 = RLottieNative.b(str2, this.e, null, null);
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p49.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onAttachedToWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((r49) arrayList.get(i)).a.I();
+    public void d() {
+        byte b = this.K;
+        if (b == 1) {
+            int i = this.b0 + 1;
+            int i2 = this.a1;
+            if (i2 == -1) {
+                i2 = this.e[0];
+            }
+            if (i < i2) {
+                this.b0 = i;
+                return;
+            }
+            this.b0 = 0;
+            this.O = false;
+            if (this.V0 != null) {
+                this.K = (byte) 2;
+            }
+            if (this.E) {
+                this.y = null;
+                this.E = false;
+            }
+        } else if (b == 2) {
+            int i3 = this.b0 + 1;
+            if (i3 < this.b1) {
+                this.b0 = i3;
+                return;
+            }
+            this.O = true;
+            this.N++;
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        ArrayList arrayList = this.y.x;
-        super.onDetachedFromWindow();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((r49) arrayList.get(i)).a.K();
+    public int e() {
+        if (this.m0) {
+            return 3;
+        }
+        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void k() {
+        if (this.W) {
+            i();
+            if (this.Q == null && this.n0 != null) {
+                y(true);
+            }
+        }
+        if (this.n0 == null && this.V0 == null && this.C0 == null) {
+            z();
+            return;
+        }
+        this.U = true;
+        if (!q()) {
+            stop();
+        }
+        if (this.l0) {
+            D();
+        }
+    }
+
+    @Override
+    public final boolean r() {
+        return this.Z0;
+    }
+
+    @Override
+    public final boolean u() {
+        return false;
+    }
+
+    @Override
+    public int w(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.K;
+        if (b == 1) {
+            rLottieNative = this.n0;
+        } else if (b == 2) {
+            rLottieNative = this.V0;
+            if (this.Y0) {
+                this.b0 = this.b1 - 1;
+            }
+        } else {
+            rLottieNative = this.n0;
+        }
+        if (rLottieNative.c(this.b0, bitmap, z) < 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    @Override
+    public void x(boolean z) {
+        this.l0 = false;
+        this.m0 = true;
+        i();
+        g();
+        if (!this.Z0 && !this.W0) {
+            if (this.Q == null && !this.y0) {
+                y(z);
+                el0 el0Var = this.C0;
+                if (el0Var != null) {
+                    RandomAccessFile randomAccessFile = el0Var.s;
+                    if (randomAccessFile != null) {
+                        try {
+                            randomAccessFile.close();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                        el0Var.s = null;
+                    }
+                    el0Var.r = true;
+                    this.C0 = null;
+                }
+                z();
+                return;
+            }
+            this.W = true;
+            return;
+        }
+        this.X0 = true;
+    }
+
+    @Override
+    public final void y(boolean z) {
+        RLottieNative rLottieNative = this.n0;
+        RLottieNative rLottieNative2 = this.V0;
+        this.n0 = null;
+        this.V0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
+            return;
+        }
+        d29 d29Var = new d29(rLottieNative, rLottieNative2, (byte) 7);
+        if (z) {
+            cq3.a(d29Var);
+        } else {
+            Utilities.e.c(d29Var);
         }
     }
 }

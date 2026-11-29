@@ -1,20 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class ii3 extends pg3 {
-    public final uj3 P0;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class ii3 implements Runnable {
+    public final byte a = 0;
+    public final bl3 b;
+    public final ArrayList c;
+    public final int d;
+    public final boolean e;
+    public final HashSet f;
 
-    public ii3(uj3 uj3Var, Context context, uj3 uj3Var2, int i, int i2) {
-        super(context, uj3Var2, i, i2);
-        this.P0 = uj3Var;
+    public ii3(bl3 bl3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = bl3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!uj3.s2(this.P0).z() && super.dispatchTouchEvent(motionEvent)) {
-            return true;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.Y3(this.d, this.c, this.e, this.f);
+                return;
+            default:
+                this.b.K4(this.c, this.d, false, this.e, this.f);
+                return;
         }
-        return false;
+    }
+
+    public ii3(bl3 bl3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = bl3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

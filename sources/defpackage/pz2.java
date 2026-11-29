@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class pz2 {
+public interface pz2 {
+    void E(mz2 mz2Var);
 }

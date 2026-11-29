@@ -1,17 +1,20 @@
 package defpackage;
-public final class gw1 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
 
-    public gw1(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+import android.os.Bundle;
+public final class gw1 extends zv1 {
+    public final hw1 Md;
+
+    public gw1(hw1 hw1Var, Bundle bundle) {
+        super(bundle);
+        this.Md = hw1Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gw1.run():void");
+    public final void la(boolean z) {
+        this.Md.b(z);
+    }
+
+    @Override
+    public final void setNavigationBarColor(int i) {
     }
 }

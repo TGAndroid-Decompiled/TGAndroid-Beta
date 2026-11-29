@@ -1,44 +1,127 @@
 package defpackage;
-public class ta6 extends nhc {
-    public static final qf5 d = new qf5((byte) 21);
-    public final koa b = new koa();
-    public boolean c = false;
 
-    @Override
-    public final void b() {
-        koa koaVar = this.b;
-        int i = koaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            sa6 sa6Var = (sa6) koaVar.b[i2];
-            m8d m8dVar = sa6Var.l;
-            m8dVar.b();
-            m8dVar.c = true;
-            n31 n31Var = sa6Var.n;
-            if (n31Var != null) {
-                sa6Var.h(n31Var);
-            }
-            sa6 sa6Var2 = m8dVar.a;
-            if (sa6Var2 != null) {
-                if (sa6Var2 == sa6Var) {
-                    m8dVar.a = null;
-                    m8dVar.d = true;
-                    m8dVar.b = false;
-                    m8dVar.c = false;
-                    m8dVar.e = false;
+import android.animation.ValueAnimator;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class ta6 extends Drawable {
+    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+    public int g;
+
+    public ta6(boolean z) {
+        float f;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new RectF();
+        this.g = 255;
+        this.e = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.d = f;
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        long j;
+        float f;
+        float f2 = 0.0f;
+        if (this.e == z) {
+            if (this.f == null) {
+                float f3 = this.d;
+                if (z) {
+                    f = 1.0f;
                 } else {
-                    lq5.j("Attempting to unregister the wrong listener");
+                    f = 0.0f;
+                }
+                if (f3 == f) {
                     return;
                 }
             } else {
-                grb.i("No listener register");
                 return;
             }
         }
-        int i3 = koaVar.c;
-        Object[] objArr = koaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
         }
-        koaVar.c = 0;
+        if (!z2) {
+            if (z) {
+                f2 = 1.0f;
+            }
+            this.d = f2;
+            invalidateSelf();
+            return;
+        }
+        float f4 = this.d;
+        if (z) {
+            f2 = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
+        this.f = ofFloat;
+        if (z) {
+            j = 420;
+        } else {
+            j = 340;
+        }
+        ofFloat.setDuration(j);
+        this.f.setInterpolator(r53.h);
+        this.f.addUpdateListener(new ah4(this, (byte) 20));
+        this.f.start();
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ta6.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return hm.L(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return hm.L(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.g = i;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

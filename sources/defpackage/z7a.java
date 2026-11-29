@@ -1,28 +1,32 @@
 package defpackage;
-public final class z7a implements u11 {
-    public final v21 a;
-    public final b8a b;
 
-    public z7a(b8a b8aVar, v21 v21Var) {
-        this.b = b8aVar;
-        this.a = v21Var;
+import org.telegram.tgnet.tl.TL_update;
+public final class z7a implements Runnable {
+    public final byte a;
+    public final jaa b;
+    public final TL_update.TL_updateNewMessage c;
+
+    public z7a(jaa jaaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = jaaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override
-    public final void a() {
-        this.b.G.add(this.a);
-    }
-
-    @Override
-    public final void b() {
-        this.b.G.remove(this.a);
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void d(v21 v21Var) {
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        jaa jaaVar = this.b;
+        switch (b) {
+            case 0:
+                jaaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            case 1:
+                jaaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            default:
+                jaaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+        }
     }
 }

@@ -1,11 +1,24 @@
 package defpackage;
-public abstract class k5f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                p3d.h(uh9.k(i2, "at index "));
-                return;
-            }
+
+import java.util.Arrays;
+public final class k5f {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof k5f)) {
+            return false;
+        }
+        k5f k5fVar = (k5f) obj;
+        if (fye.a(null, null) && fye.a(this.a, k5fVar.a) && fye.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

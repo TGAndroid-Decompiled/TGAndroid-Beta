@@ -1,36 +1,21 @@
 package defpackage;
 
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class ix implements Runnable {
-    public final byte a;
-    public boolean b;
-    public final Object c;
+import android.view.View;
+public final class ix extends j32 {
+    public boolean d0;
 
-    public ix(Object obj, byte b) {
-        this.a = b;
-        this.c = obj;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        this.d0 = true;
+        setOffsetY(View.MeasureSpec.getSize(i2) * 0.4f);
+        this.d0 = false;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i2) - hm.L(56.0f)) - hm.m, 1073741824));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                this.b = false;
-                return;
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((zu1) obj).presentFragment(new NotificationsSettingsActivity());
-                    return;
-                }
-                return;
-            default:
-                hq7 hq7Var = (hq7) obj;
-                hq7Var.a(this.b);
-                hq7Var.postDelayed(this, hq7Var.N);
-                return;
+    public final void requestLayout() {
+        if (!this.d0) {
+            super.requestLayout();
         }
     }
 }

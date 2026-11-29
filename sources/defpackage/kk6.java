@@ -1,20 +1,40 @@
 package defpackage;
+public abstract class kk6 {
+    public final int a;
+    public final int b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kk6 extends c4 {
-    public static final Parcelable.Creator<kk6> CREATOR = new g3e((byte) 22);
-    public final String a;
-
-    public kk6(String str) {
-        xve.i(str, "json must not be null");
-        this.a = str;
+    public kk6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.s(parcel, r);
+    public abstract byte[] a();
+
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        char c;
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                if (i5 < 64) {
+                    c = '#';
+                } else if (i5 < 128) {
+                    c = '+';
+                } else if (i5 < 192) {
+                    c = '.';
+                } else {
+                    c = ' ';
+                }
+                sb.append(c);
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
     }
 }

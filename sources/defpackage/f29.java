@@ -1,22 +1,8 @@
 package defpackage;
-public enum f29 implements kj {
-    RS256(-257),
-    RS384(-258),
-    RS512(-259),
-    LEGACY_RS1(-262),
-    PS256(-37),
-    PS384(-38),
-    PS512(-39),
-    RS1(-65535);
-    
-    public final int a;
+public final class f29 {
+    public final i29 a;
 
-    f29(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public f29(i29 i29Var) {
+        this.a = i29Var;
     }
 }

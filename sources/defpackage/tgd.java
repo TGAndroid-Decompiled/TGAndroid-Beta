@@ -1,23 +1,26 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-public abstract class tgd {
-    public static final sjf a = new sjf((byte) 23);
-
-    public static void a(PackageInfo packageInfo, File file) {
-        try {
-            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
-            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
-            dataOutputStream.close();
-        } catch (IOException unused) {
+import android.content.Context;
+public final class tgd implements zr2, du3 {
+    @Override
+    public final rd0 a(Context context, String str, cu3 cu3Var) {
+        rd0 rd0Var = new rd0();
+        int a = cu3Var.a(context, str, true);
+        rd0Var.b = a;
+        if (a != 0) {
+            rd0Var.c = 1;
+            return rd0Var;
         }
+        int b = cu3Var.b(context, str);
+        rd0Var.a = b;
+        if (b != 0) {
+            rd0Var.c = -1;
+        }
+        return rd0Var;
     }
 
-    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.mu8 r20, boolean r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tgd.b(android.content.Context, java.util.concurrent.Executor, mu8, boolean):void");
+    @Override
+    public final Object b0(hn2 hn2Var) {
+        return new u64(hn2Var.d(pi7.class));
     }
 }

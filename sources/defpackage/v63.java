@@ -1,48 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class v63 extends b2 {
-    public final byte f;
+import android.os.Bundle;
+import android.text.Spanned;
+public abstract class v63 {
+    public static final String a;
+    public static final String b;
+    public static final String c;
+    public static final String d;
+    public static final String e;
 
-    public v63(String str, byte b) {
-        super(str);
-        this.f = b;
+    static {
+        String str = ifc.a;
+        a = "0";
+        b = "1";
+        c = "2";
+        d = "3";
+        e = "4";
     }
 
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(d());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                aqe.f(0, allocate);
-                aqe.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                c(writableByteChannel);
-                return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
+    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
+        Bundle bundle2 = new Bundle();
+        bundle2.putInt(a, spanned.getSpanStart(obj));
+        bundle2.putInt(b, spanned.getSpanEnd(obj));
+        bundle2.putInt(c, spanned.getSpanFlags(obj));
+        bundle2.putInt(d, i);
+        if (bundle != null) {
+            bundle2.putBundle(e, bundle);
         }
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
-                }
-                return j + i;
-            default:
-                return super.getSize();
-        }
+        return bundle2;
     }
 }

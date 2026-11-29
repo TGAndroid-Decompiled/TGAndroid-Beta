@@ -1,7 +1,8 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class dhb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import java.io.Closeable;
+public interface dhb extends Closeable, e56, dw7 {
+    @Override
+    @ju7(v46.ON_DESTROY)
+    void close();
 }

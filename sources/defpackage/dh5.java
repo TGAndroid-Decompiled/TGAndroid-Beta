@@ -1,42 +1,40 @@
 package defpackage;
-public abstract class dh5 implements Comparable {
-    public final String a;
-    public final ch5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final hr3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
 
-    public dh5(String str, ch5 ch5Var, long j, int i, long j2, hr3 hr3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = ch5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = hr3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class dh5 extends AnimatorListenerAdapter {
+    public final float[] a;
+    public final float b;
+    public final float c;
+    public final boolean d;
+    public final eh5 e;
+
+    public dh5(eh5 eh5Var, float[] fArr, float f, float f2, boolean z) {
+        this.e = eh5Var;
+        this.a = fArr;
+        this.b = f;
+        this.c = f2;
+        this.d = z;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        float[] fArr = this.a;
+        fArr[0] = 1.0f;
+        this.e.a.b.l = hm.R1(this.b, this.c, 1.0f);
+        au4 au4Var = this.e.a.b;
+        float f = au4Var.f;
+        float f2 = (1.0f - fArr[0]) * 360.0f;
+        if (this.d) {
+            i = 1;
+        } else {
+            i = -1;
         }
-        if (j < l.longValue()) {
-            return -1;
-        }
-        return 0;
+        au4Var.f = (f2 * i) + f;
+        this.e.a.b.b();
+        eh5 eh5Var = this.e;
+        eh5Var.a(eh5Var.a.b.l);
+        this.e.a.j(750L);
     }
 }

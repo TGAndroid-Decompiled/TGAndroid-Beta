@@ -1,45 +1,43 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class xdb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final q90 e;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class xdb extends jt3 {
+    public final seb c0;
 
-    public xdb(q90 q90Var, int i) {
-        this.e = q90Var;
-        this.a = i;
+    public xdb(seb sebVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = sebVar;
     }
 
-    public final void a() {
-        q90 q90Var = this.e;
-        xgb xgbVar = (xgb) q90Var.f;
-        s64 s64Var = (s64) q90Var.a;
-        int v0 = s64Var.v0();
-        if (s64Var.s() && s64Var.h() != 1 && s64Var.h() != 4 && v0 != 0 && v0 != 1) {
-            ((vgb) q90Var.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            boolean z = this.c;
-            int i = this.a;
-            if (z && this.b == v0) {
-                if (elapsedRealtime - this.d >= i) {
-                    ((n64) q90Var.c).a.t1(new e64(2, new ydb(4, i), 1003));
-                    return;
-                }
-                return;
-            }
-            this.c = true;
-            this.d = elapsedRealtime;
-            this.b = v0;
-            xgbVar.g(4);
-            xgbVar.a.sendEmptyMessageDelayed(4, i);
-            return;
+    @Override
+    public final void k0(boolean z) {
+        seb sebVar = this.c0;
+        sebVar.p1.b(sebVar.d1.getText());
+        sebVar.p1.a(false, z, sebVar.l0);
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        k89 k89Var = this.c0.P0;
+        if (k89Var != null) {
+            k89Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        if (this.c) {
-            xgbVar.g(4);
+    }
+
+    @Override
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        seb sebVar = this.c0;
+        sebVar.G0.setValue(isDual());
+        pwb pwbVar = sebVar.G0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
         }
-        this.c = false;
+        pwbVar.setContentDescription(nd6.M0(i, null));
+        sebVar.e0(sebVar.B());
     }
 }

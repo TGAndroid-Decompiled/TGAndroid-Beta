@@ -1,69 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class jt implements Runnable {
-    public final byte a;
-    public final float b;
-    public final Object c;
-
-    public jt(Object obj, float f, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = f;
-    }
+import android.animation.TypeEvaluator;
+public final class jt implements TypeEvaluator {
+    public static final jt a = new Object();
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((o) obj).i0.N.c(true, f);
-                return;
-            case 1:
-                l11 l11Var = (l11) obj;
-                if (l11Var.a.getTranslationX() == f) {
-                    l11Var.E.b();
-                    return;
-                }
-                return;
-            case 2:
-                HttpGetFileTask.a((HttpGetFileTask) obj, f);
-                return;
-            case 3:
-                co8 co8Var = (co8) obj;
-                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                gkc gkcVar = co8Var.c;
-                int i2 = gkcVar.x;
-                if (i > 0) {
-                    if (i2 < 2) {
-                        gkcVar.c(i2 + 1, true);
-                    }
-                } else if (i2 > 0) {
-                    gkcVar.c(i2 - 1, true);
-                }
-                co8Var.b = false;
-                return;
-            case 4:
-                er9 er9Var = ((tq9) obj).a;
-                if (er9Var.t0 != f) {
-                    er9Var.t0 = f;
-                    er9Var.r();
-                    er9Var.f.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                rr9 rr9Var = (rr9) obj;
-                rr9Var.i = f;
-                s64 s64Var = rr9Var.f;
-                if (s64Var != null) {
-                    s64Var.R(f);
-                    return;
-                }
-                return;
-        }
+    public final Object evaluate(float f, Object obj, Object obj2) {
+        int intValue = ((Integer) obj).intValue();
+        float f2 = ((intValue >> 24) & 255) / 255.0f;
+        int intValue2 = ((Integer) obj2).intValue();
+        float pow = (float) Math.pow(((intValue >> 16) & 255) / 255.0f, 2.2d);
+        float pow2 = (float) Math.pow(((intValue >> 8) & 255) / 255.0f, 2.2d);
+        float pow3 = (float) Math.pow((intValue & 255) / 255.0f, 2.2d);
+        float pow4 = (float) Math.pow(((intValue2 >> 16) & 255) / 255.0f, 2.2d);
+        return Integer.valueOf((Math.round(te4.A(((intValue2 >> 24) & 255) / 255.0f, f2, f, f2) * 255.0f) << 24) | (Math.round(((float) Math.pow(te4.A(pow4, pow, f, pow), 0.45454545454545453d)) * 255.0f) << 16) | (Math.round(((float) Math.pow(te4.A((float) Math.pow(((intValue2 >> 8) & 255) / 255.0f, 2.2d), pow2, f, pow2), 0.45454545454545453d)) * 255.0f) << 8) | Math.round(((float) Math.pow(te4.A((float) Math.pow((intValue2 & 255) / 255.0f, 2.2d), pow3, f, pow3), 0.45454545454545453d)) * 255.0f));
     }
 }

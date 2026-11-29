@@ -1,39 +1,180 @@
 package defpackage;
-public abstract class ew6 {
-    public abstract void e(jw6 jw6Var);
 
-    public void h(lw6 lw6Var, jw6 jw6Var, int i) {
-        g(jw6Var);
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class ew6 extends xx6 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public cx6 o;
+    public final iw6 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final z76 m = new z76(this, (byte) 23);
+    public int n = -1;
+
+    public ew6(iw6 iw6Var, MediaRouter2.RoutingController routingController, String str) {
+        Messenger messenger;
+        this.p = iw6Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = iw6.n(routingController);
+        this.h = n;
+        if (n == null) {
+            messenger = null;
+        } else {
+            messenger = new Messenger(new d1(this));
+        }
+        this.i = messenger;
+        this.k = new Handler(Looper.getMainLooper());
     }
 
-    public void j(lw6 lw6Var, jw6 jw6Var, int i) {
-        i();
+    @Override
+    public final void d() {
+        this.g.release();
     }
 
-    public void a() {
+    @Override
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        z76 z76Var = this.m;
+        handler.removeCallbacks(z76Var);
+        handler.postDelayed(z76Var, 1000L);
     }
 
-    public void b() {
+    @Override
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        z76 z76Var = this.m;
+        handler.removeCallbacks(z76Var);
+        handler.postDelayed(z76Var, 1000L);
     }
 
-    public void c() {
+    @Override
+    public final void m(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
+                return;
+            } else {
+                this.g.selectRoute(o);
+                return;
+            }
+        }
+        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
     }
 
-    public void i() {
+    @Override
+    public final void n(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
+                return;
+            } else {
+                this.g.deselectRoute(o);
+                return;
+            }
+        }
+        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
     }
 
-    public void d(jw6 jw6Var) {
+    @Override
+    public final void o(List list) {
+        if (list != null && !list.isEmpty()) {
+            String str = (String) list.get(0);
+            iw6 iw6Var = this.p;
+            MediaRoute2Info o = iw6Var.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+                return;
+            }
+            iw6Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
     }
 
-    public void f(jw6 jw6Var) {
+    public final String p() {
+        cx6 cx6Var = this.o;
+        if (cx6Var != null) {
+            return cx6Var.d();
+        }
+        return this.g.getId();
     }
 
-    public void g(jw6 jw6Var) {
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 7;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
     }
 
-    public void k(jw6 jw6Var) {
-    }
-
-    public void l(nw6 nw6Var) {
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 8;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
     }
 }

@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.graphics.drawable.Drawable;
-public abstract class c69 extends Drawable {
+public interface c69 {
+    void f(e69 e69Var, int i);
 }

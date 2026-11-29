@@ -1,28 +1,14 @@
 package defpackage;
-public final class l80 extends gz2 {
-    public final int a;
+public final class l80 implements et7 {
+    public static final l80 a = new Object();
+    public static final vb4 b = new vb4("currentCacheSizeBytes", b10.n(b10.m(cz8.class, new wy(1))));
+    public static final vb4 c = new vb4("maxCacheSizeBytes", b10.n(b10.m(cz8.class, new wy(2))));
 
-    public l80(int i) {
-        this.a = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof gz2) {
-            if (this.a == ((l80) ((gz2) obj)).a) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a;
-    }
-
-    public final String toString() {
-        return uh9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        z7b z7bVar = (z7b) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.g(b, z7bVar.a);
+        ft7Var.g(c, z7bVar.b);
     }
 }

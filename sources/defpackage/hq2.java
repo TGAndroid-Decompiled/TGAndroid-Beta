@@ -1,42 +1,98 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class hq2 implements ut9 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class hq2 extends dbc {
+    static {
+        dbc.h(new dbc());
+    }
 
-    public hq2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static ebc i(de7 de7Var, tg3 tg3Var) {
+        long j;
+        TLRPC.User user = de7Var.c;
+        if (user != null) {
+            ebc K = ebc.K(hq2.class);
+            long j2 = user.id;
+            K.C = j2;
+            K.d = (int) (j2 ^ (j2 >>> 32));
+            K.H = user;
+            K.I = tg3Var;
+            return K;
+        }
+        TLRPC.Chat chat = de7Var.b;
+        ebc K2 = ebc.K(hq2.class);
+        if (chat != null) {
+            j = -chat.id;
+        } else {
+            j = 0;
+        }
+        K2.C = j;
+        K2.d = (int) (j ^ (j >>> 32));
+        K2.H = chat;
+        K2.I = tg3Var;
+        return K2;
     }
 
     @Override
-    public final Bundle c() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                jq2 jq2Var = ((pq2) obj).x;
-                jq2Var.getClass();
-                HashMap hashMap = jq2Var.b;
-                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
-                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(jq2Var.d));
-                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) jq2Var.g.clone());
-                return bundle;
-            case 1:
-                jp4 jp4Var = (jp4) obj;
-                do {
-                } while (jp4.v(jp4Var.u()));
-                jp4Var.L.e(y26.ON_STOP);
-                return new Bundle();
-            case 2:
-                return ((kq4) obj).Y();
-            default:
-                return ot9.a((ot9) obj);
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        xg3 xg3Var = (xg3) view;
+        xg3Var.setDialogCellDelegate((tg3) ebcVar.I);
+        Object obj = ebcVar.H;
+        boolean z2 = true;
+        if (obj instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            xg3Var.R0 = de2.e0(aec.t0, chat);
+            TLRPC.Dialog T0 = ye7.t1(aec.t0).T0(-chat.id);
+            if (T0 != null) {
+                z2 = false;
+            }
+            xg3Var.Q0 = z2;
+            if (T0 != null) {
+                xg3Var.setCustomMessageWithoutRebuild(null);
+                xg3Var.g0(T0, 0, 0);
+                return;
+            }
+            xg3Var.setCustomMessageWithoutRebuild(nd6.G(chat.participants_count, "Members", new Object[0]));
+            xg3Var.f0(-chat.id, null, 0, false, false);
+        } else if (obj instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) obj;
+            xg3Var.R0 = de2.f0(aec.t0, user);
+            TLRPC.Dialog T02 = ye7.t1(aec.t0).T0(user.id);
+            if (T02 != null) {
+                z2 = false;
+            }
+            xg3Var.Q0 = z2;
+            if (T02 != null) {
+                xg3Var.setCustomMessageWithoutRebuild(null);
+                xg3Var.g0(T02, 0, 0);
+                return;
+            }
+            xg3Var.setCustomMessageWithoutRebuild(nd6.M0(2131753117, null));
+            xg3Var.f0(user.id, null, 0, false, false);
         }
+    }
+
+    @Override
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        if (ebcVar.d == ebcVar2.d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        xg3 xg3Var = new xg3(null, context, false, i, wqbVar);
+        xg3Var.P0 = true;
+        return xg3Var;
+    }
+
+    @Override
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        if (ebcVar.d == ebcVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,24 +1,40 @@
 package defpackage;
-public final class ia2 implements Runnable {
-    public final byte a;
-    public final ja2 b;
 
-    public ia2(ja2 ja2Var, byte b) {
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class ia2 extends ClickableSpan {
+    public final byte a;
+
+    public ia2(byte b) {
         this.a = b;
-        this.b = ja2Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ja2 ja2Var = this.b;
-        switch (b) {
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                ja2Var.y.d.Q = false;
+                m11.u(view.getContext(), "https://t.me/BotFather");
                 return;
             default:
-                ja2Var.y.d.Q = false;
                 return;
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                return;
+            default:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
+                return;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

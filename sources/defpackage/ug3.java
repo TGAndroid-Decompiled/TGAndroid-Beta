@@ -1,29 +1,60 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ug3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final uj3 b;
+import org.telegram.messenger.Utilities;
+public final class ug3 {
+    public long a;
+    public long b;
+    public boolean c;
+    public boolean d;
+    public long e;
+    public int f;
+    public Integer g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public float l;
+    public boolean m;
+    public int n;
+    public boolean o = false;
+    public long p;
+    public final xg3 q;
 
-    public ug3(uj3 uj3Var, byte b) {
-        this.a = b;
-        this.b = uj3Var;
+    public ug3(xg3 xg3Var) {
+        this.q = xg3Var;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        uj3 uj3Var = this.b;
-        switch (b) {
-            case 0:
-                uj3Var.T4(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                uj3Var.Z4(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                uj3Var.X4(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug3.a():boolean");
+    }
+
+    public final void b() {
+        boolean z = this.o;
+        xg3 xg3Var = this.q;
+        if (!z) {
+            Integer num = this.g;
+            if (num != null && xg3Var.g3 != null) {
+                float f = this.l;
+                if (f != 1.0f) {
+                    this.l = f + 0.08f;
+                    xg3Var.invalidate();
+                    this.l = Utilities.i(this.l, 1.0f, 0.0f);
+                    return;
+                }
+            }
+            if (num == null) {
+                float f2 = this.l;
+                if (f2 != 0.0f) {
+                    this.l = f2 - 0.08f;
+                    xg3Var.invalidate();
+                }
+            }
+            this.l = Utilities.i(this.l, 1.0f, 0.0f);
+            return;
         }
+        if (System.currentTimeMillis() - this.p > 100) {
+            this.o = false;
+        }
+        xg3Var.invalidate();
     }
 }

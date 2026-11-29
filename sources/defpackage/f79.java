@@ -1,57 +1,77 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public abstract class f79 extends d79 {
-    public boolean f3;
+public final class f79 extends df0 {
+    public boolean H;
+    public wm I;
+    public ym J;
+    public boolean K;
+    public final h79 L;
+
+    public f79(h79 h79Var, Context context) {
+        super(context);
+        this.L = h79Var;
+        getImageReceiver().T(3);
+    }
 
     @Override
-    public final void L0(Canvas canvas, RectF rectF, long j) {
-        super.L0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof e79) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    x2b x2bVar = (x2b) ((e79) childAt);
-                    if (x2bVar.M) {
-                        x2bVar.b(canvas, this);
-                    }
-                    canvas.restore();
-                }
-            }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.K = true;
+        wm wmVar = this.I;
+        if (wmVar != null) {
+            wmVar.b(this);
+        }
+        ym ymVar = this.J;
+        if (ymVar != null) {
+            ymVar.f(this);
         }
     }
 
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        this.f3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof e79) {
-                e79 e79Var = (e79) getChildAt(i);
-                canvas.save();
-                canvas.translate(e79Var.getX(), e79Var.getY());
-                x2b x2bVar = (x2b) e79Var;
-                if (x2bVar.M) {
-                    x2bVar.b(canvas, this);
-                }
-                canvas.restore();
-            }
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.K = false;
+        wm wmVar = this.I;
+        if (wmVar != null) {
+            wmVar.o(this);
         }
-        super.dispatchDraw(canvas);
+        ym ymVar = this.J;
+        if (ymVar != null) {
+            ymVar.d(this);
+        }
     }
 
     @Override
-    public final void invalidate() {
-        if (this.f3) {
+    public final void onDraw(Canvas canvas) {
+        wm wmVar = this.I;
+        if (wmVar != null) {
+            wmVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.I.setAlpha(255);
+            this.I.draw(canvas);
+            this.H = true;
             return;
         }
-        super.invalidate();
-        this.f3 = true;
+        ym ymVar = this.J;
+        if (ymVar != null) {
+            ymVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.J.b(canvas);
+            this.H = true;
+            return;
+        }
+        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
+            this.H = true;
+        }
+        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
+            h79 h79Var = this.L;
+            if (h79Var.a == 2 && !h79Var.z) {
+                getImageReceiver().y().I(getImageReceiver().y().e[0] - 1, false, false);
+            } else {
+                getImageReceiver().y().I(0, false, false);
+                getImageReceiver().y().start();
+            }
+        }
+        super.onDraw(canvas);
     }
 }

@@ -2,22 +2,23 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.ArrayList;
 public final class oyd extends c4 {
-    public static final Parcelable.Creator<oyd> CREATOR = new hud((byte) 20);
+    public static final Parcelable.Creator<oyd> CREATOR = new rxd((byte) 2);
     public final int a;
-    public final String b;
+    public final ArrayList b;
 
-    public oyd(int i, String str) {
+    public oyd(int i, ArrayList arrayList) {
         this.a = i;
-        this.b = str;
+        this.b = arrayList;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        bye.l(parcel, 3, this.b);
-        bye.s(parcel, r);
+        m1f.p(parcel, 3, this.b);
+        m1f.s(parcel, r);
     }
 }

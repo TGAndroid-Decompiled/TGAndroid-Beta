@@ -1,16 +1,35 @@
 package defpackage;
-public final class hwc {
-    public final int a;
-    public final long b;
+public final class hwc implements rfc {
+    public final byte a;
+    public final mwc b;
 
-    public hwc(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public hwc(mwc mwcVar, byte b) {
+        this.a = b;
+        this.b = mwcVar;
     }
 
-    public static hwc a(cb3 cb3Var, ey7 ey7Var) {
-        cb3Var.d(ey7Var.a, 0, 8, false);
-        ey7Var.N(0);
-        return new hwc(ey7Var.m(), ey7Var.r());
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        mwc mwcVar = this.b;
+        switch (b) {
+            case 0:
+                mwcVar.h0((rfc) obj);
+                return;
+            case 1:
+                String str = (String) obj;
+                if (str != null) {
+                    d41.b0(mwcVar).f0(str, false);
+                    return;
+                }
+                v31 I = d41.b0(mwcVar).I(2131623990, nd6.M0(2131742807, null), nd6.M0(2131742805, null));
+                I.j = 5000;
+                I.j();
+                mwcVar.a.g3.O(true);
+                return;
+            default:
+                mwcVar.e0((Boolean) obj);
+                return;
+        }
     }
 }

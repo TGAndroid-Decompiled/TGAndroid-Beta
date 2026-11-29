@@ -1,129 +1,101 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.View;
 import java.util.ArrayList;
-public final class bib extends y1 {
-    public final ArrayList c;
-    public final ArrayList d;
-    public final aib a = new yi6();
-    public final ArrayList b = new ArrayList();
-    public boolean e = true;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class bib extends e implements kp7 {
+    public final long a;
+    public ge0 b;
+    public scc c;
 
-    public bib(ArrayList arrayList, ArrayList arrayList2) {
-        this.c = arrayList;
-        this.d = arrayList2;
+    public bib(long j) {
+        super(null);
+        this.a = j;
     }
 
-    public static ArrayList i(CharSequence charSequence) {
-        String trim = charSequence.toString().trim();
-        if (trim.startsWith("|")) {
-            trim = trim.substring(1);
+    public final void Z(ArrayList arrayList, ncc nccVar) {
+        iu0 e = ku0.g(this.currentAccount).e(this.a);
+        ArrayList arrayList2 = e.e;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            Object obj = arrayList2.get(i);
+            int i2 = jh1.b;
+            ebc K = ebc.K(jh1.class);
+            K.H = obj;
+            K.s = false;
+            arrayList.add(K);
         }
-        ArrayList arrayList = new ArrayList();
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (i < trim.length()) {
-            char charAt = trim.charAt(i);
-            if (charAt != '\\') {
-                if (charAt != '|') {
-                    sb.append(charAt);
-                } else {
-                    arrayList.add(sb.toString());
-                    sb.setLength(0);
-                }
-            } else {
-                int i2 = i + 1;
-                if (i2 < trim.length() && trim.charAt(i2) == '|') {
-                    sb.append('|');
-                    i = i2;
-                } else {
-                    sb.append('\\');
-                }
-            }
-            i++;
+        if (e.h) {
+            arrayList.add(ebc.p(29));
+            arrayList.add(ebc.p(29));
+            arrayList.add(ebc.p(29));
         }
-        if (sb.length() > 0) {
-            arrayList.add(sb.toString());
-        }
-        return arrayList;
     }
 
-    @Override
-    public final void a(CharSequence charSequence) {
-        if (this.e) {
-            this.e = false;
-        } else {
-            this.b.add(charSequence);
+    public final void a0(ebc ebcVar) {
+        Object obj = ebcVar.H;
+        if (obj instanceof TL_payments.starRefProgram) {
+            nh1.J0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
         }
     }
 
     @Override
-    public final hk0 e() {
-        return this.a;
+    public final View createView(Context context) {
+        a aVar = this.actionBar;
+        ge0 ge0Var = new ge0(false);
+        this.b = ge0Var;
+        aVar.setBackButtonDrawable(ge0Var);
+        this.b.k = 240.0f;
+        this.actionBar.setActionBarMenuOnItemClick(new eq8(this, (byte) 19));
+        asb.h(brb.d6, null, this.actionBar);
+        a aVar2 = this.actionBar;
+        int i = brb.G6;
+        asb.l(aVar2, 1, i, null);
+        asb.b(this.actionBar, i, null, true);
+        asb.l(this.actionBar, 3, brb.z8, null);
+        asb.l(this.actionBar, 5, i, null);
+        this.actionBar.setTitle(nd6.M0(2131752414, null));
+        rpa rpaVar = new rpa(context, null);
+        scc sccVar = new scc(this, new jbb(this, (byte) 2), new eha(this, (byte) 26), null);
+        this.c = sccVar;
+        rpaVar.addView(sccVar, dve.e(-1, -1, 119));
+        this.fragmentView = rpaVar;
+        return rpaVar;
     }
 
     @Override
-    public final void g(tp5 tp5Var) {
-        ArrayList arrayList;
-        String str;
-        ArrayList arrayList2 = this.d;
-        int size = arrayList2.size();
-        ?? yi6Var = new yi6();
-        ?? r3 = this.a;
-        r3.b(yi6Var);
-        ?? yi6Var2 = new yi6();
-        yi6Var.b(yi6Var2);
-        int i = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i >= size) {
-                break;
-            }
-            String str2 = (String) arrayList2.get(i);
-            ?? yi6Var3 = new yi6();
-            if (i < arrayList.size()) {
-                yi6Var3.h = (gib) arrayList.get(i);
-            }
-            tp5Var.a(str2.trim(), yi6Var3);
-            yi6Var3.g = true;
-            yi6Var2.b(yi6Var3);
-            i++;
-        }
-        ArrayList arrayList3 = this.b;
-        int size2 = arrayList3.size();
-        ?? r4 = 0;
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList3.get(i2);
-            i2++;
-            ArrayList i3 = i((CharSequence) obj);
-            ?? yi6Var4 = new yi6();
-            for (int i4 = 0; i4 < size; i4++) {
-                if (i4 < i3.size()) {
-                    str = (String) i3.get(i4);
-                } else {
-                    str = "";
-                }
-                ?? yi6Var5 = new yi6();
-                if (i4 < arrayList.size()) {
-                    yi6Var5.h = (gib) arrayList.get(i4);
-                }
-                tp5Var.a(str.trim(), yi6Var5);
-                yi6Var4.b(yi6Var5);
-            }
-            if (r4 == 0) {
-                r4 = new yi6();
-                r3.b(r4);
-            }
-            r4.b(yi6Var4);
-            r4 = r4;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        scc sccVar;
+        if (i == op7.M3 && ((Long) objArr[0]).longValue() == this.a && (sccVar = this.c) != null && (sccVar.getAdapter() instanceof ncc)) {
+            ((ncc) this.c.getAdapter()).O(true);
         }
     }
 
     @Override
-    public final qk2 h(mp3 mp3Var) {
-        if (mp3Var.a.toString().contains("|")) {
-            return qk2.a(mp3Var.b);
+    public final boolean isLightStatusBar() {
+        if (getLastStoryViewer() == null || getLastStoryViewer().H0) {
+            int w0 = brb.w0(null, brb.d6, false);
+            if (this.actionBar.z()) {
+                w0 = brb.w0(null, brb.w8, false);
+            }
+            if (co2.h(w0) > 0.699999988079071d) {
+                return true;
+            }
         }
-        return null;
+        return false;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        op7.f(this.currentAccount).b(this, op7.M3);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        op7.f(this.currentAccount).n(this, op7.M3);
+        super.onFragmentDestroy();
     }
 }

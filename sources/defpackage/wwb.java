@@ -1,31 +1,24 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wwb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final axb b;
-
-    public wwb(axb axbVar, byte b) {
-        this.a = b;
-        this.b = axbVar;
+public final class wwb extends xwb {
+    @Override
+    public final xwb B() {
+        super.s();
+        this.m = new fz();
+        return this;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        axb axbVar = this.b;
-        switch (b) {
-            case 0:
-                axbVar.w = 0;
-                axbVar.n.setVisibility(8);
-                return;
-            case 1:
-                axbVar.w = 0;
-                return;
-            default:
-                axbVar.G.setVisibility(8);
-                return;
+    public final ew5 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        fz fzVar = this.m;
+        if (fzVar != null && fzVar.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
         }
+        return "<" + z() + ">";
     }
 }

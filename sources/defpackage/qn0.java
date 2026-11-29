@@ -1,84 +1,136 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class qn0 extends pn0 {
-    @Override
-    public final void d() {
-        int i;
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i3 = 3;
-        if (ob6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        this.c.setLayoutParams(tre.d(40, 40.0f, i | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = ob6.a0;
-        if (z) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i4 = i2 | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 69.0f;
-        }
-        if (z) {
-            f2 = 69.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        this.d.setLayoutParams(tre.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = ob6.a0;
-        if (z2) {
-            i3 = 5;
-        }
-        int i5 = i3 | 16;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            f3 = 69.0f;
-        }
-        if (z2) {
-            f4 = 69.0f;
-        } else {
-            f4 = 20.0f;
-        }
-        this.e.setLayoutParams(tre.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
+import android.util.SparseIntArray;
+import java.util.Calendar;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class qn0 implements ls7, c69, fe {
+    public final int a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public qn0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, rfc rfcVar) {
+        this.a = i;
+        this.c = zArr;
+        this.d = document;
+        this.b = i2;
+        this.e = zArr2;
+        this.f = rfcVar;
     }
 
-    public void setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        yob.W(this.e, aob.r5, this.a);
-        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
-        ff0 ff0Var = this.d;
-        rb0 rb0Var = this.b;
-        if (z) {
-            TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-            rb0Var.f(26);
-            ff0Var.k(ob6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) tL_prepaidStarsGiveaway.stars));
-            setSubtitle(ob6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]));
-        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-            ff0Var.k(ob6.M0(2131753321, null));
-            rb0Var.f(16);
-            TL_stories.TL_prepaidGiveaway tL_prepaidGiveaway = (TL_stories.TL_prepaidGiveaway) prepaidGiveaway;
-            int i = tL_prepaidGiveaway.months;
-            if (i == 12) {
-                rb0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                rb0Var.h(-10703110, -12481584);
-            } else {
-                rb0Var.h(-6631068, -11945404);
-            }
-            setSubtitle(ob6.G(prepaidGiveaway.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", ob6.G(tL_prepaidGiveaway.months, "Months", new Object[0])));
+    @Override
+    public final void e(ns7 ns7Var, int i) {
+        kj kjVar = (kj) this.c;
+        wn0 wn0Var = (wn0) this.d;
+        xn0 xn0Var = (xn0) this.e;
+        ns7 ns7Var2 = (ns7) this.f;
+        try {
+            kjVar.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
-        de0 de0Var = this.c;
-        de0Var.setImageDrawable(rb0Var);
-        de0Var.setRoundRadius(hl.L(20.0f));
+        if (ns7Var.getTag() != null && ns7Var.getTag().equals("DAY")) {
+            if (ns7Var.getValue() == ns7Var.getMinValue()) {
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(System.currentTimeMillis());
+                int i2 = calendar.get(11);
+                int i3 = (calendar.get(12) / 5) + 1;
+                if (i3 > 11) {
+                    if (i2 == 23) {
+                        ns7Var.setMinValue(ns7Var.getMinValue() + 1);
+                        wn0Var.setMinValue(0);
+                    } else {
+                        wn0Var.setMinValue(i2 + 1);
+                    }
+                    xn0Var.setMinValue(0);
+                } else {
+                    wn0Var.setMinValue(i2);
+                    xn0Var.setMinValue(i3);
+                }
+            } else if (ns7Var.getValue() == ns7Var.getMaxValue()) {
+                wn0Var.setMaxValue(this.a);
+                xn0Var.setMaxValue(Math.min(this.b / 5, 11));
+            } else {
+                wn0Var.setMinValue(0);
+                xn0Var.setMinValue(0);
+                wn0Var.setMaxValue(23);
+                xn0Var.setMaxValue(11);
+            }
+        }
+        if (ns7Var.getTag() != null && ns7Var.getTag().equals("HOUR") && ns7Var2.getValue() == ns7Var2.getMinValue()) {
+            if (ns7Var.getValue() == ns7Var.getMinValue()) {
+                Calendar calendar2 = Calendar.getInstance();
+                calendar2.setTimeInMillis(System.currentTimeMillis());
+                int i4 = (calendar2.get(12) / 5) + 1;
+                if (i4 > 11) {
+                    xn0Var.setMinValue(0);
+                    return;
+                } else {
+                    xn0Var.setMinValue(i4);
+                    return;
+                }
+            }
+            xn0Var.setMinValue(0);
+            xn0Var.setMaxValue(11);
+        }
+    }
+
+    @Override
+    public final void f(e69 e69Var, int i) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
+        int[] iArr = (int[]) this.f;
+        int i2 = this.b + i;
+        int i3 = this.a;
+        ((SparseIntArray) this.c).put(i3, i2);
+        if (((hlc) this.d).getCurrentItem() == i3) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
+        }
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        boolean[] zArr = (boolean[]) this.c;
+        TLRPC.Document document = (TLRPC.Document) this.d;
+        boolean[] zArr2 = (boolean[]) this.e;
+        rfc rfcVar = (rfc) this.f;
+        int i2 = this.a;
+        if (!aec.h(i2).p()) {
+            new jn8(new e(null), 12, false).show();
+            return;
+        }
+        zArr[0] = true;
+        TL_account.updateEmojiStatus updateemojistatus = new TL_account.updateEmojiStatus();
+        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+        tL_emojiStatus.document_id = document.id;
+        int i3 = this.b;
+        if (i3 > 0) {
+            tL_emojiStatus.flags |= 1;
+            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
+        }
+        updateemojistatus.emoji_status = tL_emojiStatus;
+        ConnectionsManager.getInstance(i2).sendRequest(updateemojistatus, new li(zArr2, rfcVar, i2, updateemojistatus, (byte) 8));
+    }
+
+    public qn0(kj kjVar, wn0 wn0Var, xn0 xn0Var, int i, int i2, ns7 ns7Var) {
+        this.c = kjVar;
+        this.d = wn0Var;
+        this.e = xn0Var;
+        this.a = i;
+        this.b = i2;
+        this.f = ns7Var;
+    }
+
+    public qn0(SparseIntArray sparseIntArray, int i, int i2, hlc hlcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.c = sparseIntArray;
+        this.a = i;
+        this.b = i2;
+        this.d = hlcVar;
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.f = iArr;
     }
 }

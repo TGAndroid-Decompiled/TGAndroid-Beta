@@ -1,18 +1,17 @@
 package defpackage;
-public final class ty3 extends cl8 {
-    @Override
-    public final void invalidate() {
-        if (ri5.b(this)) {
-            return;
-        }
-        super.invalidate();
+
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class ty3 implements InputFilter {
+    public final TextView a;
+    public sy3 b;
+
+    public ty3(TextView textView) {
+        this.a = textView;
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (ri5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+    public final java.lang.CharSequence filter(java.lang.CharSequence r4, int r5, int r6, android.text.Spanned r7, int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ty3.filter(java.lang.CharSequence, int, int, android.text.Spanned, int, int):java.lang.CharSequence");
     }
 }

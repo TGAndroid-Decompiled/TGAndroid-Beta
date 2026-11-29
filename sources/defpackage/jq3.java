@@ -1,12 +1,28 @@
 package defpackage;
-public interface jq3 {
-    void B(boolean z);
 
-    void N(String str);
+import android.view.DisplayCutout;
+public final class jq3 {
+    public final DisplayCutout a;
 
-    int getObserverTag();
+    public jq3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
+    }
 
-    void i(long j, long j2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jq3.class == obj.getClass()) {
+            return this.a.equals(((jq3) obj).a);
+        }
+        return false;
+    }
 
-    void l(long j, long j2);
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
+    }
 }

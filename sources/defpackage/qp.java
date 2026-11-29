@@ -1,27 +1,52 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.AttributeSet;
-import android.view.View;
-import android.widget.RatingBar;
-public final class qp extends RatingBar {
-    public final lh2 a;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+public final class qp implements Runnable {
+    public final byte a;
+    public final bq b;
 
-    public qp(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968908);
-        brb.a(getContext(), this);
-        lh2 lh2Var = new lh2(this, (byte) 1);
-        this.a = lh2Var;
-        lh2Var.z(attributeSet, 2130968908);
+    public qp(bq bqVar, byte b) {
+        this.a = b;
+        this.b = bqVar;
     }
 
     @Override
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        bq bqVar = this.b;
+        switch (b) {
+            case 0:
+                if ((bqVar.j0 & 1) != 0) {
+                    bqVar.j(0);
+                }
+                if ((bqVar.j0 & 4096) != 0) {
+                    bqVar.j(108);
+                }
+                bqVar.i0 = false;
+                bqVar.j0 = 0;
+                return;
+            default:
+                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
+                bmc bmcVar = bqVar.H;
+                if (bmcVar != null) {
+                    bmcVar.b();
+                }
+                if (bqVar.J && (viewGroup = bqVar.K) != null) {
+                    WeakHashMap weakHashMap = lkc.a;
+                    if (viewGroup.isLaidOut()) {
+                        bqVar.E.setAlpha(0.0f);
+                        bmc a = lkc.a(bqVar.E);
+                        a.a(1.0f);
+                        bqVar.H = a;
+                        a.d(new rp(this, (byte) 0));
+                        return;
+                    }
+                }
+                bqVar.E.setAlpha(1.0f);
+                bqVar.E.setVisibility(0);
+                return;
         }
     }
 }

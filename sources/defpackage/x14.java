@@ -1,97 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
-public final class x14 extends ImageView {
-    public int a;
-    public wl b;
-    public boolean c;
-    public hm d;
-    public c14 e;
-    public final ln5[] f;
-    public float h;
-    public ValueAnimator n;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
+public final class x14 extends s34 {
+    public final t34 d;
 
-    public x14(Context context) {
-        super(context);
-        this.f = new ln5[2];
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = aob.i6;
-        hf0 Y = aob.Y(aob.w0(null, i, false), hl.L(2.0f), hl.L(2.0f));
-        uob M = yob.M(i);
-        setBackground(Y);
-        yob.j(this, Y, null, M, null);
-    }
-
-    public final void a(lv3 lv3Var, boolean z) {
-        setImageDrawable(lv3Var);
-        this.c = z;
-    }
-
-    public hm getSpan() {
-        return this.d;
+    public x14(t34 t34Var) {
+        super(t34Var, 1);
+        this.d = t34Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.h;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / hl.r) / 100.0f) + f;
-                this.h = min;
-                this.h = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.g0 = false;
         }
-        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
-        canvas.save();
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        super.onDraw(canvas);
-        canvas.restore();
+        super.a(recyclerView, i);
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.n) != null) {
-                valueAnimator.removeAllListeners();
-                this.n.cancel();
-            }
-            if (!z) {
-                float f = this.h;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.n = ofFloat;
-                    ofFloat.addUpdateListener(new az1(this, (byte) 24));
-                    this.n.addListener(new cn2(this, (byte) 18));
-                    c00.o(5.0f, this.n);
-                    this.n.setDuration(350L);
-                    this.n.start();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        t34 t34Var = this.d;
+        u14 u14Var = t34Var.R;
+        t34Var.U(u14Var.H0());
+        super.b(recyclerView, i, i2);
+        t24 t24Var = t34Var.T;
+        if (t24Var != null && t34Var.Q.getAdapter() == t24Var) {
+            t24 t24Var2 = t24Var.y.a;
+            if (!t24Var2.G.W.G && !t24Var2.F) {
+                if (u14Var.M0() + 20 > t24Var.b()) {
+                    s24 s24Var = t24Var.y;
+                    Objects.requireNonNull(s24Var);
+                    hm.c3(new zw3(s24Var, (byte) 7));
                 }
             }
         }
-    }
-
-    public void setSpan(hm hmVar) {
-        this.d = hmVar;
     }
 }

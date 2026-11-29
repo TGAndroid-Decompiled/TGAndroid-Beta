@@ -1,39 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
-public final class bbc extends zt3 {
-    public final byte F;
-    public final UserInfoActivity G;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class bbc extends MetricAffectingSpan {
+    public Typeface a;
+    public int b;
+    public int c;
 
-    public bbc(UserInfoActivity userInfoActivity, Context context, String str, int i, vnb vnbVar) {
-        super(context, str, true, false, i, vnbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    public bbc() {
+        Typeface typeface = Typeface.DEFAULT;
+        this.c = -1;
+        this.a = typeface;
     }
 
     @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
-        switch (b) {
-            case 0:
-                userInfoActivity.e0(true);
-                return;
-            case 1:
-                userInfoActivity.e0(true);
-                return;
-            default:
-                userInfoActivity.e0(true);
-                userInfoActivity.i0();
-                return;
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.c;
+        if (i >= 0) {
+            this.b = brb.w0(null, i, false);
         }
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        int i2 = this.b;
+        if (i2 != 0) {
+            textPaint.setColor(i2);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
     }
 
-    public bbc(UserInfoActivity userInfoActivity, Context context, String str, vnb vnbVar, byte b) {
-        super(context, str, false, false, -1, vnbVar);
-        this.F = b;
-        this.G = userInfoActivity;
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
+        Typeface typeface = this.a;
+        if (typeface != null) {
+            textPaint.setTypeface(typeface);
+        }
+        textPaint.setFlags(textPaint.getFlags() | 128);
+    }
+
+    public bbc(Typeface typeface) {
+        this.c = -1;
+        this.a = typeface;
+    }
+
+    public bbc(Typeface typeface, int i) {
+        this.c = -1;
+        this.a = typeface;
+        this.b = i;
     }
 }

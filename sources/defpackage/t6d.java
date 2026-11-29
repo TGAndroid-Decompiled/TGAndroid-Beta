@@ -1,8 +1,12 @@
 package defpackage;
-public abstract class t6d extends o7d {
-    public abstract a94[] f(l6d l6dVar);
+public final class t6d {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-    public abstract boolean g(l6d l6dVar);
-
-    public abstract int h(l6d l6dVar);
+    public t6d(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

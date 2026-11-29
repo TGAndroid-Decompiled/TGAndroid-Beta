@@ -1,268 +1,286 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Collections;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Intro;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.web.HttpGetFileTask;
-import org.webrtc.VideoFrame;
-public final class ea5 implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class ea5 extends d6 {
+    public final LaunchActivity a;
+    public final db5 b;
 
-    public ea5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ea5(db5 db5Var, LaunchActivity launchActivity) {
+        this.b = db5Var;
+        this.a = launchActivity;
     }
 
     @Override
-    public final void run() {
-        xr5 xr5Var;
-        EGLDisplay eGLDisplay;
-        EGLSurface eGLSurface;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ka5) obj).requestLayout();
+    public final void b(int i) {
+        VoIPService sharedInstance;
+        int i2;
+        int w0;
+        int i3;
+        int i4;
+        int i5;
+        String str;
+        db5 db5Var = this.b;
+        a8 a8Var = db5Var.i3;
+        if (i == -1) {
+            db5Var.onBackPressed();
+        } else if (i == 1) {
+            db5Var.T2.b.join_muted = false;
+            db5Var.D1();
+        } else if (i == 2) {
+            db5Var.T2.b.join_muted = true;
+            db5Var.D1();
+        } else if (i == 3) {
+            db5Var.b1(false);
+        } else if (i == 12) {
+            db5Var.w1(true);
+        } else if (i == 13) {
+            db5Var.w1(false);
+        } else if (i == 4) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(db5Var.getContext());
+            boolean W = de2.W(db5Var.S2);
+            ie ieVar = alertDialog$Builder.a;
+            if (W) {
+                ieVar.S = nd6.M0(2131743102, null);
+                ieVar.U = nd6.M0(2131743103, null);
+            } else {
+                ieVar.S = nd6.M0(2131743001, null);
+                ieVar.U = nd6.M0(2131743002, null);
+            }
+            ieVar.J = brb.gh;
+            alertDialog$Builder.j(nd6.M0(2131743003, null), new x95(this));
+            alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+            ieVar.j(brb.w0(null, brb.lh, false));
+            ieVar.show();
+            TextView textView = (TextView) ieVar.c(-1);
+            if (textView != null) {
+                asb.X(textView, brb.mh, null);
+            }
+            ieVar.o(brb.w0(null, brb.Yg, false));
+        } else if (i == 9) {
+            db5Var.d3.callOnClick();
+        } else if (i == 5) {
+            be2 be2Var = db5Var.T2;
+            if (be2Var.w) {
+                boolean z = be2Var.b.record_video_active;
+                AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(db5Var.getContext());
+                int i6 = brb.gh;
+                ie ieVar2 = alertDialog$Builder2.a;
+                ieVar2.J = i6;
+                ieVar2.S = nd6.M0(2131742941, null);
+                if (de2.W(db5Var.S2)) {
+                    ieVar2.U = nd6.M0(2131743074, null);
+                } else {
+                    ieVar2.U = nd6.M0(2131742942, null);
+                }
+                alertDialog$Builder2.j(nd6.M0(2131744466, null), new t51((byte) 7, this, z));
+                alertDialog$Builder2.g(nd6.M0(2131752538, null), null);
+                ieVar2.j(brb.w0(null, brb.lh, false));
+                ieVar2.show();
+                ieVar2.o(brb.w0(null, brb.eh, false));
                 return;
-            case 1:
-                ((ra5) obj).h(true);
-                return;
-            case 2:
-                bb5 bb5Var = (bb5) obj;
-                int i2 = bb5.W;
-                cb5 cb5Var = bb5Var.V;
-                za5 za5Var = cb5Var.b;
-                if (za5Var != null) {
-                    if (za5Var.a.contains(bb5Var) || cb5Var.b.c.contains(bb5Var)) {
-                        cb5Var.b.i(false);
-                        return;
+            }
+            z95 z95Var = new z95(this, db5Var.getContext(), db5Var.S2, db5Var.y4);
+            if (db5Var.j1()) {
+                z95Var.F0(2);
+            } else {
+                z95Var.show();
+            }
+        } else if (i == 7) {
+            db5Var.e2 = true;
+            db5Var.p3.setVisibility(0);
+            db5Var.q3.setVisibility(0);
+            db5Var.e3.setVisibility(8);
+            db5Var.s3.setVisibility(8);
+            db5Var.t3.setVisibility(8);
+            db5Var.r3.setVisibility(8);
+            db5Var.m3.setVisibility(8);
+            db5Var.f3.setVisibility(8);
+            db5Var.n3.setVisibility(8);
+            db5Var.o3.setVisibility(8);
+            db5Var.d2.setVisibility(8);
+            db5Var.g3.setVisibility(8);
+            db5Var.h3.setVisibility(8);
+            a8Var.setVisibility(8);
+            r7 r7Var = db5Var.b3;
+            m8 m8Var = r7Var.d;
+            if (m8Var != null && m8Var.isShowing()) {
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = r7Var.b;
+                Point point = hm.q;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.measure(um8.f(40.0f, point.x, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(point.y, Integer.MIN_VALUE));
+                r7Var.W(true, true);
+            }
+        } else if (i == 6) {
+            db5Var.q2 = false;
+            EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(db5Var.getContext());
+            editTextBoldCursor.setBackgroundDrawable(brb.T(db5Var.getContext()));
+            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(db5Var.getContext());
+            int i7 = brb.gh;
+            ie ieVar3 = alertDialog$Builder3.a;
+            ieVar3.J = i7;
+            if (de2.W(db5Var.S2)) {
+                ieVar3.S = nd6.M0(2131743073, null);
+            } else {
+                ieVar3.S = nd6.M0(2131742940, null);
+            }
+            ieVar3.z0 = false;
+            alertDialog$Builder3.g(nd6.M0(2131752538, null), new gf4(editTextBoldCursor, (byte) 1));
+            LinearLayout linearLayout = new LinearLayout(db5Var.getContext());
+            linearLayout.setOrientation(1);
+            alertDialog$Builder3.n(linearLayout);
+            editTextBoldCursor.setTextSize(1, 16.0f);
+            int i8 = brb.eh;
+            asb.X(editTextBoldCursor, i8, null);
+            editTextBoldCursor.setMaxLines(1);
+            editTextBoldCursor.setLines(1);
+            editTextBoldCursor.setInputType(16385);
+            editTextBoldCursor.setGravity(51);
+            editTextBoldCursor.setSingleLine(true);
+            editTextBoldCursor.setImeOptions(6);
+            TLRPC.Chat chat = db5Var.S2;
+            if (chat != null) {
+                str = chat.title;
+            } else {
+                str = "";
+            }
+            editTextBoldCursor.setHint(str);
+            asb.D(editTextBoldCursor, brb.fh, null);
+            asb.l(editTextBoldCursor, 30, i8, null);
+            editTextBoldCursor.setCursorSize(hm.L(20.0f));
+            editTextBoldCursor.setCursorWidth(1.5f);
+            editTextBoldCursor.setPadding(0, hm.L(4.0f), 0, 0);
+            linearLayout.addView(editTextBoldCursor, dve.t(-1, 36, 51, 24, 6, 24, 0));
+            editTextBoldCursor.setOnEditorActionListener(new hf4(alertDialog$Builder3, (byte) 1));
+            editTextBoldCursor.addTextChangedListener(new kf4(editTextBoldCursor, (byte) 1));
+            if (!TextUtils.isEmpty(db5Var.T2.b.title)) {
+                editTextBoldCursor.setText(db5Var.T2.b.title);
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+            }
+            alertDialog$Builder3.j(nd6.M0(2131745642, null), new kv2(this, editTextBoldCursor, alertDialog$Builder3, false, (byte) 14));
+            ieVar3.j(brb.w0(null, brb.Wg, false));
+            ieVar3.setOnShowListener(new y95(this, ieVar3, editTextBoldCursor, (byte) 0));
+            ieVar3.setOnDismissListener(new jf4(editTextBoldCursor, (byte) 1));
+            ieVar3.show();
+            ieVar3.o(brb.w0(null, i8, false));
+            editTextBoldCursor.requestFocus();
+        } else if (i == 8) {
+            xx5.F0(db5Var.getContext(), -db5Var.a1(), db5Var.n1, null, 2, db5Var.u2, new x95(this));
+        } else if (i == 14) {
+            ye7.f1().edit().putBoolean("asr_live_captions", !sa6.a()).apply();
+            boolean a = sa6.a();
+            db5Var.j3.a(a, true);
+            if (a) {
+                i5 = 2131744932;
+            } else {
+                i5 = 2131744933;
+            }
+            a8Var.setSubtext(nd6.M0(i5, null));
+            db5Var.H1();
+        } else if (i == 11) {
+            rha.E0 = !rha.E0;
+            SharedPreferences.Editor edit = ye7.f1().edit();
+            edit.putBoolean("noiseSupression", rha.E0);
+            edit.apply();
+            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+            if (sharedInstance2 != null) {
+                sharedInstance2.setNoiseSupressionEnabled(rha.E0);
+            }
+        } else if (i == 10 && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            b10.s(null, 2131743119, arrayList, 2131232436, arrayList2);
+            arrayList3.add(0);
+            if (sharedInstance.hasEarpiece()) {
+                if (sharedInstance.isHeadsetPlugged()) {
+                    i3 = 2131743121;
+                } else {
+                    i3 = 2131743120;
+                }
+                arrayList.add(nd6.M0(i3, null));
+                if (sharedInstance.isHeadsetPlugged()) {
+                    i4 = 2131232432;
+                } else {
+                    i4 = 2131232434;
+                }
+                arrayList2.add(Integer.valueOf(i4));
+                arrayList3.add(1);
+            }
+            if (sharedInstance.isBluetoothHeadsetConnected()) {
+                String str2 = sharedInstance.currentBluetoothDeviceName;
+                if (str2 == null) {
+                    str2 = nd6.M0(2131743123, null);
+                }
+                arrayList.add(str2);
+                arrayList2.add(2131232431);
+                arrayList3.add(2);
+            }
+            int size = arrayList.size();
+            CharSequence[] charSequenceArr = new CharSequence[size];
+            int[] iArr = new int[size];
+            for (int i9 = 0; i9 < size; i9++) {
+                charSequenceArr[i9] = (CharSequence) arrayList.get(i9);
+                iArr[i9] = ((Integer) arrayList2.get(i9)).intValue();
+            }
+            my0 my0Var = new my0(1, (wqb) null, (Context) this.a, false);
+            my0Var.J();
+            my0Var.P = nd6.M0(2131742863, null);
+            my0Var.Q = true;
+            oi oiVar = new oi((Object) this, arrayList3, (byte) 6);
+            my0Var.M = charSequenceArr;
+            my0Var.N = iArr;
+            my0Var.L = oiVar;
+            int i10 = brb.bh;
+            my0Var.t0(brb.w0(null, i10, false));
+            my0Var.K(brb.w0(null, i10, false));
+            if (sharedInstance.getCurrentAudioRoute() == 1) {
+                i2 = 0;
+            } else if (sharedInstance.getCurrentAudioRoute() == 0) {
+                i2 = 1;
+            } else {
+                i2 = 2;
+            }
+            my0Var.show();
+            int w02 = brb.w0(null, brb.eh, false);
+            ey0 ey0Var = my0Var.m0;
+            if (ey0Var != null) {
+                ey0Var.setTextColor(w02);
+            }
+            int i11 = 0;
+            while (true) {
+                ArrayList arrayList4 = my0Var.x0;
+                if (i11 < arrayList4.size()) {
+                    gy0 gy0Var = (gy0) arrayList4.get(i11);
+                    if (i11 == i2) {
+                        w0 = brb.w0(null, brb.gh, false);
+                        gy0Var.f = true;
+                    } else {
+                        w0 = brb.w0(null, brb.eh, false);
                     }
-                    return;
-                }
-                return;
-            case 3:
-                mb5 mb5Var = (mb5) obj;
-                mb5Var.Q0 = null;
-                mb5Var.setVisibleParticipant(true);
-                return;
-            case 4:
-                xc5 xc5Var = (xc5) obj;
-                xc5Var.E = null;
-                xc5Var.F = null;
-                xc5Var.G = null;
-                xc5Var.H = null;
-                xc5Var.J = null;
-                xc5Var.I = null;
-                xc5Var.K = 0.0d;
-                xc5Var.d0(false, true);
-                xc5Var.d.m(null, null, xc5Var.r, null);
-                xc5Var.f.setAnimation(xc5Var.S);
-                xc5Var.S.H(0);
-                return;
-            case 5:
-                bs2.v(null, 2131749132, d31.b0(((id5) obj).c), 2131624000, 36);
-                return;
-            case 6:
-                bj3 bj3Var = ((ex9) ((ef5) obj)).f0;
-                if (!bj3Var.x0.canScrollVertically(-1)) {
-                    bj3Var.w0.g1(0, 0);
-                    return;
-                }
-                return;
-            case 7:
-                ((ig5) obj).b.a();
-                return;
-            case 8:
-                cm0 cm0Var = (cm0) obj;
-                Utilities.g.c(new re4(cm0Var, new ArrayList(((ng5) cm0Var.c).f), ((ng5) cm0Var.c).r, (byte) 25));
-                return;
-            case 9:
-                ((kj4) obj).Y();
-                return;
-            case 10:
-                HttpGetFileTask.b((HttpGetFileTask) obj);
-                return;
-            case 11:
-                ((in5) ((ak) obj).b).e(null);
-                return;
-            case 12:
-                ((ImageReceiver) obj).invalidate();
-                return;
-            case 13:
-                ep5 ep5Var = (ep5) obj;
-                e29 e29Var = ep5Var.p1;
-                if (ep5Var.r1) {
-                    e29Var.getAnimatedDrawable().F(0);
-                    e29Var.setAnimation(ep5Var.s1);
-                    e29Var.d();
-                    return;
-                }
-                return;
-            case 14:
-                yr5 yr5Var = (yr5) obj;
-                xr5 xr5Var2 = yr5Var.J;
-                int i3 = aob.d6;
-                int w0 = aob.w0(null, i3, false);
-                int i4 = xr5.E;
-                xr5Var2.a(2131231539, 17, w0, true);
-                yr5Var.J.c();
-                xr5 xr5Var3 = yr5Var.J;
-                xr5Var3.b(xr5Var3.w, 23, true);
-                yr5Var.J.d();
-                Intro.a(aob.w0(null, i3, false));
-                return;
-            case 15:
-                long currentTimeMillis = System.currentTimeMillis();
-                yr5 yr5Var2 = (yr5) ((wr5) obj).b;
-                Intro.setPage(yr5Var2.I);
-                Intro.setDate(((float) (currentTimeMillis - yr5Var2.K)) / 1000.0f);
-                Intro.onDrawFrame(0);
-                xr5 xr5Var4 = yr5Var2.J;
-                if (xr5Var4 != null && xr5Var4.isAlive() && (eGLDisplay = (xr5Var = yr5Var2.J).c) != null && (eGLSurface = xr5Var.f) != null) {
-                    try {
-                        xr5Var.b.eglSwapBuffers(eGLDisplay, eGLSurface);
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                return;
-            case 16:
-                yr5 yr5Var3 = (yr5) ((ou0) obj).c;
-                yr5Var3.presentFragment(new qh6(), true);
-                yr5Var3.N = true;
-                return;
-            case 17:
-                ((xr5) obj).finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 18:
-                gs5 gs5Var = (gs5) obj;
-                gs5Var.f.e.smoothScrollTo(0, gs5Var.getHeight());
-                return;
-            case 19:
-                ((VideoFrame.I420Buffer) obj).release();
-                return;
-            case 20:
-                qj4 qj4Var = (qj4) obj;
-                sx5 sx5Var = (sx5) qj4Var.c;
-                if (sx5Var == sx5.b) {
-                    qj4Var.a(sx5.a, true);
-                    return;
-                } else if (sx5Var == sx5.c) {
-                    qj4Var.a(sx5.d, true);
-                    return;
+                    gy0Var.setTextColor(w0);
+                    gy0Var.setIconColor(w0);
+                    int i12 = brb.Yg;
+                    hg0 f0 = brb.f0(co2.p(brb.w0(null, i12, false), 12), 2, -1);
+                    wrb g = asb.g(i12, 12);
+                    gy0Var.setBackground(f0);
+                    asb.j(gy0Var, f0, null, g, null);
+                    i11++;
                 } else {
                     return;
                 }
-            case 21:
-                ly5 ly5Var = ((hc8) obj).K1;
-                if (ly5Var != null) {
-                    ly5Var.J0();
-                    return;
-                }
-                return;
-            case 22:
-                ((l01) obj).b();
-                return;
-            case 23:
-                ((r16) obj).a.B0.setVisibility(8);
-                return;
-            case 24:
-                c26 c26Var = (c26) obj;
-                LaunchActivity launchActivity = c26Var.c;
-                launchActivity.O0 = false;
-                boolean z = launchActivity.N0;
-                launchActivity.G();
-                if (z != launchActivity.N0) {
-                    c26Var.requestLayout();
-                    return;
-                }
-                return;
-            case 25:
-                l46 l46Var = ((d46) obj).c;
-                l46Var.r1.presentFragment(w1b.d0(l46Var.f1(), true));
-                return;
-            case 26:
-                c66 c66Var = (c66) obj;
-                g09 g09Var = c66Var.d;
-                if (g09Var != null) {
-                    c66Var.h0(g09Var.getCurrentLink());
-                    return;
-                }
-                return;
-            case 27:
-                DictationAsr.k0((nm3) ((pm3) obj).b, false, new Object());
-                return;
-            case 28:
-                x86 x86Var = (x86) obj;
-                long uptimeMillis = SystemClock.uptimeMillis();
-                ArrayList arrayList = x86Var.a;
-                ArrayList arrayList2 = new ArrayList(arrayList);
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    w86 w86Var = (w86) obj2;
-                    if (w86Var.b && uptimeMillis - w86Var.c > 5000) {
-                        arrayList.remove(w86Var);
-                        x86Var.removeView(w86Var);
-                    }
-                }
-                ea5 ea5Var = x86Var.h;
-                x86Var.removeCallbacks(ea5Var);
-                if (!arrayList.isEmpty()) {
-                    x86Var.postDelayed(ea5Var, 500L);
-                    return;
-                }
-                return;
-            default:
-                o96 o96Var = (o96) obj;
-                ArrayList arrayList3 = o96Var.s;
-                ea5 ea5Var2 = o96Var.F;
-                if (ea5Var2 != null) {
-                    hl.r(ea5Var2);
-                    o96Var.F = null;
-                }
-                int currentTime = ConnectionsManager.getInstance(o96Var.O).getCurrentTime();
-                for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
-                    n96 n96Var = (n96) arrayList3.get(size2);
-                    ArrayList arrayList4 = n96Var.f;
-                    int size3 = arrayList4.size();
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 < size3) {
-                            Object obj3 = arrayList4.get(i5);
-                            i5++;
-                            m96 m96Var = (m96) obj3;
-                            long j = m96Var.g;
-                            if (j <= 0 || currentTime - m96Var.d > eg5.b(n96Var.a, (int) j, 0)) {
-                            }
-                        } else {
-                            arrayList3.remove(size2);
-                        }
-                    }
-                }
-                Collections.sort(arrayList3, new f03(o96Var, (byte) 27));
-                o96Var.n.O(true);
-                o96Var.t(true);
-                o96Var.l();
-                return;
+            }
         }
     }
 }

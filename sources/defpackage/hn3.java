@@ -1,131 +1,134 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.graphics.Color;
-import java.util.ArrayList;
-public abstract class hn3 {
-    public static boolean d;
-    public static int e;
-    public static final String[] a = {"hue", "chroma", "light", "haloW", "haloS", "lift", "rimW", "rimB", "speed", "spread", "buttonLean", "iconTint"};
-    public static final float[] b = {150.0f, 0.26f, 0.82f, 1.0f, 1.1f, 0.6f, 1.0f, 1.15f, 1.0f, 40.0f, 0.0f, 0.25f};
-    public static int c = 1;
-    public static final float[] f = new float[12];
-    public static final ArrayList g = new ArrayList();
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
+public final class hn3 implements kfc {
+    public final byte a = 1;
+    public final long b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public static int a(float f2, float f3, float f4) {
-        float f5;
-        float f6 = ((f4 % 360.0f) + 360.0f) % 360.0f;
-        if (f6 >= 70.0f && f6 <= 135.0f) {
-            if (f6 < 85.0f) {
-                f5 = (f6 - 70.0f) / 15.0f;
-            } else if (f6 > 120.0f) {
-                f5 = (135.0f - f6) / 15.0f;
-            } else {
-                f5 = 1.0f;
-            }
-        } else {
-            f5 = 0.0f;
-        }
-        if (f5 <= 0.0f) {
-            return g(f2, f3, f4);
-        }
-        return g(f2 - (0.04f * f5), xnb.B(f5, 0.4f, 1.0f, f3), (f5 * 12.0f) + f4);
+    public hn3(kn3 kn3Var, boolean[] zArr, long j, in3 in3Var) {
+        this.c = kn3Var;
+        this.d = zArr;
+        this.b = j;
+        this.e = in3Var;
     }
 
-    public static int b(double d2) {
-        double pow;
-        double max = Math.max(0.0d, Math.min(1.0d, d2));
-        if (max <= 0.0031308d) {
-            pow = max * 12.92d;
-        } else {
-            pow = (Math.pow(max, 0.4166666666666667d) * 1.055d) - 0.055d;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        TLRPC.TL_textWithEntities tL_textWithEntities;
+        String str;
+        byte b = this.a;
+        int i = 1;
+        long j = this.b;
+        Object obj3 = this.e;
+        Object obj4 = this.c;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                boolean[] zArr = (boolean[]) obj5;
+                in3 in3Var = (in3) obj3;
+                TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI = (TLRPC.TL_composedMessageWithAI) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                ((kn3) obj4).b = -1;
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    if (tL_composedMessageWithAI != null && (tL_textWithEntities = tL_composedMessageWithAI.result_text) != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
+                        hm.d3(new ye3(in3Var, tL_composedMessageWithAI, (byte) 14), Math.max(0L, 900 - (System.currentTimeMillis() - j)));
+                        return;
+                    } else {
+                        in3Var.c(tL_error, null);
+                        return;
+                    }
+                }
+                return;
+            case 1:
+                iu6 iu6Var = (iu6) obj4;
+                TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) obj5;
+                TL_aicompose.inputAiComposeStyle inputaicomposestyle2 = (TL_aicompose.inputAiComposeStyle) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    fd4.d("aicompose.setChatStyle failed: " + tL_error2.text);
+                    iu6Var.k();
+                    if (iu6.j((TL_aicompose.inputAiComposeStyle) iu6Var.r1.f(j), inputaicomposestyle)) {
+                        iu6Var.G1(j, inputaicomposestyle2);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                sxa sxaVar = (sxa) obj4;
+                ie ieVar = (ie) obj5;
+                uy4 uy4Var = (uy4) obj3;
+                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (stargiftdepositpayload == null) {
+                    ieVar.dismiss();
+                    new d41(uy4Var.c, sxaVar.J0).g0(tL_error3, false);
+                    return;
+                }
+                fu5 fu5Var = new fu5(sxaVar, new boolean[1], ieVar, uy4Var, this.b, stargiftdepositpayload);
+                naa naaVar = new naa(r1, fu5Var, (byte) 13);
+                hm.d3(naaVar, 5000L);
+                Runnable[] runnableArr = {c.C(sxaVar.a).j(stargiftdepositpayload, new yb7(naaVar, fu5Var, (byte) 11))};
+                return;
+            default:
+                boolean[] zArr2 = (boolean[]) obj5;
+                ic7 ic7Var = (ic7) obj4;
+                y3d y3dVar = (y3d) obj3;
+                TLRPC.TL_messages_botWidgetQueryAnswer tL_messages_botWidgetQueryAnswer = (TLRPC.TL_messages_botWidgetQueryAnswer) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (!zArr2[0]) {
+                    zArr2[0] = true;
+                    hm.r(ic7Var);
+                    if (tL_messages_botWidgetQueryAnswer != null) {
+                        y3dVar.b(0, r3d.D(tL_messages_botWidgetQueryAnswer.result), j);
+                        return;
+                    }
+                    if (tL_error4 != null) {
+                        str = tL_error4.text;
+                    } else {
+                        str = "";
+                    }
+                    if (!"WIDGET_RESPONSE_TIMEOUT".equals(str)) {
+                        if (str != null && str.startsWith("FLOOD_WAIT")) {
+                            i = 2;
+                        } else {
+                            i = 3;
+                        }
+                    }
+                    y3dVar.b(i, null, j);
+                    return;
+                }
+                return;
         }
-        return (int) Math.round(pow * 255.0d);
     }
 
-    public static float c(int i) {
-        f();
-        return f[i];
+    public hn3(iu6 iu6Var, long j, TL_aicompose.inputAiComposeStyle inputaicomposestyle, TL_aicompose.inputAiComposeStyle inputaicomposestyle2) {
+        this.c = iu6Var;
+        this.b = j;
+        this.d = inputaicomposestyle;
+        this.e = inputaicomposestyle2;
     }
 
-    public static float d(float f2) {
-        float f3;
-        float f4 = ((f2 % 360.0f) + 360.0f) % 360.0f;
-        if (f4 >= 145.0f && f4 <= 205.0f) {
-            if (f4 < 160.0f) {
-                f3 = (f4 - 145.0f) / 15.0f;
-            } else if (f4 > 190.0f) {
-                f3 = (205.0f - f4) / 15.0f;
-            } else {
-                f3 = 1.0f;
-            }
-        } else {
-            f3 = 0.0f;
-        }
-        return f2 - (f3 * 14.0f);
+    public hn3(sxa sxaVar, ie ieVar, uy4 uy4Var, long j) {
+        this.c = sxaVar;
+        this.d = ieVar;
+        this.e = uy4Var;
+        this.b = j;
     }
 
-    public static double e(double d2) {
-        if (d2 <= 0.04045d) {
-            return d2 / 12.92d;
-        }
-        return Math.pow((d2 + 0.055d) / 1.055d, 2.4d);
-    }
-
-    public static void f() {
-        if (!d) {
-            d = true;
-            SharedPreferences e1 = uc7.e1();
-            e = e1.getInt("dict_glow_day2_preset", 0);
-            e1.getBoolean("dict_glow_day2_contrast", true);
-            c = e1.getInt("dict_glow_day2_rimMode", 1);
-            for (int i = 0; i < 12; i++) {
-                f[i] = e1.getFloat("dict_glow_day2_" + a[i], b[i]);
-            }
-        }
-    }
-
-    public static int g(float f2, float f3, float f4) {
-        double radians = Math.toRadians(((f4 % 360.0f) + 360.0f) % 360.0f);
-        double d2 = f3;
-        for (int i = 0; i < 24; i++) {
-            double cos = Math.cos(radians) * d2;
-            double sin = Math.sin(radians) * d2;
-            double d3 = f2;
-            double d4 = (0.2158037573d * sin) + (0.3963377774d * cos) + d3;
-            double d5 = (d3 - (0.1055613458d * cos)) - (0.0638541728d * sin);
-            double d6 = (d3 - (cos * 0.0894841775d)) - (sin * 1.291485548d);
-            double d7 = d4 * d4 * d4;
-            double d8 = d5 * d5 * d5;
-            double d9 = d6 * d6 * d6;
-            double d10 = (0.2309699292d * d9) + ((4.0767416621d * d7) - (3.3077115913d * d8));
-            double d11 = ((2.6097574011d * d8) + ((-1.2684380046d) * d7)) - (0.3413193965d * d9);
-            double d12 = (d9 * 1.707614701d) + ((d7 * (-0.0041960863d)) - (d8 * 0.7034186147d));
-            if (d10 >= -0.001d && d10 <= 1.001d && d11 >= -0.001d && d11 <= 1.001d && d12 >= -0.001d && d12 <= 1.001d) {
-                return Color.rgb(b(d10), b(d11), b(d12));
-            }
-            d2 *= 0.9d;
-        }
-        int b2 = b(f2 * f2 * f2);
-        return Color.rgb(b2, b2, b2);
-    }
-
-    public static float h(int i) {
-        float[] i2 = i(i);
-        float degrees = (float) Math.toDegrees(Math.atan2(i2[2], i2[1]));
-        if (degrees < 0.0f) {
-            return degrees + 360.0f;
-        }
-        return degrees;
-    }
-
-    public static float[] i(int i) {
-        double e2 = e(Color.red(i) / 255.0d);
-        double e3 = e(Color.green(i) / 255.0d);
-        double e4 = e(Color.blue(i) / 255.0d);
-        double cbrt = Math.cbrt((0.0514459929d * e4) + (0.5363325363d * e3) + (0.4122214708d * e2));
-        double cbrt2 = Math.cbrt((0.1073969566d * e4) + (0.6806995451d * e3) + (0.2119034982d * e2));
-        double cbrt3 = Math.cbrt((e4 * 0.6299787005d) + (e3 * 0.2817188376d) + (e2 * 0.0883024619d));
-        return new float[]{(float) (((0.793617785d * cbrt2) + (0.2104542553d * cbrt)) - (0.0040720468d * cbrt3)), (float) ((0.4505937099d * cbrt3) + ((1.9779984951d * cbrt) - (2.428592205d * cbrt2))), (float) (((cbrt2 * 0.7827717662d) + (cbrt * 0.0259040371d)) - (cbrt3 * 0.808675766d))};
+    public hn3(boolean[] zArr, ic7 ic7Var, y3d y3dVar, long j) {
+        this.d = zArr;
+        this.c = ic7Var;
+        this.e = y3dVar;
+        this.b = j;
     }
 }

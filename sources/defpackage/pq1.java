@@ -1,88 +1,70 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Rect;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 public final class pq1 implements View.OnTouchListener {
-    public View a;
-    public n8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final ru4 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final ImageView w;
-    public final zu1 x;
+    public final byte a;
+    public final int[] b;
+    public final Rect c;
+    public final Object d;
 
-    public pq1(zu1 zu1Var, ImageView imageView) {
-        this.x = zu1Var;
-        this.w = imageView;
-        ru4 ru4Var = new ru4((Context) null, new kj4(this, (byte) 13));
-        this.f = ru4Var;
-        this.h = new int[2];
-        ru4Var.v = true;
+    public pq1(db5 db5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = db5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
     @Override
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
-        }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (!rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    } else {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
+        ga5 ga5Var;
+        byte b = this.a;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = (zv1) obj;
+                if (motionEvent.getActionMasked() == 0) {
+                    m8 m8Var = zv1Var.h9;
+                    if (m8Var != null && m8Var.isShowing()) {
+                        View contentView = zv1Var.h9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            zv1Var.M5(true);
+                        }
                     }
+                } else if (motionEvent.getActionMasked() == 4) {
+                    zv1Var.M5(true);
                 }
-            }
+                return false;
+            default:
+                db5 db5Var = (db5) obj;
+                if (motionEvent.getActionMasked() == 0) {
+                    ga5 ga5Var2 = db5Var.U4;
+                    if (ga5Var2 != null && ga5Var2.isShowing()) {
+                        View contentView2 = db5Var.U4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            db5Var.U4.dismiss();
+                        }
+                    }
+                } else if (motionEvent.getActionMasked() == 4 && (ga5Var = db5Var.U4) != null && ga5Var.isShowing()) {
+                    db5Var.U4.dismiss();
+                }
+                return false;
         }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > hl.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > hl.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
-        }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            } else if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
-        }
-        return true;
+    }
+
+    public pq1(zv1 zv1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = zv1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

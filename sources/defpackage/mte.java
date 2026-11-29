@@ -1,37 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import java.nio.ByteBuffer;
 public abstract class mte {
-    public static int a(Context context) {
-        boolean z;
-        int i;
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
-            z = true;
-        } else {
-            z = false;
-        }
-        TypedValue typedValue = new TypedValue();
-        Resources resources = context.getResources();
-        if (z) {
-            i = 2131165335;
-        } else {
-            i = 2131165334;
-        }
-        resources.getValue(i, typedValue, true);
-        int i2 = typedValue.type;
-        if (i2 == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else if (i2 == 6) {
-            int i3 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i3, i3);
-        } else {
-            return -2;
-        }
-        return (int) fraction;
+    public static void a(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 1.073741824E9d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & 255));
+    }
+
+    public static void b(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 65536.0d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & 255));
+    }
+
+    public static void c(ByteBuffer byteBuffer, double d) {
+        short s = (short) (d * 256.0d);
+        byteBuffer.put((byte) ((65280 & s) >> 8));
+        byteBuffer.put((byte) (s & 255));
+    }
+
+    public static void d(int i, ByteBuffer byteBuffer) {
+        f((65535 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & 255));
+    }
+
+    public static void e(int i, ByteBuffer byteBuffer) {
+        d((16777215 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & 255));
+    }
+
+    public static void f(int i, ByteBuffer byteBuffer) {
+        byteBuffer.put((byte) (i & 255));
     }
 }

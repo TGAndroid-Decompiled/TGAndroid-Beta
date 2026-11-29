@@ -1,11 +1,17 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Application;
-public abstract class oo8 {
-    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
-        activity.getClass();
-        activityLifecycleCallbacks.getClass();
-        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
+import android.content.Context;
+import android.view.View;
+public final class oo8 extends View {
+    public final po8 a;
+
+    public oo8(po8 po8Var, Context context) {
+        super(context);
+        this.a = po8Var;
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oo8.draw(android.graphics.Canvas):void");
     }
 }

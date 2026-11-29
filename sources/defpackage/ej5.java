@@ -1,3 +1,15 @@
 package defpackage;
-public final class ej5 extends Exception {
+
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class ej5 implements lh4 {
+    public final String a;
+    public final List b;
+    public final boolean c;
+
+    public ej5(String str, List list, boolean z) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableList(list);
+        this.c = z;
+    }
 }

@@ -1,41 +1,38 @@
 package defpackage;
+public final class ud0 implements pd0 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-public final class ud0 implements xd0 {
-    public final yd0 a;
-    public final ksd[] b;
-    public final Runnable[] c;
-    public final lr5[] d;
+    public ud0(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+    }
 
-    public ud0(yd0 yd0Var, ksd[] ksdVarArr, Runnable[] runnableArr, lr5[] lr5VarArr) {
-        this.a = yd0Var;
-        this.b = ksdVarArr;
-        this.c = runnableArr;
-        this.d = lr5VarArr;
+    public final int a() {
+        int i = this.a;
+        if (i != 1935960438) {
+            if (i != 1935963489) {
+                if (i != 1937012852) {
+                    rid.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+                    return -1;
+                }
+                return 3;
+            }
+            return 1;
+        }
+        return 2;
     }
 
     @Override
-    public final void dispose() {
-        yd0 yd0Var = this.a;
-        ksd[] ksdVarArr = this.b;
-        Runnable[] runnableArr = this.c;
-        lr5[] lr5VarArr = this.d;
-        ksdVarArr[0] = null;
-        if (yd0Var.e.contains(runnableArr)) {
-            to3 to3Var = Utilities.e;
-            to3Var.getClass();
-            for (Runnable runnable : runnableArr) {
-                to3Var.a(runnable);
-            }
-            yd0Var.e.remove(runnableArr);
-        }
-        for (lr5 lr5Var : lr5VarArr) {
-            Bitmap bitmap = (Bitmap) yd0Var.b.remove(lr5Var);
-            yd0Var.c.remove(lr5Var);
-            if (bitmap != null) {
-                bitmap.recycle();
-            }
-        }
+    public final int getType() {
+        return 1752331379;
     }
 }

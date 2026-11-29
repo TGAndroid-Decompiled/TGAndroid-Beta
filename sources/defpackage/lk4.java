@@ -1,54 +1,27 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 public final class lk4 {
-    public final SparseBooleanArray a;
+    public final oj4 a;
+    public final uda b;
 
-    public lk4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
-    }
-
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        yve.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof lk4) {
-                lk4 lk4Var = (lk4) obj;
-                SparseBooleanArray sparseBooleanArray = lk4Var.a;
-                int i = Build.VERSION.SDK_INT;
-                SparseBooleanArray sparseBooleanArray2 = this.a;
-                if (i < 24) {
-                    if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                        for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                            if (a(i2) == lk4Var.a(i2)) {
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    return sparseBooleanArray2.equals(sparseBooleanArray);
-                }
-            }
-            return false;
+    public lk4(oj4 oj4Var, uda udaVar, sy2 sy2Var, sda sdaVar) {
+        oj4Var.getClass();
+        udaVar.getClass();
+        sy2Var.getClass();
+        sdaVar.getClass();
+        this.a = oj4Var;
+        this.b = udaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        oj4Var.a();
+        Context applicationContext = oj4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(sdaVar);
+            vxd.b(nhe.a(sy2Var), new kk4(this, sdaVar, null, (byte) 0));
+            return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i < 24) {
-            int size = sparseBooleanArray.size();
-            for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-                size = (size * 31) + a(i2);
-            }
-            return size;
-        }
-        return sparseBooleanArray.hashCode();
+        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
     }
 }

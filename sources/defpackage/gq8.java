@@ -1,52 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class gq8 implements md2 {
-    public final TLRPC.Chat a;
-    public final pd2 b;
-    public final ProfileActivity c;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
+public final class gq8 implements fw4, k99, ge5 {
+    public final iq8 a;
 
-    public gq8(ProfileActivity profileActivity, TLRPC.Chat chat, pd2 pd2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = pd2Var;
+    public gq8(iq8 iq8Var) {
+        this.a = iq8Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            this.a.a0();
         } else {
-            i = 9;
+            Long l = (Long) it.next();
+            throw null;
         }
-        undoView.m(j, user, i);
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            pd2 pd2Var = this.b;
-            if (pd2Var.R && pd2Var.getParentLayout() != null) {
-                for (e eVar : pd2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof wf1) {
-                        wf1 wf1Var = (wf1) eVar;
-                        wf1Var.Z0();
-                        hl.c3(new sa8(wf1Var, X1, chat, (byte) 9));
-                        return;
-                    }
-                }
+    public final boolean d(int i, View view) {
+        iq8 iq8Var = this.a;
+        if (i >= iq8Var.r && i < iq8Var.s) {
+            if (iq8Var.E) {
+                iq8Var.Z(Long.valueOf(iq8Var.getMessagesController().x0.keyAt(i - iq8Var.r)), view);
+                return true;
             }
+            throw null;
         }
+        return false;
+    }
+
+    @Override
+    public final Object j(Object obj) {
+        if (((Integer) obj).intValue() != this.a.x) {
+            return null;
+        }
+        return Integer.valueOf(brb.p1(0.12f, brb.w0(null, brb.p7, false)));
     }
 }

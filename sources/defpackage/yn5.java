@@ -1,20 +1,37 @@
 package defpackage;
+public final class yn5 extends yk6 {
+    public final byte g;
+    public final String h;
+    public final String i;
 
-import org.telegram.tgnet.TLRPC;
-public interface yn5 {
-    void H(float f);
+    public yn5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
 
-    void O(boolean z, boolean z2);
+    @Override
+    public final void a(ntd ntdVar) {
+        switch (this.g) {
+            case 0:
+                ntdVar.i(this);
+                return;
+            default:
+                ntdVar.s(this);
+                return;
+        }
+    }
 
-    void T();
-
-    void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean f();
-
-    fd8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean x();
+    @Override
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
+    }
 }

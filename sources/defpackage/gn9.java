@@ -1,23 +1,236 @@
 package defpackage;
-public final class gn9 {
-    public final byte a;
-    public final pq8 b;
 
-    public gn9(pq8 pq8Var, byte b) {
-        this.a = b;
-        this.b = pq8Var;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
+import org.telegram.tgnet.tl.TL_iv;
+public final class gn9 extends vm9 {
+    public final TL_iv.pageBlockMath X;
+    public final Bitmap Y;
+    public final int Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public int e0;
+    public float f0;
+    public int g0;
+    public boolean h0;
+    public int i0;
+    public final Paint j0;
+    public int k0;
+    public int l0;
+    public VelocityTracker m0;
+    public OverScroller n0;
+    public final pk7 o0;
+
+    public gn9(zn9 zn9Var, Rect rect, int i, TL_iv.pageBlockMath pageblockmath) {
+        super(zn9Var, rect, i);
+        n16 n16Var;
+        this.j0 = new Paint(3);
+        this.o0 = new pk7(this, (byte) 18);
+        this.X = pageblockmath;
+        int i2 = this.c;
+        this.b0 = i2;
+        if (!TextUtils.isEmpty(pageblockmath.source)) {
+            n16Var = n16.a(pageblockmath.source, hm.L(zn9Var.M + 4), false);
+        } else {
+            n16Var = null;
+        }
+        if (n16Var != null) {
+            this.Y = n16Var.a;
+            this.Z = n16Var.b;
+            this.a0 = n16Var.c;
+        }
+        int L = this.Z + (hm.L(0.0f) << 1);
+        this.c0 = L;
+        this.d0 = Math.max(0, L - i2);
     }
 
-    public final void a(Exception exc) {
-        byte b = this.a;
-        pq8 pq8Var = this.b;
-        switch (b) {
-            case 0:
-                ((jp9) pq8Var.b).i.post(new zo9(pq8Var, exc, (byte) 0));
-                return;
-            default:
-                ((jp9) pq8Var.b).i.post(new zo9(pq8Var, exc, (byte) 1));
-                return;
+    @Override
+    public final int H() {
+        Rect rect = this.b;
+        return rect.top + this.a0 + (hm.L(8.0f) << 1) + rect.bottom;
+    }
+
+    @Override
+    public final int I() {
+        return J();
+    }
+
+    @Override
+    public final int J() {
+        Rect rect = this.b;
+        return Math.min(this.b0, this.c0) + rect.left + rect.right;
+    }
+
+    @Override
+    public final boolean P() {
+        if (!this.h0) {
+            OverScroller overScroller = this.n0;
+            if (overScroller == null || overScroller.isFinished()) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void V(Canvas canvas) {
+        int i;
+        float f;
+        Canvas canvas2;
+        int i2;
+        int i3;
+        Bitmap bitmap = this.Y;
+        if (bitmap == null) {
+            return;
+        }
+        zn9 zn9Var = this.a;
+        boolean D = zn9Var.D();
+        wn3 wn3Var = zn9Var.z;
+        if (D) {
+            i = brb.Wc;
+        } else {
+            i = brb.Vc;
+        }
+        int v0 = brb.v0(i, zn9Var.D);
+        Paint paint = this.j0;
+        paint.setColor(v0);
+        int L = this.a0 + (hm.L(8.0f) << 1);
+        int i4 = this.d0;
+        Rect rect = this.b;
+        if (i4 > 0) {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(-zn9Var.S, 0.0f, ((zn9Var.C + zn9Var.T) - rect.left) - rect.right, L, 255, 31);
+            canvas2.save();
+            canvas2.translate(hm.L(0.0f) - this.e0, hm.L(8.0f));
+        } else {
+            f = 0.0f;
+            canvas2 = canvas;
+            canvas2.save();
+            canvas2.translate(((zn9Var.C / 2.0f) - rect.left) - (this.Z / 2.0f), hm.L(8.0f));
+        }
+        float f2 = f;
+        canvas2.drawBitmap(bitmap, f2, f2, paint);
+        if (i4 > 0) {
+            canvas2.restore();
+            RectF rectF = hm.P;
+            float f3 = L;
+            rectF.set(-zn9Var.S, f2, hm.L(12.0f) + i2, f3);
+            wn3Var.r(canvas2, rectF, 0, 1.0f);
+            rectF.set(i3 - hm.L(12.0f), f2, ((zn9Var.C + zn9Var.T) - rect.left) - rect.right, f3);
+            wn3Var.r(canvas2, rectF, 2, 1.0f);
+        }
+        canvas2.restore();
+    }
+
+    @Override
+    public final boolean X(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View view;
+        int i = 0;
+        int i2 = this.d0;
+        if (i2 > 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                if (this.i0 == 0 && (view = this.W) != null) {
+                    ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                    this.i0 = viewConfiguration.getScaledTouchSlop();
+                    this.k0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                    this.l0 = viewConfiguration.getScaledMaximumFlingVelocity();
+                }
+                OverScroller overScroller = this.n0;
+                if (overScroller == null && this.W != null) {
+                    overScroller = new OverScroller(this.W.getContext());
+                    this.n0 = overScroller;
+                }
+                if (overScroller != null && !overScroller.isFinished()) {
+                    this.n0.forceFinished(true);
+                }
+                this.f0 = motionEvent.getX();
+                this.g0 = this.e0;
+                this.h0 = false;
+                VelocityTracker velocityTracker2 = this.m0;
+                if (velocityTracker2 == null) {
+                    this.m0 = VelocityTracker.obtain();
+                } else {
+                    velocityTracker2.clear();
+                }
+                this.m0.addMovement(motionEvent);
+                return true;
+            } else if (actionMasked == 2) {
+                VelocityTracker velocityTracker3 = this.m0;
+                if (velocityTracker3 != null) {
+                    velocityTracker3.addMovement(motionEvent);
+                }
+                float x = motionEvent.getX() - this.f0;
+                if (!this.h0 && Math.abs(x) > this.i0) {
+                    this.h0 = true;
+                    Z(true);
+                }
+                if (this.h0) {
+                    int i3 = (int) (this.g0 - x);
+                    if (i3 >= 0) {
+                        i = i3;
+                    }
+                    if (i <= i2) {
+                        i2 = i;
+                    }
+                    if (i2 != this.e0) {
+                        this.e0 = i2;
+                        View view2 = this.W;
+                        if (view2 != null) {
+                            view2.invalidate();
+                            return true;
+                        }
+                    }
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                boolean z = this.h0;
+                this.h0 = false;
+                if (z) {
+                    Z(false);
+                    if (actionMasked == 1 && (velocityTracker = this.m0) != null && this.n0 != null && this.W != null) {
+                        velocityTracker.addMovement(motionEvent);
+                        this.m0.computeCurrentVelocity(1000, this.l0);
+                        float f = -this.m0.getXVelocity();
+                        if (Math.abs(f) > this.k0) {
+                            this.n0.fling(this.e0, 0, (int) f, 0, 0, this.d0, 0, 0);
+                            this.W.postOnAnimation(this.o0);
+                        }
+                    }
+                }
+                VelocityTracker velocityTracker4 = this.m0;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.recycle();
+                    this.m0 = null;
+                }
+                if (z || actionMasked == 1) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void j(SpannableStringBuilder spannableStringBuilder) {
+        TL_iv.pageBlockMath pageblockmath = this.X;
+        if (pageblockmath != null && !TextUtils.isEmpty(pageblockmath.source)) {
+            spannableStringBuilder.append((CharSequence) pageblockmath.source);
         }
     }
 }

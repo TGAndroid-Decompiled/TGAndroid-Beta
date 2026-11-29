@@ -1,53 +1,24 @@
 package defpackage;
-public final class is7 implements Runnable {
-    public final byte a;
-    public final ms7 b;
+public final class is7 extends l1a {
+    public final ns7 d;
 
-    public is7(ms7 ms7Var, byte b) {
-        this.a = b;
-        this.b = ms7Var;
+    public is7(ns7 ns7Var) {
+        this.d = ns7Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ms7 ms7Var = this.b;
-        switch (b) {
-            case 0:
-                if (ms7Var.k2) {
-                    ms7Var.k2 = false;
-                    ms7Var.c2.setLoading(false);
-                    ms7Var.b1();
-                    return;
-                }
-                return;
-            case 1:
-                if (!ms7Var.i2) {
-                    ms7Var.i2 = true;
-                    ms7Var.h2 = false;
-                    ms7Var.g2 = false;
-                    ms7Var.dismiss();
-                    Runnable runnable = ms7Var.q2;
-                    if (runnable != null) {
-                        runnable.run();
-                    }
-                }
-                if (!ms7Var.j2) {
-                    ms7Var.j2 = true;
-                    l65 l65Var = ms7Var.s2;
-                    if (l65Var != null) {
-                        l65Var.run();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                ms7Var.a1();
-                return;
-            default:
-                ms7Var.dismiss();
-                return;
+    public final void c(boolean z) {
+        this.d.a(!z);
+    }
+
+    @Override
+    public final CharSequence d() {
+        ns7 ns7Var = this.d;
+        sfc sfcVar = ns7Var.v0;
+        int i = ns7Var.I;
+        if (sfcVar != null) {
+            return (CharSequence) sfcVar.a(Integer.valueOf(i));
         }
+        return ns7Var.d(i);
     }
 }

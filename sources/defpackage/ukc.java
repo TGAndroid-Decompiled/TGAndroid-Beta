@@ -1,30 +1,14 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Intent;
-public final class ukc implements fd {
-    public final byte a;
-    public final Activity b;
-    public final Intent c;
+import java.util.LinkedHashMap;
+public final class ukc {
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    public ukc(Activity activity, Intent intent, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = intent;
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        Intent intent = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                activity.startActivity(intent);
-                return;
-            default:
-                activity.startActivity(intent);
-                return;
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        for (qkc qkcVar : linkedHashMap.values()) {
+            qkcVar.a();
         }
+        linkedHashMap.clear();
     }
 }

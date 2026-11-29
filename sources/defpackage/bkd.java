@@ -1,17 +1,42 @@
 package defpackage;
-public final class bkd implements zq7 {
-    public static final bkd a = new Object();
+public final class bkd implements oh1 {
+    public final tgd a;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)));
+    public bkd(tgd tgdVar) {
+        this.a = tgdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final void a(omd omdVar) {
+        hze.i(omdVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(omd omdVar) {
+        hze.i(omdVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(omd omdVar) {
+        hze.i(omdVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(omd omdVar) {
+        hze.i(omdVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj != null && bkd.class == obj.getClass() && this.a == ((bkd) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

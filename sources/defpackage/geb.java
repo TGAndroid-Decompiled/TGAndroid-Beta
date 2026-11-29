@@ -1,21 +1,12 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class geb {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class geb extends rm2 {
+    public final seb y0;
 
-    public geb(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    public geb(seb sebVar, Activity activity, tm0 tm0Var, FrameLayout frameLayout, f73 f73Var) {
+        super(activity, tm0Var, frameLayout, f73Var);
+        this.y0 = sebVar;
     }
 }

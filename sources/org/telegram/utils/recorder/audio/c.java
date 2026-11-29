@@ -42,8 +42,8 @@ public final class c implements Runnable {
                             long d = dVar.t.d();
                             dVar.x = elapsedRealtime;
                             if (d >= 0) {
-                                n20 n20Var = dVar.g;
-                                ((i30) n20Var.c).a((g30) n20Var.b, d);
+                                m30 m30Var = dVar.g;
+                                ((h40) m30Var.c).a((f40) m30Var.b, d);
                             }
                         }
                     }
@@ -55,15 +55,15 @@ public final class c implements Runnable {
                 }
                 return;
             default:
-                i30 i30Var = (i30) this.b;
-                g30 g30Var = (g30) this.c;
+                h40 h40Var = (h40) this.b;
+                f40 f40Var = (f40) this.c;
                 try {
-                    bArr = AudioRecorderNative.e(g30Var.b.getAbsolutePath());
+                    bArr = AudioRecorderNative.e(f40Var.b.getAbsolutePath());
                 } catch (Throwable th) {
-                    i30Var.h.a("waveform extraction failed", th);
+                    h40Var.h.a("waveform extraction failed", th);
                     bArr = null;
                 }
-                i30Var.i.post(new es6(i30Var, g30Var, bArr, (byte) 11));
+                h40Var.i.post(new bu6(h40Var, f40Var, bArr, (byte) 11));
                 return;
         }
     }

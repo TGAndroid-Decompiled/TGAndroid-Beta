@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class lpd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return xj1.b[c];
+public final class lpd implements et7 {
+    public static final lpd a = new Object();
+
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return (byte) 0;
+        throw new ClassCastException();
     }
 }

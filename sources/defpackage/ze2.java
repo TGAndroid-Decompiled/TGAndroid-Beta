@@ -1,62 +1,66 @@
 package defpackage;
 
-import android.os.SystemClock;
-public final class ze2 implements hm6 {
-    public long a;
-    public long b;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public abstract class ze2 extends FrameLayout {
+    public wlc a;
+    public float b;
     public boolean c;
-    public Object d;
-    public Object e;
+    public float d;
+    public ValueAnimator e;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((vgb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
         }
+        if (z) {
+            setVisibility(0);
+        }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new ft1(this, (byte) 9));
+        this.e.setInterpolator(r53.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new y7((byte) 19, this, z));
+        this.e.start();
     }
 
-    public final void b() {
-        if (!this.c) {
-            ((vgb) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
-            this.c = true;
-        }
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void c(of8 of8Var) {
-        if (this.c) {
-            a(g());
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        wlc wlcVar = this.a;
+        if (wlcVar != null) {
+            wlcVar.setPivotX(wlcVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(hm.R1(0.8f, 1.0f, f));
+            this.a.setScaleY(hm.R1(0.8f, 1.0f, f));
         }
-        this.e = of8Var;
+        setAlpha(f);
+        invalidate();
     }
 
-    @Override
-    public final of8 f() {
-        return (of8) this.e;
-    }
-
-    @Override
-    public final long g() {
-        long j;
-        long j2 = this.a;
-        if (this.c) {
-            ((vgb) this.d).getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-            of8 of8Var = (of8) this.e;
-            if (of8Var.a == 1.0f) {
-                j = gcc.T(elapsedRealtime);
-            } else {
-                j = elapsedRealtime * of8Var.c;
-            }
-            return j + j2;
-        }
-        return j2;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
+    public void setTabs(wlc wlcVar) {
+        this.a = wlcVar;
+        addView(wlcVar, dve.c(-1.0f, -1));
     }
 }

@@ -1,57 +1,41 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class v08 implements TextWatcher {
-    public final int a;
-    public final x08 b;
+import org.telegram.ui.PasscodeActivity;
+public final class v08 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public v08(x08 x08Var, int i) {
-        this.b = x08Var;
-        this.a = i;
+    public v08(PasscodeActivity passcodeActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        x08 x08Var = this.b;
-        if (!x08Var.I && (length = editable.length()) >= 1) {
-            int i = this.a;
-            if (length > 1) {
-                String obj = editable.toString();
-                x08Var.I = true;
-                for (int i2 = 0; i2 < Math.min(x08Var.P - i, length); i2++) {
-                    if (i2 == 0) {
-                        editable.replace(0, length, obj.substring(i2, i2 + 1));
-                    } else {
-                        x08Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    u76 u76Var = passcodeActivity.V;
+                    if (u76Var != null) {
+                        hm.c3(u76Var);
+                        passcodeActivity.V = null;
                     }
+                } else {
+                    passcodeActivity.finishFragment();
                 }
-                x08Var.I = false;
-            }
-            if (i != x08Var.P - 1) {
-                int i3 = i + 1;
-                EditTextBoldCursor editTextBoldCursor = x08Var.d[i3];
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                x08Var.d[i3].requestFocus();
-            }
-            int i4 = x08Var.P;
-            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-                code = x08Var.getCode();
-                if (code.length() == x08Var.P) {
-                    x08Var.h(null);
-                }
-            }
+                op7.e().k(51, new Object[0]);
+                return;
+            default:
+                passcodeActivity.x.e(true, z);
+                hm.r(passcodeActivity.U);
+                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

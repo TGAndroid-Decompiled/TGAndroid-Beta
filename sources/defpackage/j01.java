@@ -1,42 +1,17 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-public final class j01 implements DialogInterface.OnCancelListener {
+import java.util.Comparator;
+public final class j01 implements Comparator {
     public final byte a;
-    public final int b;
+    public final Object b;
 
-    public j01(int i, byte b) {
+    public j01(Object obj, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = obj;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(yac.t0).cancelRequest(i, true);
-                return;
-            default:
-                ob6 D0 = ob6.D0();
-                if (i != 0) {
-                    Iterator it = D0.T.entrySet().iterator();
-                    while (it.hasNext()) {
-                        lb6 lb6Var = (lb6) ((Map.Entry) it.next()).getValue();
-                        if (lb6Var.c == i) {
-                            ConnectionsManager.getInstance(lb6Var.d).cancelRequest(i, true);
-                            it.remove();
-                            lb6Var.a();
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
-        }
+    public final int compare(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j01.compare(java.lang.Object, java.lang.Object):int");
     }
 }

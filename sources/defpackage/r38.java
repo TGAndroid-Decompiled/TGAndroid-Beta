@@ -1,15 +1,17 @@
 package defpackage;
-public final class r38 implements pcc {
-    public final byte a;
-    public final s38 b;
 
-    public r38(s38 s38Var, byte b) {
-        this.a = b;
-        this.b = s38Var;
-    }
+import java.util.Arrays;
+import java.util.Vector;
+public final class r38 {
+    public double a;
+    public Vector b;
+    public int c;
+    public float d;
+    public v11 e;
 
-    @Override
-    public final void a(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r38.a(java.lang.Object):void");
+    public r38(hj8[] hj8VarArr) {
+        Vector vector = new Vector();
+        this.b = vector;
+        vector.addAll(Arrays.asList(hj8VarArr));
     }
 }

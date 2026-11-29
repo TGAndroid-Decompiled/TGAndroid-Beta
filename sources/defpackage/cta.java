@@ -1,33 +1,29 @@
 package defpackage;
+public final class cta implements fy2, cz2 {
+    public final fy2 a;
+    public final sy2 b;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.TextView;
-public final class cta extends TextView {
-    public final float a;
-
-    public cta(Context context, float f) {
-        super(context);
-        this.a = f;
+    public cta(fy2 fy2Var, sy2 sy2Var) {
+        this.a = fy2Var;
+        this.b = sy2Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float measureText;
-        float f;
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f2 = this.a;
-            textPaint.setTextSize(f2);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f2 = (float) Math.floor((f2 * f) / measureText);
-            }
-            if (getTextSize() != f2) {
-                setTextSize(0, f2);
-            }
+    public final cz2 getCallerFrame() {
+        fy2 fy2Var = this.a;
+        if (fy2Var instanceof cz2) {
+            return (cz2) fy2Var;
         }
-        super.onMeasure(i, i2);
+        return null;
+    }
+
+    @Override
+    public final sy2 getContext() {
+        return this.b;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

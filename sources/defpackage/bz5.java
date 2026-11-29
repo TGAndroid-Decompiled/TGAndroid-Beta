@@ -1,12 +1,12 @@
 package defpackage;
+public interface bz5 extends zy5, lt4 {
+    boolean isExternal();
 
-import android.graphics.PointF;
-public final class bz5 {
-    public final PointF a;
-    public final int b;
+    boolean isInfix();
 
-    public bz5(PointF pointF, int i) {
-        this.a = pointF;
-        this.b = i;
-    }
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

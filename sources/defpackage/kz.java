@@ -2,16 +2,32 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class kz extends View {
-    public final float a;
+public final class kz implements View.OnClickListener {
+    public final byte a;
+    public final Context b;
+    public final wqb c;
 
-    public kz(Context context, float f) {
-        super(context);
-        this.a = f;
+    public kz(Context context, wqb wqbVar, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = wqbVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.a), 1073741824), i2);
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                new y1b(this.b, this.c).show();
+                return;
+            case 1:
+                new y1b(this.b, this.c).show();
+                return;
+            case 2:
+                new y1b(this.b, this.c).show();
+                return;
+            default:
+                new y1b(this.b, this.c).show();
+                return;
+        }
     }
 }

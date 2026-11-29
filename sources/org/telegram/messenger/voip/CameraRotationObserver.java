@@ -63,7 +63,7 @@ public final class CameraRotationObserver implements CapturerObserver {
             displayRotation = (360 - displayRotation) % 360;
         }
         synchronized (this) {
-            if (w96.N == null && (orientationHelper = this.orientationHelper) != null) {
+            if (wb6.N == null && (orientationHelper = this.orientationHelper) != null) {
                 i = orientationHelper.getOrientation();
             } else {
                 i = 0;

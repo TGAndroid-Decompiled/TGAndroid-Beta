@@ -1,164 +1,112 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class qa4 extends h05 implements k59 {
-    public static final zn l = new zn("Fido.FIDO2_API", new rr5((byte) 22), new Object());
-    public static final zn m = new zn("IdentityCredentials.API", new rr5((byte) 0), new Object());
-    public static final zn n = new zn("ClientNotification.API", new rr5((byte) 5), new Object());
-    public static final zn o = new zn("ClientTelemetry.API", new rr5((byte) 6), new Object());
-    public static final zn p = new zn("ModuleInstall.API", new rr5((byte) 4), new Object());
-    public static final zn q = new zn("SmsRetriever.API", new rr5((byte) 11), new Object());
-    public static final zn r = new zn("LocationServices.API", new rr5((byte) 14), new Object());
-    public static final zn s = new zn("RecaptchaBase.API", new rr5((byte) 19), new Object());
-    public static final zn t = new zn("CloudMessaging.API", new rr5((byte) 17), new Object());
-    public static final zn u = new zn("CastApi.API", new rr5((byte) 20), new Object());
-    public static byte v = 1;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
+public final class qa4 extends dbc {
+    public static final int b = 0;
 
-    public qa4(Context context, g05 g05Var) {
-        super(context, qwc.a, pwc.a, g05Var);
+    static {
+        dbc.h(new dbc());
     }
 
-    public final Task f(yt7... yt7VarArr) {
-        boolean z;
-        if (yt7VarArr.length > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        xve.a("Please provide at least one OptionalModuleApi.", z);
-        for (yt7 yt7Var : yt7VarArr) {
-            xve.i(yt7Var, "Requested API must not be null.");
-        }
-        fo b = fo.b(Arrays.asList(yt7VarArr), false);
-        if (b.a.isEmpty()) {
-            return Tasks.forResult(new wg7(0, true));
-        }
-        wjb b2 = xjb.b();
-        b2.c = new a94[]{nid.a};
-        b2.d = (char) 27301;
-        b2.b = false;
-        b2.a = new zhc(this, b, false, (byte) 6);
-        return e(0, b2.a());
-    }
-
-    public final Task g(GetCredentialRequest getCredentialRequest) {
-        wjb b = xjb.b();
-        b.c = new a94[]{cjd.a};
-        b.a = new uae(getCredentialRequest, (byte) 3);
-        b.d = (char) 32701;
-        Task e = e(0, b.a());
-        e.getClass();
-        return e;
-    }
-
-    public final Intent h() {
-        int l2 = l();
-        int i = l2 - 1;
-        if (l2 != 0) {
-            wn wnVar = this.e;
-            Context context = this.a;
-            if (i != 2) {
-                if (i != 3) {
-                    y8d.a.a("getNoImplementationSignInIntent()", new Object[0]);
-                    Intent a = y8d.a(context, (GoogleSignInOptions) wnVar);
-                    a.setAction("com.google.android.gms.auth.NO_IMPL");
-                    return a;
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        Drawable drawable;
+        ta4 ta4Var = (ta4) view;
+        ra4 ra4Var = (ra4) ebcVar.H;
+        int i = ta4.e;
+        ArrayList arrayList = ta4Var.d;
+        int i2 = 0;
+        if (arrayList != null) {
+            ArrayList arrayList2 = ra4Var.a;
+            if (arrayList.equals(arrayList2)) {
+                while (i2 < arrayList2.size()) {
+                    int i3 = i2 + 1;
+                    sa4 sa4Var = (sa4) ta4Var.getChildAt(i3);
+                    int i4 = ((TL_feed.InterestCategory) arrayList2.get(i2)).id;
+                    sa4Var.a(ra4Var.b.contains(Integer.valueOf(i4)), true);
+                    sa4Var.setOnClickListener(new w0(ra4Var, i4, (byte) 7));
+                    i2 = i3;
                 }
-                return y8d.a(context, (GoogleSignInOptions) wnVar);
+                return;
             }
-            y8d.a.a("getFallbackSignInIntent()", new Object[0]);
-            Intent a2 = y8d.a(context, (GoogleSignInOptions) wnVar);
-            a2.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
-            return a2;
         }
-        throw null;
-    }
-
-    public final Task i(ikb ikbVar) {
-        wjb b = xjb.b();
-        b.c = new a94[]{mid.a};
-        b.b = false;
-        b.a = new ve9(ikbVar, (byte) 22);
-        return e(2, b.a());
-    }
-
-    public final void j(LocationRequest locationRequest, r05 r05Var, Looper looper) {
-        if (looper == null) {
-            looper = Looper.myLooper();
-            xve.i(looper, "invalid null looper");
+        ta4Var.d = new ArrayList(ra4Var.a);
+        while (ta4Var.getChildCount() > 1) {
+            ta4Var.removeViewAt(ta4Var.getChildCount() - 1);
         }
-        a86 T = aj3.T(looper, r05Var, r05.class.getSimpleName());
-        rx rxVar = new rx(this, T);
-        zhc zhcVar = new zhc(rxVar, locationRequest, false, (byte) 10);
-        ?? obj = new Object();
-        obj.e = true;
-        obj.a = zhcVar;
-        obj.b = rxVar;
-        obj.c = T;
-        obj.f = (short) 2436;
-        b(obj.a());
-    }
-
-    public final Task k() {
-        boolean z;
-        BasePendingResult basePendingResult;
-        if (l() == 3) {
-            z = true;
-        } else {
-            z = false;
-        }
-        y8d.a.a("Signing out", new Object[0]);
-        y8d.b(this.a);
-        o6d o6dVar = this.i;
-        if (z) {
-            BasePendingResult e2bVar = new e2b(o6dVar, (byte) 0);
-            e2bVar.a(Status.e);
-            basePendingResult = e2bVar;
-        } else {
-            w8d w8dVar = new w8d(o6dVar, (byte) 0);
-            o6dVar.b.d(1, w8dVar);
-            basePendingResult = w8dVar;
-        }
-        return pgd.a(basePendingResult, new uif((byte) 29));
-    }
-
-    public final synchronized int l() {
-        byte b;
-        b = v;
-        if (b == 1) {
-            Context context = this.a;
-            i05 i05Var = i05.e;
-            int c = i05Var.c(context, 12451000);
-            if (c == 0) {
-                b = 4;
-                v = (byte) 4;
-            } else if (i05Var.a(c, context, null) == null && vs3.a(context, "com.google.android.gms.auth.api.fallback") != 0) {
-                b = 3;
-                v = (byte) 3;
+        ArrayList arrayList3 = ra4Var.a;
+        int size = arrayList3.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = arrayList3.get(i5);
+            i5++;
+            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
+            sa4 sa4Var2 = new sa4(ta4Var, ta4Var.getContext());
+            sa4Var2.setTextSize(13.0f);
+            sa4Var2.setTypeface(hm.o());
+            sa4Var2.setIncludeFontPadding(false);
+            sa4Var2.setGravity(17);
+            sa4Var2.setText(interestCategory.title);
+            sa4Var2.setPadding(hm.L(8.0f), 0, hm.L(11.0f), 0);
+            if (interestCategory.emoji_document_id != 0) {
+                um umVar = new um(hm.L(19.0f), sa4Var2);
+                sa4Var2.a = umVar;
+                umVar.y = Integer.valueOf(ta4Var.c);
+                sa4Var2.a.j(interestCategory.emoji_document_id, false);
+                drawable = sa4Var2.a;
             } else {
-                b = 2;
-                v = (byte) 2;
+                String str = interestCategory.emoji;
+                if (str != null) {
+                    drawable = uw3.g(str);
+                    if (drawable == null) {
+                        drawable = uw3.g(interestCategory.emoji.replace("️", ""));
+                    }
+                    if (drawable == null) {
+                        sa4Var2.setText(interestCategory.emoji + " " + interestCategory.title);
+                    }
+                } else {
+                    drawable = null;
+                }
             }
+            if (drawable != null) {
+                drawable.setBounds(0, 0, hm.L(19.0f), hm.L(19.0f));
+                sa4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
+                sa4Var2.setCompoundDrawablePadding(hm.L(5.0f));
+            }
+            sa4Var2.a(ra4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
+            s1f.a(sa4Var2);
+            sa4Var2.setContentDescription(interestCategory.title);
+            sa4Var2.setOnClickListener(new sf3(ra4Var, interestCategory, (byte) 11));
+            ta4Var.addView(sa4Var2);
         }
-        return b;
     }
 
-    public final Task m(String[] strArr) {
-        wjb b = xjb.b();
-        b.a = new uae(this, strArr);
-        b.c = new a94[]{zid.b};
-        b.b = false;
-        b.d = (char) 8425;
-        return e(0, b.a());
+    @Override
+    public final boolean c(ebc ebcVar, ebc ebcVar2) {
+        ra4 ra4Var = (ra4) ebcVar.H;
+        ra4 ra4Var2 = (ra4) ebcVar2.H;
+        if (ra4Var.a.equals(ra4Var2.a) && ra4Var.b.equals(ra4Var2.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new ta4(i, wqbVar, context);
+    }
+
+    @Override
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        return true;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

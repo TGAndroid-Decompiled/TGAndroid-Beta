@@ -1,68 +1,101 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class t42 implements pt2 {
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+public final class t42 implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
+    public final s67 b;
+    public final boolean c;
+    public final ViewGroup d;
+    public final t99 e;
 
-    public t42(byte b) {
+    public t42(t99 t99Var, ViewGroup viewGroup, s67 s67Var, boolean z, byte b) {
         this.a = b;
+        this.e = t99Var;
+        this.d = viewGroup;
+        this.b = s67Var;
+        this.c = z;
     }
 
     @Override
-    public final void accept(Object obj) {
-        boolean z;
-        boolean z2;
-        long j;
-        boolean z3 = true;
-        switch (this.a) {
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        t99 t99Var = this.e;
+        ViewGroup viewGroup = this.d;
+        s67 s67Var = this.b;
+        boolean z = this.c;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                boolean z4 = ChatAttachAlertPhotoLayout.r1;
-                if (view instanceof d88) {
-                    d88 d88Var = (d88) view;
-                    if (d88Var.getPhotoEntry() != null && d88Var.getPhotoEntry().M) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    d88Var.c(z, Float.valueOf(250.0f));
-                    if (d88Var.getPhotoEntry() != null && d88Var.getPhotoEntry().c()) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    d88Var.setHighQuality(z2);
-                    if (d88Var.getPhotoEntry() != null) {
-                        j = d88Var.getPhotoEntry().N;
-                    } else {
-                        j = 0;
-                    }
-                    if (ChatAttachAlertPhotoLayout.t1.size() <= 1) {
-                        z3 = false;
-                    }
-                    d88Var.f(j, z3);
-                    return;
+                tha thaVar = (tha) viewGroup;
+                thaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                u42 u42Var = (u42) t99Var;
+                wh4 wh4Var = u42Var.I;
+                v42 v42Var = u42Var.Y;
+                if (v42Var.b.U2.z()) {
+                    int e1 = s67Var.e1();
+                    wh4Var.a = s67.B0(s67Var.k);
+                    wh4Var.b = e1;
+                    thaVar.b(v42Var.U.containsKey(wh4Var), z);
+                } else {
+                    thaVar.b(false, z);
                 }
-                return;
+                return true;
             case 1:
-                TLRPC.User user = (TLRPC.User) obj;
-                return;
+                xg3 xg3Var = (xg3) viewGroup;
+                xg3Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                fi4 fi4Var = ((xh4) t99Var).c;
+                if (fi4Var.p0.u()) {
+                    wh4 wh4Var2 = fi4Var.T;
+                    int e12 = s67Var.e1();
+                    wh4Var2.a = s67.B0(s67Var.k);
+                    wh4Var2.b = e12;
+                    xg3Var.e0(fi4Var.p0.d(fi4Var.T), z);
+                } else {
+                    xg3Var.e0(false, z);
+                }
+                return true;
             case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof nw9) {
-                    ((nw9) view2).a(false, true);
-                    return;
+                tha thaVar2 = (tha) viewGroup;
+                thaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
+                fi4 fi4Var2 = ((zh4) t99Var).w;
+                if (fi4Var2.p0.u()) {
+                    wh4 wh4Var3 = fi4Var2.T;
+                    int e13 = s67Var.e1();
+                    wh4Var3.a = s67.B0(s67Var.k);
+                    wh4Var3.b = e13;
+                    thaVar2.b(fi4Var2.p0.d(fi4Var2.T), z);
+                } else {
+                    thaVar2.b(false, z);
                 }
-                return;
+                return true;
+            case 3:
+                pha phaVar = (pha) viewGroup;
+                phaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                fi4 fi4Var3 = ((zh4) t99Var).w;
+                if (fi4Var3.p0.u()) {
+                    wh4 wh4Var4 = fi4Var3.T;
+                    int e14 = s67Var.e1();
+                    wh4Var4.a = s67.B0(s67Var.k);
+                    wh4Var4.b = e14;
+                    phaVar.e(fi4Var3.p0.d(fi4Var3.T), z);
+                } else {
+                    phaVar.e(false, z);
+                }
+                return true;
             default:
-                View view3 = (View) obj;
-                if (view3 instanceof nw9) {
-                    ((nw9) view3).a(false, true);
-                    return;
+                wha whaVar = (wha) viewGroup;
+                whaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                fi4 fi4Var4 = ((bi4) t99Var).w;
+                if (fi4Var4.p0.u()) {
+                    wh4 wh4Var5 = fi4Var4.T;
+                    int e15 = s67Var.e1();
+                    wh4Var5.a = s67.B0(s67Var.k);
+                    wh4Var5.b = e15;
+                    whaVar.f(fi4Var4.p0.d(fi4Var4.T), z);
+                } else {
+                    whaVar.f(false, z);
                 }
-                return;
+                return true;
         }
     }
 }

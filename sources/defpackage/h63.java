@@ -1,51 +1,88 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.DesugarTimeZone;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class h63 implements iy7 {
-    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class h63 extends g4a {
+    public final x69 f2;
+    public final e g2;
+    public final l63 h2;
+
+    public h63(l63 l63Var, e eVar, Context context, int i, boolean z, wqb wqbVar, x69 x69Var, e eVar2) {
+        super(eVar, context, false, null, i, z, wqbVar, 16);
+        this.h2 = l63Var;
+        this.f2 = x69Var;
+        this.g2 = eVar2;
+    }
 
     @Override
-    public final Object I(Uri uri, l73 l73Var) {
-        long j;
-        long parseLong;
-        String readLine = new BufferedReader(new InputStreamReader(l73Var, StandardCharsets.UTF_8)).readLine();
-        try {
-            Matcher matcher = a.matcher(readLine);
-            if (matcher.matches()) {
-                String group = matcher.group(1);
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-                simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-                long time = simpleDateFormat.parse(group).getTime();
-                if (!"Z".equals(matcher.group(2))) {
-                    if ("+".equals(matcher.group(4))) {
-                        j = 1;
-                    } else {
-                        j = -1;
-                    }
-                    long parseLong2 = Long.parseLong(matcher.group(5));
-                    String group2 = matcher.group(7);
-                    if (TextUtils.isEmpty(group2)) {
-                        parseLong = 0;
-                    } else {
-                        parseLong = Long.parseLong(group2);
-                    }
-                    time -= (((parseLong2 * 60) + parseLong) * 60000) * j;
-                }
-                return Long.valueOf(time);
+    public final void l() {
+        this.h2.a.invalidate();
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        long longValue;
+        su suVar = this.h2.c;
+        x69 x69Var = this.f2;
+        e eVar = this.g2;
+        if (eVar != null && !x69Var.B0 && x69Var.getWindowType() != 13 && !aec.h(eVar.getCurrentAccount()).p()) {
+            try {
+                suVar.performHapticFeedback(3);
+            } catch (Exception unused) {
             }
-            throw hy7.b("Couldn't parse timestamp: " + readLine, null);
-        } catch (ParseException e) {
-            throw hy7.b(null, e);
+            new d41(suVar, null).r(document, hm.S2(nd6.M0(2131743484, null)), nd6.M0(2131746730, null), new rd2(this, (byte) 25)).j();
+        } else if (l == null && document == null) {
+        } else {
+            if (document != null) {
+                wm.g(aec.t0).e(document);
+            }
+            if (l == null) {
+                longValue = document.id;
+            } else {
+                longValue = l.longValue();
+            }
+            ?? obj = new Object();
+            obj.g = longValue;
+            obj.h = longValue;
+            x69Var.i(view, obj, false);
+            hm.t1(suVar);
         }
+    }
+
+    @Override
+    public final void p() {
+        l63 l63Var = this.h2;
+        if (!l63Var.w) {
+            l63Var.w = true;
+            if (!l63Var.d) {
+                l63Var.b.updateViewLayout(l63Var.c, l63Var.b(true));
+            }
+            e eVar = this.g2;
+            if (eVar instanceof zv1) {
+                ((zv1) eVar).fa();
+            }
+            x69 x69Var = this.f2;
+            if (x69Var.getDelegate() != null) {
+                x69Var.getDelegate().c();
+            }
+        }
+    }
+
+    @Override
+    public final void q(p3a p3aVar, l79 l79Var) {
+        this.f2.i(p3aVar, l79Var, false);
+        hm.t1(this.h2.c);
+    }
+
+    @Override
+    public final boolean t() {
+        x69 x69Var = this.f2;
+        if (x69Var.getDelegate() != null) {
+            return x69Var.getDelegate().c();
+        }
+        return false;
     }
 }

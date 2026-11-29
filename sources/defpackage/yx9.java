@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
-public final class yx9 implements kcc {
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class yx9 extends Activity {
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ClickableSpan clickableSpan = (ClickableSpan) obj;
-        TextView textView = (TextView) obj2;
-        Runnable runnable = (Runnable) obj3;
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
+        }
+        finish();
     }
 }

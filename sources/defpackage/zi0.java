@@ -1,53 +1,23 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-public final class zi0 implements Executor {
+import java.util.List;
+public final class zi0 implements cj0, v09 {
     public final byte a;
-    public final Handler b;
+    public final dj0 b;
 
-    public zi0(byte b) {
+    public zi0(dj0 dj0Var, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new Handler(Looper.getMainLooper());
-                return;
-            default:
-                this.b = new Handler(Looper.getMainLooper());
-                return;
-        }
+        this.b = dj0Var;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Handler handler = this.b;
-        switch (b) {
-            case 0:
-                handler.post(runnable);
-                return;
-            case 1:
-                handler.post(runnable);
-                return;
-            case 2:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-            default:
-                runnable.getClass();
-                if (handler.post(runnable)) {
-                    return;
-                }
-                throw new RejectedExecutionException(handler + " is shutting down");
-        }
+    public final void a(gj0 gj0Var, List list) {
+        this.b.m(gj0Var, list, null);
     }
 
-    public zi0(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
+    @Override
+    public final void b(gj0 gj0Var, List list) {
+        byte b = this.a;
+        this.b.n(gj0Var, list);
     }
 }

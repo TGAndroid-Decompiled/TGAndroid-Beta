@@ -1,35 +1,25 @@
 package defpackage;
-public final class ky6 implements Runnable {
+
+import android.os.Bundle;
+public final class ky6 {
     public final byte a;
-    public final qy6 b;
-    public final og8 c;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    public ky6(qy6 qy6Var, og8 og8Var, byte b) {
-        this.a = b;
-        this.b = qy6Var;
-        this.c = og8Var;
-    }
-
-    @Override
-    public final void run() {
-        asb asbVar;
-        byte b = this.a;
-        og8 og8Var = this.c;
-        qy6 qy6Var = this.b;
-        switch (b) {
-            case 0:
-                qy6Var.p.N(qy6Var.f0(og8Var));
-                guc gucVar = qy6Var.l;
-                if (og8Var.q().a(17)) {
-                    asbVar = og8Var.y0();
-                } else {
-                    asbVar = asb.a;
-                }
-                gucVar.D(asbVar);
-                return;
-            default:
-                qy6Var.p.N(qy6Var.f0(og8Var));
-                return;
+    public ky6(jy6 jy6Var) {
+        Bundle bundle;
+        this.a = jy6Var.a;
+        this.b = jy6Var.b;
+        this.c = jy6Var.c;
+        this.d = jy6Var.d;
+        Bundle bundle2 = jy6Var.e;
+        if (bundle2 == null) {
+            bundle = Bundle.EMPTY;
+        } else {
+            bundle = new Bundle(bundle2);
         }
+        this.e = bundle;
     }
 }

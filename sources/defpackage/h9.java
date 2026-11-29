@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class h9 {
+public final class h9 implements xo7 {
+    public static final h9 a = new Object();
+
+    public final String toString() {
+        return "Active";
+    }
 }

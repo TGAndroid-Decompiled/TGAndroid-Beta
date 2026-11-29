@@ -1,82 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public abstract class dw5 extends nx0 {
-    public boolean l1;
+public final class dw5 implements Animator.AnimatorListener {
+    public final int E;
+    public final xa9 F;
+    public final hw5 G;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final xa9 e;
+    public final byte f;
+    public final ValueAnimator h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w = false;
+    public boolean x = false;
+    public float y;
 
-    public dw5(Context context, TLRPC.Chat chat) {
-        super(context, true);
-        this.w0 = false;
-        this.v0 = false;
-        LinearLayout j = uh9.j(context, 1);
-        this.O = j;
-        de0 de0Var = new de0(context);
-        de0Var.setRoundRadius(hl.L(45.0f));
-        j.addView(de0Var, tre.t(90, 90, 49, 0, 29, 0, 0));
-        de0Var.f(chat, new rb0(chat));
-        TextView textView = new TextView(context);
-        ik8.v(textView, 1, 18.0f);
-        yob.X(textView, aob.j5, null);
-        textView.setGravity(1);
-        TextView m = ik8.m(j, textView, tre.t(-2, -2, 49, 17, 24, 17, 0), context);
-        m.setTextSize(1, 14.0f);
-        yob.X(m, aob.r5, null);
-        m.setGravity(1);
-        j.addView(m, tre.t(-2, -2, 49, 30, 8, 30, 0));
-        vc2 g1 = uc7.s1(k5.a(this.a).a).g1(chat.id, false, null);
-        if (g1 != null) {
-            if (TextUtils.isEmpty(g1.b.title)) {
-                textView.setText(chat.title);
-            } else {
-                textView.setText(g1.b.title);
-            }
-            int i = g1.b.participants_count;
-            if (i == 0) {
-                m.setText(ob6.M0(2131747917, null));
-            } else {
-                m.setText(ob6.G(i, "Participants", new Object[0]));
-            }
-        } else {
-            textView.setText(chat.title);
-            m.setText(ob6.M0(2131747917, null));
-        }
-        ?? frameLayout = new FrameLayout(context);
-        View view = new View(context);
-        frameLayout.a = view;
-        view.setBackground(rnb.f(aob.Fi, 4.0f));
-        frameLayout.addView(view, tre.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView2 = new TextView(context);
-        frameLayout.b = textView2;
-        textView2.setLines(1);
-        textView2.setSingleLine(true);
-        textView2.setGravity(1);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setGravity(17);
-        qd4.w(textView2, aob.Ji, null, 1, 14.0f);
-        frameLayout.addView(textView2, tre.e(-2, -2, 17));
-        frameLayout.setBackground(null);
-        if (xc2.W(chat)) {
-            frameLayout.setText(ob6.M0(2131743127, null));
-        } else {
-            frameLayout.setText(ob6.M0(2131743017, null));
-        }
-        view.setOnClickListener(new sa5(this, (byte) 13));
-        j.addView((View) frameLayout, tre.t(-1, 50, 51, 0, 30, 0, 0));
+    public dw5(hw5 hw5Var, xa9 xa9Var, int i, float f, float f2, float f3, float f4, int i2, xa9 xa9Var2) {
+        this.G = hw5Var;
+        this.E = i2;
+        this.F = xa9Var2;
+        this.f = i;
+        this.e = xa9Var;
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new cf0(this, (byte) 7));
+        ofFloat.setTarget(xa9Var.a);
+        ofFloat.addListener(this);
+        this.y = 0.0f;
     }
 
-    public abstract void E0();
+    public final void a(Animator animator) {
+        if (!this.x) {
+            this.e.q(true);
+        }
+        this.x = true;
+    }
 
     @Override
-    public final void H() {
-        super.H();
-        if (this.l1) {
-            E0();
+    public final void onAnimationCancel(Animator animator) {
+        this.y = 1.0f;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        a(animator);
+        if (!this.w) {
+            int i = this.E;
+            xa9 xa9Var = this.F;
+            hw5 hw5Var = this.G;
+            if (i <= 0) {
+                hw5Var.y.a(hw5Var.I, xa9Var);
+            } else {
+                hw5Var.a.add(xa9Var.a);
+                this.n = true;
+                if (i > 0) {
+                    hw5Var.I.post(new zt4(hw5Var, this, i));
+                }
+            }
+            View view = hw5Var.N;
+            View view2 = xa9Var.a;
+            if (view == view2 && view2 == view) {
+                hw5Var.N = null;
+            }
         }
+    }
+
+    @Override
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
     }
 }

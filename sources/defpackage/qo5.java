@@ -1,75 +1,41 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class qo5 extends ig0 implements Serializable {
-    public final transient o99 e;
-    public final transient int f;
+import android.net.Uri;
+import android.os.AsyncTask;
+import java.net.HttpURLConnection;
+public final class qo5 extends AsyncTask {
+    public final ro5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
+    public final boolean d;
+    public final dp5 e;
 
-    public qo5(o99 o99Var, int i) {
-        this.e = o99Var;
-        this.f = i;
+    public qo5(dp5 dp5Var, ro5 ro5Var) {
+        this.e = dp5Var;
+        this.a = ro5Var;
+        this.d = Uri.parse(ro5Var.i.g).getQueryParameter("s") != null;
     }
 
     @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
-            return true;
+    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qo5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        this.e.s.c(new po5(this, (byte) 0));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        dp5 dp5Var = this.e;
+        aq3 aq3Var = dp5Var.s;
+        if (str != null) {
+            aq3Var.c(new hi5(this, str, (byte) 7));
+        } else if (this.b) {
+            aq3Var.c(new go5(dp5Var, this.a.e, (byte) 1));
         }
-        return false;
-    }
-
-    @Override
-    public final Collection e() {
-        return new vo5(this);
-    }
-
-    @Override
-    public final Collection g() {
-        return (jo5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new uo5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        po5 po5Var = (po5) this.e.get(obj);
-        if (po5Var == null) {
-            no5 no5Var = po5.b;
-            return j99.e;
-        }
-        return po5Var;
-    }
-
-    @Override
-    public final Set j() {
-        o99 o99Var = this.e;
-        bp5 bp5Var = o99Var.b;
-        if (bp5Var == null) {
-            m99 d = o99Var.d();
-            o99Var.b = d;
-            return d;
-        }
-        return bp5Var;
-    }
-
-    @Override
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int l() {
-        return this.f;
-    }
-
-    @Override
-    public to5 a() {
-        return this.e;
+        aq3Var.c(new po5(this, (byte) 1));
     }
 }

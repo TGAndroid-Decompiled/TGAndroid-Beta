@@ -23,7 +23,7 @@ public final class r1 extends ClickableSpan {
 
     @Override
     public final void onClick(View view) {
-        v21 b;
+        v31 b;
         switch (this.a) {
             case 0:
                 t1 t1Var = (t1) this.c;
@@ -32,93 +32,93 @@ public final class r1 extends ClickableSpan {
             case 1:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (d31.a((ve1) this.c)) {
-                        d31.j((ve1) this.c).j();
+                    if (d41.a((vf1) this.c)) {
+                        d41.j((vf1) this.c).j();
                         return;
                     }
                     return;
                 } catch (Exception e) {
-                    cc4.g(e, true);
+                    fd4.g(e, true);
                     return;
                 }
             case 2:
-                Context context = ((te1) this.c).getContext();
-                m01.u(context, "https://fragment.com/username/" + ((String) this.b));
+                Context context = ((tf1) this.c).getContext();
+                m11.u(context, "https://fragment.com/username/" + ((String) this.b));
                 return;
             case 3:
-                dl1 dl1Var = (dl1) this.c;
-                if (dl1Var.g1 != null) {
-                    dl1Var.d0((CharacterStyle) this.b);
+                dm1 dm1Var = (dm1) this.c;
+                if (dm1Var.g1 != null) {
+                    dm1Var.e0((CharacterStyle) this.b);
                     return;
                 }
                 return;
             case 4:
-                Context context2 = ((p92) this.c).getContext();
-                m01.u(context2, "https://fragment.com/username/" + ((String) this.b));
+                Context context2 = ((sa2) this.c).getContext();
+                m11.u(context2, "https://fragment.com/username/" + ((String) this.b));
                 return;
             case 5:
                 CharacterStyle characterStyle = (CharacterStyle) this.b;
-                if (characterStyle instanceof eb2) {
-                    ((eb2) characterStyle).onClick(view);
+                if (characterStyle instanceof ic2) {
+                    ((ic2) characterStyle).onClick(view);
                     return;
                 }
-                wb2 wb2Var = ((fb2) this.c).a;
-                rb2 rb2Var = wb2Var.eb;
-                if (rb2Var != null) {
-                    rb2Var.L(wb2Var, characterStyle, false);
+                bd2 bd2Var = ((jc2) this.c).a;
+                vc2 vc2Var = bd2Var.fb;
+                if (vc2Var != null) {
+                    vc2Var.L(bd2Var, characterStyle, false);
                     return;
                 }
                 return;
             case 6:
-                ((bv2) this.c).run();
+                ((hw2) this.c).run();
                 return;
             case 7:
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                d31 b0 = d31.b0(((mn8) this.c).d);
-                String M0 = ob6.M0(2131748675, null);
-                vnb resourceProvider = ((mn8) this.c).d.getResourceProvider();
+                d41 b0 = d41.b0(((zp8) this.c).d);
+                String M0 = nd6.M0(2131748643, null);
+                wqb resourceProvider = ((zp8) this.c).d.getResourceProvider();
                 b0.getClass();
-                if (!hl.C3()) {
-                    b = new v21();
+                if (!hm.C3()) {
+                    b = new v31();
                 } else {
-                    c21 c21Var = new c21(b0.X(), resourceProvider);
-                    c21Var.g(2131624341, 36, 36, "Wibe", "Circle");
-                    c21Var.b.setText(M0);
-                    b = b0.b(c21Var, 1500);
+                    c31 c31Var = new c31(b0.X(), resourceProvider);
+                    c31Var.g(2131624341, 36, 36, "Wibe", "Circle");
+                    c31Var.b.setText(M0);
+                    b = b0.b(c31Var, 1500);
                 }
                 b.j();
                 return;
             case 8:
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
-                    if (d31.a((xqb) this.c)) {
-                        d31.j((xqb) this.c).j();
+                    if (d41.a((aub) this.c)) {
+                        d41.j((aub) this.c).j();
                         return;
                     }
                     return;
                 } catch (Exception e2) {
-                    cc4.g(e2, true);
+                    fd4.g(e2, true);
                     return;
                 }
             case 9:
                 URLSpan uRLSpan = (URLSpan) this.b;
-                r3c r3cVar = (r3c) this.c;
-                qcc qccVar = r3cVar.N1;
-                if (qccVar != null) {
-                    if (((Boolean) qccVar.a(uRLSpan)).booleanValue()) {
-                        r3cVar.dismiss();
+                s6c s6cVar = (s6c) this.c;
+                sfc sfcVar = s6cVar.N1;
+                if (sfcVar != null) {
+                    if (((Boolean) sfcVar.a(uRLSpan)).booleanValue()) {
+                        s6cVar.dismiss();
                         return;
                     }
                     return;
                 }
-                e eVar = r3cVar.M1;
+                e eVar = s6cVar.M1;
                 if (eVar != null) {
-                    jj.n0(eVar, uRLSpan.getURL(), false, false);
+                    jk.n0(eVar, uRLSpan.getURL(), false, false);
                     return;
                 }
                 return;
             default:
-                hl.g((String) this.b);
+                hm.g((String) this.b);
                 ((Runnable) this.c).run();
                 return;
         }
@@ -150,7 +150,7 @@ public final class r1 extends ClickableSpan {
             case 6:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(aob.v0(aob.xj, (vnb) obj));
+                textPaint.setColor(brb.v0(brb.xj, (wqb) obj));
                 return;
             case 8:
                 super.updateDrawState(textPaint);
@@ -158,10 +158,10 @@ public final class r1 extends ClickableSpan {
                 return;
             case 9:
                 int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & 255);
-                if (!(((URLSpan) obj) instanceof f8c)) {
+                if (!(((URLSpan) obj) instanceof ibc)) {
                     textPaint.setUnderlineText(true);
                 }
-                textPaint.setColor(aob.w0(null, aob.k5, false));
+                textPaint.setColor(brb.w0(null, brb.k5, false));
                 textPaint.setAlpha(min);
                 return;
             case 10:

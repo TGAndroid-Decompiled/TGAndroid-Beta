@@ -1,7 +1,8 @@
 package defpackage;
-public final class vgc implements fs7 {
-    @Override
-    public final bw2 a(bw2 bw2Var) {
-        return bw2Var;
-    }
+
+import j$.util.DesugarCollections;
+import java.util.Map;
+import java.util.WeakHashMap;
+public abstract class vgc {
+    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
 }

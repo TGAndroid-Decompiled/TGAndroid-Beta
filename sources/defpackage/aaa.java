@@ -1,46 +1,76 @@
 package defpackage;
+
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import org.telegram.tgnet.TLRPC;
 public final class aaa {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final t63 e;
-    public final String f;
-    public final String g;
+    public String a;
+    public TLRPC.InputPeer g;
+    public long h;
+    public long i;
+    public long j;
+    public long k;
+    public int l;
+    public double m;
+    public long n;
+    public long o;
+    public final jaa q;
+    public ArrayList b = new ArrayList();
+    public final HashSet c = new HashSet();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList f = new ArrayList();
+    public int p = Integer.MAX_VALUE;
 
-    public aaa(String str, String str2, int i, long j, t63 t63Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = t63Var;
-        this.f = str3;
-        this.g = str4;
+    public aaa(jaa jaaVar) {
+        this.q = jaaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof aaa) {
-                aaa aaaVar = (aaa) obj;
-                if (!ur5.a(this.a, aaaVar.a) || !ur5.a(this.b, aaaVar.b) || this.c != aaaVar.c || this.d != aaaVar.d || !this.e.equals(aaaVar.e) || !this.f.equals(aaaVar.f) || !ur5.a(this.g, aaaVar.g)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    public final void a(String str, long j, float f) {
+        this.d.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.e;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            this.i = ((Long) entry.getValue()).longValue() + this.i;
         }
-        return true;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!str.equals(this.a)) {
+            long j2 = this.i;
+            long j3 = this.o;
+            if (j2 != j3) {
+                long j4 = this.n;
+                if (elapsedRealtime != j4) {
+                    double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
+                    double d2 = this.m;
+                    if (d2 == 0.0d) {
+                        this.m = d;
+                    } else {
+                        d = (d * 0.01d) + (0.99d * d2);
+                        this.m = d;
+                    }
+                    this.p = (int) (((this.h - j2) * 1000) / d);
+                    this.o = j2;
+                    this.n = elapsedRealtime;
+                }
+            }
+        }
+        int i = (int) ((((float) this.i) / ((float) this.h)) * 100.0f);
+        if (this.l != i) {
+            this.l = i;
+            this.q.getNotificationCenter().k(op7.v1, Long.valueOf(this.j));
+        }
     }
 
-    public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + bs2.j((this.e.hashCode() + ((((bs2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    public final void b(int i) {
+        jaa jaaVar = this.q;
+        if (i == 100) {
+            jaaVar.E.l(this.j);
+        }
+        jaaVar.getNotificationCenter().k(op7.v1, Long.valueOf(this.j));
     }
 }

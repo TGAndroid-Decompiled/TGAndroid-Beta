@@ -1,261 +1,126 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
-public final class mn8 extends c79 {
-    public final Context c;
-    public final PrivacyControlActivity d;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+public class mn8 {
+    public final wqb a;
+    public LinearGradient d;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public boolean m;
+    public boolean n;
+    public float b = 0.5f;
+    public float c = 0.5f;
+    public final Matrix e = new Matrix();
+    public final Paint f = new Paint(1);
+    public final int[] l = new int[5];
+    public float o = 1.0f;
+    public float p = 1.5f;
+    public float q = 0.0f;
+    public final int k = -1;
 
-    public mn8(PrivacyControlActivity privacyControlActivity, Context context) {
-        this.d = privacyControlActivity;
-        this.c = context;
+    public mn8(int i, int i2, int i3, int i4, wqb wqbVar) {
+        this.a = wqbVar;
+        this.g = i;
+        this.h = i2;
+        this.i = i3;
+        this.j = i4;
     }
 
-    @Override
-    public final boolean D(f89 f89Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int b = f89Var.b();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (b == privacyControlActivity.d0) {
-            i7 = ((e) privacyControlActivity).currentAccount;
-            if (!lv2.r(i7).t(3)) {
-                return true;
-            }
+    public final void a() {
+        int b;
+        int b2;
+        int b3;
+        LinearGradient linearGradient;
+        int b4 = b(this.g);
+        int b5 = b(this.h);
+        int i = this.i;
+        if (i < 0) {
+            b = 0;
+        } else {
+            b = b(i);
         }
-        i = privacyControlActivity.currentPhotoForRestRow;
-        if (b != i && b != privacyControlActivity.b0) {
-            i2 = privacyControlActivity.photoForRestRow;
-            if (b != i2) {
-                i3 = privacyControlActivity.readRow;
-                if (b != i3) {
-                    i4 = privacyControlActivity.showGiftIconRow;
-                    if (b != i4 && b != privacyControlActivity.g0 && b != privacyControlActivity.p0 && b != privacyControlActivity.q0 && b != privacyControlActivity.r0 && b != privacyControlActivity.o0 && b != privacyControlActivity.n0) {
-                        if (privacyControlActivity.E != 12 || !privacyControlActivity.y0()) {
-                            i5 = privacyControlActivity.nobodyRow;
-                            if (b != i5 && b != privacyControlActivity.Q && b != privacyControlActivity.i0) {
-                                i6 = privacyControlActivity.everybodyRow;
-                                if (b != i6 && b != privacyControlActivity.V && b != privacyControlActivity.U) {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return true;
-                        }
-                        return false;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return true;
+        int i2 = this.j;
+        if (i2 < 0) {
+            b2 = 0;
+        } else {
+            b2 = b(i2);
         }
-        return true;
-    }
-
-    public final int E(ArrayList arrayList) {
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            long longValue = ((Long) arrayList.get(i2)).longValue();
-            if (longValue > 0) {
-                i++;
-            } else {
-                TLRPC.Chat M0 = this.d.getMessagesController().M0(Long.valueOf(-longValue));
-                if (M0 != null) {
-                    i += M0.participants_count;
-                }
-            }
+        int i3 = this.k;
+        if (i3 < 0) {
+            b3 = 0;
+        } else {
+            b3 = b(i3);
         }
-        return i;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.t0;
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        if (i != privacyControlActivity.U && i != privacyControlActivity.V && i != privacyControlActivity.d0 && i != privacyControlActivity.g0) {
-            if (i != privacyControlActivity.W && i != privacyControlActivity.R && i != privacyControlActivity.S && i != privacyControlActivity.l0 && i != privacyControlActivity.e0 && i != privacyControlActivity.b0 && i != privacyControlActivity.f0 && i != privacyControlActivity.h0) {
-                i2 = privacyControlActivity.setBirthdayRow;
-                if (i != i2 && i != privacyControlActivity.m0 && i != privacyControlActivity.s0) {
-                    if (i != privacyControlActivity.P && i != privacyControlActivity.j0 && i != privacyControlActivity.T && i != privacyControlActivity.c0 && i != privacyControlActivity.X) {
-                        i3 = privacyControlActivity.giftTypesHeaderRow;
-                        if (i != i3) {
-                            i4 = privacyControlActivity.everybodyRow;
-                            if (i != i4 && i != privacyControlActivity.Q) {
-                                i5 = privacyControlActivity.nobodyRow;
-                                if (i != i5 && i != privacyControlActivity.i0 && i != privacyControlActivity.Y && i != privacyControlActivity.Z) {
-                                    if (i == privacyControlActivity.O) {
-                                        return 4;
-                                    }
-                                    if (i != privacyControlActivity.a0) {
-                                        i6 = privacyControlActivity.photoForRestRow;
-                                        if (i != i6) {
-                                            i7 = privacyControlActivity.currentPhotoForRestRow;
-                                            if (i != i7) {
-                                                i8 = privacyControlActivity.readRow;
-                                                if (i != i8) {
-                                                    i9 = privacyControlActivity.showGiftIconRow;
-                                                    if (i != i9 && i != privacyControlActivity.p0 && i != privacyControlActivity.q0 && i != privacyControlActivity.r0 && i != privacyControlActivity.n0 && i != privacyControlActivity.o0) {
-                                                        i10 = privacyControlActivity.priceRow;
-                                                        if (i == i10) {
-                                                            return 9;
-                                                        }
-                                                        if (i == privacyControlActivity.k0) {
-                                                            return 10;
-                                                        }
-                                                        return 0;
-                                                    }
-                                                    return 8;
-                                                }
-                                                return 8;
-                                            }
-                                            return 7;
-                                        }
-                                        return 6;
-                                    }
-                                    return 5;
-                                }
-                                return 3;
-                            }
-                            return 3;
-                        }
-                        return 2;
-                    }
-                    return 2;
-                }
-                return 1;
-            }
-            return 1;
+        LinearGradient linearGradient2 = this.d;
+        int[] iArr = this.l;
+        if (linearGradient2 != null && iArr[0] == b4 && iArr[1] == b5 && iArr[2] == b && iArr[3] == b2 && iArr[4] == b3) {
+            return;
         }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.f89 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mn8.t(f89, int):void");
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        int i2;
-        int i3;
-        vnb vnbVar;
-        vnb vnbVar2;
-        vnb vnbVar3;
-        View view;
-        Context context = this.c;
-        PrivacyControlActivity privacyControlActivity = this.d;
-        switch (i) {
-            case 0:
-                qmb qmbVar = new qmb(context);
-                qmbVar.setCanDisable(true);
-                view = qmbVar;
-                break;
-            case 1:
-                view = new ilb(context);
-                break;
-            case 2:
-                view = new mf5(context);
-                break;
-            case 3:
-                view = new i29(context, null);
-                break;
-            case 4:
-                view = privacyControlActivity.d;
-                break;
-            case 5:
-            default:
-                view = new sca(context, (uh9) null);
-                break;
-            case 6:
-                skb skbVar = new skb(privacyControlActivity.getParentActivity());
-                privacyControlActivity.w0 = skbVar;
-                if (privacyControlActivity.z0 == null) {
-                    skbVar.o(2131232052, ob6.a0(null, null, 2131745245, new Object[0]), false);
-                } else {
-                    skbVar.o(2131232052, ob6.a0("UpdatePhotoForRest", null, 2131743472, new Object[0]), true);
-                }
-                privacyControlActivity.w0.setBackgroundDrawable(aob.L0(false));
-                privacyControlActivity.w0.g(aob.v6, aob.u6);
-                privacyControlActivity.v0 = new b29(2131623965, hl.L(50.0f), hl.L(50.0f), false, null);
-                privacyControlActivity.w0.e.setTranslationX(-hl.L(8.0f));
-                privacyControlActivity.w0.e.setAnimation(privacyControlActivity.v0);
-                view = privacyControlActivity.w0;
-                break;
-            case 7:
-                privacyControlActivity.x0 = new de0(privacyControlActivity.getParentActivity());
-                privacyControlActivity.y0 = new au2(this, privacyControlActivity.getParentActivity());
-                TLRPC.PhotoSize photoSize = privacyControlActivity.z0;
-                if (photoSize != null) {
-                    TLRPC.Photo photo = privacyControlActivity.A0;
-                    de0 de0Var = privacyControlActivity.x0;
-                    if (photo != null) {
-                        jn5 i4 = jn5.i(photoSize, photo);
-                        i3 = ((e) privacyControlActivity).currentAccount;
-                        de0Var.m(i4, "50_50", null, yac.h(i3).f());
-                    } else {
-                        jn5 e = jn5.e(photoSize.location);
-                        i2 = ((e) privacyControlActivity).currentAccount;
-                        de0Var.m(e, "50_50", null, yac.h(i2).f());
-                    }
-                }
-                privacyControlActivity.y0.addView(privacyControlActivity.x0, tre.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                privacyControlActivity.y0.k(ob6.M0(2131746016, null), false);
-                privacyControlActivity.y0.getImageView().setVisibility(0);
-                privacyControlActivity.y0.setBackgroundDrawable(aob.L0(false));
-                au2 au2Var = privacyControlActivity.y0;
-                int i5 = aob.p7;
-                au2Var.g(i5, i5);
-                view = privacyControlActivity.y0;
-                break;
-            case 8:
-                vnbVar = ((e) privacyControlActivity).resourceProvider;
-                view = new wkb(context, vnbVar);
-                break;
-            case 9:
-                vnbVar2 = ((e) privacyControlActivity).resourceProvider;
-                view = new bna(context, vnbVar2);
-                break;
-            case 10:
-                FrameLayout frameLayout = new FrameLayout(context);
-                vnbVar3 = ((e) privacyControlActivity).resourceProvider;
-                c51 c51Var = new c51(vnbVar3, context, true);
-                c51Var.setRoundRadius(24);
-                wm2 wm2Var = new wm2(2131232248, 0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ob6.M0(2131746481, null));
-                spannableStringBuilder.append((CharSequence) " l");
-                spannableStringBuilder.setSpan(wm2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                c51Var.i(spannableStringBuilder, false, true);
-                c51Var.setOnClickListener(new jn8(this, (byte) 0));
-                frameLayout.addView(c51Var, tre.d(-1, 48.0f, 119, 18.0f, 0.0f, 18.0f, 16.0f));
-                view = frameLayout;
-                break;
+        iArr[0] = b4;
+        iArr[1] = b5;
+        iArr[2] = b;
+        iArr[3] = b2;
+        iArr[4] = b3;
+        if (b == 0) {
+            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient;
+        } else if (b2 == 0) {
+            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient3;
+            linearGradient = linearGradient3;
+        } else if (b3 == 0) {
+            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient4;
+            linearGradient = linearGradient4;
+        } else {
+            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
+            this.d = linearGradient5;
+            linearGradient = linearGradient5;
         }
-        return new f89(view);
+        linearGradient.setLocalMatrix(this.e);
+        this.f.setShader(this.d);
+    }
+
+    public final int b(int i) {
+        int c = c(i);
+        if (this.n) {
+            return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
+        }
+        return c;
+    }
+
+    public int c(int i) {
+        return brb.v0(i, this.a);
+    }
+
+    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
+        a();
+        boolean z = this.m;
+        Matrix matrix = this.e;
+        int i5 = i4 - i2;
+        if (z) {
+            matrix.reset();
+            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
+            matrix.postTranslate(f, f2);
+            this.d.setLocalMatrix(matrix);
+            return;
+        }
+        int i6 = i5 << 1;
+        a();
+        matrix.reset();
+        matrix.postScale((i3 - i) / 100.0f, i6 / 100.0f, 75.0f, 50.0f);
+        matrix.postTranslate(f, (-i6) + f2);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public final void e(RectF rectF) {
+        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
     }
 }

@@ -1,88 +1,63 @@
 package defpackage;
 
-import android.webkit.WebResourceResponse;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class mxc extends WebViewClient {
-    public boolean a = true;
-    public boolean b;
-    public final InputStream c;
-    public final rxc d;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
+public final class mxc implements View.OnClickListener {
+    public final byte a;
+    public final rxc b;
 
-    public mxc(rxc rxcVar, InputStream inputStream) {
-        this.d = rxcVar;
-        this.c = inputStream;
+    public mxc(rxc rxcVar, byte b) {
+        this.a = b;
+        this.b = rxcVar;
     }
 
     @Override
-    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
-        ni6 ni6Var;
-        String str2;
-        InputStream a;
-        String str3;
-        ni6 ni6Var2;
-        if (this.a) {
-            this.a = false;
-            String v2 = hl.v2(null, 2131624069);
-            boolean z = f11.a;
-            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(qd4.y("<script>\n", v2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+    public final void onClick(View view) {
+        byte b = this.a;
+        rxc rxcVar = this.b;
+        switch (b) {
+            case 0:
+                if (rxcVar.y != null) {
+                    hm.t1(rxcVar.O);
+                    rxcVar.m0(rxcVar.y, null);
+                    return;
+                }
+                return;
+            case 1:
+                if (rxcVar.y != null) {
+                    hm.t1(rxcVar.O);
+                    rxcVar.m0(rxcVar.y, null);
+                    return;
+                }
+                return;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) rxcVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(rxcVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            rxcVar.O.setText(coerceToText.toString().trim());
+                            l7 l7Var = rxcVar.O;
+                            l7Var.setSelection(l7Var.length());
+                            return;
+                        }
+                        rxcVar.T = false;
+                        rxcVar.p0(true);
+                        return;
+                    }
+                    rxcVar.T = false;
+                    rxcVar.p0(true);
+                    return;
+                }
+                rxcVar.T = false;
+                rxcVar.p0(true);
+                return;
+            default:
+                rxcVar.i0();
+                return;
         }
-        rxc rxcVar = this.d;
-        if (str != null && str.endsWith("/index.html")) {
-            str3 = "application/octet-stream";
-            if (this.b) {
-                lyc lycVar = rxcVar.b;
-                if (lycVar != null) {
-                    ni6Var2 = (ni6) ((ArrayList) lycVar.c).get(0);
-                } else {
-                    ni6Var2 = null;
-                }
-                if (ni6Var2 == null) {
-                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-                }
-                try {
-                    a = ni6Var2.a();
-                } catch (IOException e) {
-                    cc4.g(e, true);
-                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-                }
-            } else {
-                this.b = true;
-                a = this.c;
-            }
-        } else {
-            lyc lycVar2 = rxcVar.b;
-            if (lycVar2 != null) {
-                ni6Var = (ni6) ((HashMap) lycVar2.d).get(str);
-            } else {
-                ni6Var = null;
-            }
-            if (ni6Var == null) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            oi6 oi6Var = (oi6) ni6Var.a.get("content-type");
-            if (oi6Var == null) {
-                str2 = null;
-            } else {
-                str2 = oi6Var.a;
-            }
-            if (!"text/html".equalsIgnoreCase(str2) && !"text/css".equalsIgnoreCase(str2)) {
-                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
-            }
-            try {
-                a = ni6Var.a();
-                str3 = str2;
-            } catch (IOException e2) {
-                cc4.g(e2, true);
-                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
-            }
-        }
-        return new WebResourceResponse(str3, null, a);
     }
 }

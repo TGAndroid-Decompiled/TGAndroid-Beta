@@ -1,162 +1,151 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
-import android.graphics.RectF;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class rp4 extends FrameLayout {
-    public final RectF a;
-    public final FragmentContextView b;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+public final class rp4 extends Drawable {
+    public static gjb j;
+    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
+    public static final SparseArray l;
+    public final gjb a;
+    public LinearGradient b;
+    public int e;
+    public final Paint f;
+    public final Paint g;
+    public int[] h;
+    public final Matrix c = new Matrix();
+    public final ArrayList d = new ArrayList();
+    public int i = -1;
 
-    public rp4(FragmentContextView fragmentContextView, Context context) {
-        super(context);
-        this.b = fragmentContextView;
-        this.a = new RectF();
+    static {
+        SparseArray sparseArray = new SparseArray();
+        l = sparseArray;
+        sparseArray.put(7322096, new int[]{-16687423, -11814913});
+        sparseArray.put(16766590, new int[]{-1419264, -9380});
+        sparseArray.put(13338331, new int[]{-6014789, -1737985});
+        sparseArray.put(9367192, new int[]{-15617007, -6823116});
+        sparseArray.put(16749490, new int[]{-1826470, -34407});
+        sparseArray.put(16478047, new int[]{-3795707, -36532});
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        int L;
-        super.dispatchDraw(canvas);
-        FragmentContextView fragmentContextView = this.b;
-        e eVar = fragmentContextView.h;
-        hn hnVar = fragmentContextView.j0;
-        if (fragmentContextView.U == 4 && fragmentContextView.h0) {
-            int L2 = hl.L(24.0f) + ((int) Math.ceil(hnVar.c()));
-            if (L2 != fragmentContextView.f0) {
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, L2, 0.0f, new int[]{-10121218, -6983683}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                fragmentContextView.d0 = linearGradient;
-                fragmentContextView.c0.setShader(linearGradient);
-                fragmentContextView.f0 = L2;
-            }
-            vc2 groupCall = fragmentContextView.n.getGroupCall();
-            if (eVar != null && groupCall != null && groupCall.k()) {
-                long currentTimeMillis = (groupCall.b.schedule_date * 1000) - eVar.getConnectionsManager().getCurrentTimeMillis();
-                f = 1.0f;
-                if (currentTimeMillis >= 0) {
-                    if (currentTimeMillis < 5000) {
-                        f = 1.0f - (((float) currentTimeMillis) / 5000.0f);
-                    } else {
-                        f = 0.0f;
-                    }
-                }
-                if (currentTimeMillis < 6000) {
-                    invalidate();
-                }
-            } else {
-                f = 0.0f;
-            }
-            fragmentContextView.e0.reset();
-            fragmentContextView.e0.postTranslate((-fragmentContextView.f0) * 0.7f * f, 0.0f);
-            fragmentContextView.d0.setLocalMatrix(fragmentContextView.e0);
-            int measuredWidth = (getMeasuredWidth() - L2) - hl.L(10.0f);
-            float f2 = measuredWidth;
-            float L3 = hl.L(10.0f);
-            RectF rectF = this.a;
-            rectF.set(f2, L3, measuredWidth + L2, hl.L(28.0f) + L);
-            canvas.save();
-            float a = fragmentContextView.k0.a(0.1f);
-            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-            canvas.translate(f2, L3);
-            RectF rectF2 = hl.P;
-            rectF2.set(0.0f, 0.0f, L2, hl.L(28.0f));
-            canvas.drawRoundRect(rectF2, hl.L(16.0f), hl.L(16.0f), fragmentContextView.c0);
-            canvas.translate(hl.L(12.0f), hl.L(6.0f));
-            hnVar.setBounds(0, 0, hl.q.x, hl.L(16.0f));
-            hnVar.draw(canvas);
-            canvas.restore();
+    public rp4(int i) {
+        gjb gjbVar = j;
+        if (gjbVar == null) {
+            gjbVar = hjb.g(2131624289, -1);
+            j = gjbVar;
         }
+        gjb clone = gjbVar.clone();
+        SparseArray sparseArray = clone.r;
+        this.a = clone;
+        ArrayList arrayList = clone.a;
+        arrayList.add(arrayList.get(0));
+        Paint paint = new Paint(1);
+        this.g = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        paint2.setStrokeWidth(hm.L(1.0f));
+        paint2.setStyle(Paint.Style.STROKE);
+        sparseArray.put(1, paint);
+        sparseArray.put(2, paint2);
+        b(i);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        kz1 kz1Var;
-        vc2 groupCall;
-        int i;
-        int i2;
-        FragmentContextView fragmentContextView = this.b;
-        if (fragmentContextView.U == 4 && fragmentContextView.h0 && fragmentContextView.k0 != null) {
-            boolean contains = this.a.contains(motionEvent.getX(), motionEvent.getY());
-            if (motionEvent.getAction() == 0) {
-                fragmentContextView.k0.c(contains);
-            } else if (motionEvent.getAction() == 2) {
-                if (!contains) {
-                    fragmentContextView.k0.c(false);
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (contains) {
-                    qp4 qp4Var = fragmentContextView.m0;
-                    e eVar = fragmentContextView.h;
-                    if (eVar != null && (kz1Var = fragmentContextView.n) != null && (groupCall = kz1Var.getGroupCall()) != null && groupCall.b != null) {
-                        if (fragmentContextView.S0 != 0) {
-                            eVar.getConnectionsManager().cancelRequest(fragmentContextView.S0, true);
-                            fragmentContextView.S0 = 0;
-                        }
-                        TL_phone.toggleGroupCallStartSubscription togglegroupcallstartsubscription = new TL_phone.toggleGroupCallStartSubscription();
-                        togglegroupcallstartsubscription.call = groupCall.h(groupCall.a);
-                        TLRPC.GroupCall groupCall2 = groupCall.b;
-                        boolean z = !fragmentContextView.i0;
-                        fragmentContextView.i0 = z;
-                        groupCall2.schedule_start_subscribed = z;
-                        togglegroupcallstartsubscription.subscribed = z;
-                        fragmentContextView.S0 = eVar.getConnectionsManager().sendRequest(togglegroupcallstartsubscription, null);
-                        if (fragmentContextView.l0) {
-                            hl.r(qp4Var);
-                            fragmentContextView.l0 = false;
-                        }
-                        qp4Var.run();
-                        d31 b0 = d31.b0(eVar);
-                        if (fragmentContextView.i0) {
-                            i = 2131624189;
-                            i2 = 2131748534;
-                        } else {
-                            i = 2131624188;
-                            i2 = 2131748535;
-                        }
-                        bs2.v(null, i2, b0, i, 36);
-                    }
-                }
-                fragmentContextView.k0.c(false);
-            } else if (motionEvent.getAction() == 3) {
-                fragmentContextView.k0.c(false);
+    public static int a(int i, int i2) {
+        int abs = Math.abs(Color.red(i) - Color.red(i2));
+        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + abs;
+    }
+
+    public final void b(int i) {
+        int[] iArr;
+        int i2 = this.i;
+        if (i2 == i && i2 == -1) {
+            return;
+        }
+        this.i = i;
+        int[] iArr2 = k;
+        int a = a(iArr2[0], i);
+        this.e = 0;
+        for (int i3 = 0; i3 < 6; i3++) {
+            int a2 = a(iArr2[i3], i);
+            if (a2 < a) {
+                this.e = i3;
+                a = a2;
             }
+        }
+        int[] iArr3 = (int[]) l.get(iArr2[this.e]);
+        if (brb.I.o()) {
+            iArr = new int[]{co2.f(0.2f, iArr3[0], -1), co2.f(0.2f, iArr3[1], -1)};
         } else {
-            v41 v41Var = fragmentContextView.k0;
-            if (v41Var != null) {
-                v41Var.c(false);
+            iArr = iArr3;
+        }
+        this.h = iArr;
+        Paint paint = new Paint(1);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        this.b = linearGradient;
+        linearGradient.setLocalMatrix(this.c);
+        paint.setShader(this.b);
+        this.a.r.put(0, paint);
+        this.g.setColor(co2.f(0.1f, iArr[1], -1));
+        this.f.setColor(co2.f(0.1f, iArr[0], -16777216));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Matrix matrix = this.c;
+        matrix.reset();
+        matrix.setScale(1.0f, getBounds().height() / 100.0f);
+        this.b.setLocalMatrix(matrix);
+        Rect bounds = getBounds();
+        gjb gjbVar = this.a;
+        gjbVar.setBounds(bounds);
+        gjbVar.draw(canvas);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return hm.L(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return hm.L(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                return;
             }
         }
-        v41 v41Var2 = fragmentContextView.k0;
-        if ((v41Var2 != null && v41Var2.i) || super.dispatchTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        FragmentContextView fragmentContextView = this.b;
-        jc0 jc0Var = fragmentContextView.b0;
-        if (jc0Var != null && jc0Var.getVisibility() == 0) {
-            fragmentContextView.b0.invalidate();
-        }
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.b.j0 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

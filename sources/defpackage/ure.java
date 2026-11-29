@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class ure {
-    public static h26 a(sr4 sr4Var) {
-        qf5 qf5Var = qf5.d;
-        ?? obj = new Object();
-        obj.a = sr4Var;
-        obj.b = qf5Var;
-        return obj;
+public final class ure implements et7 {
+    public static final ure a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
-    public static tgb b(sr4 sr4Var) {
-        sr4Var.getClass();
-        return new tgb(sr4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

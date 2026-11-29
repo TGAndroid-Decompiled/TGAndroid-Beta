@@ -1,116 +1,163 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Locale;
-public final class ned {
-    public static final Object i = new Object();
-    public final he6 a;
-    public final int b;
-    public final String c;
-    public ydd g;
-    public bva h;
-    public long e = -1;
-    public long f = 0;
-    public final b99 d = new b99(Looper.getMainLooper(), (byte) 3);
+import android.os.Bundle;
+import android.os.Parcel;
+public abstract class ned extends d7d {
+    public final byte b;
 
-    public ned(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new he6("RequestTracker", str);
-    }
-
-    public final void a(long j, ydd yddVar) {
-        ydd yddVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            yddVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = yddVar;
-            this.f = currentTimeMillis;
-        }
-        if (yddVar2 != null) {
-            yddVar2.t0(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            bva bvaVar = this.h;
-            if (bvaVar != null) {
-                this.d.removeCallbacks(bvaVar);
-            }
-            bva bvaVar2 = new bva(this, (byte) 26);
-            this.h = bvaVar2;
-            this.d.postDelayed(bvaVar2, this.b);
+    public ned(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+                return;
+            default:
+                return;
         }
     }
 
-    public final void b(long j, int i2, kdd kddVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, kddVar, "request " + j + " completed");
-            }
-        }
+    public abstract void T(ws wsVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(cdd cddVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        and.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
     }
 
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
-    }
+    public abstract void c0(odd oddVar);
 
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            if (this.e != -1) {
-                z = true;
-            } else {
-                z = false;
-            }
-        }
-        return z;
-    }
-
-    public final void e(int i2, kdd kddVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                ydd yddVar = this.g;
-                xve.h(yddVar);
-                yddVar.b0(this.c, this.e, i2, kddVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                bva bvaVar = this.h;
-                if (bvaVar != null) {
-                    this.d.removeCallbacks(bvaVar);
-                    this.h = null;
+    @Override
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        boolean z = false;
+        switch (this.b) {
+            case 0:
+                if (i != 1) {
+                    return false;
                 }
-            }
+                jod.b(parcel);
+                U((Bundle) jod.a(parcel, Bundle.CREATOR));
+                return true;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        jod.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        ws wsVar = (ws) jod.a(parcel, ws.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        if (parcel.readInt() != 0) {
+                            z = true;
+                        }
+                        jod.b(parcel);
+                        T(wsVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        jod.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = jod.a;
+                        parcel.readInt();
+                        jod.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        jod.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        jod.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        jod.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        jod.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        jod.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        jod.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        jod.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        jod.b(parcel);
+                        Y((cdd) jod.a(parcel, cdd.CREATOR));
+                        break;
+                    case 13:
+                        jod.b(parcel);
+                        c0((odd) jod.a(parcel, odd.CREATOR));
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        jod.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        jod.b(parcel);
+                        h0(readInt8);
+                        break;
+                    default:
+                        return false;
+                }
+                return true;
         }
     }
 
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (d()) {
-                Locale locale = Locale.ROOT;
-                long j = this.e;
-                e(i2, null, "clearing request " + j);
-                return true;
-            }
-            return false;
-        }
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        and.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    }
+
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
+    }
+
+    public void h0(int i) {
     }
 }

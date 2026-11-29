@@ -1,50 +1,31 @@
 package defpackage;
 
-import android.media.LoudnessCodecController;
-import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
-import android.media.MediaCodec;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class fi6 {
-    public final HashSet a = new HashSet();
-    public LoudnessCodecController b;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class fi6 implements Runnable {
+    public final byte a;
+    public final gi6 b;
 
-    public final void a(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null && !loudnessCodecController.addMediaCodec(mediaCodec)) {
-            return;
-        }
-        yve.p(this.a.add(mediaCodec));
+    public fi6(gi6 gi6Var, byte b) {
+        this.a = b;
+        this.b = gi6Var;
     }
 
-    public final void b() {
-        this.a.clear();
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-        }
-    }
-
-    public final void c(MediaCodec mediaCodec) {
-        LoudnessCodecController loudnessCodecController;
-        if (this.a.remove(mediaCodec) && (loudnessCodecController = this.b) != null) {
-            loudnessCodecController.removeMediaCodec(mediaCodec);
-        }
-    }
-
-    public final void d(int i) {
-        LoudnessCodecController loudnessCodecController = this.b;
-        if (loudnessCodecController != null) {
-            loudnessCodecController.close();
-            this.b = null;
-        }
-        LoudnessCodecController create = LoudnessCodecController.create(i, mo3.a, (LoudnessCodecController$OnLoudnessCodecUpdateListener) new Object());
-        this.b = create;
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            if (!create.addMediaCodec((MediaCodec) it.next())) {
-                it.remove();
-            }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        gi6 gi6Var = this.b;
+        switch (b) {
+            case 0:
+                t49 t49Var = gi6Var.h;
+                t49Var.getAnimatedDrawable().I(0, false, false);
+                t49Var.d();
+                EditTextBoldCursor editTextBoldCursor = gi6Var.b;
+                editTextBoldCursor.requestFocus();
+                hm.E3(editTextBoldCursor);
+                return;
+            default:
+                gi6Var.b.requestFocus();
+                return;
         }
     }
 }

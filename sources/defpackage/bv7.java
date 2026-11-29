@@ -1,198 +1,131 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class bv7 extends View {
-    public final int a;
-    public final RectF b;
-    public final hn c;
-    public final zu7 d;
-    public final ArrayList e;
-    public final int[] f;
-    public final ArrayList h;
-    public float n;
-    public ValueAnimator r;
-    public boolean s;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class bv7 implements kfc {
+    public final byte a = 1;
+    public final long b;
+    public final TL_stars.TL_starGiftUnique c;
+    public final Context d;
+    public final int e;
+    public final wqb f;
+    public final String g;
+    public final Runnable h;
 
-    public bv7(Context context, int i) {
-        super(context);
-        this.b = new RectF();
-        k43 k43Var = k43.f;
-        hn hnVar = new hn(false, false, false);
-        this.c = hnVar;
-        this.e = new ArrayList();
-        this.f = new int[]{2131624214, 2131624215, 2131624216, 2131624217, 2131624218};
-        this.h = new ArrayList();
-        this.s = true;
-        this.a = i;
-        hnVar.setCallback(this);
-        hnVar.r(false, true);
-        hnVar.w(hl.L(40.0f));
-        hnVar.x(hl.n1("fonts/num.otf"));
-        hnVar.s(hl.L(12.0f), hl.L(3.5f), 0);
-        hnVar.N = hl.q.x;
-        hnVar.u(-1);
-        hnVar.b = 17;
-        this.d = new zu7(this, (byte) 0);
-    }
-
-    public final void a(float f, zu7 zu7Var) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            this.r = null;
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new ch4(this, (byte) 29));
-        this.r.addListener(new ok4(this, f, zu7Var, (byte) 2));
-        this.r.setInterpolator(k43.h);
-        this.r.setDuration(320L);
-        this.r.start();
-    }
-
-    public final void b() {
-        this.s = true;
-        hl.r(this.d);
-        this.c.t("", true, true);
-        invalidate();
-        a(0.0f, new zu7(this, (byte) 1));
-    }
-
-    public final void c(cv7 cv7Var) {
-        this.b.set(cv7Var.getX() - getX(), cv7Var.getY() - getY(), (cv7Var.getX() - getX()) + cv7Var.getWidth(), (cv7Var.getY() - getY()) + cv7Var.getHeight());
+    public bv7(long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, Context context, int i, wqb wqbVar, String str, eua euaVar) {
+        this.b = j;
+        this.c = tL_starGiftUnique;
+        this.d = context;
+        this.e = i;
+        this.f = wqbVar;
+        this.g = str;
+        this.h = euaVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        RectF rectF;
+    public final void a(Object obj, Object obj2) {
         int i;
-        bv7 bv7Var = this;
-        Canvas canvas2 = canvas;
-        float f3 = 1.0f;
-        float R1 = hl.R1(1.0f, 1.8f, bv7Var.n);
-        float f4 = 90.0f;
-        int L = (int) (hl.L(90.0f) * R1);
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = bv7Var.e;
-            int size = arrayList.size();
-            f = 255.0f;
-            f2 = 2.0f;
-            rectF = bv7Var.b;
-            if (i2 >= size) {
-                break;
-            }
-            b29 b29Var = (b29) arrayList.get(i2);
-            if (b29Var.b0 >= b29Var.e[0]) {
-                arrayList.remove(i2);
-                i2--;
-            } else {
-                float f5 = L / 2.0f;
-                b29Var.setBounds((int) (((hl.L(15.0f) * R1) + rectF.left) - f5), (int) (rectF.centerY() - f5), (int) bs2.i(hl.L(15.0f), R1, rectF.left, f5), (int) (rectF.centerY() + f5));
-                b29Var.setAlpha((int) (bv7Var.n * 255.0f));
-                b29Var.draw(canvas2);
-            }
-            i2++;
-        }
-        canvas2.save();
-        canvas2.translate(rectF.centerX(), rectF.top - hl.L(1.0f));
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList2 = bv7Var.h;
-            if (i3 < arrayList2.size()) {
-                av7 av7Var = (av7) arrayList2.get(i3);
-                float f6 = av7Var.c;
-                float f7 = av7Var.b;
-                ImageReceiver imageReceiver = av7Var.f;
-                float e = av7Var.i.e(z, f3);
-                float d = av7Var.j.d(av7Var.h);
-                float f8 = f4;
-                float L2 = hl.L(23.0f) + av7Var.g.c;
-                float L3 = hl.L(18.0f);
-                float f9 = f;
-                float f10 = f2;
-                float f11 = f3;
-                float R12 = hl.R1(0.0f, hl.R1(f3, 0.0f, d), Utilities.l(Math.min(hl.x1(e, f3, 0.85f), hl.x1(e, 0.0f, 0.12f))));
-                Paint paint = av7Var.e;
-                int i4 = (int) (R12 * f9);
-                paint.setAlpha(i4);
-                b29 b29Var2 = av7Var.d;
-                if (b29Var2 != null) {
-                    b29Var2.setAlpha(i4);
+        int i2;
+        int i3;
+        byte b = this.a;
+        Runnable runnable = this.h;
+        switch (b) {
+            case 0:
+                eua euaVar = (eua) runnable;
+                t45 t45Var = (t45) obj;
+                Boolean bool = (Boolean) obj2;
+                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = new TL_wallet.walletOnchainGiftActionChangePrice();
+                pk pkVar = pk.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+                long j = tL_starGiftUnique.getResellAmount(pkVar).b;
+                if (j > 0) {
+                    walletonchaingiftactionchangeprice.flags |= 1;
+                    walletonchaingiftactionchangeprice.old_price = j;
                 }
-                imageReceiver.setAlpha(R12);
-                canvas2.save();
-                double d2 = e;
-                float sin = (float) Math.sin(Math.pow(d2, 0.44999998807907104d) * 3.141592653589793d * 3.0d);
-                float f12 = (f7 * f10) - f11;
-                canvas2.translate(hl.L(4.0f) * f12, 0.0f);
-                float f13 = 1.5f * ((f6 * f10) - f11);
-                canvas2.rotate(f13);
-                int i5 = i3;
-                canvas2.translate(0.0f, ((float) Math.pow(d2, 0.800000011920929d)) * (-hl.L(200.0f)));
-                canvas2.translate(hl.L(5.0f) * sin * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                canvas2.rotate(((float) (Math.sin((Math.pow(d2, 0.44999998807907104d) - 0.15000000596046448d) * 3.141592653589793d * 3.0d) * Utilities.l((float) Math.pow(d2, 0.20000000298023224d)))) * (-6.0f));
-                float R13 = hl.R1(0.4f, f11, R12);
-                canvas2.scale(R13, R13);
-                canvas2.translate((-L2) / f10, (-L3) / f10);
-                float f14 = L3 / f10;
-                canvas2.drawRoundRect(0.0f, 0.0f, L2, L3, f14, f14, paint);
-                imageReceiver.h(canvas2, null);
-                Canvas canvas3 = canvas2;
-                av7Var.g.c(hl.L(18.0f), f14, R12, -1, canvas3);
-                canvas2 = canvas3;
-                canvas2.restore();
-                if (b29Var2 != null) {
-                    canvas2.save();
-                    canvas2.translate(hl.L(4.0f) * f12, 0.0f);
-                    canvas2.rotate(f13);
-                    canvas2.translate(0.0f, (-hl.L(200.0f)) * ((float) Math.pow(d2, 0.800000011920929d)));
-                    canvas2.translate(sin * hl.L(5.0f) * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                    int L4 = hl.L(f8);
-                    int i6 = (-L4) / 2;
-                    int i7 = L4 / 2;
-                    b29Var2.setBounds(i6, hl.L(8.0f) + i6, i7, hl.L(8.0f) + i7);
-                    b29Var2.draw(canvas2);
-                    canvas2.restore();
-                }
-                if (e < 1.0f && d < 1.0f) {
-                    i = i5;
-                } else {
-                    ((av7) arrayList2.get(i5)).f.K();
-                    arrayList2.remove(i5);
-                    i = i5 - 1;
-                }
-                i3 = i + 1;
-                bv7Var = this;
-                f4 = f8;
-                f = f9;
-                f2 = f10;
-                f3 = 1.0f;
-                z = false;
-            } else {
-                canvas2.restore();
+                long j2 = this.b;
+                walletonchaingiftactionchangeprice.new_price = j2;
+                t45Var.h = walletonchaingiftactionchangeprice;
+                t45Var.i = tL_starGiftUnique;
+                Context context = this.d;
+                int i4 = this.e;
+                wqb wqbVar = this.f;
+                ru7 ru7Var = new ru7(context, i4, tL_starGiftUnique, wqbVar);
+                String M0 = nd6.M0(2131750191, null);
+                String l = nv7.l(j2);
+                String str = this.g;
+                ru7Var.h1(hm.S2(nd6.a0(null, null, 2131749582, str, l)), M0);
+                String M02 = nd6.M0(2131749464, null);
+                SpannableStringBuilder m = nv7.m(j2);
+                hmb hmbVar = ru7Var.Y1;
+                hmbVar.g(M02, m, null, null);
+                nv7.c(ru7Var, j2, nv7.g(tL_starGiftUnique), wqbVar);
+                hmbVar.g(nd6.M0(2131749469, null), nv7.j(t45Var.b), null, null);
+                ru7Var.e1(nd6.M0(2131750191, null));
+                ru7Var.p2 = 2131749544;
+                ru7Var.f1(t45Var);
+                ru7Var.d1(new vz(euaVar, tL_starGiftUnique, str, i4, j2, (byte) 10), new q7c(tL_starGiftUnique, str, j2, (byte) 6), new cv7(context, i4, wqbVar, ru7Var, bool, (byte) 2));
+                ru7Var.show();
                 return;
-            }
+            default:
+                eua euaVar2 = (eua) runnable;
+                t45 t45Var2 = (t45) obj;
+                Boolean bool2 = (Boolean) obj2;
+                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice2 = new TL_wallet.walletOnchainGiftActionChangePrice();
+                long j3 = this.b;
+                walletonchaingiftactionchangeprice2.new_price = j3;
+                t45Var2.h = walletonchaingiftactionchangeprice2;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
+                t45Var2.i = tL_starGiftUnique2;
+                Context context2 = this.d;
+                int i5 = this.e;
+                wqb wqbVar2 = this.f;
+                ru7 ru7Var2 = new ru7(context2, i5, tL_starGiftUnique2, wqbVar2);
+                if (bool2.booleanValue()) {
+                    i = 2131749458;
+                } else {
+                    i = 2131749445;
+                }
+                String M03 = nd6.M0(i, null);
+                if (bool2.booleanValue()) {
+                    i2 = 2131749457;
+                } else {
+                    i2 = 2131749459;
+                }
+                int i6 = i2;
+                String l2 = nv7.l(j3);
+                String str2 = this.g;
+                ru7Var2.h1(hm.S2(nd6.a0(null, null, i6, str2, l2)), M03);
+                String M04 = nd6.M0(2131749464, null);
+                SpannableStringBuilder m2 = nv7.m(j3);
+                hmb hmbVar2 = ru7Var2.Y1;
+                hmbVar2.g(M04, m2, null, null);
+                nv7.c(ru7Var2, j3, nv7.g(tL_starGiftUnique2), wqbVar2);
+                hmbVar2.g(nd6.M0(2131749469, null), nv7.j(t45Var2.b), null, null);
+                nv7.b(ru7Var2, tL_starGiftUnique2);
+                if (bool2.booleanValue()) {
+                    i3 = 2131749453;
+                } else {
+                    i3 = 2131749456;
+                }
+                ru7Var2.g1(nd6.M0(i3, null));
+                ru7Var2.e1(nd6.M0(2131749460, null));
+                ru7Var2.p2 = 2131749544;
+                ru7Var2.f1(t45Var2);
+                ru7Var2.d1(new hf(euaVar2, tL_starGiftUnique2, bool2, str2, i5, j3, (byte) 3), new gu(tL_starGiftUnique2, bool2, str2, (byte) 29), new cv7(context2, i5, wqbVar2, ru7Var2, bool2, (byte) 3));
+                ru7Var2.show();
+                return;
         }
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.c && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public bv7(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Context context, int i, wqb wqbVar, String str, eua euaVar) {
+        this.c = tL_starGiftUnique;
+        this.b = j;
+        this.d = context;
+        this.e = i;
+        this.f = wqbVar;
+        this.g = str;
+        this.h = euaVar;
     }
 }

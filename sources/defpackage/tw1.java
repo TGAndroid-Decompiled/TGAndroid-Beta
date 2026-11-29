@@ -1,65 +1,122 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tw1 extends iz1 {
-    public final ChatActivityEnterView G;
+import org.telegram.ui.Components.l;
+public final class tw1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public tw1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity);
-        this.G = chatActivityEnterView;
+    public tw1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        ChatActivityEnterView chatActivityEnterView = this.G;
-        Paint paint = chatActivityEnterView.F2;
-        float[] fArr = chatActivityEnterView.f7;
-        float[] fArr2 = chatActivityEnterView.e7;
-        int i = ChatActivityEnterView.X7;
-        if (chatActivityEnterView.q0()) {
-            if (chatActivityEnterView.d7 == null) {
-                b29 b29Var = new b29(2131623977, hl.L(28.0f), hl.L(28.0f), false, null);
-                chatActivityEnterView.d7 = b29Var;
-                b29Var.E(true);
-                chatActivityEnterView.d7.p0 = false;
-                int J0 = chatActivityEnterView.J0(aob.Vf);
-                b29 b29Var2 = chatActivityEnterView.d7;
-                b29Var2.a0 = true;
-                b29Var2.L(J0, "Cup Grey");
-                chatActivityEnterView.d7.L(J0, "Box_Grey 2");
-                chatActivityEnterView.d7.L(J0, "Box Grey");
-                chatActivityEnterView.d7.j();
-                chatActivityEnterView.d7.M(this);
-                chatActivityEnterView.d7.O(true, 0.0f);
-            }
-            b29 b29Var3 = chatActivityEnterView.d7;
-            float width = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            float f2 = 1.0f;
-            if (getScaleX() != 0.0f) {
-                f = getScaleX();
-            } else {
-                f = 1.0f;
-            }
-            if (getScaleY() != 0.0f) {
-                f2 = getScaleY();
-            }
-            if (chatActivityEnterView.k0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.k0(this, fArr)) {
-                width = bp1.z(fArr2[0], fArr[0], f, width);
-            }
-            float L = hl.L(14.0f) / f;
-            float L2 = hl.L(14.0f) / f2;
-            b29Var3.setBounds(Math.round(width - L), Math.round(height - L2), Math.round(width + L), Math.round(height + L2));
-            b29Var3.draw(canvas);
-            return;
-        }
-        super.onDraw(canvas);
-        if (getTag() != null && chatActivityEnterView.e2 != null && !chatActivityEnterView.X0 && !this.x && !ls6.d0(chatActivityEnterView.R).v0[0].isEmpty() && paint != null) {
-            canvas.drawCircle(hl.L(9.0f) + (getWidth() / 2), (getHeight() / 2) - hl.L(8.0f), hl.L(5.0f), paint);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = 1.0f;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.f8;
+                chatActivityEnterView.G5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.p();
+                return;
+            case 1:
+                int i2 = ChatActivityEnterView.f8;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.O1 = floatValue;
+                db2 G0 = chatActivityEnterView.G0();
+                if (G0 != null) {
+                    G0.setInputBubbleExtraAlpha(1.0f - floatValue);
+                }
+                sx1 sx1Var = chatActivityEnterView.f1;
+                if (sx1Var != null) {
+                    sx1Var.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                int i3 = ChatActivityEnterView.f8;
+                dy1 dy1Var = chatActivityEnterView.y2;
+                if (dy1Var != null) {
+                    dy1Var.setTranslationX(dy1Var.a);
+                    return;
+                }
+                return;
+            case 3:
+                int i4 = ChatActivityEnterView.f8;
+                chatActivityEnterView.b2.invalidate();
+                return;
+            case 4:
+                int i5 = ChatActivityEnterView.f8;
+                chatActivityEnterView.b2.invalidate();
+                return;
+            case 5:
+                int i6 = ChatActivityEnterView.f8;
+                chatActivityEnterView.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mz1 mz1Var = chatActivityEnterView.V0;
+                if (mz1Var != null) {
+                    mz1Var.Z();
+                    return;
+                }
+                return;
+            case 6:
+                int i7 = ChatActivityEnterView.f8;
+                chatActivityEnterView.y2.setTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 7:
+                int i8 = ChatActivityEnterView.f8;
+                dy1 dy1Var2 = chatActivityEnterView.y2;
+                if (dy1Var2 != null) {
+                    dy1Var2.setTranslationX(dy1Var2.a);
+                    return;
+                }
+                return;
+            case 8:
+                int i9 = ChatActivityEnterView.f8;
+                chatActivityEnterView.U6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                l lVar = chatActivityEnterView.D2;
+                if (lVar != null) {
+                    lVar.invalidate();
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.invalidate();
+                    return;
+                }
+                return;
+            case 9:
+                int i10 = ChatActivityEnterView.f8;
+                chatActivityEnterView.C2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                if (!chatActivityEnterView.d1) {
+                    m89 m89Var = chatActivityEnterView.i1;
+                    if (!chatActivityEnterView.J1) {
+                        f = chatActivityEnterView.C2.getTransformToSeekbarProgressStep3();
+                    }
+                    m89Var.setAlpha(f);
+                    chatActivityEnterView.i1.invalidate();
+                }
+                chatActivityEnterView.Z0();
+                return;
+            case 10:
+                int i11 = ChatActivityEnterView.f8;
+                chatActivityEnterView.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.l2.setScaleX(hm.R1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setScaleY(hm.R1(0.6f, 1.0f, floatValue2));
+                chatActivityEnterView.l2.setAlpha(floatValue2);
+                return;
+            case 11:
+                int i12 = ChatActivityEnterView.f8;
+                chatActivityEnterView.u(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            default:
+                int i13 = ChatActivityEnterView.f8;
+                chatActivityEnterView.K7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                chatActivityEnterView.w2();
+                return;
         }
     }
 }

@@ -1,169 +1,92 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.Serializable;
 import java.util.Iterator;
-import java.util.Locale;
-public class gfe implements Iterable, Serializable {
-    public static final gfe c = new gfe(qhe.a);
-    public int a = 0;
-    public final byte[] b;
+public final class gfe extends rce {
+    public static final Object[] F;
+    public static final gfe G;
+    public final transient int E;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
     static {
-        int i = rde.a;
+        Object[] objArr = new Object[0];
+        F = objArr;
+        G = new gfe(0, 0, 0, objArr, objArr);
     }
 
-    public gfe(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    public gfe(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 5);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.E = i3;
     }
 
-    public static int n(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) < 0) {
-            if (i >= 0) {
-                if (i2 < i) {
-                    su3.g(c00.h(i, i2, "Beginning index larger than ending index: ", ", "));
-                    return 0;
-                }
-                su3.g(c00.h(i2, i3, "End index: ", " >= "));
-                return 0;
-            }
-            su3.g(qd4.n(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        return i4;
-    }
-
-    public static gfe o(int i, byte[] bArr) {
-        n(0, i, bArr.length);
-        byte[] bArr2 = new byte[i];
-        System.arraycopy(bArr, 0, bArr2, 0, i);
-        return new gfe(bArr2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof gfe) && k() == ((gfe) obj).k()) {
-                if (k() != 0) {
-                    if (obj instanceof gfe) {
-                        gfe gfeVar = (gfe) obj;
-                        int i = this.a;
-                        int i2 = gfeVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int k = k();
-                            if (k <= gfeVar.k()) {
-                                if (k <= gfeVar.k()) {
-                                    byte[] bArr = gfeVar.b;
-                                    int j = j() + k;
-                                    int j2 = j();
-                                    int j3 = gfeVar.j();
-                                    while (j2 < j) {
-                                        if (this.b[j2] == bArr[j3]) {
-                                            j2++;
-                                            j3++;
-                                        }
-                                    }
-                                    return true;
-                                }
-                                lq5.j(c00.h(k, gfeVar.k(), "Ran off end of other: 0, ", ", "));
-                                return false;
-                            }
-                            p3d.b(k, k());
-                            return false;
-                        }
-                    } else {
-                        return obj.equals(this);
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int a = y9f.a(obj.hashCode());
+                while (true) {
+                    int i = a & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
                     }
-                } else {
-                    return true;
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    a = i + 1;
                 }
             }
-            return false;
         }
-        return true;
+        return false;
     }
 
-    public byte h(int i) {
-        return this.b[i];
-    }
-
+    @Override
     public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int k = k();
-            int j = j();
-            byte[] bArr = qhe.a;
-            int i2 = k;
-            for (int i3 = j; i3 < j + k; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
-    }
-
-    public byte i(int i) {
-        return this.b[i];
+        return this.w;
     }
 
     @Override
     public final Iterator iterator() {
-        return new k51(this);
+        vbe vbeVar = this.n;
+        if (vbeVar == null) {
+            vbeVar = vbe.z(this.E, this.s);
+            this.n = vbeVar;
+        }
+        return vbeVar.listIterator(0);
     }
 
-    public int j() {
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.E;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.E;
+    }
+
+    @Override
+    public final int s() {
         return 0;
     }
 
-    public int k() {
-        return this.b.length;
+    @Override
+    public final int size() {
+        return this.E;
     }
 
-    public void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
-    }
-
-    public final ByteArrayInputStream m() {
-        return new ByteArrayInputStream(this.b, j(), k());
-    }
-
-    public final byte[] p() {
-        int k = k();
-        if (k == 0) {
-            return qhe.a;
-        }
-        byte[] bArr = new byte[k];
-        l(k, bArr);
-        return bArr;
-    }
-
-    public final String toString() {
-        gfe peeVar;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int k = k();
-        if (k() <= 50) {
-            concat = w6f.a(this);
-        } else {
-            int n = n(0, 47, k());
-            if (n == 0) {
-                peeVar = c;
-            } else {
-                peeVar = new pee(this.b, j(), n);
-            }
-            concat = w6f.a(peeVar).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(k);
-        sb.append(" contents=\"");
-        return c00.k(sb, concat, "\">");
+    @Override
+    public final Object[] x() {
+        return this.s;
     }
 }

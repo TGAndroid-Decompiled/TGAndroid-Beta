@@ -1,23 +1,43 @@
 package defpackage;
 
-import java.util.List;
-public final class ck4 extends wg0 {
-    @Override
-    public final int d() {
-        return 0;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
+public final class ck4 implements OnSuccessListener {
+    public final byte a;
+    public final FirebaseMessaging b;
+
+    public ck4(FirebaseMessaging firebaseMessaging, byte b) {
+        this.a = b;
+        this.b = firebaseMessaging;
     }
 
     @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
-    }
-
-    @Override
-    public final void b(long j, long j2, long j3, List list, gm6[] gm6VarArr) {
+    public final void onSuccess(Object obj) {
+        boolean z;
+        byte b = this.a;
+        FirebaseMessaging firebaseMessaging = this.b;
+        switch (b) {
+            case 0:
+                r3c r3cVar = (r3c) obj;
+                if (firebaseMessaging.f.z() && r3cVar.g.a() != null) {
+                    synchronized (r3cVar) {
+                        z = r3cVar.f;
+                    }
+                    if (!z) {
+                        r3cVar.e(0L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                dl2 dl2Var = (dl2) obj;
+                if (dl2Var != null) {
+                    bxe.b(dl2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
+        }
     }
 }

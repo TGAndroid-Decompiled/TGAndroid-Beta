@@ -1,22 +1,28 @@
 package defpackage;
-public final class qm7 extends ud6 implements hp5 {
-    @Override
-    public final boolean i() {
-        return false;
+
+import java.io.FilterOutputStream;
+public final class qm7 extends FilterOutputStream {
+    public final void a() {
+        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
     }
 
     @Override
-    public final boolean isActive() {
-        return true;
+    public final void write(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return;
+        }
+        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
+        ((FilterOutputStream) this).out.write(bArr, i, i2);
+        ((FilterOutputStream) this).out.write("\r\n".getBytes());
     }
 
     @Override
-    public final String toString() {
-        return super.toString();
+    public final void write(byte[] bArr) {
+        write(bArr, 0, bArr.length);
     }
 
     @Override
-    public final qm7 b() {
-        return this;
+    public final void write(int i) {
+        write(new byte[]{(byte) i}, 0, 1);
     }
 }

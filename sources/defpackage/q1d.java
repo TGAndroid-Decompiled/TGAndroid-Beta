@@ -1,57 +1,57 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
-public final class q1d implements ValueAnimator.AnimatorUpdateListener {
-    public final w1d a;
-    public final l2d b;
-    public final l2d c;
-    public final int d;
-    public final View e;
+import org.telegram.tgnet.ConnectionsManager;
+public final class q1d implements Runnable {
+    public final byte a;
+    public final t1d b;
+    public final s1d c;
 
-    public q1d(w1d w1dVar, l2d l2dVar, l2d l2dVar2, int i, View view) {
-        this.a = w1dVar;
-        this.b = l2dVar;
-        this.c = l2dVar2;
-        this.d = i;
-        this.e = view;
+    public q1d(t1d t1dVar, s1d s1dVar, byte b) {
+        this.a = b;
+        this.b = t1dVar;
+        this.c = s1dVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        b2d x1dVar;
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        w1d w1dVar = this.a;
-        v1d v1dVar = w1dVar.a;
-        v1dVar.d(animatedFraction);
-        float b = v1dVar.b();
-        PathInterpolator pathInterpolator = s1d.e;
-        int i = Build.VERSION.SDK_INT;
-        l2d l2dVar = this.b;
-        if (i >= 34) {
-            x1dVar = new a2d(l2dVar);
-        } else if (i >= 30) {
-            x1dVar = new z1d(l2dVar);
-        } else if (i >= 29) {
-            x1dVar = new y1d(l2dVar);
-        } else {
-            x1dVar = new x1d(l2dVar);
+    public final void run() {
+        byte b = this.a;
+        s1d s1dVar = this.c;
+        t1d t1dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((s1d) t1dVar.c) == s1dVar) {
+                    t1dVar.d = null;
+                    t1dVar.s(s1dVar);
+                    return;
+                }
+                return;
+            case 1:
+                if (((s1d) t1dVar.c) == s1dVar) {
+                    q1d q1dVar = (q1d) t1dVar.d;
+                    if (q1dVar != null) {
+                        hm.r(q1dVar);
+                        t1dVar.d = null;
+                    }
+                    int i = s1dVar.d;
+                    if (i == 0) {
+                        t1dVar.s(s1dVar);
+                        return;
+                    }
+                    q1d q1dVar2 = new q1d(t1dVar, s1dVar, (byte) 2);
+                    t1dVar.e = q1dVar2;
+                    hm.d3(q1dVar2, 20000L);
+                    uh2 uh2Var = s1dVar.a;
+                    ((ConnectionsManager) uh2Var.b).checkWebProxyInternal(s1dVar.b, i, new r1d(t1dVar, s1dVar));
+                    return;
+                }
+                return;
+            default:
+                if (((s1d) t1dVar.c) == s1dVar) {
+                    t1dVar.e = null;
+                    t1dVar.s(s1dVar);
+                    return;
+                }
+                return;
         }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            i2d i2dVar = l2dVar.a;
-            if (i3 == 0) {
-                x1dVar.c(i2, i2dVar.f(i2));
-            } else {
-                mq5 f = i2dVar.f(i2);
-                mq5 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                x1dVar.c(i2, l2d.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
-            }
-        }
-        s1d.g(this.e, x1dVar.b(), Collections.singletonList(w1dVar));
     }
 }

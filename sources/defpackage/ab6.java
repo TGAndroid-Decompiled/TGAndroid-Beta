@@ -1,45 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-public final class ab6 implements bca {
-    public final Bundle a;
+import android.view.View;
+public final class ab6 extends hd3 {
+    public final k78 F;
 
-    public ab6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public ab6(k78 k78Var) {
+        this.F = k78Var;
     }
 
     @Override
-    public final Object a(zw2 zw2Var) {
-        return g9c.a;
+    public final float A(View view) {
+        return 0.5f;
     }
 
     @Override
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
-        }
-        return null;
+    public final void M() {
+        this.F.c.invalidate();
     }
 
     @Override
-    public final bs3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new bs3(mje.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), fs3.SECONDS));
-        }
-        return null;
-    }
-
-    @Override
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
-        }
-        return null;
+    public final void P(xa9 xa9Var) {
+        this.F.c.invalidate();
     }
 }

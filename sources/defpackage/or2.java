@@ -1,78 +1,56 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 public final class or2 {
-    public final vgb a;
-    public boolean b;
+    public final byte a;
+    public final vr2 b;
 
-    public or2() {
-        this(vgb.a);
+    public or2(vr2 vr2Var, byte b) {
+        this.a = b;
+        this.b = vr2Var;
     }
 
-    public final synchronized void a() {
-        while (!this.b) {
-            this.a.getClass();
-            wait();
-        }
-    }
-
-    public final synchronized void b() {
-        boolean z = false;
-        while (!this.b) {
-            try {
-                this.a.getClass();
-                wait();
-            } catch (InterruptedException unused) {
-                z = true;
-            }
-        }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-    }
-
-    public final synchronized boolean c(long j) {
-        if (j <= 0) {
-            return this.b;
-        }
-        this.a.getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = j + elapsedRealtime;
-        if (j2 < elapsedRealtime) {
-            b();
-        } else {
-            boolean z = false;
-            while (!this.b && elapsedRealtime < j2) {
-                try {
-                    this.a.getClass();
-                    wait(j2 - elapsedRealtime);
-                } catch (InterruptedException unused) {
-                    z = true;
+    public final void a() {
+        byte b = this.a;
+        vr2 vr2Var = this.b;
+        switch (b) {
+            case 0:
+                Bundle c = ((op) vr2Var.e.d).c("android:support:activity-result");
+                if (c != null) {
+                    pr2 pr2Var = vr2Var.x;
+                    HashMap hashMap = pr2Var.b;
+                    HashMap hashMap2 = pr2Var.a;
+                    Bundle bundle = pr2Var.g;
+                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
+                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
+                    if (stringArrayList != null && integerArrayList != null) {
+                        pr2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
+                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
+                        for (int i = 0; i < stringArrayList.size(); i++) {
+                            String str = stringArrayList.get(i);
+                            if (hashMap.containsKey(str)) {
+                                Integer num = (Integer) hashMap.remove(str);
+                                if (!bundle.containsKey(str)) {
+                                    hashMap2.remove(num);
+                                }
+                            }
+                            Integer num2 = integerArrayList.get(i);
+                            num2.intValue();
+                            String str2 = stringArrayList.get(i);
+                            hashMap2.put(num2, str2);
+                            pr2Var.b.put(str2, num2);
+                        }
+                        return;
+                    }
+                    return;
                 }
-                this.a.getClass();
-                elapsedRealtime = SystemClock.elapsedRealtime();
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
+                return;
+            default:
+                lq4 lq4Var = (lq4) ((mq4) vr2Var).K.b;
+                lq4Var.d.b(lq4Var, lq4Var, null);
+                return;
         }
-        return this.b;
-    }
-
-    public final synchronized void d() {
-        this.b = false;
-    }
-
-    public final synchronized boolean e() {
-        if (this.b) {
-            return false;
-        }
-        this.b = true;
-        notifyAll();
-        return true;
-    }
-
-    public or2(vgb vgbVar) {
-        this.a = vgbVar;
     }
 }

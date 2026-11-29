@@ -1,19 +1,13 @@
 package defpackage;
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class i40 implements Executor {
-    public final byte a;
-    public final Handler b;
+import java.nio.ShortBuffer;
+public interface i40 {
+    public static final iaf i = new iaf((byte) 18);
+    public static final dee j = new Object();
+    public static final jh5 k = new jh5((byte) 23);
+    public static final yk2 l = new yk2((byte) 27);
 
-    public i40(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
+    void i0(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
 
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
-    }
+    int s1(int i2, int i3, int i4);
 }

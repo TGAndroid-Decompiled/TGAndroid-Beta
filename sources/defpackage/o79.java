@@ -1,140 +1,105 @@
 package defpackage;
 
-import android.view.View;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Paint;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 public abstract class o79 {
-    public pq8 a;
-    public ArrayList b;
-    public short c;
-    public short d;
-    public short e;
-    public short f;
-    public short g;
-    public Interpolator h;
-    public Interpolator i;
-    public Interpolator j;
-    public Interpolator k;
-    public short l;
-
-    public static int b(f89 f89Var) {
-        int i = f89Var.l;
-        int i2 = i & 14;
-        if (f89Var.h()) {
-            return 4;
+    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, u92 u92Var, Paint.FontMetricsInt fontMetricsInt) {
+        TLRPC.Document document = tL_availableReaction.activate_animation;
+        long j = document.id;
+        hn e = e(document, Long.valueOf(j), fontMetricsInt);
+        linkedHashMap.put(Long.valueOf(j), e);
+        arrayList.add(Long.valueOf(j));
+        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
+        spannableString.setSpan(e, 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        if (u92Var != null) {
+            u92Var.x(Long.valueOf(j), false);
         }
-        if ((i & 4) == 0) {
-            int i3 = f89Var.d;
-            int b = f89Var.b();
-            if (i3 != -1 && b != -1 && i3 != b) {
-                return i2 | 2048;
-            }
-            return i2;
-        }
-        return i2;
     }
 
-    public abstract boolean a(f89 f89Var, m09 m09Var, m09 m09Var2);
-
-    public boolean c(f89 f89Var, List list) {
-        return f89Var.a instanceof tk3;
-    }
-
-    public final void d(f89 f89Var) {
-        pq8 pq8Var = this.a;
-        if (pq8Var != null) {
-            RecyclerView recyclerView = (RecyclerView) pq8Var.b;
-            boolean z = true;
-            f89Var.q(true);
-            View view = f89Var.a;
-            if (f89Var.j != null && f89Var.k == null) {
-                f89Var.j = null;
+    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
+        if (storyViews != null) {
+            int i = 0;
+            boolean z = false;
+            while (i < storyViews.reactions.size()) {
+                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
+                if (reaction != null && d(reactionCount.reaction, reaction)) {
+                    int i2 = reactionCount.count - 1;
+                    reactionCount.count = i2;
+                    if (i2 <= 0) {
+                        storyViews.reactions.remove(i);
+                        i--;
+                        i++;
+                    }
+                }
+                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
+                    reactionCount.count++;
+                    z = true;
+                }
+                i++;
             }
-            f89Var.k = null;
-            if ((f89Var.l & 16) == 0) {
-                oh2 oh2Var = recyclerView.b;
-                recyclerView.B0();
-                rx6 rx6Var = recyclerView.e;
-                zg2 zg2Var = (zg2) rx6Var.c;
-                j09 j09Var = (j09) rx6Var.b;
-                int indexOfChild = ((RecyclerView) j09Var.b).indexOfChild(view);
-                if (indexOfChild == -1) {
-                    rx6Var.A0(view);
-                } else if (zg2Var.w(indexOfChild)) {
-                    zg2Var.y(indexOfChild);
-                    rx6Var.A0(view);
-                    j09Var.N(indexOfChild);
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    f89 V = RecyclerView.V(view);
-                    oh2Var.l(V);
-                    oh2Var.i(V);
-                }
-                recyclerView.C0(!z);
-                if (!z && f89Var.l()) {
-                    recyclerView.removeDetachedView(view, false);
-                }
+            if (!z) {
+                TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
+                tL_reactionCount.count = 1;
+                tL_reactionCount.reaction = reaction2;
+                storyViews.reactions.add(tL_reactionCount);
             }
         }
     }
 
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            d69 d69Var = (d69) arrayList.get(i);
-            d69Var.a.k(d69Var.b, d69Var.c, d69Var.d, false);
+    public static boolean c(TLRPC.Reaction reaction, l79 l79Var) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && l79Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, l79Var.f)) {
+            return true;
         }
-        arrayList.clear();
+        if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
+            long j = l79Var.g;
+            if (j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    public abstract void f(f89 f89Var);
-
-    public abstract void g();
-
-    public long h() {
-        return this.c;
+    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
+        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
+            return true;
+        }
+        if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id) {
+            return true;
+        }
+        return false;
     }
 
-    public long i() {
-        return Math.max(this.f, this.g);
+    public static hn e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
+        hn hnVar;
+        if (document != null) {
+            hnVar = new hn(document.id, 1.0f, fontMetricsInt);
+            hnVar.document = document;
+        } else {
+            hnVar = new hn(l.longValue(), 1.0f, fontMetricsInt);
+        }
+        hnVar.cacheType = wm.f();
+        return hnVar;
     }
 
-    public long j() {
-        return this.e;
-    }
-
-    public abstract boolean k();
-
-    public m09 l(c89 c89Var, f89 f89Var, int i, List list) {
-        m09 m09Var = new m09((byte) 4);
-        View view = f89Var.a;
-        m09Var.b = view.getLeft();
-        m09Var.c = view.getTop();
-        view.getRight();
-        view.getBottom();
-        return m09Var;
-    }
-
-    public abstract void m();
-
-    public final void n(long j) {
-        ?? r1 = (int) j;
-        this.c = r1;
-        this.e = r1;
-        this.d = r1;
-        this.f = r1;
-        this.g = r1;
-    }
-
-    public final void o(Interpolator interpolator) {
-        this.h = interpolator;
-        this.i = interpolator;
-        this.j = interpolator;
-        this.k = interpolator;
+    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        e Q = LaunchActivity.Q();
+        if (Q != null && tL_premium_boostsStatus != null) {
+            j66 j66Var = new j66(21, aec.t0, Q.getResourceProvider(), Q.getContext(), Q);
+            j66Var.M2 = i;
+            j66Var.r1(tL_premium_boostsStatus, true);
+            j66Var.t1(j);
+            j66Var.L2 = new n79(Q, j);
+            j66Var.show();
+        }
     }
 }

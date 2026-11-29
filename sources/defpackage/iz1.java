@@ -1,75 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public class iz1 extends e29 {
-    public final mm E;
-    public final fz1 F;
-    public gz1 r;
-    public hz1 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class iz1 extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final ChatActivityEnterView f;
 
-    public iz1(Context context, int i) {
-        super(context);
-        this.E = new mm(this, 0L, 320L, k43.h);
-        this.F = new fz1(this, (byte) 0);
-        this.w = i;
-    }
-
-    public gz1 getCurrentState() {
-        return this.r;
-    }
-
-    public final void j(defpackage.gz1 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz1.j(gz1, boolean):void");
+    public iz1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
+        this.f = chatActivityEnterView;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.E.d(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (d < 1.0f) {
-            if (d > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float A = qd4.A(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(A, A, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
+    public final void onAnimationCancel(Animator animator) {
+        float f;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        boolean z = this.a;
+        if (z) {
+            int i2 = ChatActivityEnterView.f8;
+            chatActivityEnterView.i0();
         }
-        if (d > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131232121).mutate();
-                this.y = drawable;
+        vaa vaaVar = chatActivityEnterView.q0;
+        if (vaaVar != null) {
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
             }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * d));
-            canvas2.save();
-            float f = (d * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
+            vaaVar.setVisibility(i);
+            chatActivityEnterView.q0.setAlpha(this.d);
+            chatActivityEnterView.q0.setTranslationX(this.e);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.F2();
+        chatActivityEnterView.requestLayout();
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            vaa vaaVar = chatActivityEnterView.q0;
+            if (vaaVar != null) {
+                vaaVar.setVisibility(8);
+            }
+            chatActivityEnterView.R0.setTranslationX(0.0f);
+            chatActivityEnterView.H = 0.0f;
+            chatActivityEnterView.F2();
         }
     }
 
-    public iz1(Context context) {
-        this(context, 32);
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        float f;
+        boolean z = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (z) {
+            int i = ChatActivityEnterView.f8;
+            chatActivityEnterView.i0();
+            chatActivityEnterView.q0.setVisibility(0);
+        }
+        vaa vaaVar = chatActivityEnterView.q0;
+        if (vaaVar != null) {
+            vaaVar.setAlpha(this.b);
+            chatActivityEnterView.q0.setTranslationX(this.c);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.F2();
+        eq0 eq0Var = chatActivityEnterView.m0;
+        if (eq0Var != null && eq0Var.getTag() == null) {
+            chatActivityEnterView.C0.clear();
+        }
     }
 }

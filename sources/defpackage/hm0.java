@@ -1,72 +1,141 @@
 package defpackage;
-public final class hm0 implements hx5 {
-    public static final hm0 a = new Object();
-    public static final om8 b = new om8("kotlin.Boolean", nm8.b);
 
-    @Override
-    public final void b(d30 d30Var, Object obj) {
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        if (d30Var.a) {
-            d30Var.k(String.valueOf(booleanValue));
-        } else {
-            ((wj1) ((n31) d30Var.b).c).c(String.valueOf(booleanValue));
-        }
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.os.Build;
+public final class hm0 extends owd {
+    public final float a = hm.N(0.55f);
+    public final Outline b = new Outline();
+    public final Rect c = new Rect();
+    public final RenderNode d;
+    public final RenderNode e;
+    public final Paint f;
+    public u86 g;
+    public boolean h;
+    public boolean i;
+    public final RectF j;
+    public final jm0 k;
+
+    public hm0(jm0 jm0Var) {
+        this.k = jm0Var;
+        RenderNode renderNode = new RenderNode("BlurredNode");
+        this.d = renderNode;
+        this.e = new RenderNode("BlurredFill");
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = true;
+        this.i = true;
+        this.j = new RectF();
+        renderNode.setClipToOutline(true);
+        renderNode.setClipToBounds(true);
+        paint.setColor(0);
     }
 
     @Override
-    public final Object c(ykf ykfVar) {
-        boolean z;
-        boolean z2;
-        d2c d2cVar = (d2c) ykfVar.d;
-        int t = d2cVar.t();
-        String str = (String) d2cVar.f;
-        if (t != str.length()) {
-            if (str.charAt(t) == '\"') {
-                t++;
+    public final void a() {
+        this.d.discardDisplayList();
+        this.e.discardDisplayList();
+        this.h = true;
+    }
+
+    @Override
+    public final void b(Canvas canvas, f15 f15Var) {
+        jm0 jm0Var = this.k;
+        im0 im0Var = jm0Var.S;
+        if (!this.d.hasDisplayList() || this.h) {
+            e();
+        }
+        int p1 = brb.p1(this.d.getAlpha() * jm0Var.X, jm0Var.x);
+        int alpha = Color.alpha(p1);
+        Paint paint = this.f;
+        if (alpha != 0) {
+            paint.setShadowLayer(jm0Var.V, 0.0f, jm0Var.W, p1);
+            im0Var.d(canvas, paint, jm0Var.U);
+        }
+        int p12 = brb.p1(this.d.getAlpha() * jm0Var.X, jm0Var.G);
+        if (Color.alpha(p12) != 0) {
+            paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
+            im0Var.d(canvas, paint, jm0Var.U);
+        }
+        Rect rect = im0Var.m;
+        canvas.save();
+        if (im0Var.e()) {
+            canvas.clipPath(im0Var.k);
+        }
+        canvas.translate(rect.left, rect.top);
+        canvas.drawRenderNode(this.d);
+        canvas.restore();
+    }
+
+    public final boolean c() {
+        return this.d.hasDisplayList();
+    }
+
+    public final void d() {
+        im0 im0Var = this.k.S;
+        Rect rect = im0Var.m;
+        int width = rect.width();
+        int height = rect.height();
+        Rect rect2 = this.c;
+        boolean z = false;
+        rect2.set(0, 0, width, height);
+        float[] fArr = im0Var.b;
+        Outline outline = this.b;
+        jm0.l(outline, rect2, fArr);
+        outline.setAlpha(1.0f);
+        if (!rect.isEmpty()) {
+            this.e.setPosition(0, 0, rect.width(), rect.height());
+            this.d.setPosition(0, 0, rect.width(), rect.height());
+            this.d.setOutline(outline);
+            RenderNode renderNode = this.d;
+            if (this.i && !im0Var.e()) {
                 z = true;
-            } else {
-                z = false;
             }
-            int r = d2cVar.r(t);
-            if (r < str.length() && r != -1) {
-                int i = r + 1;
-                int charAt = str.charAt(r) | ' ';
-                if (charAt != 102) {
-                    if (charAt == 116) {
-                        d2cVar.f(i, "rue");
-                        z2 = true;
-                    } else {
-                        d2c.m(d2cVar, "Expected valid boolean literal prefix, but had '" + d2cVar.k() + '\'', 0, 6);
-                        throw null;
-                    }
-                } else {
-                    d2cVar.f(i, "alse");
-                    z2 = false;
-                }
-                if (z) {
-                    if (d2cVar.b != str.length()) {
-                        if (str.charAt(d2cVar.b) == '\"') {
-                            d2cVar.b++;
-                        } else {
-                            d2c.m(d2cVar, "Expected closing quotation mark", 0, 6);
-                            throw null;
-                        }
-                    } else {
-                        d2c.m(d2cVar, "EOF", 0, 6);
-                        throw null;
-                    }
-                }
-                return Boolean.valueOf(z2);
-            }
-            d2c.m(d2cVar, "EOF", 0, 6);
-            throw null;
+            renderNode.setClipToOutline(z);
+            this.h = true;
         }
-        d2c.m(d2cVar, "EOF", 0, 6);
-        throw null;
     }
 
-    @Override
-    public final o8a d() {
-        return b;
+    public final void e() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hm0.e():void");
+    }
+
+    public final void f(float f) {
+        this.d.setAlpha(f);
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        this.i = z;
+        RenderNode renderNode = this.d;
+        if (z && !this.k.S.e()) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        renderNode.setClipToOutline(z2);
+    }
+
+    public final void h(boolean z) {
+        boolean z2;
+        if (this.g != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2 && Build.VERSION.SDK_INT >= 33) {
+            if (z) {
+                this.g = new u86(this.e);
+            } else {
+                this.g = null;
+                this.e.setRenderEffect(null);
+            }
+            this.h = true;
+        }
     }
 }

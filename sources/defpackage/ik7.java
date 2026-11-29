@@ -1,37 +1,80 @@
 package defpackage;
+public final class ik7 implements fw3 {
+    public String e;
+    public y4c f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final n08 a = new n08(2, new byte[15]);
+    public final ze1 b = new ze1();
+    public final n08 c = new n08();
+    public final q01 p = new q01();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class ik7 {
-    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
-    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public final String a;
-    public final String b;
+    @Override
+    public final void b(defpackage.n08 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ik7.b(n08):void");
+    }
 
-    public ik7(String str) {
-        String str2;
-        String str3;
-        this.a = str;
-        str2 = "";
-        if (str != null) {
-            Matcher matcher = c.matcher(str);
-            str2 = matcher.find() ? matcher.group(1) : "";
-            Matcher matcher2 = d.matcher(str);
-            if (matcher2.find()) {
-                str3 = matcher2.group(2);
+    @Override
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
             } else {
-                str3 = null;
-            }
-            this.b = str3;
-        } else {
-            this.b = "UTF-8";
-        }
-        if ("multipart/form-data".equalsIgnoreCase(str2)) {
-            Matcher matcher3 = e.matcher(str);
-            if (matcher3.find()) {
-                matcher3.group(2);
+                this.g = j;
             }
         }
+    }
+
+    @Override
+    public final void h(j94 j94Var, m9c m9cVar) {
+        m9cVar.a();
+        m9cVar.b();
+        this.e = m9cVar.e;
+        m9cVar.b();
+        this.f = j94Var.e0(m9cVar.d, 1);
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    @Override
+    public final void f() {
     }
 }

@@ -1,47 +1,63 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class gs6 {
-    public String a;
-    public long b;
-    public int c;
-    public long d;
-    public long e;
-    public short[] f;
-    public boolean g;
-    public float h = 0.0f;
-    public float i = 1.0f;
+public final class gs6 implements Runnable {
+    public final byte a;
+    public final iu6 b;
+    public final TLRPC.messages_Messages c;
+    public final boolean d;
+    public final long e;
+    public final ArrayList f;
+    public final int h;
+    public final int n;
+    public final boolean r;
+    public final int s;
+    public final int w;
 
-    public static gs6 a(MediaController mediaController, String str, boolean z) {
-        TLRPC.TL_document tL_document = mediaController.g1;
-        if (tL_document == null) {
-            return null;
-        }
-        gs6 gs6Var = new gs6();
-        gs6Var.a = str;
-        gs6Var.b = mediaController.w1;
-        gs6Var.c = mediaController.m1;
-        gs6Var.d = mediaController.l1;
-        gs6Var.e = tL_document.id;
-        gs6Var.f = mediaController.v1;
-        gs6Var.g = z;
-        gs6Var.h = 0.0f;
-        gs6Var.i = 1.0f;
-        return gs6Var;
+    public gs6(iu6 iu6Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
+        this.a = b;
+        this.b = iu6Var;
+        this.c = messages_messages;
+        this.d = i;
+        this.e = j;
+        this.f = arrayList;
+        this.h = i2;
+        this.n = i3;
+        this.r = z;
+        this.s = i4;
+        this.w = i5;
     }
 
-    public final String toString() {
-        char[] cArr = new char[this.f.length];
-        int i = 0;
-        while (true) {
-            short[] sArr = this.f;
-            if (i < sArr.length) {
-                cArr[i] = (char) sArr[i];
-                i++;
-            } else {
-                return "@" + this.a + "\n" + this.b + "\n" + this.c + "\n" + this.d + "\n" + (this.g ? 1 : 0) + ";" + this.h + ";" + this.i + "\n" + new String(cArr);
-            }
+    @Override
+    public final void run() {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                hm.c3(new gs6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                return;
+            default:
+                TLRPC.messages_Messages messages_messages = this.c;
+                int i = messages_messages.count;
+                iu6 iu6Var = this.b;
+                ye7 messagesController = iu6Var.getMessagesController();
+                ArrayList<TLRPC.User> arrayList = messages_messages.users;
+                boolean z2 = this.d;
+                messagesController.k4(arrayList, z2);
+                iu6Var.getMessagesController().d4(messages_messages.chats, z2);
+                op7 notificationCenter = iu6Var.getNotificationCenter();
+                Long valueOf = Long.valueOf(this.e);
+                Integer valueOf2 = Integer.valueOf(i);
+                Integer valueOf3 = Integer.valueOf(this.h);
+                Integer valueOf4 = Integer.valueOf(this.n);
+                Boolean valueOf5 = Boolean.valueOf(this.r);
+                if (this.s != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                notificationCenter.k(33, valueOf, valueOf2, this.f, valueOf3, valueOf4, valueOf5, Boolean.valueOf(z), Integer.valueOf(this.w));
+                return;
         }
     }
 }

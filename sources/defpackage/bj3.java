@@ -1,93 +1,87 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class bj3 extends nx9 {
-    public final n15 b1;
-    public final n15 c1;
-    public final uj3 d1;
+import android.animation.ValueAnimator;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class bj3 extends v66 {
+    public boolean I;
+    public boolean J;
+    public ValueAnimator K;
+    public final al3 L;
+    public final bl3 M;
 
-    public bj3(uj3 uj3Var, Activity activity, uj3 uj3Var2, int i, int i2, int i3, long j, aj3 aj3Var) {
-        super(activity, uj3Var2, i, i2, i3, j, aj3Var);
-        this.d1 = uj3Var;
-        this.b1 = new n15(2);
-        this.c1 = new n15(8);
-    }
-
-    public final void U() {
-        vy4 vy4Var;
-        vy4Var = ((e) this.d1).glassEngine;
-        vy4Var.g++;
+    public bj3(bl3 bl3Var, al3 al3Var) {
+        this.M = bl3Var;
+        this.L = al3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        int i;
-        int i2;
-        super.dispatchDraw(canvas);
-        uj3 uj3Var = this.d1;
-        if (uj3Var.b0 != null || uj3Var.a3 != 0) {
-            int L = hl.L(54.0f);
-            aVar = ((e) uj3Var).actionBar;
-            int L2 = (hl.L(uj3Var.a) + aVar.getMeasuredHeight()) - hl.L(2.0f);
-            if (uj3Var.a3 != 0) {
-                i = L;
-            } else {
-                i = 0;
-            }
-            int i3 = L2 - i;
-            xj3 xj3Var = uj3Var.L1;
-            if (xj3Var != null) {
-                i2 = (int) xj3Var.c(hl.L(7.0f));
-            } else {
-                i2 = 0;
-            }
-            int i4 = i3 + i2;
-            int p1 = aob.p1(0.7f, uj3Var.getThemedColor(aob.d6));
-            n15 n15Var = this.b1;
-            n15Var.b(p1);
-            n15Var.c(i4, 0);
-            n15Var.setBounds(0, 0, getMeasuredWidth(), i4 + L);
-            n15Var.draw(canvas);
+    public final int Q0() {
+        al3 al3Var = this.L;
+        if (al3Var.s == 0 && this.M.y3() && al3Var.w == 2) {
+            return 1;
         }
-        if (uj3Var.m4 > hl.L(32.0f)) {
-            int p12 = aob.p1(0.9f, uj3Var.getThemedColor(aob.d6));
-            n15 n15Var2 = this.c1;
-            n15Var2.b(p12);
-            n15Var2.setBounds(0, getMeasuredHeight() - uj3Var.m4, getMeasuredWidth(), getMeasuredHeight());
-            n15Var2.draw(canvas);
+        return 0;
+    }
+
+    @Override
+    public final void a0(vi2 vi2Var, ua9 ua9Var) {
+        boolean z = f21.a;
+        try {
+            super.a0(vi2Var, ua9Var);
+        } catch (IndexOutOfBoundsException e) {
+            fd4.g(e, true);
+            hm.c3(new aj3(this.L, (byte) 0));
         }
     }
 
     @Override
-    public final void setAlpha(float f) {
-        vy4 vy4Var;
-        super.setAlpha(f);
-        vy4Var = ((e) this.d1).glassEngine;
-        vy4Var.g();
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ew9 ew9Var = this.d1.a0;
-        if (ew9Var != null) {
-            ew9Var.setTranslationY(f);
+    public final void e0() {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.K.cancel();
+        }
+        al3 al3Var = this.L;
+        if (al3Var.a.getScrollState() != 1) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.U, 0.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new ll(this, al3Var, (byte) 13));
+            this.K.addListener(new wh2(this, (byte) 9));
+            this.K.setDuration(200L);
+            this.K.setInterpolator(r53.f);
+            this.K.start();
         }
     }
 
     @Override
-    public final void z(int i) {
-        boolean z;
-        bn0 bn0Var = this.W;
-        if (bn0Var != null && bn0Var.h(i) == 2) {
-            z = true;
-        } else {
-            z = false;
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.L.a.getPaddingTop();
         }
-        this.d1.A5(z);
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r23, defpackage.vi2 r24, defpackage.ua9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bj3.n0(int, vi2, ua9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, ua9 ua9Var, int i) {
+        if (this.M.y3() && i == 1) {
+            super.u0(recyclerView, ua9Var, i);
+            return;
+        }
+        x66 x66Var = new x66(recyclerView.getContext(), 0);
+        x66Var.a = i;
+        v0(x66Var);
     }
 }

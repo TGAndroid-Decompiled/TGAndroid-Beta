@@ -1,15 +1,29 @@
 package defpackage;
-public final class hgc extends e23 {
-    public final ey7 b;
-    public final ey7 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
 
-    public hgc(x1c x1cVar) {
-        super(x1cVar);
-        this.b = new ey7(rfd.a);
-        this.c = new ey7(4);
+import org.telegram.tgnet.InputSerializedData;
+public final class hgc implements sfc {
+    public final byte a;
+    public final InputSerializedData b;
+
+    public hgc(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
+    }
+
+    @Override
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
+        }
     }
 }

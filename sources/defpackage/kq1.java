@@ -1,76 +1,79 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class kq1 extends cl0 {
-    public final byte s;
-    public final zu1 w;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class kq1 implements flc {
+    public final AtomicBoolean a;
+    public final LinearLayout b;
+    public final int c;
+    public final HorizontalScrollView d;
+    public final SparseIntArray e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final int[] g;
 
-    public kq1(zu1 zu1Var, vnb vnbVar, int i, byte b) {
-        super(i, vnbVar);
-        this.s = b;
-        this.w = zu1Var;
+    public kq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
     @Override
-    public final int Q1() {
-        int i;
-        int i2;
-        byte b = this.s;
-        zu1 zu1Var = this.w;
-        switch (b) {
-            case 0:
-                i = ((e) zu1Var).currentAccount;
-                if (!dtd.d(i, zu1Var.Ba)) {
-                    return vm2.o(zu1Var.getThemedColor(aob.Je), 255);
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        SparseIntArray sparseIntArray;
+        float f2;
+        if (!this.a.get()) {
+            float f3 = -1.0f;
+            float f4 = -1.0f;
+            int i3 = 0;
+            while (true) {
+                LinearLayout linearLayout = this.b;
+                int childCount = linearLayout.getChildCount();
+                horizontalScrollView = this.d;
+                if (i3 >= childCount) {
+                    break;
                 }
-                xu1 xu1Var = zu1Var.Ba;
-                if (xu1Var != null && !xu1Var.a()) {
-                    a();
-                    return vm2.o(this.d, 216);
+                g69 g69Var = (g69) linearLayout.getChildAt(i3);
+                if (i3 == i) {
+                    f2 = 1.0f - f;
+                } else if (i3 == (i + 1) % this.c) {
+                    f2 = f;
+                } else {
+                    f2 = 0.0f;
                 }
-                a();
-                return this.d;
-            case 1:
-                return zu1Var.x.Q1();
-            default:
-                i2 = ((e) zu1Var).currentAccount;
-                if (!dtd.d(i2, zu1Var.Ba)) {
-                    return vm2.o(zu1Var.getThemedColor(aob.d6), 255);
+                g69Var.setOutlineProgress(f2);
+                if (i3 == i) {
+                    f3 = g69Var.getX() - ((horizontalScrollView.getWidth() - g69Var.getWidth()) / 2.0f);
                 }
-                xu1 xu1Var2 = zu1Var.Ba;
-                if (xu1Var2 != null && !xu1Var2.a()) {
-                    a();
-                    return vm2.o(this.d, 216);
+                if (i3 == i + 1) {
+                    f4 = g69Var.getX() - ((horizontalScrollView.getWidth() - g69Var.getWidth()) / 2.0f);
                 }
-                a();
-                return this.d;
+                i3++;
+            }
+            if (f3 != -1.0f && f4 != -1.0f) {
+                horizontalScrollView.setScrollX((int) te4.A(f4, f3, f, f3));
+            }
+            int i4 = this.e.get(i, 0);
+            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
         }
     }
 
     @Override
-    public final int X() {
-        xu1 xu1Var;
-        switch (this.s) {
-            case 0:
-                int X = super.X();
-                if (X != 0 && (xu1Var = this.w.Ba) != null && xu1Var.a()) {
-                    return 385875967;
-                }
-                return X;
-            case 1:
-                return 0;
-            default:
-                return super.X();
-        }
-    }
-
-    @Override
-    public final int x0() {
-        switch (this.s) {
-            case 1:
-                return 0;
-            default:
-                return super.x0();
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
     }
 }

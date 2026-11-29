@@ -1,32 +1,15 @@
 package defpackage;
+public final class tbc implements Runnable {
+    public final byte a;
+    public final xbc b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class tbc extends c4 {
-    public static final Parcelable.Creator<tbc> CREATOR = new ced((byte) 20);
-    public final boolean a;
-
-    public tbc(boolean z) {
-        this.a = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tbc) || this.a != ((tbc) obj).a) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    public tbc(xbc xbcVar, byte b) {
+        this.a = b;
+        this.b = xbcVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tbc.run():void");
     }
 }

@@ -1,44 +1,34 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class v9d extends zlf {
-    public final transient ybd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import java.util.Arrays;
+public final class v9d {
+    public final hp a;
+    public final da4 b;
 
-    public v9d(ybd ybdVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = ybdVar;
-        this.n = objArr;
-        this.r = true;
+    public v9d(hp hpVar, da4 da4Var) {
+        this.a = hpVar;
+        this.b = da4Var;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
+    public final boolean equals(Object obj) {
+        if (obj instanceof v9d) {
+            v9d v9dVar = (v9d) obj;
+            if (fye.a(this.a, v9dVar.a) && fye.a(this.b, v9dVar.b)) {
                 return true;
             }
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final String toString() {
+        do4 do4Var = new do4(this);
+        do4Var.a(this.a, "key");
+        do4Var.a(this.b, "feature");
+        return do4Var.toString();
     }
 }

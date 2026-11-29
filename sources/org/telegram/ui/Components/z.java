@@ -1,25 +1,25 @@
 package org.telegram.ui.Components;
 
-import android.text.TextWatcher;
-public final class z implements TextWatcher {
-    public final int a;
-    public final a0 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.ThemeEditorView;
+public final class z extends AnimatorListenerAdapter {
+    public final ThemeEditorView.EditorAlert a;
 
-    public z(a0 a0Var, int i) {
-        this.b = a0Var;
-        this.a = i;
+    public z(ThemeEditorView.EditorAlert editorAlert) {
+        this.a = editorAlert;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r8) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.z.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onAnimationEnd(Animator animator) {
+        ThemeEditorView.EditorAlert editorAlert = this.a;
+        if (editorAlert.m1.getAdapter() == editorAlert.s1) {
+            f0 f0Var = editorAlert.p1.b;
+            f0Var.requestFocus();
+            hm.E3(f0Var);
+        }
+        editorAlert.l1.setVisibility(8);
+        editorAlert.u1.setVisibility(8);
+        editorAlert.B1 = false;
     }
 }

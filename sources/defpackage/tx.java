@@ -1,10 +1,7 @@
 package defpackage;
 
-import android.media.MediaCodec;
-public final class tx {
-    public int a;
-    public int b;
-    public final MediaCodec.CryptoInfo c = new MediaCodec.CryptoInfo();
-    public long d;
-    public int e;
+import org.telegram.tgnet.tl.TL_iv;
+public final class tx extends TL_iv.PageBlock {
+    public TL_iv.PageBlock a;
+    public TL_iv.PageBlock b;
 }

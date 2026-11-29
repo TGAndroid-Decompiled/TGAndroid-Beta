@@ -1,50 +1,48 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class btb extends ef0 {
-    public final byte i;
+import android.graphics.Point;
+public final class btb extends vvd {
+    public final byte a;
+    public final kp7 b;
 
-    public btb(byte b) {
-        this.i = b;
-    }
-
-    public static void m(int i, ByteBuffer byteBuffer) {
-        int floatToIntBits;
-        float f = (float) (i * 4.656612875245797E-10d);
-        if (Float.isNaN(f)) {
-            floatToIntBits = 0;
-        } else {
-            floatToIntBits = Float.floatToIntBits(f);
-        }
-        byteBuffer.putInt(floatToIntBits);
+    public btb(kp7 kp7Var, byte b) {
+        this.a = b;
+        this.b = kp7Var;
     }
 
     @Override
-    public final void d(java.nio.ByteBuffer r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.btb.d(java.nio.ByteBuffer):void");
-    }
-
-    @Override
-    public final m20 h(m20 m20Var) {
-        switch (this.i) {
-            case 0:
-                int i = m20Var.c;
-                if (gcc.N(i)) {
-                    if (i != 4) {
-                        return new m20(m20Var.a, m20Var.b, 4);
-                    }
-                    return m20.e;
-                }
-                throw new p20(m20Var);
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((pnc) this.b).w.invalidate();
+                return;
             default:
-                int i2 = m20Var.c;
-                if (gcc.N(i2)) {
-                    if (i2 != 2) {
-                        return new m20(m20Var.a, m20Var.b, 2);
-                    }
-                    return m20.e;
+                return;
+        }
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = hm.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                throw new p20(m20Var);
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((stb) this.b).z0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
         }
     }
 }

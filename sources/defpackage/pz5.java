@@ -1,17 +1,13 @@
 package defpackage;
-public final class pz5 {
-    public final byte a;
-    public double b;
-    public double c;
-    public double d;
-    public double e;
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
-            default:
-                return super.toString();
-        }
+import android.app.KeyguardManager;
+import android.content.Context;
+public abstract class pz5 {
+    public static KeyguardManager a(Context context) {
+        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
+    }
+
+    public static boolean b(KeyguardManager keyguardManager) {
+        return keyguardManager.isDeviceSecure();
     }
 }

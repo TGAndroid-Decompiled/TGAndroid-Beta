@@ -1,17 +1,23 @@
 package defpackage;
-public final class y1e implements zq7 {
-    public static final y1e a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class y1e extends c4 {
+    public static final Parcelable.Creator<y1e> CREATOR = new rxd((byte) 20);
+    public final int a;
+    public final String b;
+
+    public y1e(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.s(parcel, r);
     }
 }

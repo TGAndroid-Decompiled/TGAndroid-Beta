@@ -1,13 +1,17 @@
 package defpackage;
-public final class pae {
-    public final Throwable a;
+public final class pae implements et7 {
+    public static final pae a = new Object();
 
     static {
-        new pae(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)));
     }
 
-    public pae(Throwable th) {
-        boolean z = p9f.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

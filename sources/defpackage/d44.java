@@ -1,58 +1,145 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
-public final class d44 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final h44 b;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class d44 implements Map, Serializable, j$.util.Map {
+    public static final d44 a = new Object();
 
-    public d44(h44 h44Var, byte b) {
-        this.a = b;
-        this.b = h44Var;
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h44 h44Var = this.b;
-        switch (b) {
-            case 0:
-                h44Var.g(hl.Z1(h44Var.N, h44Var.k0, h44Var.S.getAnimatedFraction()));
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h44Var.p0 = floatValue;
-                h44Var.setAlpha(floatValue);
-                g44 g44Var = h44Var.J;
-                if (g44Var != null) {
-                    g44Var.setScaleX(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, h44Var.l0));
-                    h44Var.J.setScaleY(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, h44Var.l0));
-                    h44Var.J.setAlpha(Math.max(0.0f, h44Var.p0 - 0.8f) * h44Var.l0 * 5.0f);
-                }
-                h44Var.invalidate();
-                return;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h44Var.l0 = floatValue2;
-                g44 g44Var2 = h44Var.J;
-                if (g44Var2 != null) {
-                    g44Var2.setScaleX(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, floatValue2));
-                    h44Var.J.setScaleY(Utilities.i(h44Var.p0 * 1.25f, 1.0f, 0.0f) * hl.R1(0.9f, 1.0f, h44Var.l0));
-                    h44Var.J.setAlpha(Math.max(0.0f, h44Var.p0 - 0.8f) * h44Var.l0 * 5.0f);
-                    return;
-                }
-                return;
-            case 3:
-                h44Var.k();
-                return;
-            case 4:
-                h44Var.k();
-                return;
-            default:
-                float Z1 = hl.Z1(h44Var.k0, h44Var.N, valueAnimator.getAnimatedFraction());
-                h44Var.Q = Z1;
-                h44Var.g(Z1);
-                return;
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return false;
+    }
+
+    @Override
+    public final Set entrySet() {
+        return f44.a;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if ((obj instanceof java.util.Map) && ((java.util.Map) obj).isEmpty()) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        return null;
+    }
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        return Map.CC.$default$getOrDefault(this, obj, obj2);
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return true;
+    }
+
+    @Override
+    public final Set keySet() {
+        return f44.a;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "{}";
+    }
+
+    @Override
+    public final Collection values() {
+        return c44.a;
+    }
+
+    @Override
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override
+    public final boolean remove(Object obj, Object obj2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

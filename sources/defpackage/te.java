@@ -1,91 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
-public final class te implements Runnable {
+public final class te implements fe, Continuation, ke7 {
     public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final Runnable b;
 
-    public te(c51 c51Var, TLObject tLObject, nx0[] nx0VarArr, vnb vnbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
-        this.a = (byte) 11;
-        this.c = c51Var;
-        this.d = tLObject;
-        this.e = nx0VarArr;
-        this.h = vnbVar;
-        this.b = i;
-        this.f = tL_messages_checkChatInvite;
+    public te(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.te.run():void");
+    public final boolean b(TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 9:
+                runnable.run();
+                return true;
+            case 10:
+                runnable.run();
+                return true;
+            case 11:
+                runnable.run();
+                return true;
+            case 12:
+                runnable.run();
+                return true;
+            case 13:
+                runnable.run();
+                return true;
+            default:
+                runnable.run();
+                return true;
+        }
     }
 
-    public te(u7b u7bVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 12;
-        this.c = u7bVar;
-        this.d = tLObject;
-        this.e = obj;
-        this.f = arrayList;
-        this.h = zArr;
-        this.b = i;
+    @Override
+    public final Object then(Task task) {
+        this.b.run();
+        return Tasks.forResult(null);
     }
 
-    public te(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = tLObject;
-    }
-
-    public te(Object obj, int i, TLObject tLObject, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = tLObject;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = obj4;
-    }
-
-    public te(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
-        this.f = obj4;
-        this.h = obj5;
-    }
-
-    public te(Object obj, Object obj2, Object obj3, Object obj4, int i, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.b = i;
-        this.h = obj5;
-    }
-
-    public te(TLObject tLObject, int i, id idVar, Context context, vnb vnbVar, gc5 gc5Var) {
-        this.a = (byte) 4;
-        this.c = tLObject;
-        this.b = i;
-        this.d = idVar;
-        this.e = context;
-        this.h = vnbVar;
-        this.f = gc5Var;
+    @Override
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                runnable.run();
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                runnable.run();
+                return;
+            case 3:
+                ieVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 4:
+                runnable.run();
+                return;
+            case 5:
+                runnable.run();
+                return;
+            case 6:
+            default:
+                runnable.run();
+                return;
+            case 7:
+                runnable.run();
+                return;
+            case 8:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

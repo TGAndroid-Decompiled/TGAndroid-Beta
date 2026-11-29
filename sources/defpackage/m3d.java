@@ -1,327 +1,94 @@
 package defpackage;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
-public final class m3d extends xyc {
-    public final LinkedList b;
-    public final t68 c;
-    public boolean d;
-    public vyc e;
-    public boolean f;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+public final class m3d implements c4d {
+    public final by2 a;
+    public final String b;
+    public final y3d c;
+    public final wqb d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public d4d h;
+    public int n;
+    public boolean r;
 
-    public m3d(ryc rycVar) {
-        super("WritingThread", rycVar, 2);
-        this.b = new LinkedList();
-        this.c = rycVar.u;
+    public m3d(by2 by2Var, int i, TLRPC.BotInlineResult botInlineResult, wqb wqbVar) {
+        this.a = by2Var;
+        this.d = wqbVar;
+        String w = r3d.w(i, botInlineResult);
+        this.b = w;
+        this.c = r3d.h(w);
+    }
+
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        y3d y3dVar = this.c;
+        if (y3dVar != null && (i = this.n) > 0) {
+            int min = Math.min(r3d.c(this.b, y3dVar, i), hm.L(320.0f));
+            float L = hm.L(rha.U0);
+            canvas.save();
+            canvas.translate(f, f2);
+            this.f.rewind();
+            RectF rectF = hm.P;
+            rectF.set(0.0f, 0.0f, this.n, min);
+            this.f.addRoundRect(rectF, L, L, Path.Direction.CW);
+            canvas.clipPath(this.f);
+            Paint paint = this.e;
+            paint.setColor(brb.v0(brb.rb, this.d) | (-16777216));
+            canvas.drawRect(rectF, paint);
+            d4d d4dVar = this.h;
+            if (d4dVar != null && d4dVar.c(canvas, this.n)) {
+                this.a.postInvalidateOnAnimation();
+            }
+            canvas.restore();
+        }
+    }
+
+    public final void c(int i) {
+        y3d y3dVar = this.c;
+        if (y3dVar != null && i > 0) {
+            this.n = i;
+            y3dVar.m(i);
+            if (!this.r) {
+                this.r = true;
+                y3dVar.k(k4d.a(this.d, true));
+                d4d d4dVar = this.h;
+                if (d4dVar == null) {
+                    d4dVar = new d4d(this, hm.p);
+                    this.h = d4dVar;
+                }
+                d4dVar.b(y3dVar);
+                this.h.q(true);
+                r3d.u(y3dVar);
+            }
+        }
     }
 
     @Override
-    public final void a() {
-        try {
-            c();
-        } catch (Throwable th) {
-            syc sycVar = new syc(39, "An uncaught throwable was detected in the writing thread: " + th.getMessage(), th);
-            vh4 vh4Var = this.a.d;
-            vh4Var.d(sycVar);
-            ArrayList arrayList = (ArrayList) vh4Var.s();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                s35 s35Var = (s35) obj;
-                try {
-                    try {
-                        s35Var.getClass();
-                    } catch (Throwable unused) {
-                    }
-                } catch (Throwable unused2) {
-                    s35Var.getClass();
-                }
-            }
-        }
-        synchronized (this) {
-            this.f = true;
-            notifyAll();
-        }
-        d();
-    }
-
-    public final void b() {
-        try {
-            this.a.i.flush();
-            synchronized (this) {
-            }
-        } catch (IOException e) {
-            syc sycVar = new syc(27, "Flushing frames to the server failed: " + e.getMessage(), e);
-            vh4 vh4Var = this.a.d;
-            vh4Var.d(sycVar);
-            ArrayList arrayList = (ArrayList) vh4Var.s();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                s35 s35Var = (s35) obj;
-                try {
-                    try {
-                        s35Var.getClass();
-                    } catch (Throwable unused) {
-                        s35Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-            throw sycVar;
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        ryc rycVar = this.a;
-        synchronized (rycVar.g) {
-            rycVar.p = true;
-            z = rycVar.o;
-        }
-        rycVar.a();
-        if (z) {
-            rycVar.f();
-        }
-        while (true) {
-            int i = i();
-            if (i != 1) {
-                if (i == 3) {
-                    try {
-                        this.a.i.flush();
-                    } catch (IOException unused) {
-                    }
-                } else if (i != 2) {
-                    try {
-                        h(false);
-                    } catch (syc unused2) {
-                    }
-                } else {
-                    continue;
-                }
-            }
-            try {
-                h(true);
-                return;
-            } catch (syc unused3) {
-                return;
-            }
-        }
-    }
-
-    public final void d() {
-        ryc rycVar = this.a;
-        vyc vycVar = this.e;
-        synchronized (rycVar.g) {
-            rycVar.r = true;
-            rycVar.t = vycVar;
-            if (!rycVar.q) {
-                return;
-            }
-            rycVar.d();
-        }
-    }
-
-    public final void e(vyc vycVar) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        synchronized (this) {
-            if (this.f) {
-                return;
-            }
-            if (!this.d && this.e == null) {
-                int i = vycVar.e;
-                if (8 <= i && i <= 15) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (!z3) {
-                    this.a.getClass();
-                }
-            }
-            int i2 = vycVar.e;
-            if (i2 == 9 || i2 == 10) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                LinkedList linkedList = this.b;
-                Iterator it = linkedList.iterator();
-                int i3 = 0;
-                while (it.hasNext()) {
-                    int i4 = ((vyc) it.next()).e;
-                    if (i4 == 9 || i4 == 10) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (!z2) {
-                        break;
-                    }
-                    i3++;
-                }
-                linkedList.add(i3, vycVar);
-            } else {
-                this.b.addLast(vycVar);
-            }
-            notifyAll();
-        }
-    }
-
     public final void f() {
-        synchronized (this) {
-            this.d = true;
-            notifyAll();
-        }
+        this.a.invalidate();
     }
 
-    public final void g(vyc vycVar) {
-        int i;
-        byte[] bArr;
-        byte[] bArr2;
-        t68 t68Var = this.c;
-        boolean z = true;
-        if (t68Var != null && (((i = vycVar.e) == 1 || i == 2) && vycVar.a && !vycVar.b && (bArr = vycVar.g) != null && bArr.length != 0)) {
-            try {
-                bArr2 = t68Var.b(bArr);
-            } catch (syc unused) {
-                bArr2 = bArr;
-            }
-            if (bArr.length > bArr2.length) {
-                vycVar.c(bArr2);
-                vycVar.b = true;
-            }
-        }
-        ArrayList arrayList = (ArrayList) this.a.d.s();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            s35 s35Var = (s35) obj;
-            try {
-                try {
-                    s35Var.getClass();
-                } catch (Throwable unused2) {
-                    s35Var.getClass();
-                }
-            } catch (Throwable unused3) {
-            }
-        }
-        if (this.e != null) {
-            ArrayList arrayList2 = (ArrayList) this.a.d.s();
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                s35 s35Var2 = (s35) obj2;
-                try {
-                    try {
-                        s35Var2.getClass();
-                    } catch (Throwable unused4) {
-                        s35Var2.getClass();
-                    }
-                } catch (Throwable unused5) {
-                }
-            }
-            return;
-        }
-        int i4 = vycVar.e;
-        if (i4 == 8) {
-            this.e = vycVar;
-        }
-        if (i4 == 8) {
-            m09 m09Var = this.a.b;
-            synchronized (m09Var) {
-                int i5 = m09Var.b;
-                if (i5 != 4 && i5 != 5) {
-                    m09Var.b = 4;
-                    if (m09Var.c == 1) {
-                        m09Var.c = 3;
-                    }
-                } else {
-                    z = false;
-                }
-            }
-            if (z) {
-                this.a.d.e();
-            }
-        }
-        try {
-            this.a.i.a(vycVar);
-            ArrayList arrayList3 = (ArrayList) this.a.d.s();
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                s35 s35Var3 = (s35) obj3;
-                try {
-                    try {
-                        s35Var3.getClass();
-                    } catch (Throwable unused6) {
-                        s35Var3.getClass();
-                    }
-                } catch (Throwable unused7) {
-                }
-            }
-        } catch (IOException e) {
-            syc sycVar = new syc(26, "An I/O error occurred when a frame was tried to be sent: " + e.getMessage(), e);
-            vh4 vh4Var = this.a.d;
-            vh4Var.d(sycVar);
-            ArrayList arrayList4 = (ArrayList) vh4Var.s();
-            int size4 = arrayList4.size();
-            while (i2 < size4) {
-                Object obj4 = arrayList4.get(i2);
-                i2++;
-                s35 s35Var4 = (s35) obj4;
-                try {
-                    try {
-                        s35Var4.getClass();
-                    } catch (Throwable unused8) {
-                        s35Var4.getClass();
-                    }
-                } catch (Throwable unused9) {
-                }
-            }
-            throw sycVar;
-        }
+    @Override
+    public final void i() {
+        by2 by2Var = this.a;
+        by2Var.requestLayout();
+        by2Var.invalidate();
     }
 
-    public final void h(boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m3d.h(boolean):void");
+    @Override
+    public final void d() {
     }
 
-    public final int i() {
-        synchronized (this) {
-            if (this.d) {
-                return 1;
-            }
-            if (this.e != null) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                }
-            }
-            if (this.d) {
-                return 1;
-            }
-            if (this.b.size() == 0) {
-                return 2;
-            }
-            return 0;
-        }
+    @Override
+    public final void b(boolean z) {
+    }
+
+    @Override
+    public final void setCursor(String str) {
     }
 }

@@ -1,93 +1,144 @@
 package defpackage;
+public abstract class bp7 {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-public final class bp7 implements Runnable {
-    public final byte a;
-    public final ip7 b;
-    public final int c;
-
-    public bp7(ip7 ip7Var, int i, byte b) {
-        this.a = b;
-        this.b = ip7Var;
-        this.c = i;
+    public static void a(sk0 sk0Var, StringBuilder sb, int i, boolean z) {
+        while (i > 1) {
+            if (sk0Var.d() >= 11) {
+                int f = sk0Var.f(11);
+                sb.append(f(f / 45));
+                sb.append(f(f % 45));
+                i -= 2;
+            } else {
+                throw op4.a();
+            }
+        }
+        if (i == 1) {
+            if (sk0Var.d() >= 6) {
+                sb.append(f(sk0Var.f(6)));
+            } else {
+                throw op4.a();
+            }
+        }
+        if (z) {
+            for (int length = sb.length(); length < sb.length(); length++) {
+                if (sb.charAt(length) == '%') {
+                    if (length < sb.length() - 1) {
+                        int i2 = length + 1;
+                        if (sb.charAt(i2) == '%') {
+                            sb.deleteCharAt(i2);
+                        }
+                    }
+                    sb.setCharAt(length, (char) 29);
+                }
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ip7 ip7Var = this.b;
-        switch (b) {
-            case 0:
-                ip7Var.getClass();
-                jn7.e().k(287, Integer.valueOf(ip7Var.currentAccount));
-                ip7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 1:
-                jn7.e().k(287, Integer.valueOf(ip7Var.currentAccount));
-                ip7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 2:
-                jn7.e().k(287, Integer.valueOf(ip7Var.currentAccount));
-                ip7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 3:
-                jn7.e().k(287, Integer.valueOf(ip7Var.currentAccount));
-                ip7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 4:
-                if (ip7Var.J == 0) {
-                    ip7Var.w.clear();
-                    jn7.e().k(258, new Object[0]);
-                }
-                jn7.e().k(287, Integer.valueOf(ip7Var.currentAccount));
-                ip7Var.getNotificationCenter().k(148, Integer.valueOf(i));
-                return;
-            case 5:
-                zh6 zh6Var = ip7Var.c;
-                ArrayList arrayList = ip7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    r47 r47Var = (r47) arrayList.get(i2);
-                    if (r47Var.J && Math.abs(r47Var.e1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) zh6Var.f(r47.B0(r47Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(r47Var.e1());
-                            if (sparseArray.size() <= 0) {
-                                zh6Var.l(r47.B0(r47Var.k));
-                            }
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(r47Var.e1()));
-                        ip7Var.getMessagesStorage().F(arrayList2, r47.B0(r47Var.k));
-                        i2--;
-                        z = true;
+    public static void b(defpackage.sk0 r24, java.lang.StringBuilder r25, int r26, defpackage.jl1 r27, java.util.ArrayList r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bp7.b(sk0, java.lang.StringBuilder, int, jl1, java.util.ArrayList):void");
+    }
+
+    public static void c(sk0 sk0Var, StringBuilder sb, int i) {
+        int i2;
+        if (cgb.c != null) {
+            if (i * 13 <= sk0Var.d()) {
+                byte[] bArr = new byte[i << 1];
+                int i3 = 0;
+                while (i > 0) {
+                    int f = sk0Var.f(13);
+                    int i4 = ((f / 96) << 8) | (f % 96);
+                    if (i4 < 2560) {
+                        i2 = 41377;
+                    } else {
+                        i2 = 42657;
                     }
-                    i2++;
+                    int i5 = i4 + i2;
+                    bArr[i3] = (byte) ((i5 >> 8) & 255);
+                    bArr[i3 + 1] = (byte) (i5 & 255);
+                    i3 += 2;
+                    i--;
                 }
-                if (z) {
-                    ip7Var.Z(false);
+                sb.append(new String(bArr, cgb.c));
+                return;
+            }
+            throw op4.a();
+        }
+        throw op4.a();
+    }
+
+    public static void d(sk0 sk0Var, StringBuilder sb, int i) {
+        int i2;
+        if (cgb.b != null) {
+            if (i * 13 <= sk0Var.d()) {
+                byte[] bArr = new byte[i << 1];
+                int i3 = 0;
+                while (i > 0) {
+                    int f = sk0Var.f(13);
+                    int i4 = ((f / 192) << 8) | (f % 192);
+                    if (i4 < 7936) {
+                        i2 = 33088;
+                    } else {
+                        i2 = 49472;
+                    }
+                    int i5 = i4 + i2;
+                    bArr[i3] = (byte) (i5 >> 8);
+                    bArr[i3 + 1] = (byte) i5;
+                    i3 += 2;
+                    i--;
+                }
+                sb.append(new String(bArr, cgb.b));
+                return;
+            }
+            throw op4.a();
+        }
+        throw op4.a();
+    }
+
+    public static void e(sk0 sk0Var, StringBuilder sb, int i) {
+        while (i >= 3) {
+            if (sk0Var.d() >= 10) {
+                int f = sk0Var.f(10);
+                if (f < 1000) {
+                    sb.append(f(f / 100));
+                    sb.append(f((f / 10) % 10));
+                    sb.append(f(f % 10));
+                    i -= 3;
+                } else {
+                    throw op4.a();
+                }
+            } else {
+                throw op4.a();
+            }
+        }
+        if (i == 2) {
+            if (sk0Var.d() >= 7) {
+                int f2 = sk0Var.f(7);
+                if (f2 < 100) {
+                    sb.append(f(f2 / 10));
+                    sb.append(f(f2 % 10));
                     return;
                 }
-                return;
-            case 6:
-                ip7Var.getClass();
-                zh6 zh6Var2 = new zh6();
-                zh6Var2.k(0L, ose.a(Integer.valueOf(i)));
-                ip7Var.M(zh6Var2, false);
-                return;
-            case 7:
-                if (f11.a) {
-                    cc4.b("set last online from other device = " + i);
+                throw op4.a();
+            }
+            throw op4.a();
+        } else if (i == 1) {
+            if (sk0Var.d() >= 4) {
+                int f3 = sk0Var.f(4);
+                if (f3 < 10) {
+                    sb.append(f(f3));
+                    return;
                 }
-                ip7Var.M = i;
-                return;
-            default:
-                ip7Var.h(i);
-                return;
+                throw op4.a();
+            }
+            throw op4.a();
         }
+    }
+
+    public static char f(int i) {
+        if (i < 45) {
+            return a[i];
+        }
+        throw op4.a();
     }
 }

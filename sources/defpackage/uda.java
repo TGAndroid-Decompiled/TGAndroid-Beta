@@ -1,51 +1,34 @@
 package defpackage;
+public final class uda {
+    public final tea a;
+    public final tea b;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class uda implements View.OnTouchListener {
-    public final byte a;
-    public final Rect b;
-    public final kea c;
-
-    public uda(kea keaVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.c = keaVar;
-                this.b = new Rect();
-                return;
-            default:
-                this.c = keaVar;
-                this.b = new Rect();
-                return;
-        }
+    public uda(tea teaVar, tea teaVar2) {
+        teaVar.getClass();
+        teaVar2.getClass();
+        this.a = teaVar;
+        this.b = teaVar2;
     }
 
-    @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        n8 n8Var;
-        n8 n8Var2;
-        byte b = this.a;
-        kea keaVar = this.c;
-        Rect rect = this.b;
-        switch (b) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0 && (n8Var = keaVar.E2) != null && n8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        keaVar.E2.d(true);
-                    }
-                }
-                return false;
-            default:
-                if (motionEvent.getActionMasked() == 0 && (n8Var2 = keaVar.E2) != null && n8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        keaVar.E2.d(true);
-                    }
-                }
-                return false;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
+            }
         }
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
+            }
+        }
+        return 1.0d;
+    }
+
+    public final java.lang.Object b(defpackage.gy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uda.b(gy2):java.lang.Object");
     }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class pte implements zq7 {
-    public static final pte a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.io.Serializable;
+import java.util.Arrays;
+public abstract class pte {
+    public static final Object a(wl7 wl7Var, lm8 lm8Var, Serializable serializable) {
+        wl7Var.getClass();
+        lm8Var.getClass();
+        Object obj = wl7Var.a.get(lm8Var);
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            obj = Arrays.copyOf(bArr, bArr.length);
         }
-        throw new ClassCastException();
+        if (obj == null) {
+            return serializable;
+        }
+        return obj;
     }
 }

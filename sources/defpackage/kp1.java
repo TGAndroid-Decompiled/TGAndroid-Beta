@@ -1,79 +1,34 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class kp1 implements dic {
-    public final AtomicBoolean a;
-    public final LinearLayout b;
-    public final int c;
-    public final HorizontalScrollView d;
-    public final SparseIntArray e;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final int[] g;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kp1 implements RequestDelegate {
+    public final byte a;
+    public final zv1 b;
+    public final TLRPC.TL_attachMenuBot c;
+    public final TLRPC.User d;
 
-    public kp1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    public kp1(zv1 zv1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = tL_attachMenuBot;
+        this.d = user;
     }
 
     @Override
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
-    }
-
-    @Override
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        SparseIntArray sparseIntArray;
-        float f2;
-        if (!this.a.get()) {
-            float f3 = -1.0f;
-            float f4 = -1.0f;
-            int i3 = 0;
-            while (true) {
-                LinearLayout linearLayout = this.b;
-                int childCount = linearLayout.getChildCount();
-                horizontalScrollView = this.d;
-                if (i3 >= childCount) {
-                    break;
-                }
-                q39 q39Var = (q39) linearLayout.getChildAt(i3);
-                if (i3 == i) {
-                    f2 = 1.0f - f;
-                } else if (i3 == (i + 1) % this.c) {
-                    f2 = f;
-                } else {
-                    f2 = 0.0f;
-                }
-                q39Var.setOutlineProgress(f2);
-                if (i3 == i) {
-                    f3 = q39Var.getX() - ((horizontalScrollView.getWidth() - q39Var.getWidth()) / 2.0f);
-                }
-                if (i3 == i + 1) {
-                    f4 = q39Var.getX() - ((horizontalScrollView.getWidth() - q39Var.getWidth()) / 2.0f);
-                }
-                i3++;
-            }
-            if (f3 != -1.0f && f4 != -1.0f) {
-                horizontalScrollView.setScrollX((int) qd4.A(f4, f3, f, f3));
-            }
-            int i4 = this.e.get(i, 0);
-            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
-        }
-    }
-
-    @Override
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                hm.c3(new rp1(zv1Var, tL_error, tL_attachMenuBot, user));
+                return;
+            default:
+                hm.c3(new rp1(zv1Var, tL_attachMenuBot, tL_error, user));
+                return;
         }
     }
 }

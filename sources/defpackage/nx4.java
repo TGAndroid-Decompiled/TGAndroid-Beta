@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class nx4 extends nd9 {
-    public final ViewTreeObserver d0;
-    public final fx4 e0;
+import android.view.View;
+public final class nx4 implements View.OnClickListener {
+    public final byte a;
+    public final rx4 b;
+    public final Runnable c;
 
-    public nx4(long j, String str, long j2, vnb vnbVar, ViewTreeObserver viewTreeObserver, fx4 fx4Var) {
-        super(j, str, j2, vnbVar);
-        this.d0 = viewTreeObserver;
-        this.e0 = fx4Var;
+    public nx4(rx4 rx4Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = rx4Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void onPause() {
-        super.onPause();
-        this.d0.removeOnPreDrawListener(this.e0);
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        this.d0.addOnPreDrawListener(this.e0);
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        rx4 rx4Var = this.b;
+        switch (b) {
+            case 0:
+                rx4Var.c(runnable);
+                return;
+            default:
+                rx4Var.c(runnable);
+                return;
+        }
     }
 }

@@ -1,34 +1,54 @@
 package defpackage;
-public final class bc9 implements Runnable {
-    public final byte a;
-    public final nd9 b;
 
-    public bc9(nd9 nd9Var, byte b) {
-        this.a = b;
-        this.b = nd9Var;
+import j$.util.Objects;
+public final class bc9 extends kq5 {
+    public static final bc9 e = new bc9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public bc9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nd9 nd9Var = this.b;
-        switch (b) {
-            case 0:
-                ed9 ed9Var = nd9Var.e;
-                if (ed9Var != null) {
-                    ed9Var.s(nd9Var.K);
-                    return;
-                }
-                return;
-            case 1:
-                nd9Var.e.t(dd9.a);
-                return;
-            case 2:
-                nd9Var.e.t(dd9.b);
-                return;
-            default:
-                nd9Var.e.t(dd9.c);
-                return;
-        }
+    public final Object get(int i) {
+        kze.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

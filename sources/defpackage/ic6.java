@@ -1,47 +1,37 @@
 package defpackage;
 
-import android.content.Intent;
 import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
-public final class ic6 extends d6 {
-    public final uc6 a;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ic6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final v83 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public ic6(uc6 uc6Var) {
-        this.a = uc6Var;
+    public ic6(hc6 hc6Var) {
+        this.a = hc6Var.a;
+        this.b = hc6Var.b;
+        this.c = hc6Var.d;
+        this.d = hc6Var.e;
+        this.e = hc6Var.c;
+        this.f = hc6Var.f;
+        this.g = hc6Var.g;
     }
 
-    @Override
-    public final void b(int i) {
-        uc6 uc6Var = this.a;
-        if (i == -1) {
-            uc6Var.finishFragment();
-            return;
-        }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = uc6Var.J0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                uc6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                cc4.g(e, true);
-            }
-        } else if (i == 5) {
-            uc6Var.C0(false);
-        } else if (i == 6) {
-            uc6Var.B0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && uc6Var.F != null) {
-            uc6Var.D0();
-            x05 x05Var = uc6Var.F;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
-                } else {
-                    i2 = 0;
-                }
-            }
-            x05Var.j(i2);
-        }
+    public final hc6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.c = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        return obj;
     }
 }

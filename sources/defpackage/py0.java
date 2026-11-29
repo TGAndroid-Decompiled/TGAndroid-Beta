@@ -1,54 +1,32 @@
 package defpackage;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Proxy;
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public abstract class py0 {
-    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public abstract class py0 extends nz0 {
+    public final LinearLayout S1;
+    public FrameLayout T1;
+    public c61 U1;
 
-    public static Object a(Class cls, InvocationHandler invocationHandler) {
-        if (invocationHandler == null) {
-            return null;
-        }
-        return cls.cast(Proxy.newProxyInstance(py0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
+    public py0(Context context, wqb wqbVar) {
+        super(context, null, false, false, wqbVar);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.S1 = linearLayout;
+        linearLayout.setOrientation(1);
     }
 
-    public static void b(ByteBuffer byteBuffer, boolean z) {
-        boolean z2;
-        ArrayList b = wue.b(byteBuffer.asReadOnlyBuffer());
-        int size = b.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = b.get(i);
-            i++;
-            er7 er7Var = (er7) obj;
-            byte b2 = er7Var.a;
-            ByteBuffer byteBuffer2 = er7Var.b;
-            if (b2 == 5) {
-                if (b2 == 5) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                try {
-                    yve.f(z2);
-                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
-                    if (wue.a(asReadOnlyBuffer) == 4) {
-                        if (z && asReadOnlyBuffer.remaining() >= 6) {
-                            int position = asReadOnlyBuffer.position();
-                            for (int i2 = 0; i2 < 6; i2++) {
-                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
-                                }
-                            }
-                        }
-                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
-                        break;
-                    }
-                } catch (BufferUnderflowException unused) {
-                }
-            }
-        }
+    @Override
+    public final t99 H0(u99 u99Var) {
+        return new ny0(this, (byte) 0);
+    }
+
+    @Override
+    public final CharSequence K0() {
+        return null;
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.o1.setTitle(charSequence);
     }
 }

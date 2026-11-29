@@ -1,4 +1,6 @@
 package defpackage;
-public interface em {
-    void invalidate();
+public final class em {
+    public String a;
+    public int b;
+    public int c;
 }

@@ -1,75 +1,72 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class e43 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public float c;
-    public float d = 255.0f;
+import android.credentials.CreateCredentialException;
+import android.credentials.CreateCredentialResponse;
+import android.credentials.Credential;
+import android.credentials.GetCredentialException;
+import android.credentials.GetCredentialResponse;
+import android.os.Bundle;
+import android.os.OutcomeReceiver;
+import android.util.Log;
+public final class e43 implements OutcomeReceiver {
+    public final byte a = 0;
+    public final o33 b;
 
-    public e43(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable != null) {
-            drawable.setCallback(new d43(this, (byte) 0));
-        }
-        if (drawable2 != null) {
-            drawable2.setCallback(new d43(this, (byte) 1));
-        }
+    public e43(o33 o33Var, f43 f43Var) {
+        this.b = o33Var;
     }
 
-    public final void a(float f) {
-        this.c = f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int i = (int) ((1.0f - this.c) * this.d);
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        int i2 = (int) (this.d * this.c);
-        Drawable drawable2 = this.b;
-        drawable2.setAlpha(i2);
-        if (i > 0) {
-            drawable.draw(canvas);
-        }
-        if (i2 > 0) {
-            drawable2.draw(canvas);
+    public final void onError(Throwable th) {
+        byte b = this.a;
+        o33 o33Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialException createCredentialException = (CreateCredentialException) th;
+                createCredentialException.getClass();
+                Log.i("CredManProvService", "CreateCredentialResponse error returned from framework");
+                String type = createCredentialException.getType();
+                type.getClass();
+                ((n33) o33Var).a(k2e.a(createCredentialException.getMessage(), type));
+                return;
+            default:
+                GetCredentialException getCredentialException = (GetCredentialException) th;
+                getCredentialException.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse error returned from framework");
+                String type2 = getCredentialException.getType();
+                type2.getClass();
+                o33Var.a(k2e.b(getCredentialException.getMessage(), type2));
+                return;
         }
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public final void onResult(Object obj) {
+        byte b = this.a;
+        o33 o33Var = this.b;
+        switch (b) {
+            case 0:
+                CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) obj;
+                createCredentialResponse.getClass();
+                Log.i("CredManProvService", "Create Result returned from framework: ");
+                Bundle data = createCredentialResponse.getData();
+                data.getClass();
+                ((n33) o33Var).onResult(aie.a("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", data));
+                return;
+            default:
+                GetCredentialResponse getCredentialResponse = (GetCredentialResponse) obj;
+                getCredentialResponse.getClass();
+                Log.i("CredManProvService", "GetCredentialResponse returned from framework");
+                Credential credential = getCredentialResponse.getCredential();
+                credential.getClass();
+                String type = credential.getType();
+                type.getClass();
+                Bundle data2 = credential.getData();
+                data2.getClass();
+                o33Var.onResult(new tw4(lie.a(type, data2)));
+                return;
+        }
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.b.setBounds(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public e43(n33 n33Var, z23 z23Var, f43 f43Var) {
+        this.b = n33Var;
     }
 }

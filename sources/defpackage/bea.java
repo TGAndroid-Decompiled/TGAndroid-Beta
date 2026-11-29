@@ -1,19 +1,27 @@
 package defpackage;
+public final class bea implements Runnable {
+    public final byte a;
+    public final mea b;
 
-import android.content.Context;
-public final class bea extends nea {
-    public final dea O;
-
-    public bea(dea deaVar, Context context, vnb vnbVar) {
-        super(0, vnbVar, context);
-        this.O = deaVar;
+    public bea(mea meaVar, byte b) {
+        this.a = b;
+        this.b = meaVar;
     }
 
     @Override
-    public final String a() {
-        if (this.O.f.V1) {
-            return ob6.M0(2131745911, null);
+    public final void run() {
+        byte b = this.a;
+        mea meaVar = this.b;
+        switch (b) {
+            case 0:
+                meaVar.c0();
+                return;
+            case 1:
+                m11.u(meaVar.getParentActivity(), nd6.M0(2131752087, null));
+                return;
+            default:
+                meaVar.c.g3.O(true);
+                return;
         }
-        return ob6.M0(2131750449, null);
     }
 }

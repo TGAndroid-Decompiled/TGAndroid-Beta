@@ -1,15 +1,17 @@
 package defpackage;
-public final class lnd {
+public final class lnd implements et7 {
+    public static final lnd a = new Object();
+
     static {
-        int i = sjd.a;
-        Class cls = ljd.a;
-        if (cls != null) {
-            try {
-                sjd sjdVar = (sjd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
-                return;
-            } catch (Exception unused) {
-            }
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        int i2 = sjd.a;
+        throw new ClassCastException();
     }
 }

@@ -1,13 +1,39 @@
 package defpackage;
 
-import android.app.Person;
-import android.media.session.MediaSessionManager;
-public abstract class l35 {
-    public static Person.Builder a() {
-        return new Person.Builder();
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class l35 implements fe {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
+
+    public l35(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
-    public static void b(int i, int i2, String str) {
-        new MediaSessionManager.RemoteUserInfo(str, i, i2);
+    @Override
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                twoStepVerificationActivity.presentFragment(new rac(6, null));
+                return;
+            case 1:
+                twoStepVerificationActivity.finishFragment();
+                return;
+            case 2:
+                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new u9c(twoStepVerificationActivity, (byte) 2));
+                return;
+            case 3:
+                twoStepVerificationActivity.d0();
+                return;
+            case 4:
+                twoStepVerificationActivity.z0();
+                return;
+            default:
+                twoStepVerificationActivity.z0();
+                return;
+        }
     }
 }

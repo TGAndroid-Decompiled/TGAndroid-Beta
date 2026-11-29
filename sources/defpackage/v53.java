@@ -1,13 +1,14 @@
 package defpackage;
-public final class v53 extends id {
-    @Override
-    public final int e(int i) {
-        if (i == aob.h5) {
-            return -14277082;
-        }
-        if (i != aob.j5 && i != aob.H5 && i != aob.A5) {
-            return aob.v0(i, this.S0);
-        }
-        return -1;
-    }
+public interface v53 {
+    long a(long j);
+
+    boolean b(w53 w53Var, long j);
+
+    kq5 c(long j);
+
+    void clear();
+
+    long d(long j);
+
+    void e(long j);
 }

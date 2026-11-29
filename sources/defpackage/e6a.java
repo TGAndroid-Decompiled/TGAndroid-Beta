@@ -1,46 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class e6a implements RequestDelegate {
-    public final byte a;
-    public final r7a b;
-    public final TLRPC.InputMedia c;
-    public final d7a d;
+import android.content.Context;
+import android.text.TextUtils;
+public final class e6a extends uy9 {
+    public op9 f;
+    public final r6a h;
 
-    public e6a(r7a r7aVar, TLRPC.InputMedia inputMedia, d7a d7aVar, byte b) {
-        this.a = b;
-        this.b = r7aVar;
-        this.c = inputMedia;
-        this.d = d7aVar;
+    public e6a(r6a r6aVar, Context context, f73 f73Var) {
+        super(context, 13.0f, f73Var);
+        this.h = r6aVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final r7a r7aVar = this.b;
-                final TLRPC.InputMedia inputMedia = this.c;
-                final d7a d7aVar = this.d;
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.s6a.run():void");
-                    }
-                });
-                return;
-            default:
-                final r7a r7aVar2 = this.b;
-                final TLRPC.InputMedia inputMedia2 = this.c;
-                final d7a d7aVar2 = this.d;
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.s6a.run():void");
-                    }
-                });
-                return;
+    public final void a(String str) {
+        op9 op9Var = this.f;
+        if (op9Var != null) {
+            hm.r(op9Var);
+        }
+        this.f = new op9(this, str, (byte) 24);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        op9 op9Var2 = this.f;
+        if (!isEmpty) {
+            hm.d3(op9Var2, 300L);
+        } else {
+            op9Var2.run();
+        }
+        if (this.f != null) {
+            r6a r6aVar = this.h;
+            if (!r6aVar.R) {
+                r6aVar.R = true;
+                r6aVar.x.E();
+                r6aVar.y.g1(0, -r6aVar.r.getPaddingTop());
+            }
         }
     }
 }

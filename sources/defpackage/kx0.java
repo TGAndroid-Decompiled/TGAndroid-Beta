@@ -2,48 +2,56 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import org.telegram.ui.ActionBar.a;
 public final class kx0 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lx0 b;
+    public final boolean a;
+    public final float b;
+    public final float c;
+    public final wx0 d;
 
-    public kx0(lx0 lx0Var, byte b) {
-        this.a = b;
-        this.b = lx0Var;
+    public kx0(wx0 wx0Var, boolean z, float f, float f2) {
+        this.d = wx0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lx0 lx0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = lx0Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    lx0Var.h = null;
-                }
-                jn7.e().k(100, 512);
-                return;
-            case 1:
-                lx0Var.E = 0.0f;
-                nx0 nx0Var = lx0Var.H;
-                nx0Var.b.setTranslationX(0.0f);
-                nx0Var.c.invalidate();
-                return;
-            case 2:
-                nx0 nx0Var2 = lx0Var.H;
-                nx0Var2.O0 = true;
-                nx0Var2.b.setTranslationX(lx0Var.getMeasuredWidth());
-                nx0Var2.dismiss();
-                nx0Var2.c.invalidate();
-                return;
-            default:
-                nx0 nx0Var3 = lx0Var.H;
-                nx0Var3.b.setTranslationY(0.0f);
-                nx0Var3.e0();
-                nx0Var3.n0(nx0Var3.b.getTranslationY());
-                lx0Var.invalidate();
-                return;
+        float f;
+        wx0 wx0Var = this.d;
+        ox0 ox0Var = wx0Var.E;
+        tx0 tx0Var = wx0Var.Y;
+        nx0 nx0Var = wx0Var.x;
+        wx0Var.j0 = false;
+        boolean z = this.a;
+        if (!z) {
+            wx0Var.I();
+            wx0Var.L();
+            float f2 = this.b;
+            nx0Var.setForceOffsetY(f2 - hm.L(24.0f));
+            nx0Var.setTopActionBarOffsetY(f2 - hm.L(24.0f));
+            nx0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - wx0Var.i0;
+        } else {
+            nx0Var.setForceOffsetY(-hm.L(24.0f));
+            nx0Var.setTopActionBarOffsetY(-hm.L(24.0f));
+            nx0Var.setSwipeOffsetY(0.0f);
+            f = wx0Var.i0;
         }
+        wx0Var.h0 = f;
+        tx0Var.setAlpha(1.0f - f);
+        tx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * wx0Var.h0);
+        wx0Var.o0.setAlpha(wx0Var.h0);
+        if (z) {
+            tx0Var.setVisibility(8);
+        }
+        nx0Var.setSwipeOffsetAnimationDisallowed(false);
+        nx0Var.setTranslationX(hm.R1(this.c, 0.0f, wx0Var.i0));
+        wx0Var.n0.setTranslationX(0.0f);
+        wx0Var.f.invalidate();
+        ox0Var.setViewPortHeightOffset(0.0f);
+        ox0Var.l(true, true);
+        wx0Var.H();
     }
 }

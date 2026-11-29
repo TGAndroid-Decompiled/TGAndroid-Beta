@@ -1,50 +1,45 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class t07 extends e17 {
-    public final byte E = 1;
-    public final Object F;
+import android.text.TextUtils;
+import j$.util.Objects;
+public class t07 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public t07(qu0 qu0Var, qu0 qu0Var2, FrameLayout frameLayout, long j) {
-        super(qu0Var2, frameLayout, j, true);
-        this.F = qu0Var;
+    public t07(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final void f(String str, boolean z, boolean z2) {
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (z2) {
-                    qu0.Y((qu0) obj).setSearchFieldText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
-            default:
-                nz1 nz1Var = (nz1) obj;
-                z2b z2bVar = nz1Var.Q1;
-                if (this.e.isEmpty()) {
-                    if (z2bVar.getVisibility() != 4) {
-                        z2bVar.setVisibility(4);
-                        return;
-                    }
-                    return;
-                } else if (z2) {
-                    nz1Var.v1.L.setText("");
-                    return;
-                } else {
-                    super.f(str, z, z2);
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof t07)) {
+            return false;
+        }
+        t07 t07Var = (t07) obj;
+        int i = t07Var.c;
+        String str = t07Var.a;
+        int i2 = t07Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        if (i4 >= 0 && i2 >= 0) {
+            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
+                return true;
+            }
+            return false;
+        } else if (TextUtils.equals(str2, str) && i3 == i) {
+            return true;
+        } else {
+            return false;
         }
     }
 
-    public t07(nz1 nz1Var, e eVar, ex0 ex0Var, long j) {
-        super(eVar, ex0Var, j, false);
-        this.F = nz1Var;
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

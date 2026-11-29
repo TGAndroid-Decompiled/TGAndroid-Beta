@@ -1,12 +1,17 @@
 package defpackage;
-public final class eud {
-    public final std a;
-    public final Integer b;
-    public final kue c;
+public final class eud implements et7 {
+    public static final eud a = new Object();
 
-    public eud(htd htdVar) {
-        this.a = (std) htdVar.b;
-        this.b = (Integer) htdVar.c;
-        this.c = (kue) htdVar.d;
+    static {
+        yqb.y(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, yqb.s(yqb.o(kgd.class, new dfd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

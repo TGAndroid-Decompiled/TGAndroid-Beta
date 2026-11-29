@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class bme {
-    public static final java.io.Serializable a(defpackage.mm4 r4, defpackage.nm4 r5, defpackage.zw2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bme.a(mm4, nm4, zw2):java.io.Serializable");
+public final class bme implements et7 {
+    public static final bme a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

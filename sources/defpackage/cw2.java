@@ -1,34 +1,31 @@
 package defpackage;
-public final class cw2 implements Runnable {
-    public final byte a;
-    public final rw2 b;
 
-    public cw2(rw2 rw2Var, byte b) {
+import java.text.Collator;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class cw2 implements Comparator {
+    public final byte a;
+    public final Collator b;
+    public final Object c;
+
+    public cw2(Object obj, Collator collator, byte b) {
         this.a = b;
-        this.b = rw2Var;
+        this.c = obj;
+        this.b = collator;
     }
 
     @Override
-    public final void run() {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        rw2 rw2Var = this.b;
+        Collator collator = this.b;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                rw2Var.c0 = null;
-                return;
-            case 1:
-                rw2Var.A.g0(null);
-                qx7 qx7Var = rw2Var.C;
-                if (qx7Var != null) {
-                    qx7Var.a();
-                    rw2Var.z.removeView(rw2Var.C);
-                    rw2Var.C = null;
-                    return;
-                }
-                return;
+                rw2 rw2Var = (rw2) obj3;
+                return collator.compare(nec.k(rw2Var.getMessagesController().Y1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), nec.k(rw2Var.getMessagesController().Y1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
             default:
-                rw2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(k43.h).start();
-                return;
+                zj6 zj6Var = (zj6) obj3;
+                return collator.compare(nec.k((TLRPC.User) zj6Var.f(((TLRPC.TL_contact) obj).user_id), true), nec.k((TLRPC.User) zj6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
         }
     }
 }

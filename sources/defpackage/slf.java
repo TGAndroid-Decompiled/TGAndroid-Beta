@@ -1,29 +1,23 @@
 package defpackage;
-public final class slf {
-    public static final slf e = new slf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
-
-    public slf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+public final class slf extends wlf {
+    @Override
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(mk9.k(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(te4.n(i, "Index > length: ", ", 47"));
+        }
+        return this.b[i];
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof slf)) {
-            return false;
-        }
-        slf slfVar = (slf) obj;
-        return true;
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
     }
 
-    public final int hashCode() {
-        return 506991;
+    @Override
+    public final int j() {
+        return 47;
     }
 }

@@ -1,9 +1,16 @@
 package defpackage;
+public final class rn4 extends gy2 {
+    public qn4 a;
+    public gr8 b;
+    public y11 c;
+    public boolean d;
+    public Object e;
+    public int f;
 
-import android.database.Cursor;
-import android.net.Uri;
-public interface rn4 {
-    Cursor F(Uri uri, String[] strArr, String[] strArr2);
-
-    void close();
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.f |= Integer.MIN_VALUE;
+        return gpe.a(null, null, false, this);
+    }
 }

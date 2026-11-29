@@ -1,17 +1,20 @@
 package defpackage;
-public final class t6e implements zq7 {
-    public static final t6e a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class t6e extends c4 {
+    public static final Parcelable.Creator<t6e> CREATOR = new q6e((byte) 11);
+    public final int a;
+
+    public t6e(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.s(parcel, r);
     }
 }

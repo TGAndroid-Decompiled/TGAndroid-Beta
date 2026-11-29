@@ -1,42 +1,52 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class i0a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final Integer b;
-    public final n1a c;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
+public final class i0a implements Runnable {
+    public final byte a;
+    public final p0a b;
+    public final long c;
 
-    public i0a(n1a n1aVar, Integer num) {
-        this.c = n1aVar;
-        this.b = num;
+    public i0a(p0a p0aVar, long j, byte b) {
+        this.a = b;
+        this.b = p0aVar;
+        this.c = j;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float intValue;
-        n1a n1aVar = this.c;
-        byte b = n1aVar.e1;
-        Integer num = this.b;
-        if (num == null) {
-            intValue = view.getWidth() / 2.0f;
-        } else {
-            intValue = num.intValue();
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        p0a p0aVar = this.b;
+        switch (b) {
+            case 0:
+                zj6 zj6Var = p0aVar.getMessagesController().R;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) zj6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    p0aVar.getMessagesController().S.l(dialog.id);
+                }
+                p0aVar.getMessagesStorage().a.c(new i0a(p0aVar, j2, (byte) 1));
+                nh7 messagesStorage = p0aVar.getMessagesStorage();
+                messagesStorage.a.c(new mf7(messagesStorage, 1, j2, (byte) 0));
+                p0aVar.getNotificationCenter().k(3, new Object[0]);
+                p0aVar.getNotificationCenter().k(42, Long.valueOf(j2), Boolean.FALSE, null);
+                return;
+            case 1:
+                hm.c3(new i0a(p0aVar, j, (byte) 2));
+                return;
+            case 2:
+                nr7 notificationsController = p0aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, Integer.MAX_VALUE, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                p0aVar.getNotificationsController().J(longSparseIntArray);
+                return;
+            default:
+                p0aVar.getMessagesController().V(0, j, false);
+                return;
         }
-        float L = intValue + hl.L(20.0f);
-        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = n1aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            int paddingLeft = (int) ((L - (n1aVar.b1 * L)) + view.getPaddingLeft());
-            float A = qd4.A(1.0f, n1aVar.c1, height, view.getPaddingTop());
-            rect.set(paddingLeft, (int) qd4.A(1.0f, n1aVar.c1, hl.L(b), A), (int) (((width - L) * n1aVar.b1) + view.getPaddingLeft() + L), (int) qd4.A(1.0f, n1aVar.c1, hl.L(b), view.getPaddingTop() + height));
-        } else {
-            rect.set((int) ((L - (n1aVar.b1 * L)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - L) * n1aVar.b1) + view.getPaddingLeft() + L), (int) ((height * n1aVar.c1) + view.getPaddingTop()));
-        }
-        outline.setRoundRect(rect, hl.L(12.0f));
     }
 }

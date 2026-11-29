@@ -1,72 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class yn2 extends ny0 {
-    public final rg2 S1;
-    public l9c T1;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class yn2 extends LinearLayout {
+    public final xn2 a;
+    public final xn2 b;
+    public final xn2 c;
+    public final EditTextBoldCursor d;
+    public boolean e;
+    public final zn2 f;
 
-    public yn2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super((vnb) null, context, false);
-        int i;
-        int i2;
-        this.E1 = hl.L(30.0f);
-        d79 d79Var = this.n1;
-        int i3 = this.u0;
-        d79Var.setPadding(i3, 0, i3, hl.L(130.0f) + hl.n);
-        this.n1.setClipToPadding(false);
-        c51 c51Var = new c51(this.J0, context, true);
-        c51Var.setText(ob6.M0(2131752570, null));
-        c51Var.e();
-        c51Var.f();
-        c51Var.setOnClickListener(new r81(this, (byte) 18));
-        boolean V = xc2.V(chat);
-        c51 c51Var2 = new c51(this.J0, context, true);
-        if (V) {
-            i = 2131751889;
-        } else {
-            i = 2131751887;
-        }
-        c51Var2.setText(ob6.M0(i, null));
-        c51Var2.f();
-        c51Var2.setOnClickListener(new sb1(this, runnable, (byte) 23));
-        rg2 rg2Var = new rg2(context, (byte) 3);
-        TextView textView = (TextView) rg2Var.d;
-        TextView textView2 = (TextView) rg2Var.c;
-        this.S1 = rg2Var;
-        rg2Var.setPadding(hl.L(20.0f), 0, hl.L(20.0f), hl.L(17.0f));
-        ((de0) rg2Var.b).f(chat, new rb0(chat));
-        textView2.setText(wf3.l(chat));
-        int i4 = aob.G6;
-        yob.X(textView2, i4, this.J0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new wm2(2131231946, 0), 0, 1, 33);
-        if (V) {
-            i2 = 2131751890;
-        } else {
-            i2 = 2131751888;
-        }
-        spannableStringBuilder.append((CharSequence) ob6.M0(i2, null));
-        yob.X(textView, i4, this.J0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(c51Var2, tre.f(48.0f, -1, 80, hl.L(12.0f) + this.u0, 0, hl.L(12.0f) + this.u0, hl.L(70.0f) + hl.n));
-        this.b.addView(c51Var, tre.f(48.0f, -1, 80, hl.L(12.0f) + this.u0, 0, hl.L(12.0f) + this.u0, hl.L(12.0f) + hl.n));
-        this.T1.O(false);
-    }
-
-    @Override
-    public final c79 H0(d79 d79Var) {
-        l9c l9cVar = new l9c(this.n1, getContext(), this.a, 0, true, new n82(this, (byte) 8), this.J0);
-        this.T1 = l9cVar;
-        l9cVar.r = false;
-        return l9cVar;
-    }
-
-    @Override
-    public final CharSequence K0() {
-        return null;
+    public yn2(zn2 zn2Var, Context context) {
+        super(context);
+        this.f = zn2Var;
+        setOrientation(1);
+        setPadding(hm.L(14.0f), 0, hm.L(14.0f), 0);
+        xn2 xn2Var = new xn2(zn2Var, context);
+        this.a = xn2Var;
+        xn2Var.a(0);
+        addView(xn2Var, dve.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        xn2 xn2Var2 = new xn2(zn2Var, context);
+        this.b = xn2Var2;
+        xn2Var2.a(1);
+        addView(xn2Var2, dve.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        xn2 xn2Var3 = new xn2(zn2Var, context);
+        this.c = xn2Var3;
+        xn2Var3.a(2);
+        addView(xn2Var3, dve.q(-1, -2, 0.0f, 0, 0, 0, 0, 16));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(21);
+        addView(linearLayout, dve.c(64.0f, -1));
+        TextView textView = new TextView(context);
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 16.0f);
+        textView.setText(nd6.M0(2131747360, null).toUpperCase());
+        textView.setTypeface(hm.o());
+        linearLayout.addView(textView, dve.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.d = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(brb.b0(hm.L(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(nd6.M0(2131751287, null), 6);
+        editTextBoldCursor.setTypeface(hm.o());
+        editTextBoldCursor.addTextChangedListener(new l28(this));
+        editTextBoldCursor.setOnFocusChangeListener(new ut0(this, (byte) 3));
+        editTextBoldCursor.setOnEditorActionListener(new mi((byte) 3));
+        linearLayout.addView(editTextBoldCursor, dve.o(72, 36));
     }
 }

@@ -1,30 +1,17 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class g8f {
-    public final d8f a;
-    public final Integer b;
-
-    public g8f(zhc zhcVar) {
-        this.a = (d8f) zhcVar.b;
-        this.b = (Integer) zhcVar.c;
+public final class g8f extends edc {
+    @Override
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof g8f)) {
-            return false;
-        }
-        g8f g8fVar = (g8f) obj;
-        if (vue.a(this.a, g8fVar.a) && vue.a(this.b, g8fVar.b) && vue.a(null, null) && vue.a(null, null)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

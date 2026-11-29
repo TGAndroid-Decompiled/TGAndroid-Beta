@@ -1,17 +1,15 @@
 package defpackage;
+public enum nyb extends szb {
+    public nyb() {
+        super("BogusComment", 42);
+    }
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class nyb {
-    public int a = -1;
-    public long b;
-    public long c;
-    public int d;
-    public int e;
-    public int f;
-    public TLRPC.Message g;
-    public ArrayList h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
+    @Override
+    public final void c(cxb cxbVar, il1 il1Var) {
+        il1Var.q();
+        swb swbVar = new swb();
+        swbVar.e.append(il1Var.f('>'));
+        cxbVar.g(swbVar);
+        cxbVar.a(szb.a);
+    }
 }

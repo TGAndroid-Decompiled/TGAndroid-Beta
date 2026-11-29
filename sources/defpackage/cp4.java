@@ -1,11 +1,17 @@
 package defpackage;
+
+import android.graphics.Typeface;
 public final class cp4 {
-    public float[] a;
-    public byte b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public Object h;
+    public final Typeface a;
+    public final int b;
+
+    public cp4(int i) {
+        this.a = null;
+        this.b = i;
+    }
+
+    public cp4(Typeface typeface) {
+        this.a = typeface;
+        this.b = 0;
+    }
 }

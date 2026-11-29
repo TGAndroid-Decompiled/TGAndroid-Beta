@@ -1,55 +1,36 @@
 package defpackage;
+public final class m58 implements rfc {
+    public final byte a;
+    public final p68 b;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class m58 implements k32 {
-    public final o68 a;
-
-    public m58(o68 o68Var) {
-        this.a = o68Var;
+    public m58(p68 p68Var, byte b) {
+        this.a = b;
+        this.b = p68Var;
     }
 
     @Override
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        boolean z3;
-        o68 o68Var = this.a;
-        TL_stories.StoryItem storyItem = o68Var.y1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            accountInstance = o68Var.getAccountInstance();
-            r7a.U(i, o68Var.l1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-            if (j2 <= 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            o68Var.a0(z3);
-        }
-    }
-
-    @Override
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.t0.f;
-            if (eVar.getParentActivity() == null) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        p68 p68Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                is1 is1Var = p68Var.J;
+                if (is1Var != null) {
+                    is1Var.F(num.intValue());
+                    return;
+                }
                 return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            cc4.g(e, true);
+            default:
+                p68Var.r = false;
+                p68Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    p68Var.A0();
+                    p68Var.finishFragment();
+                    p68Var.I0();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void S() {
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

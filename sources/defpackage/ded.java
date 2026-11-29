@@ -1,22 +1,18 @@
 package defpackage;
 
 import java.util.ListIterator;
-public final class ded extends v9c implements ListIterator {
+public final class ded extends xcc implements ListIterator {
     public final int b;
     public int c;
     public final ted d;
 
     public ded(ted tedVar, int i) {
-        super((byte) 7);
+        super((byte) 6);
         int size = tedVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = tedVar;
-            return;
-        }
-        su3.g(d7f.c(i, size, "index"));
-        throw null;
+        ocf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = tedVar;
     }
 
     public final Object a(int i) {
@@ -51,7 +47,7 @@ public final class ded extends v9c implements ListIterator {
             this.c = i + 1;
             return a(i);
         }
-        lq5.n();
+        no5.n();
         return null;
     }
 
@@ -67,7 +63,7 @@ public final class ded extends v9c implements ListIterator {
             this.c = i;
             return a(i);
         }
-        lq5.n();
+        no5.n();
         return null;
     }
 

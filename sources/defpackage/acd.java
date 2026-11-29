@@ -1,48 +1,94 @@
 package defpackage;
 
-import java.util.Map;
+import android.content.Context;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Set;
-public abstract class acd implements ijd {
-    public transient w9d a;
-    public transient e3 b;
+public final class acd extends w15 {
+    public final GoogleSignInOptions F;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            ccd ccdVar = (ccd) this;
-            e3 e3Var2 = new e3(ccdVar, ccdVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
+    public acd(Context context, Looper looper, q0c q0cVar, GoogleSignInOptions googleSignInOptions, c25 c25Var, d25 d25Var) {
+        super(91, c25Var, d25Var, q0cVar, context, looper);
+        v25 v25Var;
+        Set<Scope> set = (Set) q0cVar.b;
+        if (googleSignInOptions != null) {
+            ?? obj = new Object();
+            obj.a = new HashSet();
+            obj.h = new HashMap();
+            obj.a = new HashSet(googleSignInOptions.b);
+            obj.b = googleSignInOptions.e;
+            obj.c = googleSignInOptions.f;
+            obj.d = googleSignInOptions.d;
+            obj.e = googleSignInOptions.h;
+            obj.f = googleSignInOptions.c;
+            obj.g = googleSignInOptions.n;
+            obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
+            obj.i = googleSignInOptions.s;
+            v25Var = obj;
+        } else {
+            ?? obj2 = new Object();
+            obj2.a = new HashSet();
+            obj2.h = new HashMap();
+            v25Var = obj2;
         }
-        return e3Var;
+        v25Var.i = tbd.a();
+        if (!set.isEmpty()) {
+            for (Scope scope : set) {
+                HashSet hashSet = v25Var.a;
+                hashSet.add(scope);
+                hashSet.addAll(Arrays.asList(new Scope[0]));
+            }
+        }
+        HashSet hashSet2 = v25Var.a;
+        if (hashSet2.contains(GoogleSignInOptions.F)) {
+            Scope scope2 = GoogleSignInOptions.E;
+            if (hashSet2.contains(scope2)) {
+                hashSet2.remove(scope2);
+            }
+        }
+        if (v25Var.d && (v25Var.f == null || !hashSet2.isEmpty())) {
+            hashSet2.add(GoogleSignInOptions.y);
+        }
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), v25Var.f, v25Var.d, v25Var.b, v25Var.c, v25Var.e, v25Var.g, v25Var.h, v25Var.i);
     }
 
-    public final Set b() {
-        w9d w9dVar = this.a;
-        if (w9dVar == null) {
-            ccd ccdVar = (ccd) this;
-            w9d w9dVar2 = new w9d(ccdVar, ccdVar.c);
-            this.a = w9dVar2;
-            return w9dVar2;
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return w9dVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
+        if (queryLocalInterface instanceof kcd) {
+            return (kcd) queryLocalInterface;
+        }
+        return new e7d(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ijd)) {
-            return false;
-        }
-        return a().equals(((acd) ((ijd) obj)).a());
+    @Override
+    public final int i() {
+        return 12451000;
     }
 
-    public final int hashCode() {
-        return ((lp2) ((e3) a()).d).hashCode();
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
     }
 
-    public final String toString() {
-        return ((lp2) ((e3) a()).d).toString();
+    @Override
+    public final Intent m() {
+        return icd.a(this.h, this.F);
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.signin.service.START";
     }
 }

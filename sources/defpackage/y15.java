@@ -1,23 +1,13 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import android.os.Looper;
 public final class y15 {
-    public final int a;
-    public final long c;
-    public final int d;
-    public final WeakReference f;
-    public String g;
-    public boolean h;
-    public final long e = System.currentTimeMillis();
-    public final String b = Long.toHexString(Utilities.b.nextLong());
+    public static final y15 c = new y15(new dmf((byte) 13), Looper.getMainLooper());
+    public final dmf a;
+    public final Looper b;
 
-    public y15(int i, long j, e eVar) {
-        this.a = i;
-        this.c = j;
-        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
-        this.f = new WeakReference(eVar);
+    public y15(dmf dmfVar, Looper looper) {
+        this.a = dmfVar;
+        this.b = looper;
     }
 }

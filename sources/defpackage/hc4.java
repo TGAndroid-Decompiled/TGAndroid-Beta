@@ -1,7 +1,10 @@
 package defpackage;
 public final class hc4 {
-    public long a;
-    public int b;
-    public int c;
-    public long d;
+    public final long a;
+    public final long b;
+
+    public hc4(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
 }

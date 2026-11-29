@@ -1,23 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class qh extends FrameLayout {
-    public final sg2[] a;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+public final class qh implements fe {
+    public final byte a;
+    public final Context b;
 
-    public qh(Activity activity, sg2[] sg2VarArr) {
-        super(activity);
-        this.a = sg2VarArr;
+    public qh(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        sg2[] sg2VarArr = this.a;
-        if (sg2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, hl.L(7.0f) + sg2VarArr[0].getMeasuredHeight() + measuredHeight);
+    public final void v(ie ieVar, int i) {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    context.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + context.getPackageName())));
+                    return;
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                    return;
+                }
+            case 1:
+                m11.u(context, f21.g);
+                return;
+            case 2:
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            default:
+                try {
+                    context.startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                    return;
+                } catch (Exception unused2) {
+                    return;
+                }
         }
     }
 }

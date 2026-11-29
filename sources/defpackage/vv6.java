@@ -1,42 +1,20 @@
 package defpackage;
+public interface vv6 extends bba {
+    long c(h84[] h84VarArr, boolean[] zArr, tv9[] tv9VarArr, boolean[] zArr2, long j);
 
-import android.widget.SeekBar;
-public final class vv6 implements SeekBar.OnSeekBarChangeListener {
-    public final wv6 a;
+    void d();
 
-    public vv6(wv6 wv6Var) {
-        this.a = wv6Var;
-    }
+    long h(long j, t1a t1aVar);
 
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        boolean z2;
-        if (z) {
-            jw6 jw6Var = (jw6) seekBar.getTag();
-            ov6 ov6Var = (ov6) this.a.M.get(jw6Var.c);
-            if (ov6Var != null) {
-                if (i == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                ov6Var.u(z2);
-            }
-            jw6Var.j(i);
-        }
-    }
+    void j();
 
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        wv6 wv6Var = this.a;
-        if (wv6Var.N != null) {
-            wv6Var.I.removeMessages(2);
-        }
-        wv6Var.N = (jw6) seekBar.getTag();
-    }
+    long k(long j);
 
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.a.I.sendEmptyMessageDelayed(2, 500L);
-    }
+    void l(long j);
+
+    long n();
+
+    void o(uv6 uv6Var, long j);
+
+    v4c q();
 }

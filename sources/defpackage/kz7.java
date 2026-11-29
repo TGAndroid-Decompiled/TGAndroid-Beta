@@ -1,66 +1,118 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-public final class kz7 extends a8c {
-    public static final int b = 0;
+public final class kz7 extends LinearLayout {
+    public final TextView a;
+    public final jz7 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final mz7 r;
 
-    static {
-        a8c.h(new a8c());
+    public kz7(mz7 mz7Var, Context context) {
+        super(context);
+        this.r = mz7Var;
+        setOrientation(0);
+        int i = brb.i6;
+        om5 om5Var = mz7Var.w1;
+        setBackground(brb.f0(brb.v0(i, om5Var), 2, -1));
+        jz7 jz7Var = new jz7(this, context);
+        this.b = jz7Var;
+        addView(jz7Var, dve.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = brb.E8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        asb.s(imageView2, i2, om5Var, mode);
+        jz7Var.addView(this.c, dve.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        asb.s(this.d, i2, om5Var, mode);
+        this.d.setVisibility(8);
+        jz7Var.addView(this.d, dve.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        asb.X(textView, i2, om5Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, dve.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(2131232404);
+        imageView4.setScaleType(scaleType);
+        asb.s(imageView4, brb.h7, om5Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, dve.o(50, -1));
+    }
+
+    public final void a(int i, boolean z, boolean z2) {
+        if (z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.h = null;
+                a(i, false, false);
+                return;
+            }
+            this.f = z;
+            this.d.setImageResource(i);
+            this.d.setVisibility(0);
+            this.d.setAlpha(1.0f);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.h = ofFloat;
+            ofFloat.addUpdateListener(new d30((byte) 7, this, z));
+            this.h.addListener(new zb5(this, (byte) 24));
+            this.h.setInterpolator(r53.h);
+            this.h.setDuration(420L);
+            this.h.start();
+            return;
+        }
+        this.c.setImageResource(i);
     }
 
     @Override
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        lz7 lz7Var = (lz7) view;
-        TL_account.Passkey passkey = (TL_account.Passkey) b8cVar.H;
-        View.OnClickListener onClickListener = b8cVar.E;
-        vnb vnbVar = lz7Var.d;
-        FrameLayout frameLayout = lz7Var.e;
-        de0 de0Var = lz7Var.f;
-        lz7Var.w = passkey.id;
-        long j = passkey.software_emoji_id;
-        if (j != 0) {
-            de0Var.setAnimatedEmojiDrawable(wl.m(lz7Var.c, j, null, 3));
-            frameLayout.setBackground(null);
-            de0Var.setColorFilter(null);
-            lz7Var.a = false;
-            de0Var.setScaleX(1.0f);
-            de0Var.setScaleY(1.0f);
-        } else {
-            int L = hl.L(4.0f);
-            int i = aob.G6;
-            yob.B(frameLayout, aob.b0(L, aob.p1(0.04f, aob.v0(i, vnbVar))), yob.K(0.04f, i), vnbVar);
-            lz7Var.a();
-            de0Var.setImageResource(2131232037);
-            de0Var.setScaleX(0.666f);
-            de0Var.setScaleY(0.666f);
-            de0Var.setAnimatedEmojiDrawable(null);
-        }
-        boolean isEmpty = TextUtils.isEmpty(passkey.name);
-        TextView textView = lz7Var.h;
-        if (isEmpty) {
-            textView.setText(ob6.M0(2131747355, null));
-        } else {
-            textView.setText(passkey.name);
-        }
-        int i2 = passkey.last_usage_date;
-        TextView textView2 = lz7Var.n;
-        if (i2 != 0) {
-            textView2.setText(ob6.a0(null, null, 2131747361, ob6.x(i2, false)));
-        } else {
-            textView2.setText(ob6.a0(null, null, 2131747374, ob6.x(passkey.date, false)));
-        }
-        lz7Var.r.setOnClickListener(onClickListener);
-        lz7Var.s = z;
-        lz7Var.setWillNotDraw(!z);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
     }
 
     @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new lz7(i, vnbVar, context);
+    public final boolean performClick() {
+        mz7 mz7Var = this.r;
+        m8 m8Var = mz7Var.x1;
+        if (m8Var != null && m8Var.isShowing()) {
+            mz7Var.x1.d(true);
+        }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override
+    public void setSelected(boolean z) {
+        int i;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        this.n.setVisibility(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

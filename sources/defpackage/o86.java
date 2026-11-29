@@ -1,304 +1,207 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class o86 extends FrameLayout implements snb {
-    public final q86 E;
-    public final dh0 a;
-    public final SpannableStringBuilder b;
-    public final qg2 c;
-    public final TextView d;
-    public final qg2 e;
-    public final TextView f;
-    public final uy9 h;
-    public final m86 n;
-    public boolean r;
-    public float s;
-    public ValueAnimator w;
-    public float x;
-    public ValueAnimator y;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
+public final class o86 {
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !ga6.e(360928);
 
-    public o86(q86 q86Var, Context context) {
-        super(context);
-        int i;
-        int i2;
-        this.E = q86Var;
-        LinearLayout linearLayout = new LinearLayout(context);
-        if (ob6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        linearLayout.setGravity(i);
-        linearLayout.setImportantForAccessibility(4);
-        TextView textView = new TextView(context);
-        bs2.t(textView, 1, 15.0f);
-        int i3 = aob.L6;
-        yob.X(textView, i3, null);
-        if (ob6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        textView.setGravity(i2);
-        textView.setText(ob6.N0("LiteBatteryTitle"));
-        linearLayout.addView(textView, tre.r(-2, -2, 16));
-        qg2 qg2Var = new qg2(context, true, false, false);
-        qg2Var.w = aob.b0(hl.L(4.0f), aob.p1(0.15f, aob.w0(null, i3, false)));
-        this.c = qg2Var;
-        qg2Var.setTypeface(hl.o());
-        qg2Var.setPadding(hl.L(5.33f), hl.L(2.0f), hl.L(5.33f), hl.L(2.0f));
-        qg2Var.setTextSize(hl.L(12.0f));
-        yob.U(qg2Var, i3, null);
-        linearLayout.addView(qg2Var, tre.t(-2, 17, 16, 6, 1, 0, 0));
-        addView(linearLayout, tre.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
-        uy9 uy9Var = new uy9(null, context, true);
-        this.h = uy9Var;
-        uy9Var.setReportChanges(true);
-        uy9Var.setDelegate(new v34(this, (byte) 11));
-        uy9Var.setProgress(i86.c() / 100.0f);
-        uy9Var.setImportantForAccessibility(2);
-        addView(uy9Var, tre.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setImportantForAccessibility(4);
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        int i4 = aob.y6;
-        textView2.setTextColor(aob.w0(null, i4, false));
-        textView2.setGravity(3);
-        textView2.setText(ob6.M0(2131748628, null));
-        frameLayout.addView(textView2, tre.e(-2, -2, 19));
-        qg2 qg2Var2 = new qg2(this, context);
-        this.e = qg2Var2;
-        qg2Var2.b(0.45f, 240L, k43.h);
-        qg2Var2.setGravity(1);
-        qg2Var2.setTextSize(hl.L(13.0f));
-        yob.U(qg2Var2, aob.n6, null);
-        frameLayout.addView(qg2Var2, tre.e(-2, -2, 17));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
-        this.b = spannableStringBuilder;
-        dh0 dh0Var = new dh0();
-        this.a = dh0Var;
-        dh0Var.a = qg2Var2.getPaint();
-        dh0Var.f = hl.L(1.5f);
-        dh0Var.setBounds(hl.L(3.0f), hl.L(-20.0f), hl.L(23.0f), 0);
-        spannableStringBuilder.setSpan(new ImageSpan(dh0Var, 0), 0, spannableStringBuilder.length(), 33);
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTextColor(aob.w0(null, i4, false));
-        textView3.setGravity(5);
-        textView3.setText(ob6.M0(2131748627, null));
-        frameLayout.addView(textView3, tre.e(-2, -2, 21));
-        addView(frameLayout, tre.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
-        this.n = new m86(this, (byte) 0);
-        a();
+    public o86(CharacterStyle characterStyle, wqb wqbVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(brb.v0(brb.Ce, wqbVar));
+        this.j = f;
+        this.k = f2;
+        this.q = Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
     }
 
-    public final void a() {
-        int i;
+    public final boolean a(Canvas canvas) {
+        int L;
         boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
         float f;
-        float f2;
-        int c = i86.c();
-        qg2 qg2Var = this.e;
-        qg2Var.a();
-        if (c <= 0) {
-            qg2Var.c(ob6.M0(2131748630, null), !ob6.a0, true);
-        } else if (c >= 100) {
-            qg2Var.c(ob6.M0(2131748629, null), !ob6.a0, true);
+        float min;
+        boolean z5 = this.r;
+        if (z5) {
+            L = 0;
         } else {
-            float f3 = c;
-            this.a.a(true, f3 / 100.0f);
-            qg2Var.c(hl.G2(ob6.M0(2131748621, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f3))), this.b), "%s"), !ob6.a0, true);
+            L = hm.L(4.0f);
         }
-        if (i86.f()) {
-            i = 2131748627;
-        } else {
-            i = 2131748628;
-        }
-        String upperCase = ob6.M0(i, null).toUpperCase();
-        qg2 qg2Var2 = this.c;
-        qg2Var2.setText(upperCase);
-        if (c > 0 && c < 100) {
+        if (this.a != L) {
             z = true;
         } else {
             z = false;
         }
-        float f4 = 0.0f;
-        if (z != this.r) {
-            this.r = z;
-            qg2Var2.clearAnimation();
-            ViewPropertyAnimator animate = qg2Var2.animate();
-            if (z) {
-                f2 = 1.0f;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
+        }
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z) {
+            this.a = L;
+            Paint paint3 = this.c;
+            if (L <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
             } else {
-                f2 = 0.0f;
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
             }
-            ik8.t(animate.alpha(f2), k43.h, 220L);
         }
-        if (c >= 100) {
-            f = 1.0f;
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect == null && this.h > 0) {
+            RectF rectF = hm.P;
+            ((d86) arrayList.get(0)).computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                RectF rectF2 = hm.P;
+                ((d86) arrayList.get(i)).computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z2 = 0;
+            z3 = z5;
+            z4 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
         } else {
-            f = 0.0f;
+            z2 = 0;
+            z3 = z5;
+            z4 = true;
+            f = f3;
         }
-        if (this.s != f) {
-            this.s = f;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
+        if (z3) {
+            for (int i2 = z2; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, f);
-            this.w = ofFloat;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final o86 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    byte b = r2;
-                    o86 o86Var = this.b;
-                    switch (b) {
-                        case 0:
-                            TextView textView = o86Var.f;
-                            int w0 = aob.w0(null, aob.y6, false);
-                            int w02 = aob.w0(null, aob.n6, false);
-                            float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                            o86Var.s = floatValue;
-                            textView.setTextColor(vm2.f(floatValue, w0, w02));
-                            return;
-                        default:
-                            TextView textView2 = o86Var.d;
-                            int w03 = aob.w0(null, aob.y6, false);
-                            int w04 = aob.w0(null, aob.n6, false);
-                            float floatValue2 = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                            o86Var.x = floatValue2;
-                            textView2.setTextColor(vm2.f(floatValue2, w03, w04));
-                            return;
-                    }
-                }
-            });
-            this.w.addListener(new n86(this, f, (byte) 0));
-            this.w.setInterpolator(k43.h);
-            this.w.setDuration(320L);
-            this.w.start();
+            return z2;
         }
-        if (c <= 0) {
-            f4 = 1.0f;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.o;
+        if (j < 0) {
+            this.o = elapsedRealtime;
+            j = elapsedRealtime;
         }
-        if (this.x != f4) {
-            this.x = f4;
-            ValueAnimator valueAnimator2 = this.y;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.y = null;
+        float interpolation = r53.f.getInterpolation(Math.min(1.0f, ((float) (elapsedRealtime - j)) / ((float) this.q)));
+        long j2 = this.p;
+        if (j2 < 0) {
+            min = 0.0f;
+        } else {
+            min = Math.min(1.0f, Math.max(0.0f, ((float) ((elapsedRealtime - 75) - j2)) / 100.0f));
+        }
+        float f4 = 1.0f - min;
+        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * f4));
+        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * hm.L(5.0f));
+        for (int i3 = z2; i3 < this.h; i3++) {
+            ((d86) arrayList.get(i3)).a();
+            canvas.drawPath((Path) arrayList.get(i3), this.c);
+        }
+        this.d.setAlpha((int) (this.f * 0.8f * f4));
+        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * hm.L(5.0f));
+        int i4 = (interpolation > 1.0f ? 1 : (interpolation == 1.0f ? 0 : -1));
+        if (i4 < 0) {
+            float f5 = interpolation * this.n;
+            canvas.save();
+            this.l.reset();
+            this.l.addCircle(f, f2, f5, Path.Direction.CW);
+            canvas.clipPath(this.l);
+            for (int i5 = z2; i5 < this.h; i5++) {
+                canvas.drawPath((Path) arrayList.get(i5), this.d);
             }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.x, f4);
-            this.y = ofFloat2;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final o86 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
-                    byte b = r2;
-                    o86 o86Var = this.b;
-                    switch (b) {
-                        case 0:
-                            TextView textView = o86Var.f;
-                            int w0 = aob.w0(null, aob.y6, false);
-                            int w02 = aob.w0(null, aob.n6, false);
-                            float floatValue = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                            o86Var.s = floatValue;
-                            textView.setTextColor(vm2.f(floatValue, w0, w02));
-                            return;
-                        default:
-                            TextView textView2 = o86Var.d;
-                            int w03 = aob.w0(null, aob.y6, false);
-                            int w04 = aob.w0(null, aob.n6, false);
-                            float floatValue2 = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                            o86Var.x = floatValue2;
-                            textView2.setTextColor(vm2.f(floatValue2, w03, w04));
-                            return;
-                    }
-                }
-            });
-            this.y.addListener(new n86(this, f4, (byte) 1));
-            this.y.setInterpolator(k43.h);
-            this.y.setDuration(320L);
-            this.y.start();
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.y6));
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.n.onInitializeAccessibilityNodeInfo(this, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(112.0f), 1073741824));
-    }
-
-    @Override
-    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onPopulateAccessibilityEvent(accessibilityEvent);
-        this.n.onPopulateAccessibilityEvent(this, accessibilityEvent);
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return this.n.performAccessibilityAction(this, i, bundle);
-    }
-
-    @Override
-    public final void updateColors() {
-        ValueAnimator valueAnimator;
-        TextView textView = this.f;
-        if (textView != null) {
-            try {
-                ValueAnimator valueAnimator2 = this.w;
-                if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
-                    textView.setTextColor(vm2.f(this.s, aob.w0(null, aob.y6, false), aob.w0(null, aob.n6, false)));
-                }
-            } catch (Exception e) {
-                cc4.g(e, true);
-                return;
+            canvas.restore();
+        } else {
+            for (int i6 = z2; i6 < this.h; i6++) {
+                canvas.drawPath((Path) arrayList.get(i6), this.d);
             }
         }
-        TextView textView2 = this.d;
-        if (textView2 != null && ((valueAnimator = this.y) == null || !valueAnimator.isRunning())) {
-            textView2.setTextColor(vm2.f(this.x, aob.w0(null, aob.y6, false), aob.w0(null, aob.n6, false)));
+        if (i4 >= 0 && this.p < 0) {
+            return z2;
         }
-        qg2 qg2Var = this.c;
-        if (qg2Var != null) {
-            qg2Var.invalidate();
+        return z4;
+    }
+
+    public final d86 b() {
+        d86 d86Var;
+        ArrayList arrayList = s;
+        if (!arrayList.isEmpty()) {
+            d86Var = (d86) arrayList.remove(0);
+        } else {
+            d86Var = new d86(true);
+        }
+        d86Var.c = !this.r;
+        d86Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(d86Var);
+        this.h = arrayList2.size();
+        return d86Var;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
+    }
+
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
+        }
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
         }
     }
 }

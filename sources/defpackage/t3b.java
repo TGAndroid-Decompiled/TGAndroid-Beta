@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class t3b extends CharacterStyle implements UpdateAppearance {
-    public final int a;
-    public final vnb b;
-
-    public t3b(int i, vnb vnbVar) {
-        this.a = i;
-        this.b = vnbVar;
-    }
-
+import android.graphics.Canvas;
+public final class t3b extends t4b {
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(aob.v0(this.a, this.b));
-        textPaint.setUnderlineText(true);
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(brb.w0(null, brb.d6, false));
+        }
+        super.onDraw(canvas);
     }
 }

@@ -1,22 +1,31 @@
 package defpackage;
-public final class vja {
-    public static final vja a;
-    public static final vja b;
-    public static final vja[] c;
 
-    static {
-        ?? r0 = new Enum("GENERAL", 0);
-        a = r0;
-        ?? r1 = new Enum("FALLBACK", 1);
-        b = r1;
-        c = new vja[]{r0, r1};
+import android.animation.ValueAnimator;
+public final class vja implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final uka b;
+    public final zla c;
+
+    public vja(zla zlaVar, uka ukaVar, byte b) {
+        this.a = b;
+        this.c = zlaVar;
+        this.b = ukaVar;
     }
 
-    public static vja valueOf(String str) {
-        return (vja) Enum.valueOf(vja.class, str);
-    }
-
-    public static vja[] values() {
-        return (vja[]) c.clone();
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        uka ukaVar = this.b;
+        zla zlaVar = this.c;
+        switch (b) {
+            case 0:
+                zlaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukaVar.h.invalidate();
+                return;
+            default:
+                zlaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ukaVar.h.invalidate();
+                return;
+        }
     }
 }

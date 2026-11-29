@@ -1,100 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class i2a extends FrameLayout {
-    public final int a;
-    public final rb0 b;
-    public final de0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+public final class i2a implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final g4a b;
 
-    public i2a(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new rb0((vnb) null);
-        de0 de0Var = new de0(activity);
-        this.c = de0Var;
-        de0Var.setRoundRadius(hl.L(15.0f));
-        addView(de0Var, tre.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(hl.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, tre.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(aob.p1(0.85f, -1));
-        addView(textView2, tre.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(hl.F2(ob6.M0(2131748561, null), false, hl.L(2.6666667f), hl.L(0.33f), 1.0f, 2131232246));
-        set(null);
+    public i2a(g4a g4aVar, byte b) {
+        this.a = b;
+        this.b = g4aVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        g4a g4aVar = this.b;
+        switch (b) {
+            case 0:
+                g4aVar.getClass();
+                g4aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                a3a a3aVar = g4aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                g4aVar.setTranslationY((1.0f - floatValue) * hm.L(8.0f));
+                View view = g4aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                }
+                w72 w72Var = g4aVar.o0;
+                if (w72Var != null) {
+                    w72Var.setAlpha(floatValue * floatValue);
+                }
+                a3aVar.setAlpha(floatValue);
+                a3aVar.invalidate();
+                g4aVar.invalidate();
+                return;
+            case 2:
+                g4aVar.l();
+                return;
+            default:
+                View view2 = g4aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = brb.v(brb.v0(brb.G8, g4aVar.a1), co2.p(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = g4aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                w72 w72Var2 = g4aVar.o0;
+                if (w72Var2 != null) {
+                    w72Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                    return;
+                }
+                return;
         }
-        float f = 0.0f;
-        int i = 0;
-        if (z2) {
-            setVisibility(0);
-            ViewPropertyAnimator animate = animate();
-            if (z) {
-                f = 1.0f;
-            }
-            ViewPropertyAnimator duration = animate.alpha(f).setInterpolator(k43.h).withEndAction(new q38((byte) 11, this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
-            return;
-        }
-        if (!z) {
-            i = 8;
-        }
-        setVisibility(i);
-        if (z) {
-            f = 1.0f;
-        }
-        setAlpha(f);
-    }
-
-    public void set(TLRPC.InputPeer inputPeer) {
-        long m;
-        String str;
-        int i = this.a;
-        if (inputPeer == null) {
-            m = yac.h(i).e();
-        } else {
-            m = wf3.m(inputPeer);
-        }
-        int i2 = (m > 0L ? 1 : (m == 0L ? 0 : -1));
-        TextView textView = this.d;
-        de0 de0Var = this.c;
-        rb0 rb0Var = this.b;
-        if (i2 >= 0) {
-            TLRPC.User X1 = uc7.s1(i).X1(Long.valueOf(m));
-            rb0Var.q(X1);
-            de0Var.f(X1, rb0Var);
-            textView.setText(lbc.r(X1));
-            return;
-        }
-        TLRPC.Chat M0 = uc7.s1(i).M0(Long.valueOf(-m));
-        rb0Var.p(M0);
-        de0Var.f(M0, rb0Var);
-        if (M0 == null) {
-            str = "";
-        } else {
-            str = M0.title;
-        }
-        textView.setText(str);
     }
 }

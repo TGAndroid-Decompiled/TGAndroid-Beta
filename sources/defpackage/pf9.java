@@ -1,61 +1,36 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class pf9 implements kmb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final rf9 d;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class pf9 extends LinearLayout {
+    public final TextView a;
 
-    public pf9(rf9 rf9Var, Layout layout, int i, int i2) {
-        this.d = rf9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public pf9(Context context, wqb wqbVar) {
+        super(context);
+        setOrientation(1);
+        df0 df0Var = new df0(context);
+        df0Var.setImageDrawable(new q49(2131624315, hm.L(130.0f), hm.L(130.0f)));
+        addView(df0Var, dve.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        asb.X(textView, brb.A6, wqbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, dve.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
     @Override
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        mk0 mk0Var = this.d.f;
-        if (mk0Var != null) {
-            TL_iv.PageBlock pageBlock = mk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                return mm9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
-            }
-            return "";
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = hm.L(250.0f);
         }
-        return "";
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

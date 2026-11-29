@@ -1,87 +1,128 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-public final class hj1 extends FrameLayout {
-    public final vnb a;
-    public final gm b;
-    public final TextView c;
-    public final TextView d;
-    public final DecimalFormat e;
-    public boolean f;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class hj1 extends yib implements kt4 {
+    public final byte a;
+    public boolean b;
+    public Object c;
+    public final Object d;
+    public final Object e;
 
-    public hj1(Context context, vnb vnbVar) {
-        super(context);
-        this.a = vnbVar;
-        LinearLayout j = uh9.j(context, 1);
-        addView(j, tre.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        yob.X(textView, aob.G6, vnbVar);
-        j.addView(textView, tre.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        yob.X(textView2, aob.y6, vnbVar);
-        j.addView(textView2, tre.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
-        gm gmVar = new gm(context);
-        this.b = gmVar;
-        gmVar.setTypeface(hl.o());
-        gmVar.setTextSize(1, 13.0f);
-        addView(gmVar, tre.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-        decimalFormatSymbols.setDecimalSeparator('.');
-        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-        this.e = decimalFormat;
-        decimalFormat.setMinimumFractionDigits(2);
-        decimalFormat.setMaximumFractionDigits(12);
-        decimalFormat.setGroupingUsed(false);
+    public hj1(Object obj, Object obj2, fy2 fy2Var, byte b) {
+        super(2, fy2Var);
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        float L;
-        int i;
-        super.onDraw(canvas);
-        if (this.f) {
-            vnb vnbVar = this.a;
-            if (vnbVar != null) {
-                paint = vnbVar.d("paintDivider");
-            } else {
-                paint = aob.j0;
-            }
-            Paint paint2 = paint;
-            if (paint2 != null) {
-                if (ob6.a0) {
-                    L = 0.0f;
-                } else {
-                    L = hl.L(17.0f);
-                }
-                float f = L;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ob6.a0) {
-                    i = hl.L(17.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
-            }
+    public final fy2 create(Object obj, fy2 fy2Var) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                hj1 hj1Var = new hj1((qn4) obj3, (jj1) obj2, fy2Var, (byte) 0);
+                hj1Var.c = obj;
+                return hj1Var;
+            default:
+                hj1 hj1Var2 = new hj1((w93) obj3, (kt4) obj2, fy2Var, (byte) 1);
+                hj1Var2.c = obj;
+                return hj1Var2;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        icc iccVar = icc.a;
+        az2 az2Var = (az2) obj;
+        fy2 fy2Var = (fy2) obj2;
+        switch (b) {
+            case 0:
+                return ((hj1) create(az2Var, fy2Var)).invokeSuspend(iccVar);
+            default:
+                return ((hj1) create(az2Var, fy2Var)).invokeSuspend(iccVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        bz2 bz2Var = bz2.a;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                icc iccVar = icc.a;
+                if (z) {
+                    if (z) {
+                        w0f.b(obj);
+                    } else {
+                        okb.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                } else {
+                    w0f.b(obj);
+                    az2 az2Var = (az2) this.c;
+                    qn4 qn4Var = (qn4) obj3;
+                    jj1 jj1Var = (jj1) obj2;
+                    sy2 sy2Var = jj1Var.a;
+                    int i = jj1Var.b;
+                    if (i == -3) {
+                        i = -2;
+                    }
+                    x11 x11Var = jj1Var.c;
+                    kt4 ij1Var = new ij1(jj1Var, null, (byte) 0);
+                    gr8 gr8Var = new gr8(wge.b(az2Var, sy2Var), xyd.a(i, x11Var, 4));
+                    gr8Var.R(dz2.b, gr8Var, ij1Var);
+                    this.b = true;
+                    Object a = gpe.a(qn4Var, gr8Var, true, this);
+                    if (a != bz2Var) {
+                        a = iccVar;
+                    }
+                    if (a == bz2Var) {
+                        return bz2Var;
+                    }
+                }
+                return iccVar;
+            default:
+                w93 w93Var = (w93) obj3;
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        w0f.b(obj);
+                        return obj;
+                    }
+                    okb.g("call to 'resume' before 'invoke' with coroutine");
+                } else {
+                    w0f.b(obj);
+                    br2 a2 = z0e.a();
+                    i57 i57Var = new i57((kt4) obj2, a2, w93Var.h.p(), ((az2) this.c).c());
+                    t1d t1dVar = w93Var.l;
+                    Object d = ((z11) t1dVar.d).d(i57Var);
+                    if (d instanceof nk1) {
+                        Throwable th = ((nk1) d).a;
+                        if (th == null) {
+                            throw new IllegalStateException("Channel was closed normally");
+                        }
+                        throw th;
+                    } else if (!(d instanceof ok1)) {
+                        if (((AtomicInteger) ((jcd) t1dVar.e).b).getAndIncrement() == 0) {
+                            vxd.b((az2) t1dVar.b, new kk4(t1dVar, null));
+                        }
+                        this.b = true;
+                        Object h = a2.h(this);
+                        if (h == bz2Var) {
+                            return bz2Var;
+                        }
+                        return h;
+                    } else {
+                        okb.g("Check failed.");
+                    }
+                }
+                return null;
+        }
     }
 }

@@ -1,37 +1,24 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
-public final class cm implements em {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public hm d;
-    public Rect e;
-    public wl f;
-    public lv3 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class cm extends CharacterStyle {
+    public final boolean a;
+    public final int b;
+    public final wqb c;
 
-    public cm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public cm(boolean z, int i, wqb wqbVar) {
+        this.a = z;
+        this.b = i;
+        this.c = wqbVar;
     }
 
     @Override
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
-            return;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        if (this.a) {
+            textPaint.setTypeface(hm.o());
         }
-        if (this.b && view.getParent() != null) {
-            ((View) view.getParent()).invalidate();
-        } else {
-            view.invalidate();
-        }
+        textPaint.setColor(brb.v0(this.b, this.c));
     }
 }

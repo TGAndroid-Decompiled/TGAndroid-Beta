@@ -1,43 +1,15 @@
 package defpackage;
-public enum fub extends rwb {
-    public fub() {
-        super("RCDATAEndTagName", 12);
-    }
+public abstract class fub {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public static void e(bub bubVar, ik1 ik1Var) {
-        bubVar.h("</".concat(bubVar.h.toString()));
-        ik1Var.q();
-        bubVar.c = rwb.c;
-    }
-
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.o()) {
-            String e = ik1Var.e();
-            bubVar.i.y(e);
-            bubVar.h.append(e);
-            return;
+    public static d64 a() {
+        ThreadLocal threadLocal = a;
+        d64 d64Var = (d64) threadLocal.get();
+        if (d64Var == null) {
+            ql0 ql0Var = new ql0(Thread.currentThread());
+            threadLocal.set(ql0Var);
+            return ql0Var;
         }
-        char d = ik1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                if (d != '>') {
-                    e(bubVar, ik1Var);
-                } else if (bubVar.n()) {
-                    bubVar.k();
-                    bubVar.c = rwb.a;
-                } else {
-                    e(bubVar, ik1Var);
-                }
-            } else if (bubVar.n()) {
-                bubVar.c = rwb.f0;
-            } else {
-                e(bubVar, ik1Var);
-            }
-        } else if (bubVar.n()) {
-            bubVar.c = rwb.X;
-        } else {
-            e(bubVar, ik1Var);
-        }
+        return d64Var;
     }
 }

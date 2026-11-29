@@ -1,60 +1,73 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
-public final class fo extends c4 {
-    public static final Parcelable.Creator<fo> CREATOR = new s5d((byte) 6);
-    public final ArrayList a;
-    public final boolean b;
-    public final String c;
-    public final String d;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+public final class fo {
+    public final dn a;
+    public final StaticLayout b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final io i;
 
-    public fo(ArrayList arrayList, boolean z, String str, String str2) {
-        xve.h(arrayList);
-        this.a = arrayList;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-    }
-
-    public static fo b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(nu6.h);
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Collections.addAll(treeSet, ((yt7) it.next()).a());
+    public fo(io ioVar, StaticLayout staticLayout, float f, int i) {
+        float f2;
+        float f3;
+        float f4;
+        this.i = ioVar;
+        this.b = staticLayout;
+        this.d = i;
+        this.c = f;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            f2 = staticLayout.getLineLeft(0);
+        } else {
+            f2 = 0.0f;
         }
-        return new fo(new ArrayList(treeSet), z, null, null);
+        this.e = f2;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            f3 = staticLayout.getLineWidth(0);
+        } else {
+            f3 = 0.0f;
+        }
+        this.f = f3;
+        if (staticLayout != null && staticLayout.getLineCount() > 0) {
+            f4 = staticLayout.getLineBaseline(0);
+        } else {
+            f4 = 0.0f;
+        }
+        this.g = f4;
+        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
+        if (ioVar.getCallback() instanceof View) {
+            this.a = hn.update(ioVar.p, (View) ioVar.getCallback(), this.a, staticLayout);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && (obj instanceof fo)) {
-            fo foVar = (fo) obj;
-            if (this.b == foVar.b && vue.a(this.a, foVar.a) && vue.a(this.c, foVar.c) && vue.a(this.d, foVar.d)) {
-                return true;
+    public final void a(Canvas canvas, float f) {
+        int i;
+        io ioVar = this.i;
+        int i2 = ioVar.C;
+        TextPaint textPaint = ioVar.a;
+        int max = Math.max(0, Math.min(255, (int) (i2 * f)));
+        if (max != 0) {
+            textPaint.setAlpha(255);
+            if (ioVar.V) {
+                textPaint.setShadowLayer(ioVar.W, 0.0f, ioVar.X, ioVar.Y);
             }
-            return false;
+            if (max < 255) {
+                i = canvas.saveLayerAlpha(null, max, 31);
+            } else {
+                i = -1;
+            }
+            this.b.draw(canvas);
+            hn.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, ioVar.b0);
+            if (i != -1) {
+                canvas.restoreToCount(i);
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.p(parcel, 1, this.a);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        bye.l(parcel, 3, this.c);
-        bye.l(parcel, 4, this.d);
-        bye.s(parcel, r);
     }
 }

@@ -1,50 +1,18 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class m3e extends c4 {
-    public static final Parcelable.Creator<m3e> CREATOR = new g3e((byte) 12);
-    public final gfe a;
-    public final gfe b;
-
-    public m3e(gfe gfeVar, gfe gfeVar2) {
-        this.a = gfeVar;
-        this.b = gfeVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof m3e) {
-            m3e m3eVar = (m3e) obj;
-            if (vue.a(this.a, m3eVar.a) && vue.a(this.b, m3eVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
+public final class m3e implements et7 {
+    public static final m3e a = new Object();
+    public static final vb4 b = new vb4("errorCode", b10.n(yqb.q(ksd.class, new crd(1))));
+    public static final vb4 c = new vb4("isColdCall", b10.n(yqb.q(ksd.class, new crd(2))));
+    public static final vb4 d = new vb4("imageInfo", b10.n(yqb.q(ksd.class, new crd(3))));
+    public static final vb4 e = new vb4("detectorOptions", b10.n(yqb.q(ksd.class, new crd(4))));
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        int r = bye.r(parcel, 20293);
-        byte[] bArr = null;
-        gfe gfeVar = this.a;
-        if (gfeVar == null) {
-            p = null;
-        } else {
-            p = gfeVar.p();
-        }
-        bye.c(parcel, 1, p);
-        gfe gfeVar2 = this.b;
-        if (gfeVar2 != null) {
-            bArr = gfeVar2.p();
-        }
-        bye.c(parcel, 2, bArr);
-        bye.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        cxd cxdVar = (cxd) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.a(b, cxdVar.a);
+        ft7Var.a(c, cxdVar.b);
+        ft7Var.a(d, null);
+        ft7Var.a(e, cxdVar.c);
     }
 }

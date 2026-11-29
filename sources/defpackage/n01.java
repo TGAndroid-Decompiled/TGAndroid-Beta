@@ -1,33 +1,33 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class n01 extends TLObject {
-    public long a;
-    public long b;
-    public String c;
-    public wxc d;
+import java.util.LinkedHashMap;
+public final class n01 {
+    public final long a;
+    public int b;
+    public l01 c;
+    public l01 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readInt64(z);
-        this.c = inputSerializedData.readString(z);
-        wxc wxcVar = new wxc();
-        this.d = wxcVar;
-        wxcVar.readParams(inputSerializedData, z);
+    public n01(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt64(this.a);
-        outputSerializedData.writeInt64(this.b);
-        String str = this.c;
-        if (str == null) {
-            str = "";
+    public final boolean a() {
+        if (this.h != null) {
+            for (v01 v01Var : this.k.values()) {
+                if (v01Var.i == null) {
+                    return false;
+                }
+            }
+            return true;
         }
-        outputSerializedData.writeString(str);
-        this.d.serializeToStream(outputSerializedData);
+        return false;
     }
 }

@@ -1,69 +1,85 @@
 package defpackage;
-public final class rz5 implements av3 {
-    public final String a;
-    public final int b;
-    public final ey7 c;
-    public final zd1 d;
-    public x1c e;
-    public String f;
-    public ko4 g;
-    public byte h;
-    public int i;
-    public int j;
-    public short k;
-    public long l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public boolean q;
-    public long r;
-    public int s;
-    public long t;
-    public int u;
-    public String v;
 
-    public rz5(String str, int i) {
-        this.a = str;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
+public final class rz5 {
+    public final HashMap a = new HashMap();
+    public final short b;
+
+    public rz5(int i) {
         this.b = i;
-        ey7 ey7Var = new ey7(1024);
-        this.c = ey7Var;
-        byte[] bArr = ey7Var.a;
-        this.d = new zd1(bArr.length, bArr);
-        this.l = -9223372036854775807L;
     }
 
-    @Override
-    public final void b(defpackage.ey7 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rz5.b(ey7):void");
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
+            }
+        }
+        return str;
     }
 
-    @Override
-    public final void d() {
-        this.h = (byte) 0;
-        this.l = -9223372036854775807L;
-        this.m = false;
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
     }
 
-    @Override
-    public final void g(int i, long j) {
-        this.l = j;
+    public final synchronized boolean c(String str, String str2) {
+        boolean equals;
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null) {
+            if (b2 == null) {
+                equals = true;
+            } else {
+                equals = false;
+            }
+        } else {
+            equals = str3.equals(b2);
+        }
+        if (equals) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
     }
 
-    @Override
-    public final void h(g84 g84Var, l6c l6cVar) {
-        l6cVar.a();
-        l6cVar.b();
-        this.e = g84Var.e0(l6cVar.d, 1);
-        l6cVar.b();
-        this.f = l6cVar.e;
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public final synchronized void d(Map map) {
+        String b;
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str != null) {
+                String b2 = b(this.b, str);
+                if (this.a.size() >= 64 && !this.a.containsKey(b2)) {
+                    i++;
+                } else {
+                    String str2 = (String) entry.getValue();
+                    HashMap hashMap = this.a;
+                    if (str2 == null) {
+                        b = "";
+                    } else {
+                        b = b(this.b, str2);
+                    }
+                    hashMap.put(b2, b);
+                }
+            } else {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            }
+        }
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
+        }
     }
 }

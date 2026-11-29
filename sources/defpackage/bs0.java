@@ -1,31 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class bs0 implements pcc {
-    public final id a;
-    public final Context b;
-    public final int c;
-    public final long d;
-    public final TLRPC.TL_messages_preparedInlineMessage e;
-    public final vnb f;
-    public final bu0 g;
-    public final p h;
+public final class bs0 extends fs0 {
+    public final gs0 w;
 
-    public bs0(id idVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, vnb vnbVar, bu0 bu0Var, p pVar) {
-        this.a = idVar;
-        this.b = context;
-        this.c = i;
-        this.d = j;
-        this.e = tL_messages_preparedInlineMessage;
-        this.f = vnbVar;
-        this.g = bu0Var;
-        this.h = pVar;
+    public bs0(gs0 gs0Var, Context context) {
+        super(gs0Var, context);
+        this.w = gs0Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        this.a.dismiss();
-        new ls0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
+    public final void f() {
+        boolean z;
+        super.f();
+        gs0 gs0Var = this.w;
+        if (gs0Var.r.getVisibility() == 0) {
+            gs0Var.x.f();
+        }
+        v5b v5bVar = gs0Var.E;
+        if (v5bVar != null) {
+            m8b m8bVar = this.e;
+            if (m8bVar != null && m8bVar.C) {
+                z = true;
+            } else {
+                z = false;
+            }
+            v5bVar.e(z, true);
+        }
     }
 }

@@ -1,67 +1,175 @@
 package defpackage;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
-public enum yfd {
-    RESPONSE_CODE_UNSPECIFIED(-999),
-    SERVICE_TIMEOUT(-3),
-    FEATURE_NOT_SUPPORTED(-2),
-    SERVICE_DISCONNECTED(-1),
-    OK(0),
-    USER_CANCELED(1),
-    SERVICE_UNAVAILABLE(2),
-    BILLING_UNAVAILABLE(3),
-    ITEM_UNAVAILABLE(4),
-    DEVELOPER_ERROR(5),
-    ERROR(6),
-    ITEM_ALREADY_OWNED(7),
-    ITEM_NOT_OWNED(8),
-    EXPIRED_OFFER_TOKEN(11),
-    NETWORK_ERROR(12);
-    
-    public static final hnd c;
-    public final int a;
+import java.util.Iterator;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class yfd extends c4 {
+    public static final Parcelable.Creator<yfd> CREATOR = new vcd((byte) 21);
+    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
+    public final byte[][] a;
 
-    static {
-        yfd[] values;
-        lp lpVar = new lp((byte) 20, false);
-        lpVar.c = new Object[8];
-        lpVar.b = 0;
-        for (yfd yfdVar : values()) {
-            Integer valueOf = Integer.valueOf(yfdVar.a);
-            Object[] objArr = (Object[]) lpVar.c;
-            int length = objArr.length;
-            int i = (lpVar.b + 1) << 1;
-            if (i > length) {
-                if (i > length) {
-                    length = length + (length >> 1) + 1;
-                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
-                    if (length < 0) {
-                        length = Integer.MAX_VALUE;
-                    }
-                }
-                objArr = Arrays.copyOf(objArr, length);
-                lpVar.c = objArr;
-            }
-            int i2 = lpVar.b;
-            int i3 = i2 << 1;
-            objArr[i3] = valueOf;
-            objArr[i3 + 1] = yfdVar;
-            lpVar.b = i2 + 1;
+    public yfd(byte[][] bArr) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        if (bArr != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        zjd zjdVar = (zjd) lpVar.d;
-        if (zjdVar == null) {
-            hnd c2 = hnd.c(lpVar.b, (Object[]) lpVar.c, lpVar);
-            zjd zjdVar2 = (zjd) lpVar.d;
-            if (zjdVar2 == null) {
-                c = c2;
-                return;
-            }
-            throw zjdVar2.a();
+        hze.b(z);
+        if (1 != ((bArr.length & 1) ^ 1)) {
+            z2 = false;
+        } else {
+            z2 = true;
         }
-        throw zjdVar.a();
+        hze.b(z2);
+        for (int i = 0; i < bArr.length; i += 2) {
+            if (i != 0 && bArr[i] == null) {
+                z3 = false;
+            } else {
+                z3 = true;
+            }
+            hze.b(z3);
+            int i2 = i + 1;
+            if (bArr[i2] != null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            hze.b(z4);
+            int length = bArr[i2].length;
+            if (length != 32 && length != 64) {
+                z5 = false;
+            } else {
+                z5 = true;
+            }
+            hze.b(z5);
+        }
+        this.a = bArr;
     }
 
-    yfd(int i) {
-        this.a = i;
+    public static yfd b(JSONObject jSONObject, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        try {
+            if (jSONObject.has("eval")) {
+                arrayList.add(null);
+                if (z) {
+                    arrayList.add(e(jSONObject.getJSONObject("eval")));
+                } else {
+                    arrayList.add(f(jSONObject.getJSONObject("eval")));
+                }
+            }
+            if (jSONObject.has("evalByCredential")) {
+                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
+                Iterator<String> keys = jSONObject2.keys();
+                while (keys.hasNext()) {
+                    String next = keys.next();
+                    arrayList.add(awd.a(next));
+                    if (z) {
+                        arrayList.add(e(jSONObject2.getJSONObject(next)));
+                    } else {
+                        arrayList.add(f(jSONObject2.getJSONObject(next)));
+                    }
+                }
+            }
+            return new yfd((byte[][]) arrayList.toArray(new byte[0]));
+        } catch (IllegalArgumentException unused) {
+            throw new JSONException("invalid base64url value");
+        }
+    }
+
+    public static JSONObject c(byte[] bArr) {
+        JSONObject jSONObject = new JSONObject();
+        if (bArr.length == 32) {
+            jSONObject.put("first", Base64.encodeToString(bArr, 11));
+            return jSONObject;
+        }
+        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
+        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
+        return jSONObject;
+    }
+
+    public static byte[] d(byte[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yfd.d(byte[]):byte[]");
+    }
+
+    public static byte[] e(JSONObject jSONObject) {
+        byte[] a = awd.a(jSONObject.getString("first"));
+        if (a.length == 32) {
+            if (!jSONObject.has("second")) {
+                return a;
+            }
+            byte[] a2 = awd.a(jSONObject.getString("second"));
+            if (a2.length == 32) {
+                return faf.a(a, a2);
+            }
+            throw new JSONException("hashed PRF value with wrong length");
+        }
+        throw new JSONException("hashed PRF value with wrong length");
+    }
+
+    public static byte[] f(JSONObject jSONObject) {
+        byte[] d = d(awd.a(jSONObject.getString("first")));
+        if (!jSONObject.has("second")) {
+            return d;
+        }
+        return faf.a(d, d(awd.a(jSONObject.getString("second"))));
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof yfd)) {
+            return false;
+        }
+        return Arrays.deepEquals(this.a, ((yfd) obj).a);
+    }
+
+    public final int hashCode() {
+        byte[][] bArr;
+        int i = 0;
+        for (byte[] bArr2 : this.a) {
+            if (bArr2 != null) {
+                i ^= Arrays.hashCode(new Object[]{bArr2});
+            }
+        }
+        return i;
+    }
+
+    public final String toString() {
+        byte[][] bArr = this.a;
+        try {
+            JSONObject jSONObject = new JSONObject();
+            JSONObject jSONObject2 = null;
+            for (int i = 0; i < bArr.length; i += 2) {
+                if (bArr[i] == null) {
+                    jSONObject.put("eval", c(bArr[i + 1]));
+                } else {
+                    if (jSONObject2 == null) {
+                        jSONObject2 = new JSONObject();
+                        jSONObject.put("evalByCredential", jSONObject2);
+                    }
+                    jSONObject2.put(awd.b(bArr[i]), c(bArr[i + 1]));
+                }
+            }
+            String obj = jSONObject.toString();
+            return "PrfExtension{" + obj + "}";
+        } catch (JSONException e) {
+            return te4.y("PrfExtension{Exception:", e.getMessage(), "}");
+        }
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.d(parcel, 1, this.a);
+        m1f.s(parcel, r);
     }
 }

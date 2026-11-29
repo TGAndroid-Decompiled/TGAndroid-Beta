@@ -1,39 +1,42 @@
 package defpackage;
-public final class fl1 implements hcc {
-    public final byte a;
-    public final zu1 b;
+public abstract class fl1 implements bm8 {
+    public static fl1 a(String str) {
+        int length = str.length();
+        if (length != 0) {
+            if (length != 1) {
+                if (length != 2) {
+                    return new al1(str);
+                }
+                return new dl1(str.charAt(0), str.charAt(1));
+            }
+            return new cl1(str.charAt(0), (byte) 0);
+        }
+        return zk1.f;
+    }
 
-    public fl1(zu1 zu1Var, byte b) {
-        this.a = b;
-        this.b = zu1Var;
+    public static String d(char c) {
+        char[] cArr = new char[6];
+        cArr[0] = '\\';
+        cArr[1] = 'u';
+        cArr[2] = 0;
+        cArr[3] = 0;
+        cArr[4] = 0;
+        cArr[5] = 0;
+        for (int i = 0; i < 4; i++) {
+            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
+            c = (char) (c >> 4);
+        }
+        return String.copyValueOf(cArr);
     }
 
     @Override
-    public final Object run() {
-        byte b = this.a;
-        zu1 zu1Var = this.b;
-        switch (b) {
-            case 0:
-                return zu1Var.getSimpleMenuOverlay();
-            default:
-                if (i86.e(65536) && hnb.c()) {
-                    hnb hnbVar = zu1Var.y0;
-                    if (hnbVar == null || hnbVar.e) {
-                        if (zu1Var.getParentActivity() != null && hnb.c() && zu1Var.A0 != null && zu1Var.m1 != null) {
-                            hnb hnbVar2 = zu1Var.y0;
-                            if (hnbVar2 != null) {
-                                hl.B2(hnbVar2);
-                            }
-                            hnb hnbVar3 = new hnb(zu1Var.getParentActivity(), new jj1(zu1Var, r1, (byte) 4));
-                            zu1Var.y0 = hnbVar3;
-                            hnb[] hnbVarArr = {hnbVar3};
-                            nt1 nt1Var = zu1Var.m1;
-                            nt1Var.addView(hnbVar3, nt1Var.indexOfChild(zu1Var.A0) + 1, tre.c(-1.0f, -1));
-                        }
-                    }
-                    return zu1Var.y0;
-                }
-                return null;
-        }
+    public final boolean apply(Object obj) {
+        return b(((Character) obj).charValue());
+    }
+
+    public abstract boolean b(char c);
+
+    public fl1 c() {
+        return new al1(this);
     }
 }

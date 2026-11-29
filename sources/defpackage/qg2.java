@@ -1,150 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class qg2 extends in {
-    public final byte s;
-    public Object w;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qg2 implements te2 {
+    public final int a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final boolean[] e;
+    public final hh2 f;
 
-    public qg2(FrameLayout frameLayout, Context context, byte b) {
-        super(context, false, false, false);
-        this.s = b;
-        this.w = frameLayout;
+    public qg2(hh2 hh2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
+        this.f = hh2Var;
+        this.a = i;
+        this.b = j;
+        this.c = i2;
+        this.d = z;
+        this.e = zArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - hl.L(20.0f));
-                Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, ik8.D(17.0f, getMeasuredHeight(), 2), hl.L(17.0f) + measuredWidth, (hl.L(17.0f) + getMeasuredHeight()) / 2);
-                drawable.draw(canvas);
-                super.dispatchDraw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
+    public final void a(TLRPC.User user) {
+        this.f.w0(user);
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                super.invalidate();
-                si8 si8Var = (si8) this.w;
-                ui8 ui8Var = si8Var.d;
-                if (si8Var == ui8Var.l1.getPinnedHeader()) {
-                    ui8Var.l1.invalidate();
-                    return;
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.ChatParticipant tL_chatParticipant;
+        TLRPC.ChannelParticipant tL_channelParticipant;
+        hh2 hh2Var = this.f;
+        ArrayList arrayList = hh2Var.F;
+        long j = this.b;
+        int i2 = this.a;
+        if (i2 == 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
                 }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int p1;
-        switch (this.s) {
-            case 0:
-                super.onDraw(canvas);
-                ((sg2) this.w).f();
-                return;
-            case 1:
-                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = aob.p1(0.15f, aob.w0(null, aob.L6, false)))) {
-                    shapeDrawable.getPaint().setColor(p1);
+                TLObject tLObject = (TLObject) arrayList.get(i3);
+                if (tLObject instanceof TLRPC.ChannelParticipant) {
+                    if (s67.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                        if (i == 1) {
+                            tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
+                        } else {
+                            tL_channelParticipant = new TLRPC.TL_channelParticipant();
+                        }
+                        tL_channelParticipant.admin_rights = tL_chatAdminRights;
+                        tL_channelParticipant.banned_rights = tL_chatBannedRights;
+                        tL_channelParticipant.inviter_id = hh2Var.getUserConfig().e();
+                        if (j > 0) {
+                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                            tL_channelParticipant.peer = tL_peerUser;
+                            tL_peerUser.user_id = j;
+                        } else {
+                            TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                            tL_channelParticipant.peer = tL_peerChannel;
+                            tL_peerChannel.channel_id = -j;
+                        }
+                        tL_channelParticipant.date = this.c;
+                        tL_channelParticipant.flags |= 4;
+                        tL_channelParticipant.rank = str;
+                        arrayList.set(i3, tL_channelParticipant);
+                    }
+                } else if (tLObject instanceof TLRPC.ChatParticipant) {
+                    TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
+                    if (i == 1) {
+                        tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
+                    } else {
+                        tL_chatParticipant = new TLRPC.TL_chatParticipant();
+                    }
+                    tL_chatParticipant.user_id = chatParticipant.user_id;
+                    tL_chatParticipant.date = chatParticipant.date;
+                    tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
+                    int indexOf = hh2Var.r.participants.participants.indexOf(chatParticipant);
+                    if (indexOf >= 0) {
+                        hh2Var.r.participants.participants.set(indexOf, tL_chatParticipant);
+                    }
+                    hh2Var.u0();
                 }
-                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
-                shapeDrawable.draw(canvas);
-                super.onDraw(canvas);
-                return;
-            case 5:
-                canvas.save();
-                canvas.translate(hl.L(15.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - hl.L(30.0f), hl.L(11.0f));
-                ((kac) this.w).b.draw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+                i3++;
+            }
+            if (i == 1 && !this.d) {
+                this.e[0] = true;
+            }
+        } else if (i2 == 1 && i == 0) {
+            hh2Var.z0(j);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 2:
-                o86 o86Var = (o86) this.w;
-                TextView textView = o86Var.f;
-                TextView textView2 = o86Var.d;
-                int size = View.MeasureSpec.getSize(i);
-                if (size <= 0) {
-                    size = hl.q.x - hl.L(20.0f);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(24.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean post(Runnable runnable) {
-        switch (this.s) {
-            case 3:
-                ui8 ui8Var = ((si8) this.w).d;
-                qm qmVar = ui8.L1;
-                return ui8Var.b.post(runnable);
-            default:
-                return super.post(runnable);
-        }
-    }
-
-    @Override
-    public final boolean postDelayed(Runnable runnable, long j) {
-        switch (this.s) {
-            case 3:
-                ui8 ui8Var = ((si8) this.w).d;
-                qm qmVar = ui8.L1;
-                return ui8Var.b.postDelayed(runnable, j);
-            default:
-                return super.postDelayed(runnable, j);
-        }
-    }
-
-    public qg2(Context context, boolean z, boolean z2, boolean z3) {
-        super(context, z, z2, z3);
-        this.s = (byte) 1;
-    }
-
-    public qg2(kac kacVar, Context context) {
-        super(context, true, true, true);
-        this.s = (byte) 5;
-        this.w = kacVar;
-    }
-
-    public qg2(o86 o86Var, Context context) {
-        super(context, false, true, true);
-        this.s = (byte) 2;
-        this.w = o86Var;
-    }
-
-    public qg2(cza czaVar, Context context, Drawable drawable) {
-        super(context, false, false, false);
-        this.s = (byte) 4;
-        this.w = drawable;
     }
 }

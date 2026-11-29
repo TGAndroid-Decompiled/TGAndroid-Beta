@@ -1,32 +1,28 @@
 package defpackage;
-
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
 public final class qy8 {
-    public static final qy8[] f = new qy8[4];
     public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+    public final boolean b;
 
-    public qy8(int i) {
+    public qy8(int i, boolean z) {
         this.a = i;
-        String string = uc7.s1(i).Y3.getString("qrBackdrops", null);
-        if (!TextUtils.isEmpty(string)) {
-            try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+        this.b = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && qy8.class == obj.getClass()) {
+                qy8 qy8Var = (qy8) obj;
+                if (this.a == qy8Var.a && this.b == qy8Var.b) {
+                    return true;
                 }
-                serializedData.cleanup();
-            } catch (Exception e) {
-                cc4.g(e, true);
+                return false;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

@@ -1,10 +1,12 @@
 package defpackage;
-public abstract class djc implements cjc {
-    @Override
-    public void a() {
-    }
+public final class djc {
+    public final double a;
+    public final int b;
+    public final int c;
 
-    @Override
-    public void b() {
+    public djc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

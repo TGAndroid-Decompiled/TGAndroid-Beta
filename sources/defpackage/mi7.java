@@ -1,27 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-public final class mi7 extends w2a {
-    public final byte n;
+import java.util.ArrayList;
+public final class mi7 extends kba {
+    public final ArrayList a;
 
-    public mi7(Context context, vnb vnbVar, byte b) {
-        super(context, vnbVar);
-        this.n = b;
+    public mi7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mi7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    @Override
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return hl.L(48.0f);
-                }
-                return hl.L(54.0f);
-            default:
-                if (getResources().getConfiguration().orientation == 2) {
-                    return hl.L(48.0f);
-                }
-                return hl.L(54.0f);
-        }
+    public mi7(ArrayList arrayList, String str, mi7 mi7Var) {
+        super(str, mi7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

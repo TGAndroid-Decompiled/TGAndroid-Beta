@@ -1,18 +1,46 @@
 package defpackage;
-public final class xj8 implements o73 {
-    public final o73 a;
 
-    public xj8(o73 o73Var) {
-        this.a = o73Var;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class xj8 extends Drawable {
+    public final hg0 a;
+    public int b;
+    public int c = 255;
+
+    public xj8(wqb wqbVar) {
+        int v0 = brb.v0(brb.i6, wqbVar);
+        this.b = v0;
+        this.a = brb.Y(v0, 0, 0);
+    }
+
+    public abstract void a(int i);
+
+    @Override
+    public final int getAlpha() {
+        return this.c;
     }
 
     @Override
-    public final Object a(is4 is4Var, ax2 ax2Var) {
-        return this.a.a(new wj8(is4Var, null, (byte) 0), ax2Var);
+    public final int getOpacity() {
+        return 0;
     }
 
     @Override
-    public final mm4 getData() {
-        return this.a.getData();
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

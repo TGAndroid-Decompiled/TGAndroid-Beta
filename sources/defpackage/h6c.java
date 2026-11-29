@@ -1,227 +1,109 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.LockSupport;
-public final class h6c extends AtomicReference implements Runnable {
-    public static final tv d = new tv((byte) 8);
-    public static final tv e = new tv((byte) 8);
-    public static final tv f = new tv((byte) 16);
-    public static final tv h = new tv((byte) 16);
-    public final byte a = 0;
-    public final Callable b;
-    public final Object c;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
+public final class h6c extends Thread {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final kfc d;
 
-    public h6c(uhf uhfVar, Callable callable) {
-        this.c = uhfVar;
-        callable.getClass();
-        this.b = callable;
-    }
-
-    public final void a(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        tr5 tr5Var = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof tr5;
-            tv tvVar = e;
-            if (!z2) {
-                if (runnable != tvVar) {
-                    break;
-                }
-            } else {
-                tr5Var = (tr5) runnable;
-            }
-            i++;
-            if (i > 1000) {
-                if (runnable == tvVar || compareAndSet(runnable, tvVar)) {
-                    if (!Thread.interrupted() && !z) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    LockSupport.park(tr5Var);
-                }
-            } else {
-                Thread.yield();
-            }
-            runnable = (Runnable) get();
-        }
-        if (z) {
-            thread.interrupt();
-        }
-    }
-
-    public final void b(Thread thread) {
-        Runnable runnable = (Runnable) get();
-        zgf zgfVar = null;
-        boolean z = false;
-        int i = 0;
-        while (true) {
-            boolean z2 = runnable instanceof zgf;
-            tv tvVar = h;
-            if (!z2) {
-                if (runnable != tvVar) {
-                    break;
-                }
-            } else {
-                zgfVar = (zgf) runnable;
-            }
-            i++;
-            if (i > 1000) {
-                if (runnable == tvVar || compareAndSet(runnable, tvVar)) {
-                    if (!Thread.interrupted() && !z) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    LockSupport.park(zgfVar);
-                }
-            } else {
-                Thread.yield();
-            }
-            runnable = (Runnable) get();
-        }
-        if (z) {
-            thread.interrupt();
-        }
+    public h6c(String str, String str2, String str3, kfc kfcVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = kfcVar;
     }
 
     @Override
     public final void run() {
-        Object call;
-        byte b = this.a;
-        Callable callable = this.b;
-        Object obj = null;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                i6c i6cVar = (i6c) obj2;
-                Thread currentThread = Thread.currentThread();
-                if (compareAndSet(null, currentThread)) {
-                    boolean isDone = i6cVar.isDone();
-                    tv tvVar = d;
-                    if (!isDone) {
-                        try {
-                            obj = callable.call();
-                        } catch (Throwable th) {
-                            try {
-                                if (th instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread, tvVar)) {
-                                    a(currentThread);
-                                }
-                                if (!isDone) {
-                                    i6cVar.m(th);
-                                    return;
-                                }
-                                return;
-                            } finally {
-                                if (!compareAndSet(currentThread, tvVar)) {
-                                    a(currentThread);
-                                }
-                                if (!isDone) {
-                                    i6cVar.l(null);
-                                }
-                            }
-                        }
+        HttpURLConnection httpURLConnection;
+        Integer num;
+        String str;
+        kfc kfcVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        String str3 = null;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
+        }
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", s6c.R1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), ll1.a));
+            while (true) {
+                int read = bufferedReader.read();
+                if (read == -1) {
+                    break;
+                }
+                sb.append((char) read);
+            }
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
+            }
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
+            }
+            String str4 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str4 = str4 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str4 = "\n" + str4;
+            }
+            hm.c3(new g6c(kfcVar, str4, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                if (httpURLConnection != null) {
+                    num = Integer.valueOf(httpURLConnection.getResponseCode());
+                } else {
+                    num = null;
+                }
+                sb2.append(num);
+                sb2.append(" ");
+                if (httpURLConnection != null) {
+                    str3 = httpURLConnection.getResponseMessage();
+                }
+                sb2.append(str3);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
                     }
-                    if (!isDone) {
-                        return;
-                    }
+                } catch (Exception unused2) {
+                    hm.c3(new y35(kfcVar, (byte) 7));
                     return;
                 }
-                return;
-            default:
-                uhf uhfVar = (uhf) obj2;
-                Thread currentThread2 = Thread.currentThread();
-                if (compareAndSet(null, currentThread2)) {
-                    boolean isDone2 = uhfVar.isDone();
-                    tv tvVar2 = f;
-                    if (!isDone2) {
-                        try {
-                            call = callable.call();
-                        } catch (Throwable th2) {
-                            try {
-                                if (th2 instanceof InterruptedException) {
-                                    Thread.currentThread().interrupt();
-                                }
-                                if (!compareAndSet(currentThread2, tvVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (lgf.f.f(uhfVar, null, new egf(th2))) {
-                                    lgf.g(uhfVar);
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th3) {
-                                if (!compareAndSet(currentThread2, tvVar2)) {
-                                    b(currentThread2);
-                                }
-                                if (lgf.f.f(uhfVar, null, lgf.h)) {
-                                    lgf.g(uhfVar);
-                                }
-                                throw th3;
-                            }
-                        }
-                    } else {
-                        call = null;
-                    }
-                    if (!compareAndSet(currentThread2, tvVar2)) {
-                        b(currentThread2);
-                    }
-                    if (!isDone2) {
-                        if (call == null) {
-                            call = lgf.h;
-                        }
-                        if (lgf.f.f(uhfVar, null, call)) {
-                            lgf.g(uhfVar);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            hm.c3(new z58((byte) 23, kfcVar, z));
         }
-    }
-
-    @Override
-    public final String toString() {
-        byte b = this.a;
-        Callable callable = this.b;
-        String str = "running=[NOT STARTED YET]";
-        switch (b) {
-            case 0:
-                Runnable runnable = (Runnable) get();
-                if (runnable == d) {
-                    str = "running=[DONE]";
-                } else if (runnable instanceof tr5) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable instanceof Thread) {
-                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
-                }
-                StringBuilder l = c00.l(str, ", ");
-                l.append(callable.toString());
-                return l.toString();
-            default:
-                Runnable runnable2 = (Runnable) get();
-                if (runnable2 == f) {
-                    str = "running=[DONE]";
-                } else if (runnable2 instanceof zgf) {
-                    str = "running=[INTERRUPTED]";
-                } else if (runnable2 instanceof Thread) {
-                    str = qd4.y("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
-                }
-                return qd4.y(str, ", ", callable.toString());
-        }
-    }
-
-    public h6c(i6c i6cVar, Callable callable) {
-        this.c = i6cVar;
-        callable.getClass();
-        this.b = callable;
     }
 }

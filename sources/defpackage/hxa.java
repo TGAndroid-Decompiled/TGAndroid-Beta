@@ -1,210 +1,171 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Camera;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.LaunchActivity;
-public final class hxa {
-    public final cxa a;
-    public final r47 b;
-    public final zu1 c;
-    public final v21 d;
-    public final p21 e;
-    public final ixa f;
-    public final boolean g;
-    public long h;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public lva o;
-    public final fxa p;
-    public final jxa q;
-    public boolean i = false;
-    public boolean j = false;
-    public Long n = null;
+public final class hxa extends View {
+    public float E;
+    public float F;
+    public final Camera G;
+    public final wn3 H;
+    public final RectF I;
+    public cxa a;
+    public cxa b;
+    public cxa c;
+    public float d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public bxa s;
+    public bxa w;
+    public bxa x;
+    public float y;
 
-    public hxa(jxa jxaVar, cxa cxaVar, r47 r47Var, zu1 zu1Var, boolean z) {
-        this.q = jxaVar;
-        boolean z2 = false;
-        fxa fxaVar = new fxa(this, (byte) 0);
-        this.p = fxaVar;
-        this.a = cxaVar;
-        this.b = r47Var;
-        this.c = zu1Var;
-        Context q = jxa.q(zu1Var);
-        p21 p21Var = new p21(q, zu1Var.Ba);
-        this.e = p21Var;
-        p21Var.a.f(2131624221, 32, 32, null);
-        p21Var.b.setText(d());
-        t21 t21Var = new t21(zu1Var.Ba, q, true, false);
-        t21Var.e(ob6.M0(2131744680, null));
-        t21Var.b = new fxa(this, (byte) 1);
-        ?? o21Var = new o21(q, zu1Var.Ba);
-        this.f = o21Var;
-        o21Var.b = 5000L;
-        int i = aob.xj;
-        xu1 xu1Var = zu1Var.Ba;
-        vr9 vr9Var = new vr9((byte) 28);
-        vr9 vr9Var2 = new vr9((byte) 29);
-        int P = yob.P(i, -1, 0, 0.0f, xu1Var);
-        vr9Var2.e(P, o21Var);
-        sob w = yob.w(101, o21Var);
-        w.c(i, -1, 0, 0.0f, xu1Var);
-        w.n = vr9Var;
-        w.o = vr9Var2;
-        w.m = false;
-        w.g = P;
-        t21Var.addView((View) o21Var, tre.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
-        t21Var.e.setPadding(hl.L(12.0f), hl.L(8.0f), hl.L(30.0f), hl.L(8.0f));
-        p21Var.setButton(t21Var);
-        v21 b = d31.b0(zu1Var).b(p21Var, -1);
-        this.d = b;
-        b.s = false;
+    public hxa(Context context) {
+        super(context);
+        this.G = new Camera();
+        this.H = new wn3((byte) 8);
+        this.I = new RectF();
+    }
+
+    public final void a(Canvas canvas, bxa bxaVar, float f, float f2, float f3, int[] iArr, int[] iArr2, int[] iArr3) {
+        float f4;
+        float f5;
+        float f6;
+        if (bxaVar != null) {
+            Matrix matrix = bxaVar.d;
+            Paint paint = bxaVar.c;
+            float f7 = (f - 0.5f) / 1.5f;
+            float l = Utilities.l(1.0f - Math.abs(f7));
+            float max = Math.max(0.8f * f2, hm.L(180.0f));
+            float v = bq1.v(f7, max, 1.8f, f2 / 2.0f);
+            float min = Math.min(hm.L(176.0f), f3) / 2.0f;
+            float f8 = v - max;
+            float f9 = v + max;
+            canvas.saveLayerAlpha(f8, 0.0f, f9, f3, 255, 31);
+            matrix.reset();
+            matrix.postTranslate(v, min);
+            bxaVar.e.setLocalMatrix(matrix);
+            paint.setAlpha((int) (l * 255.0f));
+            canvas.drawRect(f8, 0.0f, f9, f3, paint);
+            canvas.save();
+            float L = hm.L(90.0f);
+            RectF rectF = this.I;
+            rectF.set(f8, 0.0f, f8 + L, f3);
+            wn3 wn3Var = this.H;
+            wn3Var.r(canvas, rectF, 0, 1.0f);
+            rectF.set(f9 - L, 0.0f, f9, f3);
+            wn3Var.r(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            for (int i = 0; i < iArr.length; i++) {
+                float width = (getWidth() / (iArr.length - 1)) * i;
+                if (width >= f8 && width <= f9) {
+                    f6 = Math.min(Utilities.l((width - f8) / max), Utilities.l(1.0f - ((width - (f9 - max)) / max)));
+                } else {
+                    f6 = 0.0f;
+                }
+                iArr[i] = brb.v(iArr[i], brb.p1(l * f6, bxaVar.g));
+            }
+            for (int i2 = 0; i2 < iArr2.length; i2++) {
+                float width2 = (getWidth() / (iArr2.length - 1)) * i2;
+                if (width2 >= f8 && width2 <= f9) {
+                    f5 = Math.min(Utilities.l((width2 - f8) / max), Utilities.l(1.0f - ((width2 - (f9 - max)) / max)));
+                } else {
+                    f5 = 0.0f;
+                }
+                iArr2[i2] = brb.v(iArr2[i2], brb.p1(l * f5, bxaVar.f));
+            }
+            for (int i3 = 0; i3 < iArr3.length; i3++) {
+                float width3 = (getWidth() / (iArr2.length - 1)) * i3;
+                if (width3 >= f8 && width3 <= f9) {
+                    f4 = Math.min(Utilities.l((width3 - f8) / max), Utilities.l(1.0f - ((width3 - (f9 - max)) / max)));
+                } else {
+                    f4 = 0.0f;
+                }
+                iArr3[i3] = brb.v(iArr3[i3], brb.p1(l * f4, bxaVar.h));
+            }
+        }
+    }
+
+    public final void b(Canvas canvas, cxa cxaVar, float f, boolean z) {
+        if (cxaVar == null) {
+            return;
+        }
+        ImageReceiver imageReceiver = cxaVar.d;
+        float f2 = f;
         if (z) {
-            b.k(true);
-            this.m = true;
+            f2 = Math.max(0.5f, f2);
         }
-        b.w = fxaVar;
-        this.h = 0L;
-        System.currentTimeMillis();
-        if (r47Var.k.reactions != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= r47Var.k.reactions.results.size()) {
-                    break;
-                } else if (r47Var.k.reactions.results.get(i2).reaction instanceof TLRPC.TL_reactionPaid) {
-                    z2 = r47Var.k.reactions.results.get(i2).chosen;
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-        }
-        this.g = z2;
+        float f3 = imageReceiver.L0;
+        float f4 = imageReceiver.M0;
+        float f5 = imageReceiver.N0;
+        float f6 = imageReceiver.O0;
+        float alpha = imageReceiver.getAlpha();
+        float f7 = (f2 - 0.5f) / 1.5f;
+        float l = Utilities.l(1.0f - Math.abs(f7));
+        float width = (getWidth() / 2.0f) - (hm.L(220.0f) * f7);
+        float L = hm.L(80.0f);
+        float R1 = hm.R1(0.85f, 1.0f, l);
+        float L2 = hm.L(160.0f);
+        canvas.save();
+        float f8 = ((L2 / 2.0f) * f7) + width;
+        canvas.translate(f8, L);
+        Camera camera = this.G;
+        camera.save();
+        camera.rotateY(f7 * (-30.0f));
+        camera.applyToCanvas(canvas);
+        camera.restore();
+        canvas.translate(-f8, -L);
+        float f9 = L2 * R1;
+        float f10 = f9 / 2.0f;
+        imageReceiver.i0(width - f10, L - f10, f9, f9);
+        imageReceiver.setAlpha(l);
+        imageReceiver.h(canvas, null);
+        imageReceiver.i0(f3, f4, f5, f6);
+        imageReceiver.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public final void a() {
-        jxa jxaVar = this.q;
-        int i = jxaVar.a;
-        hl.r(this.p);
-        this.j = true;
-        this.d.b();
-        lva lvaVar = this.o;
-        if (lvaVar != null) {
-            lvaVar.c();
-        }
-        boolean z = this.g;
-        long c = c();
-        r47 r47Var = this.b;
-        r47Var.f((int) (-this.h), c, z);
-        jxaVar.g -= this.h;
-        jn7.f(i).k(jn7.A3, new Object[0]);
-        jn7.f(i).k(jn7.o1, Long.valueOf(r47.B0(r47Var.k)), Integer.valueOf(r47Var.e1()), r47Var.k.reactions);
-        if (jxaVar.B == this) {
-            jxaVar.B = null;
-        }
-    }
-
-    public final void b() {
-        r47 r47Var;
-        String str;
-        int i = jn7.A3;
-        hl.r(this.p);
-        if (this.l) {
-            if (!this.i && !this.j) {
-                jxa v = jxa.v(this.q.a, false);
-                uc7 s1 = uc7.s1(this.q.a);
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(this.q.a);
-                long j = this.h;
-                if (v.e && v.n(null, false, false).amount < j) {
-                    this.j = true;
-                    this.b.f((int) (-this.h), c(), this.g);
-                    jxa jxaVar = this.q;
-                    jxaVar.g = 0L;
-                    jn7.f(jxaVar.a).k(i, new Object[0]);
-                    jn7.f(this.q.a).k(jn7.o1, Long.valueOf(r47.B0(this.b.k)), Integer.valueOf(this.b.e1()), this.b.k.reactions);
-                    int i2 = (this.a.a > 0L ? 1 : (this.a.a == 0L ? 0 : -1));
-                    zu1 zu1Var = this.c;
-                    if (i2 >= 0) {
-                        str = lbc.l(zu1Var.getMessagesController().X1(Long.valueOf(this.a.a)));
-                    } else {
-                        TLRPC.Chat M0 = zu1Var.getMessagesController().M0(Long.valueOf(-this.a.a));
-                        if (M0 == null) {
-                            str = "";
-                        } else {
-                            str = M0.title;
-                        }
-                    }
-                    String str2 = str;
-                    Context parentActivity = this.c.getParentActivity();
-                    if (parentActivity == null) {
-                        parentActivity = LaunchActivity.H1;
-                    }
-                    if (parentActivity == null) {
-                        parentActivity = a.b;
-                    }
-                    new dza(parentActivity, this.c.getResourceProvider(), j, 5, str2, new gxa(this, j, (byte) 0), 0L).show();
-                } else {
-                    this.i = true;
-                    TLRPC.TL_messages_sendPaidReaction tL_messages_sendPaidReaction = new TLRPC.TL_messages_sendPaidReaction();
-                    tL_messages_sendPaidReaction.peer = s1.j1(this.a.a);
-                    tL_messages_sendPaidReaction.msg_id = this.a.b;
-                    tL_messages_sendPaidReaction.random_id = (Utilities.b.nextLong() & 4294967295L) | (connectionsManager.getCurrentTime() << 32);
-                    tL_messages_sendPaidReaction.count = (int) this.h;
-                    tL_messages_sendPaidReaction.flags |= 1;
-                    long c = c();
-                    if (c != 0 && c != yac.h(this.q.a).e()) {
-                        if (c == 2666000) {
-                            tL_messages_sendPaidReaction.privacy = new TL_stars.paidReactionPrivacyAnonymous();
-                        } else {
-                            TL_stars.paidReactionPrivacyPeer paidreactionprivacypeer = new TL_stars.paidReactionPrivacyPeer();
-                            tL_messages_sendPaidReaction.privacy = paidreactionprivacypeer;
-                            paidreactionprivacypeer.peer = s1.j1(c);
-                        }
-                    } else {
-                        tL_messages_sendPaidReaction.privacy = new TL_stars.paidReactionPrivacyDefault();
-                    }
-                    this.q.L();
-                    connectionsManager.sendRequest(tL_messages_sendPaidReaction, new p87(this, s1, j));
-                }
-            }
+    public final void c() {
+        boolean z;
+        if (this.a == null && this.b == null && this.c == null && this.s == null && this.w == null && this.x == null) {
+            z = false;
         } else {
-            this.j = true;
-            this.b.f((int) (-this.h), c(), this.g);
-            jxa jxaVar2 = this.q;
-            jxaVar2.g -= this.h;
-            jn7.f(jxaVar2.a).k(i, new Object[0]);
+            z = true;
         }
-        this.d.b();
-        lva lvaVar = this.o;
-        if (lvaVar != null && (r47Var = this.b) != null && r47Var.e1() == lvaVar.c) {
-            this.o.c();
-        }
-        jxa jxaVar3 = this.q;
-        if (jxaVar3.B == this) {
-            jxaVar3.B = null;
+        this.c = null;
+        this.b = null;
+        this.a = null;
+        this.f = 0.0f;
+        this.e = 0.0f;
+        this.d = 0.0f;
+        this.r = false;
+        this.n = false;
+        this.h = false;
+        this.x = null;
+        this.w = null;
+        this.s = null;
+        this.F = 0.0f;
+        this.E = 0.0f;
+        this.y = 0.0f;
+        if (z) {
+            invalidate();
         }
     }
 
-    public final long c() {
-        Long l = this.n;
-        if (l != null) {
-            return l.longValue();
-        }
-        return this.q.x(this.b);
-    }
-
-    public final String d() {
-        if (c() == 2666000) {
-            return ob6.M0(2131744686, null);
-        }
-        if (c() != 0 && c() != yac.h(this.q.a).e()) {
-            return ob6.a0(null, null, 2131744681, wf3.s(c()));
-        }
-        return ob6.M0(2131744682, null);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        b(canvas, this.a, this.d, this.h);
+        b(canvas, this.b, this.e, this.n);
+        b(canvas, this.c, this.f, this.r);
     }
 }

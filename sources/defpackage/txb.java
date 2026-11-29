@@ -1,18 +1,22 @@
 package defpackage;
-public final class txb extends wma {
-    public boolean g0;
+public enum txb extends szb {
+    public txb() {
+        super("ScriptDataEscapedLessthanSign", 24);
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        Q();
-        if (getKeyboardHeight() == 0 && !this.g0) {
-            int i3 = uc7.d1().getInt("kbd_height", hl.L(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
+    public final void c(cxb cxbVar, il1 il1Var) {
+        if (il1Var.o()) {
+            cxbVar.e();
+            cxbVar.h.append(il1Var.i());
+            cxbVar.h("<" + il1Var.i());
+            cxbVar.a(szb.R);
+        } else if (il1Var.m('/')) {
+            cxbVar.e();
+            cxbVar.a(szb.P);
         } else {
-            this.g0 = true;
-            setPadding(0, 0, 0, 0);
+            cxbVar.f('<');
+            cxbVar.c = szb.L;
         }
-        super.onMeasure(i, i2);
     }
 }

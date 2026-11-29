@@ -1,87 +1,50 @@
 package defpackage;
+public final class rdb implements Runnable {
+    public final byte a = 1;
+    public final sdb b;
+    public final Runnable c;
+    public final boolean d;
 
-import java.net.InetAddress;
-import java.net.Socket;
-import java.security.NoSuchAlgorithmException;
-import java.util.Arrays;
-import java.util.HashSet;
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSocket;
-import javax.net.ssl.SSLSocketFactory;
-public final class rdb extends SSLSocketFactory {
-    public final SSLSocketFactory a = HttpsURLConnection.getDefaultSSLSocketFactory();
-    public final boolean b;
-    public final boolean c;
+    public rdb(sdb sdbVar, Runnable runnable, boolean z) {
+        this.b = sdbVar;
+        this.c = runnable;
+        this.d = z;
+    }
 
-    public rdb() {
-        String[] strArr;
-        try {
-            strArr = SSLContext.getDefault().getSupportedSSLParameters().getProtocols();
-        } catch (NoSuchAlgorithmException unused) {
-            strArr = new String[0];
+    @Override
+    public final void run() {
+        int i;
+        byte b = this.a;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        sdb sdbVar = this.b;
+        switch (b) {
+            case 0:
+                sdbVar.g(runnable, z);
+                return;
+            default:
+                runnable.run();
+                seb sebVar = sdbVar.a;
+                ai5 ai5Var = sebVar.U0;
+                if (z) {
+                    i = 2131744282;
+                } else {
+                    i = 2131744283;
+                }
+                ai5Var.a.t(nd6.M0(i, null), false, true);
+                ai5Var.invalidate();
+                sebVar.f(true, true);
+                sebVar.d0(true);
+                sebVar.J0.a(false, true);
+                sebVar.K0.b(true, true);
+                sebVar.i0(true, true);
+                return;
         }
-        boolean z = false;
-        boolean z2 = false;
-        for (String str : strArr) {
-            if (str.equals("TLSv1.1")) {
-                z = true;
-            } else if (str.equals("TLSv1.2")) {
-                z2 = true;
-            }
-        }
-        this.b = z;
-        this.c = z2;
     }
 
-    public final Socket a(Socket socket) {
-        if (!(socket instanceof SSLSocket)) {
-            return socket;
-        }
-        SSLSocket sSLSocket = (SSLSocket) socket;
-        HashSet hashSet = new HashSet(Arrays.asList(sSLSocket.getEnabledProtocols()));
-        if (this.b) {
-            hashSet.add("TLSv1.1");
-        }
-        if (this.c) {
-            hashSet.add("TLSv1.2");
-        }
-        sSLSocket.setEnabledProtocols((String[]) hashSet.toArray(new String[0]));
-        return sSLSocket;
-    }
-
-    @Override
-    public final Socket createSocket(Socket socket, String str, int i, boolean z) {
-        return a(this.a.createSocket(socket, str, i, z));
-    }
-
-    @Override
-    public final String[] getDefaultCipherSuites() {
-        return this.a.getDefaultCipherSuites();
-    }
-
-    @Override
-    public final String[] getSupportedCipherSuites() {
-        return this.a.getSupportedCipherSuites();
-    }
-
-    @Override
-    public final Socket createSocket(String str, int i) {
-        return a(this.a.createSocket(str, i));
-    }
-
-    @Override
-    public final Socket createSocket(String str, int i, InetAddress inetAddress, int i2) {
-        return a(this.a.createSocket(str, i, inetAddress, i2));
-    }
-
-    @Override
-    public final Socket createSocket(InetAddress inetAddress, int i) {
-        return a(this.a.createSocket(inetAddress, i));
-    }
-
-    @Override
-    public final Socket createSocket(InetAddress inetAddress, int i, InetAddress inetAddress2, int i2) {
-        return a(this.a.createSocket(inetAddress, i, inetAddress2, i2));
+    public rdb(sdb sdbVar, boolean z, Runnable runnable) {
+        this.b = sdbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

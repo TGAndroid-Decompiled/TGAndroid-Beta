@@ -1,6 +1,12 @@
 package defpackage;
-public abstract class jie {
-    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jie.a(android.content.Context, java.lang.String, java.lang.String):int");
+
+import j$.util.concurrent.ConcurrentHashMap;
+public final class jie {
+    public static final jie c = new jie();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final p15 a = new p15((byte) 2);
+
+    public final defpackage.bje a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jie.a(java.lang.Class):bje");
     }
 }

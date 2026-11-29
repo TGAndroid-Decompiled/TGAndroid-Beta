@@ -1,20 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sre extends c4 {
-    public static final Parcelable.Creator<sre> CREATOR = new ime((byte) 19);
-    public final boolean a;
-
-    public sre(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+import android.content.SharedPreferences;
+public abstract class sre {
+    public static void a() {
+        SharedPreferences.Editor edit = ye7.f1().edit();
+        for (gi5 gi5Var : gi5.values()) {
+            edit.remove(gi5Var.a);
+        }
+        edit.apply();
     }
 }

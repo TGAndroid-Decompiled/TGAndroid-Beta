@@ -1,122 +1,120 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.util.LongSparseArray;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
-public final class j9 extends FrameLayout implements snb {
-    public final c51 a;
-    public final in b;
-    public final in c;
-    public final kv4 d;
-    public final Paint e;
-    public final by2 f;
-    public final wm2 h;
-    public final wm2[] n;
+public final class j9 extends nz0 implements ex4 {
+    public final ebc S1;
+    public final LongSparseArray T1;
+    public ArrayList U1;
+    public boolean V1;
+    public ncc W1;
+    public int X1;
 
-    public j9(Context context, kv4 kv4Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.f = new by2(new m0(this, (byte) 3));
-        this.h = new wm2(2131231119, 0);
-        this.n = new wm2[1];
-        this.d = kv4Var;
-        setPadding(hl.L(14.0f), hl.L(9.0f), hl.L(14.0f), hl.L(9.0f));
-        paint.setShadowLayer(hl.L(1.0f), 0.0f, 0.0f, 536870912);
-        paint.setColor(aob.w0(null, aob.d6, false));
-        c51 c51Var = new c51(null, context, true);
-        this.a = c51Var;
-        hn hnVar = c51Var.d;
-        hnVar.E = false;
-        hnVar.F = true;
-        hnVar.G = true;
-        hnVar.H = true;
-        hnVar.I = false;
-        ?? imageView = new ImageView(context);
-        in inVar = new in(context, false, false, false);
-        this.b = inVar;
-        inVar.setTextSize(hl.L(14.0f));
-        inVar.setTypeface(hl.o());
-        yob.U(inVar, aob.G6, null);
-        in inVar2 = new in(context, false, false, false);
-        this.c = inVar2;
-        inVar2.setTextSize(hl.L(12.0f));
-        TLRPC.Document document = kv4Var.d.sticker;
-        if (document != null) {
-            imageView.g(44, 44, document);
+    public j9(Context context) {
+        super(context, null, false, false, 2, null);
+        this.T1 = new LongSparseArray();
+        this.U1 = new ArrayList();
+        int i = 0;
+        int w0 = brb.w0(null, brb.a7, false);
+        this.X1 = w0;
+        t0(w0);
+        gx4.c(this.a).f.add(this);
+        this.F1 = false;
+        this.E1 = hm.L(12.0f);
+        J();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setClickable(true);
+        this.S1 = ebc.j(-1, linearLayout);
+        this.n1.setPadding(this.u0, hm.L(9.0f), this.u0, hm.L(9.0f));
+        this.n1.setOverScrollMode(2);
+        this.W1.O(false);
+        ArrayList arrayList = gx4.c(this.a).c;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            cx4 cx4Var = (cx4) obj;
+            i9 i9Var = new i9(context, cx4Var);
+            i9Var.a.setOnClickListener(new c0(this, context, cx4Var, (byte) 1));
+            linearLayout.addView(i9Var, dve.o(-1, -2));
+            this.T1.put(cx4Var.b, i9Var);
         }
-        addView(inVar, tre.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(inVar2, tre.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView((View) imageView, tre.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(c51Var, tre.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
-        b(false);
+        c(arrayList);
     }
 
-    public final void a(long j, boolean z) {
-        String h0 = hl.h0((int) j, false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
-        spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) ob6.M0(2131750376, null));
-        spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) h0);
-        this.a.i(spannableStringBuilder, z, true);
+    @Override
+    public final t99 H0(u99 u99Var) {
+        ncc nccVar = new ncc(this.n1, getContext(), this.a, 0, true, new c(this, (byte) 4), this.J0);
+        this.W1 = nccVar;
+        nccVar.r = false;
+        return nccVar;
     }
 
-    public final void b(boolean z) {
-        kv4 kv4Var = this.d;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = kv4Var.f;
-        if (tL_starGiftAuctionState != null) {
-            this.b.c(ob6.a0(null, null, 2131750375, ob6.E(tL_starGiftAuctionState.current_round, ','), ob6.E(kv4Var.f.total_rounds, ',')), z, true);
+    @Override
+    public final CharSequence K0() {
+        ArrayList arrayList = this.U1;
+        if (arrayList == null) {
+            return null;
         }
-        String concat = "⭐️".concat(ob6.E(kv4Var.e.bid_amount, ','));
-        int d = kv4Var.d();
-        wm2[] wm2VarArr = this.n;
-        in inVar = this.c;
-        if (d != 2 && d != 3) {
-            inVar.c(nza.b1(false, hl.S2(ob6.a0(null, null, 2131750378, concat, Integer.valueOf(kv4Var.i))), 0.66f, wm2VarArr), z, true);
-            yob.U(inVar, aob.G6, null);
-            return;
+        return nd6.a0(null, null, 2131750347, Integer.valueOf(arrayList.size()));
+    }
+
+    @Override
+    public final void c(ArrayList arrayList) {
+        int i;
+        this.U1 = new ArrayList(arrayList);
+        this.o1.setTitle(K0());
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            cx4 cx4Var = (cx4) obj;
+            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = cx4Var.f;
+            if (tL_starGiftAuctionState != null) {
+                i = tL_starGiftAuctionState.next_round_at;
+            } else {
+                i = 0;
+            }
+            i9 i9Var = (i9) this.T1.get(cx4Var.b);
+            if (i9Var != null) {
+                i9Var.b(this.V1);
+                long max = Math.max(0, i - ConnectionsManager.getInstance(this.a).getCurrentTime());
+                i9Var.a(max, this.V1);
+                i9Var.f.a(max);
+            }
         }
-        inVar.c(nza.b1(false, hl.S2(ob6.a0(null, null, 2131750377, concat)), 0.66f, wm2VarArr), z, true);
-        yob.U(inVar, aob.q7, null);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRoundRect(hl.L(14.0f), hl.L(9.0f), getMeasuredWidth() - hl.L(14.0f), getMeasuredHeight() - hl.L(9.0f), hl.L(8.0f), hl.L(8.0f), this.e);
-        super.dispatchDraw(canvas);
+    public final void dismiss() {
+        gx4.c(this.a).f.remove(this);
+        super.dismiss();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(146.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
+    public final void q0() {
         try {
-            this.e.setColor(aob.w0(null, aob.d6, false));
-            invalidate();
+            super.q0();
+            int w0 = brb.w0(null, brb.a7, false);
+            if (w0 != this.X1) {
+                this.X1 = w0;
+                t0(w0);
+            }
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void w() {
+        this.V1 = true;
     }
 }

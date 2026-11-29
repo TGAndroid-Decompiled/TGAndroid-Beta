@@ -1,18 +1,34 @@
 package defpackage;
+public final class zmb extends wmb {
+    public final Runnable c;
 
-import org.telegram.messenger.voip.OrientationHelper;
-public final class zmb extends OrientationHelper {
-    public final bnb a;
-
-    public zmb(bnb bnbVar) {
-        this.a = bnbVar;
+    public zmb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
     @Override
-    public final void onOrientationUpdate(int i) {
-        bnb bnbVar = this.a;
-        if (!bnbVar.x) {
-            bnbVar.f();
+    public final void run() {
+        this.c.run();
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(ta3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        if (this.b) {
+            str = "Blocking";
+        } else {
+            str = "Non-blocking";
         }
+        sb.append(str);
+        sb.append(']');
+        return sb.toString();
     }
 }

@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
-public final class zic {
-    public final WeakReference a;
+import android.graphics.drawable.Drawable;
+public final class zic extends go2 {
+    public final ajc E;
 
-    public zic(View view) {
-        this.a = new WeakReference(view);
+    public zic(ajc ajcVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = ajcVar;
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(cjc cjcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (cjcVar != null) {
-                view.animate().setListener(new wd8((Object) cjcVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        ajc ajcVar = this.E;
+        boolean z = ajcVar.d;
+        float f = ajcVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
     }
 }

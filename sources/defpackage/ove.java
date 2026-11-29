@@ -1,16 +1,22 @@
 package defpackage;
-
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Build;
-import android.os.Process;
 public abstract class ove {
-    public static le8 a;
-
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
-            return false;
+    public static final void a(qkc qkcVar, op opVar, x46 x46Var) {
+        AutoCloseable autoCloseable;
+        opVar.getClass();
+        x46Var.getClass();
+        rkc rkcVar = qkcVar.a;
+        synchronized (rkcVar.a) {
+            autoCloseable = (AutoCloseable) rkcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        return true;
+        iw9 iw9Var = (iw9) autoCloseable;
+        if (iw9Var != null && !iw9Var.c) {
+            iw9Var.a(opVar, x46Var);
+            w46 w46Var = ((h56) x46Var).b;
+            if (w46Var != w46.b && w46Var.compareTo(w46.d) < 0) {
+                x46Var.a(new jd3(x46Var, opVar, (byte) 1));
+            } else {
+                opVar.g();
+            }
+        }
     }
 }

@@ -1,19 +1,34 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class qx2 {
-    public static final Collection a;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class qx2 extends m8 {
+    public final tx2 o;
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new ek()).iterator();
-            it.getClass();
-            a = k8a.a(new lt2(new l8a(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+    public qx2(tx2 tx2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = tx2Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        d(true);
+        xx2 xx2Var = this.o.a;
+        xx2Var.k = null;
+        xx2Var.K = false;
+        if (xx2Var.R) {
+            xx2Var.b();
+        }
+        View view = xx2Var.h;
+        if (view != null) {
+            if (view instanceof t5b) {
+                ((t5b) view).setScaled(false);
+            } else if (view instanceof q5b) {
+                ((q5b) view).setScaled(false);
+            } else if (view instanceof by2) {
+                ((by2) view).setScaled(false);
+            }
+            xx2Var.h = null;
         }
     }
 }

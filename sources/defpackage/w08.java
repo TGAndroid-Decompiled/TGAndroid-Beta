@@ -1,22 +1,24 @@
 package defpackage;
+public final class w08 implements Runnable {
+    public final byte a;
+    public final vl2 b;
 
-import java.util.TimerTask;
-public final class w08 extends TimerTask {
-    public final x08 a;
-
-    public w08(x08 x08Var) {
-        this.a = x08Var;
+    public w08(vl2 vl2Var, byte b) {
+        this.a = b;
+        this.b = vl2Var;
     }
 
     @Override
     public final void run() {
-        x08 x08Var = this.a;
-        if (x08Var.w == null) {
-            return;
+        byte b = this.a;
+        vl2 vl2Var = this.b;
+        switch (b) {
+            case 0:
+                vl2Var.D(1.0f);
+                return;
+            default:
+                vl2Var.D(1.0f);
+                return;
         }
-        double currentTimeMillis = System.currentTimeMillis();
-        x08Var.E = (int) (x08Var.E - (currentTimeMillis - x08Var.G));
-        x08Var.G = currentTimeMillis;
-        hl.c3(new ge7(this, (byte) 25));
     }
 }

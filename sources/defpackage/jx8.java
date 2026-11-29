@@ -1,331 +1,350 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.Base64;
-import j$.util.Objects;
-import java.io.UnsupportedEncodingException;
-import java.net.IDN;
-import java.net.URLEncoder;
-import java.util.Locale;
-import java.util.regex.Pattern;
-public final class jx8 {
-    public static final Pattern g = Pattern.compile("[A-Za-z0-9][A-Za-z0-9_-]*(/[A-Za-z0-9][A-Za-z0-9_-]*)*");
-    public static final Pattern h = Pattern.compile("[A-Za-z0-9_-]+");
-    public static final jx8 i = a().c();
-    public final int a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final String f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public class jx8 extends View {
+    public final v51 E;
+    public int F;
+    public boolean G;
+    public float H;
+    public int I;
+    public boolean J;
+    public RadialGradient K;
+    public float L;
+    public final Paint M;
+    public final Matrix N;
+    public jm0 O;
+    public float P;
+    public float Q;
+    public final PorterDuffColorFilter a;
+    public final PorterDuffColorFilter b;
+    public qnb c;
+    public qnb d;
+    public jx8 e;
+    public jx8 f;
+    public final Paint h;
+    public final Paint n;
+    private final Path r;
+    public final Drawable s;
+    public final RectF w;
+    public final Paint x;
+    private final Path y;
 
-    public jx8(m66 m66Var) {
-        int i2 = m66Var.a;
-        this.a = i2;
-        this.b = (String) m66Var.c;
-        if (i2 == 3) {
-            this.f = (String) m66Var.f;
-            this.c = 0;
-            this.d = "";
-            this.e = "";
-        } else if (i2 == 2) {
-            this.f = (String) m66Var.f;
-            this.c = m66Var.b;
-            this.d = "";
-            this.e = "";
-        } else if (i2 == 1) {
-            this.f = "";
-            this.c = m66Var.b;
-            this.d = (String) m66Var.d;
-            this.e = (String) m66Var.e;
-        } else {
-            iy8.d();
-            throw null;
-        }
+    public jx8(Context context) {
+        super(context);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.a = new PorterDuffColorFilter(-1, mode);
+        this.b = new PorterDuffColorFilter(-16777216, mode);
+        this.h = new Paint();
+        Paint paint = new Paint();
+        this.n = paint;
+        Path path = new Path();
+        this.r = path;
+        this.w = new RectF();
+        this.x = new Paint(1);
+        this.y = new Path();
+        this.E = new v51(this);
+        this.F = -1;
+        this.M = new Paint(1);
+        this.N = new Matrix();
+        this.s = b10.e(context, 2131231076);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        path.moveTo(0.0f, -hm.N(3.33f));
+        path.lineTo(hm.N(3.16f), 0.0f);
+        path.lineTo(0.0f, hm.N(3.33f));
+        setColor(null);
+        e("Author", " - Title");
     }
 
-    public static m66 a() {
-        ?? obj = new Object();
-        obj.a = 1;
-        obj.c = "";
-        obj.d = "";
-        obj.e = "";
-        obj.f = "";
-        return obj;
-    }
-
-    public static String b(String str) {
-        if (!TextUtils.isEmpty(str) && h.matcher(str).matches()) {
-            try {
-                byte[] decode = Base64.decode(str, 11);
-                if (decode.length >= 17 && (decode[0] & 255) == 112) {
-                    char[] cArr = new char[(decode.length - 1) << 1];
-                    char[] cArr2 = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
-                    for (int i2 = 1; i2 < decode.length; i2++) {
-                        byte b = decode[i2];
-                        int i3 = (i2 - 1) << 1;
-                        cArr[i3] = cArr2[(b & 255) >>> 4];
-                        cArr[i3 + 1] = cArr2[b & 15];
-                    }
-                    String str2 = new String(cArr);
-                    if (!h(str2)) {
-                        return null;
-                    }
-                    if (Base64.encodeToString(decode, 11).equals(str)) {
-                        return str2;
-                    }
-                }
-            } catch (IllegalArgumentException unused) {
-            }
-        }
-        return null;
-    }
-
-    public static jx8 c(SharedPreferences sharedPreferences) {
-        int i2;
-        String str = "";
-        String string = sharedPreferences.getString("proxy_ip", "");
-        String string2 = sharedPreferences.getString("proxy_user", "");
-        String string3 = sharedPreferences.getString("proxy_pass", "");
-        String string4 = sharedPreferences.getString("proxy_secret", "");
-        int i3 = sharedPreferences.getInt("proxy_port", 1080);
-        int i4 = 2;
-        if (TextUtils.isEmpty(string4)) {
-            i2 = 1;
-        } else {
-            i2 = 2;
-        }
-        int F = ik8.F(i2);
-        if (F != 1) {
-            if (F != 2) {
-                i4 = 0;
-            }
-        } else {
-            i4 = 1;
-        }
-        int f = f(sharedPreferences.getInt("proxy_type", i4));
-        m66 a = a();
-        if (string == null) {
-            string = "";
-        }
-        a.c = string;
-        if (string2 == null) {
-            string2 = "";
-        }
-        a.d = string2;
-        if (string3 == null) {
-            string3 = "";
-        }
-        a.e = string3;
-        if (string4 != null) {
-            str = string4;
-        }
-        a.f = str;
-        a.b = i3;
-        a.o(f);
-        return a.c();
-    }
-
-    public static defpackage.jx8 d(android.net.Uri r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx8.d(android.net.Uri):jx8");
-    }
-
-    public static int f(int i2) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return 2;
-            }
-            if (i2 == 2) {
-                return 3;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean h(String str) {
-        if (str != null) {
-            if (str.length() == 32) {
-                for (int i2 = 0; i2 < str.length(); i2++) {
-                    if (Character.digit(str.charAt(i2), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            } else if (str.length() == 34 && str.regionMatches(true, 0, "dd", 0, 2)) {
-                for (int i3 = 2; i3 < str.length(); i3++) {
-                    if (Character.digit(str.charAt(i3), 16) < 0) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String e() {
-        StringBuilder sb;
+    public final void a() {
         boolean z;
-        String str = this.e;
-        String str2 = this.d;
-        String str3 = this.b;
-        String str4 = this.f;
-        int i2 = this.a;
-        int F = ik8.F(i2);
-        if (F != 1) {
-            if (F != 2) {
-                sb = new StringBuilder("https://t.me/socks?");
-            } else {
-                sb = new StringBuilder("https://t.me/webproxy?");
-            }
+        int i;
+        PorterDuffColorFilter porterDuffColorFilter;
+        if (this.H < 0.8f && hm.B(this.I) > 0.72f) {
+            z = true;
         } else {
-            sb = new StringBuilder("https://t.me/proxy?");
+            z = false;
         }
-        try {
-            sb.append("server=");
-            sb.append(URLEncoder.encode(str3, "UTF-8"));
-            if (i2 != 3) {
-                sb.append("&port=");
-                sb.append(this.c);
-            }
-            if (!TextUtils.isEmpty(str2)) {
-                sb.append("&user=");
-                sb.append(URLEncoder.encode(str2, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str)) {
-                sb.append("&pass=");
-                sb.append(URLEncoder.encode(str, "UTF-8"));
-            }
-            if (!TextUtils.isEmpty(str4)) {
-                if (i2 == 3) {
-                    if (str3 != null && str3.indexOf(47) >= 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z && h(str4)) {
-                        int length = str4.length() / 2;
-                        byte[] bArr = new byte[length];
-                        for (int i3 = 0; i3 < length; i3++) {
-                            int i4 = i3 << 1;
-                            bArr[i3] = (byte) ((Character.digit(str4.charAt(i4), 16) << 4) | Character.digit(str4.charAt(i4 + 1), 16));
-                        }
-                        byte[] bArr2 = new byte[length + 1];
-                        bArr2[0] = 112;
-                        System.arraycopy(bArr, 0, bArr2, 1, length);
-                        str4 = Base64.encodeToString(bArr2, 11);
-                    }
-                }
-                sb.append("&secret=");
-                sb.append(URLEncoder.encode(str4, "UTF-8"));
-            }
-        } catch (UnsupportedEncodingException unused) {
-        }
-        return sb.toString();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof jx8) {
-                jx8 jx8Var = (jx8) obj;
-                if (this.c == jx8Var.c && this.a == jx8Var.a && Objects.equals(this.b, jx8Var.b) && Objects.equals(this.d, jx8Var.d) && Objects.equals(this.e, jx8Var.e) && Objects.equals(this.f, jx8Var.f)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean g() {
-        boolean z;
-        String str;
-        String str2;
-        String str3 = this.b;
-        if (!TextUtils.isEmpty(str3)) {
-            if (this.a == 3) {
-                if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = str3.indexOf(47);
-                    if (indexOf >= 0) {
-                        str = str3.substring(0, indexOf);
-                        str2 = str3.substring(indexOf + 1);
-                    } else {
-                        str = str3;
-                        str2 = null;
-                    }
-                    if (!TextUtils.isEmpty(str) && str.indexOf(58) < 0 && str.indexOf(63) < 0 && str.indexOf(35) < 0 && (str2 == null || (str2.length() <= 128 && g.matcher(str2).matches()))) {
-                        try {
-                            z = str.equals(IDN.toASCII(str, 3).toLowerCase(Locale.US));
-                        } catch (IllegalArgumentException unused) {
-                        }
-                        if (!z && h(this.f)) {
-                            return true;
-                        }
-                    }
-                }
-                z = false;
-                return !z ? false : false;
-            } else if (this.c > 0) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(ik8.b(this.a), this.b, Integer.valueOf(this.c), this.d, this.e, this.f);
-    }
-
-    public final void i(SharedPreferences.Editor editor) {
-        int i2;
-        int i3 = this.a;
-        int F = ik8.F(i3);
-        if (F != 1) {
-            if (F != 2) {
-                i2 = 0;
-            } else {
-                i2 = 2;
-            }
+        if (z) {
+            i = -16777216;
         } else {
-            i2 = 1;
+            i = -1;
         }
-        editor.putInt("proxy_type", i2);
-        editor.putString("proxy_ip", this.b);
-        int F2 = ik8.F(i3);
-        int i4 = this.c;
-        if (F2 != 0) {
-            String str = this.f;
-            if (F2 != 1) {
-                if (F2 != 2) {
-                    return;
-                }
-                editor.putString("proxy_secret", str);
-                editor.remove("proxy_port");
-                editor.remove("proxy_pass");
-                editor.remove("proxy_user");
-                return;
-            }
-            editor.putString("proxy_secret", str);
-            editor.putInt("proxy_port", i4);
-            editor.remove("proxy_pass");
-            editor.remove("proxy_user");
+        this.F = i;
+        if (z) {
+            porterDuffColorFilter = this.b;
+        } else {
+            porterDuffColorFilter = this.a;
+        }
+        this.s.setColorFilter(porterDuffColorFilter);
+        this.h.setColor(this.F);
+        this.n.setColor(brb.p1(0.85f, this.F));
+        invalidate();
+    }
+
+    public void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        int L = hm.L(13.0f);
+        int i = (int) height;
+        int i2 = L / 2;
+        int i3 = i - i2;
+        int i4 = i + i2;
+        Drawable drawable = this.s;
+        drawable.setBounds(0, i3, L, i4);
+        drawable.draw(canvas);
+        canvas.translate(hm.L(16.6f), 0.0f);
+        this.c.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(this.c.j(), 0.0f);
+        this.d.c(0.0f, height, f * 0.85f, this.F, canvas);
+        canvas.translate(this.d.j(), 0.0f);
+        float N = hm.N(1.16f);
+        Paint paint = this.n;
+        paint.setStrokeWidth(N);
+        canvas.translate(hm.N(4.8f), height);
+        canvas.drawPath(this.r, paint);
+    }
+
+    public float c(float f) {
+        float max = Math.max(0.0f, ((f - hm.L(16.0f)) - hm.L(16.6f)) - hm.L(8.0f));
+        qnb qnbVar = this.c;
+        qnbVar.p = max / 2.0f;
+        this.d.p = Math.max(0.0f, max - qnbVar.j());
+        float j = this.c.j();
+        return this.d.j() + j + hm.L(16.6f) + hm.L(8.0f);
+    }
+
+    public final void d(int i, boolean z) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.d(i, z);
+        }
+        if (this.I == i && this.J == z) {
             return;
         }
-        editor.putInt("proxy_port", i4);
-        editor.remove("proxy_secret");
-        String str2 = this.e;
-        if (TextUtils.isEmpty(str2)) {
-            editor.remove("proxy_pass");
-        } else {
-            editor.putString("proxy_pass", str2);
+        this.I = i;
+        this.J = z;
+        this.K = null;
+        this.x.setColor(i);
+        a();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (Utilities.l(this.Q / hm.L(21.0f)) <= 0.0f) {
+            return false;
         }
-        String str3 = this.d;
-        if (TextUtils.isEmpty(str3)) {
-            editor.remove("proxy_user");
-        } else {
-            editor.putString("proxy_user", str3);
+        int action = motionEvent.getAction();
+        RectF rectF = this.w;
+        v51 v51Var = this.E;
+        if (action == 0) {
+            v51Var.c(rectF.contains(motionEvent.getX(), motionEvent.getY()));
+        } else if (motionEvent.getAction() == 2 && v51Var.i) {
+            if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                v51Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 3) {
+            v51Var.c(false);
+        } else if (motionEvent.getAction() == 1) {
+            if (v51Var.i) {
+                performClick();
+            }
+            v51Var.c(false);
         }
+        return v51Var.i;
+    }
+
+    public final void e(String str, String str2) {
+        this.c = new qnb(str, 11.0f, hm.o());
+        this.d = new qnb(str2, 11.0f, null);
+        setContentDescription(nd6.M0(2131754794, null) + " " + ((Object) str) + " — " + ((Object) str2));
+    }
+
+    public final void f(float f, float f2) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.f(f, f2);
+        }
+        this.Q = f2;
+        setTranslationY(f - hm.L(12.0f));
+        invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float c;
+        float width;
+        float f;
+        if (this.c != null && this.d != null) {
+            float l = Utilities.l(this.Q / hm.L(21.0f));
+            float a = this.E.a(0.02f);
+            if (l <= 0.0f) {
+                jm0 jm0Var = this.O;
+                if (jm0Var != null) {
+                    jm0Var.setAlpha(0);
+                    return;
+                }
+                return;
+            }
+            int width2 = getWidth() - (hm.L(12.0f) << 1);
+            jx8 jx8Var = this.e;
+            if (jx8Var == null) {
+                jx8Var = this.f;
+            }
+            if (jx8Var != null && jx8Var.getVisibility() == 0) {
+                jx8 jx8Var2 = this.f;
+                if (jx8Var2 == null) {
+                    jx8Var2 = this;
+                }
+                jx8 jx8Var3 = this.e;
+                if (jx8Var3 == null) {
+                    jx8Var3 = this;
+                }
+                float f2 = width2;
+                c = jx8Var3.c(f2 / 2.0f) + hm.L(16.0f);
+                float c2 = jx8Var2.c(Math.max(0.0f, (f2 - c) - hm.L(6.0f))) + hm.L(16.0f);
+                width = (((getWidth() - c2) - hm.L(6.0f)) - c) / 2.0f;
+                if (this.f != null) {
+                    width += c2 + hm.L(6.0f);
+                } else {
+                    c = c2;
+                }
+            } else {
+                c = c(width2) + hm.L(16.0f);
+                width = (getWidth() - c) / 2.0f;
+            }
+            RectF rectF = this.w;
+            rectF.set(width, hm.L(10.0f), c + width, (hm.L(17.0f) * l) + hm.L(10.0f));
+            canvas.save();
+            canvas.scale(a, a, rectF.centerX(), getHeight() / 2.0f);
+            if (this.O != null) {
+                float height = rectF.height() / 2.0f;
+                if (this.P != height) {
+                    this.P = height;
+                    this.O.s(height);
+                }
+                this.O.setBounds((int) rectF.left, (int) rectF.top, (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
+                this.O.setAlpha((int) (255.0f * l));
+                this.O.draw(canvas);
+            } else {
+                if (this.J) {
+                    f = 0.1f;
+                } else {
+                    f = 1.0f;
+                }
+                Paint paint = this.x;
+                paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+                int alpha = paint.getAlpha();
+                paint.setAlpha((int) (alpha * l * f));
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+                paint.setAlpha(alpha);
+                if (this.J && this.I != 0) {
+                    RadialGradient radialGradient = this.K;
+                    Paint paint2 = this.M;
+                    if (radialGradient == null || this.L != rectF.width()) {
+                        this.L = rectF.width();
+                        RadialGradient radialGradient2 = new RadialGradient(rectF.width() / 2.0f, hm.L(17.0f) / 2.0f, rectF.width() * 0.65f, brb.p1(0.8f, this.I), this.I, Shader.TileMode.CLAMP);
+                        this.K = radialGradient2;
+                        paint2.setShader(radialGradient2);
+                    }
+                    float f3 = rectF.left;
+                    float f4 = rectF.top;
+                    Matrix matrix = this.N;
+                    matrix.setTranslate(f3, f4);
+                    this.K.setLocalMatrix(matrix);
+                    paint2.setAlpha((int) (255.0f * l));
+                    canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                }
+            }
+            this.y.rewind();
+            this.y.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.y);
+            canvas.translate(rectF.left + hm.L(8.0f), 0.0f);
+            b(canvas, l);
+            canvas.restore();
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(37.0f), 1073741824));
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        super.setAlpha(f);
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setAlpha(f);
+        }
+    }
+
+    public void setColor(oe7 oe7Var) {
+        boolean z;
+        if (oe7Var != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.G = z;
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setColor(oe7Var);
+        }
+        invalidate();
+    }
+
+    public void setGlassFactory(lm0 lm0Var) {
+        jm0 jm0Var;
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setGlassFactory(lm0Var);
+        }
+        if (lm0Var != null) {
+            jm0Var = lm0Var.c(this, fv8.o, false);
+        } else {
+            jm0Var = null;
+        }
+        this.O = jm0Var;
+        this.P = 0.0f;
+        invalidate();
+    }
+
+    public void setMusicDocument(org.telegram.tgnet.TLRPC.Document r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jx8.setMusicDocument(org.telegram.tgnet.TLRPC$Document):void");
+    }
+
+    public void setParentExpanded(float f) {
+        jx8 jx8Var = this.e;
+        if (jx8Var != null) {
+            jx8Var.setParentExpanded(f);
+        }
+        if (this.H != f) {
+            this.H = f;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setTrailingView(jx8 jx8Var) {
+        this.e = jx8Var;
+        jx8Var.f = this;
+        invalidate();
+        jx8Var.invalidate();
     }
 }

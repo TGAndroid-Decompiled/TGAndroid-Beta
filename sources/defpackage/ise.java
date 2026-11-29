@@ -1,20 +1,17 @@
 package defpackage;
+public final class ise implements et7 {
+    public static final ise a = new Object();
 
-import android.content.Context;
-public abstract class ise {
-    public static fq2 a(String str, String str2) {
-        aa0 aa0Var = new aa0(str, str2);
-        eq2 b = fq2.b(aa0.class);
-        b.e = true;
-        b.f = new dq2(aa0Var, (byte) 1);
-        return b.b();
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
     }
 
-    public static fq2 b(String str, su3 su3Var) {
-        eq2 b = fq2.b(aa0.class);
-        b.e = true;
-        b.a(qe3.b(Context.class));
-        b.f = new u34(str, su3Var, (byte) 16);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

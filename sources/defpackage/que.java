@@ -1,48 +1,35 @@
 package defpackage;
-public final class que extends s6e {
-    private static final que zzb;
-    private int zzd;
-    private wne zze;
-    private long zzf;
 
-    static {
-        ?? s6eVar = new s6e();
-        zzb = s6eVar;
-        s6e.k(que.class, s6eVar);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class que extends c4 {
+    public static final Parcelable.Creator<que> CREATOR = new rpe((byte) 14);
+    public final int a;
+    public final float b;
+    public final int c;
 
-    public static void n(que queVar, wne wneVar) {
-        queVar.zze = wneVar;
-        queVar.zzd |= 1;
-    }
-
-    public static void o(que queVar, long j) {
-        queVar.zzd |= 2;
-        queVar.zzf = j;
-    }
-
-    public static fue p() {
-        return (fue) zzb.f();
+    public que(int i, int i2, float f, int i3) {
+        if (i == 1) {
+            this.a = i2;
+            this.b = f;
+            this.c = i3;
+            return;
+        }
+        no5.i("Unknown language.");
+        throw null;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new u4e(zzb);
-                }
-                return new s6e();
-            }
-            return new lfe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(1);
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(this.a);
+        m1f.q(parcel, 4, 4);
+        parcel.writeFloat(this.b);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.c);
+        m1f.s(parcel, r);
     }
 }

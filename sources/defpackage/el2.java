@@ -1,73 +1,78 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class el2 extends FrameLayout {
-    public final iw a;
-    public al2 b;
-    public pcc c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-
-    public el2(Activity activity, rk4 rk4Var) {
-        super(activity);
-        iw iwVar = new iw(this, activity);
-        this.a = iwVar;
-        iwVar.setAdapter(new cl2(this, activity, rk4Var, (byte) 0));
-        iwVar.setLayoutManager(new x46(0, false));
-        iwVar.setClipToPadding(false);
-        iwVar.setVisibility(8);
-        iwVar.setWillNotDraw(false);
-        iwVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(iwVar, tre.c(56.0f, -1));
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public final class el2 implements v6d {
+    static {
+        Pattern.compile("[0-9]+");
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        float f = 0.0f;
-        int i = 0;
-        iw iwVar = this.a;
-        if (z2) {
-            iwVar.setVisibility(0);
-            float f2 = this.d;
-            if (z) {
-                f = 1.0f;
+    public static int a(int i, CharSequence charSequence) {
+        char charAt;
+        int length = charSequence.length();
+        if (i < length) {
+            char charAt2 = charSequence.charAt(i);
+            if (charAt2 == 241) {
+                return 4;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new az1(this, (byte) 13));
-            this.f.addListener(new z7((byte) 21, this, z));
-            this.f.setInterpolator(k43.h);
-            this.f.setDuration(340L);
-            this.f.start();
-            return;
+            if (charAt2 >= '0' && charAt2 <= '9') {
+                int i2 = i + 1;
+                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
+                    return 3;
+                }
+                return 2;
+            }
         }
-        if (z) {
-            f = 1.0f;
-        }
-        this.d = f;
-        iwVar.invalidate();
-        if (!z) {
-            i = 8;
-        }
-        iwVar.setVisibility(i);
+        return 1;
     }
 
-    public void setOnLayoutClick(pcc pccVar) {
-        this.c = pccVar;
+    public static boolean[] b(int i, ArrayList arrayList) {
+        int[] iArr;
+        int i2 = i % 103;
+        if (i2 >= 0) {
+            int[][] iArr2 = z73.a;
+            arrayList.add(iArr2[i2]);
+            arrayList.add(iArr2[106]);
+            int size = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                for (int i5 : (int[]) obj) {
+                    i3 += i5;
+                }
+            }
+            boolean[] zArr = new boolean[i3];
+            int size2 = arrayList.size();
+            int i6 = 0;
+            int i7 = 0;
+            while (i7 < size2) {
+                Object obj2 = arrayList.get(i7);
+                i7++;
+                boolean z = true;
+                int i8 = 0;
+                int i9 = i6;
+                for (int i10 : (int[]) obj2) {
+                    int i11 = 0;
+                    while (i11 < i10) {
+                        zArr[i9] = z;
+                        i11++;
+                        i9++;
+                    }
+                    i8 += i10;
+                    z = !z;
+                }
+                i6 += i8;
+            }
+            return zArr;
+        }
+        no5.i("Unable to compute a valid input checksum");
+        return null;
     }
 
-    public void setSelected(al2 al2Var) {
-        this.b = al2Var;
-        hl.V3(this.a);
+    @Override
+    public final defpackage.rk0 v(java.lang.String r28, defpackage.bg0 r29, java.util.EnumMap r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.el2.v(java.lang.String, bg0, java.util.EnumMap):rk0");
     }
 }

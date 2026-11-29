@@ -1,8 +1,14 @@
 package defpackage;
 public abstract class fld {
-    public static final int a = 0;
+    public static final Object a = new Object();
 
-    static {
-        fld.class.getClassLoader();
+    public static final Object a(gra graVar, int i) {
+        Object obj;
+        graVar.getClass();
+        int a2 = wr3.a(graVar.c, i, graVar.a);
+        if (a2 >= 0 && (obj = graVar.b[a2]) != a) {
+            return obj;
+        }
+        return null;
     }
 }

@@ -1,31 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_update;
-public final class h5a implements Runnable {
+import android.view.View;
+public final class h5a implements View.OnClickListener {
     public final byte a;
-    public final r7a b;
-    public final TL_update.TL_updateNewMessage c;
+    public final l5a b;
 
-    public h5a(r7a r7aVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public h5a(l5a l5aVar, byte b) {
         this.a = b;
-        this.b = r7aVar;
-        this.c = tL_updateNewMessage;
+        this.b = l5aVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        r7a r7aVar = this.b;
+        l5a l5aVar = this.b;
         switch (b) {
             case 0:
-                r7aVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                return;
-            case 1:
-                r7aVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                l5aVar.Z1.clear();
+                l5aVar.T1.d.b(true);
+                l5aVar.j1(true, false);
                 return;
             default:
-                r7aVar.getMessagesController().W3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                l5aVar.e1(false);
                 return;
         }
     }

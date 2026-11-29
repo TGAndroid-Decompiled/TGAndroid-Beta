@@ -1,16 +1,17 @@
 package defpackage;
+public final class mhf {
+    public final String a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public long f;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class mhf implements IInterface {
-    public final IBinder a;
-
-    public mhf(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public mhf(nff nffVar) {
+        this.a = nffVar.a;
+        this.b = nffVar.b;
+        this.c = nffVar.c;
+        this.d = nffVar.d;
+        this.e = nffVar.e;
     }
 }

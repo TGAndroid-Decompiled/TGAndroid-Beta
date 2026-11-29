@@ -1,31 +1,37 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class rb1 implements Runnable {
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
+public final class rb1 implements SurfaceTexture.OnFrameAvailableListener {
     public final byte a;
-    public final ub1 b;
+    public final Object b;
 
-    public rb1(ub1 ub1Var, byte b) {
+    public rb1(Object obj, byte b) {
         this.a = b;
-        this.b = ub1Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
         byte b = this.a;
-        ub1 ub1Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (ub1Var.o1) {
-                    ub1Var.o1 = false;
-                    ub1Var.invalidate();
-                    return;
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
+                return;
+            case 1:
+                ((vg4) obj).b(false, true, true);
+                return;
+            case 2:
+                fs9 fs9Var = (fs9) obj;
+                synchronized (fs9Var.b) {
+                    fs9Var.m = true;
+                    fs9Var.b.notifyAll();
                 }
                 return;
             default:
-                Drawable[] drawableArr = PhotoViewer.d9;
-                ub1Var.setVisibility(8);
+                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
                 return;
         }
     }

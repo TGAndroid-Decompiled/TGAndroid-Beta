@@ -1,6 +1,4 @@
 package defpackage;
-
-import org.telegram.messenger.ImageReceiver;
-public abstract class nn5 {
-    public abstract void a(ImageReceiver imageReceiver);
+public interface nn5 {
+    boolean e(int i, int i2, int i3, int i4, int i5);
 }

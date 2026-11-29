@@ -1,102 +1,111 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.ui.PrivacyControlActivity;
-public final class in8 extends qie {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class in8 extends LinearLayout {
     public int a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final PrivacyControlActivity d;
+    public final TextView b;
+    public final n86 c;
+    public LinearLayout d;
+    public final cx7 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final jn8 n;
 
-    public in8(PrivacyControlActivity privacyControlActivity) {
-        this.d = privacyControlActivity;
-    }
-
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
-        }
-    }
-
-    @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        int i3 = this.b.get(i, -1);
-        if (i3 == this.c.get(i2, -1) && i3 >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int c() {
-        return this.d.t0;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        int i;
+    public in8(jn8 jn8Var, Context context, int i) {
+        super(context);
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        sparseIntArray.clear();
-        PrivacyControlActivity privacyControlActivity = this.d;
-        f(1, privacyControlActivity.O, sparseIntArray);
-        f(2, privacyControlActivity.P, sparseIntArray);
-        i = privacyControlActivity.everybodyRow;
-        f(3, i, sparseIntArray);
-        f(4, privacyControlActivity.Q, sparseIntArray);
-        i2 = privacyControlActivity.nobodyRow;
-        f(5, i2, sparseIntArray);
-        f(6, privacyControlActivity.i0, sparseIntArray);
-        f(7, privacyControlActivity.R, sparseIntArray);
-        f(8, privacyControlActivity.T, sparseIntArray);
-        f(9, privacyControlActivity.U, sparseIntArray);
-        f(10, privacyControlActivity.V, sparseIntArray);
-        f(11, privacyControlActivity.W, sparseIntArray);
-        f(12, privacyControlActivity.X, sparseIntArray);
-        f(13, privacyControlActivity.Y, sparseIntArray);
-        f(14, privacyControlActivity.Z, sparseIntArray);
-        f(15, privacyControlActivity.a0, sparseIntArray);
-        i3 = privacyControlActivity.photoForRestRow;
-        f(16, i3, sparseIntArray);
-        i4 = privacyControlActivity.currentPhotoForRestRow;
-        f(17, i4, sparseIntArray);
-        f(18, privacyControlActivity.b0, sparseIntArray);
-        f(19, privacyControlActivity.c0, sparseIntArray);
-        f(20, privacyControlActivity.d0, sparseIntArray);
-        f(21, privacyControlActivity.e0, sparseIntArray);
-        i5 = privacyControlActivity.readRow;
-        f(22, i5, sparseIntArray);
-        f(23, privacyControlActivity.f0, sparseIntArray);
-        f(24, privacyControlActivity.g0, sparseIntArray);
-        f(25, privacyControlActivity.h0, sparseIntArray);
-        f(26, privacyControlActivity.j0, sparseIntArray);
-        i6 = privacyControlActivity.priceRow;
-        f(27, i6, sparseIntArray);
-        f(28, privacyControlActivity.l0, sparseIntArray);
-        i7 = privacyControlActivity.showGiftIconRow;
-        f(29, i7, sparseIntArray);
-        f(30, privacyControlActivity.m0, sparseIntArray);
-        i8 = privacyControlActivity.giftTypesHeaderRow;
-        f(31, i8, sparseIntArray);
-        f(32, privacyControlActivity.o0, sparseIntArray);
-        f(33, privacyControlActivity.n0, sparseIntArray);
-        f(34, privacyControlActivity.p0, sparseIntArray);
-        f(35, privacyControlActivity.q0, sparseIntArray);
-        f(36, privacyControlActivity.r0, sparseIntArray);
-        f(37, privacyControlActivity.s0, sparseIntArray);
+        pa4 pa4Var;
+        this.n = jn8Var;
+        setOrientation(1);
+        fo8 fo8Var = (fo8) jn8Var.n1.get(i);
+        byte b = fo8Var.a;
+        if (b == 0) {
+            ?? mh0Var = new mh0(context, jn8Var.J0);
+            mh0Var.b.setOnScrollListener(new cn8(jn8Var, (byte) 1));
+            pa4Var = mh0Var;
+        } else if (b != 14 && b != 28) {
+            if (b == 5) {
+                pa4Var = new qo8(context, jn8Var.a);
+            } else if (b == 10) {
+                pa4Var = new xm8(context, jn8Var.J0);
+            } else {
+                pa4Var = new ajc(context, jn8Var.w1, jn8Var.a, fo8Var.a, jn8Var.J0);
+            }
+        } else {
+            if (b == 28) {
+                i2 = 1;
+            } else {
+                i2 = 0;
+            }
+            pa4 pa4Var2 = new pa4(i2, jn8Var.J0, context);
+            pa4Var2.b.setOnScrollListener(new cn8(jn8Var, (byte) 0));
+            pa4Var = pa4Var2;
+        }
+        this.f = pa4Var;
+        addView(pa4Var);
+        this.e = pa4Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i3 = brb.j5;
+        te4.w(textView, i3, jn8Var.J0, 1, 20.0f);
+        addView(textView, dve.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        n86 n86Var = new n86(context, null);
+        this.c = n86Var;
+        n86Var.setGravity(1);
+        n86Var.setTextSize(1, 15.0f);
+        asb.X(n86Var, i3, jn8Var.J0);
+        if (!jn8Var.y1) {
+            n86Var.setLines(2);
+        }
+        addView(n86Var, dve.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.f) {
+            if (view instanceof mh0) {
+                setTranslationY(0.0f);
+                return super.drawChild(canvas, view, j);
+            }
+            setTranslationY(this.n.F1);
+            canvas.save();
+            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof mh0;
+        jn8 jn8Var = this.n;
+        if (z) {
+            ((mh0) viewGroup).setTopOffset(jn8Var.F1);
+        }
+        viewGroup.getLayoutParams().height = jn8Var.t1;
+        n86 n86Var = this.c;
+        n86Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - hm.L(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = hm.L(16.0f);
+            textView.setVisibility(8);
+            n86Var.setVisibility(8);
+            super.onMeasure(i, i2);
+        }
     }
 }

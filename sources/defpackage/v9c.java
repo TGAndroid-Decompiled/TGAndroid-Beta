@@ -1,38 +1,42 @@
 package defpackage;
 
-import java.util.Iterator;
-public abstract class v9c implements Iterator {
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class v9c implements Runnable {
     public final byte a;
+    public final TwoStepVerificationActivity b;
+
+    public v9c(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
+    }
 
     @Override
-    public final void remove() {
-        switch (this.a) {
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
             case 0:
-                throw new UnsupportedOperationException();
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
+                    editTextBoldCursor.requestFocus();
+                    hm.E3(twoStepVerificationActivity.s);
+                    return;
+                }
+                return;
             case 1:
-                throw new UnsupportedOperationException();
+                v9c v9cVar = twoStepVerificationActivity.W;
+                hm.r(v9cVar);
+                hm.d3(v9cVar, 1500L);
+                twoStepVerificationActivity.V = true;
+                return;
             case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
+                twoStepVerificationActivity.V = false;
+                twoStepVerificationActivity.w.a(0.0f);
+                return;
             default:
-                throw new UnsupportedOperationException();
+                twoStepVerificationActivity.D0();
+                return;
         }
     }
 }

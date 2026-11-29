@@ -1,24 +1,27 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vzb implements yu8 {
-    public final TLRPC.TL_forumTopic a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vzb extends AnimatorListenerAdapter {
+    public final byte a;
     public final wzb b;
 
-    public vzb(wzb wzbVar, TLRPC.TL_forumTopic tL_forumTopic) {
+    public vzb(wzb wzbVar, byte b) {
+        this.a = b;
         this.b = wzbVar;
-        this.a = tL_forumTopic;
     }
 
     @Override
-    public final void l() {
-        zzb zzbVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        zzbVar.Y(tL_forumTopic.id);
-        hl.d3(new hab(this, tL_forumTopic, (byte) 17), 300L);
-    }
-
-    @Override
-    public final void i(vp7 vp7Var) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wzb wzbVar = this.b;
+        switch (b) {
+            case 0:
+                wzbVar.b.s.setVisibility(8);
+                return;
+            default:
+                wzbVar.b.a.setVisibility(8);
+                return;
+        }
     }
 }

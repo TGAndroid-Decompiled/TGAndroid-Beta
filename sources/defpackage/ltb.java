@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class ltb {
+public final class ltb extends s67 {
+    @Override
+    public final boolean j5() {
+        return false;
+    }
 }

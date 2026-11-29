@@ -1,4 +1,18 @@
 package defpackage;
-public abstract class cpd {
-    public static final a94[] a = {new a94("name_ulr_private", 1), new a94("name_sleep_segment_request", 1), new a94("get_last_activity_feature_id", 1), new a94("support_context_feature_id", 1), new a94("get_current_location", 2), new a94("get_last_location_with_request", 1), new a94("set_mock_mode_with_callback", 1), new a94("set_mock_location_with_callback", 1), new a94("inject_location_with_callback", 1), new a94("location_updates_with_callback", 1), new a94("use_safe_parcelable_in_intents", 1)};
+
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+public final class cpd extends ClassLoader {
+    @Override
+    public final Class loadClass(String str, boolean z) {
+        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
+                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+                return ivd.class;
+            }
+            return ivd.class;
+        }
+        return super.loadClass(str, z);
+    }
 }

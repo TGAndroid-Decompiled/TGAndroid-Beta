@@ -1,4 +1,6 @@
 package defpackage;
+
+import android.graphics.Bitmap;
 public interface zcd {
-    Object zzp();
+    void g(Bitmap bitmap);
 }

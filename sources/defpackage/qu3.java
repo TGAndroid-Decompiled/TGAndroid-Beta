@@ -1,112 +1,92 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class qu3 extends FrameLayout {
-    public xd0 a;
-    public xd0 b;
-    public Drawable c;
-    public Drawable d;
-    public final Drawable e;
-    public Paint f;
-    public RectF h;
-    public final ViewGroup[] n;
-    public final ru3 r;
+import android.graphics.Canvas;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qu3 extends EdgeEffect {
+    public final byte a;
+    public final pu3 b;
+    public final RecyclerView c;
+    public final ke3 d;
+    public boolean e;
 
-    public qu3(ru3 ru3Var, Context context) {
-        super(context);
-        this.r = ru3Var;
-        this.f = new Paint(1);
-        this.h = new RectF();
-        this.n = new ViewGroup[2];
-        int i = 0;
-        setWillNotDraw(false);
-        setPadding(0, hl.L(24.0f), 0, hl.L(24.0f));
-        LinearLayout j = uh9.j(context, 1);
-        addView(j, tre.e(-2, -2, 17));
-        dl1 dl1Var = new dl1(context);
-        dl1Var.setCustomText(ob6.M0(2131742500, null));
-        j.addView(dl1Var, tre.t(-2, -2, 17, 0, 0, 0, 4));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setBackgroundResource(2131232884);
-        j.addView(linearLayout, tre.t(-2, -2, 17, 10, 0, 10, 0));
-        ru3Var.d = new ImageView(context);
-        int i2 = ru3Var.x;
-        if (i2 == 0) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) ru3Var.getParentActivity().getLayoutInflater().inflate(2131492957, (ViewGroup) null);
-                linearLayout.addView(this.n[i], tre.o(-1, -2));
-                i++;
-            }
-            linearLayout.addView(ru3Var.d, tre.r(218, 160, 17));
-            ru3Var.d.setImageResource(2131231005);
-        } else if (i2 == 1) {
-            while (i < 2) {
-                this.n[i] = (ViewGroup) ru3Var.getParentActivity().getLayoutInflater().inflate(2131492900, (ViewGroup) null);
-                linearLayout.addView(this.n[i], tre.o(160, -2));
-                i++;
-            }
-            linearLayout.addView(ru3Var.d, tre.r(160, 160, 17));
-            ru3Var.d.setImageResource(2131231033);
-        }
-        a();
-        this.e = aob.W0(context, 2131231233, aob.b7);
+    public qu3(RecyclerView recyclerView, int i, pu3 pu3Var) {
+        super(recyclerView.getContext());
+        this.d = new ke3(this, (byte) 20);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = pu3Var;
     }
 
     public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qu3.a():void");
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        xd0 xd0Var = this.a;
-        if (xd0Var != null) {
-            xd0Var.dispose();
-            this.a = null;
-        }
-        xd0 xd0Var2 = this.b;
-        if (xd0Var2 != null) {
-            xd0Var2.dispose();
-            this.b = null;
+        boolean b = b();
+        if (this.e != b) {
+            this.e = b;
+            pu3 pu3Var = this.b;
+            if (pu3Var != null) {
+                pu3Var.a(this.a, b);
+            }
         }
     }
 
-    @Override
-    public final void onDraw(android.graphics.Canvas r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qu3.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+    public final boolean b() {
+        if (!isFinished()) {
+            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
+                return true;
+            }
+            return false;
+        }
         return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(264.0f), 1073741824));
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void finish() {
+        super.finish();
+        a();
     }
 
     @Override
-    public final void dispatchSetPressed(boolean z) {
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

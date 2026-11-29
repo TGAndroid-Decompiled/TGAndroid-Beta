@@ -1,19 +1,38 @@
 package defpackage;
 
-import java.util.Map;
-public abstract class ji5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
+import java.util.Arrays;
+public final class ji5 extends yi2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    public ji5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
+    @Override
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + 16384) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + 16384);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, 16384);
+                if (i != -1) {
+                    i2 += i;
+                }
+            }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            wje.a(this.r);
+        }
     }
 
-    public Map a() {
-        return this.c;
+    @Override
+    public final void c() {
+        this.w = true;
     }
 }

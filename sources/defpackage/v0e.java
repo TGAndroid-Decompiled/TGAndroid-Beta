@@ -1,17 +1,15 @@
 package defpackage;
-public final class v0e implements zq7 {
-    public static final v0e a = new Object();
+public abstract class v0e {
+    public static final o0e a;
+    public static final o0e b;
 
     static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+        o0e o0eVar = null;
+        try {
+            o0eVar = (o0e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = o0eVar;
+        b = new Object();
     }
 }

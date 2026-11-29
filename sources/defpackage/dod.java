@@ -1,19 +1,83 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class dod {
-    public static final dod d = new dod();
-    public final Runnable a;
-    public final Executor b;
-    public dod c;
+import java.util.ListIterator;
+public final class dod extends xcc implements ListIterator {
+    public final int b;
+    public int c;
+    public final xpd d;
 
-    public dod() {
-        this.a = null;
-        this.b = null;
+    public dod(xpd xpdVar, int i) {
+        super((byte) 10);
+        int size = xpdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = xpdVar;
+            return;
+        }
+        et3.g(m8f.c(i, size, "index"));
+        throw null;
     }
 
-    public dod(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        no5.n();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        no5.n();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

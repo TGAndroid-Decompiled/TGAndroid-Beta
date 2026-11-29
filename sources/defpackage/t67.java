@@ -1,88 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class t67 implements RequestDelegate {
-    public final byte a;
-    public final z67 b;
+public final class t67 extends s67 {
+    public final byte u3;
+    public final w67 v3;
 
-    public t67(z67 z67Var, byte b) {
-        this.a = b;
-        this.b = z67Var;
+    public t67(w67 w67Var, int i, TLRPC.TL_message tL_message, int i2) {
+        super(i, tL_message, true, false);
+        this.v3 = w67Var;
+        this.u3 = i2;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final z67 z67Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        z67 z67Var2 = z67Var;
-                        switch (b2) {
-                            case 0:
-                                z67Var2.f0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                z67Var2.d0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                z67Var2.e0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        z67 z67Var2 = z67Var;
-                        switch (b2) {
-                            case 0:
-                                z67Var2.f0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                z67Var2.d0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                z67Var2.e0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                hl.c3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        z67 z67Var2 = z67Var;
-                        switch (b2) {
-                            case 0:
-                                z67Var2.f0(tLObject2, tL_error2);
-                                return;
-                            case 1:
-                                z67Var2.d0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                z67Var2.e0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final boolean m5() {
+        if (this.v3.k) {
+            return false;
+        }
+        return super.m5();
+    }
+
+    @Override
+    public final void n0(TLRPC.User user) {
+        super.n0(user);
+        if (this.u3 == 2) {
+            this.v3.b(this);
         }
     }
 }

@@ -1,18 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.LinearLayout;
-public final class wi2 extends LinearLayout {
-    public final zi2 a;
+import android.net.Uri;
+public final class wi2 {
+    public final String a;
+    public final kv6 b;
+    public final Uri c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public wi2(zi2 zi2Var, Activity activity) {
-        super(activity);
-        this.a = zi2Var;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.E0();
+    public wi2(defpackage.vi2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi2.<init>(vi2):void");
     }
 }

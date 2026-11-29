@@ -1,120 +1,115 @@
 package defpackage;
-public final class c8f extends ljf {
-    private static final c8f zzb;
-    private int zzd;
-    private yaf zze;
-    private boolean zzf;
-    private long zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private kef zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
-    private int zzq;
-    private int zzr;
-    private boolean zzs;
 
-    static {
-        ?? ljfVar = new ljf();
-        zzb = ljfVar;
-        ljf.e(c8f.class, ljfVar);
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.wallet.MaskedWallet;
+public final class c8f implements Parcelable.Creator {
+    public final byte a;
+
+    public c8f(byte b) {
+        this.a = b;
     }
 
-    public static b8f l() {
-        return (b8f) zzb.j();
-    }
-
-    public static b8f m(c8f c8fVar) {
-        kjf j = zzb.j();
-        ljf ljfVar = j.a;
-        if (!ljfVar.equals(c8fVar)) {
-            if (!j.b.g()) {
-                ljf ljfVar2 = (ljf) ljfVar.h(4, null);
-                glf.c.a(ljfVar2.getClass()).c(ljfVar2, j.b);
-                j.b = ljfVar2;
-            }
-            ljf ljfVar3 = j.b;
-            glf.c.a(ljfVar3.getClass()).c(ljfVar3, c8fVar);
-        }
-        return (b8f) j;
-    }
-
-    public static c8f n() {
-        return zzb;
-    }
-
-    public static void o(c8f c8fVar, yaf yafVar) {
-        c8fVar.zze = yafVar;
-        c8fVar.zzd |= 1;
-    }
-
-    public static void p(c8f c8fVar, boolean z) {
-        c8fVar.zzd |= 2;
-        c8fVar.zzf = z;
-    }
-
-    public static void q(c8f c8fVar, long j) {
-        c8fVar.zzd |= 4;
-        c8fVar.zzg = j;
-    }
-
-    public static void r(c8f c8fVar, int i) {
-        c8fVar.zzd |= 64;
-        c8fVar.zzk = i;
-    }
-
-    public static void s(c8f c8fVar, int i) {
-        c8fVar.zzd |= 128;
-        c8fVar.zzl = i;
-    }
-
-    public static void t(c8f c8fVar, int i) {
-        c8fVar.zzd |= 1024;
-        c8fVar.zzo = i;
-    }
-
-    public static void u(c8f c8fVar, boolean z) {
-        c8fVar.zzd |= 2048;
-        c8fVar.zzp = z;
-    }
-
-    public static void v(c8f c8fVar, int i) {
-        c8fVar.zzd |= 4096;
-        c8fVar.zzq = i;
-    }
-
-    public static void w(c8f c8fVar, int i) {
-        c8fVar.zzd |= 8192;
-        c8fVar.zzr = i;
-    }
-
-    public static void x(c8f c8fVar, boolean z) {
-        c8fVar.zzd |= 16384;
-        c8fVar.zzs = z;
+    public static void a(yw4 yw4Var, Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        int i2 = yw4Var.a;
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        int i3 = yw4Var.b;
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(i3);
+        int i4 = yw4Var.c;
+        m1f.q(parcel, 3, 4);
+        parcel.writeInt(i4);
+        m1f.l(parcel, 4, yw4Var.d);
+        m1f.f(parcel, 5, yw4Var.e);
+        m1f.o(parcel, 6, yw4Var.f, i);
+        m1f.b(parcel, 7, yw4Var.h);
+        m1f.k(parcel, 8, yw4Var.n, i);
+        m1f.o(parcel, 10, yw4Var.r, i);
+        m1f.o(parcel, 11, yw4Var.s, i);
+        boolean z = yw4Var.w;
+        m1f.q(parcel, 12, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i5 = yw4Var.x;
+        m1f.q(parcel, 13, 4);
+        parcel.writeInt(i5);
+        boolean z2 = yw4Var.y;
+        m1f.q(parcel, 14, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        m1f.l(parcel, 15, yw4Var.E);
+        m1f.s(parcel, r);
     }
 
     @Override
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kjf(zzb);
-                }
-                return new ljf();
-            }
-            return new ilf(zzb, "\u0001\u000f\u0000\u0001\u0001\u000f\u000f\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဇ\u0001\u0003စ\u0002\u0004ဆ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007င\u0006\bင\u0007\tဉ\b\n᠌\t\u000bင\n\fဇ\u000b\rင\f\u000eင\r\u000fဇ\u000e", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", z3f.n, "zzj", sae.f, "zzk", "zzl", "zzm", "zzn", sg7.r, "zzo", "zzp", "zzq", "zzr", "zzs"});
+    public final java.lang.Object createFromParcel(android.os.Parcel r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c8f.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new m4f[i];
+            case 1:
+                return new yw4[i];
+            case 2:
+                return new e60[i];
+            case 3:
+                return new o4f[i];
+            case 4:
+                return new a8f[i];
+            case 5:
+                return new xf0[i];
+            case 6:
+                return new w7f[i];
+            case 7:
+                return new me1[i];
+            case 8:
+                return new ys5[i];
+            case 9:
+                return new nwc[i];
+            case 10:
+                return new def[i];
+            case 11:
+                return new ief[i];
+            case 12:
+                return new wcf[i];
+            case 13:
+                return new adf[i];
+            case 14:
+                return new bdf[i];
+            case 15:
+                return new t61[i];
+            case 16:
+                return new kv5[i];
+            case 17:
+                return new fhf[i];
+            case 18:
+                return new ghf[i];
+            case 19:
+                return new lhf[i];
+            case 20:
+                return new ik6[i];
+            case 21:
+                return new CastDevice[i];
+            case 22:
+                return new ejf[i];
+            case 23:
+                return new MaskedWallet[i];
+            case 24:
+                return new wkf[i];
+            case 25:
+                return new xkf[i];
+            case 26:
+                return new qkf[i];
+            case 27:
+                return new enf[i];
+            case 28:
+                return new qnf[i];
+            default:
+                return new snf[i];
         }
-        return (byte) 1;
     }
 }

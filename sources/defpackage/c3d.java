@@ -1,30 +1,42 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
-public final class c3d extends Binder {
-    public final v34 a;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
+public abstract class c3d {
+    public static final BlendMode[] a;
 
-    public c3d(v34 v34Var) {
-        this.a = v34Var;
+    static {
+        BlendMode blendMode;
+        BlendMode blendMode2;
+        BlendMode blendMode3;
+        BlendMode blendMode4;
+        BlendMode blendMode5;
+        BlendMode blendMode6;
+        BlendMode blendMode7;
+        BlendMode blendMode8;
+        BlendMode blendMode9;
+        blendMode = BlendMode.SRC_OVER;
+        blendMode2 = BlendMode.SRC_IN;
+        blendMode3 = BlendMode.DST_IN;
+        blendMode4 = BlendMode.PLUS;
+        blendMode5 = BlendMode.SCREEN;
+        blendMode6 = BlendMode.OVERLAY;
+        blendMode7 = BlendMode.COLOR_DODGE;
+        blendMode8 = BlendMode.COLOR_BURN;
+        blendMode9 = BlendMode.SOFT_LIGHT;
+        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
     }
 
-    public final void a(d3d d3dVar) {
-        if (Binder.getCallingUid() == Process.myUid()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+    public static void a(int i, Paint paint) {
+        BlendMode blendMode;
+        if (i > 0) {
+            BlendMode[] blendModeArr = a;
+            if (i < blendModeArr.length) {
+                blendMode = blendModeArr[i];
+                paint.setBlendMode(blendMode);
             }
-            Intent intent = d3dVar.a;
-            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-            firebaseMessagingService.a.execute(new cv2(firebaseMessagingService, intent, taskCompletionSource, (byte) 22));
-            taskCompletionSource.getTask().addOnCompleteListener(new ic((byte) 1), new ftb(d3dVar, (byte) 25));
-            return;
         }
-        throw new SecurityException("Binding only allowed within app");
+        blendMode = null;
+        paint.setBlendMode(blendMode);
     }
 }

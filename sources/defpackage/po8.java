@@ -1,82 +1,92 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-public final class po8 extends r24 {
-    final qo8 this$0;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class po8 extends FrameLayout {
+    public float a;
+    public final oo8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final dn8 w;
 
-    public static final class a extends r24 {
-        final qo8 this$0;
+    public po8(dn8 dn8Var, Context context) {
+        super(context);
+        this.w = dn8Var;
+        this.f = true;
+        oo8 oo8Var = new oo8(this, context);
+        this.b = oo8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(oo8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(oo8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(oo8Var, dve.e(-1, -2, 21));
+    }
 
-        public a(qo8 qo8Var) {
-            this.this$0 = qo8Var;
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            qo8 qo8Var = this.this$0;
-            int i = qo8Var.a + 1;
-            qo8Var.a = i;
-            if (i == 1 && qo8Var.d) {
-                qo8Var.f.e(y26.ON_START);
-                qo8Var.d = false;
+    public final void a(boolean z, boolean z2, boolean z3) {
+        float f;
+        boolean z4 = this.e;
+        oo8 oo8Var = this.b;
+        float f2 = 0.0f;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                if (z2) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                this.h = f;
             }
+            oo8Var.invalidate();
         }
-    }
-
-    public po8(qo8 qo8Var) {
-        this.this$0 = qo8Var;
-    }
-
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = qb9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((qb9) findFragmentByTag).a = this.this$0.n;
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                if (z) {
+                    f2 = 1.0f;
+                }
+                this.n = f2;
+            }
+            oo8Var.invalidate();
         }
     }
 
     @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        qo8 qo8Var = this.this$0;
-        int i = qo8Var.b - 1;
-        qo8Var.b = i;
-        if (i == 0) {
-            Handler handler = qo8Var.e;
-            handler.getClass();
-            handler.postDelayed(qo8Var.h, 700L);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
     }
 
     @Override
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        oo8.a(activity, new a(this.this$0));
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
     }
 
     @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        qo8 qo8Var = this.this$0;
-        int i = qo8Var.a - 1;
-        qo8Var.a = i;
-        if (i == 0 && qo8Var.c) {
-            qo8Var.f.e(y26.ON_STOP);
-            qo8Var.d = true;
-        }
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.s3 * 0.6f);
+        oo8 oo8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = oo8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = oo8Var.getLayoutParams();
+        int L = i3 - hm.L(16.0f);
+        layoutParams2.height = L;
+        layoutParams.width = L;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), 1073741824));
     }
 }

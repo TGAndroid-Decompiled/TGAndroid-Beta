@@ -1,73 +1,85 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-public final class dj1 extends nic {
-    public final Activity a;
-    public final int b;
-    public final int c;
-    public final vnb d;
-    public final ArrayList e = new ArrayList();
-    public final ej1 f;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class dj1 extends t49 {
+    public final byte r;
+    public final Object s;
 
-    public dj1(ej1 ej1Var, Activity activity, int i, long j, int i2, vnb vnbVar) {
-        this.f = ej1Var;
-        this.a = activity;
-        this.b = i;
-        this.c = i2;
-        this.d = vnbVar;
-        i();
+    public dj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        this.f.b.M(view);
-    }
-
-    @Override
-    public final View d(int i) {
-        return new cj1(this.f, this.a, i, this.b, this.c, new zd(this, i, (byte) 13), this.d);
-    }
-
-    @Override
-    public final int e() {
-        return this.e.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                return "";
-            }
-            return ob6.M0(2131748106, null);
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((gj1) obj).h.invalidate();
+                return;
+            case 1:
+            default:
+                super.invalidate();
+                return;
+            case 2:
+                super.invalidate();
+                ((ib5) obj).invalidate();
+                return;
+            case 3:
+                super.invalidate();
+                ((re5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate();
+                ((di6) obj).h.invalidate();
+                return;
         }
-        return ob6.M0(2131748107, null);
     }
 
     @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                return ((b8c) arrayList.get(i)).A;
-            }
-            return 1;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (((uf2) this.s).G1) {
+                    accessibilityNodeInfo.setText(nd6.M0(2131754746, null));
+                    return;
+                } else {
+                    accessibilityNodeInfo.setText(nd6.M0(2131754745, null));
+                    return;
+                }
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
         }
-        return 1;
     }
 
-    public final void i() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ej1 ej1Var = this.f;
-        if (!ej1Var.n.isEmpty()) {
-            arrayList.add(b8c.D(1));
-        }
-        if (!ej1Var.r.isEmpty()) {
-            arrayList.add(b8c.D(0));
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((gj1) obj).h.invalidate();
+                return;
+            case 1:
+            case 2:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((re5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((di6) obj).h.invalidate();
+                return;
         }
     }
 }

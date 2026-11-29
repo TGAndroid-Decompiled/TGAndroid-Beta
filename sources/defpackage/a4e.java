@@ -1,5 +1,17 @@
 package defpackage;
+public final class a4e implements et7 {
+    public static final a4e a = new Object();
 
-import java.util.RandomAccess;
-public abstract class a4e extends rwd implements RandomAccess {
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

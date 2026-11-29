@@ -1,9 +1,16 @@
 package defpackage;
+public final class yi5 {
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final boolean e;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface yi5 {
-    void a(qeb qebVar, RectF rectF);
-
-    void g(Canvas canvas, RectF rectF);
+    public yi5(long j, boolean z, long j2, long j3, boolean z2) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = j3;
+        this.e = z2;
+    }
 }

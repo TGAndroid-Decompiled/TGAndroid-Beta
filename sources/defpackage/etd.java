@@ -1,62 +1,17 @@
 package defpackage;
+public final class etd implements et7 {
+    public static final etd a = new Object();
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.LinkProperties;
-import android.net.Network;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class etd {
-    public static final he6 j = new he6("ConnectivityMonitor", null);
-    public final dhf a;
-    public final ConnectivityManager c;
-    public boolean f;
-    public final Context g;
-    public final Object h = new Object();
-    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
-    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
-    public final List e = DesugarCollections.synchronizedList(new ArrayList());
-    public final xsd b = new xsd(this);
-
-    public etd(Context context, dhf dhfVar) {
-        this.a = dhfVar;
-        this.g = context;
-        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
     }
 
-    public final void a(Network network, LinkProperties linkProperties) {
-        synchronized (this.h) {
-            if (this.d != null && this.e != null) {
-                j.b("a new network is available", new Object[0]);
-                if (this.d.containsKey(network)) {
-                    this.e.remove(network);
-                }
-                this.d.put(network, linkProperties);
-                this.e.add(network);
-                b();
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-    }
-
-    public final void b() {
-        if (this.a == null) {
-            return;
-        }
-        synchronized (this.i) {
-            for (Object obj : this.i) {
-                if (obj == null) {
-                    if (!this.a.a.isShutdown()) {
-                        this.a.execute(new bva(this, (byte) 29));
-                    }
-                } else {
-                    throw new ClassCastException();
-                }
-            }
-        }
+        throw new ClassCastException();
     }
 }

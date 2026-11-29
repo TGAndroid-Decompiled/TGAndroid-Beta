@@ -1,4 +1,5 @@
 package defpackage;
-public interface ihd {
-    byte[] c(int i, int i2, byte[] bArr);
+public abstract class ihd {
+    private static boolean zzey = false;
+    protected int zzex;
 }

@@ -1,18 +1,17 @@
 package defpackage;
-public enum v5e implements sse {
-    RESULT_UNKNOWN(0),
-    RESULT_SUCCESS(1),
-    RESULT_FAIL(2),
-    RESULT_SKIPPED(3);
-    
-    public final byte a;
+public final class v5e implements et7 {
+    public static final v5e a = new Object();
 
-    v5e(int i) {
-        this.a = i;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + v5e.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

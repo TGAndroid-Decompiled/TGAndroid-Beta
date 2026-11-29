@@ -1,26 +1,17 @@
 package defpackage;
-public final class k80 extends hz2 {
-    public final l80 a;
+public final class k80 implements et7 {
+    public static final k80 a = new Object();
 
-    public k80(l80 l80Var) {
-        this.a = l80Var;
+    static {
+        vb4.c("clientMetrics");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        if (obj instanceof hz2) {
-            return this.a.equals(((k80) ((hz2) obj)).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "ProfilingManagerInfo{profilingTrigger=" + this.a + "}";
+        throw new ClassCastException();
     }
 }

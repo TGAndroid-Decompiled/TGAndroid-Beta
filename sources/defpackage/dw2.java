@@ -1,74 +1,62 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
 import java.util.ArrayList;
-public final class dw2 implements nr7, h49 {
-    public final rw2 a;
+import java.util.HashMap;
+public final class dw2 implements Runnable {
+    public final byte a;
+    public final rw2 b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final HashMap e;
 
-    public dw2(rw2 rw2Var) {
-        this.a = rw2Var;
+    public dw2(rw2 rw2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 4;
+        this.b = rw2Var;
+        this.d = arrayList;
+        this.c = hashMap;
+        this.e = hashMap2;
     }
 
     @Override
-    public final l2d S(View view, l2d l2dVar) {
-        this.a.q = hl.H0(l2dVar, false);
-        return l2dVar;
-    }
-
-    @Override
-    public final void e(View view, w49 w49Var, boolean z, boolean z2) {
-        if (w49Var != null) {
-            rw2 rw2Var = this.a;
-            e53 reactionsWindow = rw2Var.P.getReactionsWindow();
-            boolean contains = rw2Var.o.contains(w49Var.f);
-            ArrayList arrayList = rw2Var.o;
-            if (contains) {
-                if (arrayList.size() > 1) {
-                    rw2Var.o.remove(w49Var.f);
-                } else {
-                    return;
-                }
-            } else {
-                arrayList.add(w49Var.f);
-                if (rw2Var.o.size() > 7) {
-                    rw2Var.o.remove(0);
-                }
-            }
-            rw2Var.P.setSelectedEmojis(rw2Var.o);
-            if (reactionsWindow != null) {
-                a53 a53Var = reactionsWindow.m;
-                rw2Var.P.m(null, null, false);
-                if (a53Var != null) {
-                    a53Var.setSelectedReactions(rw2Var.o);
-                    a53Var.setRecentReactions(rw2Var.P.W);
-                }
-                reactionsWindow.d();
-            }
+    public final void run() {
+        byte b = this.a;
+        HashMap hashMap = this.e;
+        HashMap hashMap2 = this.c;
+        ArrayList arrayList = this.d;
+        rw2 rw2Var = this.b;
+        switch (b) {
+            case 0:
+                rw2Var.E(hashMap2, arrayList, hashMap, true);
+                rw2Var.N();
+                rw2Var.getNotificationCenter().k(25, new Object[0]);
+                rw2Var.getNotificationCenter().k(26, new Object[0]);
+                return;
+            case 1:
+                rw2Var.E(hashMap2, arrayList, hashMap, true);
+                rw2Var.N();
+                rw2Var.getNotificationCenter().k(25, new Object[0]);
+                rw2Var.getNotificationCenter().k(26, new Object[0]);
+                return;
+            case 2:
+                rw2Var.E(hashMap2, arrayList, hashMap, true);
+                return;
+            case 3:
+                rw2Var.E(hashMap2, arrayList, hashMap, true);
+                rw2Var.getNotificationCenter().k(26, new Object[0]);
+                return;
+            default:
+                rw2Var.d0 = arrayList;
+                rw2Var.e0 = hashMap2;
+                rw2Var.c0 = hashMap;
+                return;
         }
     }
 
-    @Override
-    public final boolean j() {
-        return true;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean p() {
-        return false;
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void m(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public dw2(rw2 rw2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = rw2Var;
+        this.c = hashMap;
+        this.d = arrayList;
+        this.e = hashMap2;
     }
 }

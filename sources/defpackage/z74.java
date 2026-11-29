@@ -1,35 +1,20 @@
 package defpackage;
+public final class z74 {
+    public final f84 a;
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-public final class z74 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final int b;
-    public final int[] c;
-
-    public z74(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    public z74(f84 f84Var) {
+        this.a = f84Var;
     }
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+    public final void a() {
+        f84 f84Var = this.a;
+        if (!f84Var.M) {
+            if (f84Var.U) {
+                f84Var.T.getClass();
+            } else if (!f84Var.k0) {
                 return;
-            default:
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                return;
+            }
         }
+        f84Var.h.h(2);
     }
 }

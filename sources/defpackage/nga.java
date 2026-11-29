@@ -1,70 +1,76 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class nga extends p79 {
-    public final gga a;
-    public final eja b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
+public final class nga extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final dha c;
 
-    public nga(eja ejaVar, gga ggaVar) {
-        this.b = ejaVar;
-        this.a = ggaVar;
+    public nga(dha dhaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = dhaVar;
+        this.b = z;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        boolean z;
-        boolean z2;
-        gga ggaVar = this.a;
-        int i = 0;
-        if (ggaVar.h.getAdapter() == this.b.R) {
-            int S = RecyclerView.S(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            hga hgaVar = ggaVar.x;
-            hgaVar.z1();
-            if (S <= hgaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = hl.L(2.0f);
-            }
-            if (!ggaVar.x.C1(S)) {
-                i = hl.L(2.0f);
-            }
-            rect.right = i;
-        } else if (view instanceof jja) {
-            jja jjaVar = (jja) view;
-            ggaVar.h.getClass();
-            int S2 = RecyclerView.S(jjaVar);
-            int i2 = ggaVar.x.J;
-            boolean z3 = true;
-            if (S2 < i2) {
-                z = true;
-            } else {
-                z = false;
-            }
-            jjaVar.b0 = z;
-            int i3 = S2 % i2;
-            if (i3 == 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            jjaVar.W = z2;
-            if (i3 != i2 - 1) {
-                z3 = false;
-            }
-            jjaVar.a0 = z3;
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-        } else {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        dha dhaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = dhaVar.O1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(dhaVar.y1)) {
+                    dhaVar.y1 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        dha dhaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = dhaVar.O1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        dhaVar.N1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                FrameLayout frameLayout = dhaVar.q1;
+                if (animator.equals(dhaVar.y1)) {
+                    if (!z) {
+                        dhaVar.m1.setVisibility(4);
+                        FrameLayout frameLayout2 = dhaVar.X1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        dhaVar.p1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    dhaVar.y1 = null;
+                    return;
+                }
+                return;
         }
     }
 }

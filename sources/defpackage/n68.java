@@ -1,459 +1,481 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Locale;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class n68 {
-    public TL_stories.StoryItem a = null;
-    public b6b b = null;
-    public TL_stories.StoryItem c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public CharSequence h;
-    public b7b i;
-    public b7b j;
-    public final o68 k;
+public class n68 extends FrameLayout implements tqb {
+    public oe7 E;
+    public byte F;
+    public final RectF G;
+    public final wqb a;
+    public final int b;
+    public final boolean c;
+    public final ImageReceiver d;
+    public final rc0 e;
+    public final nt1 f;
+    public final yoa h;
+    public boolean n;
+    public final um r;
+    public final um s;
+    public final um w;
+    public final o9b x;
+    public final mn y;
 
-    public n68(o68 o68Var) {
-        this.k = o68Var;
-    }
-
-    public final boolean a() {
-        b6b b6bVar = this.b;
-        if (b6bVar != null) {
-            return b6bVar.c.H0;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null) {
-            if (!storyItem.noforwards) {
-                if (storyItem.pinned) {
-                    TLRPC.Chat M0 = uc7.s1(this.k.m2).M0(Long.valueOf(-storyItem.dialogId));
-                    if (M0 != null && M0.noforwards) {
-                        return false;
-                    }
-                    return true;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final String b() {
-        o68 o68Var = this.k;
-        n68 n68Var = o68Var.y1;
-        if (n68Var.a != null) {
-            int i = (o68Var.l1 > 0L ? 1 : (o68Var.l1 == 0L ? 0 : -1));
-            int i2 = o68Var.m2;
-            if (i > 0) {
-                TLRPC.User X1 = uc7.s1(i2).X1(Long.valueOf(o68Var.l1));
-                if (lbc.p(X1) != null) {
-                    if (n68Var.f) {
-                        return String.format(Locale.US, "https://t.me/%1$s/s/live", lbc.p(X1));
-                    }
-                    return String.format(Locale.US, "https://t.me/%1$s/s/%2$s", lbc.p(X1), Integer.valueOf(n68Var.a.id));
-                }
-                return null;
-            }
-            TLRPC.Chat M0 = uc7.s1(i2).M0(Long.valueOf(-o68Var.l1));
-            if (xc2.K(M0, false) == null) {
-                return null;
-            }
-            if (n68Var.f) {
-                return String.format(Locale.US, "https://t.me/%1$s/s/live", xc2.K(M0, false));
-            }
-            return String.format(Locale.US, "https://t.me/%1$s/s/%2$s", xc2.K(M0, false), Integer.valueOf(n68Var.a.id));
-        }
-        return null;
-    }
-
-    public final String c() {
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null) {
-            return storyItem.attachPath;
-        }
-        return null;
-    }
-
-    public final String d() {
-        TLRPC.MessageMedia messageMedia;
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null && (messageMedia = storyItem.media) != null) {
-            if (messageMedia.photo != null) {
-                StringBuilder sb = new StringBuilder("photo#");
-                sb.append(this.a.media.photo.id);
-                sb.append("at");
-                return uh9.l(sb, this.a.media.photo.dc_id, "dc");
-            } else if (messageMedia.document != null) {
-                StringBuilder sb2 = new StringBuilder("doc#");
-                sb2.append(this.a.media.document.id);
-                sb2.append("at");
-                return uh9.l(sb2, this.a.media.document.dc_id, "dc");
-            } else {
-                return "unknown";
-            }
-        } else if (this.b != null) {
-            return "uploading from " + this.b.e;
-        } else {
-            return "unknown";
-        }
-    }
-
-    public final b7b e() {
-        TL_stories.StoryItem storyItem;
-        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
-        b7b b7bVar = this.i;
-        if (b7bVar == null && (storyItem = this.a) != null) {
-            TLRPC.Document document = storyItem.music;
-            b7b b7bVar2 = null;
-            if (document != null && (tL_documentAttributeAudio = (TLRPC.TL_documentAttributeAudio) hl.V(TLRPC.TL_documentAttributeAudio.class, document.attributes)) != null) {
-                String str = tL_documentAttributeAudio.title;
-                String str2 = tL_documentAttributeAudio.performer;
-                if (!TextUtils.isEmpty(str) || !TextUtils.isEmpty(str2)) {
-                    b7bVar2 = new b7b();
-                    b7bVar2.f = true;
-                    b7bVar2.g = document;
-                    if (TextUtils.isEmpty(str)) {
-                        b7bVar2.k = new SpannableStringBuilder(b7b.d()).append((CharSequence) " ").append((CharSequence) str2);
-                    } else if (TextUtils.isEmpty(str2)) {
-                        b7bVar2.k = new SpannableStringBuilder(b7b.d()).append((CharSequence) " ").append((CharSequence) str);
-                    } else {
-                        SpannableStringBuilder append = new SpannableStringBuilder(b7b.d()).append((CharSequence) " ").append((CharSequence) str2);
-                        b7bVar2.k = append;
-                        int length = append.length();
-                        b7bVar2.k.append((CharSequence) " ・ ");
-                        b7bVar2.k.setSpan(new CharacterStyle(), length, b7bVar2.k.length(), 33);
-                        b7bVar2.k.append((CharSequence) str);
-                    }
-                }
-            }
-            this.i = b7bVar2;
-            return b7bVar2;
-        }
-        return b7bVar;
-    }
-
-    public final File f() {
-        TLRPC.Photo photo;
-        if (c() != null) {
-            return new File(c());
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null) {
-            TLRPC.MessageMedia messageMedia = storyItem.media;
-            int i = 0;
-            o68 o68Var = this.k;
-            if (messageMedia != null && messageMedia.getDocument() != null) {
-                xb4.G(o68Var.m2);
-                File I = xb4.I(c6b.B(o68Var.m2, this.a));
-                if (I.exists()) {
-                    return I;
-                }
-                TLRPC.Document document = this.a.media.document;
-                if (document != null) {
-                    File I2 = xb4.I(document);
-                    if (I2.exists()) {
-                        return I2;
-                    }
-                }
-                ArrayList<TLRPC.Document> arrayList = this.a.media.alt_documents;
-                int size = arrayList.size();
-                while (i < size) {
-                    TLRPC.Document document2 = arrayList.get(i);
-                    i++;
-                    TLRPC.Document document3 = document2;
-                    if (document3 != null) {
-                        File I3 = xb4.I(document3);
-                        if (I3.exists()) {
-                            return I3;
-                        }
-                    }
-                }
-                return xb4.I(this.a.media.getDocument());
-            }
-            TLRPC.MessageMedia messageMedia2 = this.a.media;
-            if (messageMedia2 != null && (photo = messageMedia2.photo) != null) {
-                TLRPC.PhotoSize w = xb4.w(photo.sizes, Integer.MAX_VALUE, false, null, false);
-                xb4.G(o68Var.m2);
-                File J = xb4.J(w, null, true, true);
-                if (!J.exists()) {
-                    xb4.G(o68Var.m2);
-                    return xb4.J(w, null, false, true);
-                }
-                return J;
-            }
-        }
-        return null;
-    }
-
-    public final b7b g() {
-        ArrayList arrayList;
-        TLRPC.Chat M0;
-        CharSequence m2;
-        TLRPC.Chat M02;
-        CharSequence m22;
-        CharSequence m23;
-        String str;
-        b7b b7bVar = this.j;
-        if (b7bVar == null) {
-            TL_stories.StoryItem storyItem = this.a;
-            int i = 0;
-            b7b b7bVar2 = null;
-            if (storyItem != null) {
-                int i2 = this.k.m2;
-                if (storyItem.fwd_from != null) {
-                    b7bVar2 = new b7b();
-                    b7bVar2.a = i2;
-                    TL_stories.StoryFwdHeader storyFwdHeader = storyItem.fwd_from;
-                    TLRPC.Peer peer = storyFwdHeader.from;
-                    if (peer != null) {
-                        long n = wf3.n(peer);
-                        b7bVar2.b = Long.valueOf(n);
-                        if (n >= 0) {
-                            b7bVar2.k = new SpannableStringBuilder(r47.g6()).append((CharSequence) " ").append((CharSequence) lbc.r(uc7.s1(i2).X1(Long.valueOf(n))));
-                        } else {
-                            TLRPC.Chat M03 = uc7.s1(i2).M0(Long.valueOf(-n));
-                            if (xc2.V(M03)) {
-                                m23 = r47.F();
-                            } else {
-                                m23 = r47.m2();
-                            }
-                            SpannableStringBuilder append = new SpannableStringBuilder(m23).append((CharSequence) " ");
-                            if (M03 != null) {
-                                str = M03.title;
-                            } else {
-                                str = "";
-                            }
-                            b7bVar2.k = append.append((CharSequence) str);
-                        }
-                    } else if (storyFwdHeader.from_name != null) {
-                        b7bVar2.k = new SpannableStringBuilder(r47.g6()).append((CharSequence) " ").append((CharSequence) storyItem.fwd_from.from_name);
-                    }
-                    b7bVar2.f = true;
-                    TL_stories.StoryFwdHeader storyFwdHeader2 = storyItem.fwd_from;
-                    if ((storyFwdHeader2.flags & 4) != 0) {
-                        b7bVar2.c = Integer.valueOf(storyFwdHeader2.story_id);
-                    }
-                    b7bVar2.c();
-                } else if (storyItem.media_areas != null) {
-                    TL_stories.TL_mediaAreaChannelPost tL_mediaAreaChannelPost = null;
-                    while (i < storyItem.media_areas.size()) {
-                        if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaChannelPost) {
-                            tL_mediaAreaChannelPost = (TL_stories.TL_mediaAreaChannelPost) storyItem.media_areas.get(i);
-                        }
-                        i++;
-                    }
-                    if (tL_mediaAreaChannelPost != null && (M02 = uc7.s1(i2).M0(Long.valueOf(tL_mediaAreaChannelPost.channel_id))) != null) {
-                        b7bVar2 = new b7b();
-                        b7bVar2.b = Long.valueOf(-M02.id);
-                        b7bVar2.e = true;
-                        b7bVar2.a = i2;
-                        b7bVar2.f = true;
-                        b7bVar2.d = Integer.valueOf(tL_mediaAreaChannelPost.msg_id);
-                        if (xc2.V(M02)) {
-                            m22 = r47.F();
-                        } else {
-                            m22 = r47.m2();
-                        }
-                        b7bVar2.k = new SpannableStringBuilder(m22).append((CharSequence) " ").append((CharSequence) M02.title);
-                    }
-                }
-                this.j = b7bVar2;
-                return b7bVar2;
-            }
-            b6b b6bVar = this.b;
-            if (b6bVar != null) {
-                c8b c8bVar = b6bVar.c;
-                if (c8bVar != null) {
-                    if (c8bVar.n) {
-                        b7bVar2 = new b7b();
-                        b7bVar2.k = c8bVar.p;
-                        String str2 = c8bVar.s;
-                        b7bVar2.l = str2;
-                        b7bVar2.f = TextUtils.isEmpty(str2);
-                    } else if (c8bVar.u && (arrayList = c8bVar.v) != null && arrayList.size() > 0) {
-                        r47 r47Var = (r47) c8bVar.v.get(0);
-                        long p = c8b.p(r47Var);
-                        if (p < 0 && (M0 = uc7.s1(r47Var.K1).M0(Long.valueOf(-p))) != null) {
-                            b7bVar2 = new b7b();
-                            b7bVar2.b = Long.valueOf(p);
-                            b7bVar2.e = true;
-                            b7bVar2.a = r47Var.K1;
-                            b7bVar2.f = true;
-                            Boolean C = c8b.C(r47Var);
-                            if (C != null) {
-                                if (C.booleanValue()) {
-                                    i = r47Var.k.fwd_from.channel_post;
-                                } else {
-                                    i = r47Var.e1();
-                                }
-                            }
-                            b7bVar2.d = Integer.valueOf(i);
-                            if (xc2.V(M0)) {
-                                m2 = r47.F();
-                            } else {
-                                m2 = r47.m2();
-                            }
-                            b7bVar2.k = new SpannableStringBuilder(m2).append((CharSequence) " ").append((CharSequence) M0.title);
-                        }
-                    }
-                }
-                this.j = b7bVar2;
-                return b7bVar2;
-            }
-        }
-        return b7bVar;
-    }
-
-    public final boolean h() {
-        b6b b6bVar;
-        TLRPC.MessageMedia messageMedia;
-        TLRPC.Document document;
-        if (!this.e) {
-            return false;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null && (messageMedia = storyItem.media) != null && (document = messageMedia.getDocument()) != null) {
-            for (int i = 0; i < document.attributes.size(); i++) {
-                TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeVideo) && documentAttribute.nosound) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        if (this.b == null) {
-            return true;
-        }
-        return !b6bVar.c.Y;
-    }
-
-    public final boolean i(long j) {
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null) {
-            TLRPC.MessageMedia messageMedia = storyItem.media;
-            if ((messageMedia instanceof TLRPC.TL_messageMediaVideoStream) && j == ((TLRPC.TL_messageMediaVideoStream) messageMedia).call.id) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean j() {
-        String str;
-        TLRPC.MessageMedia messageMedia;
-        b6b b6bVar = this.b;
-        if (b6bVar != null) {
-            return b6bVar.s;
-        }
-        TL_stories.StoryItem storyItem = this.a;
-        if (storyItem != null && (messageMedia = storyItem.media) != null && messageMedia.getDocument() != null) {
-            TLRPC.Document document = this.a.media.getDocument();
-            if (!r47.J4(document) && !"video/mp4".equals(document.mime_type)) {
-                return false;
-            }
-            return true;
-        }
-        TL_stories.StoryItem storyItem2 = this.a;
-        if (storyItem2 == null || storyItem2.media != null || (str = storyItem2.attachPath) == null) {
-            return false;
-        }
-        return str.toLowerCase().endsWith(".mp4");
-    }
-
-    public final void k(TL_stories.StoryItem storyItem) {
+    public n68(int i, long j, wqb wqbVar, Context context) {
+        super(context);
         boolean z;
-        TLRPC.MessageMedia messageMedia;
-        this.a = storyItem;
-        this.j = null;
-        this.i = null;
-        this.b = null;
-        this.d = storyItem instanceof TL_stories.TL_storyItemSkipped;
-        this.e = j();
-        TL_stories.StoryItem storyItem2 = this.a;
-        if (storyItem2 != null && (messageMedia = storyItem2.media) != null && (messageMedia instanceof TLRPC.TL_messageMediaVideoStream)) {
+        CharSequence r;
+        long c;
+        int i2;
+        int i3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        rc0 rc0Var = new rc0((wqb) null);
+        this.e = rc0Var;
+        this.w = new um(hm.L(20.0f), 13, this, false);
+        this.x = new o9b(this);
+        this.y = new mn(320L, this, r53.h);
+        this.G = new RectF();
+        this.b = i;
+        this.a = wqbVar;
+        long j2 = 0;
+        if (j < 0) {
             z = true;
         } else {
             z = false;
         }
-        this.f = z;
+        this.c = z;
+        nt1 nt1Var = new nt1((byte) 2, context, this);
+        this.f = nt1Var;
+        this.r = new um(hm.L(17.0f), nt1Var);
+        this.s = new um(hm.L(24.0f), nt1Var);
+        nt1Var.setLeftDrawableOutside(true);
+        nt1Var.setRightDrawableOutside(true);
+        nt1Var.setTextColor(-1);
+        nt1Var.setTextSize(20);
+        nt1Var.setTypeface(hm.o());
+        nt1Var.setWidthWrapContent(true);
+        addView(nt1Var, dve.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 40.33f));
+        yoa yoaVar = new yoa(context);
+        this.h = yoaVar;
+        yoaVar.setTextSize(14);
+        yoaVar.setTextColor(-2130706433);
+        yoaVar.setGravity(1);
+        addView(yoaVar, dve.d(-2, -2.0f, 81, 16.0f, 0.0f, 16.0f, 20.66f));
+        imageReceiver.q0(hm.L(96.0f));
+        if (z) {
+            TLRPC.Chat N0 = ye7.t1(i).N0(Long.valueOf(-j));
+            if (N0 == null) {
+                r = "";
+            } else {
+                r = N0.title;
+            }
+            rc0Var.p(N0);
+            imageReceiver.U(N0, rc0Var, null);
+            c = fh3.c(N0);
+            if (N0 != null) {
+                j2 = fh3.f(N0.emoji_status);
+            }
+        } else {
+            TLRPC.User f = aec.h(i).f();
+            r = nec.r(f);
+            rc0Var.q(f);
+            imageReceiver.U(f, rc0Var, null);
+            c = fh3.c(f);
+            if (f != null) {
+                j2 = fh3.f(f.emoji_status);
+            }
+        }
+        try {
+            r = uw3.m(r, null, false, null, 0);
+        } catch (Exception unused) {
+        }
+        this.f.l(r, false);
+        this.r.j(c, false);
+        this.f.setLeftDrawable(this.r);
+        this.s.j(j2, false);
+        this.f.i(this.s);
+        if (this.c) {
+            long j3 = -j;
+            TLRPC.Chat N02 = ye7.t1(i).N0(Long.valueOf(j3));
+            TLRPC.ChatFull O0 = ye7.t1(i).O0(j3);
+            if (O0 != null && O0.participants_count > 0) {
+                boolean V = de2.V(N02);
+                yoa yoaVar2 = this.h;
+                int i4 = O0.participants_count;
+                if (V) {
+                    yoaVar2.l(nd6.H(',', "Subscribers", i4), false);
+                } else {
+                    yoaVar2.l(nd6.H(',', "Members", i4), false);
+                }
+            } else if (N02 != null && N02.participants_count > 0) {
+                boolean V2 = de2.V(N02);
+                yoa yoaVar3 = this.h;
+                int i5 = N02.participants_count;
+                if (V2) {
+                    yoaVar3.l(nd6.H(',', "Subscribers", i5), false);
+                } else {
+                    yoaVar3.l(nd6.H(',', "Members", i5), false);
+                }
+            } else {
+                boolean t0 = de2.t0(N02);
+                boolean V3 = de2.V(N02);
+                yoa yoaVar4 = this.h;
+                if (V3) {
+                    if (t0) {
+                        i3 = 2131752256;
+                    } else {
+                        i3 = 2131752267;
+                    }
+                    yoaVar4.l(nd6.M0(i3, null).toLowerCase(), false);
+                } else {
+                    if (t0) {
+                        i2 = 2131748360;
+                    } else {
+                        i2 = 2131748363;
+                    }
+                    yoaVar4.l(nd6.M0(i2, null).toLowerCase(), false);
+                }
+            }
+        } else {
+            this.h.l(nd6.M0(2131747521, null), false);
+        }
+        setWillNotDraw(false);
     }
 
-    public final void l() {
-        SpannableStringBuilder valueOf;
-        int i = 0;
-        this.g = false;
-        o68 o68Var = this.k;
-        z58 z58Var = o68Var.u0;
-        n68 n68Var = o68Var.y1;
-        b6b b6bVar = n68Var.b;
-        if (b6bVar != null) {
-            CharSequence charSequence = b6bVar.c.C0;
-            this.h = charSequence;
-            CharSequence m = pv3.m(charSequence, z58Var.b0.getPaint().getFontMetricsInt(), false, null, 0);
-            this.h = m;
-            if (m == null) {
-                valueOf = new SpannableStringBuilder();
+    public final void a(int i) {
+        int v0;
+        int v02;
+        oe7 oe7Var;
+        wqb wqbVar = this.a;
+        if (i >= 14) {
+            pe7 pe7Var = ye7.t1(aec.t0).F3;
+            if (pe7Var != null) {
+                oe7Var = pe7Var.d(i);
             } else {
-                valueOf = SpannableStringBuilder.valueOf(m);
+                oe7Var = null;
             }
-            TLRPC.User X1 = uc7.s1(o68Var.m2).X1(Long.valueOf(o68Var.l1));
-            if (o68Var.l1 < 0 || uc7.s1(o68Var.m2).m5(X1)) {
-                r47.d(valueOf, true);
-                return;
+            if (oe7Var != null) {
+                int f = oe7Var.f();
+                v0 = brb.v0(brb.p8[rc0.e(f)], wqbVar);
+                v02 = brb.v0(brb.q8[rc0.e(f)], wqbVar);
+            } else {
+                long j = i;
+                v0 = brb.v0(brb.p8[rc0.d(j)], wqbVar);
+                v02 = brb.v0(brb.q8[rc0.d(j)], wqbVar);
             }
-            return;
+        } else {
+            long j2 = i;
+            v0 = brb.v0(brb.p8[rc0.d(j2)], wqbVar);
+            v02 = brb.v0(brb.q8[rc0.d(j2)], wqbVar);
         }
-        TL_stories.StoryItem storyItem = n68Var.a;
-        if (storyItem != null) {
-            if (storyItem.translated && storyItem.translatedText != null && TextUtils.equals(storyItem.translatedLng, r3c.H0())) {
-                this.g = true;
-                TLRPC.TL_textWithEntities tL_textWithEntities = n68Var.a.translatedText;
-                String str = tL_textWithEntities.text;
-                this.h = str;
-                CharSequence m2 = pv3.m(str, z58Var.b0.getPaint().getFontMetricsInt(), false, null, 0);
-                this.h = m2;
-                if (m2 != null && tL_textWithEntities.entities != null) {
-                    SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(r47.A5(new SpannableStringBuilder(tL_textWithEntities.text), tL_textWithEntities.entities, z58Var.b0.getPaint().getFontMetricsInt(), false));
-                    SpannableStringBuilder.valueOf(pv3.m(valueOf2, z58Var.b0.getPaint().getFontMetricsInt(), false, null, 0));
-                    TLRPC.User X12 = uc7.s1(o68Var.m2).X1(Long.valueOf(o68Var.l1));
-                    if (o68Var.l1 < 0 || uc7.s1(o68Var.m2).m5(X12)) {
-                        i = 1;
-                    }
-                    if (i != 0) {
-                        r47.d(valueOf2, true);
-                    }
-                    r47.b(valueOf2, tL_textWithEntities.entities, false, true, true, false, i ^ 1);
-                    this.h = valueOf2;
-                    return;
-                }
-                return;
+        this.e.h(v0, v02);
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.s8));
+        hashSet.add(Integer.valueOf(brb.A8));
+        hashSet.add(Integer.valueOf(brb.B8));
+        hashSet.add(Integer.valueOf(brb.n6));
+        hashSet.add(Integer.valueOf(brb.qi));
+        hashSet.add(Integer.valueOf(brb.h8));
+    }
+
+    public void b(int i, boolean z) {
+        oe7 d;
+        pe7 pe7Var = ye7.t1(this.b).G3;
+        if (pe7Var == null) {
+            d = null;
+        } else {
+            d = pe7Var.d(i);
+        }
+        c(d, z);
+    }
+
+    public final void c(oe7 oe7Var, boolean z) {
+        boolean o;
+        this.E = oe7Var;
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            o = wqbVar.a();
+        } else {
+            o = brb.I.o();
+        }
+        nt1 nt1Var = this.f;
+        yoa yoaVar = this.h;
+        um umVar = this.r;
+        um umVar2 = this.s;
+        um umVar3 = this.w;
+        if (oe7Var != null) {
+            int i = oe7Var.a;
+            if (i != 0) {
+                umVar3.k(Integer.valueOf(i));
+            } else {
+                umVar3.k(Integer.valueOf(p68.z0(oe7Var.c(o))));
             }
-            String str2 = n68Var.a.caption;
-            this.h = str2;
-            CharSequence m3 = pv3.m(str2, z58Var.b0.getPaint().getFontMetricsInt(), false, null, 0);
-            this.h = m3;
-            if (m3 != null && n68Var.a.entities != null) {
-                SpannableStringBuilder valueOf3 = SpannableStringBuilder.valueOf(r47.A5(new SpannableStringBuilder(n68Var.a.caption), n68Var.a.entities, z58Var.b0.getPaint().getFontMetricsInt(), false));
-                SpannableStringBuilder.valueOf(pv3.m(valueOf3, z58Var.b0.getPaint().getFontMetricsInt(), false, null, 0));
-                TLRPC.User X13 = uc7.s1(o68Var.m2).X1(Long.valueOf(o68Var.l1));
-                if (o68Var.l1 < 0 || uc7.s1(o68Var.m2).m5(X13)) {
-                    i = 1;
+            umVar2.k(Integer.valueOf(co2.f(0.25f, oe7Var.m(brb.I.o()), -1)));
+            umVar.k(Integer.valueOf(co2.f(0.25f, oe7Var.m(brb.I.o()), -1)));
+            int f = co2.f(0.5f, oe7Var.m(o), oe7Var.n(o));
+            int i2 = brb.s8;
+            if (!brb.c1(brb.v0(i2, wqbVar))) {
+                yoaVar.setTextColor(f);
+            } else {
+                yoaVar.setTextColor(brb.C(o, brb.v0(i2, wqbVar), f, brb.v0(brb.h8, wqbVar), f));
+            }
+            nt1Var.setTextColor(-1);
+        } else {
+            int i3 = brb.s8;
+            if (hm.B(brb.v0(i3, wqbVar)) > 0.8f) {
+                umVar3.k(Integer.valueOf(brb.v0(brb.n6, wqbVar)));
+            } else if (hm.B(brb.v0(i3, wqbVar)) < 0.2f) {
+                umVar3.k(Integer.valueOf(brb.p1(0.5f, brb.v0(brb.A8, wqbVar))));
+            } else {
+                umVar3.k(Integer.valueOf(p68.z0(brb.v0(i3, wqbVar))));
+            }
+            int i4 = brb.qi;
+            umVar2.k(Integer.valueOf(brb.v0(i4, wqbVar)));
+            umVar.k(Integer.valueOf(brb.v0(i4, wqbVar)));
+            yoaVar.setTextColor(brb.v0(brb.B8, wqbVar));
+            nt1Var.setTextColor(brb.v0(brb.A8, wqbVar));
+        }
+        this.F = (byte) 0;
+        this.x.c(oe7Var, z);
+        invalidate();
+    }
+
+    public final void d(long j, boolean z, boolean z2) {
+        boolean o;
+        int i;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        um umVar = this.w;
+        if (i2 == 0) {
+            umVar.g(null, z2);
+        } else {
+            umVar.j(j, z2);
+        }
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            o = wqbVar.a();
+        } else {
+            o = brb.I.o();
+        }
+        oe7 oe7Var = this.E;
+        if (oe7Var != null) {
+            int i3 = oe7Var.a;
+            if (i3 != 0) {
+                umVar.k(Integer.valueOf(i3));
+            } else {
+                umVar.k(Integer.valueOf(p68.z0(oe7Var.c(o))));
+            }
+        } else {
+            int i4 = brb.s8;
+            if (hm.B(brb.v0(i4, wqbVar)) > 0.8f) {
+                umVar.k(Integer.valueOf(brb.v0(brb.n6, wqbVar)));
+            } else if (hm.B(brb.v0(i4, wqbVar)) < 0.2f) {
+                umVar.k(Integer.valueOf(brb.p1(0.5f, brb.w0(null, brb.A8, false))));
+            } else {
+                umVar.k(Integer.valueOf(p68.z0(brb.w0(null, i4, false))));
+            }
+        }
+        oe7 oe7Var2 = this.E;
+        um umVar2 = this.s;
+        if (oe7Var2 != null) {
+            int e = oe7Var2.e(1, wqbVar);
+            boolean o2 = this.E.o(o);
+            oe7 oe7Var3 = this.E;
+            if (o2) {
+                i = 4;
+            } else {
+                i = 2;
+            }
+            umVar2.k(Integer.valueOf(co2.f(0.5f, e, oe7Var3.e(i, wqbVar))));
+        } else {
+            umVar2.k(Integer.valueOf(brb.v0(brb.qi, wqbVar)));
+        }
+        this.F = (byte) 1;
+        if (!z2) {
+            this.y.a(z);
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        int width = getWidth();
+        RectF rectF = this.G;
+        rectF.set((getWidth() - hm.L(86.0f)) / 2.0f, getHeight() - hm.L(168.0f), (hm.L(86.0f) + width) / 2.0f, getHeight() - hm.L(82.0f));
+        sta.c(canvas, this.w, getWidth(), getHeight(), 1.0f, rectF, 1.0f);
+        if (this.n) {
+            f = 18.0f;
+        } else {
+            f = 54.0f;
+        }
+        int L = hm.L(f);
+        ImageReceiver imageReceiver = this.d;
+        imageReceiver.q0(L);
+        imageReceiver.k0(rectF);
+        imageReceiver.h(canvas, null);
+        float width2 = (rectF.width() / 2.0f) + hm.L(4.0f);
+        if (this.n) {
+            f2 = 22.0f;
+        } else {
+            f2 = 58.0f;
+        }
+        float L2 = hm.L(f2);
+        canvas.drawRoundRect(rectF.centerX() - width2, rectF.centerY() - width2, rectF.centerX() + width2, rectF.centerY() + width2, L2, L2, this.x.a(rectF));
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e(long j, boolean z, boolean z2) {
+        boolean o;
+        int j2;
+        int[] iArr;
+        um umVar = this.s;
+        umVar.j(j, z2);
+        umVar.m(z, z2);
+        wqb wqbVar = this.a;
+        if (wqbVar != null) {
+            o = wqbVar.a();
+        } else {
+            o = brb.I.o();
+        }
+        oe7 oe7Var = this.E;
+        if (oe7Var != null) {
+            int h = oe7Var.h(o);
+            boolean o2 = this.E.o(o);
+            oe7 oe7Var2 = this.E;
+            if (o2) {
+                if (o) {
+                    iArr = oe7Var2.h;
+                } else {
+                    iArr = oe7Var2.g;
                 }
-                if (i != 0) {
-                    r47.d(valueOf3, true);
+                j2 = iArr[4];
+            } else {
+                j2 = oe7Var2.j(o);
+            }
+            umVar.k(Integer.valueOf(co2.f(0.5f, h, j2)));
+        } else {
+            umVar.k(Integer.valueOf(brb.v0(brb.qi, wqbVar)));
+        }
+        this.F = (byte) 2;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w.a();
+        this.d.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w.b();
+        this.d.K();
+    }
+
+    public void setForum(boolean z) {
+        if (this.n != z) {
+            invalidate();
+        }
+        this.n = z;
+    }
+
+    @Override
+    public final void updateColors() {
+        um umVar;
+        um umVar2;
+        nt1 nt1Var;
+        yoa yoaVar;
+        boolean o;
+        int j;
+        int[] iArr;
+        int e;
+        um umVar3 = this.w;
+        if (umVar3 != null && (umVar = this.s) != null && (umVar2 = this.r) != null && (nt1Var = this.f) != null && (yoaVar = this.h) != null) {
+            wqb wqbVar = this.a;
+            try {
+                if (wqbVar != null) {
+                    o = wqbVar.a();
+                } else {
+                    o = brb.I.o();
                 }
-                r47.b(valueOf3, n68Var.a.entities, false, true, true, false, i ^ 1);
-                this.h = valueOf3;
+                oe7 oe7Var = this.E;
+                if (oe7Var != null) {
+                    int i = oe7Var.a;
+                    if (i != 0) {
+                        umVar3.k(Integer.valueOf(i));
+                    } else {
+                        umVar3.k(Integer.valueOf(p68.z0(oe7Var.c(o))));
+                    }
+                    umVar2.k(Integer.valueOf(co2.f(0.25f, this.E.m(brb.I.o()), -1)));
+                    byte b = this.F;
+                    if (b == 1) {
+                        int e2 = this.E.e(1, wqbVar);
+                        boolean o2 = this.E.o(o);
+                        oe7 oe7Var2 = this.E;
+                        if (o2) {
+                            e = oe7Var2.e(4, wqbVar);
+                        } else {
+                            e = oe7Var2.e(2, wqbVar);
+                        }
+                        umVar.k(Integer.valueOf(co2.f(0.5f, e2, e)));
+                    } else {
+                        oe7 oe7Var3 = this.E;
+                        if (b == 2) {
+                            int h = oe7Var3.h(o);
+                            boolean o3 = this.E.o(o);
+                            oe7 oe7Var4 = this.E;
+                            if (o3) {
+                                if (o) {
+                                    iArr = oe7Var4.h;
+                                } else {
+                                    iArr = oe7Var4.g;
+                                }
+                                j = iArr[4];
+                            } else {
+                                j = oe7Var4.j(o);
+                            }
+                            umVar.k(Integer.valueOf(co2.f(0.5f, h, j)));
+                        } else {
+                            umVar.k(Integer.valueOf(co2.f(0.25f, oe7Var3.m(brb.I.o()), -1)));
+                        }
+                    }
+                    int f = co2.f(0.5f, this.E.m(o), this.E.n(o));
+                    int i2 = brb.s8;
+                    if (!brb.c1(brb.v0(i2, wqbVar))) {
+                        yoaVar.setTextColor(f);
+                    } else {
+                        yoaVar.setTextColor(brb.C(o, brb.v0(i2, wqbVar), f, brb.v0(brb.h8, wqbVar), f));
+                    }
+                    nt1Var.setTextColor(-1);
+                } else {
+                    int i3 = brb.s8;
+                    if (hm.B(brb.v0(i3, wqbVar)) > 0.8f) {
+                        umVar3.k(Integer.valueOf(brb.v0(brb.n6, wqbVar)));
+                    } else if (hm.B(brb.v0(i3, wqbVar)) < 0.2f) {
+                        umVar3.k(Integer.valueOf(brb.p1(0.5f, brb.v0(brb.A8, wqbVar))));
+                    } else {
+                        umVar3.k(Integer.valueOf(p68.z0(brb.v0(i3, wqbVar))));
+                    }
+                    int i4 = brb.qi;
+                    umVar.k(Integer.valueOf(brb.v0(i4, wqbVar)));
+                    umVar2.k(Integer.valueOf(brb.v0(i4, wqbVar)));
+                    yoaVar.setTextColor(brb.v0(brb.B8, wqbVar));
+                    nt1Var.setTextColor(brb.v0(brb.A8, wqbVar));
+                }
+                invalidate();
+            } catch (Exception e3) {
+                fd4.g(e3, true);
             }
         }
     }

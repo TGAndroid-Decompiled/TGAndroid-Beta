@@ -1,130 +1,70 @@
 package defpackage;
 
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public abstract class q52 extends yc8 {
-    public final ChatAttachAlertPhotoLayout a;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class q52 extends na9 {
+    public final byte a;
+    public final t52 b;
 
-    public q52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public q52(t52 t52Var, byte b) {
+        this.a = b;
+        this.b = t52Var;
     }
 
     @Override
-    public final int D(int i, oec oecVar) {
-        boolean z;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        i52 i52Var = chatAttachAlertPhotoLayout.r;
-        i52 i52Var2 = chatAttachAlertPhotoLayout.F;
-        n12 n12Var = chatAttachAlertPhotoLayout.b;
-        if (n12Var.P3 < 0 || ChatAttachAlertPhotoLayout.t1.size() < n12Var.P3 || w(i)) {
-            boolean z2 = ChatAttachAlertPhotoLayout.r1;
-            no6 c0 = chatAttachAlertPhotoLayout.c0(i);
-            if (c0 != null && !chatAttachAlertPhotoLayout.X(c0)) {
-                int i2 = 1;
-                if (ChatAttachAlertPhotoLayout.t1.size() + 1 <= chatAttachAlertPhotoLayout.h0()) {
-                    int Q = chatAttachAlertPhotoLayout.Q(c0, -1);
-                    if (Q == -1) {
-                        Q = ChatAttachAlertPhotoLayout.u1.indexOf(Integer.valueOf(c0.C));
-                        z = true;
-                    } else {
-                        c0.s = null;
-                        z = false;
-                    }
-                    c0.s = oecVar;
-                    int childCount = i52Var2.getChildCount();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= childCount) {
-                            break;
-                        }
-                        View childAt = i52Var2.getChildAt(i3);
-                        if ((childAt instanceof d88) && ((Integer) childAt.getTag()).intValue() == i) {
-                            if ((n12Var.Z1 instanceof zu1) && n12Var.Q3) {
-                                ((d88) childAt).b(Q, z, false);
-                            } else {
-                                ((d88) childAt).b(-1, z, false);
-                            }
-                        } else {
-                            i3++;
-                        }
-                    }
-                    int childCount2 = i52Var.getChildCount();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= childCount2) {
-                            break;
-                        }
-                        View childAt2 = i52Var.getChildAt(i4);
-                        if ((childAt2 instanceof d88) && ((Integer) childAt2.getTag()).intValue() == i) {
-                            if ((n12Var.Z1 instanceof zu1) && n12Var.Q3) {
-                                ((d88) childAt2).b(Q, z, false);
-                            } else {
-                                ((d88) childAt2).b(-1, z, false);
-                            }
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (!z) {
-                        i2 = 2;
-                    }
-                    n12Var.G1(i2);
-                    return Q;
+    public final void a(RecyclerView recyclerView, int i) {
+        e99 e99Var;
+        byte b = this.a;
+        t52 t52Var = this.b;
+        boolean z = true;
+        switch (b) {
+            case 0:
+                fv fvVar = t52Var.M;
+                if (i == 0) {
+                    z = false;
                 }
-            }
+                t52Var.I = z;
+                if (!z && t52Var.G != null) {
+                    t52Var.G = null;
+                }
+                if (i == 0) {
+                    int L = hm.L(13.0f);
+                    o22 o22Var = t52Var.b;
+                    int i2 = o22Var.t0;
+                    if (((o22Var.Y3[0] - i2) - L) + i2 < a.getCurrentActionBarHeight() && (e99Var = (e99) fvVar.L(0)) != null) {
+                        View view = e99Var.a;
+                        if (view.getTop() > 0) {
+                            fvVar.y0(0, view.getTop(), null);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (i == 1 && t52Var.d0 && t52Var.e0) {
+                    hm.t1(t52Var.b.getCurrentFocus());
+                    return;
+                }
+                return;
         }
-        return -1;
     }
 
     @Override
-    public final int G() {
-        return ChatAttachAlertPhotoLayout.t1.size();
-    }
-
-    @Override
-    public final boolean O() {
-        n12 n12Var = this.a.b;
-        if (n12Var != null && n12Var.c2) {
-            return true;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                t52 t52Var = this.b;
+                t52Var.h0();
+                if (t52Var.G != null) {
+                    t52Var.H += i2;
+                }
+                t52Var.b.I1(t52Var, i2);
+                return;
+            default:
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final int S(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.r1;
-        no6 c0 = this.a.c0(i);
-        if (c0 == null) {
-            return -1;
-        }
-        return ChatAttachAlertPhotoLayout.u1.indexOf(Integer.valueOf(c0.C));
-    }
-
-    @Override
-    public final ArrayList d() {
-        return ChatAttachAlertPhotoLayout.u1;
-    }
-
-    @Override
-    public final void m() {
-        boolean z = ChatAttachAlertPhotoLayout.r1;
-        this.a.y0();
-    }
-
-    @Override
-    public final HashMap u() {
-        return ChatAttachAlertPhotoLayout.t1;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        boolean z = ChatAttachAlertPhotoLayout.r1;
-        no6 c0 = this.a.c0(i);
-        if (c0 != null && ChatAttachAlertPhotoLayout.t1.containsKey(Integer.valueOf(c0.C))) {
-            return true;
-        }
-        return false;
     }
 }

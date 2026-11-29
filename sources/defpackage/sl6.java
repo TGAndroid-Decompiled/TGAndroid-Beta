@@ -1,37 +1,28 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class sl6 implements Comparable {
-    public final long a;
-    public final long b;
-    public final long c;
+import android.view.View;
+public final class sl6 implements Runnable {
+    public final cm6 a;
 
-    public sl6(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public sl6(cm6 cm6Var) {
+        this.a = cm6Var;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((sl6) obj).a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run() {
+        cm6 cm6Var = this.a;
+        if (cm6Var.b == null) {
+            return;
         }
-        if (!(obj instanceof sl6)) {
-            return false;
+        for (int i = 0; i < cm6Var.b.getChildCount(); i++) {
+            View childAt = cm6Var.b.getChildAt(i);
+            if (childAt instanceof zl6) {
+                zl6 zl6Var = (zl6) childAt;
+                if (zl6Var.J) {
+                    zl6Var.b(zl6Var.n, zl6Var.r);
+                }
+            }
         }
-        sl6 sl6Var = (sl6) obj;
-        if (this.a == sl6Var.a && this.b == sl6Var.b && this.c == sl6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
+        hm.d3(this, 500L);
     }
 }

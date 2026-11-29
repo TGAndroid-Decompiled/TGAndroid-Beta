@@ -1,68 +1,55 @@
 package defpackage;
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
-public final class vw3 extends TimerTask {
-    public final byte a;
-    public final Object b;
+import android.view.View;
+public final class vw3 implements Runnable {
+    public final int a;
+    public final int b;
+    public final yw3 c;
 
-    public vw3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vw3(yw3 yw3Var, int i, int i2) {
+        this.c = yw3Var;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
     public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new lw3(this, (byte) 2));
-                return;
-            case 1:
-                if (((sf6) obj).O != null) {
-                    hl.c3(new z96(this, (byte) 7));
-                    return;
-                }
-                return;
-            case 2:
-                hl.c3(new ge7(this, (byte) 24));
-                return;
-            case 3:
-                try {
-                    Socket socket = ((c59) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        return;
+        bd2 bd2Var;
+        zv1 zv1Var;
+        yw3 yw3Var = this.c;
+        wr1 wr1Var = yw3Var.I;
+        if (yw3Var.n) {
+            int i = 0;
+            while (true) {
+                if (i < wr1Var.getChildCount()) {
+                    View childAt = wr1Var.getChildAt(i);
+                    if (childAt instanceof bd2) {
+                        bd2Var = (bd2) childAt;
+                        String V1 = bd2Var.getMessageObject().V1();
+                        if (V1 == null) {
+                            V1 = bd2Var.getMessageObject().k.message;
+                        }
+                        if (bd2Var.getPhotoImage().E() && V1 != null && bd2Var.getMessageObject().e1() == this.a) {
+                            break;
+                        }
                     }
-                    return;
-                } catch (Throwable unused) {
-                    return;
+                    i++;
+                } else {
+                    bd2Var = null;
+                    break;
                 }
-            default:
-                bu6 bu6Var = (bu6) obj;
-                ArrayDeque arrayDeque = bu6Var.h;
-                if (!arrayDeque.isEmpty() && bu6Var.k == null && bu6Var.b != 0) {
-                    v99 v99Var = bu6Var.c;
-                    int[] e = qd1.e(arrayDeque);
-                    v99Var.getClass();
-                    xve.e("Must be called from the main thread.");
-                    if (!v99Var.w()) {
-                        basePendingResult = v99.t();
-                    } else {
-                        hed hedVar = new hed(v99Var, e);
-                        v99.x(hedVar);
-                        basePendingResult = hedVar;
+            }
+            if (bd2Var != null && (zv1Var = yw3Var.a) != null) {
+                zv1Var.ib(bd2Var);
+                String V12 = bd2Var.getMessageObject().V1();
+                if (!py3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !bd2Var.getMessageObject().V3() && !bd2Var.getMessageObject().F2()) {
+                    try {
+                        bd2Var.performHapticFeedback(3);
+                    } catch (Exception unused) {
                     }
-                    bu6Var.k = basePendingResult;
-                    basePendingResult.i(new baf(bu6Var, (byte) 1));
-                    arrayDeque.clear();
-                    return;
                 }
-                return;
+                yw3Var.n(bd2Var, this.b, false, true);
+            }
         }
     }
 }

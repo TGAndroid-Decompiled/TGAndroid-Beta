@@ -1,60 +1,97 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.util.Pair;
+import java.util.List;
+import java.util.Random;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class tv1 implements Runnable {
-    public final byte a = 1;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final int e;
-    public final Object f;
+public final class tv1 implements ResultCallback, fe {
+    public final int a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public tv1(int i, int i2, long j, String str, boolean z) {
-        this.f = str;
-        this.b = i;
-        this.c = z;
-        this.d = j;
-        this.e = i2;
+    public tv1(xv1 xv1Var, j04 j04Var, boolean z, lj7 lj7Var, int i) {
+        this.c = xv1Var;
+        this.d = j04Var;
+        this.b = z;
+        this.e = lj7Var;
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                ((ChatActivityEnterView) obj).F1(this.c, this.b, this.e, this.d, false);
-                return;
-            default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i2 = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                final int i3 = this.e;
-                final long j = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() {
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        hl.c3(new uv1(tLObject, i2, z, j, i3, str));
-                    }
-                });
-                return;
+    public final void onComplete(Object obj) {
+        xv1 xv1Var = (xv1) this.c;
+        j04 j04Var = (j04) this.d;
+        lj7 lj7Var = (lj7) this.e;
+        Pair pair = (Pair) obj;
+        if (pair != null) {
+            long longValue = ((Long) pair.first).longValue();
+            Bitmap bitmap = ((fyc) pair.second).a;
+            j04 j04Var2 = xv1Var.f;
+            if (j04Var2 != null && longValue == j04Var2.h(xv1Var.q ? 1 : 0) && bitmap != null) {
+                ValueAnimator valueAnimator = xv1Var.i;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                int i = j04Var.j(this.b ? 1 : 0).settings.intensity;
+                List list = ((fyc) pair.second).b;
+                lj7Var.R = list;
+                long j = xv1Var.G.pb;
+                if (list != null) {
+                    lj7Var.S = new Random(j).nextInt(lj7Var.R.size());
+                }
+                lj7Var.r(i, bitmap);
+                lj7Var.s(this.a);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                xv1Var.i = ofFloat;
+                ofFloat.addUpdateListener(new sv1(lj7Var, (byte) 2));
+                xv1Var.i.setDuration(250L);
+                xv1Var.i.start();
+            }
         }
     }
 
-    public tv1(ChatActivityEnterView chatActivityEnterView, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.c = z;
-        this.b = i;
-        this.e = i2;
-        this.d = j;
+    @Override
+    public final void v(ie ieVar, int i) {
+        String charSequence;
+        t94 t94Var = (t94) this.c;
+        p94 p94Var = (p94) this.d;
+        s67 s67Var = (s67) this.e;
+        if (p94Var.getText().toString().length() > this.a) {
+            hm.z3(p94Var);
+            return;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {p94Var.getText()};
+        tL_textWithEntities.entities = iu6.d0(t94Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
+        }
+        tL_textWithEntities.text = charSequence;
+        t94Var.a(s67Var, tL_textWithEntities, this.b);
+        ieVar.dismiss();
+    }
+
+    @Override
+    public final void onError(TLRPC.TL_error tL_error) {
+    }
+
+    public tv1(t94 t94Var, p94 p94Var, int i, s67 s67Var, boolean z) {
+        this.c = t94Var;
+        this.d = p94Var;
+        this.a = i;
+        this.e = s67Var;
+        this.b = z;
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

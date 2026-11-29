@@ -1,21 +1,46 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class vd8 extends q26 {
-    public TextView N;
-    public TextView O;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.ui.PhotoViewer;
+public final class vd8 extends ojc {
+    private final Path h0;
+    public final xm0 i0;
+    public final PhotoViewer j0;
 
-    @Override
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        yob.X(textView, aob.j5, null);
+    public vd8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.j0 = photoViewer;
+        this.h0 = new Path();
+        this.i0 = new xm0(photoViewer.c0, this, 0, false);
     }
 
     @Override
-    public void setSize(int i) {
+    public final void b(Canvas canvas, RectF rectF) {
+        canvas.save();
+        canvas.clipRect(rectF);
+        PhotoViewer photoViewer = this.j0;
+        canvas.translate((-getX()) - photoViewer.X7.getX(), (-getY()) - photoViewer.X7.getY());
+        photoViewer.P(canvas, this.i0, -14803426, 855638016, false, true, false);
+        canvas.restore();
+    }
+
+    @Override
+    public final void invalidate() {
+        byte b;
+        if (rha.Z && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.j0.f0.invalidate();
+        }
     }
 }

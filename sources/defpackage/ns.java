@@ -1,93 +1,79 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ns implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final byte d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ns extends LinearLayout implements tqb {
+    public static final int h = 0;
+    public Paint a;
+    public Paint b;
+    public ms c;
+    public TextView d;
+    public float e;
+    public boolean f;
 
-    public ns(qs qsVar, byte b) {
-        this(qsVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = qsVar;
-                this(qsVar.c);
-                return;
-            default:
-                this.e = qsVar;
-                return;
-        }
+    public final void a(float f) {
+        this.e = f;
+        this.f = true;
+        TextView textView = this.d;
+        int w0 = brb.w0(null, brb.G6, false);
+        int i = brb.I6;
+        textView.setTextColor(co2.f(f, w0, brb.w0(null, i, false)));
+        Paint paint = this.a;
+        paint.setColor(co2.f(f, co2.p(brb.w0(null, brb.M6, false), 63), brb.w0(null, i, false)));
+        paint.setStrokeWidth(Math.max(2, hm.L(hm.R1(0.5f, 2.0f, f))));
+        invalidate();
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
+    public final void b(boolean z, boolean z2) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((qs) obj).f(i);
-                    break;
-                case 1:
-                    f = ((qs) obj).i(i);
-                    break;
-                default:
-                    f = ((ss) obj).b[i];
-                    break;
-            }
-            this.b++;
-            this.c = true;
-            return f;
-        }
-        lq5.n();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((qs) obj).g(i);
-                    break;
-                case 1:
-                    ((qs) obj).g(i);
-                    break;
-                default:
-                    ((ss) obj).h(i);
-                    break;
-            }
-            this.a--;
-            this.c = false;
+        float f2 = this.e;
+        if (f == f2 && z2) {
             return;
         }
-        grb.i("Call next() before removing an element.");
+        if (z2) {
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+            duration.setInterpolator(mu3.e);
+            duration.addUpdateListener(new g0(this, (byte) 7));
+            duration.start();
+            return;
+        }
+        a(f);
     }
 
-    public ns(ss ssVar) {
-        this(ssVar.c);
-        this.d = (byte) 2;
-        this.e = ssVar;
+    @Override
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = hm.P;
+        ms msVar = this.c;
+        rectF.set(msVar.getLeft() + strokeWidth, msVar.getTop() + strokeWidth, msVar.getRight() - strokeWidth, msVar.getBottom() - strokeWidth);
+        canvas.drawRoundRect(rectF, hm.L(18.0f), hm.L(18.0f), this.b);
+        super.draw(canvas);
+        canvas.drawRoundRect(rectF, hm.L(18.0f), hm.L(18.0f), paint);
     }
 
-    public ns(int i) {
-        this.a = i;
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.f && this.d != null) {
+                a(this.e);
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

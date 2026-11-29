@@ -1,26 +1,45 @@
 package defpackage;
 
-import java.util.TimerTask;
-public final class sg6 extends TimerTask {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class sg6 extends AnimatorListenerAdapter {
     public final byte a;
-    public final tg6 b;
+    public final rj6 b;
 
-    public sg6(tg6 tg6Var, byte b) {
+    public sg6(rj6 rj6Var, byte b) {
         this.a = b;
-        this.b = tg6Var;
+        this.b = rj6Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rj6 rj6Var = this.b;
+        switch (b) {
             case 0:
-                hl.c3(new z96(this, (byte) 8));
-                return;
-            default:
-                if (this.b.U != null) {
-                    hl.c3(new z96(this, (byte) 9));
+                if (rj6Var.d == animator) {
+                    rj6Var.d = null;
                     return;
                 }
+                return;
+            default:
+                rj6Var.c.setVisibility(8);
+                if (rj6Var.d == animator) {
+                    rj6Var.d = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
                 return;
         }
     }

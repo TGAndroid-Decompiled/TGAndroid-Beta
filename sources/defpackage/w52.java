@@ -1,45 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class w52 {
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public final Object e;
-    public final Object f;
-    public Object g;
-    public final Object h;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class w52 implements hk, k99, z6d {
+    public final byte a;
+    public final ChatAttachAlertPhotoLayout b;
 
-    public w52(Context context, aj3 aj3Var) {
-        this.b = -1;
-        this.c = -1;
-        this.d = -1;
-        this.h = new int[]{Integer.MAX_VALUE, 0};
-        this.e = context;
-        this.f = aj3Var;
+    public w52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    public static float b(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    @Override
+    public final void b(float f) {
+        boolean z = ChatAttachAlertPhotoLayout.x1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        t62 t62Var = chatAttachAlertPhotoLayout.Q;
+        if (t62Var != null) {
+            chatAttachAlertPhotoLayout.C0 = f;
+            t62Var.setZoom(f);
         }
-        return 1000.0f / f;
+        chatAttachAlertPhotoLayout.x0(true);
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w52.a():void");
+    @Override
+    public final boolean d(int i, View view) {
+        boolean z = ChatAttachAlertPhotoLayout.x1;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        o22 o22Var = chatAttachAlertPhotoLayout.b;
+        if (!o22Var.Q2) {
+            if (i == 0 && chatAttachAlertPhotoLayout.U0 == chatAttachAlertPhotoLayout.V0) {
+                m22 m22Var = o22Var.W3;
+                if (m22Var != null) {
+                    m22Var.H0(0, false, true, 0, 0, 0L, o22Var.b1(), false, 0L);
+                }
+                return true;
+            } else if (view instanceof ma8) {
+                bb9 bb9Var = chatAttachAlertPhotoLayout.J;
+                boolean z2 = !((ma8) view).a();
+                chatAttachAlertPhotoLayout.L = z2;
+                bb9Var.d(i, view, z2);
+            }
+        }
+        return false;
     }
 
-    public w52(c62 c62Var, ArrayList arrayList) {
-        this.h = c62Var;
-        this.e = new ArrayList();
-        this.g = new HashMap();
-        this.f = arrayList;
-        a();
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
+            case 0:
+                boolean z2 = ChatAttachAlertPhotoLayout.x1;
+                o22 o22Var = chatAttachAlertPhotoLayout.b;
+                o22Var.F0();
+                o22Var.W3.H0(7, false, z, i, 0, 0L, o22Var.b1(), false, 0L);
+                return;
+            default:
+                boolean z3 = ChatAttachAlertPhotoLayout.x1;
+                o22 o22Var2 = chatAttachAlertPhotoLayout.b;
+                o22Var2.F0();
+                o22Var2.W3.H0(4, true, z, i, 0, 0L, o22Var2.b1(), false, 0L);
+                return;
+        }
     }
 }

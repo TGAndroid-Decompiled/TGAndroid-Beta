@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.webkit.WebView;
-import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-public interface fzc {
-    String[] O0();
+import java.io.File;
+public final class fzc {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
 
-    WebViewProviderBoundaryInterface createWebView(WebView webView);
-
-    StaticsBoundaryInterface getStatics();
+    public fzc(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
+    }
 }

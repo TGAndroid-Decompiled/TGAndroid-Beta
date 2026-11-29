@@ -1,28 +1,18 @@
 package defpackage;
-public final class aqb implements hqb {
-    public boolean a;
-    public final zu1 b;
 
-    public aqb(zu1 zu1Var, boolean z) {
-        this.b = zu1Var;
-        this.a = z;
+import org.telegram.messenger.voip.OrientationHelper;
+public final class aqb extends OrientationHelper {
+    public final cqb a;
+
+    public aqb(cqb cqbVar) {
+        this.a = cqbVar;
     }
 
     @Override
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean s() {
-        return true;
-    }
-
-    @Override
-    public final void w(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        xu1 xu1Var = this.b.Ba;
-        xu1Var.q(xu1Var.f, xu1Var.g, z, Boolean.valueOf(z2), false);
+    public final void onOrientationUpdate(int i) {
+        cqb cqbVar = this.a;
+        if (!cqbVar.x) {
+            cqbVar.f();
+        }
     }
 }

@@ -1,13 +1,17 @@
 package defpackage;
+public final class r5f implements et7 {
+    public static final r5f a = new Object();
 
-import sun.misc.Unsafe;
-public abstract class r5f {
-    public static boolean a(Unsafe unsafe, rod rodVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(rodVar, j, obj, obj2)) {
-            if (unsafe.getObject(rodVar, j) != obj && unsafe.getObject(rodVar, j) != obj) {
-                return false;
-            }
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

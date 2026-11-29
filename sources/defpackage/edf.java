@@ -1,41 +1,42 @@
 package defpackage;
-public final class edf extends ljf {
-    private static final edf zzb;
-    private int zzd;
-    private long zze;
-    private rjf zzf;
-    private rjf zzg;
 
-    static {
-        edf edfVar = new edf();
-        zzb = edfVar;
-        ljf.e(edf.class, edfVar);
-    }
-
-    public edf() {
-        pkf pkfVar = pkf.d;
-        this.zzf = pkfVar;
-        this.zzg = pkfVar;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class edf extends w15 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
+        if (queryLocalInterface instanceof pfd) {
+            return (pfd) queryLocalInterface;
+        }
+        return new e7d(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
     }
 
     @Override
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new kjf(zzb);
-                }
-                return new edf();
-            }
-            return new ilf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        return (byte) 1;
+    public final da4[] f() {
+        return kmd.e;
+    }
+
+    @Override
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

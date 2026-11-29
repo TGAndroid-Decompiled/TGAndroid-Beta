@@ -1,53 +1,97 @@
 package defpackage;
-public final class i83 extends yfb implements is4 {
-    public final byte a;
-    public byte b;
-    public boolean c;
-    public final o83 d;
-    public final int e;
-    public Object f;
 
-    public i83(o83 o83Var, int i, zw2 zw2Var, byte b) {
-        super(2, zw2Var);
-        this.a = b;
-        this.d = o83Var;
-        this.e = i;
-    }
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+public final class i83 extends sg0 {
+    public v83 a;
+    public byte[] b;
+    public int c;
+    public int d;
 
     @Override
-    public final zw2 create(Object obj, zw2 zw2Var) {
-        byte b = this.a;
-        int i = this.e;
-        o83 o83Var = this.d;
-        switch (b) {
-            case 0:
-                i83 i83Var = new i83(o83Var, i, zw2Var, (byte) 0);
-                i83Var.c = ((Boolean) obj).booleanValue();
-                return i83Var;
-            default:
-                i83 i83Var2 = new i83(o83Var, i, zw2Var, (byte) 1);
-                i83Var2.c = ((Boolean) obj).booleanValue();
-                return i83Var2;
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
         }
+        this.a = null;
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        g9c g9cVar = g9c.a;
-        Boolean bool = (Boolean) obj;
-        bool.booleanValue();
-        zw2 zw2Var = (zw2) obj2;
-        switch (b) {
-            case 0:
-                return ((i83) create(bool, zw2Var)).invokeSuspend(g9cVar);
-            default:
-                return ((i83) create(bool, zw2Var)).invokeSuspend(g9cVar);
+    public final Uri getUri() {
+        v83 v83Var = this.a;
+        if (v83Var != null) {
+            return v83Var.a;
         }
+        return null;
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i83.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final long open(v83 v83Var) {
+        byte[] decode;
+        transferInitializing(v83Var);
+        this.a = v83Var;
+        Uri uri = v83Var.a;
+        long j = v83Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        kze.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = ifc.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length == 2) {
+            String str2 = split[1];
+            if (split[0].contains(";base64")) {
+                try {
+                    decode = Base64.decode(str2, 0);
+                    this.b = decode;
+                } catch (IllegalArgumentException e) {
+                    throw new q08(b10.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+                }
+            } else {
+                decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+                this.b = decode;
+            }
+            long j2 = v83Var.e;
+            if (j2 <= decode.length) {
+                int i = (int) j2;
+                this.c = i;
+                int length = decode.length - i;
+                this.d = length;
+                int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+                if (i2 != 0) {
+                    this.d = (int) Math.min(length, j);
+                }
+                transferStarted(v83Var);
+                if (i2 != 0) {
+                    return j;
+                }
+                return this.d;
+            }
+            this.b = null;
+            throw new s83(2008);
+        }
+        throw new q08("Unexpected URI format: " + normalizeScheme, null, true, 0);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = ifc.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

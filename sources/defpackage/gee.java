@@ -1,17 +1,33 @@
 package defpackage;
-public final class gee implements zq7 {
-    public static final gee a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)));
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class gee {
+    public static final hg6 i = new hg6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final uca a;
+    public final yld b;
+    public final red c;
+    public Long e;
+    public h8c g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+
+    public gee(Context context, tb4 tb4Var, uca ucaVar, yld yldVar, red redVar) {
+        this.a = ucaVar;
+        this.b = yldVar;
+        this.c = redVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a(final ybf ybfVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.y6e.run():void");
+            }
+        });
     }
 }

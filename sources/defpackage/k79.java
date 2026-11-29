@@ -1,38 +1,52 @@
 package defpackage;
 
-import android.database.Observable;
-public final class k79 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class k79 extends j79 {
+    public final m79 g0;
+
+    public k79(m79 m79Var, j79 j79Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(j79Var, m79Var.l, m79Var.w, reactionCount, z, m79Var.y);
+        this.g0 = m79Var;
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((l79) ((Observable) this).mObservers.get(size)).a();
-        }
+    @Override
+    public final float j() {
+        return this.g0.a;
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((l79) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
+    @Override
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
     }
 
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((l79) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
+    @Override
+    public final boolean l() {
+        return this.g0.x.O3();
     }
 
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((l79) ((Observable) this).mObservers.get(size)).d(i, i2);
+    @Override
+    public final boolean m() {
+        m79 m79Var = this.g0;
+        int e1 = m79Var.x.e1();
+        long c1 = m79Var.x.c1();
+        h79 h79Var = h79.B;
+        if (h79Var != null) {
+            int i = h79Var.a;
+            if (i == 2 || i == 0) {
+                long j = h79Var.o;
+                if (((j != 0 && c1 == j) || e1 == h79Var.n) && h79Var.p.equals(this.r)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return false;
     }
 
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((l79) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    @Override
+    public final void n() {
+        this.g0.E.remove(this.r);
     }
 }

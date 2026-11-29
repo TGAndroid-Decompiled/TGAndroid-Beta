@@ -1,54 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.util.ArrayList;
-public final class r4b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final fp b;
-    public final int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
+public final class r4b extends df0 {
+    public final wqb H;
+    public final t4b I;
 
-    public r4b(fp fpVar, int i, byte b) {
-        this.a = b;
-        this.b = fpVar;
-        this.c = i;
+    public r4b(t4b t4bVar, Context context, wqb wqbVar) {
+        super(context);
+        this.I = t4bVar;
+        this.H = wqbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        fp fpVar = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                ((ArrayList) fpVar.d).set(i, f);
-                return;
-            case 1:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                ((ArrayList) fpVar.e).set(i, f2);
-                return;
-            case 2:
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                ((ArrayList) fpVar.f).set(i, f3);
-                return;
-            case 3:
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                ((ArrayList) fpVar.d).set(i, f4);
-                return;
-            case 4:
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                ((ArrayList) fpVar.e).set(i, f5);
-                return;
-            default:
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                ((ArrayList) fpVar.f).set(i, f6);
-                return;
+    public final void onDraw(Canvas canvas) {
+        int L;
+        t4b t4bVar = this.I;
+        n9b n9bVar = t4bVar.r;
+        n4b n4bVar = t4bVar.w;
+        if (n4bVar != null && (n4bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            float L2 = hm.L(1.0f);
+            n9bVar.F.set(L2, L2, getMeasuredWidth() - L, getMeasuredHeight() - L);
+            n9bVar.a = false;
+            n9bVar.b = false;
+            n9bVar.v = true;
+            n9bVar.o = false;
+            n9bVar.z = 1;
+            n9bVar.J = this.H;
+            q9b.h(0L, canvas, this.a, n9bVar);
+            return;
         }
+        super.onDraw(canvas);
     }
 }

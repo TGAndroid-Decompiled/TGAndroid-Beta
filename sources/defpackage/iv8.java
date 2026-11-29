@@ -1,72 +1,146 @@
 package defpackage;
 
-import android.graphics.RectF;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
 public final class iv8 {
     public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final mm f;
-    public final mm g;
-    public final mm h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+    public boolean b;
+    public boolean c;
+    public int e;
+    public long f;
+    public int g;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public iv8(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        rb0 rb0Var = new rb0((vnb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        k43 k43Var = k43.h;
-        this.f = new mm(420L, profileStoriesView, k43Var);
-        this.g = new mm(420L, profileStoriesView, k43Var);
-        this.h = new mm(420L, profileStoriesView, k43Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(hl.L(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
+    public iv8(int i) {
+        this.a = i;
+    }
+
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
         }
-        o15[] o15VarArr = t6b.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = uc7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            rb0Var.k(b2);
-            imageReceiver.U(b2, rb0Var, null);
+        arrayList.clear();
+    }
+
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull != null && (userFull.flags2 & 64) != 0) {
+            long j = userFull.personal_channel_id;
+            int i = userFull.personal_channel_message;
+            if (this.c || this.b) {
+                if (this.f == j && this.g == i) {
+                    return;
+                }
+                this.c = false;
+                arrayList.clear();
+            }
+            int i2 = this.e + 1;
+            this.e = i2;
+            this.b = true;
+            this.f = j;
+            this.g = i;
+            int i3 = this.a;
+            long e = aec.h(i3).e();
+            nh7 a0 = nh7.a0(i3);
+            a0.a.c(new tf7(this, i, a0, j, e, i2));
             return;
         }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(jn5.c(xb4.w(document.thumbs, hl.L(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, in5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+        this.e++;
+        this.c = true;
+        arrayList.clear();
+        a();
+    }
+
+    public final void c(TLObject tLObject, nh7 nh7Var, long j, int i, ArrayList arrayList) {
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            int i2 = this.a;
+            ye7.t1(i2).k4(messages_messages.users, false);
+            ye7.t1(i2).d4(messages_messages.chats, false);
+            nh7Var.n1(messages_messages.users, messages_messages.chats, true, true);
+            nh7Var.i1(3, 0, 0, -j, 0L, messages_messages, false);
+            if (i == this.e && !messages_messages.messages.isEmpty()) {
+                ArrayList arrayList2 = this.d;
+                arrayList2.clear();
+                Collections.sort(arrayList, Comparator$CC.comparingInt(new nn((byte) 10)));
+                TLRPC.Message message = (TLRPC.Message) b10.g(1, messages_messages.messages);
+                long j2 = message.grouped_id;
+                if (j2 != 0) {
+                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        TLRPC.Message message2 = arrayList3.get(i3);
+                        i3++;
+                        TLRPC.Message message3 = message2;
+                        if (message3.grouped_id == j2) {
+                            arrayList2.add(new s67(i2, message3, false, true));
+                        }
+                    }
+                } else {
+                    arrayList2.add(new s67(i2, message, false, true));
+                }
+                if (!arrayList2.isEmpty()) {
+                    a();
+                }
+            }
+        } else if (i != this.e) {
+        } else {
+            a();
+        }
+    }
+
+    public final void d(int i, int i2, long j, nh7 nh7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$CC.comparingInt(new nn((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new s67(i3, message2, false, true));
+                    }
+                }
+            } else {
+                arrayList2.add(new s67(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
                 return;
             }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
         }
-        if (photo != null && (arrayList = photo.sizes) != null) {
-            imageReceiver.Y(null, null, jn5.i(xb4.w(arrayList, hl.L(25.0f), false, null, true), photo), "25_25", null, null, in5.i(photo.sizes), 0L, null, storyItem, 0);
-        } else {
-            imageReceiver.f();
+        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
+        tL_channels_getMessages.channel = ye7.t1(i3).i1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                tL_channels_getMessages.id.add(Integer.valueOf(i6));
+            }
         }
+        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new od7(this, nh7Var, j, i, arrayList));
     }
 }

@@ -1,18 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
-public final class sga extends ClippingImageView {
-    public final jga S;
-
-    public sga(Context context, jga jgaVar) {
-        super(context);
-        this.S = jgaVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
-    }
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sga {
+    public final TLRPC.TL_dialog a = new TLRPC.TL_dialog();
+    public TLObject b;
+    public int c;
+    public CharSequence d;
 }

@@ -1,15 +1,23 @@
 package defpackage;
+public abstract class yib extends gy2 implements ut4 {
+    private final int arity;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
-public interface yib {
-    rib c(TL_iv.pageTableCell pagetablecell, int i);
+    public yib(int i, fy2 fy2Var) {
+        super(fy2Var);
+        this.arity = i;
+    }
 
-    void g(rib ribVar, int i);
+    @Override
+    public int getArity() {
+        return this.arity;
+    }
 
-    Paint getHeaderPaint();
-
-    Paint getLinePaint();
-
-    Paint getStripPaint();
+    @Override
+    public String toString() {
+        if (getCompletion() == null) {
+            kb9.a.getClass();
+            return lb9.a(this);
+        }
+        return super.toString();
+    }
 }

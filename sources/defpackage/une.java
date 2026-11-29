@@ -1,17 +1,21 @@
 package defpackage;
-public final class une implements zq7 {
-    public static final une a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.lang.reflect.Method;
+public abstract class une {
+    public static void a(Throwable th, Throwable th2) {
+        th.getClass();
+        th2.getClass();
+        if (th != th2) {
+            Integer num = nw5.a;
+            if (num != null && num.intValue() < 19) {
+                Method method = qh8.a;
+                if (method != null) {
+                    method.invoke(th, th2);
+                    return;
+                }
+                return;
+            }
+            th.addSuppressed(th2);
         }
-        throw new ClassCastException();
     }
 }

@@ -1,19 +1,29 @@
 package defpackage;
-public final class r60 implements zq7 {
+public final class r60 implements et7 {
     public static final r60 a = new Object();
-    public static final sa4 b = sa4.c("platform");
-    public static final sa4 c = sa4.c("version");
-    public static final sa4 d = sa4.c("buildVersion");
-    public static final sa4 e = sa4.c("jailbroken");
+    public static final vb4 b = vb4.c("pid");
+    public static final vb4 c = vb4.c("processName");
+    public static final vb4 d = vb4.c("reasonCode");
+    public static final vb4 e = vb4.c("importance");
+    public static final vb4 f = vb4.c("pss");
+    public static final vb4 g = vb4.c("rss");
+    public static final vb4 h = vb4.c("timestamp");
+    public static final vb4 i = vb4.c("traceFile");
+    public static final vb4 j = vb4.c("buildIdMappingForArch");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        zz2 zz2Var = (zz2) obj;
-        ar7 ar7Var = (ar7) obj2;
-        ar7Var.e(b, ((m90) zz2Var).a);
-        m90 m90Var = (m90) zz2Var;
-        ar7Var.a(c, m90Var.b);
-        ar7Var.a(d, m90Var.c);
-        ar7Var.d(e, m90Var.d);
+        h03 h03Var = (h03) obj;
+        ft7 ft7Var = (ft7) obj2;
+        ft7Var.e(b, ((f90) h03Var).a);
+        f90 f90Var = (f90) h03Var;
+        ft7Var.a(c, f90Var.b);
+        ft7Var.e(d, f90Var.c);
+        ft7Var.e(e, f90Var.d);
+        ft7Var.g(f, f90Var.e);
+        ft7Var.g(g, f90Var.f);
+        ft7Var.g(h, f90Var.g);
+        ft7Var.a(i, f90Var.h);
+        ft7Var.a(j, f90Var.i);
     }
 }

@@ -1,15 +1,18 @@
 package defpackage;
 
-import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class dk2 implements AutoCloseable {
-    public final PrismaHighlighter a;
+import android.app.Activity;
+import android.widget.LinearLayout;
+public final class dk2 extends LinearLayout {
+    public final gk2 a;
 
-    public dk2(PrismaHighlighter prismaHighlighter) {
-        this.a = prismaHighlighter;
+    public dk2(gk2 gk2Var, Activity activity) {
+        super(activity);
+        this.a = gk2Var;
     }
 
     @Override
-    public final void close() {
-        this.a.close();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.E0();
     }
 }

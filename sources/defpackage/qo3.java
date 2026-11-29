@@ -1,65 +1,91 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
-public final class qo3 implements Handler.Callback {
+import android.content.SharedPreferences;
+import android.util.Log;
+import java.io.File;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+public final class qo3 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final File b;
 
-    public qo3(Object obj, byte b) {
+    public qo3(File file, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = file;
     }
 
     @Override
-    public final boolean handleMessage(Message message) {
+    public final void run() {
+        int c;
         byte b = this.a;
-        Object obj = this.b;
+        File file = this.b;
         switch (b) {
             case 0:
-                ((uo3) obj).handleMessage(message);
-                return true;
-            case 1:
-                e86 e86Var = (e86) obj;
-                c86 c86Var = e86Var.c;
-                c86Var.getClass();
-                Iterator it = e86Var.d.iterator();
-                while (it.hasNext()) {
-                    d86 d86Var = (d86) it.next();
-                    if (!d86Var.d && d86Var.c) {
-                        lk4 f = d86Var.b.f();
-                        d86Var.b = new n31();
-                        d86Var.c = false;
-                        c86Var.a(d86Var.a, f);
-                    }
-                    xgb xgbVar = e86Var.b;
-                    xgbVar.getClass();
-                    if (xgbVar.a.hasMessages(1)) {
-                        return true;
-                    }
-                }
-                return true;
-            default:
-                q90 q90Var = (q90) obj;
-                int i = message.what;
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i != 4) {
-                                return false;
-                            }
-                            ((xdb) q90Var.j).a();
-                        } else {
-                            ((wdb) q90Var.i).a();
+                ExecutorService executorService = DictationLid.a;
+                SharedPreferences f1 = ye7.f1();
+                boolean z = true;
+                long[] jArr = {0};
+                try {
+                    CountDownLatch e = xo3.e();
+                    if (e != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
                         }
-                    } else {
-                        ((vdb) q90Var.h).a();
                     }
-                } else {
-                    ((udb) q90Var.g).a();
+                    TLRPC.TL_transcriptionModel f = xo3.f(xo3.a(), "tinylid");
+                    if (f == null && !file.exists()) {
+                        Log.d("Dictation", "tinylid: not on the server");
+                    }
+                    if (xo3.i(f, file)) {
+                        Log.d("Dictation", "tinylid: a newer model on the server, updating");
+                    }
+                    c = xo3.c(f, file, true, new uh2(jArr, (byte) 29));
+                    if (c >= 0) {
+                        f1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    z = false;
                 }
-                return true;
+                if (c > 0) {
+                    DictationLid.e = true;
+                    DictationLid.g = true;
+                    try {
+                        DictationLid.a.execute(new qo3(file, (byte) 2));
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            Log.d("Dictation", "tinylid: download failed: " + th);
+                            break;
+                        } finally {
+                            if (!z) {
+                                DictationLid.h = false;
+                            }
+                            DictationLid.f = false;
+                            DictationLid.g();
+                            DictationAsr.K("tinylid.bin");
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                DictationLid.f(file);
+                return;
+            case 2:
+                DictationLid.f(file);
+                DictationLid.h = false;
+                DictationLid.g();
+                return;
+            default:
+                OpusDred.lambda$loadDocument$10(file);
+                return;
         }
     }
 }

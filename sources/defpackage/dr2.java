@@ -1,37 +1,42 @@
 package defpackage;
+public final class dr2 implements fy2 {
+    public static final dr2 b = new dr2((byte) 0);
+    public static final dr2 c = new dr2((byte) 1);
+    public final byte a;
 
-import java.util.List;
-public final class dr2 implements i8a {
-    public final i8a a;
-    public final po5 b;
-
-    public dr2(i8a i8aVar, List list) {
-        this.a = i8aVar;
-        this.b = po5.q(list);
+    public dr2(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final boolean e() {
-        return this.a.e();
+    public final sy2 getContext() {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return z34.a;
+        }
     }
 
     @Override
-    public final long h() {
-        return this.a.h();
+    public final void resumeWith(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new IllegalStateException("This continuation is already complete");
+            default:
+                return;
+        }
     }
 
-    @Override
-    public final boolean s(xa6 xa6Var) {
-        return this.a.s(xa6Var);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "This continuation is already complete";
+            default:
+                return super.toString();
+        }
     }
 
-    @Override
-    public final long t() {
-        return this.a.t();
-    }
-
-    @Override
-    public final void u(long j) {
-        this.a.u(j);
+    private final void a(Object obj) {
     }
 }

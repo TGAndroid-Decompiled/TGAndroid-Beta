@@ -1,52 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class p3c extends View {
-    public final byte a;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
+public final class p3c {
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public gq9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    public p3c(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public p3c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float L;
-        int i;
-        switch (this.a) {
-            case 1:
-                if (ob6.a0) {
-                    L = 0.0f;
-                } else {
-                    L = hl.L(20.0f);
-                }
-                float f = L;
-                float measuredHeight = getMeasuredHeight() - 1;
-                int measuredWidth = getMeasuredWidth();
-                if (ob6.a0) {
-                    i = hl.L(20.0f);
-                } else {
-                    i = 0;
-                }
-                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aob.j0);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final synchronized a1c a() {
+        a1c a1cVar;
+        String w = this.b.w();
+        Pattern pattern = a1c.d;
+        a1cVar = null;
+        if (!TextUtils.isEmpty(w)) {
+            String[] split = w.split("!", -1);
+            if (split.length == 2) {
+                a1cVar = new a1c(split[0], split[1]);
+            }
         }
+        return a1cVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (hl.q.y * 0.4f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final synchronized void b() {
+        this.b = gq9.l(this.a, this.c);
+    }
+
+    public final synchronized void c(a1c a1cVar) {
+        this.b.z(a1cVar.c);
     }
 }

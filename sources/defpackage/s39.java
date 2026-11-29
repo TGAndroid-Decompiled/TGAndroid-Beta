@@ -1,196 +1,176 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
-public final class s39 extends h44 {
-    public boolean A0;
-    public float B0;
-    public qma s0;
-    public z9b t0;
-    public z9b u0;
-    public p39 v0;
-    public p39 w0;
-    public w49 x0;
-    public mm y0;
-    public mm z0;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class s39 extends LinearLayout implements tqb {
+    public final byte a = 0;
+    public final wqb b;
+    public final TextView c;
+    public final View d;
+    public final TextView e;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        qma qmaVar = this.s0;
-        int padding = getPadding();
-        float e = this.z0.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.u0 = null;
-        }
-        canvas.save();
-        float f = this.B0;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        z9b z9bVar = this.u0;
-        if (z9bVar != null) {
-            z9bVar.e = (int) ((1.0f - e) * 255.0f);
-            z9bVar.setBounds(padding, padding, ((int) qmaVar.a) - padding, ((int) qmaVar.b) - padding);
-            this.u0.draw(canvas);
-        }
-        z9b z9bVar2 = this.t0;
-        z9bVar2.e = (int) (e * 255.0f);
-        z9bVar2.setBounds(padding, padding, ((int) qmaVar.a) - padding, ((int) qmaVar.b) - padding);
-        this.t0.draw(canvas);
-        Rect rect = hl.Q;
-        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
-        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
-        float e2 = this.y0.e(false, 1.0f);
-        this.v0.c(rect);
-        this.w0.c(rect);
-        p39 p39Var = this.v0;
-        if (this.t0.a == 1) {
-            i = -1;
+    public s39(Activity activity, int i, long j, String str, wqb wqbVar) {
+        super(activity);
+        String str2;
+        setOrientation(1);
+        this.b = wqbVar;
+        TextView textView = new TextView(activity);
+        this.c = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(hm.o());
+        textView.setTextAlignment(4);
+        textView.setLineSpacing(hm.L(1.66f), 1.0f);
+        textView.setGravity(17);
+        r39 r39Var = new r39(activity, (byte) 0);
+        this.d = r39Var;
+        r39Var.setTextAlignment(4);
+        r39Var.setGravity(17);
+        r39Var.setTextSize(1, 12.0f);
+        r39Var.setLineSpacing(hm.L(2.0f), 1.0f);
+        r39Var.setGravity(1);
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        r39Var.setMaxWidth(hm.L(160.0f));
+        int i2 = 22;
+        if (i == 9) {
+            imageView.setImageResource(2131231611);
+            textView.setText(nd6.M0(2131742495, null));
+            r39Var.setText(nd6.M0(2131742496, null));
+            r39Var.setMaxWidth(Math.min(hm.L(160.0f), ei5.a(r39Var.getText(), r39Var.getPaint())));
+        } else if ("hello".equalsIgnoreCase(str)) {
+            imageView.setImageResource(2131231611);
+            textView.setText(nd6.M0(2131752714, null));
+            r39Var.setText(nd6.M0(2131752715, null));
+            r39Var.setMaxWidth(Math.min(hm.L(160.0f), ei5.a(r39Var.getText(), r39Var.getPaint())));
+        } else if ("away".equalsIgnoreCase(str)) {
+            imageView.setImageResource(2131231608);
+            textView.setText(nd6.M0(2131752782, null));
+            r39Var.setText(nd6.M0(2131752783, null));
+            r39Var.setMaxWidth(Math.min(hm.L(160.0f), ei5.a(r39Var.getText(), r39Var.getPaint())));
         } else {
-            i = -16777216;
+            if (i == 5) {
+                imageView.setImageResource(2131231619);
+                p39 c = q39.f(aec.t0).c(j);
+                if (c == null) {
+                    str2 = str;
+                } else {
+                    str2 = c.b;
+                }
+                textView.setText(nd6.M0(2131752616, null));
+                r39Var.setMaxWidth(hm.L(208.0f));
+                r39Var.setTextAlignment(2);
+                r39Var.setGravity(3);
+                r39Var.setText(hm.S2(nd6.a0(null, null, 2131752618, str2)));
+                r39Var.setPadding(hm.L(28.0f), 0, 0, 0);
+                r39 r39Var2 = new r39(activity, (byte) 0);
+                this.e = r39Var2;
+                r39Var2.setMaxWidth(hm.L(208.0f));
+                r39Var2.setTextAlignment(2);
+                r39Var2.setGravity(3);
+                r39Var2.setTextSize(1, 13.0f);
+                r39Var2.setText(hm.S2(nd6.M0(2131752617, null)));
+                r39Var2.setPadding(hm.L(28.0f), 0, 0, 0);
+            }
+            i2 = 12;
         }
-        p39Var.d(i);
-        if (e2 == 1.0f) {
-            this.v0.a(canvas);
-        } else {
-            canvas.save();
-            float f2 = 1.0f - e2;
-            canvas.scale(f2, f2, rect.centerX(), rect.top);
-            p39 p39Var2 = this.w0;
-            p39Var2.h = f2;
-            p39Var2.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
-            p39 p39Var3 = this.v0;
-            p39Var3.h = e2;
-            p39Var3.a(canvas);
-            canvas.restore();
+        int i3 = i2;
+        addView(imageView, dve.t(78, 78, 49, 20, 17, 20, 9));
+        addView(textView, dve.t(-2, -2, 49, 20, 0, 20, 6));
+        addView(r39Var, dve.t(-2, -2, 49, i3, 0, i3, ((r39) this.e) == null ? 19 : 9));
+        View view = (r39) this.e;
+        if (view != null) {
+            addView(view, dve.t(-2, -2, 49, 12, 0, 12, 19));
         }
-        canvas.restore();
-    }
-
-    public w49 getCurrentReaction() {
-        return this.x0;
+        updateColors();
     }
 
     @Override
-    public float getMaxScale() {
-        return 1.8f;
-    }
-
-    @Override
-    public float getMinScale() {
-        return 0.5f;
-    }
-
-    public int getPadding() {
-        return (int) ((this.s0.b - hl.L(84.0f)) / 2.0f);
-    }
-
-    @Override
-    public a69 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final void addColorKeys(HashSet hashSet) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                hashSet.add(Integer.valueOf(brb.G6));
+                return;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.4f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new a69((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    @Override
-    public final void k() {
-        qma qmaVar = this.s0;
-        setX(getPositionX() - (qmaVar.a / 2.0f));
-        setY(getPositionY() - (qmaVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.v0.b(true);
-        this.w0.b(true);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.v0.b(false);
-        this.w0.b(false);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        qma qmaVar = this.s0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) qmaVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) qmaVar.b, 1073741824));
-    }
-
-    public final void q(boolean z) {
-        z9b z9bVar = this.t0;
-        if (!z) {
-            z9bVar.a();
-        } else {
-            this.u0 = z9bVar;
-            z9b z9bVar2 = new z9b(this);
-            this.t0 = z9bVar2;
-            if (this.u0.a != 1) {
-                z9bVar2.a();
-            }
-            this.t0.b(this.A0, false);
-            this.t0.c(getScaleX());
-            this.z0.e(true, 0.0f);
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
         }
-        invalidate();
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.A0;
-        this.A0 = z2;
-        if (!z) {
-            this.t0.b(z2, z);
-            return;
-        }
-        boolean[] zArr = {false};
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new lk(this, zArr, (byte) 23));
-        ofFloat.addListener(new wd8(this, zArr, (byte) 5));
-        ofFloat.setInterpolator(k43.g);
-        ofFloat.setDuration(350L);
-        ofFloat.start();
-    }
-
-    public final void s(w49 w49Var, boolean z) {
-        if (Objects.equals(this.x0, w49Var)) {
-            return;
-        }
-        if (!z) {
-            this.x0 = w49Var;
-            this.v0.e(w49Var);
-            invalidate();
-            return;
-        }
-        this.x0 = w49Var;
-        this.w0.e(w49Var);
-        p39 p39Var = this.v0;
-        this.v0 = this.w0;
-        this.w0 = p39Var;
-        this.y0.e(true, 0.0f);
-        invalidate();
     }
 
     @Override
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            super.setScaleX(f);
-            this.t0.c(f);
-            invalidate();
+    public final void updateColors() {
+        byte b = this.a;
+        TextView textView = this.e;
+        TextView textView2 = this.c;
+        wqb wqbVar = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                r39 r39Var = (r39) view;
+                if (textView2 != null && r39Var != null) {
+                    int i = brb.Zc;
+                    textView2.setTextColor(brb.v0(i, wqbVar));
+                    r39Var.setTextColor(brb.v0(i, wqbVar));
+                    r39 r39Var2 = (r39) textView;
+                    if (r39Var2 != null) {
+                        r39Var2.setTextColor(brb.v0(i, wqbVar));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                int i2 = brb.G6;
+                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(brb.v0(i2, wqbVar), PorterDuff.Mode.SRC_IN));
+                textView2.setTextColor(brb.v0(i2, wqbVar));
+                textView.setTextColor(brb.p1(0.75f, brb.v0(i2, wqbVar)));
+                return;
         }
+    }
+
+    private final void a(HashSet hashSet) {
+    }
+
+    public s39(Context context, ci9 ci9Var, wqb wqbVar) {
+        super(context);
+        this.b = wqbVar;
+        setOrientation(0);
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, dve.t(42, 42, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setGravity(5);
+        addView(textView, dve.t(-2, -2, 19, 8, 0, 0, 0));
+        addView(new Space(context), dve.p(0, -2, 1.0f, 119));
+        addView(textView2, dve.t(-2, -2, 21, 8, 0, 0, 0));
+        imageView.setImageResource(ci9Var.a);
+        textView.setText(ci9Var.b);
+        textView2.setText((CharSequence) ci9Var.c.get(0));
+        updateColors();
     }
 }

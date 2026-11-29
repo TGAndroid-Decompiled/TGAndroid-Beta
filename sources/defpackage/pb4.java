@@ -1,6 +1,5 @@
 package defpackage;
-public final class pb4 implements ib4 {
-    @Override
-    public final void a() {
-    }
+public final class pb4 {
+    public String a;
+    public long b;
 }

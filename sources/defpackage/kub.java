@@ -1,17 +1,13 @@
 package defpackage;
-public enum kub extends rwb {
-    public kub() {
-        super("ScriptDataEndTagOpen", 17);
+public final class kub implements qn4 {
+    public final Throwable a;
+
+    public kub(Throwable th) {
+        this.a = th;
     }
 
     @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.o()) {
-            bubVar.d(false);
-            bubVar.c = rwb.I;
-            return;
-        }
-        bubVar.h("</");
-        bubVar.c = rwb.f;
+    public final Object c(Object obj, fy2 fy2Var) {
+        throw this.a;
     }
 }

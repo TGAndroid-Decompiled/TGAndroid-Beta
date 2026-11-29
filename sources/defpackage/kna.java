@@ -1,40 +1,82 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class kna implements Runnable {
-    public final byte a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final r47 d;
-    public final wb2 e;
-    public final TLRPC.TL_messages_stickerSet f;
+import java.util.Arrays;
+import java.util.Random;
+public final class kna {
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public kna(TLRPC.Document document, int i, r47 r47Var, wb2 wb2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = r47Var;
-        this.e = wb2Var;
-        this.f = tL_messages_stickerSet;
+    public kna(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        wb2 wb2Var = this.e;
-        r47 r47Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                lq3.q(i).a(xb4.r(null, document), r47Var, wb2Var);
-                xb4.G(i).X(document, tL_messages_stickerSet, 1, 1);
-                return;
-            default:
-                lq3.q(i).a(xb4.r(null, document), r47Var, wb2Var);
-                xb4.G(i).X(document, tL_messages_stickerSet, 1, 1);
-                return;
+    public final kna a() {
+        return new kna(new Random(this.a.nextLong()));
+    }
+
+    public final kna b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
+            }
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 < i2 && i6 == iArr2[i5]) {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            } else {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            }
+        }
+        return new kna(iArr4, new Random(random.nextLong()));
+    }
+
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 < 0) {
+            return -1;
+        }
+        return this.b[i2];
+    }
+
+    public kna() {
+        this(new Random());
+    }
+
+    public kna(Random random) {
+        this(new int[0], random);
     }
 }

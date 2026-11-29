@@ -1,27 +1,37 @@
 package defpackage;
-public final class lw5 implements Runnable {
-    public final byte a;
-    public final nw5 b;
-    public final boolean c;
 
-    public lw5(nw5 nw5Var, boolean z, byte b) {
-        this.a = b;
-        this.b = nw5Var;
-        this.c = z;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+public final class lw5 implements Iterator {
+    public static final lw5 a;
+    public static final lw5[] b;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new lw5[]{r0};
+    }
+
+    public static lw5 valueOf(String str) {
+        return (lw5) Enum.valueOf(lw5.class, str);
+    }
+
+    public static lw5[] values() {
+        return (lw5[]) b.clone();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        nw5 nw5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new lw5(nw5Var, z, (byte) 1));
-                return;
-            default:
-                nw5Var.setJoinRequest(z);
-                return;
-        }
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override
+    public final void remove() {
+        kze.o("no calls to next() since the last call to remove()", false);
     }
 }

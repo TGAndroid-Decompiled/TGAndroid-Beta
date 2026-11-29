@@ -1,3 +1,6 @@
 package defpackage;
-public final class od9 extends Exception {
+public interface od9 {
+    void c();
+
+    void f(pd9 pd9Var);
 }

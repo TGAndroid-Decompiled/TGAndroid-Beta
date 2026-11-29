@@ -1,27 +1,33 @@
 package defpackage;
-public final class nca implements Runnable {
-    public final byte a;
-    public final oca b;
+public final class nca {
+    public final tca a;
+    public final ss b;
 
-    public nca(oca ocaVar, byte b) {
-        this.a = b;
-        this.b = ocaVar;
+    public nca(tca tcaVar, ss ssVar) {
+        this.a = tcaVar;
+        this.b = ssVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        oca ocaVar = this.b;
-        switch (b) {
-            case 0:
-                if (ocaVar.x) {
-                    ocaVar.d();
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof nca) {
+                nca ncaVar = (nca) obj;
+                if (!this.a.equals(ncaVar.a) || !this.b.equals(ncaVar.b)) {
+                    return false;
                 }
-                return;
-            default:
-                ocaVar.invalidateSelf();
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (n64.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + n64.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

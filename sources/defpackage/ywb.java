@@ -1,19 +1,11 @@
 package defpackage;
-public final class ywb implements Runnable {
-    public final byte a;
-    public final zwb b;
-    public final String c;
-    public final int d;
+public abstract class ywb {
+    public static final zoa b = new zoa(null, 0, 0);
+    public final ywb a;
 
-    public ywb(zwb zwbVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = zwbVar;
-        this.c = str;
-        this.d = i;
+    public ywb(ywb ywbVar) {
+        this.a = ywbVar;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ywb.run():void");
-    }
+    public abstract void a(qk0 qk0Var, byte[] bArr);
 }

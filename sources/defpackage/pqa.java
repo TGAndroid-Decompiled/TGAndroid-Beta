@@ -1,135 +1,34 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Trace;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.utils.twidget.z;
-public final class pqa implements Runnable {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.util.DisplayMetrics;
+import android.view.View;
+public final class pqa extends w66 {
+    public final utc r;
 
-    public pqa(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public pqa(utc utcVar, Context context) {
+        super(context);
+        this.r = utcVar;
     }
 
     @Override
-    public final void run() {
-        nbb nbbVar;
-        byte b = this.a;
-        int i = 0;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((y0) obj).a(Long.valueOf(j));
-                return;
-            case 1:
-                d31.b0((nza) obj).I(2131624221, ob6.M0(2131750180, null), ob6.H(',', "Gift2Converted", (int) j)).k(true);
-                return;
-            case 2:
-                d31.b0((w1b) obj).I(2131624221, ob6.M0(2131750180, null), ob6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
-                return;
-            case 3:
-                e d0 = w1b.d0(uc7.s1(((c6b) obj).a).M0(Long.valueOf(-j)), true);
-                e Q = LaunchActivity.Q();
-                if (Q != 0) {
-                    sbb sbbVar = sbb.G2;
-                    if (sbbVar != null && sbbVar.d) {
-                        ?? obj2 = new Object();
-                        obj2.a = true;
-                        Q.showAsSheet(d0, obj2);
-                        return;
-                    }
-                    Q.presentFragment(d0);
-                    return;
-                }
-                return;
-            case 4:
-                kf7 kf7Var = ((o6b) obj).b;
-                SQLiteDatabase sQLiteDatabase = kf7Var.b;
-                try {
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
-                    return;
-                } catch (Throwable th) {
-                    kf7Var.p(th, true);
-                    return;
-                }
-            case 5:
-                r9b r9bVar = (r9b) obj;
-                Context context = r9bVar.getContext();
-                w9b w9bVar = r9bVar.a0;
-                e eVar = w9bVar.i1;
-                int i2 = w9b.X1;
-                jj.P(context, eVar, w9bVar.J0, new i02(r9bVar, j, (byte) 11));
-                return;
-            case 6:
-                sbb sbbVar2 = (sbb) obj;
-                nbb nbbVar2 = sbbVar2.G;
-                if (nbbVar2 != null) {
-                    nbbVar2.f(true);
-                    sbbVar2.G = null;
-                }
-                jbb jbbVar = sbbVar2.y;
-                if (jbbVar != null) {
-                    nbbVar = jbbVar.b(j);
-                } else {
-                    nbbVar = null;
-                }
-                sbbVar2.G = nbbVar;
-                if (nbbVar != null) {
-                    sbbVar2.K = nbbVar.a;
-                    sbbVar2.r.c();
-                    fbb fbbVar = sbbVar2.i0;
-                    boolean z = sbbVar2.K;
-                    if (!z && z) {
-                        i = -14737633;
-                    }
-                    fbbVar.setBackgroundColor(i);
-                    sbbVar2.I.set(sbbVar2.G.c);
-                    nbb nbbVar3 = sbbVar2.G;
-                    sbbVar2.H = nbbVar3.b;
-                    nbbVar3.e();
-                    if (xea.o() > 1) {
-                        i86.e(360928);
-                    }
-                }
-                sbbVar2.y = null;
-                Activity activity = sbbVar2.b;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).y0.post(new bab(sbbVar2, (byte) 4));
-                    return;
-                } else {
-                    sbbVar2.o(true);
-                    return;
-                }
-            case 7:
-                esb esbVar = ((ksb) obj).a;
-                if (esbVar != null) {
-                    esbVar.C(j, false);
-                    return;
-                }
-                return;
-            case 8:
-                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
-                return;
-            default:
-                z zVar = (z) obj;
-                Trace.beginSection("WidgetSandbox:Destroy");
-                try {
-                    zVar.c.d(j);
-                    return;
-                } finally {
-                    Trace.endSection();
-                }
+    public final void g(View view, sa9 sa9Var) {
+        wa waVar = this.r.a;
+        if (waVar != null) {
+            ia9 layoutManager = waVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, ia9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                sa9Var.b(i, i2, m, this.j);
+            }
         }
+    }
+
+    @Override
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

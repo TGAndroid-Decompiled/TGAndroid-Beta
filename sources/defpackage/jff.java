@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class jff {
+public final class jff extends e7d {
 }

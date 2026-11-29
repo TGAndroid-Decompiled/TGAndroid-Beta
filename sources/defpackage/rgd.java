@@ -1,65 +1,77 @@
 package defpackage;
 
 import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class rgd implements s99 {
-    public final byte a = 1;
-    public final rjd b;
-    public final String c;
-    public final v99 d;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class rgd extends c4 {
+    public static final Parcelable.Creator<rgd> CREATOR = new vcd((byte) 26);
+    public final String a;
+    public final ArrayList b;
 
-    public rgd(rjd rjdVar, v99 v99Var, String str) {
-        this.b = rjdVar;
-        this.d = v99Var;
-        this.c = str;
+    public rgd(String str, ArrayList arrayList) {
+        this.a = str;
+        this.b = arrayList;
+        hze.h(str);
+        hze.h(arrayList);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && rgd.class == obj.getClass()) {
+                rgd rgdVar = (rgd) obj;
+                String str = rgdVar.a;
+                String str2 = this.a;
+                if (str2 != null) {
+                    if (!str2.equals(str)) {
+                        return false;
+                    }
+                } else if (str != null) {
+                    return false;
+                }
+                ArrayList arrayList = rgdVar.b;
+                ArrayList arrayList2 = this.b;
+                if (arrayList2 != null) {
+                    if (arrayList2.equals(arrayList)) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList == null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (i + 31) * 31;
+        ArrayList arrayList = this.b;
+        if (arrayList != null) {
+            i2 = arrayList.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    public final String toString() {
+        return b10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
     }
 
     @Override
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        boolean z = false;
-        v99 v99Var = this.d;
-        String str = this.c;
-        rjd rjdVar = this.b;
-        bmf bmfVar = (bmf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                if (rjdVar.G != 1) {
-                    z = true;
-                }
-                xve.j("Not active connection", z);
-                if (v99Var != null) {
-                    qbd qbdVar = (qbd) bmfVar.k();
-                    Parcel R = qbdVar.R();
-                    R.writeString(str);
-                    qbdVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
-                return;
-            default:
-                if (rjdVar.G != 1) {
-                    z = true;
-                }
-                xve.j("Not active connection", z);
-                qbd qbdVar2 = (qbd) bmfVar.k();
-                Parcel R2 = qbdVar2.R();
-                R2.writeString(str);
-                qbdVar2.W(R2, 12);
-                if (v99Var != null) {
-                    qbd qbdVar3 = (qbd) bmfVar.k();
-                    Parcel R3 = qbdVar3.R();
-                    R3.writeString(str);
-                    qbdVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                return;
-        }
-    }
-
-    public rgd(rjd rjdVar, String str, v99 v99Var) {
-        this.b = rjdVar;
-        this.c = str;
-        this.d = v99Var;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.p(parcel, 3, this.b);
+        m1f.s(parcel, r);
     }
 }

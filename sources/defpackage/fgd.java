@@ -1,12 +1,4 @@
 package defpackage;
-
-import java.util.concurrent.Callable;
-public final class fgd implements Callable {
-    public static final fgd a = new Object();
-
-    @Override
-    public final Object call() {
-        j5 j5Var = pg7.e;
-        return null;
-    }
+public abstract class fgd extends d7d implements ggd {
+    public static final int b = 0;
 }

@@ -1,102 +1,156 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
-public final class am9 extends FrameLayout {
-    public final dg9 a;
-    public TL_iv.pageTableCell b;
+public final class am9 extends rh9 implements tqb, bpb {
+    public nk9 E;
+    public boolean F;
+    public final int[] G;
+    public final wqb n;
+    public final Paint r;
+    public final HorizontalScrollView s;
+    public final ImageView w;
+    public Bitmap x;
+    public int y;
 
-    public am9(Context context, vnb vnbVar) {
+    public am9(Context context, wqb wqbVar) {
         super(context);
-        dg9 dg9Var = new dg9(context, vnbVar);
-        this.a = dg9Var;
-        dg9Var.setTextSize(1, Math.max(8, xea.S0 - 2));
-        dg9Var.setAllowNewlines(true);
-        setCompact(false);
-        addView(dg9Var, tre.e(-1, -2, 51));
+        this.r = new Paint(1);
+        this.y = 0;
+        this.G = new int[4];
+        this.n = wqbVar;
+        setWillNotDraw(false);
+        f(hm.L(16.0f), hm.L(6.0f), hm.L(16.0f), hm.L(6.0f));
+        ImageView imageView = new ImageView(context);
+        this.w = imageView;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
+        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
+        this.s = horizontalScrollView;
+        horizontalScrollView.setHorizontalScrollBarEnabled(false);
+        horizontalScrollView.setClipToPadding(false);
+        horizontalScrollView.setPadding(0, 0, 0, 0);
+        horizontalScrollView.setFillViewport(true);
+        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
+        addView(horizontalScrollView, dve.e(-1, -2, 16));
+        updateColors();
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        int i3;
-        dg9 dg9Var = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) dg9Var.getLayoutParams();
-        TL_iv.pageTableCell pagetablecell = this.b;
-        if (pagetablecell.align_right) {
-            i = 5;
-        } else if (pagetablecell.align_center) {
-            i = 1;
-        } else {
-            i = 3;
+    private String getSource() {
+        ml0 ml0Var = this.a;
+        if (ml0Var != null) {
+            TL_iv.PageBlock pageBlock = ml0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockMath) {
+                return ((TL_iv.pageBlockMath) pageBlock).source;
+            }
+            return null;
         }
-        if (pagetablecell.valign_middle) {
-            i2 = i | 16;
-        } else if (pagetablecell.valign_bottom) {
-            i2 = i | 80;
-        } else {
-            i2 = i | 48;
-        }
-        layoutParams.gravity = i2;
-        dg9Var.setLayoutParams(layoutParams);
-        TL_iv.pageTableCell pagetablecell2 = this.b;
-        if (pagetablecell2.align_right) {
-            i3 = 53;
-        } else if (pagetablecell2.align_center) {
-            i3 = 49;
-        } else {
-            i3 = 51;
-        }
-        dg9Var.setGravity(i3);
-        dg9Var.setTypeface(null);
-    }
-
-    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.am9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
+        return null;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        dg9 dg9Var = this.a;
-        if (dg9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            boolean z2 = false;
-            if (x >= dg9Var.getLeft() && x < dg9Var.getRight()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (y < dg9Var.getTop() || y >= dg9Var.getBottom()) {
-                z2 = true;
-            }
-            if (z && z2 && dg9Var.getHeight() > 0) {
-                float max = Math.max(0.0f, Math.min(y - dg9Var.getTop(), dg9Var.getHeight() - 1));
-                MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                obtain.setLocation(x - dg9Var.getLeft(), max);
-                boolean onTouchEvent = dg9Var.onTouchEvent(obtain);
-                obtain.recycle();
-                return onTouchEvent;
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.lg));
+        hashSet.add(Integer.valueOf(brb.G6));
     }
 
-    public void setCompact(boolean z) {
-        dg9 dg9Var = this.a;
-        if (z) {
-            dg9Var.setPadding(hl.L(5.0f), hl.L(5.0f), hl.L(5.0f), hl.L(5.0f));
-            dg9Var.setMinHeight(hl.L(18.0f));
+    public final void g(ml0 ml0Var, nk9 nk9Var) {
+        n16 a;
+        this.a = ml0Var;
+        this.E = nk9Var;
+        c(ml0Var);
+        this.x = null;
+        this.s.scrollTo(0, 0);
+        String source = getSource();
+        if (!TextUtils.isEmpty(source) && (a = n16.a(source, hm.L(rha.S0 + 4), false)) != null) {
+            this.x = a.a;
+        }
+        this.w.setImageBitmap(this.x);
+        invalidate();
+    }
+
+    public ml0 getRow() {
+        return this.a;
+    }
+
+    public final void i(int[] iArr) {
+        int max;
+        int paddingTop = getPaddingTop();
+        int height = getHeight() - getPaddingBottom();
+        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
+            iArr[0] = getPaddingLeft();
+            iArr[1] = paddingTop;
+            iArr[2] = getWidth() - getPaddingRight();
+            iArr[3] = height;
             return;
         }
-        dg9Var.setPadding(hl.L(12.0f), hl.L(8.0f), hl.L(12.0f), hl.L(9.0f));
-        dg9Var.setMinHeight(hl.L(36.0f));
+        Bitmap bitmap = this.x;
+        if (bitmap != null) {
+            max = bitmap.getWidth();
+        } else {
+            max = Math.max(1, getWidth() / 2);
+        }
+        int width = (getWidth() - max) / 2;
+        iArr[0] = width - hm.L(4.0f);
+        iArr[1] = paddingTop;
+        iArr[2] = hm.L(4.0f) + width + max;
+        iArr[3] = height;
     }
 
-    public void setLocked(boolean z) {
-        this.a.setLocked(z);
+    @Override
+    public final void k(ArrayList arrayList) {
+        int[] iArr = this.G;
+        i(iArr);
+        arrayList.add(c1f.a(iArr[0], iArr[1], iArr[2], iArr[3]));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        nk9 nk9Var;
+        cpb textSelectionHelper;
+        if (this.y != brb.v0(brb.G6, this.n)) {
+            updateColors();
+        }
+        if (this.x != null && (nk9Var = this.E) != null && (textSelectionHelper = nk9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
+            ((RecyclerView) getParent()).getClass();
+            int S = RecyclerView.S(this);
+            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
+                int[] iArr = this.G;
+                i(iArr);
+                canvas.drawRoundRect(iArr[0], iArr[1], iArr[2], iArr[3], hm.L(4.0f), hm.L(4.0f), this.r);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = brb.lg;
+        wqb wqbVar = this.n;
+        this.r.setColor(brb.v0(i, wqbVar));
+        int v0 = brb.v0(brb.G6, wqbVar);
+        if (!this.F || v0 != this.y) {
+            this.F = true;
+            this.y = v0;
+            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

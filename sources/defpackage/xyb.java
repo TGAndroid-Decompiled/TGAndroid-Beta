@@ -1,22 +1,42 @@
 package defpackage;
-
-import android.view.View;
-public final class xyb implements View.OnClickListener {
-    public final tzb a;
-
-    public xyb(tzb tzbVar) {
-        this.a = tzbVar;
+public enum xyb extends szb {
+    public xyb() {
+        super("BeforeDoctypeName", 51);
     }
 
     @Override
-    public final void onClick(View view) {
-        tzb tzbVar = this.a;
-        if (tzbVar.N) {
-            jj.g0(tzbVar, -tzbVar.a, null, tzbVar.e(), null, false, tzbVar.K, new ze1(this, (byte) 7), tzbVar.getResourceProvider());
+    public final void c(cxb cxbVar, il1 il1Var) {
+        twb twbVar = cxbVar.m;
+        boolean o = il1Var.o();
+        yyb yybVar = szb.q0;
+        if (o) {
+            twbVar.s();
+            cxbVar.c = yybVar;
             return;
         }
-        tzbVar.getMessagesController().k(tzbVar.a, tzbVar.getUserConfig().f(), null, tzbVar, false, new po4(tzbVar, (byte) 3), new syb(tzbVar));
-        jn7.e().k(jn7.L4, new Object[0]);
-        tzbVar.S0(false);
+        char d = il1Var.d();
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != 65535) {
+                    if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                        twbVar.s();
+                        twbVar.e.append(d);
+                        cxbVar.c = yybVar;
+                        return;
+                    }
+                    return;
+                }
+                cxbVar.l(this);
+                twbVar.s();
+                cxbVar.j();
+                cxbVar.c = szb.a;
+                return;
+            }
+            return;
+        }
+        cxbVar.m(this);
+        twbVar.s();
+        twbVar.e.append((char) 65533);
+        cxbVar.c = yybVar;
     }
 }

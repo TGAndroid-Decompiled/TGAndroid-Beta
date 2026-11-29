@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class ifd {
-    public static final Object a = new Object();
+public @interface ifd {
+    int zza();
+
+    afd zzb() default afd.a;
 }

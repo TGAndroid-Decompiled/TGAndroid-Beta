@@ -1,12 +1,20 @@
 package defpackage;
+public interface fh4 {
+    void a(float f);
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class fh4 extends FrameLayout {
-    public e29 a;
+    boolean b();
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
+    void e();
+
+    boolean f(ih4 ih4Var);
+
+    boolean i();
+
+    void j(int i);
+
+    void k(int i, int i2);
+
+    int m(int i);
+
+    void p(gh4 gh4Var, boolean z);
 }

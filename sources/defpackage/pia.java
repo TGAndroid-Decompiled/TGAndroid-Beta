@@ -1,199 +1,222 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class pia extends c79 {
-    public final Context c;
-    public final nt9 d;
-    public boolean h;
-    public jga s;
-    public final eja y;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ux9 n = new ux9(this, (byte) 25);
-    public final x79 r = new x79();
-    public final lu5 w = new lu5(new s10(this, (byte) 7));
-    public final HashSet x = new HashSet();
+import org.telegram.messenger.Utilities;
+public final class pia implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final Object b;
 
-    public pia(eja ejaVar, Context context) {
-        this.y = ejaVar;
-        this.c = context;
-        nt9 F1 = ejaVar.y1.getMessagesController().F1();
-        this.d = F1;
-        if (ejaVar.h0()) {
-            F1.g(false);
-        }
-        C(true);
-        F(false);
+    public pia(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean D(f89 f89Var) {
-        return true;
-    }
-
-    public final void E(View view) {
-        ArrayList arrayList;
-        mt9 mt9Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        kwa kwaVar;
         boolean z;
-        int i;
-        if (view instanceof of3) {
-            of3 of3Var = (of3) view;
-            long dialogId = of3Var.getDialogId();
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                arrayList = this.f;
-                if (i3 < arrayList.size()) {
-                    if (((mt9) arrayList.get(i3)).a == dialogId) {
-                        mt9Var = (mt9) arrayList.get(i3);
-                        break;
-                    }
-                    i3++;
-                } else {
-                    mt9Var = null;
-                    break;
-                }
-            }
-            if (mt9Var == null) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((uka) obj).h.invalidate();
                 return;
-            }
-            Long valueOf = Long.valueOf(mt9Var.a);
-            HashSet hashSet = this.x;
-            boolean contains = hashSet.contains(valueOf);
-            long j = mt9Var.a;
-            eja ejaVar = this.y;
-            if (contains) {
-                hashSet.remove(Long.valueOf(j));
-                if (hashSet.size() <= 0 && ejaVar.F1) {
-                    ejaVar.l1(false);
+            case 1:
+                dma dmaVar = (dma) obj;
+                dmaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dmaVar.invalidate();
+                return;
+            case 2:
+                qoa qoaVar = (qoa) obj;
+                qoaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qoaVar.invalidate();
+                return;
+            case 3:
+                xpa xpaVar = (xpa) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xpaVar.w = floatValue;
+                colorMatrix.setSaturation(floatValue);
+                if (brb.I.o()) {
+                    hm.h(colorMatrix, (1.0f - xpaVar.w) * (-0.3f));
                 }
-            } else {
-                hashSet.add(Long.valueOf(j));
-                if (hashSet.size() > 0 && !ejaVar.F1) {
-                    ejaVar.l1(true);
-                    s7 s7Var = ejaVar.x0;
-                    if (s7Var != null) {
-                        s7Var.setVisibility(8);
+                xpaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                return;
+            case 4:
+                sxa sxaVar = (sxa) obj;
+                sxaVar.W2.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sxaVar.P1();
+                return;
+            case 5:
+                ((rwa) obj).h.invalidate();
+                return;
+            case 6:
+                lwa lwaVar = (lwa) obj;
+                lwaVar.getClass();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lwaVar.F = floatValue2;
+                if (floatValue2 >= 0.8f && (kwaVar = lwaVar.I) != null && (z = kwaVar.l) && z) {
+                    kwaVar.l = false;
+                    kwaVar.b();
+                }
+                lwaVar.invalidate();
+                return;
+            case 7:
+                ((zxa) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 8:
+                gya gyaVar = (gya) obj;
+                gyaVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gyaVar.invalidate();
+                return;
+            case 9:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yh2 yh2Var = ((w1b) obj).c;
+                yh2Var.setScaleX(floatValue3);
+                yh2Var.setScaleY(floatValue3);
+                return;
+            case 10:
+                v2b v2bVar = (v2b) obj;
+                v2bVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v2bVar.invalidate();
+                return;
+            case 11:
+                a4b a4bVar = (a4b) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a4bVar.e.setAlpha(1.0f - floatValue4);
+                pg0 pg0Var = a4bVar.b;
+                pg0Var.A0.f = floatValue4;
+                a4bVar.c.invalidate();
+                pg0Var.invalidate();
+                return;
+            case 12:
+                ((p5b) obj).F1(valueAnimator);
+                return;
+            case 13:
+                v5b v5bVar = (v5b) obj;
+                v5bVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v5bVar.a();
+                return;
+            case 14:
+                h6b h6bVar = (h6b) obj;
+                h6bVar.getClass();
+                h6bVar.S = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 15:
+                y7b y7bVar = (y7b) obj;
+                y7bVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y7bVar.invalidate();
+                return;
+            case 16:
+                d9b d9bVar = (d9b) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList = d9bVar.a;
+                c9b c9bVar = (c9b) arrayList.get(d9bVar.d);
+                c9bVar.n = floatValue5;
+                c9bVar.invalidate();
+                int i = d9bVar.c;
+                if (i != -1) {
+                    c9b c9bVar2 = (c9b) arrayList.get(i);
+                    c9bVar2.n = 1.0f - floatValue5;
+                    c9bVar2.invalidate();
+                    return;
+                }
+                return;
+            case 17:
+                dab dabVar = (dab) obj;
+                dabVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dabVar.invalidate();
+                dabVar.requestLayout();
+                dabVar.L.requestLayout();
+                return;
+            case 18:
+                ibb ibbVar = (ibb) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ibbVar.E = floatValue6;
+                u1 u1Var = ibbVar.c;
+                u1Var.setAlpha(floatValue6);
+                u1Var.setScaleX(hm.R1(0.9f, 1.0f, ibbVar.E));
+                u1Var.setScaleY(hm.R1(0.9f, 1.0f, ibbVar.E));
+                ibbVar.b.invalidate();
+                return;
+            case 19:
+                vbb vbbVar = (vbb) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vbbVar.r = floatValue7;
+                rfc rfcVar = vbbVar.y;
+                if (rfcVar != null) {
+                    rfcVar.a(Float.valueOf(Utilities.i(floatValue7, 1.0f, -1.0f)));
+                }
+                vbbVar.a.invalidate();
+                return;
+            case 20:
+                ((rcb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 21:
+                ((tcb) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 22:
+                hhb hhbVar = (hhb) obj;
+                hhbVar.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hhbVar.a.invalidate();
+                return;
+            case 23:
+                opb opbVar = (opb) obj;
+                opbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                opbVar.C.invalidate();
+                return;
+            case 24:
+                stb stbVar = (stb) obj;
+                stbVar.getClass();
+                stbVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                stbVar.z0.invalidate();
+                stbVar.E0.invalidate();
+                stbVar.T1.setAlpha(stbVar.q1);
+                stbVar.S1.invalidate();
+                stbVar.X0();
+                return;
+            case 25:
+                stb stbVar2 = ((htb) obj).a;
+                stbVar2.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                stbVar2.z0.invalidate();
+                stbVar2.E0.invalidate();
+                stbVar2.T1.setAlpha(stbVar2.q1);
+                stbVar2.S1.invalidate();
+                stbVar2.X0();
+                return;
+            case 26:
+                utb utbVar = (utb) ((fn3) ((gb) obj).b).b;
+                utbVar.getTransitionParams().L1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                utbVar.invalidate();
+                return;
+            case 27:
+                cub cubVar = (cub) obj;
+                cubVar.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cubVar.invalidate();
+                return;
+            case 28:
+                b0c b0cVar = (b0c) obj;
+                b0cVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int childCount = b0cVar.a.getChildCount();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    int S = RecyclerView.S(b0cVar.a.getChildAt(i2));
+                    int i3 = b0cVar.d.e;
+                    if (S >= i3 && i3 > 0) {
+                        b0cVar.a.getChildAt(i2).setAlpha(b0cVar.F);
+                    } else {
+                        b0cVar.a.getChildAt(i2).setAlpha(1.0f);
                     }
-                    s7 s7Var2 = ejaVar.w0;
-                    if (s7Var2 != null) {
-                        s7Var2.setVisibility(8);
-                    }
                 }
-            }
-            ejaVar.j1(hashSet.size(), true);
-            if (hashSet.size() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                long longValue = ((Long) it.next()).longValue();
-                int i4 = 0;
-                while (true) {
-                    if (i4 < arrayList.size()) {
-                        mt9 mt9Var2 = (mt9) arrayList.get(i4);
-                        if (mt9Var2.a == longValue) {
-                            if (mt9Var2.b) {
-                                continue;
-                            } else {
-                                z = false;
-                                continue;
-                            }
-                        } else {
-                            i4++;
-                        }
-                    }
-                }
-                if (!z) {
-                    break;
-                }
-            }
-            s7 s7Var3 = ejaVar.y0;
-            if (s7Var3 != null) {
-                if (z) {
-                    i = 8;
-                } else {
-                    i = 0;
-                }
-                s7Var3.setVisibility(i);
-            }
-            s7 s7Var4 = ejaVar.z0;
-            if (s7Var4 != null) {
-                if (!z) {
-                    i2 = 8;
-                }
-                s7Var4.setVisibility(i2);
-            }
-            of3Var.d0(hashSet.contains(Long.valueOf(mt9Var.a)), true);
+                return;
+            default:
+                w0c w0cVar = (w0c) obj;
+                w0cVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                w0cVar.invalidate();
+                return;
         }
-    }
-
-    public final void F(boolean z) {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.addAll(this.d.j);
-        if (z) {
-            f();
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.f.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.f;
-            if (i < arrayList.size()) {
-                return ((mt9) arrayList.get(i)).a;
-            }
-        }
-        return i;
-    }
-
-    @Override
-    public final int d(int i) {
-        return 13;
-    }
-
-    @Override
-    public final void t(f89 f89Var, int i) {
-        View view = f89Var.a;
-        if (!(view instanceof of3)) {
-            return;
-        }
-        of3 of3Var = (of3) view;
-        ArrayList arrayList = this.f;
-        mt9 mt9Var = (mt9) arrayList.get(i);
-        of3Var.e0(mt9Var.a, mt9Var.d, mt9Var.c(), false, false);
-        boolean z = true;
-        of3Var.t0 = true;
-        of3Var.d0(this.x.contains(Long.valueOf(mt9Var.a)), false);
-        if (i + 1 >= arrayList.size()) {
-            z = false;
-        }
-        of3Var.t2 = z;
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        oia oiaVar = new oia(this, this.c);
-        eja ejaVar = this.y;
-        oiaVar.setDialogCellDelegate(ejaVar);
-        oiaVar.s0 = true;
-        yob.h(aob.d6, ejaVar.I1, oiaVar);
-        return new f89(oiaVar);
     }
 }

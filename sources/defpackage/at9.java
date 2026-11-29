@@ -1,12 +1,20 @@
 package defpackage;
-public interface at9 {
-    int a();
 
-    void g();
+import java.util.ArrayList;
+public final class at9 implements eu9 {
+    public final ct9 a;
 
-    int i(ym4 ym4Var, s93 s93Var, int i);
+    public at9(ct9 ct9Var) {
+        this.a = ct9Var;
+    }
 
-    boolean k();
+    @Override
+    public final void onRejoinRequested() {
+        hm.c3(new j89(this, (byte) 22));
+    }
 
-    int o(long j);
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        hm.c3(new op9(this, arrayList, (byte) 11));
+    }
 }

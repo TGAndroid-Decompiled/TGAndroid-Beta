@@ -1,4 +1,9 @@
 package defpackage;
-public abstract class qed {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+public final class qed extends Exception {
+    public final cu2 a;
+
+    public qed(cu2 cu2Var) {
+        hze.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", cu2Var.b());
+        this.a = cu2Var;
+    }
 }

@@ -1,11 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
 public final class v25 {
-    public String a;
-    public long b;
-    public byte[] c;
-    public int d;
-    public boolean e;
-    public ArrayList f;
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

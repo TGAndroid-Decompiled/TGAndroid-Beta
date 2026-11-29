@@ -1,66 +1,99 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class ly2 implements View.OnClickListener {
-    public final byte a;
-    public final ry2 b;
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
+public final class ly2 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public ly2(ry2 ry2Var, byte b) {
-        this.a = b;
-        this.b = ry2Var;
+    public ly2(yk2 yk2Var) {
+    }
+
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
+            }
+        }
+        return null;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        ry2 ry2Var = this.b;
-        switch (b) {
-            case 0:
-                wz4 wz4Var = ry2Var.f2;
-                if (wz4Var != null) {
-                    ArrayList arrayList = new ArrayList(ry2Var.e2.keySet());
-                    a72 a72Var = (a72) wz4Var.a;
-                    ArrayList arrayList2 = a72Var.Q0;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    int i = a72Var.M0;
-                    if (i >= 0) {
-                        a72Var.r.g(i);
-                    }
-                }
-                ry2Var.dismiss();
-                return;
-            case 1:
-                wz4 wz4Var2 = ry2Var.f2;
-                if (wz4Var2 != null) {
-                    ArrayList arrayList3 = new ArrayList(ry2Var.e2.keySet());
-                    a72 a72Var2 = (a72) wz4Var2.a;
-                    ArrayList arrayList4 = a72Var2.Q0;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    int i2 = a72Var2.M0;
-                    if (i2 >= 0) {
-                        a72Var2.r.g(i2);
-                    }
-                }
-                ry2Var.dismiss();
-                return;
-            case 2:
-                HashMap hashMap = ry2Var.e2;
-                hashMap.clear();
-                ry2Var.c2.b();
-                ry2Var.Y1.O(true);
-                ry2Var.Z1.c(hashMap.size(), true);
-                return;
-            case 3:
-                ry2Var.c1(view);
-                return;
-            default:
-                int i3 = ry2.m2;
-                ry2Var.c1(view);
-                return;
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
         }
+        yk2.Y1(false, str2, this.b, null);
+    }
+
+    @Override
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
+        }
+    }
+
+    @Override
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean Y1 = yk2.Y1(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(Y1));
+        if (!Y1) {
+            this.a.startElement(str, str2, str3, attributes);
+        }
+    }
+
+    @Override
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

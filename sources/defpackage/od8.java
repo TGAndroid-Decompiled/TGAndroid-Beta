@@ -1,27 +1,22 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class od8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pd8 b;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
+public final class od8 extends p7b {
+    public final pd8 q2;
 
-    public od8(pd8 pd8Var, byte b) {
-        this.a = b;
-        this.b = pd8Var;
+    public od8(pd8 pd8Var, Context context, Object obj, TLObject tLObject, wqb wqbVar) {
+        super(context, obj, tLObject, wqbVar);
+        this.q2 = pd8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pd8 pd8Var = this.b;
-        switch (b) {
-            case 0:
-                pd8Var.a.n.setVisibility(8);
-                return;
-            default:
-                pd8Var.a.h.setVisibility(8);
-                return;
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.q2.b;
+        if (photoViewer.U3 == this) {
+            photoViewer.U3 = null;
         }
     }
 }

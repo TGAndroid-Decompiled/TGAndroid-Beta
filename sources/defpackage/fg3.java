@@ -1,41 +1,35 @@
 package defpackage;
+public final class fg3 {
+    public static final fg3 c = new fg3(new vi7((byte) 18));
+    public static final String d;
+    public static final String e;
+    public final int a = 0;
+    public final int b = 0;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class fg3 implements pcc {
-    public final byte a;
-    public final int b;
-
-    public fg3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    static {
+        String str = ifc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
-        byte b = this.a;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                og3 og3Var = (og3) ((View) obj);
-                og3Var.invalidate();
-                og3Var.E.setTextColor(i);
-                return;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        wl.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
-                    return;
+    public fg3(vi7 vi7Var) {
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof fg3) {
+                fg3 fg3Var = (fg3) obj;
+                if (this.a == fg3Var.a && this.b == fg3Var.b) {
+                    return true;
                 }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

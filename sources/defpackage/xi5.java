@@ -1,32 +1,42 @@
 package defpackage;
+public abstract class xi5 implements Comparable {
+    public final String a;
+    public final wi5 b;
+    public final long c;
+    public final int d;
+    public final long e;
+    public final ps3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public abstract class xi5 {
-    public String G;
-    public int H;
-    public n8 I;
-    public nx0 J;
-    public q66 b;
-    public cw d;
-    public int e;
-    public View f;
-    public boolean h;
-    public TLRPC.Chat n;
-    public boolean r;
-    public View s;
-    public va6 w;
-    public VideoPlayerHolderBase x;
-    public yv y;
-    public int a = 0;
-    public final m66 c = new m66();
-    public final zh6 E = new zh6();
-    public ArrayList F = new ArrayList();
+    public xi5(String str, wi5 wi5Var, long j, int i, long j2, ps3 ps3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = wi5Var;
+        this.c = j;
+        this.d = i;
+        this.e = j2;
+        this.f = ps3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
+    }
 
-    public abstract void a(ex exVar, plb plbVar);
-
-    public abstract boolean b(ex exVar, TL_iv.PageBlock pageBlock);
+    @Override
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
+        }
+        if (j < l.longValue()) {
+            return -1;
+        }
+        return 0;
+    }
 }

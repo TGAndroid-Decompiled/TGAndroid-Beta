@@ -1,17 +1,8 @@
 package defpackage;
-public final class ktd implements zq7 {
-    public static final ktd a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import java.util.Comparator;
+public abstract class ktd implements Comparator {
+    public ktd a() {
+        return new iud(this);
     }
 }

@@ -1,47 +1,46 @@
 package defpackage;
-public abstract class b9f {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                lq5.j(uh9.k(i2, "negative size: "));
-                return;
-            }
-            a = f9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = f9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
+public final class b9f {
+    public final byte a;
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = f9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = j8f.a(j, bArr);
+                    byte a2 = j8f.a(j + 1, bArr);
+                    b9f b9fVar = q8f.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    no5.f();
+                    return 0;
+                }
             } else {
-                c = c(i2, i3, "end index");
+                byte a3 = j8f.a(j, bArr);
+                b9f b9fVar2 = q8f.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
             }
-        } else {
-            c = c(i, i3, "start index");
+            return i ^ i3;
         }
-        throw new IndexOutOfBoundsException(c);
+        b9f b9fVar3 = q8f.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return f9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return f9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        lq5.j(uh9.k(i2, "negative size: "));
-        return null;
+    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9f.b(java.lang.String, byte[], int, int):int");
+    }
+
+    public final boolean c(int r23, int r24, byte[] r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9f.c(int, int, byte[]):boolean");
     }
 }

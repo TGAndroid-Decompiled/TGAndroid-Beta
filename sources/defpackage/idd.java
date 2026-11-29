@@ -1,77 +1,53 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class idd extends c4 {
-    public static final Parcelable.Creator<idd> CREATOR = new m9d((byte) 26);
-    public final String a;
-    public final ArrayList b;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class idd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public idd(String str, ArrayList arrayList) {
-        this.a = str;
-        this.b = arrayList;
-        xve.h(str);
-        xve.h(arrayList);
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && idd.class == obj.getClass()) {
-                idd iddVar = (idd) obj;
-                String str = iddVar.a;
-                String str2 = this.a;
-                if (str2 != null) {
-                    if (!str2.equals(str)) {
-                        return false;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (idd.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
                     }
-                } else if (str != null) {
-                    return false;
                 }
-                ArrayList arrayList = iddVar.b;
-                ArrayList arrayList2 = this.b;
-                if (arrayList2 != null) {
-                    if (arrayList2.equals(arrayList)) {
-                        return true;
-                    }
-                    return false;
-                } else if (arrayList == null) {
-                    return true;
-                } else {
-                    return false;
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
                 }
+            }
+            if (!z) {
+                return true;
             }
             return false;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = (i + 31) * 31;
-        ArrayList arrayList = this.b;
-        if (arrayList != null) {
-            i2 = arrayList.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    public final String toString() {
-        return c00.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.p(parcel, 3, this.b);
-        bye.s(parcel, r);
+        return false;
     }
 }

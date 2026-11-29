@@ -1,27 +1,36 @@
 package defpackage;
-public final class zp5 implements Runnable {
-    public final byte a;
-    public final bq5 b;
-    public final j18 c;
 
-    public zp5(bq5 bq5Var, j18 j18Var, byte b) {
-        this.a = b;
-        this.b = bq5Var;
-        this.c = j18Var;
+import java.util.Set;
+public final class zp5 extends kq {
+    public final ac9 E() {
+        if (this.b == 0) {
+            return ac9.r;
+        }
+        return new ac9(this.b, (Object[]) this.c);
+    }
+
+    public final void F(u4c u4cVar, String str) {
+        super.x(u4cVar, str);
+    }
+
+    public final void G(Set set) {
+        super.y(set);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        j18 j18Var = this.c;
-        bq5 bq5Var = this.b;
-        switch (b) {
-            case 0:
-                hl.c3(new zp5(bq5Var, j18Var, (byte) 1));
-                return;
-            default:
-                bq5Var.i = j18Var.a;
-                return;
-        }
+    public final oq5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
+    }
+
+    @Override
+    public final kq x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override
+    public final kq y(Set set) {
+        super.y(set);
+        return this;
     }
 }

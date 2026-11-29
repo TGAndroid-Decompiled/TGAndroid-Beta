@@ -1,12 +1,36 @@
 package defpackage;
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
-public abstract class un {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+import android.graphics.drawable.Animatable;
+public final class un extends xtd {
+    public final byte a;
+    public final Animatable b;
 
-    static {
-        new DecelerateInterpolator(1.78f);
-        new OvershootInterpolator(3.2f);
+    public un(Animatable animatable, byte b) {
+        this.a = b;
+        this.b = animatable;
+    }
+
+    @Override
+    public final void c() {
+        switch (this.a) {
+            case 0:
+                this.b.start();
+                return;
+            default:
+                ((no) this.b).start();
+                return;
+        }
+    }
+
+    @Override
+    public final void d() {
+        switch (this.a) {
+            case 0:
+                this.b.stop();
+                return;
+            default:
+                ((no) this.b).stop();
+                return;
+        }
     }
 }

@@ -26,7 +26,7 @@ public class WebRtcAudioEffects {
         if (z) {
             return;
         }
-        hz6.e("Expected condition to be true");
+        c17.c("Expected condition to be true");
     }
 
     public static boolean canUseAcousticEchoCanceler() {
@@ -171,7 +171,7 @@ public class WebRtcAudioEffects {
             this.aec = create;
             if (create != null) {
                 boolean enabled = create.getEnabled();
-                if (this.shouldEnableAec && canUseAcousticEchoCanceler() && !xea.U) {
+                if (this.shouldEnableAec && canUseAcousticEchoCanceler() && !rha.U) {
                     z3 = true;
                 } else {
                     z3 = false;
@@ -205,7 +205,7 @@ public class WebRtcAudioEffects {
             this.ns = create2;
             if (create2 != null) {
                 boolean enabled2 = create2.getEnabled();
-                if (this.shouldEnableNs && canUseNoiseSuppressor() && !xea.U) {
+                if (this.shouldEnableNs && canUseNoiseSuppressor() && !rha.U) {
                     z4 = true;
                 }
                 if (this.ns.setEnabled(z4) != 0) {

@@ -1,21 +1,24 @@
 package defpackage;
-public final class zi7 extends ax2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public final bj7 e;
-    public int f;
 
-    public zi7(bj7 bj7Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.e = bj7Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zi7 extends c4 {
+    public static final Parcelable.Creator<zi7> CREATOR = new jz6((byte) 29);
+    public final boolean a;
+    public final int b;
+
+    public zi7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.c(null, this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        m1f.s(parcel, r);
     }
 }

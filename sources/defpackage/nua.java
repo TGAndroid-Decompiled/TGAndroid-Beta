@@ -1,102 +1,79 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class nua extends FrameLayout {
-    public final ora a;
-    public final mua b;
-    public final mua c;
-    public final mua d;
-    public boolean e;
-    public final pm3 f;
-    public final RectF h;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stars;
+public final class nua implements rfc {
+    public final byte a;
+    public final sxa b;
+    public final uv7[] c;
+    public final TL_stars.TL_starGiftUnique d;
 
-    public nua(Context context, vnb vnbVar, ora oraVar) {
-        super(context);
-        this.f = new pm3((byte) 7);
-        this.h = new RectF();
-        this.a = oraVar;
-        mua muaVar = new mua(context, vnbVar);
-        this.b = muaVar;
-        mua muaVar2 = new mua(context, vnbVar);
-        this.c = muaVar2;
-        mua muaVar3 = new mua(context, vnbVar);
-        this.d = muaVar3;
-        addView(muaVar, tre.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(muaVar2, tre.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(muaVar3, tre.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-    }
-
-    public final void a(dua duaVar, float f, boolean z, dua duaVar2, float f2, boolean z2, dua duaVar3, float f3, boolean z3) {
-        float f4;
-        ora oraVar = this.a;
-        mua muaVar = this.b;
-        if (duaVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            muaVar.setVisibility(0);
-            muaVar.e(duaVar.a, duaVar.b, oraVar);
-            muaVar.setTranslationY(hl.L(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            muaVar.setVisibility(4);
-        }
-        mua muaVar2 = this.c;
-        if (duaVar2 != null) {
-            if (z2) {
-                f4 = Math.max(0.5f, f2);
-            } else {
-                f4 = f2;
-            }
-            float f5 = (f4 - 0.5f) / 1.5f;
-            muaVar2.setVisibility(0);
-            muaVar2.e(duaVar2.a, duaVar2.b, oraVar);
-            muaVar2.setTranslationY(hl.L(36.0f) * f5);
-            if (z2 && f5 <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new ok(muaVar2, (byte) 1));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
-            }
-        } else {
-            muaVar2.setVisibility(4);
-        }
-        mua muaVar3 = this.d;
-        if (duaVar3 != null) {
-            float f6 = f3;
-            if (z3) {
-                f6 = Math.max(0.5f, f6);
-            }
-            muaVar3.setVisibility(0);
-            muaVar3.e(duaVar3.a, duaVar3.b, oraVar);
-            muaVar3.setTranslationY(hl.L(36.0f) * ((f6 - 0.5f) / 1.5f));
-            return;
-        }
-        muaVar3.setVisibility(4);
+    public nua(sxa sxaVar, uv7[] uv7VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = sxaVar;
+        this.c = uv7VarArr;
+        this.d = tL_starGiftUnique;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, getWidth(), hl.L(8.0f));
-        pm3 pm3Var = this.f;
-        pm3Var.r(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - hl.L(8.0f), getWidth(), getHeight());
-        pm3Var.r(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(37.66f), 1073741824));
+    public final void a(Object obj) {
+        Boolean bool;
+        byte b = this.a;
+        uv7[] uv7VarArr = this.c;
+        sxa sxaVar = this.b;
+        Long l = (Long) obj;
+        switch (b) {
+            case 0:
+                uv7VarArr[0].dismiss();
+                Context context = sxaVar.getContext();
+                int i = sxaVar.a;
+                long longValue = l.longValue();
+                wqb wqbVar = sxaVar.J0;
+                c61 c61Var = sxaVar.f2;
+                Objects.requireNonNull(c61Var);
+                nk7 nk7Var = new nk7(c61Var, (byte) 7);
+                d41 j = sxaVar.j();
+                eua euaVar = new eua(sxaVar, (byte) 11);
+                HashMap hashMap = nv7.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
+                    updatestargiftonchainprice.amount = longValue;
+                    String i2 = nv7.i(tL_starGiftUnique);
+                    if (tL_starGiftUnique.onchain_sale) {
+                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
+                    } else {
+                        bool = null;
+                    }
+                    nv7.q(context, i, updatestargiftonchainprice, bool, wqbVar, nk7Var, j, new bv7(longValue, tL_starGiftUnique, context, i, wqbVar, i2, euaVar));
+                    return;
+                }
+                return;
+            default:
+                uv7VarArr[0].dismiss();
+                Context context2 = sxaVar.getContext();
+                int i3 = sxaVar.a;
+                long longValue2 = l.longValue();
+                wqb wqbVar2 = sxaVar.J0;
+                c61 c61Var2 = sxaVar.f2;
+                Objects.requireNonNull(c61Var2);
+                nk7 nk7Var2 = new nk7(c61Var2, (byte) 7);
+                d41 j2 = sxaVar.j();
+                eua euaVar2 = new eua(sxaVar, (byte) 9);
+                HashMap hashMap2 = nv7.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
+                    updatestargiftonchainprice2.amount = longValue2;
+                    nv7.q(context2, i3, updatestargiftonchainprice2, Boolean.TRUE, wqbVar2, nk7Var2, j2, new bv7(tL_starGiftUnique2, longValue2, context2, i3, wqbVar2, nv7.i(tL_starGiftUnique2), euaVar2));
+                    return;
+                }
+                return;
+        }
     }
 }

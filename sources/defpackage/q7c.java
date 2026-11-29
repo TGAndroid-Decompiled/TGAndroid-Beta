@@ -1,99 +1,134 @@
 package defpackage;
-public abstract class q7c {
-    public static final ow5 a = new ow5("UNDEFINED", (byte) 1);
-    public static final ow5 b = new ow5("REUSABLE_CLAIMED", (byte) 1);
 
-    public static void a(int i, Object obj) {
-        if (obj != null && !b(i, obj)) {
-            ClassCastException classCastException = new ClassCastException(qd4.y(obj.getClass().getName(), " cannot be cast to ", uh9.k(i, "kotlin.jvm.functions.Function")));
-            ur5.d(classCastException, q7c.class.getName());
-            throw classCastException;
-        }
+import android.content.Context;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.ProfileActivity;
+public final class q7c implements rfc {
+    public final byte a;
+    public final long b;
+    public final Object c;
+    public final Object d;
+
+    public q7c(Object obj, long j, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = tLObject;
     }
 
-    public static boolean b(int i, Object obj) {
-        int i2;
-        if (obj instanceof js4) {
-            if (obj instanceof ss4) {
-                i2 = ((ss4) obj).getArity();
-            } else if (obj instanceof sr4) {
-                i2 = 0;
-            } else if (obj instanceof ur4) {
-                i2 = 1;
-            } else if (obj instanceof is4) {
-                i2 = 2;
-            } else if (obj instanceof ks4) {
-                i2 = 3;
-            } else {
-                i2 = -1;
-            }
-            if (i2 == i) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static final void c(zw2 zw2Var, Object obj) {
-        Object yp2Var;
-        x8c x8cVar;
-        if (zw2Var instanceof yo3) {
-            yo3 yo3Var = (yo3) zw2Var;
-            px2 px2Var = yo3Var.d;
-            ax2 ax2Var = yo3Var.e;
-            Throwable a2 = he9.a(obj);
-            if (a2 == null) {
-                yp2Var = obj;
-            } else {
-                yp2Var = new yp2(a2, false);
-            }
-            if (px2Var.d(ax2Var.getContext())) {
-                yo3Var.f = yp2Var;
-                yo3Var.c = 1;
-                px2Var.c(ax2Var.getContext(), yo3Var);
-                return;
-            }
-            z44 a3 = crb.a();
-            if (a3.c >= 4294967296L) {
-                yo3Var.f = yp2Var;
-                yo3Var.c = 1;
-                ls lsVar = a3.e;
-                if (lsVar == null) {
-                    lsVar = new ls();
-                    a3.e = lsVar;
+    @Override
+    public final void a(Object obj) {
+        ?? r0;
+        String a0;
+        byte b = this.a;
+        v45 v45Var = null;
+        boolean z = true;
+        long j = this.b;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                b8c b8cVar = (b8c) obj3;
+                s67 s67Var = (s67) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                TLRPC.Message message = s67Var.k;
+                message.summaryText = tL_textWithEntities;
+                if (tL_textWithEntities == null) {
+                    message.summarizedOpen = false;
                 }
-                lsVar.addLast(yo3Var);
+                b8cVar.getMessagesStorage().Z1(j, s67Var.k);
+                op7.f(b8cVar.currentAccount).k(129, s67Var, Boolean.TRUE);
                 return;
-            }
-            a3.g(true);
-            try {
-                ev5 ev5Var = (ev5) ax2Var.getContext().get(qf5.c);
-                if (ev5Var != null && !ev5Var.isActive()) {
-                    yo3Var.resumeWith(ixe.a(ev5Var.getCancellationException()));
-                } else {
-                    Object obj2 = yo3Var.h;
-                    mx2 context = ax2Var.getContext();
-                    Object c = xhd.c(context, obj2);
-                    if (c != xhd.a) {
-                        x8cVar = g4e.c(ax2Var, context, c);
-                    } else {
-                        x8cVar = null;
-                    }
-                    ax2Var.resumeWith(obj);
-                    if (x8cVar == null || x8cVar.S()) {
-                        xhd.a(context, c);
-                    }
+            case 1:
+                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
+                Long l = (Long) obj;
+                hm.r((j83) obj2);
+                if (!dataSettingsActivity.W && System.currentTimeMillis() - j <= 120) {
+                    z = false;
                 }
-                do {
-                } while (a3.i());
-            } finally {
-                try {
+                dataSettingsActivity.W = z;
+                dataSettingsActivity.Y = l.longValue();
+                dataSettingsActivity.X = false;
+                if (dataSettingsActivity.a != null && (r0 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.s0(r0 == true ? 1 : 0);
                     return;
-                } finally {
                 }
-            }
-            return;
+                return;
+            case 2:
+                Runnable runnable = (Runnable) obj;
+                ((ie) obj2).q(150L);
+                bl3 bl3Var = ((xj3) obj3).b;
+                Boolean bool = bl3Var.H.bot_participant;
+                if (bool != null && bool.booleanValue()) {
+                    bl3Var.getMessagesController().k(this.b, bl3Var.getMessagesController().Y1(Long.valueOf(bl3Var.I)), null, bl3Var, false, runnable, new te(runnable, (byte) 12));
+                    return;
+                } else {
+                    runnable.run();
+                    return;
+                }
+            case 3:
+                gx4 gx4Var = (gx4) obj3;
+                gx4Var.d(j).c = (ArrayList) obj;
+                gx4Var.f(j, (TL_payments.TL_StarGiftAuctionState) obj2);
+                return;
+            case 4:
+                rfc rfcVar = (rfc) obj2;
+                v45 v45Var2 = (v45) obj;
+                if (j == ((d55) obj3).l()) {
+                    v45Var = v45Var2;
+                }
+                rfcVar.a(v45Var);
+                return;
+            case 5:
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                ((kf7) obj3).run();
+                if (!((Boolean) obj).booleanValue()) {
+                    av7.g(j);
+                    av7.s(2131749480, tL_messageActionStarGiftOnchainOffer.gift);
+                    return;
+                }
+                return;
+            case 6:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                String str = (String) obj2;
+                if (((Boolean) obj).booleanValue()) {
+                    a0 = nd6.a0(null, null, 2131749472, str, nv7.l(j));
+                } else {
+                    a0 = nd6.a0(null, null, 2131749549, str);
+                }
+                nv7.v(tL_starGiftUnique, a0);
+                return;
+            case 7:
+                RectF rectF = ProfileActivity.e7;
+                ((ProfileActivity) obj3).x2((Context) obj2, j, (TL_payments.connectedBotStarRef) obj);
+                return;
+            default:
+                sxa sxaVar = (sxa) obj3;
+                ye7 ye7Var = (ye7) obj2;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < ye7Var.m4.f2.f()) {
+                    xh1 H0 = ye7Var.H0();
+                    long j2 = this.b;
+                    H0.b(j2, tL_premium_boostsStatus, new s7c(sxaVar, tL_premium_boostsStatus, j2, ye7Var, (byte) 8));
+                    return;
+                }
+                sxaVar.f2.setLoading(false);
+                sxaVar.B2(true);
+                return;
         }
-        zw2Var.resumeWith(obj);
+    }
+
+    public q7c(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

@@ -1,43 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-public final class n76 implements AdapterView.OnItemSelectedListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class n76 extends u1 {
+    public final byte b = 1;
 
-    public n76(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public n76(Context context) {
+        super(context, (byte) 9);
     }
 
     @Override
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        vr3 vr3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.b) {
             case 0:
-                if (i != -1 && (vr3Var = ((s76) obj).c) != null) {
-                    vr3Var.setListSelectionHidden(false);
-                    return;
-                }
+                super.dispatchDraw(canvas);
                 return;
             default:
-                ((SearchView) obj).n(i);
+                super.dispatchDraw(canvas);
+                invalidate();
                 return;
         }
     }
 
-    @Override
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    public n76(t76 t76Var, Context context) {
+        super(context, (byte) 9);
     }
 }

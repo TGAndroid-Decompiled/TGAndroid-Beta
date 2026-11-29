@@ -1,132 +1,94 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.messenger.MediaController;
-public final class oj9 implements fn7 {
-    public final int a;
-    public final pm3 b;
-    public r47 c;
-    public oec d;
-    public String e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class oj9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
 
-    public oj9(int i, no6 no6Var, pm3 pm3Var) {
-        this.a = i;
-        this.b = pm3Var;
+    public oj9(Context context, int i) {
+        Drawable e = b10.e(context, i);
+        this.d = brb.d6;
+        this.g = true;
+        this.a = context;
+        this.b = e;
     }
 
-    public static boolean c(no6 no6Var) {
-        ArrayList arrayList;
-        if (!no6Var.b) {
-            ArrayList arrayList2 = no6Var.q;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                arrayList = no6Var.q;
-            } else {
-                arrayList = no6Var.p;
-            }
-            if (arrayList != null) {
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    mec mecVar = (mec) arrayList.get(i);
-                    if (mecVar != null) {
-                        if (mecVar.a == 0) {
-                            byte b = mecVar.b;
-                            if ((b & 1) != 0 || (b & 4) != 0) {
-                                return true;
-                            }
-                        }
-                        ArrayList arrayList3 = mecVar.k;
-                        if (arrayList3 != null && !arrayList3.isEmpty()) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    public final void a() {
-        if (!this.n && !this.h) {
-            this.h = true;
-            if (this.c != null && this.d != null) {
-                try {
-                    MediaController.z().d(this.c);
-                } catch (Throwable unused) {
-                }
-            }
-            d();
-        }
-    }
-
-    public final void b() {
-        if (this.n) {
+    public final void a(boolean z) {
+        if (this.g == z) {
             return;
         }
-        this.n = true;
-        d();
-        pm3 pm3Var = this.b;
-        pi9 pi9Var = (pi9) pm3Var.d;
-        IdentityHashMap identityHashMap = pi9Var.i4;
-        p07 p07Var = (p07) pm3Var.b;
-        identityHashMap.remove(p07Var);
-        p07Var.a = (byte) 3;
-        pi9Var.s4((mk0) pm3Var.c, p07Var);
-        pi9Var.p3.onContentChanged();
-    }
-
-    public final void d() {
-        jn7 f = jn7.f(this.a);
-        f.n(this, jn7.a2);
-        f.n(this, jn7.b2);
-        f.n(this, jn7.c2);
+        this.g = z;
+        invalidateSelf();
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        pm3 pm3Var = this.b;
-        mk0 mk0Var = (mk0) pm3Var.c;
-        p07 p07Var = (p07) pm3Var.b;
-        pi9 pi9Var = (pi9) pm3Var.d;
-        if (!this.h && !this.n && i2 == this.a && objArr.length != 0 && objArr[0] == this.c) {
-            if (i == jn7.b2) {
-                long longValue = ((Long) objArr[3]).longValue();
-                p07Var.f = ((Float) objArr[4]).floatValue();
-                View D1 = pi9Var.D1(mk0Var);
-                if (D1 instanceof mj9) {
-                    D1.requestLayout();
-                    D1.invalidate();
-                }
-                if (longValue > 0) {
-                    this.n = true;
-                    d();
-                    String str = this.e;
-                    oec oecVar = this.d;
-                    int i3 = oecVar.k;
-                    int i4 = oecVar.l;
-                    int ceil = (int) Math.ceil(oecVar.r / 1000.0d);
-                    pi9Var.i4.remove(p07Var);
-                    p07Var.b = true;
-                    p07Var.e = str;
-                    if (i3 > 0) {
-                        p07Var.j = i3;
-                    }
-                    if (i4 > 0) {
-                        p07Var.k = i4;
-                    }
-                    p07Var.l = 0;
-                    p07Var.m = 0;
-                    p07Var.f = 0.0f;
-                    pi9Var.p4(mk0Var);
-                    pi9Var.P4((mk0) pm3Var.c, p07Var, str, true, p07Var.j, p07Var.k, ceil);
-                }
-            } else if (i == jn7.c2) {
-                b();
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(bq1.A(2, centerX, drawable), bq1.y(2, centerY, drawable), bq1.w(2, centerX, drawable), bq1.i(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int L = hm.L(9.0f) + centerX;
+            int L2 = hm.L(9.0f) + centerY;
+            int w0 = brb.w0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = b10.e(context, 2131232774);
+                this.c = e;
+                this.e = w0;
+                e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
             }
+            if (w0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = w0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = b10.e(context, 2131232773);
+            }
+            this.c.setBounds(L - hm.L(9.0f), L2 - hm.L(9.0f), hm.L(9.0f) + L, hm.L(9.0f) + L2);
+            this.c.draw(canvas);
+            this.f.setBounds(L - hm.L(9.0f), L2 - hm.L(9.0f), hm.L(9.0f) + L, hm.L(9.0f) + L2);
+            this.f.draw(canvas);
         }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return Math.max(hm.L(38.0f), this.b.getIntrinsicHeight());
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return Math.max(hm.L(38.0f), this.b.getIntrinsicWidth());
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

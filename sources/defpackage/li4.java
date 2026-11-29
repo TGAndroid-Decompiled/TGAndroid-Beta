@@ -1,42 +1,73 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class li4 {
-    public final zc1 a;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+public final class li4 extends ka {
+    public CharSequence c;
+    public ee7 d;
+    public TLRPC.TL_dialogFilterSuggested e;
 
-    public li4(zc1 zc1Var) {
-        this.a = zc1Var;
-    }
-
-    public final void a() {
-        zc1 zc1Var = this.a;
-        Boolean bool = Boolean.TRUE;
-        p63 p63Var = (p63) zc1Var.b;
-        synchronized (p63Var) {
-            p63Var.f = false;
-            p63Var.g = bool;
-            SharedPreferences.Editor edit = p63Var.a.edit();
-            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
-            edit.apply();
-            synchronized (p63Var.c) {
-                boolean a = p63Var.a();
-                boolean z = p63Var.e;
-                if (a) {
-                    if (!z) {
-                        p63Var.d.trySetResult(null);
-                        p63Var.e = true;
-                    }
-                } else if (z) {
-                    p63Var.d = new TaskCompletionSource();
-                    p63Var.e = false;
-                }
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof li4)) {
+            return false;
+        }
+        li4 li4Var = (li4) obj;
+        int i = li4Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, li4Var.c)) {
+            return false;
+        }
+        int i3 = this.a;
+        if (i3 == 2) {
+            ee7 ee7Var = this.d;
+            if (ee7Var == null) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            ee7 ee7Var2 = li4Var.d;
+            if (ee7Var2 == null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            if (z3 != z4) {
+                return false;
+            }
+            if (ee7Var != null && ee7Var.a != ee7Var2.a) {
+                return false;
             }
         }
-    }
-
-    public final void b(String str, String str2) {
-        zc1 zc1Var = this.a;
-        ((i03) ((rx6) zc1Var.n).b).a(new cv2(zc1Var, str, str2, (byte) 2));
+        if (i3 == 5) {
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
+            if (tL_dialogFilterSuggested == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = li4Var.e;
+            if (tL_dialogFilterSuggested2 == null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (z != z2) {
+                return false;
+            }
+            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
+                return false;
+            }
+        }
+        return true;
     }
 }

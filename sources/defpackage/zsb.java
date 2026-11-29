@@ -1,9 +1,19 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-public interface zsb {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class zsb extends AnimatorListenerAdapter {
+    public final stb a;
 
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+    public zsb(stb stbVar) {
+        this.a = stbVar;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        stb stbVar = this.a;
+        if (stbVar.Y0 == null) {
+            stbVar.L0[0].setVisibility(4);
+        }
+    }
 }

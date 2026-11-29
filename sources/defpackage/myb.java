@@ -1,10 +1,26 @@
 package defpackage;
+public enum myb extends szb {
+    public myb() {
+        super("SelfClosingStartTag", 41);
+    }
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class myb implements RequestDelegate {
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        nxb nxbVar = szb.a;
+        if (d != '>') {
+            if (d != 65535) {
+                cxbVar.m(this);
+                il1Var.q();
+                cxbVar.c = szb.X;
+                return;
+            }
+            cxbVar.l(this);
+            cxbVar.c = nxbVar;
+            return;
+        }
+        cxbVar.i.l = true;
+        cxbVar.k();
+        cxbVar.c = nxbVar;
     }
 }

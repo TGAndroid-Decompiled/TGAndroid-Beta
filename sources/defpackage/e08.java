@@ -1,86 +1,105 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e08 implements TextWatcher {
-    public final byte a = 0;
-    public final EditTextBoldCursor b;
-    public final Serializable c;
-    public final Object d;
-    public final fn7 e;
+import android.graphics.Color;
+import java.util.Arrays;
+public final class e08 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public boolean f;
+    public int g;
+    public int h;
+    public float[] i;
 
-    public e08(s4b s4bVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = s4bVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public e08(int i, int i2) {
+        this.a = Color.red(i);
+        this.b = Color.green(i);
+        this.c = Color.blue(i);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                b18 b18Var = (b18) this.e;
-                String str = (String) this.c;
-                if (((HashMap) this.d) == b18Var.u1) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                b18Var.P0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = b18Var.Z[intValue];
-                if (intValue == 6) {
-                    b18Var.R0(true);
-                    return;
-                }
+    public final void a() {
+        int p;
+        int p2;
+        if (!this.f) {
+            int i = this.d;
+            int i2 = co2.i(4.5f, -1, i);
+            int i3 = co2.i(3.0f, -1, i);
+            if (i2 != -1 && i3 != -1) {
+                this.h = co2.p(-1, i2);
+                this.g = co2.p(-1, i3);
+                this.f = true;
                 return;
-            default:
+            }
+            int i4 = co2.i(4.5f, -16777216, i);
+            int i5 = co2.i(3.0f, -16777216, i);
+            if (i4 != -1 && i5 != -1) {
+                this.h = co2.p(-16777216, i4);
+                this.g = co2.p(-16777216, i5);
+                this.f = true;
                 return;
+            }
+            if (i2 != -1) {
+                p = co2.p(-1, i2);
+            } else {
+                p = co2.p(-16777216, i4);
+            }
+            this.h = p;
+            if (i3 != -1) {
+                p2 = co2.p(-1, i3);
+            } else {
+                p2 = co2.p(-16777216, i5);
+            }
+            this.g = p2;
+            this.f = true;
         }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((s4b) this.e).F0((TextView) this.d, this.b.getText().toString(), false);
-                    return;
-                }
-                return;
+    public final float[] b() {
+        float[] fArr = this.i;
+        if (fArr == null) {
+            fArr = new float[3];
+            this.i = fArr;
         }
+        co2.c(this.a, this.b, this.c, fArr);
+        return this.i;
     }
 
-    public e08(b18 b18Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = b18Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && e08.class == obj.getClass()) {
+            e08 e08Var = (e08) obj;
+            if (this.e == e08Var.e && this.d == e08Var.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    private final void a(Editable editable) {
+    public final int hashCode() {
+        return (this.d * 31) + this.e;
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(e08.class.getSimpleName());
+        sb.append(" [RGB: #");
+        sb.append(Integer.toHexString(this.d));
+        sb.append("] [HSL: ");
+        sb.append(Arrays.toString(b()));
+        sb.append("] [Population: ");
+        sb.append(this.e);
+        sb.append("] [Title Text: #");
+        a();
+        sb.append(Integer.toHexString(this.g));
+        sb.append("] [Body Text: #");
+        a();
+        sb.append(Integer.toHexString(this.h));
+        sb.append(']');
+        return sb.toString();
     }
 }

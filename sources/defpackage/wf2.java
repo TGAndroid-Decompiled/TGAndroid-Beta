@@ -1,56 +1,76 @@
 package defpackage;
-public final class wf2 implements kj6, yma {
+
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.Wallet.c;
+public final class wf2 implements kfc {
     public final byte a;
-    public final xf2 b;
+    public final Object b;
+    public final Object c;
 
-    public wf2(xf2 xf2Var, byte b) {
-        this.a = b;
-        this.b = xf2Var;
+    public wf2(c cVar, String str, rfc rfcVar) {
+        this.a = (byte) 18;
+        this.b = str;
+        this.c = rfcVar;
     }
 
-    @Override
-    public final boolean a(lj6 lj6Var, boolean z) {
-        bg2 bg2Var = this.b.d;
-        return bg2Var.h0(bg2Var.a.E(((Integer) lj6Var.getTag()).intValue()), !z, lj6Var);
-    }
-
-    @Override
-    public final void j(int i) {
-        byte b = this.a;
-        boolean z = true;
-        xf2 xf2Var = this.b;
-        switch (b) {
-            case 1:
-                bg2 bg2Var = xf2Var.d;
-                if (bg2Var.r != null) {
-                    int i2 = bg2Var.p1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
-                    }
-                    bg2Var.p1 = i;
-                    if (z) {
-                        vf2 A0 = bg2Var.A0();
-                        bg2Var.F0();
-                        bg2Var.D0(A0);
-                    }
-                    bg2Var.a.g(bg2Var.P0);
-                    return;
+    private final void b(Object obj, Object obj2) {
+        TLRPC.GroupCall groupCall;
+        VoIPService sharedInstance;
+        db5 db5Var = (db5) this.b;
+        be2 be2Var = (be2) this.c;
+        Boolean bool = (Boolean) obj;
+        HashSet hashSet = (HashSet) obj2;
+        be2 be2Var2 = db5Var.T2;
+        if (be2Var2 != null && (groupCall = be2Var2.b) != null) {
+            String str = groupCall.invite_link;
+            int size = hashSet.size();
+            AtomicInteger atomicInteger = new AtomicInteger(0);
+            HashSet hashSet2 = new HashSet();
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                Long l = (Long) it.next();
+                long longValue = l.longValue();
+                db5Var.T2.a(longValue);
+                TL_phone.inviteConferenceCallParticipant inviteconferencecallparticipant = new TL_phone.inviteConferenceCallParticipant();
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                inviteconferencecallparticipant.call = tL_inputGroupCall;
+                TLRPC.GroupCall groupCall2 = db5Var.T2.b;
+                tL_inputGroupCall.id = groupCall2.id;
+                tL_inputGroupCall.access_hash = groupCall2.access_hash;
+                ye7 t1 = ye7.t1(db5Var.a);
+                inviteconferencecallparticipant.user_id = t1.r1(t1.Y1(l));
+                inviteconferencecallparticipant.video = bool.booleanValue();
+                ConnectionsManager.getInstance(db5Var.a).sendRequest(inviteconferencecallparticipant, new ys0(db5Var, longValue, hashSet2, atomicInteger, size, be2Var, str));
+            }
+            db5Var.E0(true);
+            if (bool.booleanValue() && (sharedInstance = VoIPService.getSharedInstance()) != null && sharedInstance.getVideoState(false) != 2 && sharedInstance.getVideoState(false) != 1) {
+                sharedInstance.createCaptureDevice(false);
+                if (!sharedInstance.isFrontFaceCamera()) {
+                    sharedInstance.switchCamera();
                 }
-                return;
-            default:
-                xf2Var.d.s1 = i + 1;
-                return;
+                sharedInstance.requestVideoCall(false);
+                sharedInstance.setVideoState(false, 2);
+                sharedInstance.setMicMute(false, false, true);
+                sharedInstance.switchToSpeaker();
+                db5Var.M1(true, true);
+            }
         }
     }
 
     @Override
-    public final void m() {
-        byte b = this.a;
+    public final void a(java.lang.Object r23, java.lang.Object r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf2.a(java.lang.Object, java.lang.Object):void");
     }
 
-    private final void b() {
-    }
-
-    private final void c() {
+    public wf2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

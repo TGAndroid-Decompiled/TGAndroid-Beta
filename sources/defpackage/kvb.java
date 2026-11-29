@@ -1,34 +1,106 @@
 package defpackage;
-public enum kvb extends rwb {
-    public kvb() {
-        super("AfterAttributeValue_quoted", 40);
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class kvb {
+    public long a;
+    public volatile long b;
+    public int c;
+    public volatile int f;
+    public volatile int g;
+    public final boolean h;
+    public boolean i;
+    public long j;
+    private Path m;
+    public final mvb n;
+    public final ArrayList d = new ArrayList();
+    public boolean k = false;
+    public final Paint l = new Paint(3);
+    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+
+    public kvb(mvb mvbVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
+        this.n = mvbVar;
+        this.h = z;
+        Utilities.i.c(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.ivb.run():void");
+            }
+        });
     }
 
-    @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        cvb cvbVar = rwb.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                mub mubVar = rwb.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        bubVar.m(this);
-                        ik1Var.q();
-                        bubVar.c = cvbVar;
-                        return;
-                    }
-                    bubVar.l(this);
-                    bubVar.c = mubVar;
-                    return;
-                }
-                bubVar.k();
-                bubVar.c = mubVar;
-                return;
+    public final void a() {
+        this.i = true;
+        Utilities.i.a(new bab(this, (byte) 29));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Bitmap bitmap = ((jvb) obj).a;
+            if (bitmap != null) {
+                bitmap.recycle();
             }
-            bubVar.c = rwb.f0;
+        }
+        this.d.clear();
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                this.e = null;
+                fd4.g(e, true);
+            }
+        }
+    }
+
+    public final void b() {
+        if (!this.k && this.e != null && this.d.size() < this.c) {
+            this.k = true;
+            this.j += this.b;
+            Utilities.i.a(new bab(this, (byte) 29));
+            Utilities.i.c(new bab(this, (byte) 29));
+        }
+    }
+
+    public final void c() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever == null) {
             return;
         }
-        bubVar.c = cvbVar;
+        Bitmap bitmap = null;
+        try {
+            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
+            if (bitmap != null) {
+                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
+                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
+                if (this.h) {
+                    Path path = this.m;
+                    if (path == null) {
+                        path = new Path();
+                        this.m = path;
+                    }
+                    path.rewind();
+                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.m);
+                }
+                canvas.drawBitmap(bitmap, rect, rect2, this.l);
+                bitmap.recycle();
+                bitmap = createBitmap;
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+        hm.c3(new wbb(this, bitmap, (byte) 13));
     }
 }

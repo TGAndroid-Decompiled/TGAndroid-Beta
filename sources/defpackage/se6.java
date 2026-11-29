@@ -1,46 +1,389 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class se6 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final qh6 b;
+import android.content.Context;
+import android.text.InputFilter;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class se6 extends e implements kp7 {
+    public boolean E;
+    public int F;
+    public boolean G;
+    public scc a;
+    public hoa b;
+    public boolean c;
+    public FrameLayout d;
+    public g52 e;
+    public FrameLayout f;
+    public ke6 h;
+    public qk2 n;
+    public mc0 r;
+    public boolean s;
+    public TLRPC.TL_businessLocation w;
+    public TLRPC.GeoPoint x;
+    public String y;
 
-    public se6(qh6 qh6Var, byte b) {
-        this.a = b;
-        this.b = qh6Var;
+    public se6() {
+        super(null);
+        this.F = -4;
+    }
+
+    public final void Z(boolean z) {
+        boolean z2;
+        if (this.b != null) {
+            this.b.a(a0(), z);
+            scc sccVar = this.a;
+            if (sccVar != null && sccVar.g3 != null) {
+                boolean z3 = this.G;
+                if (this.w != null && (this.x != null || !TextUtils.isEmpty(this.y))) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                if (z3 != z2) {
+                    this.a.g3.O(true);
+                }
+            }
+        }
+    }
+
+    public final boolean a0() {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        String str;
+        boolean z5;
+        boolean z6;
+        TLRPC.GeoPoint geoPoint;
+        if (this.x == null && TextUtils.isEmpty(this.y)) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (this.w != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z != z2) {
+            return true;
+        }
+        if (this.x == null && TextUtils.isEmpty(this.y)) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        TLRPC.TL_businessLocation tL_businessLocation = this.w;
+        if (tL_businessLocation != null && !(tL_businessLocation.geo_point instanceof TLRPC.TL_geoPointEmpty)) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (z3 != z4) {
+            return true;
+        }
+        String str2 = this.y;
+        if (tL_businessLocation != null) {
+            str = tL_businessLocation.address;
+        } else {
+            str = "";
+        }
+        if (!TextUtils.equals(str2, str)) {
+            return true;
+        }
+        TLRPC.GeoPoint geoPoint2 = this.x;
+        if (geoPoint2 != null) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        TLRPC.TL_businessLocation tL_businessLocation2 = this.w;
+        if (tL_businessLocation2 != null && tL_businessLocation2.geo_point != null) {
+            z6 = true;
+        } else {
+            z6 = false;
+        }
+        if (z5 != z6) {
+            return true;
+        }
+        if (geoPoint2 == null || (tL_businessLocation2 != null && (geoPoint = tL_businessLocation2.geo_point) != null && ((geoPoint instanceof TLRPC.TL_geoPointEmpty) || (geoPoint2.lat == geoPoint.lat && geoPoint2._long == geoPoint._long)))) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void b0() {
+        boolean z;
+        String trim;
+        if (this.b.y.f) {
+            return;
+        }
+        if (this.x == null && TextUtils.isEmpty(this.y)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z) {
+            if (!a0()) {
+                finishFragment();
+                return;
+            }
+            String str = this.y;
+            if (str == null) {
+                trim = "";
+            } else {
+                trim = str.trim();
+            }
+            if (TextUtils.isEmpty(trim) || trim.length() > 96) {
+                xx0.APP_ERROR.a();
+                g52 g52Var = this.e;
+                int i = -this.F;
+                this.F = i;
+                hm.A3(i, g52Var, null);
+                return;
+            }
+        }
+        this.b.b(true);
+        TLRPC.UserFull Z1 = getMessagesController().Z1(getUserConfig().e());
+        TL_account.updateBusinessLocation updatebusinesslocation = new TL_account.updateBusinessLocation();
+        if (!z) {
+            if (this.x != null) {
+                updatebusinesslocation.flags |= 2;
+                TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+                updatebusinesslocation.geo_point = tL_inputGeoPoint;
+                TLRPC.GeoPoint geoPoint = this.x;
+                tL_inputGeoPoint.lat = geoPoint.lat;
+                tL_inputGeoPoint._long = geoPoint._long;
+            }
+            updatebusinesslocation.flags |= 1;
+            updatebusinesslocation.address = this.y;
+            if (Z1 != null) {
+                Z1.flags2 |= 2;
+                TLRPC.TL_businessLocation tL_businessLocation = new TLRPC.TL_businessLocation();
+                Z1.business_location = tL_businessLocation;
+                tL_businessLocation.address = this.y;
+                if (this.x != null) {
+                    tL_businessLocation.flags |= 1;
+                    tL_businessLocation.geo_point = new TLRPC.TL_geoPoint();
+                    TLRPC.GeoPoint geoPoint2 = Z1.business_location.geo_point;
+                    TLRPC.GeoPoint geoPoint3 = this.x;
+                    geoPoint2.lat = geoPoint3.lat;
+                    geoPoint2._long = geoPoint3._long;
+                }
+            }
+        } else if (Z1 != null) {
+            Z1.flags2 &= -3;
+            Z1.business_location = null;
+        }
+        getConnectionsManager().sendRequest(updatebusinesslocation, new fe6(this, (byte) 0));
+        getMessagesStorage().l2(Z1, false);
+    }
+
+    public final void c0() {
+        String str;
+        ncc nccVar;
+        if (this.s) {
+            return;
+        }
+        TLRPC.UserFull Z1 = getMessagesController().Z1(getUserConfig().e());
+        if (Z1 == null) {
+            getMessagesController().p3(getClassGuid(), getUserConfig().f(), true);
+            return;
+        }
+        TLRPC.TL_businessLocation tL_businessLocation = Z1.business_location;
+        this.w = tL_businessLocation;
+        if (tL_businessLocation != null) {
+            this.x = tL_businessLocation.geo_point;
+            str = tL_businessLocation.address;
+            this.y = str;
+        } else {
+            this.x = null;
+            str = "";
+            this.y = "";
+        }
+        g52 g52Var = this.e;
+        if (g52Var != null) {
+            this.c = true;
+            g52Var.setText(str);
+            g52 g52Var2 = this.e;
+            g52Var2.setSelection(g52Var2.getText().length());
+            this.c = false;
+        }
+        d0();
+        scc sccVar = this.a;
+        if (sccVar != null && (nccVar = sccVar.g3) != null) {
+            nccVar.O(true);
+        }
+        this.s = true;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qh6 qh6Var = this.b;
-        switch (b) {
-            case 0:
-                if (qh6Var.d == animator) {
-                    qh6Var.d = null;
-                    return;
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231244);
+        this.simpleActionBar.setTitle(nd6.M0(2131752647, null));
+        int i = 5;
+        this.simpleActionBar.setActionBarMenuOnItemClick(new tn5(this, (byte) 5));
+        this.b = this.simpleActionBar.u(nd6.M0(2131745642, null));
+        Z(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        g52 g52Var = new g52(this, getParentActivity());
+        this.e = g52Var;
+        g52Var.setTextSize(1, 17.0f);
+        asb.D(this.e, brb.H6, null);
+        g52 g52Var2 = this.e;
+        int i2 = brb.G6;
+        asb.X(g52Var2, i2, null);
+        this.e.setBackgroundDrawable(null);
+        this.e.setMaxLines(5);
+        this.e.setSingleLine(false);
+        this.e.setPadding(0, 0, hm.L(42.0f), 0);
+        g52 g52Var3 = this.e;
+        if (!nd6.a0) {
+            i = 3;
+        }
+        g52Var3.setGravity(i | 48);
+        this.e.setInputType(180225);
+        this.e.setHint(nd6.M0(2131752646, null));
+        asb.v(this.e, i2, null);
+        this.e.setCursorSize(hm.L(19.0f));
+        this.e.setCursorWidth(1.5f);
+        this.e.addTextChangedListener(new b7(this, (byte) 27));
+        this.e.setFilters(new InputFilter[]{new ie6((byte) 0)});
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.d = frameLayout2;
+        frameLayout2.addView(this.e, dve.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        FrameLayout frameLayout3 = this.d;
+        int i3 = brb.d6;
+        asb.h(i3, getResourceProvider(), frameLayout3);
+        g52 g52Var4 = this.e;
+        if (g52Var4 != null) {
+            this.c = true;
+            g52Var4.setText(this.y);
+            g52 g52Var5 = this.e;
+            g52Var5.setSelection(g52Var5.getText().length());
+            this.c = false;
+        }
+        this.r = new mc0((byte) 6, context, this);
+        gjb c = sq3.c(0.2f, brb.Gc);
+        wqb resourceProvider = getResourceProvider();
+        c.m = i2;
+        c.o = resourceProvider;
+        c.t = true;
+        c.k = this.r.getImageReceiver();
+        qk2 qk2Var = new qk2(c);
+        this.n = qk2Var;
+        qk2Var.setCallback(this.r);
+        asb.h(i3, getResourceProvider(), this.r);
+        this.h = new ke6(this, context);
+        FrameLayout frameLayout4 = new FrameLayout(context);
+        this.f = frameLayout4;
+        frameLayout4.addView(this.r, dve.c(-1.0f, -1));
+        this.f.addView(this.h, dve.d(-2, -2.0f, 17, 0.0f, -31.0f, 0.0f, 0.0f));
+        d0();
+        scc sccVar = new scc(this, new iv4(this, (byte) 14), new yd6(this, (byte) 0), null);
+        this.a = sccVar;
+        sccVar.t1();
+        this.a.setSectionsDrawBackground(true);
+        scc sccVar2 = this.a;
+        sccVar2.g3.r = false;
+        frameLayout.addView(sccVar2, dve.c(-1.0f, -1));
+        c0();
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    public final void d0() {
+        mc0 mc0Var;
+        int measuredWidth;
+        ke6 ke6Var = this.h;
+        if (ke6Var != null && (mc0Var = this.r) != null) {
+            if (this.x != null) {
+                ke6Var.setAlpha(0.0f);
+                this.h.setTranslationY(-hm.L(12.0f));
+                if (this.r.getMeasuredWidth() <= 0) {
+                    measuredWidth = hm.q.x;
+                } else {
+                    measuredWidth = this.r.getMeasuredWidth();
                 }
+                float f = hm.p;
+                int i = (int) (measuredWidth / f);
+                int min = Math.min(2, (int) Math.ceil(f));
+                mc0 mc0Var2 = this.r;
+                TLRPC.GeoPoint geoPoint = this.x;
+                mc0Var2.q(ep5.p(r0d.a(geoPoint.lat, geoPoint._long, 0L, min * i, min * 240, 15, min)), bq1.n(i, "_240"), this.n, null);
                 return;
-            default:
-                qh6Var.c.setVisibility(8);
-                if (qh6Var.d == animator) {
-                    qh6Var.d = null;
-                    return;
-                }
-                return;
+            }
+            mc0Var.setImageBitmap(null);
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.c.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.E0) {
+            c0();
         }
+    }
+
+    @Override
+    public final u99 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return !a0();
+    }
+
+    @Override
+    public final boolean onBackPressed(boolean z) {
+        boolean z2;
+        if (this.x == null && TextUtils.isEmpty(this.y)) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (a0() && !z2) {
+            if (z) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+                String M0 = nd6.M0(2131743458, null);
+                ie ieVar = alertDialog$Builder.a;
+                ieVar.S = M0;
+                ieVar.U = nd6.M0(2131752639, null);
+                alertDialog$Builder.j(nd6.M0(2131754177, null), new yd6(this, (byte) 1));
+                alertDialog$Builder.g(nd6.M0(2131747275, null), new yd6(this, (byte) 2));
+                showDialog(ieVar);
+            }
+            return false;
+        }
+        return super.onBackPressed(z);
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, op7.E0);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, op7.E0);
+        super.onFragmentDestroy();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

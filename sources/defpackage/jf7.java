@@ -1,35 +1,25 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class jf7 {
-    public long a;
-    public long b;
+import java.util.ArrayList;
+public final class jf7 implements Runnable {
+    public final nh7 a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final ArrayList e;
+    public final int f;
 
-    public static jf7 a(long j, long j2) {
-        ?? obj = new Object();
-        obj.a = j;
-        obj.b = j2;
-        return obj;
+    public jf7(nh7 nh7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
+        this.a = nh7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.e = arrayList;
+        this.f = i3;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jf7.class == obj.getClass()) {
-            jf7 jf7Var = (jf7) obj;
-            if (this.a == jf7Var.a && this.b == jf7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jf7.run():void");
     }
 }

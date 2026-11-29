@@ -1,69 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class bp4 extends FrameLayout implements snb {
-    public final vnb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+import java.util.ArrayList;
+public final class bp4 implements uu2 {
+    public final byte a;
+    public final Object b;
 
-    public bp4(Context context, vnb vnbVar) {
-        super(context);
-        this.a = vnbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131232062);
-        addView(imageView, tre.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(ob6.M0(2131751131, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(hl.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, tre.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
-    }
-
-    public final int a(float f) {
-        return vm2.o(aob.v0(aob.Nl, this.a), (int) (f * 255.0f));
+    public bp4(ru2 ru2Var, su2 su2Var) {
+        this.a = (byte) 3;
+        this.b = su2Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.Nl));
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                cp4 cp4Var = (cp4) obj;
+                if (cp4Var == null) {
+                    cp4Var = new cp4(-3);
+                }
+                ((si2) this.b).O(cp4Var);
+                return;
+            case 1:
+                cp4 cp4Var2 = (cp4) obj;
+                synchronized (dp4.c) {
+                    poa poaVar = dp4.d;
+                    ArrayList arrayList = (ArrayList) poaVar.get((String) this.b);
+                    if (arrayList != null) {
+                        poaVar.remove((String) this.b);
+                        for (int i = 0; i < arrayList.size(); i++) {
+                            ((uu2) arrayList.get(i)).accept(cp4Var2);
+                        }
+                        return;
+                    }
+                    return;
+                }
+            case 2:
+                ArrayList arrayList2 = new ArrayList();
+                ((cj0) ((zg0) this.b).b).b((gj0) obj, arrayList2);
+                return;
+            default:
+                ((su2) this.b).d((gj0) obj);
+                return;
+        }
     }
 
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
-        }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            aob.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(aob.f0(a(0.1f), 1, -1));
-        }
+    public bp4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

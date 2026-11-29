@@ -1,17 +1,32 @@
 package defpackage;
-public final class kqd implements zq7 {
-    public static final kqd a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, new ubd(1)));
+import j$.util.Objects;
+public final class kqd extends end {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public kqd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        v7f.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

@@ -1,214 +1,151 @@
 package defpackage;
 
+import android.animation.LayoutTransition;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.RenderNode;
 import android.os.SystemClock;
-public class va6 extends Drawable {
-    public Rect A;
-    public final float[] B;
-    public final RectF C;
-    public boolean D;
-    public int E;
-    public Paint F;
-    public LinearGradient G;
-    public Matrix H;
-    public int I;
-    public Paint J;
-    public LinearGradient K;
-    public Matrix L;
-    public final vnb a;
-    public long b;
-    public long c;
-    public LinearGradient d;
-    public LinearGradient e;
-    public final Matrix f;
-    public final Matrix g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public boolean n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Integer r;
-    public int s;
-    public float t;
-    public float u;
-    public long v;
-    public final Paint w;
-    public final Paint x;
-    public Path y;
-    public final Path z;
+import android.text.SpannableStringBuilder;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class va6 extends LinearLayout {
+    public final ArrayList a;
+    public RenderNode b;
+    public float c;
+    public ja5 d;
+    public Runnable e;
+    public int f;
+    public final z76 h;
 
-    public va6() {
-        this.b = -1L;
-        this.c = -1L;
-        this.f = new Matrix();
-        this.g = new Matrix();
-        this.l = aob.h5;
-        this.m = aob.i5;
-        this.t = 1.0f;
-        this.u = 1.0f;
-        this.w = new Paint(1);
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.z = new Path();
-        this.B = new float[8];
-        this.C = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.p > 2.0f ? 2.0f : 1.0f);
+    public va6(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = new ArrayList();
+        this.h = new z76(this, (byte) 2);
+        setOrientation(1);
+        setGravity(80);
+        setPadding(hm.L(22.0f), 0, hm.L(22.0f), 0);
+        setClipToPadding(false);
+        LayoutTransition layoutTransition = new LayoutTransition();
+        layoutTransition.enableTransitionType(4);
+        layoutTransition.setDuration(320L);
+        r53 r53Var = r53.h;
+        layoutTransition.setInterpolator(4, r53Var);
+        layoutTransition.setInterpolator(0, r53Var);
+        layoutTransition.setInterpolator(1, r53Var);
+        Property property = View.ALPHA;
+        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat(property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat(View.SCALE_Y, 0.6f, 1.0f)));
+        layoutTransition.setInterpolator(2, r53Var);
+        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, property, 1.0f, 0.0f));
+        layoutTransition.setStartDelay(2, 0L);
+        layoutTransition.setStartDelay(0, 0L);
+        layoutTransition.setStartDelay(3, 0L);
+        layoutTransition.setStartDelay(1, 0L);
+        setLayoutTransition(layoutTransition);
     }
 
-    public final void a() {
-        if (!c() && !d()) {
-            this.c = SystemClock.elapsedRealtime();
-        }
-    }
-
-    public void b(Canvas canvas, Path path) {
-        canvas.drawPath(path, this.w);
-        if (this.n) {
-            canvas.drawPath(path, this.x);
-        }
-    }
-
-    public final boolean c() {
-        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) >= 320.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean d() {
-        if (this.c > 0 && ((float) (SystemClock.elapsedRealtime() - this.c)) < 320.0f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.va6.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e(RectF rectF) {
-        super.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        this.A = null;
-    }
-
-    public final void f(int i, int i2) {
-        this.o = Integer.valueOf(i);
-        this.p = Integer.valueOf(i2);
-        this.n = false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        this.o = Integer.valueOf(i);
-        this.p = Integer.valueOf(i2);
-        this.n = true;
-        this.q = Integer.valueOf(i3);
-        this.r = Integer.valueOf(i4);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    public final void h(float f) {
-        boolean z;
-        if (this.y != null) {
-            this.w.setPathEffect(new CornerPathEffect(f));
-            this.x.setPathEffect(new CornerPathEffect(f));
-            return;
-        }
-        float[] fArr = this.B;
-        if (fArr[0] == f && fArr[2] == f && fArr[4] == f && fArr[6] == f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[3] = f;
-        fArr[2] = f;
-        fArr[5] = f;
-        fArr[4] = f;
-        fArr[7] = f;
-        fArr[6] = f;
-        if (this.A != null && z) {
-            Path path = this.z;
-            path.rewind();
-            Rect rect = this.A;
-            RectF rectF = this.C;
-            rectF.set(rect);
-            path.addRoundRect(rectF, fArr, Path.Direction.CW);
-        }
-    }
-
-    public final void i(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            boolean z = false;
-            for (int i = 0; i < 8; i++) {
-                float[] fArr2 = this.B;
-                float f = fArr2[i];
-                float f2 = fArr[i];
-                if (f != f2) {
-                    fArr2[i] = f2;
-                    z = true;
+    public final void a(int i, long j, long j2, String str, boolean z) {
+        ua6 ua6Var;
+        String str2;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ua6Var = (ua6) obj;
+                if (ua6Var.a == j2) {
+                    break;
                 }
-            }
-            if (this.A != null && z) {
-                Path path = this.z;
-                path.rewind();
-                Rect rect = this.A;
-                RectF rectF = this.C;
-                rectF.set(rect);
-                path.addRoundRect(rectF, fArr, Path.Direction.CW);
+            } else {
+                ua6Var = null;
+                break;
             }
         }
-    }
-
-    public final void j(float f) {
-        h(hl.L(f));
-    }
-
-    public final void k() {
-        Path path = this.y;
-        if (path != null) {
-            RectF rectF = hl.P;
-            path.computeBounds(rectF, false);
-            e(rectF);
+        if (ua6Var == null) {
+            if (!str.trim().isEmpty()) {
+                ua6Var = new ua6(this, getContext(), j2);
+                TLObject c2 = ye7.t1(i).c2(j);
+                if (c2 instanceof TLRPC.User) {
+                    str2 = nec.k((TLRPC.User) c2, true);
+                } else if (c2 instanceof TLRPC.Chat) {
+                    str2 = ((TLRPC.Chat) c2).title;
+                } else {
+                    str2 = "";
+                }
+                rc0 rc0Var = new rc0((wqb) null);
+                rc0Var.o(c2);
+                ua6Var.d.U(c2, rc0Var, null);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
+                spannableStringBuilder.setSpan(new bbc(hm.o()), 0, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.append((CharSequence) "  ");
+                ua6Var.x = spannableStringBuilder.length();
+                ua6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
+                arrayList.add(ua6Var);
+                addView(ua6Var, dve.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
+                while (arrayList.size() > 3) {
+                    View view = (ua6) arrayList.get(0);
+                    arrayList.remove(view);
+                    removeView(view);
+                }
+            } else {
+                return;
+            }
+        }
+        ua6Var.f.e(ua6Var.x, -1, str.trim());
+        ua6Var.b = z;
+        ua6Var.c = SystemClock.uptimeMillis();
+        Runnable runnable = this.h;
+        removeCallbacks(runnable);
+        if (!arrayList.isEmpty()) {
+            postDelayed(runnable, 500L);
         }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.w.setAlpha(i);
-        this.x.setAlpha(i);
-        if (i > 0) {
-            invalidateSelf();
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float height = getHeight();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
+                height = Math.min(height, childAt.getY() - hm.L(6.0f));
+            }
+        }
+        int max = Math.max(0, Math.round(getHeight() - height));
+        if (max != this.f) {
+            this.f = max;
+            Runnable runnable = this.e;
+            if (runnable != null) {
+                post(runnable);
+            }
         }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.w.setColorFilter(colorFilter);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 
-    public va6(vnb vnbVar) {
-        this();
-        this.a = vnbVar;
+    public int getContentHeight() {
+        return this.f;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.h);
+    }
+
+    public void setOnContentHeightChanged(Runnable runnable) {
+        this.e = runnable;
     }
 }

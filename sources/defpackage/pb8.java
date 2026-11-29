@@ -1,197 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
-public final class pb8 extends ub1 {
-    public final Path t1;
-    public final PhotoViewer u1;
+import org.telegram.tgnet.TLRPC;
+public final class pb8 implements la8 {
+    public final s30 a;
 
-    public pb8(PhotoViewer photoViewer, Context context, z zVar, wma wmaVar, FrameLayout frameLayout, vnb vnbVar, tl0 tl0Var, y98 y98Var) {
-        super(context, zVar, wmaVar, frameLayout, vnbVar, tl0Var, y98Var);
-        this.u1 = photoViewer;
-        this.t1 = new Path();
+    public pb8(s30 s30Var) {
+        this.a = s30Var;
     }
 
-    @Override
-    public final void A() {
-        Drawable[] drawableArr = PhotoViewer.d9;
-        this.u1.v2();
-    }
-
-    @Override
-    public final void B() {
-        z();
-        qb8 qb8Var = this.u1.W1;
-        if (qb8Var != null) {
-            qb8Var.z();
+    public final void a() {
+        zv1 zv1Var;
+        TLRPC.Chat chat;
+        sb8 sb8Var = (sb8) this.a.e;
+        if (sb8Var.J && (zv1Var = sb8Var.V) != null && (chat = zv1Var.e) != null && !de2.N(chat) && chat.slowmode_enabled && sb8Var.X != 2) {
+            jk.r0(sb8Var, nd6.M0(2131745006, null), nd6.M0(2131744999, null), null);
+            if (sb8Var.X == 1) {
+                sb8Var.X = (byte) 2;
+            }
         }
     }
 
     @Override
-    public final boolean G() {
-        ed8 ed8Var = this.u1.d;
-        if (ed8Var != null && ed8Var.l()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void I() {
+    public final void e(ma8 ma8Var) {
         boolean z;
-        PhotoViewer photoViewer = this.u1;
-        ed8 ed8Var = photoViewer.d;
-        if (ed8Var != null && ed8Var.l() && (photoViewer.V1.M.c() || (!photoViewer.s1 && !TextUtils.isEmpty(photoViewer.c0().getText())))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        D(z, true);
-    }
-
-    @Override
-    public final boolean e() {
-        PhotoViewer photoViewer = this.u1;
-        v21 v21Var = photoViewer.s7;
-        if (v21Var != null && v21.x == v21Var) {
-            return false;
-        }
-        return photoViewer.c2(photoViewer.f0);
-    }
-
-    @Override
-    public final void h(xl0 xl0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        int i;
-        int i2;
-        canvas.save();
-        Path path = this.t1;
-        path.rewind();
-        path.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(path);
-        PhotoViewer photoViewer = this.u1;
-        if (z2) {
-            canvas.translate(((-getX()) - photoViewer.Y1.getX()) + f2, ((-getY()) - photoViewer.Y1.getY()) + f3);
-        } else {
-            canvas.translate(f2, f3);
-        }
-        if (z) {
-            i = -8882056;
-        } else {
-            i = -14277082;
-        }
-        int p1 = aob.p1(1.0f, i);
-        if (z2) {
-            if (z) {
-                i2 = 0;
-            } else {
-                i2 = 855638016;
+        int intValue = ((Integer) ma8Var.getTag()).intValue();
+        sb8 sb8Var = (sb8) this.a.e;
+        bq6 bq6Var = sb8Var.K;
+        int i = -1;
+        int i2 = 1;
+        if (bq6Var != null) {
+            lq6 lq6Var = (lq6) bq6Var.e.get(intValue);
+            boolean containsKey = sb8Var.b.containsKey(Integer.valueOf(lq6Var.C));
+            z = !containsKey;
+            if (!containsKey && sb8Var.I > 0 && sb8Var.b.size() >= sb8Var.I) {
+                a();
+                return;
             }
-        } else {
-            i2 = 1140850688;
-        }
-        int p12 = aob.p1(1.0f, i2);
-        boolean z3 = false;
-        boolean z4 = !z;
-        if (!z && z2) {
-            z3 = true;
-        }
-        photoViewer.P(canvas, xl0Var, p1, p12, false, z4, z3);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (xea.Z && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final boolean l(float f, float f2) {
-        if (!this.p0 && this.u1.t4 != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence) {
-        super.setText(charSequence);
-        I();
-    }
-
-    @Override
-    public final void u(float f) {
-        int i;
-        int i2;
-        super.u(f);
-        PhotoViewer photoViewer = this.u1;
-        d7 d7Var = photoViewer.f1;
-        float f2 = 1.0f - f;
-        int i3 = 0;
-        if (d7Var.getTag() != null) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        d7Var.setAlpha(i * f2);
-        s96 s96Var = photoViewer.g1;
-        if (s96Var.getTag() != null) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        s96Var.setAlpha(i2 * f2);
-        FrameLayout frameLayout = photoViewer.W7;
-        if (frameLayout.getTag() != null) {
-            i3 = 1;
-        }
-        frameLayout.setAlpha(f2 * i3);
-    }
-
-    @Override
-    public final void w() {
-        this.N.getAdapter().c = false;
-        this.N.getAdapter().d = false;
-        this.N.getAdapter().e = false;
-        PhotoViewer photoViewer = this.u1;
-        zu1 zu1Var = photoViewer.k4;
-        mb1 mb1Var = this.N;
-        boolean z = true;
-        if (zu1Var != null) {
-            mb1Var.getAdapter().n0 = false;
-            this.N.getAdapter().V(photoViewer.k4.r8);
-            r17 adapter = this.N.getAdapter();
-            if (photoViewer.k4.e == null) {
-                z = false;
+            if (sb8Var.e && !containsKey) {
+                i = sb8Var.c.size();
             }
-            adapter.f0 = z;
+            ma8Var.b(i, z, true);
+            sb8Var.b0(intValue, lq6Var);
         } else {
-            mb1Var.getAdapter().n0 = true;
-            this.N.getAdapter().V(null);
-            this.N.getAdapter().f0 = false;
+            hm.t1(sb8Var.getParentActivity().getCurrentFocus());
+            pq6 pq6Var = (pq6) sb8Var.f.get(intValue);
+            boolean containsKey2 = sb8Var.b.containsKey(pq6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && sb8Var.I > 0 && sb8Var.b.size() >= sb8Var.I) {
+                a();
+                return;
+            }
+            if (sb8Var.e && !containsKey2) {
+                i = sb8Var.c.size();
+            }
+            ma8Var.b(i, z, true);
+            sb8Var.b0(intValue, pq6Var);
         }
-        this.N.getAdapter().g0 = false;
-    }
-
-    @Override
-    public final void x(int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pb8.x(int):void");
-    }
-
-    @Override
-    public final void y() {
-        mb1 mb1Var = this.N;
-        if (mb1Var != null) {
-            mb1Var.setTranslationY(((-getEditTextHeight()) - hl.L(14.0f)) - this.M.l);
+        if (!z) {
+            i2 = 2;
         }
+        sb8Var.n0(i2);
+        sb8Var.t0.k();
     }
 }

@@ -1,39 +1,57 @@
 package defpackage;
-public final class ibf extends ljf {
-    private static final ibf zzb;
-    private int zzd;
-    private boolean zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private bdf zzi;
-    private int zzj;
-    private boolean zzk;
-
-    static {
-        ?? ljfVar = new ljf();
-        zzb = ljfVar;
-        ljf.e(ibf.class, ljfVar);
-    }
-
-    @Override
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
+public abstract class ibf {
+    public static String a(sqe sqeVar) {
+        StringBuilder sb = new StringBuilder(sqeVar.i());
+        for (int i = 0; i < sqeVar.i(); i++) {
+            byte h = sqeVar.h(i);
+            if (h != 34) {
+                if (h != 39) {
+                    if (h != 92) {
+                        switch (h) {
+                            case 7:
+                                sb.append("\\a");
+                                continue;
+                            case 8:
+                                sb.append("\\b");
+                                continue;
+                            case 9:
+                                sb.append("\\t");
+                                continue;
+                            case 10:
+                                sb.append("\\n");
+                                continue;
+                            case 11:
+                                sb.append("\\v");
+                                continue;
+                            case 12:
+                                sb.append("\\f");
+                                continue;
+                            case 13:
+                                sb.append("\\r");
+                                continue;
+                            default:
+                                if (h >= 32 && h <= 126) {
+                                    sb.append((char) h);
+                                    continue;
+                                } else {
+                                    sb.append('\\');
+                                    sb.append((char) (((h >>> 6) & 3) + 48));
+                                    sb.append((char) (((h >>> 3) & 7) + 48));
+                                    sb.append((char) ((h & 7) + 48));
+                                    break;
+                                }
+                                break;
                         }
-                        return zzb;
+                    } else {
+                        sb.append("\\\\");
                     }
-                    return new kjf(zzb);
+                } else {
+                    sb.append("\\'");
                 }
-                return new ljf();
+            } else {
+                sb.append("\\\"");
             }
-            return new ilf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", rj2.r, "zzg", sae.n, "zzh", faf.n, "zzi", "zzj", sg7.r, "zzk"});
         }
-        return (byte) 1;
+        return sb.toString();
     }
 }

@@ -1,17 +1,13 @@
 package defpackage;
-public final class ftd implements zq7 {
-    public static final ftd a = new Object();
-
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+public abstract class ftd {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            no5.i(b10.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        throw new ClassCastException();
+        no5.g(i3, ht2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

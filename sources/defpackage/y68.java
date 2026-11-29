@@ -1,56 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-public final class y68 implements pcc {
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class y68 implements NativeLifecycleLock.NativePointerCallable {
     public final byte a;
-    public final String[] b;
-    public final Activity c;
-    public final pcc d;
+    public final MediaStreamTrack.MediaType b;
 
-    public y68(String[] strArr, Activity activity, pcc pccVar, byte b) {
+    public y68(MediaStreamTrack.MediaType mediaType, byte b) {
         this.a = b;
-        this.b = strArr;
-        this.c = activity;
-        this.d = pccVar;
+        this.b = mediaType;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final Object call(long j) {
         byte b = this.a;
-        boolean z = false;
-        pcc pccVar = this.d;
-        Activity activity = this.c;
-        String[] strArr = this.b;
-        int[] iArr = (int[]) obj;
+        MediaStreamTrack.MediaType mediaType = this.b;
         switch (b) {
             case 0:
-                int length = strArr.length;
-                int i = 0;
-                while (true) {
-                    if (i < length) {
-                        if (activity.checkSelfPermission(strArr[i]) == 0) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    }
-                }
-                pccVar.a(Boolean.valueOf(z));
-                return;
+                return PeerConnectionFactory.f(mediaType, j);
             default:
-                int length2 = strArr.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 < length2) {
-                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
-                            i2++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                pccVar.a(Boolean.valueOf(z));
-                return;
+                return PeerConnectionFactory.b(mediaType, j);
         }
     }
 }

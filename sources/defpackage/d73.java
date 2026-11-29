@@ -1,47 +1,13 @@
 package defpackage;
-
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-public final class d73 implements DialogInterface.OnClickListener {
-    public final DataSettingsActivity a;
-    public final SharedPreferences b;
-    public final int c;
-
-    public d73(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
-    }
-
+public final class d73 extends ie {
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        i2 = -1;
-                    } else {
-                        i2 = 2;
-                    }
-                } else {
-                    i2 = 1;
-                }
-            }
-        } else {
-            i2 = 0;
+    public final int e(int i) {
+        if (i == brb.h5) {
+            return -14277082;
         }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.V = true;
+        if (i != brb.j5 && i != brb.H5 && i != brb.A5) {
+            return brb.v0(i, this.S0);
         }
-        t20 t20Var = dataSettingsActivity.a;
-        if (t20Var != null) {
-            t20Var.g(this.c);
-        }
+        return -1;
     }
 }

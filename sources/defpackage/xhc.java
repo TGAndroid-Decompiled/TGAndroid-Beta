@@ -1,54 +1,65 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class xhc extends ViewOutlineProvider {
-    public final boolean a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import android.util.Range;
+public final class xhc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    public xhc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public xhc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int i;
-        int i2;
-        int i3;
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i4 = 0;
-        int i5 = this.b;
-        if (z) {
-            i = 0;
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
         } else {
-            i = i5;
+            z = false;
         }
-        int i6 = -i;
-        if (this.c) {
-            i2 = 0;
+        kze.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
+        }
+        kze.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
+        }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
         } else {
-            i2 = i5;
+            z = false;
         }
-        int i7 = -i2;
-        if (this.d) {
-            i3 = 0;
-        } else {
-            i3 = i5;
-        }
-        int i8 = width + i3;
-        if (!this.e) {
-            i4 = i5;
-        }
-        outline.setRoundRect(i6, i7, i8, height + i4, i5);
+        kze.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

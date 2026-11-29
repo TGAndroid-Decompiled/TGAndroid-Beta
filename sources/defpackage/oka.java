@@ -1,10 +1,19 @@
 package defpackage;
+
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 public interface oka {
-    boolean a();
+    void I();
 
-    vr3 d();
+    void V();
 
-    void dismiss();
+    boolean Y();
 
-    void g();
+    u99 d();
+
+    TLRPC.Chat e();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean t();
 }

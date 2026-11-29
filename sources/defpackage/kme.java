@@ -1,49 +1,12 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class kme extends c4 {
-    public static final Parcelable.Creator<kme> CREATOR = new ime((byte) 11);
-    public final byte a;
-    public final byte b;
-    public final String c;
-
-    public kme(byte b, byte b2, String str) {
-        this.a = b;
-        this.b = b2;
-        this.c = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+public abstract class kme {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof y23) {
+            return new y23(i1Var, str);
         }
-        if (obj == null || kme.class != obj.getClass()) {
-            return false;
+        if (exc instanceof ww4) {
+            return new ww4(i1Var, str);
         }
-        kme kmeVar = (kme) obj;
-        if (this.a == kmeVar.a && this.b == kmeVar.b && this.c.equals(kmeVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return c00.k(bs2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        bye.l(parcel, 4, this.c);
-        bye.s(parcel, r);
+        throw new Exception();
     }
 }

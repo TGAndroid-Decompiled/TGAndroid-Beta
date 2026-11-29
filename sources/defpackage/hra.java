@@ -1,17 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class hra implements View.OnClickListener {
-    public final byte a;
-    public final wua b;
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
+public final class hra implements Spatializer$OnSpatializerStateChangedListener {
+    public final Runnable a;
 
-    public hra(wua wuaVar, byte b) {
-        this.a = b;
-        this.b = wuaVar;
+    public hra(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override
-    public final void onClick(android.view.View r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hra.onClick(android.view.View):void");
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
+
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 }

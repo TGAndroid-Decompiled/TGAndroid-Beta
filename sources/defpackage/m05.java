@@ -1,16 +1,10 @@
 package defpackage;
+public final class m05 {
+    public final h15 a;
+    public final l05 b;
 
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
-public abstract class m05 {
-    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
-
-    public boolean a(m8d m8dVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void b() {
-        throw new UnsupportedOperationException();
+    public m05(h15 h15Var, l05 l05Var) {
+        this.a = h15Var;
+        this.b = l05Var;
     }
 }

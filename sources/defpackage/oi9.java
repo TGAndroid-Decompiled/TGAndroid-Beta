@@ -1,90 +1,78 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class oi9 {
-    public final dg9 a;
-    public final int b;
-    public final int c;
-    public final dj9 d;
-    public final TL_iv.RichText e;
-    public final pi9 f;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class oi9 extends dbc {
+    public static final int b = 0;
 
-    public oi9(pi9 pi9Var, dg9 dg9Var, int i, int i2, dj9 dj9Var) {
-        TL_iv.textButton textbutton;
-        this.f = pi9Var;
-        this.a = dg9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = dj9Var;
-        if (dj9Var != null && (textbutton = dj9Var.a) != null) {
-            this.e = textbutton.text;
-        } else {
-            this.e = mm9.f(new SpannableStringBuilder(dg9Var.getText().subSequence(i, i2)));
-        }
+    static {
+        dbc.h(new dbc());
     }
 
-    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        dg9 dg9Var;
-        Editable text;
-        int i;
-        TL_iv.textButton textbutton;
-        if (dj9.c(inlineButtonType) && (text = (dg9Var = this.a).getText()) != null && (i = this.b) >= 0) {
-            int length = text.length();
-            int i2 = this.c;
-            if (i2 <= length && i < i2) {
-                pi9 pi9Var = this.f;
-                ch9 ch9Var = pi9Var.R3;
-                if (ch9Var != null) {
-                    ch9Var.d();
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        s67 s67Var;
+        n27 n27Var;
+        pi9 pi9Var = (pi9) view;
+        ml0 ml0Var = (ml0) ebcVar.H;
+        pi9Var.a = ml0Var;
+        pi9Var.T = (cl9) ebcVar.I;
+        pi9Var.N = nd6.a0;
+        pi9Var.c(ml0Var);
+        pi9Var.G.b();
+        TLRPC.Document i = pi9Var.i();
+        if (pi9Var.V != i) {
+            pi9Var.V = i;
+            if (i == null) {
+                s67Var = null;
+            } else {
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                tL_message.out = true;
+                tL_message.id = -Long.valueOf(i.id).hashCode();
+                tL_message.peer_id = new TLRPC.TL_peerUser();
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                TLRPC.Peer peer = tL_message.peer_id;
+                int i2 = pi9Var.n;
+                long e = aec.h(i2).e();
+                peer.user_id = e;
+                tL_peerUser.user_id = e;
+                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                tL_message.message = "";
+                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                tL_message.media = tL_messageMediaDocument;
+                tL_messageMediaDocument.flags |= 3;
+                tL_messageMediaDocument.document = i;
+                tL_message.flags |= 768;
+                ml0 ml0Var2 = pi9Var.a;
+                if (ml0Var2 != null && (n27Var = ml0Var2.g) != null && !TextUtils.isEmpty(n27Var.e)) {
+                    tL_message.attachPath = pi9Var.a.g.e;
                 }
-                di9 di9Var = pi9Var.v3;
-                if (di9Var != null) {
-                    di9Var.e(false);
-                }
-                dg9Var.setLocked(false);
-                for (dj9 dj9Var : (dj9[]) text.getSpans(i, i2, dj9.class)) {
-                    text.removeSpan(dj9Var);
-                }
-                mm9.n(text, i, i2);
-                mm9.m(text, i, i2);
-                dj9 dj9Var2 = this.d;
-                if (dj9Var2 == null || (textbutton = dj9Var2.a) == null) {
-                    textbutton = new TL_iv.textButton();
-                }
-                textbutton.text = this.e;
-                textbutton.type = inlineButtonType;
-                if (textbutton.style == null) {
-                    textbutton.style = new TL_keyboard.RichButtonStyle();
-                }
-                dj9 dj9Var3 = new dj9(textbutton);
-                dj9Var3.a(pi9Var.n3, pi9Var.o3, dg9Var);
-                text.setSpan(dj9Var3, i, i2, 33);
-                dj9Var3.d(text);
-                dg9Var.setSelection(Math.min(i2, dg9Var.length()));
-                pi9Var.Q3 = true;
-                try {
-                    vt3 vt3Var = dg9Var.U1;
-                    if (vt3Var != null) {
-                        vt3Var.c();
-                    }
-                    dg9Var.w2 = true;
-                    dg9Var.invalidate();
-                    dg9Var.requestLayout();
-                    dg9Var.f();
-                    pi9Var.Q3 = false;
-                    ch9 ch9Var2 = pi9Var.R3;
-                    if (ch9Var2 != null) {
-                        ch9Var2.h();
-                    }
-                    pi9Var.p3.onContentChanged();
-                } catch (Throwable th) {
-                    pi9Var.Q3 = false;
-                    throw th;
-                }
+                s67Var = new s67(i2, tL_message, false, true);
             }
+            pi9Var.U = s67Var;
         }
+        pi9Var.g(i);
+        pi9Var.m();
+        if (pi9Var.O) {
+            pi9Var.n(false);
+        }
+        pi9Var.requestLayout();
+        pi9Var.invalidate();
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        pi9 pi9Var = new pi9(i, wqbVar, context);
+        pi9Var.setBackground(new nj9(brb.v0(brb.d6, wqbVar)));
+        pi9Var.a0 = true;
+        return pi9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

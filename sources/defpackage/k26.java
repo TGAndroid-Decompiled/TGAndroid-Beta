@@ -1,30 +1,33 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Set;
-public final class k26 implements vw8 {
-    public volatile Set a;
-    public volatile Set b;
+import org.telegram.ui.LaunchActivity;
+public final class k26 implements i58 {
+    public final byte a;
+    public final j7a b;
 
-    public final synchronized void a() {
-        for (vw8 vw8Var : this.a) {
-            this.b.add(vw8Var.get());
-        }
-        this.a = null;
+    public k26(j7a j7aVar, byte b) {
+        this.a = b;
+        this.b = j7aVar;
     }
 
     @Override
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
+    public final void c(int i) {
+        byte b = this.a;
+        j7a j7aVar = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                if (i == 1) {
+                    j7aVar.run();
+                    return;
                 }
-            }
+                return;
+            default:
+                if (i == 1) {
+                    j7aVar.run();
+                    return;
+                }
+                return;
         }
-        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

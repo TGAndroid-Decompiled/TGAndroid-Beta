@@ -1,34 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
-public final class a9c {
-    public z8c a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+public abstract class a9c {
+    public String[] a = new String[0];
 
-    public final boolean a() {
-        return !this.c.isEmpty();
+    public boolean a() {
+        return false;
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        hl.c3(new azb(this, (byte) 7));
+    public String[] b() {
+        return this.a;
     }
 
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
-        }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        ((Runnable) hashMap.get(uuid)).run();
-        hl.c3(new azb(this, (byte) 7));
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(t8c t8cVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(t8c t8cVar, u59 u59Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class r2e {
-    public static final zgd a = new Object();
+public final class r2e implements et7 {
+    public static final r2e a = new Object();
 
     static {
-        zee zeeVar = zee.c;
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

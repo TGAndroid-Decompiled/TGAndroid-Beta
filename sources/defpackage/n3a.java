@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class n3a {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class n3a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final p3a b;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj != null && n3a.class == obj.getClass()) {
-                n3a n3aVar = (n3a) obj;
-                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(n3aVar.c)) || Objects.equals(this.c, n3aVar.c)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.a != n3aVar.a || this.b != n3aVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public n3a(p3a p3aVar, byte b) {
+        this.a = b;
+        this.b = p3aVar;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        p3a p3aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                p3aVar.J = null;
+                return;
+            case 1:
+                super.onAnimationEnd(animator);
+                p3aVar.J = null;
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                p3aVar.O = 0.0f;
+                p3aVar.J = null;
+                p3aVar.N = false;
+                p3aVar.d(true, false);
+                return;
+        }
     }
 }

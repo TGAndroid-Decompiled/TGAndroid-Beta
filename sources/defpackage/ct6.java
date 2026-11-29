@@ -1,79 +1,72 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
-public final class ct6 {
-    public static final ct6 d = new ct6(new pm3((byte) 16, false));
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final Uri a;
-    public final String b;
-    public final Bundle c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class ct6 implements Runnable {
+    public final byte a = 3;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    static {
-        String str = gcc.a;
-        e = "0";
-        f = "1";
-        g = "2";
+    public ct6(hq6 hq6Var, boolean z, TLRPC.PhotoSize photoSize, s67 s67Var, TLRPC.Photo photo, boolean z2, TLRPC.Document document) {
+        this.d = hq6Var;
+        this.b = z;
+        this.e = photoSize;
+        this.f = s67Var;
+        this.h = photo;
+        this.c = z2;
+        this.n = document;
     }
 
-    public ct6(pm3 pm3Var) {
-        this.a = (Uri) pm3Var.b;
-        this.b = (String) pm3Var.c;
-        this.c = (Bundle) pm3Var.d;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ct6.run():void");
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ct6)) {
-            return false;
-        }
-        ct6 ct6Var = (ct6) obj;
-        if (Objects.equals(this.a, ct6Var.a) && Objects.equals(this.b, ct6Var.b)) {
-            if (this.c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (ct6Var.c == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z == z2) {
-                return true;
-            }
-        }
-        return false;
+    public ct6(iu6 iu6Var, Integer num, ArrayList arrayList, boolean z, boolean z2, ArrayList[] arrayListArr, Runnable runnable) {
+        this.d = iu6Var;
+        this.e = num;
+        this.f = arrayList;
+        this.b = z;
+        this.c = z2;
+        this.h = arrayListArr;
+        this.n = runnable;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int i = 0;
-        Uri uri = this.a;
-        if (uri == null) {
-            hashCode = 0;
-        } else {
-            hashCode = uri.hashCode();
-        }
-        int i2 = hashCode * 31;
-        String str = this.b;
-        if (str == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        if (this.c != null) {
-            i = 1;
-        }
-        return i3 + i;
+    public ct6(c37 c37Var, boolean z, t27 t27Var, String str, TLRPC.TL_error tL_error, TLObject tLObject, boolean z2) {
+        this.d = c37Var;
+        this.b = z;
+        this.e = t27Var;
+        this.f = str;
+        this.h = tL_error;
+        this.n = tLObject;
+        this.c = z2;
+    }
+
+    public ct6(ye7 ye7Var, ke7 ke7Var, TLRPC.TL_error tL_error, e eVar, TLObject tLObject, boolean z, boolean z2) {
+        this.d = ye7Var;
+        this.e = ke7Var;
+        this.f = tL_error;
+        this.h = eVar;
+        this.n = tLObject;
+        this.b = z;
+        this.c = z2;
+    }
+
+    public ct6(sxa sxaVar, TLObject tLObject, boolean z, TLRPC.Document document, boolean z2, TLRPC.TL_error tL_error, TL_stars.saveStarGift savestargift) {
+        this.d = sxaVar;
+        this.e = tLObject;
+        this.b = z;
+        this.f = document;
+        this.c = z2;
+        this.h = tL_error;
+        this.n = savestargift;
     }
 }

@@ -1,3 +1,17 @@
 package defpackage;
-public final class g6e extends ase {
+public final class g6e implements et7 {
+    public static final g6e a = new Object();
+
+    static {
+        yqb.y(yqb.q(ksd.class, new crd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

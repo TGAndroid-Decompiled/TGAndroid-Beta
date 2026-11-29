@@ -1,97 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
 import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-public final class w27 extends vr3 {
-    public final byte E;
-    public i27 F;
-    public j27 G;
-    public final byte y;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class w27 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final KeyEvent.Callback g;
 
-    public w27(Context context, boolean z) {
-        super(context, z);
-        if (1 == v27.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.E = (byte) 22;
-            return;
-        }
-        this.y = (byte) 22;
-        this.E = (byte) 21;
+    public w27(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
+        this.a = b;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
     @Override
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        c27 c27Var;
-        int i;
-        j27 j27Var;
-        int pointToPosition;
-        int i2;
-        if (this.F != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                c27Var = (c27) headerViewListAdapter.getWrappedAdapter();
-            } else {
-                c27Var = (c27) adapter;
-                i = 0;
-            }
-            if (motionEvent.getAction() != 10 && (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) != -1 && (i2 = pointToPosition - i) >= 0 && i2 < c27Var.getCount()) {
-                j27Var = c27Var.getItem(i2);
-            } else {
-                j27Var = null;
-            }
-            j27 j27Var2 = this.G;
-            if (j27Var2 != j27Var) {
-                f27 f27Var = c27Var.a;
-                if (j27Var2 != null) {
-                    this.F.C(f27Var, j27Var2);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
+        switch (b) {
+            case 0:
+                b37 b37Var = (b37) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b37Var.y = floatValue;
+                float A = te4.A(1.0f, f4, floatValue, f4);
+                a37 a37Var = b37Var.E;
+                a37Var.setScaleX(A);
+                a37Var.setScaleY(A);
+                a37Var.setTranslationX((1.0f - b37Var.y) * f3);
+                a37Var.setTranslationY((1.0f - b37Var.y) * f2);
+                int i2 = (int) ((1.0f - b37Var.y) * f);
+                b37Var.h.N(i2, i2);
+                float a = owe.a((b37Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                b37Var.c.setAlpha((int) (a * 255.0f));
+                b37Var.d.setAlpha(a);
+                b37Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = b37Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - b37Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = b37Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (b37Var.y * 255.0f));
                 }
-                this.G = j27Var;
-                if (j27Var != null) {
-                    this.F.k0(f27Var, j27Var);
-                }
-            }
+                b37Var.n.setAlpha(a);
+                return;
+            default:
+                ixc ixcVar = (ixc) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                r53 r53Var = r53.h;
+                float interpolation = r53Var.getInterpolation(floatValue2);
+                float interpolation2 = r53Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                ixcVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                ixcVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = ixcVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((ixcVar.E - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                return;
         }
-        return super.onHoverEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        c27 c27Var;
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            } else if (i == this.E) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                if (adapter instanceof HeaderViewListAdapter) {
-                    c27Var = (c27) ((HeaderViewListAdapter) adapter).getWrappedAdapter();
-                } else {
-                    c27Var = (c27) adapter;
-                }
-                c27Var.a.c(false);
-                return true;
-            }
-        }
-        return super.onKeyDown(i, keyEvent);
-    }
-
-    public void setHoverListener(i27 i27Var) {
-        this.F = i27Var;
-    }
-
-    @Override
-    public void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
     }
 }

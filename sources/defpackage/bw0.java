@@ -1,29 +1,68 @@
 package defpackage;
 
-import android.view.View;
-public final class bw0 implements View.OnClickListener {
+import android.webkit.PermissionRequest;
+public final class bw0 implements uu2 {
     public final byte a;
-    public final xw0 b;
+    public final jw0 b;
+    public final PermissionRequest c;
+    public final String d;
 
-    public bw0(xw0 xw0Var, byte b) {
+    public bw0(jw0 jw0Var, PermissionRequest permissionRequest, String str, byte b) {
         this.a = b;
-        this.b = xw0Var;
+        this.b = jw0Var;
+        this.c = permissionRequest;
+        this.d = str;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        xw0 xw0Var = this.b;
+        String str = this.d;
+        PermissionRequest permissionRequest = this.c;
+        jw0 jw0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                nv0 webView = xw0Var.E.getWebView();
-                if (webView != null) {
-                    webView.reload();
+                if (jw0Var.a != null) {
+                    jw0Var.a = null;
+                    if (bool.booleanValue()) {
+                        bw0 bw0Var = new bw0(jw0Var, permissionRequest, str, (byte) 2);
+                        boolean z = qw0.R0;
+                        jw0Var.e.R.R(new String[]{"android.permission.RECORD_AUDIO"}, bw0Var);
+                        return;
+                    }
+                    permissionRequest.deny();
                     return;
                 }
                 return;
+            case 1:
+                if (jw0Var.a != null) {
+                    jw0Var.a = null;
+                    if (bool.booleanValue()) {
+                        bw0 bw0Var2 = new bw0(jw0Var, permissionRequest, str, (byte) 3);
+                        boolean z2 = qw0.R0;
+                        jw0Var.e.R.R(new String[]{"android.permission.CAMERA"}, bw0Var2);
+                        return;
+                    }
+                    permissionRequest.deny();
+                    return;
+                }
+                return;
+            case 2:
+                if (bool.booleanValue()) {
+                    permissionRequest.grant(new String[]{str});
+                    jw0Var.e.R.U = true;
+                    return;
+                }
+                permissionRequest.deny();
+                return;
             default:
-                xw0Var.w();
+                if (bool.booleanValue()) {
+                    permissionRequest.grant(new String[]{str});
+                    jw0Var.e.R.U = true;
+                    return;
+                }
+                permissionRequest.deny();
                 return;
         }
     }

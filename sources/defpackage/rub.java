@@ -1,38 +1,21 @@
 package defpackage;
-public enum rub extends rwb {
-    public rub() {
-        super("ScriptDataEscapedDashDash", 23);
-    }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rub extends c4 {
+    public static final Parcelable.Creator<rub> CREATOR = new rpe((byte) 23);
+    public long a;
+    public long b;
 
     @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        if (ik1Var.j()) {
-            bubVar.l(this);
-            bubVar.c = rwb.a;
-            return;
-        }
-        char d = ik1Var.d();
-        pub pubVar = rwb.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        bubVar.f(d);
-                        bubVar.c = pubVar;
-                        return;
-                    }
-                    bubVar.f(d);
-                    bubVar.c = rwb.f;
-                    return;
-                }
-                bubVar.c = rwb.O;
-                return;
-            }
-            bubVar.f(d);
-            return;
-        }
-        bubVar.m(this);
-        bubVar.f((char) 65533);
-        bubVar.c = pubVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        long j = this.a;
+        m1f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        m1f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        m1f.s(parcel, r);
     }
 }

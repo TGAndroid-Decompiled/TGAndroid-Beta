@@ -1,147 +1,161 @@
 package defpackage;
 
-import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-public final class fqb extends de0 {
-    public Drawable H;
-    public final boolean I;
-    public float J;
-    public float K;
-    public final pqb L;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.util.ArrayList;
+public final class fqb {
+    public final int[] A;
+    public final int[] B;
+    public Bitmap C;
+    public final boolean D;
+    public final gqb E;
+    public final ArrayList a;
+    public long b;
+    public float c;
+    public boolean d;
+    public final Runnable e;
+    public Runnable f;
+    public float g;
+    public float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final float l;
+    public final float m;
+    public boolean n;
+    public final boolean o;
+    public final float[] p;
+    public final float[] q;
+    public final Matrix r;
+    public int s;
+    public final int t;
+    public final int u;
+    public int v;
+    public int w;
+    public float x;
+    public final float y;
+    public int z;
 
-    public fqb(pqb pqbVar, Activity activity) {
-        super(activity);
-        this.L = pqbVar;
-        this.I = true;
+    public fqb(defpackage.gqb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fqb.<init>(gqb, java.util.ArrayList, java.lang.Runnable):void");
     }
 
-    @Override
-    public Drawable getBackground() {
-        return this.H;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.J = 0.0f;
-        this.K = 0.0f;
-        boolean z = this.I;
-        pqb pqbVar = this.L;
-        if (z) {
-            Drawable drawable = this.H;
-            if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof ih7)) {
-                if (drawable instanceof BitmapDrawable) {
-                    if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                        canvas.save();
-                        float f = 2.0f / hl.p;
-                        canvas.scale(f, f);
-                        this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                        this.H.draw(canvas);
-                        canvas.restore();
-                    } else {
-                        int measuredHeight = getMeasuredHeight();
-                        float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
-                        int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * pqbVar.A1);
-                        int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * pqbVar.A1);
-                        int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                        int i = (measuredHeight - ceil2) / 2;
-                        this.K = i;
-                        this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                        this.H.draw(canvas);
-                    }
-                }
-            } else {
-                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                this.H.draw(canvas);
-            }
-        }
-        if (pqbVar.c2) {
-            if (!pqbVar.c.isFinished() && pqbVar.c.computeScrollOffset()) {
-                if (pqbVar.c.getStartX() < pqbVar.Y1 && pqbVar.c.getStartX() > 0) {
-                    pqbVar.Z1 = pqbVar.c.getCurrX();
-                }
-                pqbVar.X0();
-                invalidate();
-            }
-            canvas.save();
-            float f2 = -pqbVar.Z1;
-            this.J = f2;
-            canvas.translate(f2, 0.0f);
-            super.onDraw(canvas);
-            canvas.restore();
+    public static void b(Canvas canvas, bd2 bd2Var, int i, float f, float f2) {
+        float f3;
+        canvas.save();
+        if (bd2Var.a()) {
+            f3 = bd2Var.getAlpha();
         } else {
-            super.onDraw(canvas);
+            f3 = 1.0f;
         }
-        if (pqbVar.O1) {
-            float f3 = pqbVar.p1;
-            if (f3 > 0.0f) {
-                canvas.drawColor(vm2.o(-16777216, (int) (f3 * 255.0f * pqbVar.q1)));
+        canvas.translate(f, f2);
+        boolean z = true;
+        bd2Var.setInvalidatesParent(true);
+        if (i == 0) {
+            bd2Var.A1(f3, canvas, true);
+        } else if (i == 1) {
+            bd2Var.h1(canvas, f3);
+        } else if (i == 2) {
+            if (bd2Var.getCurrentPosition() == null || (bd2Var.getCurrentPosition().l & 1) != 0) {
+                z = false;
             }
+            bd2Var.Q0(f3, canvas, z);
+        } else if (bd2Var.getCurrentPosition() == null || (bd2Var.getCurrentPosition().l & 1) != 0) {
+            bd2Var.q1(canvas, f3, null);
+            bd2Var.V0(canvas, f3);
+        }
+        bd2Var.setInvalidatesParent(false);
+        canvas.restore();
+    }
+
+    public final void a() {
+        try {
+            GLES20.glDeleteBuffers(2, this.B, 0);
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+        gqb gqbVar = this.E;
+        int i = gqbVar.x;
+        if (i != 0) {
+            try {
+                GLES20.glDeleteProgram(i);
+            } catch (Exception e2) {
+                fd4.g(e2, true);
+            }
+            gqbVar.x = 0;
+        }
+        try {
+            GLES20.glDeleteTextures(1, this.A, 0);
+        } catch (Exception e3) {
+            fd4.g(e3, true);
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            iqb.b(runnable);
+            this.f = null;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        pqb pqbVar = this.L;
-        pvc pvcVar = pqbVar.x1;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        pvcVar.getClass();
-        float a = pvc.a(measuredWidth, measuredHeight);
-        pqbVar.A1 = a;
-        if (pqbVar.G1) {
-            setScaleX(a);
-            setScaleY(pqbVar.A1);
-        }
-        if (pqbVar.b == 2) {
-            getMeasuredWidth();
-            getMeasuredHeight();
-        }
-        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
-        if (pqbVar.d2 != measuredWidth2) {
-            pqbVar.c2 = false;
-            Bitmap bitmap = pqbVar.E1;
-            if (bitmap != null) {
-                int measuredHeight2 = (int) ((getMeasuredHeight() / pqbVar.E1.getHeight()) * bitmap.getWidth());
-                if (measuredHeight2 - getMeasuredWidth() > 100) {
-                    pqbVar.c2 = true;
-                    pqbVar.b2 = (int) ((pqbVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
-                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
-                    pqbVar.Z1 = measuredWidth3;
-                    pqbVar.a2 = measuredWidth3;
-                    pqbVar.Y1 = measuredWidth3 * 2.0f;
-                    t(measuredHeight2, getMeasuredHeight());
-                    this.w = true;
-                    pqbVar.X0();
-                }
-            }
-            if (!pqbVar.c2) {
-                t(-1, -1);
-                this.w = false;
-            }
-        }
-        pqbVar.d2 = measuredWidth2;
+    public final void c() {
+        Matrix matrix = this.r;
+        float[] fArr = this.q;
+        matrix.getValues(fArr);
+        float f = fArr[0];
+        float[] fArr2 = this.p;
+        fArr2[0] = f;
+        fArr2[1] = fArr[3];
+        fArr2[2] = fArr[6];
+        fArr2[3] = fArr[1];
+        fArr2[4] = fArr[4];
+        fArr2[5] = fArr[7];
+        fArr2[6] = fArr[2];
+        fArr2[7] = fArr[5];
+        fArr2[8] = fArr[8];
+        this.n = false;
     }
 
-    @Override
-    public void setBackground(Drawable drawable) {
-        this.H = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
+    public fqb(gqb gqbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.E = gqbVar;
+        this.a = new ArrayList();
+        this.b = -1L;
+        this.c = 0.0f;
+        this.d = true;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = hm.p;
+        this.l = 1.5f;
+        this.m = 1.15f;
+        this.n = true;
+        this.o = false;
+        this.p = new float[9];
+        this.q = new float[9];
+        Matrix matrix2 = new Matrix();
+        this.r = matrix2;
+        this.y = (float) (Math.random() * 2.0d);
+        this.A = new int[1];
+        this.B = new int[2];
+        this.D = true;
+        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+        matrix.mapPoints(fArr);
+        this.i = fArr[0];
+        this.j = fArr[1];
+        this.t = (int) nwe.a(fArr[2], fArr[3], fArr[6], fArr[7]);
+        this.u = (int) nwe.a(fArr[4], fArr[5], fArr[6], fArr[7]);
+        this.o = true;
+        matrix2.set(matrix);
+        c();
+        this.e = runnable;
+        this.f = runnable2;
+        this.l = 4.0f;
+        this.c = -0.1f;
+        this.C = bitmap;
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.H != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public fqb(defpackage.gqb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fqb.<init>(gqb, android.view.View, float, java.lang.Runnable):void");
     }
 }

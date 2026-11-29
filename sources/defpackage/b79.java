@@ -1,25 +1,70 @@
 package defpackage;
-public final class b79 {
-    public static final b79 a;
-    public static final b79 b;
-    public static final b79[] c;
-    b79 EF0;
 
-    static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new b79[]{r0, r1, r3, r5};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class b79 extends FrameLayout {
+    public final um a;
+    public final c79 b;
+
+    public b79(c79 c79Var, Context context) {
+        super(context);
+        this.b = c79Var;
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        asb.X(textView, brb.G6, c79Var.getResourceProvider());
+        textView.setText(nd6.M0(2131751283, null));
+        addView(textView, dve.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new um(hm.L(24.0f), this);
     }
 
-    public static b79 valueOf(String str) {
-        return (b79) Enum.valueOf(b79.class, str);
+    public final void a(boolean z) {
+        c79 c79Var = this.b;
+        String S = iu6.d0(c79.c0(c79Var)).S();
+        um umVar = this.a;
+        if (S != null && S.startsWith("animated_")) {
+            try {
+                umVar.j(Long.parseLong(S.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) iu6.d0(c79.d0(c79Var)).r.get(S);
+        if (tL_availableReaction != null) {
+            umVar.i(tL_availableReaction.static_icon, z);
+        }
     }
 
-    public static b79[] values() {
-        return (b79[]) c.clone();
+    public final void b() {
+        int width = getWidth();
+        um umVar = this.a;
+        umVar.setBounds((width - umVar.s) - hm.L(21.0f), (getHeight() - umVar.s) / 2, getWidth() - hm.L(21.0f), (getHeight() + umVar.s) / 2);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f), 1073741824));
     }
 }

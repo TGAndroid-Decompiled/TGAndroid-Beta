@@ -1,108 +1,167 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-public final class j84 {
-    public static j84 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public final class j84 extends c4 {
+    public static final Parcelable.Creator<j84> CREATOR = new q6e((byte) 23);
+    public final String a;
+    public final byte[] b;
+    public final byte[][] c;
+    public final byte[][] d;
+    public final byte[][] e;
+    public final byte[][] f;
+    public final int[] h;
+    public final byte[][] n;
 
-    public j84(Context context) {
-        this.d = context;
+    public j84(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
+        this.a = str;
+        this.b = bArr;
+        this.c = bArr2;
+        this.d = bArr3;
+        this.e = bArr4;
+        this.f = bArr5;
+        this.h = iArr;
+        this.n = bArr6;
     }
 
-    public static j84 c() {
-        j84 j84Var = e;
-        if (j84Var == null) {
-            ?? obj = new Object();
-            e = obj;
-            return obj;
+    public static List b(int[] iArr) {
+        if (iArr == null) {
+            return Collections.EMPTY_LIST;
         }
-        return j84Var;
+        ArrayList arrayList = new ArrayList(iArr.length);
+        int length = iArr.length;
+        int i = 0;
+        while (i < length) {
+            i = te4.g(iArr[i], i, 1, arrayList);
+        }
+        Collections.sort(arrayList);
+        return arrayList;
     }
 
-    public final k84 a() {
-        boolean z;
-        ?? obj = new Object();
-        boolean z2 = this.c;
-        obj.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        obj.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        obj.c = 0;
-        obj.d = false;
-        obj.e = this.b;
-        obj.f = -1.0f;
-        if (!z2 && z3) {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
+    public static List c(byte[][] bArr) {
+        if (bArr == null) {
+            return Collections.EMPTY_LIST;
+        }
+        ArrayList arrayList = new ArrayList(bArr.length);
+        for (byte[] bArr2 : bArr) {
+            arrayList.add(Base64.encodeToString(bArr2, 3));
+        }
+        Collections.sort(arrayList);
+        return arrayList;
+    }
+
+    public static void d(StringBuilder sb, String str, byte[][] bArr) {
+        String str2;
+        sb.append(str);
+        sb.append("=");
+        if (bArr == null) {
+            str2 = "null";
         } else {
-            z = true;
-        }
-        if (obj.b == 2 && obj.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new k84(new cgd((Context) this.d, (i3e) obj));
-        }
-        lq5.j("Invalid build options");
-        return null;
-    }
-
-    public final wxc b(String str) {
-        d();
-        wxc wxcVar = (wxc) ((HashMap) this.d).get(str);
-        if (wxcVar == null) {
-            return null;
-        }
-        wxcVar.a = Math.max(wxcVar.a, System.currentTimeMillis());
-        e();
-        return wxcVar;
-    }
-
-    public final void d() {
-        if (!this.a && !this.b) {
-            this.b = true;
-            if (((HashMap) this.d) == null) {
-                this.d = new HashMap();
+            sb.append("(");
+            int length = bArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                byte[] bArr2 = bArr[i];
+                if (!z) {
+                    sb.append(", ");
+                }
+                sb.append("'");
+                sb.append(Base64.encodeToString(bArr2, 3));
+                sb.append("'");
+                i++;
+                z = false;
             }
-            Utilities.e.c(new txc(this, (byte) 1));
+            str2 = ")";
         }
+        sb.append(str2);
     }
 
-    public final void e() {
-        hl.r(new txc(this, (byte) 0));
-        if (this.c) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof j84) {
+            j84 j84Var = (j84) obj;
+            if (sbf.a(this.a, j84Var.a) && Arrays.equals(this.b, j84Var.b) && sbf.a(c(this.c), c(j84Var.c)) && sbf.a(c(this.d), c(j84Var.d)) && sbf.a(c(this.e), c(j84Var.e)) && sbf.a(c(this.f), c(j84Var.f)) && sbf.a(b(this.h), b(j84Var.h)) && sbf.a(c(this.n), c(j84Var.n))) {
+                return true;
+            }
         }
-        txc txcVar = new txc(this, (byte) 0);
-        boolean z = f11.a;
-        hl.d3(txcVar, 1000L);
+        return false;
     }
 
-    public final void f(int i) {
-        if (i != 0 && i != 1 && i != 2) {
-            StringBuilder sb = new StringBuilder(34);
-            sb.append("Invalid landmark type: ");
-            sb.append(i);
-            throw new IllegalArgumentException(sb.toString());
+    public final String toString() {
+        String sb;
+        StringBuilder l = b10.l("ExperimentTokens", "(");
+        String str = this.a;
+        if (str == null) {
+            sb = "null";
+        } else {
+            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
+            sb2.append("'");
+            sb2.append(str);
+            sb2.append("'");
+            sb = sb2.toString();
         }
-        this.a = i;
+        l.append(sb);
+        l.append(", direct=");
+        byte[] bArr = this.b;
+        if (bArr == null) {
+            l.append("null");
+        } else {
+            l.append("'");
+            l.append(Base64.encodeToString(bArr, 3));
+            l.append("'");
+        }
+        l.append(", ");
+        d(l, "GAIA", this.c);
+        l.append(", ");
+        d(l, "PSEUDO", this.d);
+        l.append(", ");
+        d(l, "ALWAYS", this.e);
+        l.append(", ");
+        d(l, "OTHER", this.f);
+        l.append(", ");
+        l.append("weak");
+        l.append("=");
+        int[] iArr = this.h;
+        if (iArr == null) {
+            l.append("null");
+        } else {
+            l.append("(");
+            int length = iArr.length;
+            boolean z = true;
+            int i = 0;
+            while (i < length) {
+                int i2 = iArr[i];
+                if (!z) {
+                    l.append(", ");
+                }
+                l.append(i2);
+                i++;
+                z = false;
+            }
+            l.append(")");
+        }
+        l.append(", ");
+        d(l, "directs", this.n);
+        l.append(")");
+        return l.toString();
     }
 
-    public final void g(int i) {
-        if (i != 0 && i != 1 && i != 2) {
-            StringBuilder sb = new StringBuilder(25);
-            sb.append("Invalid mode: ");
-            sb.append(i);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        this.c = i;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.c(parcel, 3, this.b);
+        m1f.d(parcel, 4, this.c);
+        m1f.d(parcel, 5, this.d);
+        m1f.d(parcel, 6, this.e);
+        m1f.d(parcel, 7, this.f);
+        m1f.g(parcel, 8, this.h);
+        m1f.d(parcel, 9, this.n);
+        m1f.s(parcel, r);
     }
 }

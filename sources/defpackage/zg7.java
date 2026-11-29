@@ -1,22 +1,15 @@
 package defpackage;
+public final class zg7 implements Runnable {
+    public final byte a;
+    public final nh7 b;
 
-import android.os.Build;
-import java.lang.reflect.Method;
-public final class zg7 {
-    public Method a;
-    public Method b;
-    public Method c;
-
-    public zg7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
+    public zg7(nh7 nh7Var, byte b) {
+        this.a = b;
+        this.b = nh7Var;
     }
 
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
-        }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zg7.run():void");
     }
 }

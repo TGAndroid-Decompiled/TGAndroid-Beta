@@ -1,3 +1,11 @@
 package defpackage;
-public final class n5e extends ase {
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class n5e {
+    public static final int a = 0;
+
+    static {
+        Map map = Collections.EMPTY_MAP;
+    }
 }

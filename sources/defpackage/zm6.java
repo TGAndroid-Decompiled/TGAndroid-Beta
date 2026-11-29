@@ -1,18 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-public final class zm6 {
-    public final Context a;
-    public boolean b;
-    public vj0 c;
-    public short d;
-    public Handler e;
-    public n64 f;
-    public byte g;
+import java.util.regex.Pattern;
+public final class zm6 extends rr5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    public zm6(Context context) {
-        this.a = context;
-        this.c = new vj0(context, (byte) 2);
+    @Override
+    public final yk6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        ?? yk6Var = new yk6();
+        yk6Var.g = ht2.n(1, 1, a);
+        return yk6Var;
+    }
+
+    @Override
+    public final char c() {
+        return '$';
     }
 }

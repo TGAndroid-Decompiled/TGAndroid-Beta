@@ -1,28 +1,17 @@
 package defpackage;
-public final class ixb extends djc {
-    public boolean a = false;
-    public final byte b;
-    public final jxb c;
-
-    public ixb(jxb jxbVar, int i) {
-        this.c = jxbVar;
-        this.b = i;
+public enum ixb extends szb {
+    public ixb() {
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override
-    public final void c() {
-        if (!this.a) {
-            this.c.a.setVisibility(this.b);
+    public final void c(cxb cxbVar, il1 il1Var) {
+        if (il1Var.o()) {
+            cxbVar.d(false);
+            cxbVar.c = szb.F;
+            return;
         }
+        cxbVar.h("</");
+        cxbVar.c = szb.e;
     }
 }

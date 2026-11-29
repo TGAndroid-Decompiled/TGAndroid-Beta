@@ -1,88 +1,55 @@
 package defpackage;
+public final class s93 extends yib implements ws4 {
+    public final byte a = 0;
+    public byte b;
+    public final w93 c;
+    public Object d;
+    public final Object e;
+    public final Object f;
 
-import java.nio.ByteBuffer;
-public class s93 extends w01 {
-    public ko4 a;
-    public final g43 b = new g43();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
-
-    static {
-        gt6.a("media3.decoder");
-    }
-
-    public s93(int i, int i2) {
-        this.h = i;
-        this.n = i2;
-    }
-
-    public final ByteBuffer a(int i) {
-        int capacity;
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            capacity = 0;
-        } else {
-            capacity = byteBuffer.capacity();
-        }
-        throw new IllegalStateException("Buffer too small (" + capacity + " < " + i + ")");
-    }
-
-    public final void c(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
+    public s93(hb9 hb9Var, w93 w93Var, fb9 fb9Var, fy2 fy2Var) {
+        super(1, fy2Var);
+        this.e = hb9Var;
+        this.c = w93Var;
+        this.f = fb9Var;
     }
 
     @Override
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
+    public final fy2 create(fy2 fy2Var) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        w93 w93Var = this.c;
+        switch (b) {
+            case 0:
+                return new s93((hb9) obj2, w93Var, (fb9) obj, fy2Var);
+            default:
+                return new s93(w93Var, (sy2) obj2, (kt4) obj, fy2Var);
         }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
     }
 
-    public final void d() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
+    @Override
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        icc iccVar = icc.a;
+        fy2 fy2Var = (fy2) obj;
+        switch (b) {
+            case 0:
+                return ((s93) create(fy2Var)).invokeSuspend(iccVar);
+            default:
+                return ((s93) create(fy2Var)).invokeSuspend(iccVar);
         }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s93.invokeSuspend(java.lang.Object):java.lang.Object");
+    }
+
+    public s93(w93 w93Var, sy2 sy2Var, kt4 kt4Var, fy2 fy2Var) {
+        super(1, fy2Var);
+        this.c = w93Var;
+        this.e = sy2Var;
+        this.f = kt4Var;
     }
 }

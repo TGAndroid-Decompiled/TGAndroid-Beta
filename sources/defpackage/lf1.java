@@ -1,8 +1,124 @@
 package defpackage;
-public final class lf1 {
-    public final wf1 a;
 
-    public lf1(wf1 wf1Var) {
-        this.a = wf1Var;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+public final class lf1 implements Runnable {
+    public final byte a = 1;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
+    public final Serializable f;
+    public final TLObject h;
+    public final Object n;
+    public final Object r;
+
+    public lf1(mf1 mf1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, TLRPC.TL_username tL_username, boolean z2) {
+        this.e = mf1Var;
+        this.f = str;
+        this.h = tLObject;
+        this.d = i;
+        this.b = z;
+        this.n = tL_error;
+        this.r = tL_username;
+        this.c = z2;
+    }
+
+    @Override
+    public final void run() {
+        int i;
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        TLObject tLObject = this.h;
+        Serializable serializable = this.f;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                mf1 mf1Var = (mf1) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
+                vf1 vf1Var = mf1Var.a;
+                ArrayList arrayList = vf1Var.x;
+                ArrayList arrayList2 = vf1Var.w;
+                arrayList.remove((String) serializable);
+                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+                int i2 = this.d;
+                boolean z2 = this.b;
+                TLRPC.TL_username tL_username2 = null;
+                if (z) {
+                    vf1Var.n0(i2, z2, false);
+                } else {
+                    boolean z3 = this.c;
+                    if (tL_error != null && "USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
+                        tL_username.active = z2;
+                        vf1Var.n0(i2, z2, false);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vf1Var.getResourceProvider(), vf1Var.getParentActivity());
+                        String M0 = nd6.M0(2131743295, null);
+                        ie ieVar = alertDialog$Builder.a;
+                        ieVar.S = M0;
+                        ieVar.U = nd6.M0(2131743296, null);
+                        alertDialog$Builder.j(nd6.M0(2131747526, null), new bi(mf1Var, tL_username, z3, (byte) 4));
+                        alertDialog$Builder.o();
+                    } else {
+                        vf1Var.o0(tL_username, z3, true);
+                    }
+                }
+                i = ((e) vf1Var).currentAccount;
+                TLRPC.User Y1 = ye7.t1(i).Y1(Long.valueOf(vf1Var.f0()));
+                vf1Var.getMessagesController().I5(Y1, tL_username.username, tL_username.active);
+                if (vf1Var.y != 0 && arrayList2 != null) {
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj4 = arrayList2.get(i3);
+                        i3++;
+                        if (((TLRPC.TL_username) obj4).active) {
+                            return;
+                        }
+                    }
+                    int size2 = arrayList2.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            Object obj5 = arrayList2.get(i4);
+                            i4++;
+                            TLRPC.TL_username tL_username3 = (TLRPC.TL_username) obj5;
+                            if (tL_username3.editable) {
+                                tL_username2 = tL_username3;
+                            }
+                        }
+                    }
+                    if (tL_username2 != null) {
+                        vf1Var.o0(tL_username2, true, false);
+                        vf1Var.getMessagesController().I5(Y1, tL_username2.username, tL_username2.active);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                jaa jaaVar = (jaa) obj3;
+                nh7 messagesStorage = jaaVar.getMessagesStorage();
+                boolean z4 = this.b;
+                messagesStorage.k1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
+                hm.c3(new nr9(jaaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                return;
+        }
+    }
+
+    public lf1(jaa jaaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = jaaVar;
+        this.f = arrayList;
+        this.b = z;
+        this.c = z2;
+        this.h = message;
+        this.n = arrayList2;
+        this.r = arrayList3;
+        this.d = i;
     }
 }

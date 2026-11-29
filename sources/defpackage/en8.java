@@ -1,29 +1,23 @@
 package defpackage;
 
-import org.telegram.ui.PrivacyControlActivity;
-public final class en8 implements fd {
-    public final byte a;
-    public final PrivacyControlActivity b;
+import android.content.Context;
+import android.widget.Scroller;
+public final class en8 extends Scroller {
+    public final fn8 a;
 
-    public en8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    public en8(fn8 fn8Var, Context context) {
+        super(context);
+        this.a = fn8Var;
     }
 
     @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.J0();
-                return;
-            case 1:
-                privacyControlActivity.finishFragment();
-                return;
-            default:
-                privacyControlActivity.finishFragment();
-                return;
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        int i6;
+        if (this.a.y0) {
+            i6 = 3;
+        } else {
+            i6 = 1;
         }
+        super.startScroll(i, i2, i3, i4, i5 * i6);
     }
 }

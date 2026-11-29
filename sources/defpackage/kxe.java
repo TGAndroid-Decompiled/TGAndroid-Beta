@@ -1,18 +1,11 @@
 package defpackage;
-public enum kxe implements pod {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
 
-    kxe(int i) {
-        this.a = i;
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface kxe extends List, RandomAccess {
+    kxe zza(int i);
 
-    @Override
-    public final int zza() {
-        return this.a;
-    }
+    boolean zza();
+
+    void zzb();
 }

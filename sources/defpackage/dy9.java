@@ -1,115 +1,180 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SecretMediaViewer;
-public final class dy9 extends FrameLayout {
-    public static final int E = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final tsb d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final b29 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final SecretMediaViewer y;
-
-    public dy9(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new tsb();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(hl.L(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(hl.L(2.0f));
-        new Paint(1).setColor(2130706432);
-        b29 b29Var = new b29(2131624021, hl.L(16.0f), hl.L(16.0f));
-        this.n = b29Var;
-        b29Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        b29Var.M(this);
-        b29Var.start();
-    }
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Timer;
+public abstract class dy9 extends t99 {
+    public boolean E;
+    public int F;
+    public int G;
+    public ArrayList H;
+    public ArrayList I;
+    public String J;
+    public int K;
+    public Context c;
+    public ArrayList d;
+    public ArrayList e;
+    public ky9 f;
+    public zj6 h;
+    public Timer n;
+    public boolean r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public long y;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        SecretMediaViewer secretMediaViewer;
-        float max;
-        r47 r47Var = this.y.g0;
-        if (r47Var != null) {
-            TLRPC.Message message = r47Var.k;
-            if (message.destroyTime != 0 || message.ttl == Integer.MAX_VALUE) {
-                if (this.f == 0) {
-                    max = 1.0f;
-                } else {
-                    max = ((float) Math.max(0L, this.f - (System.currentTimeMillis() + (ConnectionsManager.getInstance(secretMediaViewer.a).getTimeDifference() * 1000)))) / (((float) this.h) * 1000.0f);
+    public final boolean D(xa9 xa9Var) {
+        int i = xa9Var.f;
+        if (i != 0 && i != 2 && i != 3) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Object E(int i) {
+        int size = this.d.size();
+        int size2 = this.I.size();
+        ky9 ky9Var = this.f;
+        int size3 = ky9Var.e.size();
+        ArrayList arrayList = ky9Var.j;
+        int size4 = arrayList.size();
+        if (i >= 0 && i < size) {
+            return this.d.get(i);
+        }
+        int i2 = i - size;
+        if (size2 > 0) {
+            if (i2 != 0) {
+                if (i2 > 0 && i2 <= size2) {
+                    return this.I.get(i2 - 1);
                 }
-                boolean z = this.e;
-                Paint paint = this.b;
-                Paint paint2 = this.a;
-                RectF rectF = this.c;
-                if (z) {
-                    canvas.save();
-                    uh9.n(this.x, 2.0f, rectF.centerY(), rectF.centerX() - (this.w / 2.0f), canvas);
-                    this.s.draw(canvas);
-                    canvas.restore();
-                    canvas.drawArc(rectF, 90.0f, 180.0f, false, paint2);
-                    float f = 19.285715f;
-                    for (int i = 0; i < 5; i++) {
-                        canvas.drawArc(rectF, f + 270.0f, 12.857143f, false, paint2);
-                        f += 32.14286f;
-                    }
-                    this.d.a(0.0f, 1.0f, canvas, paint, rectF);
-                } else {
-                    float centerX = rectF.centerX();
-                    float centerY = rectF.centerY() - hl.L(1.0f);
-                    float L = hl.L(8.0f);
-                    b29 b29Var = this.n;
-                    b29Var.setBounds((int) (centerX - L), (int) (centerY - L), (int) (centerX + L), (int) (centerY + L));
-                    b29Var.draw(canvas);
-                    float f2 = max * (-360.0f);
-                    canvas.drawArc(rectF, -90.0f, f2, false, paint2);
-                    this.d.a(f2, 1.0f, canvas, paint, rectF);
-                }
-                invalidate();
+                i2 -= size2 + 1;
+            } else {
+                return null;
             }
+        }
+        if (i2 >= 0 && i2 < size4) {
+            return arrayList.get(i2);
+        }
+        int i3 = i2 - size4;
+        if (i3 > 0 && i3 <= size3) {
+            return ky9Var.e.get(i3 - 1);
+        }
+        return null;
+    }
+
+    public abstract void F();
+
+    public final void G(String str) {
+        try {
+            Timer timer = this.n;
+            if (timer != null) {
+                timer.cancel();
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+        this.d.clear();
+        this.I.clear();
+        this.e.clear();
+        if (this.r) {
+            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
+        }
+        f();
+        if (!TextUtils.isEmpty(str)) {
+            Timer timer2 = new Timer();
+            this.n = timer2;
+            timer2.schedule(new oz2(this, str, (byte) 3), 200L, 300L);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - hl.L(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float N = hl.N(10.5f);
-        this.c.set(measuredWidth - N, measuredHeight - N, measuredWidth + N, N + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    public final int b() {
+        ky9 ky9Var = this.f;
+        this.K = -1;
+        int size = this.d.size();
+        if (!this.I.isEmpty()) {
+            this.K = size;
+            size += this.I.size() + 1;
+        }
+        int size2 = ky9Var.e.size();
+        if (size2 != 0) {
+            size += size2 + 1;
+        }
+        int size3 = ky9Var.j.size();
+        if (size3 != 0) {
+            return size + size3;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        Object E = E(i);
+        if (E == null) {
+            return 1;
+        }
+        if (E instanceof String) {
+            if ("section".equals((String) E)) {
+                return 1;
+            }
+            return 2;
+        } else if (E instanceof ow2) {
+            return 3;
+        } else {
+            return 0;
+        }
+    }
+
+    @Override
+    public final void t(defpackage.xa9 r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dy9.t(xa9, int):void");
+    }
+
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        rx8 rx8Var;
+        View view;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            view = new tnb(16, context, false);
+                        } else {
+                            xl4 xl4Var = new xl4(context, null);
+                            xl4Var.setIsSingleCell(true);
+                            xl4Var.setViewType(29);
+                            asb.h(brb.d6, null, xl4Var);
+                            rx8Var = xl4Var;
+                        }
+                    } else {
+                        view = new w72(context, (byte) 23);
+                        view.setId(9);
+                        view.setTag(-33024);
+                    }
+                    return new xa9(view);
+                }
+                rx8 rx8Var2 = new rx8(context, null);
+                rx8Var2.O0 = true;
+                rx8Var2.G0 = true;
+                rx8Var = rx8Var2;
+            } else {
+                h75 h75Var = new h75(26, null, context);
+                h75Var.setNoBackground(true);
+                rx8Var = h75Var;
+            }
+        } else {
+            rx8 rx8Var3 = new rx8(context, null);
+            rx8Var3.O0 = true;
+            rx8Var3.G0 = true;
+            rx8Var = rx8Var3;
+        }
+        view = rx8Var;
+        return new xa9(view);
     }
 }

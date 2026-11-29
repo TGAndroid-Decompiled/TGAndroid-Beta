@@ -1,10 +1,17 @@
 package defpackage;
-public final class w3e implements zq7 {
+public final class w3e implements et7 {
     public static final w3e a = new Object();
-    public static final sa4 b = new sa4("identifiedLanguage", c00.n(xnb.o(bdd.class, new ubd(1))));
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
+    }
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((ar7) obj2).a(b, ((yre) obj).a);
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,12 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import android.text.TextDirectionHeuristic;
-import android.text.TextDirectionHeuristics;
-import android.widget.TextView;
-public class xq extends zq {
-    @Override
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection((TextDirectionHeuristic) ar.e(textView, TextDirectionHeuristics.FIRSTSTRONG_LTR, "getTextDirectionHeuristic"));
+import android.content.res.Resources;
+import android.widget.ThemedSpinnerAdapter;
+import j$.util.Objects;
+public abstract class xq {
+    public static void a(ThemedSpinnerAdapter themedSpinnerAdapter, Resources.Theme theme) {
+        if (!Objects.equals(themedSpinnerAdapter.getDropDownViewTheme(), theme)) {
+            themedSpinnerAdapter.setDropDownViewTheme(theme);
+        }
     }
 }

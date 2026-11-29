@@ -1,17 +1,25 @@
 package defpackage;
-public final class rse implements zq7 {
-    public static final rse a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class rse {
+    public static volatile rse a;
+    public static volatile rse b;
+    public static final rse c;
 
     static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (rse.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

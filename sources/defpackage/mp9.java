@@ -1,107 +1,104 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public abstract class mp9 {
-    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
-    public static final int[][] b = (int[][]) Array.newInstance(Integer.TYPE, 2, 8);
-    public static final int[] c = new int[2];
-    public static final int[] d = new int[2];
-    public static boolean e;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
+public final class mp9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
 
-    public static int a(int i) {
-        int i2 = c[i];
-        if (i2 == 0) {
-            if (i == 0) {
-                return 680;
+    public mp9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i >= 0) {
+            if (i <= objArr.length) {
+                this.b = objArr.length;
+                this.d = i;
+                return;
             }
-            return 630;
+            StringBuilder m = mk9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            m.append(objArr.length);
+            throw new IllegalArgumentException(m.toString().toString());
         }
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 += b[i][i4];
-        }
-        return Math.round(i3 / i2);
+        vpa.c(mk9.k(i, "ring buffer filled size should not be negative but it is "));
+        throw null;
     }
 
-    public static void b() {
-        int[] iArr = c;
-        if (!e) {
-            e = true;
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-            int i = 0;
-            while (true) {
-                String[] strArr = a;
-                if (i < 2) {
-                    String string = sharedPreferences.getString(strArr[i], null);
-                    if (string != null && !string.isEmpty()) {
-                        String[] split = string.split(",");
-                        for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
-                            try {
-                                int max2 = Math.max(200, Math.min(2000, Integer.parseInt(split[max])));
-                                int[] iArr2 = b[i];
-                                int i2 = iArr[i];
-                                iArr[i] = i2 + 1;
-                                iArr2[i2] = max2;
-                            } catch (NumberFormatException unused) {
-                            }
-                        }
-                        d[i] = iArr[i] % 8;
-                    }
-                    i++;
-                } else {
-                    return;
-                }
-            }
+    @Override
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i >= 0 && i < i2) {
+            return this.a[(this.c + i) % this.b];
         }
+        et3.g(b10.h(i, i2, "index: ", ", size: "));
+        return null;
     }
 
-    public static void c(int i) {
-        int i2;
-        int i3 = c[i];
-        if (i3 == 8) {
-            i2 = d[i];
-        } else {
-            i2 = 0;
-        }
-        StringBuilder sb = new StringBuilder(i3 * 5);
-        for (int i4 = 0; i4 < i3; i4++) {
-            if (i4 > 0) {
-                sb.append(',');
-            }
-            sb.append(b[i][(i2 + i4) % 8]);
-        }
-        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
+    @Override
+    public final int h() {
+        return this.d;
     }
 
-    public static synchronized int d(cp9 cp9Var, cp9 cp9Var2, int i) {
-        int i2;
-        int a2;
-        synchronized (mp9.class) {
-            b();
-            if (cp9Var != cp9Var2) {
-                if (cp9Var == cp9.b) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                int max = Math.max(200, Math.min(2000, i));
-                int[] iArr = b[i2];
-                int[] iArr2 = d;
-                iArr[iArr2[i2]] = max;
-                iArr2[i2] = (iArr2[i2] + 1) % 8;
-                int[] iArr3 = c;
-                int i3 = iArr3[i2];
-                if (i3 < 8) {
-                    iArr3[i2] = i3 + 1;
-                }
-                c(i2);
-                a2 = a(i2);
+    public final void i() {
+        if (20 <= this.d) {
+            int i = this.c;
+            int i2 = this.b;
+            int i3 = (i + 20) % i2;
+            Object[] objArr = this.a;
+            if (i > i3) {
+                Arrays.fill(objArr, i, i2, (Object) null);
+                Arrays.fill(objArr, 0, i3, (Object) null);
             } else {
-                throw new IllegalArgumentException("Camera switch direction must change");
+                Arrays.fill(objArr, i, i3, (Object) null);
             }
+            this.c = i3;
+            this.d -= 20;
+            return;
         }
-        return a2;
+        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new lp9(this);
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(new Object[h()]);
     }
 }

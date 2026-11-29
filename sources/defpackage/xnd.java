@@ -1,17 +1,58 @@
 package defpackage;
-public final class xnd implements zq7 {
-    public static final xnd a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
+import java.util.Set;
+public abstract class xnd extends nmd implements Set, j$.util.Set {
+    public transient end b;
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
         }
-        throw new ClassCastException();
+        return i2;
+    }
+
+    @Override
+    public end k() {
+        end endVar = this.b;
+        if (endVar == null) {
+            end n = n();
+            this.b = n;
+            return n;
+        }
+        return endVar;
+    }
+
+    public end n() {
+        Object[] array = toArray(nmd.a);
+        smd smdVar = end.b;
+        return end.o(array.length, array);
     }
 }

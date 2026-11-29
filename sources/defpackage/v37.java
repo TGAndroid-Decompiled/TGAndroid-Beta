@@ -1,32 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class v37 extends d79 {
-    public final ArrayList f3;
-    public final ArrayList g3;
-    public final ArrayList h3;
-    public final ArrayList i3;
-    public final ArrayList j3;
-    public final vw7 k3;
+import org.telegram.tgnet.TLRPC;
+public final class v37 extends if8 {
+    public final z37 a;
 
-    public v37(vw7 vw7Var, Context context, a47 a47Var) {
-        super(context, a47Var);
-        this.k3 = vw7Var;
-        this.f3 = new ArrayList();
-        this.g3 = new ArrayList();
-        this.h3 = new ArrayList();
-        this.i3 = new ArrayList();
-        this.j3 = new ArrayList(10);
+    public v37(z37 z37Var) {
+        this.a = z37Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v37.dispatchDraw(android.graphics.Canvas):void");
+    public final void L(int i, qhc qhcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            z37 z37Var = this.a;
+            if (i < z37Var.R.size()) {
+                z37Var.y.v((TLRPC.BotInlineResult) z37Var.R.get(i), z, i2);
+            }
+        }
     }
 
     @Override
-    public final boolean drawChild(android.graphics.Canvas r19, android.view.View r20, long r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v37.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
+    public final defpackage.pf8 M(defpackage.s67 r4, org.telegram.tgnet.TLRPC.FileLocation r5, int r6, boolean r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v37.M(s67, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):pf8");
     }
 }

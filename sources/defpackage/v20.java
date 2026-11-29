@@ -1,107 +1,168 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.io.File;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class v20 {
-    public final i30 b;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public final Handler a = new Handler(Looper.getMainLooper());
-    public final Object c = new Object();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public int f = 1;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PhotoViewer;
+public final class v20 extends so {
+    public final byte b;
+    public final Object c;
 
-    public v20(Context context, File file, sn6 sn6Var) {
-        d30 d30Var = new d30(context, (byte) 0);
-        d30Var.c = file;
-        f30 f30Var = (f30) phd.c.a();
-        if (f30Var != null) {
-            d30Var.d = f30Var;
-            d30Var.a = false;
-            d30Var.e = new qx6(this, sn6Var, (byte) 5);
-            d30Var.f = new lh2(this, sn6Var, false, (byte) 6);
-            d30Var.g = new sjf((byte) 13);
-            this.b = new i30(d30Var);
-            return;
-        }
-        lq5.j("Noise suppression mode is required");
-        throw null;
+    public v20(kyc kycVar) {
+        super("progress", (byte) 0);
+        this.b = (byte) 5;
+        this.c = kycVar;
     }
 
-    public final boolean a() {
-        i30 i30Var = this.b;
-        i30Var.getClass();
-        i30.q();
-        n20 n20Var = null;
-        byte[] bArr = null;
-        n20Var = null;
-        n20Var = null;
-        n20Var = null;
-        n20Var = null;
-        if (i30Var.G == 5 && i30Var.z != null && i30Var.r == 0 && i30Var.s == i30Var.j()) {
-            i30Var.p();
-            g30 g30Var = i30Var.z;
-            long j = i30Var.j();
-            long length = g30Var.b.length();
-            i30Var.a(g30Var, length);
-            synchronized (i30Var.l) {
-                if (g30Var.d && !g30Var.e) {
-                    g30Var.e = true;
-                    i30Var.k.execute(new w20(i30Var, g30Var, length, j, (byte) 0));
-                    File file = g30Var.b;
-                    byte[] bArr2 = i30Var.B;
-                    if (bArr2 != null) {
-                        bArr = (byte[]) bArr2.clone();
+    @Override
+    public final void c(Object obj, float f) {
+        float f2;
+        byte b = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                a aVar = (a) obj;
+                i30 i30Var = (i30) obj2;
+                i30Var.K2 = f;
+                yoa titleTextView = aVar.getTitleTextView();
+                ImageView backButton = aVar.getBackButton();
+                float f3 = 1.0f - f;
+                titleTextView.setTranslationX(hm.L(-52.0f) * f3);
+                backButton.setTranslationX(hm.L(-52.0f) * f3);
+                r7 r7Var = i30Var.e2;
+                if (r7Var != null && r7Var.getSearchContainer() != null) {
+                    r7Var.getSearchContainer().setClipChildren(false);
+                    r7Var.getSearchContainer().setClipToPadding(false);
+                    FrameLayout searchContainer = r7Var.getSearchContainer();
+                    float f4 = 66.0f;
+                    if (hm.O1()) {
+                        f2 = 74.0f;
+                    } else {
+                        f2 = 66.0f;
                     }
-                    i30Var.C = new n20(file, j, bArr);
-                    i30Var.s(8);
-                    i30Var.c();
-                    i30Var.t();
-                    i30Var.l("detached_preview");
-                    n20Var = i30Var.C;
+                    searchContainer.setPadding(0, 0, hm.L(f2), 0);
+                    FrameLayout searchContainer2 = r7Var.getSearchContainer();
+                    if (hm.O1()) {
+                        f4 = 74.0f;
+                    }
+                    searchContainer2.setTranslationX((hm.L(-52.0f) * f3) + hm.L(f4));
+                    if (r7Var.getSearchClearButton() != null) {
+                        r7Var.getSearchClearButton().setTranslationX(hm.L(52.0f) * f3);
+                    }
                 }
-            }
+                backButton.setScaleX(hm.R1(0.6f, 1.0f, f));
+                backButton.setScaleY(hm.R1(0.6f, 1.0f, f));
+                backButton.setAlpha(hm.R1(0.0f, 1.0f, f));
+                i30Var.b.invalidate();
+                return;
+            case 1:
+                zv1.Ed = f;
+                zv1 zv1Var = (zv1) obj2;
+                ColorMatrix colorMatrix = zv1Var.j7;
+                colorMatrix.setSaturation(f);
+                zv1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                return;
+            case 2:
+                by2 by2Var = (by2) obj;
+                by2 by2Var2 = (by2) obj2;
+                by2Var2.i0 = f;
+                by2Var2.invalidate();
+                return;
+            case 3:
+                kh4 kh4Var = (kh4) obj2;
+                kh4Var.y0 = f;
+                int i = kh4Var.W;
+                wqb wqbVar = kh4Var.a;
+                kh4Var.V.setColor(co2.f(f, brb.v0(i, wqbVar), brb.v0(kh4Var.e0, wqbVar)));
+                fv fvVar = kh4Var.G;
+                fvVar.j1();
+                fvVar.invalidate();
+                ((kh4) obj).invalidate();
+                return;
+            case 4:
+                ((View) obj).setAlpha(f);
+                ta8 ta8Var = ((PhotoViewer) obj2).D1;
+                if (ta8Var != null) {
+                    ta8Var.setVideoThumbFlashAlpha(f);
+                    return;
+                }
+                return;
+            case 5:
+                kyc kycVar = (kyc) obj;
+                kyc kycVar2 = (kyc) obj2;
+                kycVar2.y = f;
+                kycVar2.invalidate();
+                return;
+            default:
+                a7d a7dVar = (a7d) obj;
+                a7d a7dVar2 = (a7d) obj2;
+                a7dVar2.F = f;
+                z6d z6dVar = a7dVar2.M;
+                if (z6dVar != null) {
+                    z6dVar.b(f);
+                }
+                a7dVar2.invalidate();
+                return;
         }
-        if (n20Var == null) {
-            return false;
-        }
-        this.b.o();
-        this.h = true;
-        return true;
     }
 
-    public final boolean b() {
-        i30 i30Var = this.b;
-        i30Var.getClass();
-        i30.q();
-        if (i30Var.e().a == 5) {
-            return true;
+    @Override
+    public final Object get(Object obj) {
+        byte b = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                a aVar = (a) obj;
+                return Float.valueOf(((i30) obj2).K2);
+            case 1:
+                return Float.valueOf(zv1.Ed);
+            case 2:
+                by2 by2Var = (by2) obj;
+                return Float.valueOf(((by2) obj2).i0);
+            case 3:
+                kh4 kh4Var = (kh4) obj;
+                return Float.valueOf(((kh4) obj2).y0);
+            case 4:
+                return Float.valueOf(((View) obj).getAlpha());
+            case 5:
+                kyc kycVar = (kyc) obj;
+                return Float.valueOf(((kyc) obj2).y);
+            default:
+                a7d a7dVar = (a7d) obj;
+                return Float.valueOf(((a7d) obj2).F);
         }
-        return false;
     }
 
-    public final boolean c() {
-        i30 i30Var = this.b;
-        i30Var.getClass();
-        i30.q();
-        if (i30Var.G != 1) {
-            return false;
-        }
-        File file = i30Var.b;
-        if ((file.isDirectory() || file.mkdirs()) && file.canWrite()) {
-            i30Var.h.b("start requested");
-            i30Var.d();
-            i30Var.s(2);
-            i30Var.u(0L, -1L, null);
-            return true;
-        }
-        i30Var.g(new IllegalStateException("Output directory is not writable: " + file));
-        return false;
+    public v20(FrameLayout frameLayout, byte b) {
+        super("animationValue", (byte) 0);
+        this.b = b;
+        this.c = frameLayout;
+    }
+
+    public v20(a7d a7dVar) {
+        super("clipProgress", (byte) 0);
+        this.b = (byte) 6;
+        this.c = a7dVar;
+    }
+
+    public v20(PhotoViewer photoViewer) {
+        super("flashViewAlpha", (byte) 0);
+        this.b = (byte) 4;
+        this.c = photoViewer;
+    }
+
+    public v20(zv1 zv1Var) {
+        super("", (byte) 0);
+        this.b = (byte) 1;
+        this.c = zv1Var;
+    }
+
+    public v20(i30 i30Var) {
+        super("actionBarSlide", (byte) 0);
+        this.b = (byte) 0;
+        this.c = i30Var;
     }
 }

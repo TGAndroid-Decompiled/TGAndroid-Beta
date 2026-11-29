@@ -1,89 +1,81 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class b25 implements icc {
-    public final byte a;
-    public final c b;
+public class b25 {
+    public static final int a;
+    public static final b25 b;
 
-    public b25(c cVar, byte b) {
-        this.a = b;
-        this.b = cVar;
+    static {
+        int i = u25.e;
+        a = 12451000;
+        b = new Object();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = "NULL_ERROR";
-        c cVar = this.b;
-        switch (b) {
-            case 0:
-                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                cVar.E = -1;
-                if (existingbalance != null) {
-                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
-                    cVar.j = existingbalance.url;
+    public Intent a(int i, Context context, String str) {
+        if (i != 1 && i != 2) {
+            if (i != 3) {
+                return null;
+            }
+            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(fromParts);
+            return intent;
+        } else if (context != null && nle.a(context)) {
+            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
+            intent2.setPackage("com.google.android.wearable.app");
+            return intent2;
+        } else {
+            StringBuilder sb = new StringBuilder("gcore_");
+            sb.append(a);
+            sb.append("-");
+            if (!TextUtils.isEmpty(str)) {
+                sb.append(str);
+            }
+            sb.append("-");
+            if (context != null) {
+                sb.append(context.getPackageName());
+            }
+            sb.append("-");
+            if (context != null) {
+                try {
+                    sb.append(r6d.a(context).e(0, context.getPackageName()).versionCode);
+                } catch (PackageManager.NameNotFoundException unused) {
                 }
-                Boolean bool = cVar.i;
-                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
-                    cVar.T();
-                    return;
-                }
-                return;
-            case 1:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                cVar.C = -1;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
-                    if (tL_error2 != null) {
-                        str = tL_error2.text;
-                    }
-                    sb.append(str);
-                    c.m(sb.toString());
-                    return;
-                }
-                long currentTimeMillis = System.currentTimeMillis();
-                if (walletState instanceof TL_wallet.TL_walletState) {
-                    TL_wallet.WalletState walletState2 = cVar.e;
-                    if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
-                        TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
-                        TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
-                        if (currentTimeMillis - cVar.k < 30000) {
-                            tL_walletState2.balance = tL_walletState.balance;
-                        } else {
-                            cVar.l = false;
-                        }
-                        cVar.e = walletState;
-                        cVar.V();
-                        cVar.T();
-                        return;
-                    }
-                }
-                cVar.l = false;
-                cVar.e = walletState;
-                cVar.V();
-                cVar.T();
-                return;
-            default:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                cVar.D = -1;
-                if (updates == null) {
-                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
-                    if (tL_error3 != null) {
-                        str = tL_error3.text;
-                    }
-                    sb2.append(str);
-                    c.m(sb2.toString());
-                    return;
-                }
-                Utilities.d.c(new se4(cVar, updates, (byte) 15));
-                return;
+            }
+            String sb2 = sb.toString();
+            Intent intent3 = new Intent("android.intent.action.VIEW");
+            Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
+            if (!TextUtils.isEmpty(sb2)) {
+                appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
+            }
+            intent3.setData(appendQueryParameter.build());
+            intent3.setPackage("com.android.vending");
+            intent3.addFlags(524288);
+            return intent3;
         }
+    }
+
+    public int b(Context context) {
+        return c(context, a);
+    }
+
+    public final int c(Context context, int i) {
+        int c = u25.c(context, i);
+        boolean z = true;
+        if (c != 18) {
+            if (c == 1) {
+                z = u25.d(context);
+            } else {
+                z = false;
+            }
+        }
+        if (z) {
+            return 18;
+        }
+        return c;
     }
 }

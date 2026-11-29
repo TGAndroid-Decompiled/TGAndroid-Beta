@@ -1,29 +1,17 @@
 package defpackage;
+public final class mje implements et7 {
+    public static final mje a = new Object();
 
-import java.util.concurrent.TimeUnit;
-public abstract class mje {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = bs3.d;
-        int i2 = ds3.a;
-        return j2;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
     }
 
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = bs3.d;
-        int i2 = ds3.a;
-        return j2;
-    }
-
-    public static final long c(int i, fs3 fs3Var) {
-        if (fs3Var.compareTo(fs3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, fs3Var.a));
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return d(i, fs3Var);
-    }
-
-    public static final long d(long r5, defpackage.fs3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mje.d(long, fs3):long");
+        throw new ClassCastException();
     }
 }

@@ -1,47 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qs2 extends xyc {
-    public final byte b;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class qs2 extends jw7 implements Serializable {
+    public final Comparator[] a;
 
-    public qs2(String str, ryc rycVar, int i, byte b) {
-        super(str, rycVar, i);
-        this.b = b;
+    public qs2(d61 d61Var, d61 d61Var2) {
+        this.a = new Comparator[]{d61Var, d61Var2};
     }
 
     @Override
-    public final void a() {
-        byte b = this.b;
-        ryc rycVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    rycVar.b();
-                    return;
-                } catch (syc e) {
-                    vh4 vh4Var = rycVar.d;
-                    vh4Var.d(e);
-                    ArrayList arrayList = (ArrayList) vh4Var.s();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        s35 s35Var = (s35) obj;
-                        try {
-                            try {
-                                hl.c3(new gp6(s35Var.c, (ryc) vh4Var.b, s35Var.a, "connect error: ".concat(t35.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            s35Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                rycVar.d();
-                return;
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof qs2) {
+            return Arrays.equals(this.a, ((qs2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return b10.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

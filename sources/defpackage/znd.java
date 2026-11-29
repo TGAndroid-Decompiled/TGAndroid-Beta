@@ -1,22 +1,17 @@
 package defpackage;
-public final class znd {
-    public static final znd c;
-    public static final znd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class znd implements et7 {
+    public static final znd a = new Object();
 
     static {
-        if (rod.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new znd(false, null);
-        c = new znd(true, null);
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)));
     }
 
-    public znd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

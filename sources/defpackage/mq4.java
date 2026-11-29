@@ -1,33 +1,234 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class mq4 implements Parcelable {
-    public static final Parcelable.Creator<mq4> CREATOR = new g31((byte) 19);
-    public ArrayList a;
-    public ArrayList b;
-    public ld0[] c;
-    public int d;
-    public String e;
-    public ArrayList f;
-    public ArrayList h;
-    public ArrayList n;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.os.Bundle;
+import android.util.AttributeSet;
+import android.view.MenuItem;
+import android.view.View;
+import java.util.concurrent.CopyOnWriteArraySet;
+public abstract class mq4 extends vr2 {
+    public boolean M;
+    public boolean N;
+    public final a54 K = new a54(new lq4(this), (byte) 4);
+    public final h56 L = new h56(this);
+    public boolean O = true;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public mq4() {
+        ((op) this.e.d).f("android:support:lifecycle", new nr2(this, (byte) 1));
+        o(new uu2(this) {
+            public final mq4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void accept(Object obj) {
+                byte b = r2;
+                mq4 mq4Var = this.b;
+                switch (b) {
+                    case 0:
+                        Configuration configuration = (Configuration) obj;
+                        mq4Var.K.O();
+                        return;
+                    default:
+                        Intent intent = (Intent) obj;
+                        mq4Var.K.O();
+                        return;
+                }
+            }
+        });
+        this.F.add(new uu2(this) {
+            public final mq4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void accept(Object obj) {
+                byte b = r2;
+                mq4 mq4Var = this.b;
+                switch (b) {
+                    case 0:
+                        Configuration configuration = (Configuration) obj;
+                        mq4Var.K.O();
+                        return;
+                    default:
+                        Intent intent = (Intent) obj;
+                        mq4Var.K.O();
+                        return;
+                }
+            }
+        });
+        or2 or2Var = new or2(this, (byte) 1);
+        yx2 yx2Var = this.b;
+        yx2Var.getClass();
+        if (((vr2) yx2Var.c) != null) {
+            or2Var.a();
+        }
+        ((CopyOnWriteArraySet) yx2Var.b).add(or2Var);
+    }
+
+    public static boolean v(mr4 mr4Var) {
+        mq4 mq4Var;
+        boolean z = false;
+        for (jq4 jq4Var : mr4Var.c.s()) {
+            if (jq4Var != null) {
+                lq4 lq4Var = jq4Var.L;
+                if (lq4Var == null) {
+                    mq4Var = null;
+                } else {
+                    mq4Var = lq4Var.e;
+                }
+                if (mq4Var != null) {
+                    z |= v(jq4Var.l());
+                }
+                if (jq4Var.e0.b.compareTo(w46.d) >= 0) {
+                    h56 h56Var = jq4Var.e0;
+                    h56Var.d("setCurrentState");
+                    h56Var.f(w46.c);
+                    z = true;
+                }
+            }
+        }
+        return z;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStringList(this.a);
-        parcel.writeStringList(this.b);
-        parcel.writeTypedArray(this.c, i);
-        parcel.writeInt(this.d);
-        parcel.writeString(this.e);
-        parcel.writeStringList(this.f);
-        parcel.writeTypedList(this.h);
-        parcel.writeTypedList(this.n);
+    public final void dump(java.lang.String r4, java.io.FileDescriptor r5, java.io.PrintWriter r6, java.lang.String[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mq4.dump(java.lang.String, java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[]):void");
+    }
+
+    @Override
+    public void onActivityResult(int i, int i2, Intent intent) {
+        this.K.O();
+        super.onActivityResult(i, i2, intent);
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.L.e(v46.ON_CREATE);
+        nr4 nr4Var = ((lq4) this.K.b).d;
+        nr4Var.H = false;
+        nr4Var.I = false;
+        nr4Var.O.g = false;
+        nr4Var.u(1);
+    }
+
+    @Override
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        nq4 nq4Var = (nq4) ((lq4) this.K.b).d.f.onCreateView(null, str, context, attributeSet);
+        if (nq4Var == null) {
+            return super.onCreateView(str, context, attributeSet);
+        }
+        return nq4Var;
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        ((lq4) this.K.b).d.l();
+        this.L.e(v46.ON_DESTROY);
+    }
+
+    @Override
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        if (super.onMenuItemSelected(i, menuItem)) {
+            return true;
+        }
+        if (i == 6) {
+            return ((lq4) this.K.b).d.j();
+        }
+        return false;
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        this.N = false;
+        ((lq4) this.K.b).d.u(5);
+        this.L.e(v46.ON_PAUSE);
+    }
+
+    @Override
+    public final void onPostResume() {
+        super.onPostResume();
+        this.L.e(v46.ON_RESUME);
+        nr4 nr4Var = ((lq4) this.K.b).d;
+        nr4Var.H = false;
+        nr4Var.I = false;
+        nr4Var.O.g = false;
+        nr4Var.u(7);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
+        this.K.O();
+        super.onRequestPermissionsResult(i, strArr, iArr);
+    }
+
+    @Override
+    public void onResume() {
+        a54 a54Var = this.K;
+        a54Var.O();
+        super.onResume();
+        this.N = true;
+        ((lq4) a54Var.b).d.A(true);
+    }
+
+    @Override
+    public void onStart() {
+        a54 a54Var = this.K;
+        a54Var.O();
+        lq4 lq4Var = (lq4) a54Var.b;
+        super.onStart();
+        this.O = false;
+        if (!this.M) {
+            this.M = true;
+            nr4 nr4Var = lq4Var.d;
+            nr4Var.H = false;
+            nr4Var.I = false;
+            nr4Var.O.g = false;
+            nr4Var.u(4);
+        }
+        lq4Var.d.A(true);
+        this.L.e(v46.ON_START);
+        nr4 nr4Var2 = lq4Var.d;
+        nr4Var2.H = false;
+        nr4Var2.I = false;
+        nr4Var2.O.g = false;
+        nr4Var2.u(5);
+    }
+
+    @Override
+    public final void onStateNotSaved() {
+        this.K.O();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        this.O = true;
+        do {
+        } while (v(u()));
+        nr4 nr4Var = ((lq4) this.K.b).d;
+        nr4Var.I = true;
+        nr4Var.O.g = true;
+        nr4Var.u(4);
+        this.L.e(v46.ON_STOP);
+    }
+
+    public final nr4 u() {
+        return ((lq4) this.K.b).d;
+    }
+
+    @Override
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
+        nq4 nq4Var = (nq4) ((lq4) this.K.b).d.f.onCreateView(view, str, context, attributeSet);
+        return nq4Var == null ? super.onCreateView(view, str, context, attributeSet) : nq4Var;
     }
 }

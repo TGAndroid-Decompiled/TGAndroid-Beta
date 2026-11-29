@@ -1,30 +1,49 @@
 package defpackage;
-public final class ct5 implements Runnable {
-    public final byte a;
-    public final m7 b;
 
-    public ct5(m7 m7Var, byte b) {
-        this.a = b;
-        this.b = m7Var;
+import java.util.Iterator;
+public final class ct5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
+
+    public ct5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
+        }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        m7 m7Var = this.b;
-        switch (b) {
-            case 0:
-                hl.E3(m7Var);
-                return;
-            case 1:
-                hl.E3(m7Var);
-                return;
-            case 2:
-                hl.E3(m7Var);
-                return;
-            default:
-                hl.E3(m7Var);
-                return;
+    public final boolean hasNext() {
+        return this.c;
+    }
+
+    @Override
+    public final Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
+            }
+            no5.n();
+            return 0;
         }
+        this.d = this.a + i;
+        return i;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

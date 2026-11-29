@@ -1,38 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class w22 implements Runnable {
-    public final byte a;
-    public final x22 b;
-    public final String c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
+public final class w22 extends dbc {
+    static {
+        dbc.h(new dbc());
+    }
 
-    public w22(x22 x22Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = x22Var;
-        this.c = str;
-        this.d = i;
+    public static ebc i(CharSequence charSequence, String str) {
+        ebc K = ebc.K(w22.class);
+        K.m = str;
+        K.n = charSequence;
+        return K;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                x22 x22Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                x22Var.getClass();
-                hl.c3(new w22(x22Var, str, i, (byte) 1));
-                return;
-            default:
-                x22 x22Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                x22Var2.getClass();
-                int i3 = yac.t0;
-                Utilities.g.c(new iz0(x22Var2, str2, new ArrayList(lv2.r(i3).Z.values()), new ArrayList(lv2.r(i3).f0), i3, i2));
-                return;
-        }
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        x22 x22Var = (x22) view;
+        CharSequence charSequence = ebcVar.m;
+        CharSequence charSequence2 = ebcVar.n;
+        x22Var.b.setText(charSequence);
+        x22Var.c.setText(charSequence2);
+    }
+
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new x22(context, wqbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

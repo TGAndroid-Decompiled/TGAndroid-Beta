@@ -1,15 +1,13 @@
 package defpackage;
-public final class gx2 {
-    public final byte a;
-    public final String b;
 
-    public gx2(int i) {
-        this.a = i;
-        this.b = null;
-    }
+import android.content.ClipData;
+import android.view.ContentInfo;
+public interface gx2 {
+    int a();
 
-    public gx2(String str) {
-        this.a = (byte) 1;
-        this.b = str;
-    }
+    ClipData b();
+
+    ContentInfo e();
+
+    int f();
 }

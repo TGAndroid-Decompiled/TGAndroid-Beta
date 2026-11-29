@@ -1,3 +1,16 @@
 package defpackage;
-public abstract class jdf {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class jdf implements IInterface {
+    public final IBinder a;
+
+    public jdf(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

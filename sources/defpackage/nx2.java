@@ -1,80 +1,91 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class nx2 implements ur4 {
-    public final byte a;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class nx2 implements View.OnClickListener {
+    public final byte a = 2;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
 
-    public nx2(uf5 uf5Var) {
-        this.a = (byte) 2;
+    public nx2(tx2 tx2Var, ArrayList arrayList, boolean z) {
+        this.c = tx2Var;
+        this.d = arrayList;
+        this.b = z;
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        switch (this.a) {
+    public final void onClick(View view) {
+        String str;
+        byte b = this.a;
+        boolean z = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                kx2 kx2Var = (kx2) obj;
-                if (!(kx2Var instanceof px2)) {
-                    return null;
-                }
-                return (px2) kx2Var;
-            case 1:
-                zx2 zx2Var = (zx2) obj;
-                zx2Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", zx2Var);
-                return sjf.e;
-            default:
-                sj7 sj7Var = (sj7) obj;
-                Map a = sj7Var.a();
-                LinkedHashMap linkedHashMap = sj7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            zj8 zj8Var = (zj8) entry.getKey();
-                            String c = uf5.c(System.currentTimeMillis());
-                            if (((Set) entry.getValue()).contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    sj7Var.c(zj8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    lq5.q(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                zj8Var.getClass();
-                                sj7Var.b();
-                                linkedHashMap.remove(zj8Var);
-                            }
-                        }
-                    } else {
-                        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                        zj8 zj8Var2 = uf5.c;
-                        if (i == 0) {
-                            zj8Var2.getClass();
-                            sj7Var.b();
-                            linkedHashMap.remove(zj8Var2);
-                        } else {
-                            sj7Var.c(zj8Var2, Long.valueOf(j));
-                        }
+                ArrayList arrayList = (ArrayList) obj;
+                xx2 xx2Var = ((tx2) obj2).a;
+                if (xx2Var.w != null && xx2Var.l != null) {
+                    int intValue = ((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue();
+                    if (intValue == 0) {
+                        xx2Var.l.A(xx2Var.W);
+                    } else if (intValue == 1) {
+                        xx2Var.l.t(xx2Var.W);
+                    } else if (intValue == 2) {
+                        xx2Var.l.t(null);
+                    } else if (intValue == 3) {
+                        xx2Var.l.H(xx2Var.W);
+                    } else if (intValue == 4) {
+                        xx2Var.l.p(xx2Var.W);
+                    } else if (intValue == 5) {
+                        iu6.d0(xx2Var.r).d(2, xx2Var.b0, xx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
+                    xx2Var.d();
+                    return;
                 }
-                return null;
+                return;
+            case 1:
+                q71 q71Var = (q71) obj2;
+                Runnable runnable = (Runnable) obj;
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    if (z) {
+                        str = "lastseen";
+                    } else {
+                        str = "readtime";
+                    }
+                    Q.presentFragment(new PremiumPreviewFragment(0, str));
+                    q71Var.dismiss();
+                    if (runnable != null) {
+                        runnable.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                et8 et8Var = (et8) obj2;
+                Runnable runnable2 = (Runnable) obj;
+                if (z) {
+                    ((zla) et8Var.b).J.p();
+                }
+                runnable2.run();
+                return;
         }
     }
 
-    public nx2(byte b) {
-        this.a = b;
+    public nx2(et8 et8Var, boolean z, Runnable runnable) {
+        this.c = et8Var;
+        this.b = z;
+        this.d = runnable;
+    }
+
+    public nx2(boolean z, q71 q71Var, Runnable runnable) {
+        this.b = z;
+        this.c = q71Var;
+        this.d = runnable;
     }
 }

@@ -1,200 +1,131 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.text.Layout;
-public final class g1d extends Layout {
-    public final f1d a;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class g1d extends FrameLayout {
+    public static final int f = 0;
+    public final wqb a;
+    public final td9 b;
+    public final RectF c;
+    public final RectF d;
+    private final Path e;
 
-    public g1d(f1d f1dVar) {
-        super(f1dVar.a, h1d.b, Math.max(1, f1dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = f1dVar;
+    public g1d(Context context, wqb wqbVar) {
+        super(context);
+        td9 td9Var = new td9(this);
+        this.b = td9Var;
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new Path();
+        setWillNotDraw(false);
+        this.a = wqbVar;
+        int v0 = brb.v0(brb.Zl, wqbVar);
+        td9Var.B = v0;
+        td9Var.A = v0;
+        td9Var.z = v0;
+        td9Var.x = brb.p1(0.1f, v0);
+        td9Var.j = false;
+        td9Var.i = false;
+        td9Var.k();
     }
 
     @Override
-    public final int getBottomPadding() {
-        return 0;
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        td9 td9Var = this.b;
+        float[] fArr = td9Var.e;
+        float L = hm.L(10.0f);
+        fArr[7] = L;
+        fArr[6] = L;
+        fArr[1] = L;
+        fArr[0] = L;
+        float[] fArr2 = td9Var.e;
+        float L2 = hm.L(10.0f);
+        fArr2[5] = L2;
+        fArr2[4] = L2;
+        fArr2[3] = L2;
+        fArr2[2] = L2;
+        this.e.rewind();
+        this.e.addRoundRect(rectF, fArr2, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.e);
+        this.b.e(canvas, rectF, 1.0f, false, false);
+        RectF rectF2 = this.d;
+        rectF2.set(0.0f, 0.0f, hm.L(3.0f), getHeight());
+        td9Var.f(canvas, rectF2, 1.0f);
+        canvas.restore();
     }
 
-    @Override
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            f1d f1dVar = this.a;
-            float[][] fArr = f1dVar.g;
-            if (i2 < fArr.length) {
-                int i3 = i2 + 1;
-                if (i < f1dVar.e[i3]) {
-                    return i2;
-                }
-                i2 = i3;
-            } else {
-                return fArr.length - 1;
-            }
+    public void setWebPage(TLRPC.WebPage webPage) {
+        boolean z;
+        float f2;
+        removeAllViews();
+        if (webPage.photo != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final float getLineLeft(int i) {
-        float[][] fArr = this.a.g;
-        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
-    }
-
-    @Override
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override
-    public final float getLineRight(int i) {
-        float[][] fArr = this.a.g;
-        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
-        return fArr2[fArr2.length - 1];
-    }
-
-    @Override
-    public final int getLineStart(int i) {
-        f1d f1dVar = this.a;
-        return f1dVar.e[Math.max(0, Math.min(i, f1dVar.g.length))];
-    }
-
-    @Override
-    public final int getLineTop(int i) {
-        f1d f1dVar = this.a;
-        return f1dVar.f[Math.max(0, Math.min(i, f1dVar.g.length))];
-    }
-
-    @Override
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override
-    public final int getOffsetForHorizontal(int i, float f) {
-        float[][] fArr;
-        f1d f1dVar = this.a;
-        int max = Math.max(0, Math.min(i, f1dVar.g.length - 1));
-        float[] fArr2 = f1dVar.g[max];
-        int[] iArr = f1dVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
-                    i3 = i5;
-                }
-            }
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        String str = webPage.site_name;
+        wqb wqbVar = this.a;
+        if (str != null) {
+            TextView textView = new TextView(getContext());
+            textView.setTypeface(hm.o());
+            textView.setText(webPage.site_name);
+            textView.setTextSize(1, 14.0f);
+            asb.X(textView, brb.Zl, wqbVar);
+            textView.setSingleLine(true);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView, dve.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
-        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(f1dVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
+        if (webPage.title != null) {
+            TextView textView2 = new TextView(getContext());
+            textView2.setTypeface(hm.o());
+            textView2.setText(webPage.title);
+            textView2.setTextSize(1, 14.0f);
+            asb.X(textView2, brb.j5, wqbVar);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView2, dve.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         }
-        return iArr[max] + i3;
-    }
-
-    @Override
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        f1d f1dVar = this.a;
-        float[] fArr = f1dVar.g[lineForOffset];
-        return fArr[Math.max(0, Math.min(i - f1dVar.e[lineForOffset], fArr.length - 1))];
-    }
-
-    @Override
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override
-    public final void getSelectionPath(int i, int i2, Path path) {
-        float lineLeft;
-        float lineRight;
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                if (i3 == lineForOffset) {
-                    lineLeft = getPrimaryHorizontal(i);
-                } else {
-                    lineLeft = getLineLeft(i3);
-                }
-                float f = lineLeft;
-                if (i3 == lineForOffset2) {
-                    lineRight = getPrimaryHorizontal(i2);
-                } else {
-                    lineRight = getLineRight(i3);
-                }
-                float f2 = lineRight;
-                if (f2 > f) {
-                    path2 = path;
-                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
-                }
-                i3++;
-                path = path2;
-            }
+        if (webPage.description != null) {
+            TextView textView3 = new TextView(getContext());
+            textView3.setText(webPage.description);
+            textView3.setTextSize(1, 13.0f);
+            asb.X(textView3, brb.j5, wqbVar);
+            textView3.setMaxLines(4);
+            textView3.setEllipsize(TextUtils.TruncateAt.END);
+            linearLayout.addView(textView3, dve.o(-1, -2));
         }
-    }
-
-    @Override
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
+        if (z) {
+            f2 = 56.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(linearLayout, dve.d(-1, -2.0f, 51, 0.0f, 0.0f, f2, 0.0f));
+        if (z) {
+            df0 df0Var = new df0(getContext());
+            df0Var.setRoundRadius(hm.L(6.0f));
+            int L = hm.L(6.0f);
+            int i = brb.j5;
+            ShapeDrawable b0 = brb.b0(L, brb.p1(0.08f, brb.v0(i, wqbVar)));
+            wrb K = asb.K(0.08f, i);
+            df0Var.setBackground(b0);
+            asb.j(df0Var, b0, K, null, wqbVar);
+            addView(df0Var, dve.d(48, 48.0f, 53, 0.0f, 5.0f, 0.0f, 1.0f));
+            TLRPC.PhotoSize w = ad4.w(webPage.photo.sizes, 40, false, null, false);
+            df0Var.i(1, 0L, ep5.f(ad4.w(webPage.photo.sizes, hm.L(36.0f), false, w, true), webPage.photo), ep5.f(w, webPage.photo), webPage, "48_48", "48_48_b", null);
+        }
+        setPadding(hm.L(10.0f), hm.L(2.0f), hm.L(7.0f), hm.L(6.0f));
     }
 }

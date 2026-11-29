@@ -1,15 +1,17 @@
 package defpackage;
-public final class h78 implements yk7, hj {
-    public final r78 a;
+public final class h78 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public h78(r78 r78Var) {
-        this.a = r78Var;
+    public h78(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        r78 r78Var = this.a;
-        r78Var.E1.b(r78Var.H1, z, i, 0L);
-        r78Var.dismiss();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h78.run():void");
     }
 }

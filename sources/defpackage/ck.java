@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class ck {
+public final class ck extends ns7 {
+    @Override
+    public final CharSequence d(int i) {
+        return nd6.G(i, "Minutes", new Object[0]);
+    }
 }

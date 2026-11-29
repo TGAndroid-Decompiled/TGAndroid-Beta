@@ -1,17 +1,15 @@
 package defpackage;
-public final class aqd implements zq7 {
-    public static final aqd a = new Object();
+public final class aqd {
+    public static final aqd a;
+    public static final aqd[] b;
 
     static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new aqd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static aqd[] values() {
+        return (aqd[]) b.clone();
     }
 }

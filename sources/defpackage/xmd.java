@@ -1,6 +1,5 @@
 package defpackage;
-public @interface xmd {
-    int zza();
-
-    rmd zzb() default rmd.a;
+public abstract class xmd {
+    public static final int[] a = new int[0];
+    public static final byte[] b = new byte[0];
 }

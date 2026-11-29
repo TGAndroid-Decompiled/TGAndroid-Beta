@@ -1,39 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-public final class i38 extends k38 {
-    public int H;
-    public final h48 I;
+import android.widget.TextView;
+public final class i38 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    public i38(h48 h48Var, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.I = h48Var;
-        this.H = 0;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final void a() {
-        h48 h48Var = this.I;
-        if (h48Var.getParentActivity() != null) {
-            hl.k3(h48Var.getParentActivity(), h48Var.isLightStatusBar());
-        }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.H != actionBarButtonColor) {
-            ImageView imageView = h48Var.K;
-            if (imageView != null) {
-                this.H = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+    public final void onDraw(Canvas canvas) {
+        float L;
+        int i;
+        if (this.d) {
+            if (nd6.a0) {
+                L = 0.0f;
+            } else {
+                L = hm.L(20.0f);
             }
-            ImageView imageView2 = h48Var.L;
-            if (imageView2 != null) {
-                this.H = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            float f = L;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (nd6.a0) {
+                i = hm.L(20.0f);
+            } else {
+                i = 0;
             }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, brb.j0);
         }
-        h48Var.K0();
-        h48Var.D0();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(64.0f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        ImageView imageView = this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

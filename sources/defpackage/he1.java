@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class he1 extends EditTextBoldCursor {
-    public final byte N1;
-    public final ie1 O1;
+import android.os.Bundle;
+import com.google.android.gms.cast.CastDevice;
+import java.util.Arrays;
+import java.util.UUID;
+public final class he1 implements xo {
+    public final CastDevice a;
+    public final tpf b;
+    public final Bundle c;
+    public final String d = UUID.randomUUID().toString();
 
-    public he1(ie1 ie1Var, Context context, byte b) {
-        super(context);
-        this.N1 = b;
-        this.O1 = ie1Var;
+    public he1(oz6 oz6Var) {
+        this.a = (CastDevice) oz6Var.b;
+        this.b = (tpf) oz6Var.c;
+        this.c = (Bundle) oz6Var.d;
     }
 
-    @Override
-    public final vnb getResourcesProvider() {
-        byte b = this.N1;
-        ie1 ie1Var = this.O1;
-        switch (b) {
-            case 0:
-                return ie1Var.d;
-            default:
-                return ie1Var.d;
-        }
+    public final boolean equals(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.he1.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
     }
 }

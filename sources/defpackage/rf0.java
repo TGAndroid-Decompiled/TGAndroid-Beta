@@ -1,88 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public abstract class rf0 {
-    protected final int currentAccount;
-    private k5 parentAccountInstance;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rf0 extends c4 {
+    public static final Parcelable.Creator<rf0> CREATOR = new q6e((byte) 24);
+    public String E;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public String s;
+    public String w;
+    public String x;
+    public String y;
 
-    public rf0(int i) {
-        this.parentAccountInstance = k5.a(i);
-        this.currentAccount = i;
-    }
-
-    public final k5 getAccountInstance() {
-        return this.parentAccountInstance;
-    }
-
-    public final hr getAppGlobalConfig() {
-        return getMessagesController().l4;
-    }
-
-    public final a78 getColorPalette() {
-        return a78.e(this.parentAccountInstance.a);
-    }
-
-    public final ConnectionsManager getConnectionsManager() {
-        return ConnectionsManager.getInstance(this.parentAccountInstance.a);
-    }
-
-    public final lv2 getContactsController() {
-        return lv2.r(this.parentAccountInstance.a);
-    }
-
-    public final lq3 getDownloadController() {
-        return lq3.q(this.parentAccountInstance.a);
-    }
-
-    public final xb4 getFileLoader() {
-        return xb4.G(this.parentAccountInstance.a);
-    }
-
-    public final xc4 getFileRefController() {
-        return xc4.n(this.parentAccountInstance.a);
-    }
-
-    public final id6 getLocationController() {
-        return id6.f(this.parentAccountInstance.a);
-    }
-
-    public final ls6 getMediaDataController() {
-        return ls6.d0(this.parentAccountInstance.a);
-    }
-
-    public final u07 getMemberRequestsController() {
-        return u07.a(this.parentAccountInstance.a);
-    }
-
-    public final uc7 getMessagesController() {
-        return uc7.s1(this.parentAccountInstance.a);
-    }
-
-    public final kf7 getMessagesStorage() {
-        return kf7.a0(this.parentAccountInstance.a);
-    }
-
-    public final jn7 getNotificationCenter() {
-        return jn7.f(this.parentAccountInstance.a);
-    }
-
-    public final ip7 getNotificationsController() {
-        return ip7.n(this.parentAccountInstance.a);
-    }
-
-    public final wx9 getSecretChatHelper() {
-        return wx9.i(this.parentAccountInstance.a);
-    }
-
-    public final r7a getSendMessagesHelper() {
-        return r7a.B(this.parentAccountInstance.a);
-    }
-
-    public final a2b getStatsController() {
-        return a2b.c(this.parentAccountInstance.a);
-    }
-
-    public final yac getUserConfig() {
-        return yac.h(this.parentAccountInstance.a);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.l(parcel, 3, this.b);
+        m1f.l(parcel, 4, this.c);
+        m1f.l(parcel, 5, this.d);
+        m1f.l(parcel, 6, this.e);
+        m1f.l(parcel, 7, this.f);
+        m1f.l(parcel, 8, this.h);
+        m1f.l(parcel, 9, this.n);
+        m1f.l(parcel, 10, this.r);
+        m1f.l(parcel, 11, this.s);
+        m1f.l(parcel, 12, this.w);
+        m1f.l(parcel, 13, this.x);
+        m1f.l(parcel, 14, this.y);
+        m1f.l(parcel, 15, this.E);
+        m1f.s(parcel, r);
     }
 }

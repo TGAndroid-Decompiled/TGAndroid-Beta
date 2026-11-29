@@ -1,57 +1,60 @@
 package defpackage;
-public final class k95 implements s84 {
-    public final t84 a;
-    public final t84 b;
-    public final fm0 c;
-    public final fm0 d;
-    public final kmc e;
-    public final rj4 f;
-    public boolean h;
 
-    public k95(kmc kmcVar, rj4 rj4Var) {
-        k43 k43Var = k43.h;
-        this.a = new t84(1, this, k43Var, 350L);
-        this.b = new t84(2, this, k43Var, 350L);
-        this.c = new fm0(0, this, k43Var, 350L, true);
-        this.d = new fm0(3, this, k43Var, 350L, true);
-        this.h = true;
-        this.e = kmcVar;
-        this.f = rj4Var;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
+public final class k95 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final db5 e;
+
+    public k95(db5 db5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = db5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
     @Override
-    public final void t(int i, float f, float f2, t84 t84Var) {
-        int i2;
-        kmc kmcVar = this.e;
-        if (i == 1) {
-            kmcVar.setTranslationX(this.a.f);
+    public final void dispatchDraw(Canvas canvas) {
+        db5 db5Var = this.e;
+        l95 l95Var = db5Var.y1;
+        float y = l95Var.getY() + l95Var.getMeasuredHeight();
+        w94 w94Var = db5Var.q5;
+        RectF rectF = this.a;
+        rectF.set(0.0f, y - w94Var.f, getMeasuredWidth(), getMeasuredHeight());
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, l95Var.getY() + l95Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        float y2 = l95Var.getY() + l95Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, (l95Var.getY() + l95Var.getMeasuredHeight()) - w94Var.f, getMeasuredWidth(), y2);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i >= 29 && db5Var.G4 != null && canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f = db5Var.H4;
+            canvas.scale(f, f);
+            canvas.drawRenderNode(db5Var.G4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
+        } else {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(co2.l(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
         }
-        if (i == 2) {
-            kmcVar.setTranslationY(this.b.f);
-        }
-        fm0 fm0Var = this.d;
-        fm0 fm0Var2 = this.c;
-        if (i == 0) {
-            kmcVar.setAlpha(hl.R1(0.5f, 1.0f, fm0Var.e) * fm0Var2.e);
-            kmcVar.setScaleX(hl.R1(0.3f, 1.0f, f));
-            kmcVar.setScaleY(hl.R1(0.3f, 1.0f, f));
-            if (f > 0.0f) {
-                i2 = 0;
-            } else {
-                i2 = 8;
-            }
-            kmcVar.setVisibility(i2);
-        }
-        if (i == 3) {
-            kmcVar.setAlpha(hl.R1(0.5f, 1.0f, fm0Var.e) * fm0Var2.e);
-        }
-        rj4 rj4Var = this.f;
-        if (rj4Var != null) {
-            rj4Var.run();
-        }
-    }
-
-    @Override
-    public final void v0(float f, int i) {
+        super.dispatchDraw(canvas);
     }
 }

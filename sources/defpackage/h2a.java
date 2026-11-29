@@ -1,105 +1,104 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class h2a extends ny0 implements fn7 {
-    public final int S1;
-    public final axa T1;
-    public final HashSet U1;
-    public final q74 V1;
-    public final FrameLayout W1;
-    public final c51 X1;
-    public fu5 Y1;
-    public final oz4 Z1;
-    public final oz4 a2;
-    public l9c b2;
-    public mq5 c2;
-    public boolean d2;
-    public int e2;
+import java.util.List;
+public final class h2a {
+    public final byte a;
+    public final List b;
+    public final y4c[] c;
+    public final sv4 d;
 
-    public h2a(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.i61 r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h2a.<init>(org.telegram.ui.ActionBar.e, long, int, i61):void");
-    }
-
-    @Override
-    public final c79 H0(d79 d79Var) {
-        l9c l9cVar = new l9c(d79Var, getContext(), this.a, 0, false, new hj8(this, (byte) 18), this.J0);
-        this.b2 = l9cVar;
-        l9cVar.r = false;
-        return l9cVar;
-    }
-
-    @Override
-    public final CharSequence K0() {
-        return ob6.M0(2131750208, null);
-    }
-
-    @Override
-    public final l2d Y(l2d l2dVar) {
-        this.c2 = hl.H0(l2dVar, false);
-        Z0();
-        return l2d.b;
-    }
-
-    public final void Z0() {
-        this.n1.setPadding(hl.L(9.0f) + this.c2.a + this.u0, 0, hl.L(9.0f) + this.c2.c + this.u0, this.c2.d);
-        mq5 mq5Var = this.c2;
-        int i = mq5Var.a;
-        int i2 = this.u0;
-        int i3 = mq5Var.d;
-        this.W1.setPadding(i + i2, 0, mq5Var.c + i2, i3);
-    }
-
-    public final boolean a1() {
-        d79 d79Var = this.n1;
-        if (d79Var != null && d79Var.H) {
-            for (int i = 0; i < d79Var.getChildCount(); i++) {
-                if (d79Var.getChildAt(i) instanceof tk4) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        l9c l9cVar;
-        if (i == jn7.I3 && (l9cVar = this.b2) != null) {
-            l9cVar.O(true);
-            if (a1()) {
-                this.T1.a();
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        jn7.f(this.a).n(this, jn7.I3);
-        super.dismiss();
-    }
-
-    @Override
-    public final void p0() {
-        super.p0();
-        try {
-            oz4 oz4Var = this.Z1;
-            if (oz4Var != null) {
-                oz4Var.a(aob.v0(aob.d6, this.J0));
-            }
-            oz4 oz4Var2 = this.a2;
-            if (oz4Var2 != null) {
-                oz4Var2.a(aob.v0(aob.a7, this.J0));
-            }
-            int v0 = aob.v0(aob.a7, this.J0);
-            if (this.d2 && v0 == this.e2) {
+    public h2a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new y4c[list.size()];
+                sv4 sv4Var = new sv4(new lrb(this, (byte) 9));
+                this.d = sv4Var;
+                sv4Var.o(3);
                 return;
+            default:
+                this.b = list;
+                this.c = new y4c[list.size()];
+                this.d = new sv4(new y89(this, (byte) 26));
+                return;
+        }
+    }
+
+    public final void a(long j, n08 n08Var) {
+        if (n08Var.a() >= 9) {
+            int m = n08Var.m();
+            int m2 = n08Var.m();
+            int A = n08Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, n08Var);
             }
-            this.d2 = true;
-            this.e2 = v0;
-            s0(v0);
-        } catch (Exception e) {
-            cc4.g(e, true);
+        }
+    }
+
+    public final void b(j94 j94Var, m9c m9cVar) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        List list = this.b;
+        y4c[] y4cVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < y4cVarArr.length; i++) {
+                    m9cVar.a();
+                    m9cVar.b();
+                    y4c e0 = j94Var.e0(m9cVar.d, 3);
+                    np4 np4Var = (np4) list.get(i);
+                    String str = np4Var.t;
+                    if (!"application/cea-608".equals(str) && !"application/cea-708".equals(str)) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    kze.h(z, "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = np4Var.a;
+                    if (str2 == null) {
+                        m9cVar.b();
+                        str2 = m9cVar.e;
+                    }
+                    mp4 mp4Var = new mp4();
+                    mp4Var.a = str2;
+                    mp4Var.r = hi7.n("video/mp2t");
+                    mp4Var.s = hi7.n(str);
+                    mp4Var.e = np4Var.e;
+                    mp4Var.d = np4Var.d;
+                    mp4Var.S = np4Var.T;
+                    mp4Var.v = np4Var.w;
+                    yqb.v(mp4Var, e0);
+                    y4cVarArr[i] = e0;
+                }
+                return;
+            default:
+                for (int i2 = 0; i2 < y4cVarArr.length; i2++) {
+                    m9cVar.a();
+                    m9cVar.b();
+                    y4c e02 = j94Var.e0(m9cVar.d, 3);
+                    np4 np4Var2 = (np4) list.get(i2);
+                    String str3 = np4Var2.t;
+                    if (!"application/cea-608".equals(str3) && !"application/cea-708".equals(str3)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    kze.h(z2, "Invalid closed caption MIME type provided: %s", str3);
+                    mp4 mp4Var2 = new mp4();
+                    m9cVar.b();
+                    mp4Var2.a = m9cVar.e;
+                    mp4Var2.r = hi7.n("video/mp2t");
+                    mp4Var2.s = hi7.n(str3);
+                    mp4Var2.e = np4Var2.e;
+                    mp4Var2.d = np4Var2.d;
+                    mp4Var2.S = np4Var2.T;
+                    mp4Var2.v = np4Var2.w;
+                    yqb.v(mp4Var2, e02);
+                    y4cVarArr[i2] = e02;
+                }
+                return;
         }
     }
 }

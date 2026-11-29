@@ -1,10 +1,20 @@
 package defpackage;
 
-import android.view.FrameMetrics;
-import android.view.Window;
-public final class ir4 implements Window.OnFrameMetricsAvailableListener {
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ir4 implements Parcelable {
+    public static final Parcelable.Creator<ir4> CREATOR = new g41((byte) 18);
+    public String a;
+    public int b;
+
     @Override
-    public final void onFrameMetricsAvailable(Window window, FrameMetrics frameMetrics, int i) {
-        mr4.c(frameMetrics);
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
     }
 }

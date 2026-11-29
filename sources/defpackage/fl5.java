@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface fl5 extends IInterface {
+public abstract class fl5 extends d7d implements gl5 {
+    public static final int b = 0;
 }

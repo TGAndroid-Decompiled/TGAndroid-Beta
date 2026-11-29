@@ -1,85 +1,56 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-public final class va2 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final View b;
-    public final f89 c;
-    public final bb2 d;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class va2 implements i99 {
+    public final xa2 a;
 
-    public va2(bb2 bb2Var, f89 f89Var, View view) {
-        this.d = bb2Var;
-        this.c = f89Var;
-        this.b = view;
+    public va2(xa2 xa2Var) {
+        this.a = xa2Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(1.0f);
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f89 f89Var = this.c;
-        bb2 bb2Var = this.d;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationY(0.0f);
-                view.setTranslationY(0.0f);
-                if (bb2Var.y.remove(f89Var)) {
-                    bb2Var.u(f89Var);
-                    bb2Var.G();
-                    return;
+    public final void d(int i, View view) {
+        TLRPC.TL_username tL_username;
+        int i2;
+        int i3;
+        int i4;
+        xa2 xa2Var = this.a;
+        ya2 ya2Var = xa2Var.i3;
+        if ((view instanceof rf1) && (tL_username = ((rf1) view).w) != null) {
+            if (tL_username.editable) {
+                if (ya2Var.fragmentView instanceof ScrollView) {
+                    ya2Var.a.smoothScrollTo(0, ya2Var.E.getTop() - hm.L(128.0f));
                 }
+                ya2Var.b.requestFocus();
+                hm.E3(ya2Var.b);
                 return;
-            default:
-                animator.removeAllListeners();
-                view.setAlpha(1.0f);
-                view.setScaleX(1.0f);
-                view.setScaleY(1.0f);
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                if (bb2Var.A.remove(f89Var)) {
-                    bb2Var.d(f89Var);
-                    bb2Var.G();
-                    return;
-                }
-                return;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ya2Var.getResourceProvider(), xa2Var.getContext());
+            if (tL_username.active) {
+                i2 = 2131743287;
+            } else {
+                i2 = 2131743294;
+            }
+            String M0 = nd6.M0(i2, null);
+            ie ieVar = alertDialog$Builder.a;
+            ieVar.S = M0;
+            if (tL_username.active) {
+                i3 = 2131743286;
+            } else {
+                i3 = 2131743293;
+            }
+            ieVar.U = nd6.M0(i3, null);
+            if (tL_username.active) {
+                i4 = 2131749047;
+            } else {
+                i4 = 2131745049;
+            }
+            alertDialog$Builder.j(nd6.M0(i4, null), new jf(this, tL_username, view, (byte) 27));
+            alertDialog$Builder.g(nd6.M0(2131752538, null), new d32((byte) 9));
+            alertDialog$Builder.o();
         }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
-    }
-
-    public va2(bb2 bb2Var, View view, f89 f89Var) {
-        this.d = bb2Var;
-        this.b = view;
-        this.c = f89Var;
-    }
-
-    private final void a(Animator animator) {
     }
 }

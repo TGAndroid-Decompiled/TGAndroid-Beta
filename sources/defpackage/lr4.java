@@ -1,31 +1,70 @@
 package defpackage;
-public enum lr4 {
-    UNKNOWN_DELAY_DURATION(0, "unknown delay"),
-    INPUT_HANDLING_DURATION(1, "input"),
-    ANIMATION_DURATION(2, "animation"),
-    LAYOUT_MEASURE_DURATION(3, "layout"),
-    DRAW_DURATION(4, "draw"),
-    SYNC_DURATION(5, "sync"),
-    COMMAND_ISSUE_DURATION(6, "cmd issue"),
-    SWAP_BUFFERS_DURATION(7, "swap buffers"),
-    EF96(31, "GPU_DURATION", "gpu"),
-    TOTAL_DURATION(8, "total");
-    
-    public final byte a;
-    public final String b;
-    public final byte c;
-    public long d;
-    public double e;
 
-    lr4(int i, String str, String str2) {
-        this.d = Long.MIN_VALUE;
-        this.e = 0.0d;
-        this.a = r4;
-        this.b = str2;
-        this.c = i;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+public final class lr4 implements jr4 {
+    public final mr4 a;
+
+    public lr4(mr4 mr4Var) {
+        this.a = mr4Var;
     }
 
-    lr4(int i, String str) {
-        this(24, r7, str);
+    @Override
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        boolean U;
+        mr4 mr4Var = this.a;
+        ArrayList arrayList3 = mr4Var.n;
+        if (mr4.K(2)) {
+            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + mr4Var.a);
+        }
+        if (mr4Var.d.isEmpty()) {
+            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
+            U = false;
+        } else {
+            ke0 ke0Var = (ke0) b10.g(1, mr4Var.d);
+            mr4Var.h = ke0Var;
+            ArrayList arrayList4 = ke0Var.a;
+            int size = arrayList4.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList4.get(i);
+                i++;
+                jq4 jq4Var = ((cs4) obj).b;
+                if (jq4Var != null) {
+                    jq4Var.y = true;
+                }
+            }
+            U = mr4Var.U(arrayList, arrayList2, -1, 0);
+        }
+        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
+            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
+            LinkedHashSet linkedHashSet = new LinkedHashSet();
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                linkedHashSet.addAll(mr4.F((ke0) obj2));
+            }
+            int size3 = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                Object obj3 = arrayList3.get(i3);
+                i3++;
+                if (obj3 == null) {
+                    Iterator it = linkedHashSet.iterator();
+                    if (it.hasNext()) {
+                        jq4 jq4Var2 = (jq4) it.next();
+                        throw null;
+                    }
+                } else {
+                    xjc.d();
+                    return false;
+                }
+            }
+        }
+        return U;
     }
 }

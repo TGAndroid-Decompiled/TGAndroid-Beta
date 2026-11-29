@@ -1,53 +1,85 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.app.Activity;
+import android.view.View;
 import java.util.HashMap;
-import java.util.HashSet;
-public final class k2c {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+public final class k2c extends View {
+    public final HashMap a;
+    public final l2c b;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    public k2c(l2c l2cVar, Activity activity) {
+        super(activity);
+        this.b = l2cVar;
+        this.a = new HashMap();
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        if (str2 == null) {
-            return str;
-        }
-        return str2;
-    }
-
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int i4;
+        float f;
+        int L;
+        boolean z;
+        int i5;
+        u2c u2cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int L2 = hm.L(64.0f);
+        int i6 = 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < u2cVar.b.size(); i8++) {
+            if (u2cVar.b.get(i8) != null && ((m2c) u2cVar.b.get(i8)).c != null) {
+                String str = ((m2c) u2cVar.b.get(i8)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    int i9 = 50;
+                    if (!nd6.a0) {
+                        if (u2cVar.isInPreviewMode()) {
+                            i5 = 11;
+                        } else {
+                            i5 = 50;
+                        }
+                        f = i5 + 4;
+                    } else {
+                        f = 18.0f;
+                    }
+                    int L3 = size - hm.L(f);
+                    if (!nd6.a0) {
+                        L = hm.L(22.0f);
+                    } else {
+                        if (u2cVar.isInPreviewMode()) {
+                            i9 = 11;
+                        }
+                        L = hm.L(i9 + 13);
+                    }
+                    if (brb.A0[0].measureText(str) <= (L3 - L) - ((int) Math.ceil(brb.H0.measureText("00:00")))) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    bool = Boolean.valueOf(z);
+                    hashMap.put(str, bool);
+                }
+                if (!bool.booleanValue()) {
+                    i4 = 20;
+                } else {
+                    i4 = 0;
+                }
+                int L4 = hm.L(i4 + 64);
+                if (((m2c) u2cVar.b.get(i8)).c.id == 1) {
+                    L2 = L4;
+                }
+                if (((m2c) u2cVar.b.get(i8)).c.hidden) {
+                    i6++;
+                }
+                i7 += L4;
             }
-            arrayList2.add(str);
         }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
+        if (i6 > 0) {
+            i3 = (((u2cVar.O.getMeasuredHeight() - u2cVar.O.getPaddingTop()) - u2cVar.O.getPaddingBottom()) - i7) + L2;
+        } else {
+            i3 = 0;
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3), 1073741824));
     }
 }

@@ -1,32 +1,60 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class okf {
-    public static final kkf a = new Object();
-    public static final mkf b = new Object();
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class okf extends x9f implements ScheduledFuture, v96, Future {
+    public final ujf b;
+    public final ScheduledFuture c;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) wlf.g(obj, j);
-        if (list instanceof ikf) {
-            unmodifiableList = ((ikf) list).zzd();
-        } else if (!kkf.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof flf) && (list instanceof tjf)) {
-                bif bifVar = (bif) ((tjf) list);
-                boolean z = bifVar.a;
-                if (z && z) {
-                    bifVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
-        }
-        wlf.i(obj, j, unmodifiableList);
+    public okf(ujf ujfVar, ScheduledFuture scheduledFuture) {
+        this.b = ujfVar;
+        this.c = scheduledFuture;
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.b.cancel(z);
+        if (cancel) {
+            this.c.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override
+    public final int compareTo(Delayed delayed) {
+        return this.c.compareTo(delayed);
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.c.getDelay(timeUnit);
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof mjf;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
+    }
 }

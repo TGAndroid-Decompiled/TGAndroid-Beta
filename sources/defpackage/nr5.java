@@ -1,12 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import java.util.List;
 public interface nr5 {
-    Object a(n83 n83Var);
+    List a();
 
-    Object b(zw2 zw2Var);
-
-    Object c(ur4 ur4Var, zw2 zw2Var);
-
-    mm4 d();
-
-    Object e(is4 is4Var, zw2 zw2Var);
+    Object b(Context context);
 }

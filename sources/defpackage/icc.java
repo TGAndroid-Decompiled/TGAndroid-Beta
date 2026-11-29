@@ -1,4 +1,8 @@
 package defpackage;
-public interface icc {
-    void a(Object obj, Object obj2);
+public final class icc {
+    public static final icc a = new Object();
+
+    public final String toString() {
+        return "kotlin.Unit";
+    }
 }

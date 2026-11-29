@@ -13,13 +13,9 @@ public final class y extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         ThemeEditorView.EditorAlert editorAlert = this.a;
-        if (editorAlert.m1.getAdapter() == editorAlert.s1) {
-            e0 e0Var = editorAlert.p1.b;
-            e0Var.requestFocus();
-            hl.E3(e0Var);
-        }
-        editorAlert.l1.setVisibility(8);
-        editorAlert.u1.setVisibility(8);
+        editorAlert.m1.setVisibility(4);
+        editorAlert.p1.setVisibility(4);
+        editorAlert.t1.setVisibility(4);
         editorAlert.B1 = false;
     }
 }

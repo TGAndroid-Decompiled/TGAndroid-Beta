@@ -1,67 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
-public final class ei1 extends RadialProgressView {
-    public final byte O;
-    public final Object P;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ei1 extends g4a {
+    public final zh1 f2;
+    public final w3a[] g2;
+    public final wi1 h2;
 
-    public ei1(yn5 yn5Var, Context context, byte b) {
-        super(context, null);
-        this.O = b;
-        this.P = yn5Var;
+    public ei1(wi1 wi1Var, wi1 wi1Var2, Activity activity, Integer num, int i, wqb wqbVar, int i2, int i3, zh1 zh1Var, w3a[] w3aVarArr) {
+        super(wi1Var2, activity, true, num, i, true, wqbVar, i2, i3);
+        this.h2 = wi1Var;
+        this.f2 = zh1Var;
+        this.g2 = w3aVarArr;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.O) {
-            case 3:
-                super.invalidate();
-                ad8 ad8Var = ((PhotoViewer) this.P).f0;
-                if (ad8Var != null) {
-                    ad8Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public final long getDialogId() {
+        return this.h2.a;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        byte b = this.O;
-        Object obj = this.P;
-        switch (b) {
-            case 0:
-                super.setAlpha(f);
-                ((gi1) obj).h.invalidate();
-                return;
-            case 1:
-                super.setAlpha(f);
-                ((xc5) obj).e.invalidate();
-                return;
-            case 2:
-                super.setAlpha(f);
-                ((cg6) obj).h.invalidate();
-                return;
-            default:
-                super.setAlpha(f);
-                ad8 ad8Var = ((PhotoViewer) obj).f0;
-                if (ad8Var != null) {
-                    ad8Var.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
     }
 
-    public ei1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, vnb vnbVar) {
-        super(contextThemeWrapper, vnbVar);
-        this.O = (byte) 3;
-        this.P = photoViewer;
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        long longValue;
+        if (l == null) {
+            longValue = 0;
+        } else {
+            longValue = l.longValue();
+        }
+        this.f2.a(Long.valueOf(longValue), num, tL_starGiftUnique);
+        w3a w3aVar = this.g2[0];
+        if (w3aVar != null) {
+            this.h2.R = null;
+            w3aVar.dismiss();
+        }
     }
 }

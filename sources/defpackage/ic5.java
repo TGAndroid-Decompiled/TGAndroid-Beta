@@ -1,36 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-public final class ic5 extends vq4 {
-    public final rc5 r;
+import android.animation.ValueAnimator;
+public final class ic5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final mc5 b;
 
-    public ic5(rc5 rc5Var, Context context, int i) {
-        super(context, i);
-        this.r = rc5Var;
+    public ic5(mc5 mc5Var, byte b) {
+        this.a = b;
+        this.b = mc5Var;
     }
 
     @Override
-    public final void a(zc5 zc5Var) {
-        super.a(zc5Var);
-        this.r.u0();
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.r.u0();
-    }
-
-    @Override
-    public final void c(zc5 zc5Var) {
-        rc5 rc5Var = this.r;
-        if (zc5Var == rc5Var.Y) {
-            rc5Var.Y = null;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        mc5 mc5Var = this.b;
+        switch (b) {
+            case 0:
+                mc5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mc5Var.i();
+                kc5 kc5Var = mc5Var.a;
+                if (kc5Var.getParent() != null) {
+                    mc5Var.n.updateViewLayout(kc5Var, mc5Var.s);
+                    return;
+                }
+                return;
+            default:
+                mc5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kc5 kc5Var2 = mc5Var.a;
+                if (kc5Var2.getParent() != null) {
+                    mc5Var.n.updateViewLayout(kc5Var2, mc5Var.s);
+                    return;
+                }
+                return;
         }
-        if (zc5Var == rc5Var.Z) {
-            rc5Var.Z = null;
-        }
-        super.c(zc5Var);
-        rc5Var.u0();
     }
 }

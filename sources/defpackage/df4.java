@@ -1,23 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-public final class df4 extends mf5 {
-    public final si r;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.PopupWindow;
+public final class df4 implements PopupWindow.OnDismissListener {
+    public final byte a;
+    public final FrameLayout b;
+    public final View c;
+    public final ViewTreeObserver.OnPreDrawListener d;
+    public final ViewGroup e;
 
-    public df4(Context context, vnb vnbVar) {
-        super(context);
-        int i;
-        si siVar = new si(context, true, true, true, (byte) 1);
-        this.r = siVar;
-        if (ob6.a0) {
-            i = 3;
-        } else {
-            i = 5;
+    public df4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
+        this.a = b;
+        this.e = viewGroup;
+        this.c = view;
+        this.b = frameLayout;
+        this.d = onPreDrawListener;
+    }
+
+    @Override
+    public final void onDismiss() {
+        byte b = this.a;
+        View view = this.c;
+        ViewGroup viewGroup = this.e;
+        switch (b) {
+            case 0:
+                ((lf4) viewGroup).y = null;
+                b91 b91Var = (b91) view;
+                b91Var.animate().cancel();
+                b91Var.animate().alpha(0.0f).setDuration(150L).setListener(new wh2(this, (byte) 22));
+                return;
+            default:
+                ((g76) viewGroup).s = null;
+                b91 b91Var2 = (b91) view;
+                b91Var2.animate().cancel();
+                b91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new zb5(this, (byte) 12));
+                return;
         }
-        siVar.setGravity(i);
-        yob.U(siVar, aob.L6, vnbVar);
-        siVar.setTextSize(hl.N(15.0f));
-        addView(siVar, tre.d(-1, 18.0f, (ob6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        iye.b(siVar, 0.04f, 1.2f);
     }
 }

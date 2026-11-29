@@ -1,93 +1,98 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class wbd extends c4 {
-    public static final Parcelable.Creator<wbd> CREATOR = new m9d((byte) 19);
-    public final gfe a;
-    public final gfe b;
-    public final gfe c;
-    public final int d;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
+public final class wbd {
+    public rc6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile oy g;
+    public volatile oy h;
+    public final Semaphore i;
+    public final Set j;
 
-    public wbd(gfe gfeVar, gfe gfeVar2, gfe gfeVar3, int i) {
-        this.a = gfeVar;
-        this.b = gfeVar2;
-        this.c = gfeVar3;
-        this.d = i;
+    public wbd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wbd) {
-            wbd wbdVar = (wbd) obj;
-            if (vue.a(this.a, wbdVar.a) && vue.a(this.b, wbdVar.b) && vue.a(this.c, wbdVar.c) && this.d == wbdVar.d) {
-                return true;
+    public final void a() {
+        if (this.h == null && this.g != null) {
+            this.g.getClass();
+            if (this.f == null) {
+                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
             }
+            oy oyVar = this.g;
+            Executor executor = this.f;
+            if (oyVar.b != 1) {
+                int F = um8.F(oyVar.b);
+                if (F != 1) {
+                    if (F != 2) {
+                        okb.g("We should never reach this state");
+                        return;
+                    } else {
+                        okb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+                        return;
+                    }
+                }
+                okb.g("Cannot execute task: the task is already running.");
+                return;
+            }
+            oyVar.b = 2;
+            executor.execute(oyVar.a);
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
             return false;
         }
-        return false;
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        oy oyVar = this.h;
+        oy oyVar2 = this.g;
+        if (oyVar != null) {
+            oyVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        oyVar2.getClass();
+        oy oyVar3 = this.g;
+        oyVar3.c.set(true);
+        boolean cancel = oyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
+    public final void c() {
+        b();
+        this.g = new oy(this);
+        a();
     }
 
     public final String toString() {
-        byte[] p;
-        byte[] p2;
-        byte[] bArr = null;
-        gfe gfeVar = this.a;
-        if (gfeVar == null) {
-            p = null;
-        } else {
-            p = gfeVar.p();
-        }
-        String b = lsd.b(p);
-        gfe gfeVar2 = this.b;
-        if (gfeVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = gfeVar2.p();
-        }
-        String b2 = lsd.b(p2);
-        gfe gfeVar3 = this.c;
-        if (gfeVar3 != null) {
-            bArr = gfeVar3.p();
-        }
-        String b3 = lsd.b(bArr);
-        StringBuilder l = xnb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return uh9.l(l, this.d, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        byte[] p2;
-        int r = bye.r(parcel, 20293);
-        byte[] bArr = null;
-        gfe gfeVar = this.a;
-        if (gfeVar == null) {
-            p = null;
-        } else {
-            p = gfeVar.p();
-        }
-        bye.c(parcel, 1, p);
-        gfe gfeVar2 = this.b;
-        if (gfeVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = gfeVar2.p();
-        }
-        bye.c(parcel, 2, p2);
-        gfe gfeVar3 = this.c;
-        if (gfeVar3 != null) {
-            bArr = gfeVar3.p();
-        }
-        bye.c(parcel, 3, bArr);
-        bye.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        bye.s(parcel, r);
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

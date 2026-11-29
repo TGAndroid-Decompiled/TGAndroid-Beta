@@ -1,20 +1,20 @@
 package defpackage;
+public final class j93 extends gy2 {
+    public w93 a;
+    public cm7 b;
+    public Object c;
+    public final w93 d;
+    public int e;
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-public final class j93 extends kea {
-    public final k93 U2;
-
-    public j93(k93 k93Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.U2 = k93Var;
+    public j93(w93 w93Var, gy2 gy2Var) {
+        super(gy2Var);
+        this.d = w93Var;
     }
 
     @Override
-    public final void M0(zh6 zh6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        hl.d3(new bv2(this, zh6Var, i), 250L);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.b(this);
     }
 }

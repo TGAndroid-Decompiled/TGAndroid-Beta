@@ -1,38 +1,31 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import org.telegram.ui.o;
-public final class xs implements ce8, t69, l8 {
-    public final o a;
+import android.os.Looper;
+public final class xs extends e3f {
+    public static volatile xs b;
+    public final fe3 a = new fe3();
 
-    public xs(o oVar) {
-        this.a = oVar;
-    }
-
-    @Override
-    public final void a(float[] fArr) {
-        o oVar = this.a;
-        fArr[0] = oVar.K0;
-        fArr[1] = oVar.v0[0].b.getMeasuredHeight();
-    }
-
-    @Override
-    public final boolean e(int i, View view) {
-        if (view instanceof jv) {
-            ax axVar = ((jv) view).n;
-            this.a.X(axVar.a.articles.get(axVar.b).url);
-            return true;
+    public static xs a() {
+        if (b != null) {
+            return b;
         }
-        return false;
+        synchronized (xs.class) {
+            if (b == null) {
+                b = new xs();
+            }
+        }
+        return b;
     }
 
-    @Override
-    public final void o(KeyEvent keyEvent) {
-        o oVar;
-        n8 n8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (oVar = this.a).I) != null && n8Var.isShowing()) {
-            oVar.I.d(true);
+    public final void b(Runnable runnable) {
+        fe3 fe3Var = this.a;
+        if (fe3Var.c == null) {
+            synchronized (fe3Var.a) {
+                if (fe3Var.c == null) {
+                    fe3Var.c = fe3.a(Looper.getMainLooper());
+                }
+            }
         }
+        fe3Var.c.post(runnable);
     }
 }

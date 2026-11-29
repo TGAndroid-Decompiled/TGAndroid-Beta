@@ -1,80 +1,34 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class anb extends rjc implements TextureView.SurfaceTextureListener {
-    public bnb M;
-    public final Object N;
-    public boolean O;
-    public boolean P;
-    public int Q;
-    public int R;
-    public int S;
+import java.util.concurrent.TimeUnit;
+public abstract class anb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final iaf f;
 
-    public anb(String str) {
-        super(str);
-        this.N = new Object();
-    }
-
-    @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.N) {
-            if (f == 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.O = z;
+    static {
+        String str;
+        int i = ckb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
         }
-        super.g(f);
-    }
-
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.N) {
-            if (!this.O) {
-                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    bnb bnbVar = this.M;
-                    if (bnbVar != null) {
-                        bnbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.Q = videoFrame.getRotatedWidth();
-                    this.R = videoFrame.getRotatedHeight();
-                    this.S = videoFrame.getRotation();
-                }
-            }
+        if (str == null) {
+            str = "DefaultDispatcher";
         }
-        super.onFrame(videoFrame);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new nn3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        a = str;
+        b = b3f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = ckb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = b3f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = b3f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(b3f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = iaf.d;
     }
 }

@@ -1,43 +1,78 @@
 package defpackage;
-public final class x94 implements Runnable {
-    public final byte a;
-    public final String b;
-    public final ha4 c;
 
-    public x94(String str, ha4 ha4Var, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = ha4Var;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
+public final class x94 {
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static Class d;
+    public final ClassLoader a;
+
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ha4 ha4Var = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                ja4 h = ea4.h(str);
-                h.b();
-                ha4 ha4Var2 = h.l;
-                if (ha4Var2 != null && ha4Var2.c == ha4Var.c) {
-                    h.l = null;
-                }
-                h.b.add(ha4Var);
-                h.c();
-                if (h.h) {
-                    ea4.e.cancelRunnable(h.d);
-                    h.g = false;
-                    h.h = false;
-                }
-                h.d(1000L);
-                return;
-            default:
-                ja4 h2 = ea4.h(str);
-                h2.b();
-                h2.l = ha4Var;
-                h2.c();
-                return;
+    public x94(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    public static java.lang.Class a(java.lang.ClassLoader r1, java.lang.String r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x94.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
+    }
+
+    public static t1d b(tk3 tk3Var, Object obj, Object obj2) {
+        return new t1d(tk3Var, obj, obj2, c, false, (byte) 6);
+    }
+
+    public static t1d c(tk3 tk3Var, Object obj, Object obj2, Object obj3) {
+        return new t1d(tk3Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
+    }
+
+    public final ia d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
         }
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
+        }
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
+        }
+        Class a2 = a(classLoader, str5);
+        ia iaVar = new ia((byte) 2);
+        iaVar.b = 1;
+        iaVar.c = str;
+        iaVar.e = a;
+        iaVar.g = clsArr;
+        iaVar.h = a2;
+        return iaVar;
+    }
+
+    public final tk3 e(ia iaVar) {
+        tk3 tk3Var = new tk3((byte) 12, false);
+        tk3Var.b = iaVar;
+        return tk3Var;
     }
 }

@@ -1,58 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.TextView;
-public final class dz extends sua {
-    public final Path H0;
-    public final float[] I0;
-    public final fz J0;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum dz implements Parcelable {
+    NONE("none"),
+    INDIRECT("indirect"),
+    DIRECT("direct");
+    
+    public static final Parcelable.Creator<dz> CREATOR = new lhd((byte) 10);
+    public final String a;
 
-    public dz(fz fzVar, Context context, vnb vnbVar, vy vyVar, y00 y00Var, y00 y00Var2, y00 y00Var3, y00 y00Var4, y00 y00Var5, y00 y00Var6) {
-        super(context, vnbVar, vyVar, y00Var, null, y00Var2, y00Var3, y00Var4, y00Var5, y00Var6);
-        this.J0 = fzVar;
-        this.H0 = new Path();
-        this.I0 = new float[8];
+    dz(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.H0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getFinalHeight() {
-        return hl.L(288.0f);
-    }
-
-    @Override
-    public final float getRealHeight() {
-        return hl.L(288.0f);
-    }
-
-    @Override
-    public final void k(int i) {
-        TextView textView = this.J0.W1;
-        if (textView != null && aob.F1(textView.getBackground(), i, false)) {
-            textView.invalidate();
+    public static dz a(String str) {
+        dz[] values;
+        for (dz dzVar : values()) {
+            if (str.equals(dzVar.a)) {
+                return dzVar;
+            }
         }
+        throw new Exception(te4.y("Attestation conveyance preference ", str, " not supported"));
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float L = hl.L(12.0f);
-        float[] fArr = this.I0;
-        fArr[3] = L;
-        fArr[2] = L;
-        fArr[1] = L;
-        fArr[0] = L;
-        Path path = this.H0;
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, i, i2, this.I0, Path.Direction.CW);
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

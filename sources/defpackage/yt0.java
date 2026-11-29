@@ -1,86 +1,53 @@
 package defpackage;
 
-import org.json.JSONObject;
-import org.telegram.tgnet.TLRPC;
-public final class yt0 implements icc {
-    public final byte a;
-    public final rv0 b;
-    public final pv0 c;
+import android.content.Context;
+import android.view.View;
+public final class yt0 extends plc {
+    public final zt0[] a = new zt0[3];
+    public final Context b;
+    public final y99 c;
+    public final au0 d;
 
-    public yt0(rv0 rv0Var, pv0 pv0Var, byte b) {
-        this.a = b;
-        this.b = rv0Var;
-        this.c = pv0Var;
+    public yt0(au0 au0Var, Context context, y99 y99Var) {
+        this.d = au0Var;
+        this.b = context;
+        this.c = y99Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        uu0 uu0Var;
-        String str;
-        byte b = this.a;
-        pv0 pv0Var = this.c;
-        rv0 rv0Var = this.b;
-        switch (b) {
-            case 0:
-                String str2 = (String) obj2;
-                rv0Var.u(pv0Var, "emoji_status_access_requested", rv0.x(str2, "status"));
-                if (((Boolean) obj).booleanValue() && "allowed".equalsIgnoreCase(str2) && (uu0Var = rv0Var.c) != null) {
-                    uu0Var.a();
-                    return;
-                }
-                return;
-            case 1:
-                Boolean bool = (Boolean) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (rv0Var.c != null && bool.booleanValue()) {
-                    rv0Var.c.w(bool2.booleanValue());
-                }
-                rv0Var.l0.i(new zt0(rv0Var, pv0Var, (byte) 1));
-                return;
-            case 2:
-                String str3 = (String) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    uo0 uo0Var = rv0Var.k0;
-                    uo0Var.e = true;
-                    uo0Var.i();
-                }
-                rv0Var.s(pv0Var);
-                return;
-            case 3:
-                Boolean bool3 = (Boolean) obj;
-                String str4 = (String) obj2;
-                if (bool3.booleanValue()) {
-                    rv0Var.k0.e = true;
-                }
-                try {
-                    JSONObject jSONObject = new JSONObject();
-                    if (bool3.booleanValue()) {
-                        str = "authorized";
-                    } else {
-                        str = "failed";
-                    }
-                    jSONObject.put("status", str);
-                    jSONObject.put("token", str4);
-                    rv0Var.u(pv0Var, "biometry_auth_requested", jSONObject);
-                    return;
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                    return;
-                }
-            default:
-                String str5 = (String) obj;
-                TLRPC.Document document = (TLRPC.Document) obj2;
-                if (str5 == null) {
-                    rv0Var.u(pv0Var, "emoji_status_set", null);
-                    uu0 uu0Var2 = rv0Var.c;
-                    if (uu0Var2 != null) {
-                        uu0Var2.d(document);
-                        return;
-                    }
-                    return;
-                }
-                rv0Var.u(pv0Var, "emoji_status_failed", rv0.x(str5, "error"));
-                return;
+    public final void b(View view, int i, int i2) {
+        this.c.M(view);
+    }
+
+    @Override
+    public final View d(int i) {
+        zt0[] zt0VarArr = this.a;
+        if (zt0VarArr[i] == null) {
+            zt0VarArr[i] = new zt0(this.d, this.b, i);
         }
+        return zt0VarArr[i];
+    }
+
+    @Override
+    public final int e() {
+        return this.a.length;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int i2;
+        if (i == 1) {
+            i2 = 2131744544;
+        } else if (i == 2) {
+            i2 = 2131744543;
+        } else {
+            i2 = 2131744545;
+        }
+        return nd6.M0(i2, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
     }
 }

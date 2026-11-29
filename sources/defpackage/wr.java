@@ -1,17 +1,12 @@
 package defpackage;
 
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import org.telegram.messenger.a;
-public final class wr extends ConnectivityManager.NetworkCallback {
+import android.text.StaticLayout;
+import android.text.TextDirectionHeuristic;
+import android.text.TextDirectionHeuristics;
+import android.widget.TextView;
+public class wr extends yr {
     @Override
-    public final void onAvailable(Network network) {
-        a.r = -1;
-    }
-
-    @Override
-    public final void onCapabilitiesChanged(Network network, NetworkCapabilities networkCapabilities) {
-        a.r = -1;
+    public void a(StaticLayout.Builder builder, TextView textView) {
+        builder.setTextDirection((TextDirectionHeuristic) zr.e(textView, TextDirectionHeuristics.FIRSTSTRONG_LTR, "getTextDirectionHeuristic"));
     }
 }

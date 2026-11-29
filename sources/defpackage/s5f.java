@@ -1,46 +1,47 @@
 package defpackage;
+
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 public final class s5f {
-    public final byte a;
+    public static rpf j;
+    public static final eed k;
+    public final String a;
+    public final String b;
+    public final z4f c;
+    public final fma d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
-    public static int a(long j, byte[] bArr, int i, int i2) {
-        int i3;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    byte a = a5f.a(j, bArr);
-                    byte a2 = a5f.a(j + 1, bArr);
-                    s5f s5fVar = h5f.a;
-                    if (i > -12 || a > -65 || a2 > -65) {
-                        return -1;
-                    }
-                    i ^= a << 8;
-                    i3 = a2 << 16;
-                } else {
-                    lq5.f();
-                    return 0;
-                }
-            } else {
-                byte a3 = a5f.a(j, bArr);
-                s5f s5fVar2 = h5f.a;
-                if (i > -12 || a3 > -65) {
-                    return -1;
-                }
-                i3 = a3 << 8;
-            }
-            return i ^ i3;
-        }
-        s5f s5fVar3 = h5f.a;
-        if (i > -12) {
-            return -1;
-        }
-        return i;
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new eed(objArr);
     }
 
-    public final int b(java.lang.String r26, byte[] r27, int r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s5f.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public final boolean c(int r23, int r24, byte[] r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s5f.c(int, int, byte[]):boolean");
+    public s5f(Context context, fma fmaVar, z4f z4fVar, String str) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = oo2.a(context);
+        this.d = fmaVar;
+        this.c = z4fVar;
+        i7f.o();
+        this.g = str;
+        rk6.q();
+        this.e = rk6.F(new xi7(this, (byte) 5));
+        rk6.q();
+        fmaVar.getClass();
+        this.f = rk6.F(new i5f(fmaVar, (byte) 0));
+        eed eedVar = k;
+        if (eedVar.containsKey(str)) {
+            i = eu3.d(context, (String) eedVar.get(str), false);
+        } else {
+            i = -1;
+        }
+        this.h = i;
     }
 }

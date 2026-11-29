@@ -1,31 +1,36 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.widget.ListAdapter;
-public interface fq {
-    boolean a();
+public final class fq {
+    public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
+    public static fq c;
+    public pg9 a;
 
-    int b();
+    public static synchronized fq a() {
+        fq fqVar;
+        synchronized (fq.class) {
+            if (c == null) {
+                c();
+            }
+            fqVar = c;
+        }
+        return fqVar;
+    }
 
-    void c(int i);
+    public static synchronized void c() {
+        synchronized (fq.class) {
+            if (c == null) {
+                ?? obj = new Object();
+                c = obj;
+                obj.a = pg9.d();
+                c.a.l(new eq((byte) 0));
+            }
+        }
+    }
 
-    void dismiss();
-
-    CharSequence e();
-
-    Drawable f();
-
-    void h(CharSequence charSequence);
-
-    void i(Drawable drawable);
-
-    void j(int i);
-
-    void k(int i);
-
-    void l(int i, int i2);
-
-    int m();
-
-    void n(ListAdapter listAdapter);
+    public final synchronized Drawable b(Context context, int i) {
+        return this.a.g(context, i);
+    }
 }

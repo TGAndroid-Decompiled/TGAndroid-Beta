@@ -1,36 +1,64 @@
 package defpackage;
+public final class dr1 extends l11 {
+    public final byte d;
+    public final int e;
+    public final bd2 f;
+    public final zv1 g;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class dr1 extends ayb {
-    public final zu1 e;
-
-    public dr1(zu1 zu1Var, Context context, int i, vnb vnbVar) {
-        super(i, vnbVar, context);
-        this.e = zu1Var;
+    public dr1(zv1 zv1Var, int i, bd2 bd2Var, byte b) {
+        this.d = b;
+        this.g = zv1Var;
+        this.e = i;
+        this.f = bd2Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (getAlpha() != 0.0f) {
-            zu1 zu1Var = this.e;
-            aVar = ((e) zu1Var).actionBar;
-            if (!aVar.z() && !zu1Var.c8()) {
-                return super.onTouchEvent(motionEvent);
-            }
-            return false;
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    hm.d3(new ze(this, this.e, (byte) 16), 240L);
+                    return;
+                }
+                return;
+            case 1:
+                if (!z) {
+                    hm.d3(new ze(this, this.e, (byte) 18), 240L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    hm.d3(new ze(this, this.e, (byte) 19), 240L);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            invalidate();
+    public final void d() {
+        byte b = this.d;
+        bd2 bd2Var = this.f;
+        int i = this.e;
+        zv1 zv1Var = this.g;
+        switch (b) {
+            case 0:
+                zv1Var.oc = i;
+                zv1Var.pc = 6;
+                bd2Var.invalidate();
+                return;
+            case 1:
+                zv1Var.oc = i;
+                zv1Var.pc = 5;
+                zv1Var.rc = null;
+                bd2Var.invalidate();
+                return;
+            default:
+                zv1Var.oc = i;
+                zv1Var.pc = 7;
+                bd2Var.invalidate();
+                return;
         }
-        super.setTranslationY(f);
     }
 }

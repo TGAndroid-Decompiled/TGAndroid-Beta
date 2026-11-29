@@ -1,62 +1,72 @@
 package defpackage;
+public final class w80 extends cl {
+    public final Integer a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final String i;
+    public final String j;
+    public final String k;
+    public final String l;
 
-import java.util.List;
-public final class w80 extends qz2 {
-    public final List a;
-    public final y80 b;
-    public final cz2 c;
-    public final hz2 d;
-    public final z80 e;
-    public final List f;
-
-    public w80(List list, y80 y80Var, cz2 cz2Var, hz2 hz2Var, z80 z80Var, List list2) {
-        this.a = list;
-        this.b = y80Var;
-        this.c = cz2Var;
-        this.d = hz2Var;
-        this.e = z80Var;
-        this.f = list2;
+    public w80(Integer num, String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11) {
+        this.a = num;
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = str4;
+        this.f = str5;
+        this.g = str6;
+        this.h = str7;
+        this.i = str8;
+        this.j = str9;
+        this.k = str10;
+        this.l = str11;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof qz2) {
-                qz2 qz2Var = (qz2) obj;
-                List list = this.a;
-                if (list == null) {
-                    if (((w80) qz2Var).a != null) {
+            if (obj instanceof cl) {
+                cl clVar = (cl) obj;
+                if (this.a.equals(((w80) clVar).a)) {
+                    if (this.b.equals(((w80) clVar).b)) {
+                        if (this.c.equals(((w80) clVar).c)) {
+                            if (this.d.equals(((w80) clVar).d)) {
+                                if (this.e.equals(((w80) clVar).e)) {
+                                    if (this.f.equals(((w80) clVar).f)) {
+                                        if (this.g.equals(((w80) clVar).g)) {
+                                            if (this.h.equals(((w80) clVar).h)) {
+                                                if (this.i.equals(((w80) clVar).i)) {
+                                                    if (this.j.equals(((w80) clVar).j)) {
+                                                        if (this.k.equals(((w80) clVar).k)) {
+                                                            if (this.l.equals(((w80) clVar).l)) {
+                                                                return true;
+                                                            }
+                                                            return false;
+                                                        }
+                                                        return false;
+                                                    }
+                                                    return false;
+                                                }
+                                                return false;
+                                            }
+                                            return false;
+                                        }
+                                        return false;
+                                    }
+                                    return false;
+                                }
+                                return false;
+                            }
+                            return false;
+                        }
                         return false;
                     }
-                } else if (!list.equals(((w80) qz2Var).a)) {
                     return false;
-                }
-                y80 y80Var = this.b;
-                if (y80Var == null) {
-                    if (((w80) qz2Var).b != null) {
-                        return false;
-                    }
-                } else if (!y80Var.equals(((w80) qz2Var).b)) {
-                    return false;
-                }
-                cz2 cz2Var = this.c;
-                if (cz2Var == null) {
-                    if (((w80) qz2Var).c != null) {
-                        return false;
-                    }
-                } else if (!cz2Var.equals(((w80) qz2Var).c)) {
-                    return false;
-                }
-                hz2 hz2Var = this.d;
-                if (hz2Var == null) {
-                    if (((w80) qz2Var).d != null) {
-                        return false;
-                    }
-                } else if (!hz2Var.equals(((w80) qz2Var).d)) {
-                    return false;
-                }
-                w80 w80Var = (w80) qz2Var;
-                if (this.e.equals(w80Var.e) && this.f.equals(w80Var.f)) {
-                    return true;
                 }
                 return false;
             }
@@ -66,39 +76,33 @@ public final class w80 extends qz2 {
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int i = 0;
-        List list = this.a;
-        if (list == null) {
-            hashCode = 0;
-        } else {
-            hashCode = list.hashCode();
-        }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        y80 y80Var = this.b;
-        if (y80Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = y80Var.hashCode();
-        }
-        int i3 = (i2 ^ hashCode2) * 1000003;
-        cz2 cz2Var = this.c;
-        if (cz2Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = cz2Var.hashCode();
-        }
-        int i4 = (i3 ^ hashCode3) * 1000003;
-        hz2 hz2Var = this.d;
-        if (hz2Var != null) {
-            i = hz2Var.hashCode();
-        }
-        return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
+        return ((((((((((((((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode()) * 1000003) ^ this.g.hashCode()) * 1000003) ^ this.h.hashCode()) * 1000003) ^ this.i.hashCode()) * 1000003) ^ this.j.hashCode()) * 1000003) ^ this.k.hashCode()) * 1000003) ^ this.l.hashCode();
     }
 
     public final String toString() {
-        return "Execution{threads=" + this.a + ", exception=" + this.b + ", appExitInfo=" + this.c + ", profilingManagerInfo=" + this.d + ", signal=" + this.e + ", binaries=" + this.f + "}";
+        StringBuilder sb = new StringBuilder("AndroidClientInfo{sdkVersion=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(this.b);
+        sb.append(", hardware=");
+        sb.append(this.c);
+        sb.append(", device=");
+        sb.append(this.d);
+        sb.append(", product=");
+        sb.append(this.e);
+        sb.append(", osBuild=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(this.g);
+        sb.append(", fingerprint=");
+        sb.append(this.h);
+        sb.append(", locale=");
+        sb.append(this.i);
+        sb.append(", country=");
+        sb.append(this.j);
+        sb.append(", mccMnc=");
+        sb.append(this.k);
+        sb.append(", applicationBuild=");
+        return b10.k(sb, this.l, "}");
     }
 }

@@ -1,33 +1,73 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class c1c extends Drawable {
-    public Paint a;
-    public RectF b;
+import android.view.MotionEvent;
+import android.view.View;
+public abstract class c1c extends View {
+    public final d1c a;
+    public rfc b;
+    public final wqb c;
+    public int d;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(hl.L(1.0f), (rectF.height() - hl.L(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, hl.L(14.0f), hl.L(14.0f), this.a);
+    public c1c(int i, wqb wqbVar, Context context) {
+        super(context);
+        this.c = wqbVar;
+        d1c d1cVar = new d1c(i, this, wqbVar, false);
+        this.a = d1cVar;
+        d1cVar.s = new l0c(this, (byte) 1);
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        wqb wqbVar = this.c;
+        if (wqbVar != null) {
+            wqbVar.b(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        } else {
+            brb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        }
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(33.0f), 1073741824));
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
+    }
+
+    public void set(s67 s67Var) {
+        d1c d1cVar = this.a;
+        d1cVar.e(s67Var);
+        if (isAttachedToWindow()) {
+            d1cVar.a();
+        }
+    }
+
+    public void setBackgroundHeight(int i) {
+        this.d = i;
+    }
+
+    public void setOnTopicClickListener(rfc rfcVar) {
+        this.b = rfcVar;
     }
 }

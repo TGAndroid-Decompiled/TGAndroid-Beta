@@ -1,91 +1,171 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Map;
-public final class yja {
-    public final bba a;
-    public final z9a b;
-    public final y9a c;
-    public final srb d;
-    public final o73 e;
-    public final ko8 f;
-    public final mx2 g;
-    public o9a h;
-    public boolean i;
-    public boolean j;
-    public String k;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class yja implements tx9 {
+    public final zla a;
 
-    public yja(bba bbaVar, z9a z9aVar, y9a y9aVar, srb srbVar, o73 o73Var, ko8 ko8Var, mx2 mx2Var) {
-        bbaVar.getClass();
-        z9aVar.getClass();
-        y9aVar.getClass();
-        srbVar.getClass();
-        o73Var.getClass();
-        ko8Var.getClass();
-        mx2Var.getClass();
-        this.a = bbaVar;
-        this.b = z9aVar;
-        this.c = y9aVar;
-        this.d = srbVar;
-        this.e = o73Var;
-        this.f = ko8Var;
-        this.g = mx2Var;
-        this.k = "";
-        fud.b(xde.a(mx2Var), new uja(this, null, (byte) 0));
+    public yja(zla zlaVar) {
+        this.a = zlaVar;
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+    @Override
+    public final boolean V0(int i, View view) {
+        TLRPC.UserFull userFull;
+        TLRPC.ProfileTab profileTab;
+        zla zlaVar = this.a;
+        e eVar = zlaVar.y1;
+        if (eVar != null) {
+            boolean m0 = zlaVar.m0();
+            if (zla.Y(i, m0) != null) {
+                if (m0) {
+                    if (de2.w(5, eVar.getMessagesController().N0(Long.valueOf(zlaVar.g1.id)))) {
+                        profileTab = zlaVar.g1.main_tab;
+                        if (profileTab != null || (i != zla.Z(profileTab) && zlaVar.V1 != i)) {
+                            bw5 I = bw5.I(eVar, view);
+                            I.X(brb.b0(hm.L(24.0f), brb.w0(null, brb.d6, false)));
+                            I.b(2131232798, nd6.M0(2131746317, null), new w74(this, m0, i, (byte) 4), false);
+                            I.a0();
+                            return true;
+                        }
+                    }
+                } else if (zlaVar.m1 == eVar.getUserConfig().e() && (userFull = zlaVar.h1) != null) {
+                    profileTab = userFull.main_tab;
+                    if (profileTab != null) {
+                    }
+                    bw5 I2 = bw5.I(eVar, view);
+                    I2.X(brb.b0(hm.L(24.0f), brb.w0(null, brb.d6, false)));
+                    I2.b(2131232798, nd6.M0(2131746317, null), new w74(this, m0, i, (byte) 4), false);
+                    I2.a0();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void a(float f) {
+        uka ukaVar;
+        int i;
+        int i2;
+        uka ukaVar2;
+        zla zlaVar = this.a;
+        r7 r7Var = zlaVar.q0;
+        uka[] ukaVarArr = zlaVar.n0;
+        int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        if (i3 != 0 || ukaVarArr[1].getVisibility() == 0) {
+            if (zlaVar.k1) {
+                ukaVarArr[0].setTranslationX((-f) * ukaVar2.getMeasuredWidth());
+                ukaVarArr[1].setTranslationX(ukaVarArr[0].getMeasuredWidth() - (ukaVarArr[0].getMeasuredWidth() * f));
+            } else {
+                ukaVarArr[0].setTranslationX(ukaVar.getMeasuredWidth() * f);
+                ukaVarArr[1].setTranslationX((ukaVarArr[0].getMeasuredWidth() * f) - ukaVarArr[0].getMeasuredWidth());
+            }
+            zlaVar.T0(zlaVar.getTabProgress());
+            float U = zlaVar.U(f);
+            zlaVar.s0 = U;
+            ImageView imageView = zlaVar.u0;
+            int i4 = 4;
+            if (U != 0.0f && zlaVar.q() && !zlaVar.k0()) {
+                i = 0;
+            } else {
+                i = 4;
+            }
+            imageView.setVisibility(i);
+            if (r7Var != null && !zlaVar.q()) {
+                if (zlaVar.s0()) {
+                    i2 = 8;
+                } else {
+                    i2 = 4;
+                }
+                zlaVar.setSearchItemVisibility(i2);
+                zlaVar.r0 = 0.0f;
+            } else {
+                zlaVar.r0 = zlaVar.V(f);
+                zlaVar.L1();
+            }
+            zlaVar.G1(false);
+            if (i3 == 0) {
+                uka ukaVar3 = ukaVarArr[0];
+                ukaVarArr[0] = ukaVarArr[1];
+                ukaVarArr[1] = ukaVar3;
+                ukaVar3.setVisibility(8);
+                if (r7Var != null && zlaVar.A0 == 2) {
+                    if (zlaVar.s0()) {
+                        i4 = 8;
+                    }
+                    zlaVar.setSearchItemVisibility(i4);
+                }
+                zlaVar.A0 = (byte) 0;
+                zlaVar.q1();
+            }
+        }
+    }
+
+    @Override
+    public final void c(int i, boolean z) {
+        zla zlaVar = this.a;
+        uka[] ukaVarArr = zlaVar.n0;
+        if (ukaVarArr[0].F == i) {
             return;
         }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        fud.b(xde.a(this.g), new uja(this, null, (byte) 1));
+        aja ajaVar = zlaVar.c0;
+        if (ajaVar != null && i == 8) {
+            ajaVar.b.g(1.0f, 0);
+        }
+        uka ukaVar = ukaVarArr[1];
+        ukaVar.F = i;
+        ukaVar.setVisibility(0);
+        zlaVar.g0();
+        zlaVar.z1(true);
+        zlaVar.k1 = z;
+        zlaVar.S0();
+        zlaVar.j(!zlaVar.p0(i));
+        zlaVar.G1(true);
     }
 
-    public final void b() {
-        this.i = true;
-        o9a o9aVar = this.h;
-        if (o9aVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
-        } else if (o9aVar != null) {
-            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-            if (!d(o9aVar) && !c(o9aVar)) {
-                return;
+    @Override
+    public final void e() {
+        int a;
+        int K0;
+        zla zlaVar = this.a;
+        uka[] ukaVarArr = zlaVar.n0;
+        int i = ukaVarArr[0].F;
+        if (i != 0) {
+            if (i != 1 && i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            a = hm.L(58.0f);
+                        } else {
+                            a = hm.L(60.0f);
+                        }
+                    }
+                } else {
+                    a = hm.L(100.0f);
+                }
             }
-            fud.b(xde.a(this.g), new fj4(this, o9aVar, null, (byte) 1));
+            a = hm.L(56.0f);
         } else {
-            ur5.e("localSessionData");
-            throw null;
+            a = ema.a(1);
         }
-    }
-
-    public final boolean c(o9a o9aVar) {
-        Map map = o9aVar.c;
-        boolean z = true;
-        ko8 ko8Var = this.f;
-        if (map != null) {
-            ko8Var.getClass();
-            io8 io8Var = (io8) map.get(ko8Var.a());
-            if (io8Var != null && io8Var.a == ko8Var.c && ur5.a(io8Var.b, (String) ko8Var.d.getValue())) {
-                z = false;
-            }
-            if (z) {
-                Log.d("FirebaseSessions", "Process " + ko8Var.a() + " is stale");
-            }
-            return z;
+        uka ukaVar = ukaVarArr[0];
+        int i2 = ukaVar.F;
+        cja cjaVar = ukaVar.x;
+        if (i2 == 0) {
+            K0 = (cjaVar.K0() / zlaVar.p1[0]) * a;
+        } else {
+            K0 = cjaVar.K0() * a;
         }
-        Log.d("FirebaseSessions", "No process data for " + ko8Var.a());
-        return true;
-    }
-
-    public final boolean d(defpackage.o9a r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yja.d(o9a):boolean");
-    }
-
-    public final java.lang.Object e(java.lang.String r6, defpackage.vja r7, defpackage.zw2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yja.e(java.lang.String, vja, zw2):java.lang.Object");
+        if (K0 >= ukaVarArr[0].h.getMeasuredHeight() * 1.2f) {
+            ey6 ey6Var = ukaVarArr[0].E;
+            ey6Var.b = 1;
+            ey6Var.m(0, 0, false, false);
+            return;
+        }
+        ukaVarArr[0].h.A0(0);
     }
 }

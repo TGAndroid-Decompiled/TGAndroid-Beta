@@ -1,11 +1,12 @@
 package defpackage;
 public final class jpa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
+    public static final jpa b;
+    public final nl4 a = new nl4((byte) 0);
+
+    static {
+        jpa jpaVar = new jpa();
+        synchronized (jpa.class) {
+            b = jpaVar;
+        }
+    }
 }

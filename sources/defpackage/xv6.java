@@ -1,35 +1,75 @@
 package defpackage;
+public final class xv6 {
+    public final s17 a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
 
-import java.util.ArrayList;
-public final class xv6 implements Runnable {
-    public final byte a;
-    public final v34 b;
-    public final ev6 c;
-    public final ArrayList d;
-    public final zv6 e;
-
-    public xv6(zv6 zv6Var, v34 v34Var, ev6 ev6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = zv6Var;
-        this.b = v34Var;
-        this.c = ev6Var;
-        this.d = arrayList;
+    public xv6(s17 s17Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
+        boolean z5;
+        boolean z6;
+        boolean z7 = true;
+        if (z4 && !z2) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        kze.f(z5);
+        if (z3 && !z2) {
+            z6 = false;
+        } else {
+            z6 = true;
+        }
+        kze.f(z6);
+        if (z && (z2 || z3 || z4)) {
+            z7 = false;
+        }
+        kze.f(z7);
+        this.a = s17Var;
+        this.b = j;
+        this.c = j2;
+        this.d = j3;
+        this.e = j4;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        ev6 ev6Var = this.c;
-        zv6 zv6Var = this.e;
-        v34 v34Var = this.b;
-        switch (b) {
-            case 0:
-                v34Var.P(zv6Var, ev6Var, arrayList);
-                return;
-            default:
-                v34Var.P(zv6Var, ev6Var, arrayList);
-                return;
+    public final xv6 a(long j) {
+        if (j == this.d) {
+            return this;
         }
+        return new xv6(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
+    }
+
+    public final xv6 b(long j, long j2) {
+        if (j == this.b && j2 == this.c) {
+            return this;
+        }
+        return new xv6(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && xv6.class == obj.getClass()) {
+                xv6 xv6Var = (xv6) obj;
+                if (this.b == xv6Var.b && this.d == xv6Var.d && this.e == xv6Var.e && this.f == xv6Var.f && this.g == xv6Var.g && this.h == xv6Var.h && this.i == xv6Var.i && this.a.equals(xv6Var.a)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
     }
 }

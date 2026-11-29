@@ -1,19 +1,25 @@
 package defpackage;
-public final class nq5 extends ax2 {
-    public Object a;
-    public Object b;
-    public final sjf c;
-    public int d;
+public final class nq5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public nq5(sjf sjfVar, ax2 ax2Var) {
-        super(ax2Var);
-        this.c = sjfVar;
+    public nq5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.B(null, this);
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

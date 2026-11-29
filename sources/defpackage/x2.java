@@ -11,7 +11,7 @@ public final class x2 extends w2 implements ListIterator {
         if (i >= 0 && i <= h) {
             this.b = i;
         } else {
-            su3.g(c00.h(i, h, "index: ", ", size: "));
+            et3.g(b10.h(i, h, "index: ", ", size: "));
             throw null;
         }
     }
@@ -41,7 +41,7 @@ public final class x2 extends w2 implements ListIterator {
             this.b = i;
             return this.d.get(i);
         }
-        lq5.n();
+        no5.n();
         return null;
     }
 

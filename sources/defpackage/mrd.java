@@ -1,17 +1,19 @@
 package defpackage;
-public final class mrd implements zq7 {
-    public static final mrd a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)), 5)), 6)));
+import java.util.concurrent.Executor;
+public final class mrd {
+    public static final mrd d = new mrd();
+    public final Runnable a;
+    public final Executor b;
+    public mrd c;
+
+    public mrd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public mrd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

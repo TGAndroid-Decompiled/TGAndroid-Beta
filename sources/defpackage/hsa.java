@@ -1,142 +1,168 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class hsa implements pcc {
-    public final wua a;
-    public final long b;
-    public final l01 c;
-    public final long d;
-    public final TL_stars.TL_starGiftUnique e;
-    public final TL_wallet.nftItem f;
-    public final bx4 g;
-    public final boolean h;
-    public final String i;
+public final class hsa {
+    public static HashMap n;
+    public final double a;
+    public final double b;
+    public final boolean c;
+    public final xt8 d;
+    public final ps5 e;
+    public gsa f;
+    public final int g;
+    public final int h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
+    public final HashMap k = new HashMap();
+    public int l = 0;
+    public final fsa m = new fsa(this, (byte) 0);
 
-    public hsa(wua wuaVar, long j, l01 l01Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, bx4 bx4Var, boolean z, String str) {
-        this.a = wuaVar;
-        this.b = j;
-        this.c = l01Var;
-        this.d = j2;
-        this.e = tL_starGiftUnique;
-        this.f = nftitem;
-        this.g = bx4Var;
-        this.h = z;
-        this.i = str;
+    public hsa(int i, xt8 xt8Var, int i2, int i3) {
+        double d = 1.0d / ((int) hm.r);
+        this.a = d;
+        this.b = d * 4.0d;
+        this.c = i;
+        this.g = i2;
+        this.h = i3;
+        this.d = xt8Var;
+        ps5 ps5Var = new ps5((byte) 2, xt8Var.getContext(), this);
+        this.e = ps5Var;
+        ps5Var.setSurfaceTextureListener(new rt5(this, (byte) 3));
+        ps5Var.setOpaque(false);
+        xt8Var.addView(ps5Var);
     }
 
-    @Override
-    public final void a(Object obj) {
-        TLRPC.User user;
-        pcc pccVar;
-        String message;
-        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
-        wua wuaVar = this.a;
-        int i = (c.C(wuaVar.a).z() > max ? 1 : (c.C(wuaVar.a).z() == max ? 0 : -1));
-        l01 l01Var = this.c;
-        rx1 rx1Var = null;
-        if (i < 0) {
-            l01Var.b();
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wuaVar.J0, wuaVar.getContext());
-            String M0 = ob6.M0(2131742716, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = ob6.V(null, null, 2131742715, c.r(max, false));
-            alertDialog$Builder.g(ob6.M0(2131742714, null), null);
-            alertDialog$Builder.j(ob6.M0(2131742621, null), new yra(wuaVar, (byte) 1));
-            alertDialog$Builder.o();
-            return;
-        }
-        final long j = this.d;
-        if (j > 0) {
-            user = uc7.s1(wuaVar.a).X1(Long.valueOf(j));
-        } else {
-            user = null;
-        }
-        final long e = yac.h(wuaVar.a).e();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
-        final TLRPC.Document document = tL_starGiftUnique.getDocument();
-        final int i2 = wuaVar.a;
-        c C = c.C(i2);
-        w58 w58Var = new w58(wuaVar, l01Var, this.g, (byte) 8);
-        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
-        final boolean z = this.h;
-        final String str = this.i;
-        if (i3 != 0) {
-            if (z) {
-                pccVar = null;
-            } else {
-                pccVar = new pcc() {
-                    @Override
-                    public final void a(Object obj2) {
-                        CharSequence a0;
-                        Boolean bool = (Boolean) obj2;
-                        if (bool.booleanValue()) {
-                            jxa.v(i2, false).M(e);
-                        }
-                        boolean booleanValue = bool.booleanValue();
-                        String str2 = str;
-                        if (booleanValue) {
-                            a0 = hl.S2(ob6.a0(null, null, 2131749844, str2, wf3.s(j)));
-                        } else {
-                            a0 = ob6.a0(null, null, 2131749581, str2);
-                        }
-                        hl.c3(new jr9(null, document, a0));
-                    }
-                };
+    public static hsa d(int i, View view, ViewGroup viewGroup) {
+        int min;
+        if (view != null) {
+            HashMap hashMap = n;
+            if (hashMap == null) {
+                hashMap = new HashMap();
+                n = hashMap;
             }
-        } else {
-            pccVar = new pcc() {
-                @Override
-                public final void a(Object obj2) {
-                    boolean booleanValue = ((Boolean) obj2).booleanValue();
-                    TLRPC.Document document2 = document;
-                    if (!booleanValue) {
-                        if (!z) {
-                            hl.c3(new jr9(null, document2, ob6.a0(null, null, 2131749581, str)));
-                            return;
-                        }
-                        return;
+            hsa hsaVar = (hsa) hashMap.get(Integer.valueOf(i));
+            if (hsaVar == null) {
+                int o = rha.o();
+                if (o != 1) {
+                    if (o != 2) {
+                        Point point = hm.q;
+                        min = Math.min(720, (int) (((point.x + point.y) / 2.0f) * 0.7f));
+                    } else {
+                        Point point2 = hm.q;
+                        min = Math.min(1280, (int) (((point2.x + point2.y) / 2.0f) * 1.0f));
                     }
-                    int i4 = i2;
-                    jxa v = jxa.v(i4, false);
-                    long j2 = e;
-                    v.M(j2);
-                    String str2 = tL_starGiftUnique.slug;
-                    HashMap hashMap = it7.a;
-                    if (!TextUtils.isEmpty(str2)) {
-                        hl.d3(new no1(i4, 0, str2, false), it7.c[0]);
-                    }
-                    hl.c3(new jr9(new tz6((byte) 4, j2), document2, ob6.M0(2131750061, null)));
+                } else {
+                    Point point3 = hm.q;
+                    min = Math.min(900, (int) (((point3.x + point3.y) / 2.0f) * 0.8f));
                 }
-            };
+                if (viewGroup != null) {
+                    HashMap hashMap2 = n;
+                    Integer valueOf = Integer.valueOf(i);
+                    xt8 xt8Var = new xt8(viewGroup.getContext(), (byte) 10);
+                    viewGroup.addView(xt8Var);
+                    hsa hsaVar2 = new hsa(i, xt8Var, min, min);
+                    hashMap2.put(valueOf, hsaVar2);
+                    hsaVar = hsaVar2;
+                } else {
+                    return null;
+                }
+            }
+            hsaVar.a(view);
+            return hsaVar;
         }
-        try {
-            int indexOf = stargiftdepositpayload.nft_address.indexOf(58);
-            String str2 = stargiftdepositpayload.nft_address;
-            if (indexOf >= 0) {
-                str2 = c.f0(str2, true);
+        return null;
+    }
+
+    public static hsa e(View view) {
+        Activity W = hm.W(view.getContext());
+        ViewGroup viewGroup = null;
+        if (W != null) {
+            View rootView = W.findViewById(16908290).getRootView();
+            if (rootView instanceof ViewGroup) {
+                viewGroup = (ViewGroup) rootView;
             }
-            String str3 = str2;
-            z45 i4 = c.i(stargiftdepositpayload);
-            if (pccVar != null) {
-                rx1Var = new rx1(C, pccVar, (byte) 27);
+        }
+        return d(0, view, viewGroup);
+    }
+
+    public static void f(boolean z) {
+        gsa gsaVar;
+        HashMap hashMap = n;
+        if (hashMap != null) {
+            for (hsa hsaVar : hashMap.values()) {
+                if (!hsaVar.c && (gsaVar = hsaVar.f) != null) {
+                    gsaVar.b = z;
+                }
             }
-            C.o0(user, str3, 0L, null, null, this.f, null, w58Var, rx1Var, i4, null, null);
-        } catch (Exception e2) {
-            c.n("depositNFT: invalid payload", e2);
-            if (e2.getMessage() == null) {
-                message = "NULL_ERROR";
+        }
+    }
+
+    public final void a(View view) {
+        if (!this.i) {
+            ArrayList arrayList = this.j;
+            if (!arrayList.contains(view)) {
+                arrayList.add(view);
+                int i = this.l;
+                this.l = i + 1;
+                this.k.put(view, Integer.valueOf(i));
+            }
+        }
+    }
+
+    public final void b(View view) {
+        this.j.remove(view);
+        this.k.remove(view);
+        if (!this.i) {
+            fsa fsaVar = this.m;
+            hm.r(fsaVar);
+            hm.d3(fsaVar, 30L);
+        }
+    }
+
+    public final void c(Canvas canvas, View view, int i, int i2, float f, boolean z) {
+        if (canvas != null && view != null) {
+            canvas.save();
+            Integer num = (Integer) this.k.get(view);
+            if (num == null) {
+                num = 0;
+            }
+            int i3 = this.g;
+            int i4 = this.h;
+            if (i > i3 || i2 > i4) {
+                float max = Math.max(i / i3, i2 / i4);
+                canvas.scale(max, max);
+            }
+            if (num.intValue() % 4 == 1) {
+                canvas.rotate(180.0f, i3 / 2.0f, i4 / 2.0f);
+            }
+            if (num.intValue() % 4 == 2) {
+                canvas.scale(-1.0f, 1.0f, i3 / 2.0f, i4 / 2.0f);
+            }
+            if (num.intValue() % 4 == 3) {
+                canvas.scale(1.0f, -1.0f, i3 / 2.0f, i4 / 2.0f);
+            }
+            ps5 ps5Var = this.e;
+            if (z) {
+                Bitmap bitmap = ps5Var.getBitmap();
+                if (bitmap != null) {
+                    Paint paint = new Paint(7);
+                    paint.setColor(-1);
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                    bitmap.recycle();
+                }
             } else {
-                message = e2.getMessage();
+                ps5Var.setAlpha(f);
+                ps5Var.draw(canvas);
             }
-            w58Var.a(message);
+            canvas.restore();
         }
     }
 }

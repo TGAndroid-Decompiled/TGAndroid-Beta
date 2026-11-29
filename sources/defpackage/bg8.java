@@ -1,66 +1,76 @@
 package defpackage;
-public interface bg8 {
-    void A(int i, cg8 cg8Var, cg8 cg8Var2);
 
-    void B(nt6 nt6Var);
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class bg8 implements wh7 {
+    public final int a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final byte[] h;
 
-    void C(nt6 nt6Var);
+    public bg8(int i, String str, String str2, int i2, int i3, int i4, int i5, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = str2;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = bArr;
+    }
 
-    void D(asb asbVar, int i);
+    public static bg8 d(n08 n08Var) {
+        int m = n08Var.m();
+        String n = hi7.n(n08Var.y(n08Var.m(), StandardCharsets.US_ASCII));
+        String y = n08Var.y(n08Var.m(), StandardCharsets.UTF_8);
+        int m2 = n08Var.m();
+        int m3 = n08Var.m();
+        int m4 = n08Var.m();
+        int m5 = n08Var.m();
+        int m6 = n08Var.m();
+        byte[] bArr = new byte[m6];
+        n08Var.k(0, m6, bArr);
+        return new bg8(m, n, y, m2, m3, m4, m5, bArr);
+    }
 
-    void E(e64 e64Var);
+    @Override
+    public final np4 a() {
+        return null;
+    }
 
-    void F(e64 e64Var);
+    @Override
+    public final void b(jv6 jv6Var) {
+        jv6Var.a(this.a, this.h);
+    }
 
-    void G(j99 j99Var);
+    @Override
+    public final byte[] c() {
+        return null;
+    }
 
-    void H(int i, boolean z);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && bg8.class == obj.getClass()) {
+                bg8 bg8Var = (bg8) obj;
+                if (this.a == bg8Var.a && this.b.equals(bg8Var.b) && this.c.equals(bg8Var.c) && this.d == bg8Var.d && this.e == bg8Var.e && this.f == bg8Var.f && this.g == bg8Var.g && Arrays.equals(this.h, bg8Var.h)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
 
-    void J(of8 of8Var);
+    public final int hashCode() {
+        return Arrays.hashCode(this.h) + ((((((((ht2.j(ht2.j((527 + this.a) * 31, 31, this.b), 31, this.c) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31);
+    }
 
-    void K(zf8 zf8Var);
-
-    void L(vf7 vf7Var);
-
-    void M(int i, int i2);
-
-    void P(boolean z);
-
-    void a(ggc ggcVar);
-
-    void b(int i);
-
-    void c(ag8 ag8Var);
-
-    void d(int i);
-
-    void e(boolean z);
-
-    void f(int i);
-
-    void g(int i);
-
-    void h(boolean z);
-
-    void l(oz ozVar);
-
-    void m(c2c c2cVar);
-
-    void o(boolean z);
-
-    void onRenderedFirstFrame();
-
-    void p(int i, boolean z);
-
-    void q(float f);
-
-    void r(int i, ft6 ft6Var);
-
-    void t(int i);
-
-    void v(boolean z);
-
-    void x(n43 n43Var);
-
-    void z(f2c f2cVar);
+    public final String toString() {
+        return "Picture: mimeType=" + this.b + ", description=" + this.c;
+    }
 }

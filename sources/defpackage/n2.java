@@ -1,11 +1,11 @@
 package defpackage;
 public final class n2 implements Runnable {
     public final u2 a;
-    public final x76 b;
+    public final v96 b;
 
-    public n2(u2 u2Var, x76 x76Var) {
+    public n2(u2 u2Var, v96 v96Var) {
         this.a = u2Var;
-        this.b = x76Var;
+        this.b = v96Var;
     }
 
     @Override

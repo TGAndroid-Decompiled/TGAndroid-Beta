@@ -1,543 +1,1270 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.SweepGradient;
-import android.util.LruCache;
-import java.io.IOException;
-import java.io.InputStream;
-import java.lang.reflect.Array;
-import java.util.Random;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class wqc {
-    public static volatile boolean j0;
-    public static Bitmap[] m0;
-    public static Bitmap[][] n0;
-    public PorterDuffColorFilter A;
-    public int B;
-    public PorterDuffColorFilter C;
-    public final RectF M;
-    public Bitmap Q;
-    public final Context R;
-    public float S;
-    public float T;
-    public float U;
-    public float V;
-    public float W;
-    public float X;
-    public float Z;
-    public final Runnable a;
-    public float a0;
-    public SweepGradient c0;
-    public final SweepGradient d0;
-    public final ComposeShader e0;
-    public int f0;
-    public boolean i0;
-    public float q;
-    public boolean r;
-    public final SweepGradient v;
-    public final SweepGradient w;
-    public final ComposeShader y;
-    public int z;
-    public static final AtomicBoolean k0 = new AtomicBoolean();
-    public static final uo3 l0 = new uo3("walletCardAssets", 10);
-    public static final int[] o0 = {-16748837, -16747809, -16746781, -16745754, -16744728, -16743955, -16743183, -16742412, -16741643};
-    public static final LruCache p0 = new LruCache(2);
-    public final Paint b = new Paint(3);
-    public final Paint c = new Paint(3);
-    public final Paint d = new Paint(1);
-    public final Matrix e = new Matrix();
-    public final RectF f = new RectF(0.0f, 0.0f, 336.0f, 205.0f);
-    public final RectF g = new RectF();
-    public final RectF h = new RectF(-42.0f, -107.5f, 378.0f, 312.5f);
-    public final float[] i = new float[152];
-    public final float[] j = new float[152];
-    public final float[] k = new float[152];
-    public final float[] l = new float[152];
-    public final float[] m = new float[76];
-    public final float[] n = new float[76];
-    public final int[] o = new int[76];
-    public final Path p = new Path();
-    public final Path s = new Path();
-    public final Path t = new Path();
-    public final Path u = new Path();
-    public final Shader[] x = new Shader[2];
-    public final int[] D = new int[2];
-    public final Shader[] E = new Shader[2];
-    public final SweepGradient[] F = new SweepGradient[2];
-    public final boolean[] G = new boolean[2];
-    public final int[][] H = new int[2];
-    public final PorterDuffColorFilter[][] I = (PorterDuffColorFilter[][]) Array.newInstance(PorterDuffColorFilter.class, 2, 8);
-    public final int[] J = {0, 0};
-    public final int[] K = {0, 0};
-    public final float[][] L = (float[][]) Array.newInstance(Float.TYPE, 22, 6);
-    public final int[] N = new int[65];
-    public final Bitmap[] O = new Bitmap[8];
-    public final Bitmap[] P = new Bitmap[8];
-    public float Y = 1.0f;
-    public float b0 = 1.0f;
-    public int g0 = -14456619;
-    public int h0 = -14184457;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.View;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+import org.telegram.ui.Dictation.DictationAsr;
+public final class wqc implements ip3 {
+    public static boolean p0;
+    public static final HashMap q0 = new HashMap();
+    public volatile char E;
+    public volatile byte F;
+    public volatile boolean G;
+    public String H;
+    public String[] J;
+    public boolean K;
+    public oqc L;
+    public long O;
+    public long P;
+    public boolean U;
+    public jp3 V;
+    public l7 Y;
+    public int Z;
+    public final Context a;
+    public int a0;
+    public final c b;
+    public float b0;
+    public zn3 d;
+    public int d0;
+    public fnb e;
+    public jp3 f;
+    public String g0;
+    public zqc h;
+    public int h0;
+    public String i0;
+    public boolean j0;
+    public boolean k0;
+    public String n0;
+    public long r;
+    public long s;
+    public volatile long w;
+    public volatile long x;
+    public volatile int y;
+    public byte c = 0;
+    public String n = "";
+    public final sqc I = new sqc(this, (byte) 0);
+    public final ArrayList M = new ArrayList();
+    public final ArrayList N = new ArrayList();
+    public float Q = 0.0f;
+    public float R = 1.0f;
+    public float S = 0.0f;
+    public float T = 1.0f;
+    public final float[] W = new float[3];
+    public final sqc X = new sqc(this, (byte) 1);
+    public String c0 = "";
+    public final int[] e0 = new int[2];
+    public final int[] f0 = new int[2];
+    public final pqc l0 = new pqc(this, (byte) 0);
+    public final sqc m0 = new sqc(this, (byte) 2);
+    public final pqc o0 = new pqc(this, (byte) 2);
 
-    public wqc(Context context, int i, int i2, Runnable runnable) {
-        double d;
-        int i3;
-        boolean z;
-        float f;
-        double d2;
-        int i4;
-        float f2;
-        int i5 = 3;
-        boolean z2 = true;
-        float f3 = 336.0f;
-        float f4 = 205.0f;
-        int i6 = 2;
-        int i7 = 8;
-        int i8 = 0;
-        char c = 6;
-        float f5 = 1.0f;
-        this.a = runnable;
-        this.R = context;
-        int i9 = 0;
-        while (i9 < 4) {
-            float f6 = i9 < i6 ? 310.8f : 25.2f;
-            int i10 = i8;
-            if (i9 == 0 || i9 == i5) {
-                i4 = i5;
-                f2 = 25.368736f;
+    public wqc(Context context, c cVar) {
+        this.a = context;
+        this.b = cVar;
+    }
+
+    public static ArrayList x(String[] strArr, boolean z, rfc rfcVar) {
+        String[] strArr2;
+        rfc rfcVar2;
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(null);
+        int i = 0;
+        while (i < strArr.length) {
+            String str = strArr[i];
+            int i2 = i + 1;
+            un3 N = DictationAsr.N(str);
+            if (N != null) {
+                strArr2 = N.d(str);
             } else {
-                i4 = i5;
-                f2 = 179.63126f;
+                strArr2 = new String[0];
             }
-            char c2 = c;
-            float f7 = f5;
-            int i11 = i10;
-            while (i11 <= 18) {
-                double radians = Math.toRadians((i11 * 5) + ((i9 * 90) - 90));
-                int i12 = i7;
-                float cos = (float) Math.cos(radians);
-                float sin = (float) Math.sin(radians);
-                float[] fArr = this.i;
-                int i13 = ((i9 * 19) + i11) << 1;
-                fArr[i13] = c00.z(cos, 25.2f, f6, 336.0f);
-                int i14 = i13 + 1;
-                fArr[i14] = c00.z(25.368736f, sin, f2, 205.0f);
-                float[] fArr2 = this.j;
-                fArr2[i13] = cos;
-                fArr2[i14] = sin;
-                i11++;
-                i7 = i12;
-            }
-            i9++;
-            i8 = i10;
-            i5 = i4;
-            c = c2;
-            f5 = f7;
-            i6 = 2;
-        }
-        int i15 = i5;
-        int i16 = i7;
-        int i17 = i8;
-        char c3 = c;
-        float f8 = f5;
-        float f9 = 336.0f - i2;
-        this.M = new RectF(f9 - 48.0f, 74.0f, f9, 110.0f);
-        if (m0 == null) {
-            String[] strArr = {"finish_light", "finish_dark", "groove_along", "groove_across", "qr_brush_light", "qr_brush_dark", "grain"};
-            m0 = new Bitmap[7];
-            for (int i18 = i17; i18 < 7; i18++) {
-                try {
-                    InputStream open = context.getAssets().open("wallet_card_2d/" + strArr[i18] + ".webp");
-                    m0[i18] = BitmapFactory.decodeStream(open);
-                    Bitmap bitmap = m0[i18];
-                    if (bitmap != null) {
-                        bitmap.prepareToDraw();
-                    }
-                    if (open != null) {
-                        open.close();
-                    }
-                } catch (Exception e) {
-                    cc4.g(e, true);
-                }
-            }
-        }
-        if (n0 == null) {
-            int[] iArr = new int[2];
-            iArr[1] = i16;
-            iArr[i17] = 2;
-            Bitmap[][] bitmapArr = (Bitmap[][]) Array.newInstance(Bitmap.class, iArr);
-            int i19 = i17;
-            for (int i20 = 2; i19 < i20; i20 = 2) {
-                int i21 = i16;
-                for (int i22 = i17; i22 < i21; i22++) {
-                    try {
-                        InputStream open2 = context.getAssets().open("wallet_card_2d/face_" + i19 + "_" + i22 + ".webp");
-                        bitmapArr[i19][i22] = BitmapFactory.decodeStream(open2);
-                        Bitmap bitmap2 = bitmapArr[i19][i22];
-                        if (bitmap2 != null) {
-                            bitmap2.prepareToDraw();
-                        }
-                        if (open2 != null) {
-                            open2.close();
-                        }
-                    } catch (Exception e2) {
-                        cc4.g(e2, true);
-                    }
-                }
-                i19++;
-                i16 = i21;
-            }
-            n0 = bitmapArr;
-        }
-        int[] iArr2 = new int[129];
-        int[] iArr3 = new int[129];
-        int i23 = i17;
-        while (true) {
-            d = 128.0d;
-            i3 = 128;
-            z = z2;
-            if (i23 > 128) {
-                break;
-            }
-            float f10 = f3;
-            double d3 = ((i23 * 3.141592653589793d) * 2.0d) / 128.0d;
-            iArr2[i23] = Color.argb(Math.round(((float) Math.pow(Math.pow(Math.sin(d3) / 0.64d, 2.0d) + 1.0d, -2.0d)) * 64.0f), 255, 255, 255);
-            iArr3[i23] = Color.argb(Math.round(l(0.18f, 0.88f, (float) Math.abs(Math.cos(Math.atan2(Math.sin(d3) / 2.0d, Math.cos(d3))))) * 255.0f), 255, 255, 255);
-            i23++;
-            z2 = z ? 1 : 0;
-            f3 = f10;
-            f4 = f4;
-        }
-        float f11 = f3;
-        float f12 = f4;
-        this.v = new SweepGradient(168.0f, 102.5f, iArr2, (float[]) null);
-        SweepGradient sweepGradient = new SweepGradient(168.0f, 102.5f, iArr3, (float[]) null);
-        this.w = sweepGradient;
-        if (m0[c3] != null) {
-            Bitmap bitmap3 = m0[c3];
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
-            f = 0.88f;
-            this.e.setScale(f11 / m0[c3].getWidth(), f12 / m0[c3].getHeight());
-            bitmapShader.setLocalMatrix(this.e);
-            this.y = new ComposeShader(bitmapShader, sweepGradient, PorterDuff.Mode.DST_IN);
-        } else {
-            f = 0.88f;
-        }
-        int i24 = i17;
-        while (i24 < 2) {
-            if (m0[i24] != null) {
-                Bitmap bitmap4 = m0[i24];
-                Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader2 = new BitmapShader(bitmap4, tileMode2, tileMode2);
-                d2 = d;
-                this.e.setScale(f11 / m0[i24].getWidth(), f12 / m0[i24].getHeight());
-                bitmapShader2.setLocalMatrix(this.e);
-                this.x[i24] = new ComposeShader(bitmapShader2, this.w, PorterDuff.Mode.DST_IN);
+            String[] strArr3 = strArr2;
+            if (strArr3.length < 2) {
+                arrayList.add(null);
+                rfcVar2 = rfcVar;
             } else {
-                d2 = d;
-            }
-            int i25 = i24 + 2;
-            if (m0[i25] != null) {
-                Bitmap bitmap5 = m0[i25];
-                Shader.TileMode tileMode3 = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader3 = new BitmapShader(bitmap5, tileMode3, tileMode3);
-                this.e.setScale(f11 / m0[i25].getWidth(), f12 / m0[i25].getHeight());
-                bitmapShader3.setLocalMatrix(this.e);
-                int[] iArr4 = new int[129];
-                int i26 = i17;
-                while (i26 <= i3) {
-                    double d4 = ((i26 * 3.141592653589793d) * 2.0d) / d2;
-                    float abs = (float) Math.abs(Math.cos(Math.atan2(Math.sin(d4) / 2.0d, Math.cos(d4))));
-                    float l = l(0.21814324f, 0.9293131f, abs);
-                    float f13 = abs * abs;
-                    if (i24 != 0) {
-                        f13 = f8 - f13;
+                String i0 = DictationAsr.i0(N, str);
+                ArrayList arrayList2 = new ArrayList();
+                int i3 = -1;
+                for (int i4 = 0; i4 < strArr3.length; i4++) {
+                    arrayList2.add(io3.R(strArr3[i4]));
+                    if (!z && DictationAsr.A(str) && strArr3[i4].equals(i0)) {
+                        i3 = i4;
                     }
-                    iArr4[i26] = a(l * f13, -1);
-                    i26++;
-                    i3 = 128;
                 }
-                this.F[i24] = new SweepGradient(168.0f, 102.5f, iArr4, (float[]) null);
-                this.E[i24] = new ComposeShader(bitmapShader3, this.F[i24], PorterDuff.Mode.DST_IN);
+                rfcVar2 = rfcVar;
+                arrayList.add(new tqc(io3.S(i0), arrayList2, i3, new fq2(str, strArr3, rfcVar2, i2, (byte) 8)));
             }
-            i24++;
-            d = d2;
-            i3 = 128;
+            rfcVar = rfcVar2;
+            i = i2;
         }
-        this.c.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SCREEN));
-        this.d.setStyle(Paint.Style.STROKE);
-        Random random = new Random(24560118926758988L);
-        int i27 = i17;
-        while (i27 < this.L.length) {
-            float f14 = -1.0f;
-            int i28 = i17;
-            while (true) {
-                if (i28 < (i27 == 0 ? z ? 1 : 0 : 32)) {
-                    float nextFloat = random.nextFloat() * f11;
-                    float nextFloat2 = random.nextFloat() * f12;
-                    float f15 = Float.MAX_VALUE;
-                    for (int i29 = i17; i29 < i27; i29++) {
-                        float abs2 = Math.abs(nextFloat - this.L[i29][i17]);
-                        float abs3 = Math.abs(nextFloat2 - this.L[i29][z ? 1 : 0]);
-                        float min = Math.min(abs2, f11 - abs2);
-                        float min2 = Math.min(abs3, f12 - abs3);
-                        f15 = Math.min(f15, (min2 * min2) + (min * min));
-                    }
-                    if (f15 > f14) {
-                        float[] fArr3 = this.L[i27];
-                        fArr3[i17] = nextFloat;
-                        fArr3[z ? 1 : 0] = nextFloat2;
-                        f14 = f15;
-                    }
-                    i28++;
+        return arrayList;
+    }
+
+    @Override
+    public final void a(String str, String str2) {
+        if (this.c == 2) {
+            if (!str.isEmpty()) {
+                this.n = str;
+            }
+            StringBuilder p = um8.p("recogniser ended error=", str2, " chars=");
+            p.append(this.n.length());
+            p.append(" (the voice recording goes on)");
+            Log.d("VoiceLive", p.toString());
+            this.f = null;
+            if (b6f.a == this) {
+                b6f.a = null;
+            }
+            this.d = null;
+            this.e = null;
+            boolean isEmpty = TextUtils.isEmpty(this.n.trim());
+            zqc zqcVar = this.h;
+            if (isEmpty) {
+                if (zqcVar != null) {
+                    zqcVar.m();
                 }
+            } else if (zqcVar != null) {
+                zqcVar.setText(this.n);
+                this.h.setListening(false);
             }
-            this.L[i27][2] = (((random.nextFloat() * 6.0f) + f8) * f11) / 512.0f;
-            double nextFloat3 = random.nextFloat() * 3.141592653589793d * 2.0d;
-            float e3 = ik8.e(random, 0.45f, 0.05f);
-            float sqrt = f8 / ((float) Math.sqrt((e3 * e3) + f8));
-            this.L[i27][i15] = ((float) Math.cos(nextFloat3)) * e3 * sqrt;
-            this.L[i27][4] = ((float) Math.sin(nextFloat3)) * e3 * sqrt;
-            this.L[i27][5] = sqrt;
-            i27++;
         }
-        int[] iArr5 = new int[65];
-        for (int i30 = i17; i30 <= 64; i30++) {
-            iArr5[i30] = a((((float) Math.pow(Math.abs(Math.cos(((i30 * 3.141592653589793d) * 2.0d) / 64.0d)), 8.0d)) * f) + 0.12f, -1);
-        }
-        SweepGradient sweepGradient2 = new SweepGradient(this.M.centerX(), this.M.centerY(), iArr5, (float[]) null);
-        this.d0 = sweepGradient2;
-        if (m0[4] != null) {
-            Bitmap bitmap6 = m0[4];
-            Shader.TileMode tileMode4 = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader4 = new BitmapShader(bitmap6, tileMode4, tileMode4);
-            this.e.setScale(this.M.width() / m0[4].getWidth(), this.M.height() / m0[4].getHeight());
-            Matrix matrix = this.e;
-            RectF rectF = this.M;
-            matrix.postTranslate(rectF.left, rectF.top);
-            bitmapShader4.setLocalMatrix(this.e);
-            this.e0 = new ComposeShader(bitmapShader4, sweepGradient2, PorterDuff.Mode.DST_IN);
-        }
-        f(h(context, i));
-        this.f0 = i;
-        k(0.0f, 0.0f);
-        j0 = z;
     }
 
-    public static int a(float f, int i) {
-        return vm2.o(i, Math.round(c(f) * 255.0f));
+    public final ArrayList b() {
+        ArrayList arrayList = this.M;
+        int size = arrayList.size();
+        ArrayList arrayList2 = this.N;
+        ArrayList arrayList3 = new ArrayList(arrayList2.size() + size);
+        arrayList3.addAll(arrayList);
+        arrayList3.addAll(arrayList2);
+        return arrayList3;
     }
 
-    public static float c(float f) {
-        return Math.max(0.0f, Math.min(1.0f, f));
-    }
-
-    public static int d(float f, float f2, float f3, int i, int i2) {
-        float f4 = f3 * 255.0f;
-        return Color.rgb(Math.min(255, Math.round((Color.red(i2) * f2) + (Color.red(i) * f) + f4)), Math.min(255, Math.round((Color.green(i2) * f2) + (Color.green(i) * f) + f4)), Math.min(255, Math.round((Color.blue(i2) * f2) + (Color.blue(i) * f) + f4)));
-    }
-
-    public static float g(int i) {
-        float f = i / 255.0f;
-        if (f <= 0.04045f) {
-            return f / 12.92f;
+    public final void c() {
+        String e0 = DictationAsr.e0();
+        if (e0 != null) {
+            String L = io3.L(e0);
+            zqc zqcVar = this.h;
+            if (zqcVar != null) {
+                zqcVar.setLanguage(L);
+            }
+            oqc oqcVar = this.L;
+            if (oqcVar != null && this.K) {
+                this.n0 = L;
+                oqcVar.setLanguage(L);
+            }
         }
-        return (float) Math.pow((f + 0.055f) / 1.055f, 2.4d);
     }
 
-    public static Bitmap[] h(Context context, int i) {
-        String str;
-        StringBuilder sb;
-        int i2;
-        String sb2;
-        Integer valueOf = Integer.valueOf(i);
-        LruCache lruCache = p0;
-        Bitmap[] bitmapArr = (Bitmap[]) lruCache.get(valueOf);
-        if (bitmapArr != null) {
-            return bitmapArr;
-        }
-        if (i == 2131232835) {
-            str = "qr";
-        } else if (i == 2131232834) {
-            str = "info";
-        } else {
-            lq5.j(uh9.k(i, "Missing packaged wallet icon: "));
-            return null;
-        }
-        Bitmap[] bitmapArr2 = new Bitmap[17];
-        for (int i3 = 0; i3 < 17; i3++) {
-            if (i3 == 0) {
-                sb2 = "mask";
-            } else {
-                if (i3 <= 8) {
-                    sb = new StringBuilder("light_");
-                    i2 = i3 - 1;
-                } else {
-                    sb = new StringBuilder("dark_");
-                    i2 = i3 - 9;
+    @Override
+    public final void e(float f) {
+        if (this.c == 2) {
+            if (this.K) {
+                oqc oqcVar = this.L;
+                if (oqcVar != null) {
+                    oqcVar.setLevel(f);
+                    return;
                 }
-                sb.append(i2);
-                sb2 = sb.toString();
-            }
-            try {
-                InputStream open = context.getAssets().open("wallet_card_2d/icon_" + str + "_" + sb2 + ".webp");
-                Bitmap decodeStream = BitmapFactory.decodeStream(open);
-                bitmapArr2[i3] = decodeStream;
-                if (decodeStream != null) {
-                    decodeStream.prepareToDraw();
-                    if (open != null) {
-                        open.close();
-                    }
-                } else {
-                    throw new IllegalStateException("Invalid wallet icon texture");
-                }
-            } catch (IOException e) {
-                su3.f("Missing wallet icon texture", e);
-                return null;
-            }
-        }
-        lruCache.put(Integer.valueOf(i), bitmapArr2);
-        return bitmapArr2;
-    }
-
-    public static float i(float f, float f2, float f3) {
-        return qd4.A(f2, f, f3, f);
-    }
-
-    public static float l(float f, float f2, float f3) {
-        float c = c((f3 - f) / (f2 - f));
-        return xnb.B(c, 2.0f, 3.0f, c * c);
-    }
-
-    public final void b(Canvas canvas, Bitmap bitmap, RectF rectF, int i) {
-        if (bitmap == null) {
-            return;
-        }
-        Paint paint = this.b;
-        paint.setAlpha(i);
-        canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
-        paint.setAlpha(255);
-    }
-
-    public final void e(android.graphics.Canvas r35, float[] r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wqc.e(android.graphics.Canvas, float[]):void");
-    }
-
-    public final void f(Bitmap[] bitmapArr) {
-        this.Q = bitmapArr[0];
-        System.arraycopy(bitmapArr, 1, this.O, 0, 8);
-        System.arraycopy(bitmapArr, 9, this.P, 0, 8);
-    }
-
-    public final void j(int i) {
-        if (i == this.f0) {
-            return;
-        }
-        this.f0 = i;
-        Bitmap[] bitmapArr = (Bitmap[]) p0.get(Integer.valueOf(i));
-        if (bitmapArr != null) {
-            f(bitmapArr);
-            return;
-        }
-        l0.postRunnable(new oe7(this, i, (byte) 28));
-    }
-
-    public final void k(float f, float f2) {
-        float f3;
-        float f4;
-        SweepGradient[] sweepGradientArr;
-        if (this.i0 && this.S == f && this.T == f2) {
-            return;
-        }
-        this.i0 = true;
-        this.S = f;
-        this.T = f2;
-        double d = f;
-        double radians = Math.toRadians(d);
-        double radians2 = Math.toRadians(f2);
-        float sin = (float) (Math.sin(radians2) * Math.cos(radians));
-        float sin2 = (float) Math.sin(radians);
-        float cos = (float) (Math.cos(radians2) * Math.cos(radians));
-        this.W = (float) ((sin * 0.83d) + (Math.cos(radians2) * 0.175d));
-        this.X = 0.83f * sin2;
-        float sin3 = (float) ((cos * 0.83d) + (Math.sin(radians2) * (-0.175d)));
-        this.Y = sin3;
-        float f5 = this.W;
-        float f6 = this.X;
-        float f7 = sin3 * sin3;
-        float sqrt = (float) Math.sqrt(f7 + (f6 * f6) + (f5 * f5));
-        float f8 = this.W / sqrt;
-        this.W = f8;
-        float f9 = this.X / sqrt;
-        this.X = f9;
-        float f10 = this.Y / sqrt;
-        this.Y = f10;
-        this.Z = f8 + sin;
-        this.a0 = f9 + sin2;
-        float f11 = f10 + cos;
-        this.b0 = f11;
-        float f12 = f11 * f11;
-        float sqrt2 = (float) Math.sqrt(f12 + (f4 * f4) + (f3 * f3));
-        this.Z /= sqrt2;
-        this.a0 /= sqrt2;
-        this.b0 /= sqrt2;
-        this.U = (float) Math.toRadians(((f2 * 2.0f) + 1.72d) - (d * 1.25d));
-        float f13 = (this.a0 * 4.0f) + ((this.Z - 0.103713065f) * (-2.0f));
-        this.V = f13;
-        Matrix matrix = this.e;
-        matrix.setRotate((float) Math.toDegrees(f13), 168.0f, 102.5f);
-        this.v.setLocalMatrix(matrix);
-        this.w.setLocalMatrix(matrix);
-        for (SweepGradient sweepGradient : this.F) {
-            if (sweepGradient != null) {
-                sweepGradient.setLocalMatrix(matrix);
-            }
-        }
-        float cos2 = (float) Math.cos(radians);
-        float sin4 = (float) Math.sin(radians);
-        float cos3 = (float) Math.cos(radians2);
-        float f14 = -((float) Math.sin(radians2));
-        float f15 = (f14 * cos) + ((-cos3) * sin);
-        float v = bp1.v(sin4, cos3, cos, (((-sin4) * f14) * sin) - (cos2 * sin2));
-        float x = c00.x(cos2, cos3, cos, ((f14 * cos2) * sin) - (sin4 * sin2));
-        double d2 = v;
-        double d3 = x;
-        float c = c((((((float) Math.pow(Math.max(0.0d, (d3 * 0.68d) + ((0.12d * d2) + (f15 * 0.72d))), 31.15d)) * 0.7832f) + ((((float) Math.pow(Math.max(0.0d, (d3 * 0.72d) + ((0.46d * d2) + ((-f15) * 0.52d))), 16.55d)) * 2.5191f) + ((((float) Math.pow(Math.max(0.0d, (0.571d * d3) + (d2 * 0.821d)), 4.65d)) * 0.1133f) + ((((float) Math.pow(Math.max(0.0d, (0.9757d * d3) + (0.2191d * d2)), 3.365d)) * 0.2556f) + i(0.061f, 0.356f, l(-0.45f, 0.72f, v)))))) - 0.12f) / 1.8f);
-        float i = i(0.25f, 2.2f, c);
-        float i2 = i(0.9f, 1.2f, c) * 0.35f;
-        int i3 = 0;
-        while (true) {
-            int[] iArr = this.N;
-            if (i3 < iArr.length) {
-                double abs = Math.abs(Math.cos(((i3 * 3.141592653589793d) * 2.0d) / 64.0d));
-                double d4 = abs * 0.65d * abs;
-                double c2 = ((c(this.Y) * 0.35d) + 0.65d) * ((Math.pow(abs, 22.0d) * 13.0d) + d4 + (((0.4d * abs * abs) + 0.72d) * i)) * 6.0d;
-                float i4 = i(i2, 1.0f, (float) Math.pow(c2 / (1.0d + c2), 0.9545454545454545d));
-                iArr[i3] = Color.rgb(Math.round(0.992f * i4 * 255.0f), Math.round(0.996f * i4 * 255.0f), Math.round(i4 * 255.0f));
-                i3++;
-            } else {
-                RectF rectF = this.M;
-                this.c0 = new SweepGradient(rectF.centerX(), rectF.centerY(), iArr, (float[]) null);
-                matrix.setRotate((float) Math.toDegrees(this.V), rectF.centerX(), rectF.centerY());
-                this.c0.setLocalMatrix(matrix);
-                this.d0.setLocalMatrix(matrix);
                 return;
             }
+            zqc zqcVar = this.h;
+            if (zqcVar != null) {
+                zqcVar.setLevel(f);
+            }
         }
+    }
+
+    @Override
+    public final void f(String str) {
+        g(-1, str);
+    }
+
+    @Override
+    public final void g(int i, String str) {
+        if (this.c == 2) {
+            if (str == null) {
+                str = "";
+            }
+            this.n = str;
+            zqc zqcVar = this.h;
+            if (zqcVar != null) {
+                zqcVar.t(i, str);
+            }
+        }
+    }
+
+    @Override
+    public final void h(String str) {
+        String L;
+        if (str == null) {
+            L = null;
+        } else {
+            L = io3.L(str);
+        }
+        zqc zqcVar = this.h;
+        if (zqcVar != null && this.c == 2) {
+            zqcVar.setLanguage(L);
+        }
+        oqc oqcVar = this.L;
+        if (oqcVar != null && this.K && this.c == 2) {
+            this.n0 = L;
+            oqcVar.setLanguage(L);
+        }
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.M;
+        ArrayList arrayList2 = this.N;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+    }
+
+    public final boolean[] j(ArrayList arrayList, float f, float f2) {
+        long max;
+        boolean z;
+        boolean[] zArr = new boolean[arrayList.size()];
+        if (this.c == 4) {
+            long j = this.P;
+            if (j > 0 && (f > 0.001f || f2 < 0.999f)) {
+                float f3 = (float) j;
+                long j2 = f * f3;
+                long j3 = f2 * f3;
+                int i = 0;
+                long j4 = 0;
+                while (i < arrayList.size()) {
+                    long j5 = ((vqc) arrayList.get(i)).b;
+                    if (((vqc) arrayList.get(i)).c >= 0) {
+                        max = ((vqc) arrayList.get(i)).c;
+                    } else {
+                        max = Math.max(j4, j5 - 900);
+                    }
+                    long j6 = (max + j5) / 2;
+                    if (j6 >= j2 && j6 <= j3) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    zArr[i] = z;
+                    i++;
+                    j4 = j5;
+                }
+            }
+        }
+        return zArr;
+    }
+
+    public final void k(String str, boolean z) {
+        boolean z2;
+        zqc zqcVar;
+        oqc oqcVar;
+        oqc oqcVar2;
+        String str2;
+        String str3;
+        byte b = this.c;
+        if (b != 0 || this.h != null || this.L != null) {
+            if (this.K && b == 4 && this.b.c() && ("chat paused".equals(str) || "destroy".equals(str))) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            if (this.K && this.c != 0 && !z2) {
+                q0.remove(s());
+            }
+            if (this.c != 0) {
+                StringBuilder p = um8.p("dispose (", str, ") state=");
+                byte b2 = this.c;
+                if (b2 == 2) {
+                    str3 = "live";
+                } else if (b2 == 3) {
+                    str3 = "review";
+                } else if (b2 == 4) {
+                    str3 = "paused";
+                } else {
+                    str3 = "buffering";
+                }
+                p.append(str3);
+                p.append(" chars=");
+                p.append(this.n.length());
+                p.append(" chunks=");
+                p.append(this.y);
+                Log.d("VoiceLive", p.toString());
+            }
+            this.c = (byte) 0;
+            this.H = null;
+            hm.r(this.X);
+            jp3 jp3Var = this.V;
+            if (jp3Var != null) {
+                jp3Var.c();
+                this.V = null;
+            }
+            l(true);
+            if (z2) {
+                if (this.V == null) {
+                    i();
+                }
+                uqc uqcVar = new uqc();
+                ArrayList arrayList = uqcVar.a;
+                ArrayList arrayList2 = this.M;
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    vqc vqcVar = (vqc) obj;
+                    vqc vqcVar2 = new vqc(vqcVar.a, vqcVar.b);
+                    vqcVar2.c = vqcVar.c;
+                    arrayList.add(vqcVar2);
+                }
+                ArrayList arrayList3 = this.N;
+                int size2 = arrayList3.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList3.get(i2);
+                    i2++;
+                    vqc vqcVar3 = (vqc) obj2;
+                    vqc vqcVar4 = new vqc(vqcVar3.a, vqcVar3.b);
+                    vqcVar4.c = vqcVar3.c;
+                    arrayList.add(vqcVar4);
+                }
+                uqcVar.b = this.P;
+                uqcVar.c = this.Q;
+                uqcVar.d = this.R;
+                uqcVar.e = this.g0;
+                uqcVar.g = this.h0;
+                uqcVar.f = this.i0;
+                uqcVar.h = this.j0;
+                uqcVar.i = this.n0;
+                q0.put(s(), uqcVar);
+                StringBuilder sb = new StringBuilder("field: kept for the chat (");
+                sb.append(arrayList.size());
+                sb.append(" words");
+                if (this.g0 != null) {
+                    str2 = ", styled / edited";
+                } else {
+                    str2 = "";
+                }
+                sb.append(str2);
+                sb.append(")");
+                Log.d("VoiceLive", sb.toString());
+            }
+            this.g0 = null;
+            this.i0 = null;
+            this.k0 = false;
+            if (!z || (oqcVar2 = this.L) == null || !oqcVar2.R) {
+                this.b.g(Float.NaN, 0.0f);
+            }
+            if (z && (oqcVar = this.L) != null && oqcVar.R) {
+                oqcVar.R = false;
+                oqcVar.f0 = -1;
+                oqcVar.invalidate();
+            }
+            hm.r(this.I);
+            DictationAsr.V(this.o0);
+            hm.r(this.m0);
+            hm.r(this.l0);
+            if (b6f.a == this) {
+                b6f.a = null;
+            }
+            jp3 jp3Var2 = this.f;
+            if (jp3Var2 != null) {
+                jp3Var2.c();
+                this.f = null;
+            }
+            zn3 zn3Var = this.d;
+            if (zn3Var != null) {
+                zn3Var.d();
+                this.d = null;
+            }
+            this.e = null;
+            if (z && (zqcVar = this.h) != null) {
+                zqcVar.m();
+            }
+        }
+    }
+
+    public final void l(boolean z) {
+        String obj;
+        l7 l7Var = this.Y;
+        if (l7Var == null) {
+            return;
+        }
+        this.Y = null;
+        if (l7Var.getText() == null) {
+            obj = this.n;
+        } else {
+            obj = l7Var.getText().toString();
+        }
+        this.n = obj;
+        this.g0 = obj.trim();
+        this.h0 = b().size();
+        if (z && this.L != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.n);
+            this.L.D(arrayList, null, false);
+        }
+        if (l7Var.hasFocus()) {
+            hm.t1(l7Var);
+        }
+        hm.B2(l7Var);
+    }
+
+    public final void m(Object obj) {
+        String str;
+        if (obj != null && !this.k0 && this.L != null) {
+            boolean z = false;
+            if (this.Y != null) {
+                l(false);
+            }
+            String str2 = this.i0;
+            if (str2 == null) {
+                str2 = this.n.trim();
+                this.i0 = str2;
+                if (this.g0 != null) {
+                    z = true;
+                }
+                this.j0 = z;
+            }
+            if (!str2.isEmpty()) {
+                this.k0 = true;
+                this.L.setBusy(true);
+                StringBuilder sb = new StringBuilder("field: style ");
+                c cVar = this.b;
+                cVar.getClass();
+                if (obj instanceof jn3) {
+                    str = ((jn3) obj).a();
+                } else {
+                    str = null;
+                }
+                sb.append(str);
+                sb.append(" in place on ");
+                sb.append(str2.length());
+                sb.append(" chars");
+                Log.d("VoiceLive", sb.toString());
+                cVar.f(obj, str2, new h04(this, SystemClock.uptimeMillis(), (byte) 3));
+            }
+        }
+    }
+
+    public final void n(String str) {
+        boolean z;
+        long j;
+        if (this.c == 4) {
+            z = true;
+        } else {
+            z = false;
+        }
+        k(str, false);
+        oqc oqcVar = this.L;
+        if (oqcVar == null) {
+            return;
+        }
+        xmc xmcVar = new xmc(this, oqcVar, (byte) 5);
+        if (z) {
+            j = 470;
+        } else {
+            j = 60;
+        }
+        hm.d3(xmcVar, j);
+    }
+
+    public final void o(ByteBuffer byteBuffer, int i, int i2, int i3) {
+        zn3 zn3Var = this.d;
+        fnb fnbVar = this.e;
+        if (zn3Var != null && fnbVar != null) {
+            this.E = i2;
+            this.F = i3;
+            this.y++;
+            this.w += i;
+            int c = fnbVar.c(byteBuffer, i, i2);
+            if (fnbVar.b <= 0) {
+                if (!this.G) {
+                    this.G = true;
+                    Log.w("VoiceLive", "recorder rate " + i2 + " Hz isn't a multiple of 16 kHz: no transcript");
+                }
+            } else if (c > 0) {
+                this.x += c;
+                byte[] bArr = (byte[]) fnbVar.g;
+                if (c > 0) {
+                    synchronized (zn3Var.a) {
+                        if (zn3Var.d) {
+                            return;
+                        }
+                        zn3Var.a(c, bArr);
+                        int i4 = c / 2;
+                        for (int i5 = 0; i5 < i4; i5++) {
+                            int i6 = i5 << 1;
+                            double d = (short) ((bArr[i6] & 255) | (bArr[i6 + 1] << 8));
+                            zn3Var.h = (d * d) + zn3Var.h;
+                        }
+                        int i7 = zn3Var.i + i4;
+                        zn3Var.i = i7;
+                        if (i7 >= 1600) {
+                            double sqrt = Math.sqrt(zn3Var.h / Math.max(1, i7));
+                            zn3Var.h = 0.0d;
+                            zn3Var.i = 0;
+                            ep3 ep3Var = zn3Var.g;
+                            if (ep3Var != null) {
+                                ep3Var.a((float) Math.max(0.0d, Math.min(1.0d, ((Math.log10(Math.max(1.0d, sqrt)) * 20.0d) - 42.0d) / 30.0d)));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public final void p(jp3 jp3Var, String str, int i) {
+        if (jp3Var == this.f || jp3Var == this.V) {
+            if (!this.K) {
+                g(i, str);
+                return;
+            }
+            byte b = this.c;
+            if (b != 2 && b != 4) {
+                return;
+            }
+            w(jp3Var, str);
+            q();
+        }
+    }
+
+    public final void q() {
+        int i;
+        ArrayList b = b();
+        l7 l7Var = this.Y;
+        int i2 = 0;
+        if (l7Var != null) {
+            Editable text = l7Var.getText();
+            if (text != null) {
+                int i3 = this.a0;
+                String str = "";
+                if (i3 < 0 || this.c0.length() + i3 != text.length() || !text.toString().substring(this.a0).equals(this.c0)) {
+                    this.Z = Math.min(this.d0, b.size());
+                    this.a0 = text.length();
+                    this.c0 = "";
+                }
+                if (this.Z > b.size()) {
+                    this.Z = b.size();
+                }
+                this.d0 = b.size();
+                StringBuilder sb = new StringBuilder();
+                for (int i4 = this.Z; i4 < b.size(); i4++) {
+                    if (sb.length() > 0) {
+                        sb.append(' ');
+                    }
+                    sb.append(((vqc) b.get(i4)).a);
+                }
+                if (sb.length() != 0 || !this.c0.isEmpty()) {
+                    if (sb.length() > 0 && (i = this.a0) > 0 && !Character.isWhitespace(text.charAt(i - 1))) {
+                        i2 = 1;
+                    }
+                    if (sb.length() != 0) {
+                        if (i2 != 0) {
+                            str = " ";
+                        }
+                        str = str + ((Object) sb);
+                    }
+                    if (!str.equals(this.c0)) {
+                        text.replace(this.a0, text.length(), str);
+                        this.c0 = str;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        boolean[] zArr = null;
+        if (this.g0 != null) {
+            if (this.h0 > b.size()) {
+                this.h0 = b.size();
+            }
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.g0);
+            StringBuilder sb2 = new StringBuilder(this.g0);
+            for (int i5 = this.h0; i5 < b.size(); i5++) {
+                arrayList.add(((vqc) b.get(i5)).a);
+                sb2.append(' ');
+                sb2.append(((vqc) b.get(i5)).a);
+            }
+            this.n = sb2.toString();
+            oqc oqcVar = this.L;
+            if (oqcVar != null) {
+                oqcVar.D(arrayList, null, false);
+                return;
+            }
+            return;
+        }
+        boolean[] j = j(b, this.Q, this.R);
+        if (this.U) {
+            zArr = j(b, this.S, this.T);
+        }
+        StringBuilder sb3 = new StringBuilder();
+        ArrayList arrayList2 = new ArrayList(b.size());
+        boolean[] zArr2 = new boolean[b.size()];
+        int i6 = 0;
+        while (i2 < b.size()) {
+            if (zArr == null || !zArr[i2] || !j[i2]) {
+                arrayList2.add(((vqc) b.get(i2)).a);
+                int i7 = i6 + 1;
+                zArr2[i6] = j[i2];
+                if (!j[i2]) {
+                    if (sb3.length() > 0) {
+                        sb3.append(' ');
+                    }
+                    sb3.append(((vqc) b.get(i2)).a);
+                }
+                i6 = i7;
+            }
+            i2++;
+        }
+        this.n = sb3.toString();
+        oqc oqcVar2 = this.L;
+        if (oqcVar2 != null) {
+            oqcVar2.D(arrayList2, Arrays.copyOf(zArr2, i6), this.U);
+        }
+    }
+
+    public final void r() {
+        int i;
+        c cVar = this.b;
+        rpa rpaVar = cVar.a.b2;
+        if (rpaVar == null) {
+            return;
+        }
+        if (this.L == null) {
+            this.L = new oqc(this.a, cVar.a.K4, new t1d(this, rpaVar));
+        }
+        View a = cVar.a();
+        if (this.L.getParent() != rpaVar) {
+            hm.B2(this.L);
+            if (a != null && a.getParent() == rpaVar) {
+                i = rpaVar.indexOfChild(a);
+            } else {
+                i = -1;
+            }
+            oqc oqcVar = this.L;
+            if (i >= 0) {
+                rpaVar.addView(oqcVar, i, dve.c(-1.0f, -1));
+            } else {
+                rpaVar.addView(oqcVar, dve.c(-1.0f, -1));
+            }
+        }
+        this.L.K();
+        this.L.setPaused(false);
+        this.L.setListening(true);
+        q();
+        this.L.F();
+        Log.d("VoiceLive", "field shown");
+    }
+
+    public final String s() {
+        StringBuilder sb = new StringBuilder();
+        c cVar = this.b;
+        sb.append(cVar.a.R);
+        sb.append(":");
+        sb.append(cVar.a.F3);
+        return sb.toString();
+    }
+
+    public final void t() {
+        String[] strArr;
+        if (DictationAsr.E()) {
+            strArr = io3.K0;
+        } else {
+            strArr = null;
+        }
+        this.J = strArr;
+        zqc zqcVar = this.h;
+        if (zqcVar != null) {
+            zqcVar.setDetected(strArr);
+        }
+        oqc oqcVar = this.L;
+        if (oqcVar != null) {
+            oqcVar.setDetected(this.J);
+        }
+        ufb ufbVar = new ufb(this);
+        ChatActivityEnterView chatActivityEnterView = this.b.a;
+        jp3 jp3Var = new jp3(this.a, chatActivityEnterView.R, chatActivityEnterView.F3, false, ufbVar);
+        ufbVar.b = jp3Var;
+        this.f = jp3Var;
+        jp3Var.w = this.d;
+        jp3Var.l();
+    }
+
+    public final void u() {
+        byte b;
+        String str;
+        String str2;
+        int i;
+        int i2;
+        boolean z;
+        int f;
+        float f2;
+        boolean z2;
+        int i3;
+        String str3;
+        long j;
+        long j2;
+        uqc uqcVar;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        float f3;
+        float f4;
+        long j3;
+        byte b2 = this.c;
+        if (b2 != 3) {
+            String str4 = "VoiceLive";
+            if (b2 == 0 && ye7.f1().getBoolean("design_voice_live_field", true) && !this.b.d() && this.b.c() && (uqcVar = (uqc) q0.get(s())) != null) {
+                sqc sqcVar = this.m0;
+                sqc sqcVar2 = this.X;
+                float[] fArr = this.W;
+                this.K = true;
+                ArrayList arrayList = this.M;
+                arrayList.clear();
+                ArrayList arrayList2 = uqcVar.a;
+                int size = arrayList2.size();
+                for (int i4 = 0; i4 < size; i4++) {
+                    vqc vqcVar = (vqc) arrayList2.get(i4);
+                    vqc vqcVar2 = new vqc(vqcVar.a, vqcVar.b);
+                    vqcVar2.c = vqcVar.c;
+                    arrayList.add(vqcVar2);
+                }
+                long j4 = 0;
+                this.N.clear();
+                this.P = uqcVar.b;
+                this.g0 = uqcVar.e;
+                this.h0 = Math.min(uqcVar.g, arrayList.size());
+                this.i0 = uqcVar.f;
+                this.j0 = uqcVar.h;
+                this.n0 = uqcVar.i;
+                this.c = (byte) 4;
+                this.Q = 0.0f;
+                this.R = 1.0f;
+                this.U = false;
+                if (uqcVar.c <= 0.001f && uqcVar.d >= 0.999f) {
+                    z3 = false;
+                } else {
+                    z3 = true;
+                }
+                if (this.b.b(fArr) && (fArr[0] > 0.001f || fArr[1] < 0.999f)) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                if (z3 && !z4 && this.P > 0) {
+                    float f5 = uqcVar.c;
+                    this.Q = f5;
+                    float f6 = uqcVar.d;
+                    this.R = f6;
+                    boolean[] j5 = j(arrayList, f5, f6);
+                    float f7 = this.Q;
+                    float f8 = (float) this.P;
+                    long j6 = f7 * f8;
+                    long j7 = this.R * f8;
+                    ArrayList arrayList3 = new ArrayList();
+                    int i5 = 0;
+                    while (i5 < arrayList.size()) {
+                        if (j5[i5]) {
+                            j3 = j7;
+                        } else {
+                            vqc vqcVar3 = (vqc) arrayList.get(i5);
+                            j3 = j7;
+                            long j8 = j4;
+                            vqcVar3.b = Math.max(j8, vqcVar3.b - j6);
+                            long j9 = vqcVar3.c;
+                            if (j9 >= j8) {
+                                vqcVar3.c = Math.max(j8, j9 - j6);
+                            }
+                            arrayList3.add(vqcVar3);
+                        }
+                        i5++;
+                        j7 = j3;
+                        j4 = 0;
+                    }
+                    arrayList.clear();
+                    arrayList.addAll(arrayList3);
+                    this.P = Math.max(0L, j7 - j6);
+                    this.Q = 0.0f;
+                    this.R = 1.0f;
+                } else if (z4) {
+                    this.Q = fArr[0];
+                    this.R = fArr[1];
+                }
+                Log.d("VoiceLive", "field: back with the chat (" + arrayList.size() + " words, " + this.P + " ms)");
+                r();
+                oqc oqcVar = this.L;
+                if (oqcVar != null) {
+                    oqcVar.setListening(false);
+                    this.L.setPaused(true);
+                    oqc oqcVar2 = this.L;
+                    if (this.i0 != null) {
+                        z5 = true;
+                    } else {
+                        z5 = false;
+                    }
+                    oqcVar2.setRevertShown(z5);
+                    oqc oqcVar3 = this.L;
+                    oqcVar3.F();
+                    oqcVar3.W = 1.0f;
+                    boolean z6 = oqcVar3.T;
+                    if (z6) {
+                        f3 = 1.0f;
+                    } else {
+                        f3 = 0.0f;
+                    }
+                    oqcVar3.a0 = f3;
+                    if (z6) {
+                        f4 = 1.0f;
+                    } else {
+                        f4 = 0.0f;
+                    }
+                    oqcVar3.U0 = f4;
+                    oqcVar3.b0 = 0.0f;
+                    oqcVar3.F0 = -1.0f;
+                    oqcVar3.invalidate();
+                    this.L.setLanguage(this.n0);
+                    c();
+                }
+                q();
+                hm.r(sqcVar2);
+                hm.d3(sqcVar2, 50L);
+                hm.r(sqcVar);
+                hm.d3(sqcVar, 250L);
+                return;
+            }
+            byte b3 = this.c;
+            c cVar = this.b;
+            if (b3 == 4) {
+                if (cVar.d()) {
+                    hm.r(this.X);
+                    jp3 jp3Var = this.V;
+                    if (jp3Var != null) {
+                        this.V = null;
+                        jp3Var.c();
+                        i();
+                    }
+                    i();
+                    float f9 = this.Q;
+                    long j10 = this.P;
+                    float f10 = (float) j10;
+                    long j11 = f9 * f10;
+                    float f11 = this.R;
+                    long j12 = f10 * f11;
+                    if (j10 > 0 && (f9 > 0.001f || f11 < 0.999f)) {
+                        boolean[] j13 = j(this.M, f9, f11);
+                        ArrayList arrayList4 = new ArrayList();
+                        int i6 = 0;
+                        while (i6 < this.M.size()) {
+                            if (j13[i6]) {
+                                j2 = j11;
+                            } else {
+                                vqc vqcVar4 = (vqc) this.M.get(i6);
+                                j2 = j11;
+                                vqcVar4.b = Math.max(0L, vqcVar4.b - j2);
+                                long j14 = vqcVar4.c;
+                                if (j14 >= 0) {
+                                    vqcVar4.c = Math.max(0L, j14 - j2);
+                                }
+                                arrayList4.add(vqcVar4);
+                            }
+                            i6++;
+                            j11 = j2;
+                        }
+                        long j15 = j11;
+                        this.M.clear();
+                        this.M.addAll(arrayList4);
+                        this.O = Math.max(0L, j12 - j15);
+                        StringBuilder o = um8.o(j15, "field: resumed after a trim ", "..");
+                        o.append(j12);
+                        o.append(" ms, ");
+                        o.append(this.M.size());
+                        o.append(" words kept");
+                        Log.d("VoiceLive", o.toString());
+                    } else {
+                        this.O = j10;
+                        Log.d("VoiceLive", "field: resumed at " + this.O + " ms");
+                    }
+                    this.Q = 0.0f;
+                    this.R = 1.0f;
+                    this.U = false;
+                    if (this.g0 != null) {
+                        this.h0 = this.M.size();
+                    }
+                    if (this.Y != null) {
+                        int size2 = this.M.size();
+                        this.d0 = size2;
+                        this.Z = size2;
+                        this.a0 = this.Y.length();
+                        this.c0 = "";
+                    }
+                    this.d = new zn3();
+                    this.e = new fnb((byte) 1);
+                    b6f.a = this;
+                    this.c = (byte) 2;
+                    t();
+                    oqc oqcVar4 = this.L;
+                    if (oqcVar4 != null) {
+                        oqcVar4.setPaused(false);
+                        this.L.setListening(true);
+                    }
+                    c();
+                    DictationAsr.V(this.o0);
+                    DictationAsr.i(this.o0);
+                    v();
+                    q();
+                    hm.r(this.m0);
+                    hm.d3(this.m0, 250L);
+                    return;
+                } else if (!this.b.c()) {
+                    k("draft gone", true);
+                    return;
+                } else {
+                    return;
+                }
+            }
+            ChatActivityEnterView chatActivityEnterView = cVar.a;
+            if (!a6f.a()) {
+                if (this.c != 0) {
+                    k("unavailable", true);
+                }
+            } else if (!this.b.d()) {
+                if (this.K && this.c == 2) {
+                    c cVar2 = this.b;
+                    cVar2.getClass();
+                    if ((MediaController.z().J() || cVar2.a.Q3 != null) && this.b.c()) {
+                        sqc sqcVar3 = this.X;
+                        this.c = (byte) 4;
+                        hm.r(this.l0);
+                        zn3 zn3Var = this.d;
+                        if (zn3Var != null) {
+                            j = zn3Var.c() / 32;
+                        } else {
+                            j = 0;
+                        }
+                        this.P = this.O + j;
+                        if (b6f.a == this) {
+                            b6f.a = null;
+                        }
+                        jp3 jp3Var2 = this.f;
+                        if (jp3Var2 != null) {
+                            this.V = jp3Var2;
+                            this.f = null;
+                            zn3 zn3Var2 = this.d;
+                            if (zn3Var2 != null) {
+                                zn3Var2.d();
+                            }
+                            this.V.m();
+                        } else {
+                            i();
+                        }
+                        this.d = null;
+                        this.e = null;
+                        this.Q = 0.0f;
+                        this.R = 1.0f;
+                        this.U = false;
+                        Log.d("VoiceLive", "field: paused at " + this.P + " ms, " + (this.N.size() + this.M.size()) + " words");
+                        oqc oqcVar5 = this.L;
+                        if (oqcVar5 != null) {
+                            oqcVar5.setListening(false);
+                            this.L.setPaused(true);
+                        }
+                        q();
+                        hm.r(sqcVar3);
+                        hm.d3(sqcVar3, 50L);
+                        return;
+                    }
+                }
+                if (this.c != 0) {
+                    k("not recording", true);
+                }
+            } else {
+                if (this.c == 0) {
+                    if (p0) {
+                        str = "VoiceLive";
+                    } else {
+                        p0 = true;
+                        StringBuilder sb = new StringBuilder("resampler self-test (expect 1000Hz≈0dB, 12000Hz<-50dB): ");
+                        StringBuilder sb2 = new StringBuilder();
+                        int[] iArr = {1000, 12000};
+                        int i7 = 0;
+                        while (i7 < 2) {
+                            int i8 = iArr[i7];
+                            fnb fnbVar = new fnb((byte) 1);
+                            ByteBuffer allocate = ByteBuffer.allocate(19200);
+                            int i9 = 0;
+                            while (i9 < 9600) {
+                                int i10 = i7;
+                                short sin = (short) (Math.sin(((i8 * 6.283185307179586d) * i9) / 48000.0d) * 16000.0d);
+                                int i11 = i9 << 1;
+                                allocate.put(i11, (byte) sin);
+                                allocate.put(i11 + 1, (byte) (sin >> 8));
+                                i9++;
+                                str4 = str4;
+                                i7 = i10;
+                            }
+                            int i12 = i7;
+                            String str5 = str4;
+                            int c = fnbVar.c(allocate, 19200, 48000);
+                            byte[] bArr = (byte[]) fnbVar.g;
+                            double d = 0.0d;
+                            int i13 = 0;
+                            for (int i14 = 200; i14 < c / 2; i14++) {
+                                int i15 = i14 << 1;
+                                double d2 = (short) ((bArr[i15] & 255) | (bArr[i15 + 1] << 8));
+                                d += d2 * d2;
+                                i13++;
+                            }
+                            sb2.append(i8);
+                            sb2.append("Hz=");
+                            sb2.append(String.format(Locale.US, "%.1f", Double.valueOf(Math.log10(Math.max(1.0E-9d, Math.sqrt(d / Math.max(1, i13)) / 11313.708498984759d)) * 20.0d)));
+                            sb2.append("dB ");
+                            i7 = i12 + 1;
+                            str4 = str5;
+                        }
+                        sb.append(sb2.toString().trim());
+                        str = str4;
+                        Log.d(str, sb.toString());
+                    }
+                    this.d = new zn3();
+                    this.e = new fnb((byte) 1);
+                    this.x = 0L;
+                    this.w = 0L;
+                    this.y = 0;
+                    this.E = (char) 0;
+                    this.F = (byte) 0;
+                    this.G = false;
+                    this.n = "";
+                    this.K = ye7.f1().getBoolean("design_voice_live_field", true);
+                    this.M.clear();
+                    this.N.clear();
+                    this.O = 0L;
+                    this.Q = 0.0f;
+                    this.R = 1.0f;
+                    this.U = false;
+                    this.r = SystemClock.elapsedRealtime();
+                    b = 1;
+                    this.c = (byte) 1;
+                    b6f.a = this;
+                    hm.r(this.m0);
+                    hm.d3(this.m0, 250L);
+                    Log.d(str, "buffering: recorder tap on");
+                } else {
+                    b = 1;
+                    str = "VoiceLive";
+                }
+                if (this.c == b && this.b.a.X0()) {
+                    this.c = (byte) 2;
+                    this.n0 = null;
+                    this.s = SystemClock.elapsedRealtime();
+                    StringBuilder sb3 = new StringBuilder("locked → live: buffered ");
+                    sb3.append((this.d.c() * 1000) / 32000);
+                    sb3.append(" ms, chunks=");
+                    sb3.append(this.y);
+                    sb3.append(" rate=");
+                    sb3.append((int) this.E);
+                    sb3.append(" source=");
+                    byte b4 = this.F;
+                    if (b4 == 1) {
+                        str2 = "MediaController";
+                    } else if (b4 == 2) {
+                        str2 = "AudioRecorderV2";
+                    } else {
+                        str2 = "none";
+                    }
+                    sb3.append(str2);
+                    sb3.append(" (");
+                    sb3.append(this.s - this.r);
+                    sb3.append(" ms since start)");
+                    Log.d(str, sb3.toString());
+                    t();
+                    if (this.K) {
+                        r();
+                    } else {
+                        c cVar3 = this.b;
+                        rpa rpaVar = cVar3.a.b2;
+                        if (rpaVar != null) {
+                            if (this.h == null) {
+                                this.h = new zqc(this.a, cVar3.a.K4, this);
+                            }
+                            View a = cVar3.a();
+                            if (a != null && a.getParent() == rpaVar) {
+                                i = rpaVar.indexOfChild(a);
+                            } else {
+                                i = -1;
+                            }
+                            if (this.h.getParent() != rpaVar || (i >= 0 && rpaVar.indexOfChild(this.h) != i - 1)) {
+                                hm.B2(this.h);
+                                if (a != null && a.getParent() == rpaVar) {
+                                    i2 = rpaVar.indexOfChild(a);
+                                } else {
+                                    i2 = -1;
+                                }
+                                zqc zqcVar = this.h;
+                                if (i2 >= 0) {
+                                    rpaVar.addView(zqcVar, i2, dve.e(-1, -1, 80));
+                                } else {
+                                    rpaVar.addView(zqcVar, dve.e(-1, -1, 80));
+                                    Log.w(str, "composer isn't a direct child of the root: overlay on top");
+                                }
+                            }
+                            zqc zqcVar2 = this.h;
+                            ChatActivityEnterView chatActivityEnterView2 = cVar3.a;
+                            int i16 = brb.Pe;
+                            int i17 = ChatActivityEnterView.f8;
+                            zqcVar2.setAccent(chatActivityEnterView2.J0(i16) | (-16777216));
+                            zqc zqcVar3 = this.h;
+                            TextPaint textPaint = zqcVar3.c;
+                            int i18 = brb.d6;
+                            wqb wqbVar = zqcVar3.b;
+                            if (hm.B(brb.v0(i18, wqbVar)) < 0.5f) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            zqcVar3.h0 = z;
+                            int v0 = brb.v0(brb.G6, wqbVar) | (-16777216);
+                            zqcVar3.i0 = v0;
+                            textPaint.setColor(v0);
+                            int i19 = zqcVar3.i0;
+                            zqc.Z1 = i19;
+                            boolean z7 = zqcVar3.h0;
+                            int i20 = zqcVar3.j0;
+                            if (z7) {
+                                f = co2.f(0.12f, i20, -1);
+                            } else {
+                                f = co2.f(0.32f, i20, i19);
+                            }
+                            zqc.Y1 = f;
+                            zqc.a2 = hm.L(7.0f);
+                            TextPaint textPaint2 = zqcVar3.d;
+                            int i21 = zqcVar3.i0;
+                            if (zqcVar3.h0) {
+                                f2 = 0.42f;
+                            } else {
+                                f2 = 0.36f;
+                            }
+                            textPaint2.setColor(brb.p1(f2, i21));
+                            if (Build.VERSION.SDK_INT >= 31 && rha.o() != 0) {
+                                z2 = true;
+                            } else {
+                                z2 = false;
+                            }
+                            zqcVar3.k0 = z2;
+                            zqcVar3.r = 0;
+                            Paint paint = zqcVar3.s;
+                            if (zqcVar3.h0) {
+                                i3 = 0;
+                            } else {
+                                i3 = 335544320;
+                            }
+                            paint.setColor(i3);
+                            zqcVar3.l0 = "";
+                            zqcVar3.z1 = -1;
+                            zqcVar3.m0 = null;
+                            zqcVar3.p0.clear();
+                            zqcVar3.V0 = true;
+                            zqcVar3.E0 = 0.0f;
+                            zqcVar3.D0 = 0.0f;
+                            zqcVar3.F0 = 0.0f;
+                            zqcVar3.G0 = 0.0f;
+                            zqcVar3.I0 = -1.0f;
+                            zqcVar3.H0 = -1.0f;
+                            zqcVar3.K0 = -1.0f;
+                            zqcVar3.M0 = false;
+                            zqcVar3.setStyleIcon(null);
+                            zqcVar3.N0 = false;
+                            zqcVar3.Q0 = false;
+                            zqcVar3.y1 = null;
+                            zqcVar3.Q1 = false;
+                            zqcVar3.A1 = false;
+                            zqcVar3.E1 = null;
+                            zqcVar3.F1.clear();
+                            textPaint.setShader(null);
+                            zqcVar3.T0 = 0L;
+                            zqcVar3.U0 = 0.0f;
+                            zqcVar3.B0 = true;
+                            zqcVar3.Y0 = 0.0f;
+                            zqcVar3.Z0 = 0.0f;
+                            zqcVar3.a1 = true;
+                            zqcVar3.b1 = 1.0f;
+                            zqcVar3.c1 = 0.0f;
+                            zqcVar3.m1 = -1;
+                            Arrays.fill(zqcVar3.n1, 0.0f);
+                            zqcVar3.O = null;
+                            zqcVar3.P = 0.0f;
+                            zqcVar3.Q = 0.0f;
+                            zqcVar3.W = false;
+                            zqcVar3.R.setEmpty();
+                            zqcVar3.setPlaceholder(null);
+                            zqcVar3.q0 = true;
+                            zqcVar3.s0 = SystemClock.uptimeMillis();
+                            zqcVar3.u0 = 0L;
+                            zqcVar3.g0 = 0L;
+                            zqcVar3.setVisibility(0);
+                            zqcVar3.invalidate();
+                            Log.d(str, "overlay shown at index " + rpaVar.indexOfChild(this.h) + "/" + rpaVar.getChildCount());
+                        }
+                    }
+                    zqc zqcVar4 = this.h;
+                    if (zqcVar4 != null) {
+                        zqcVar4.setDetected(this.J);
+                    }
+                    oqc oqcVar6 = this.L;
+                    if (oqcVar6 != null) {
+                        oqcVar6.setDetected(this.J);
+                    }
+                    oqc oqcVar7 = this.L;
+                    if (oqcVar7 != null && this.K && (str3 = this.n0) != null) {
+                        oqcVar7.setLanguage(str3);
+                    }
+                    c();
+                    DictationAsr.V(this.o0);
+                    DictationAsr.i(this.o0);
+                    v();
+                    hm.d3(this.l0, 1500L);
+                }
+            }
+        }
+    }
+
+    public final void v() {
+        long[] jArr = new long[2];
+        String str = null;
+        if (DictationAsr.L(jArr)) {
+            str = nd6.a0(null, null, 2131744948, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d))));
+        }
+        zqc zqcVar = this.h;
+        if (zqcVar != null) {
+            zqcVar.setPlaceholder(str);
+        }
+        oqc oqcVar = this.L;
+        if (oqcVar != null && this.K) {
+            oqcVar.setPlaceholder(str);
+        }
+    }
+
+    public final void w(defpackage.jp3 r24, java.lang.String r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wqc.w(jp3, java.lang.String):void");
+    }
+
+    @Override
+    public final void d(String[] strArr, float[] fArr, int i) {
     }
 }

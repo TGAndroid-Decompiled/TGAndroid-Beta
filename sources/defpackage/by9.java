@@ -1,61 +1,38 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
-public final class by9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lc8 b;
+import java.util.ArrayList;
+public final class by9 implements jy9 {
+    public final nv2 a;
 
-    public by9(lc8 lc8Var, byte b) {
-        this.a = b;
-        this.b = lc8Var;
+    public by9(nv2 nv2Var) {
+        this.a = nv2Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lc8 lc8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) lc8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                ic8 ic8Var = secretMediaViewer.Z;
-                ic8Var.l0 = false;
-                if (ic8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) ic8Var.o0.getLayoutParams()).topMargin = ic8Var.m0;
-                    ic8Var.m0 = -1;
-                    ic8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((SecretMediaViewer) lc8Var.b).Y.setTranslationY(0.0f);
-                return;
+    public final boolean C1(int i) {
+        return true;
+    }
+
+    @Override
+    public final zj6 D0() {
+        return null;
+    }
+
+    @Override
+    public final zj6 a1() {
+        return null;
+    }
+
+    @Override
+    public final void p(int i) {
+        nv2 nv2Var = this.a;
+        nv2Var.f();
+        if (i != 0) {
+            nv2Var.F();
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ic8 ic8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = ic8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(ic8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public final void X1(ArrayList arrayList) {
     }
 }

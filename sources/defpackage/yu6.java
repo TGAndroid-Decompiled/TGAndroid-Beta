@@ -1,117 +1,108 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.Message;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
-public final class yu6 implements IBinder.DeathRecipient {
-    public final vo6 a = new vo6(this);
-    public ra3 b;
-    public wo6 c;
-    public final byte d;
-    public final ep e;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.List;
+public final class yu6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Uri a;
+    public final String b;
+    public final vu6 c;
+    public final pu6 d;
+    public final List e;
+    public final String f;
+    public final kq5 g;
+    public final long h;
 
-    public yu6(ep epVar, byte b) {
-        this.d = b;
-        this.e = epVar;
+    static {
+        String str = ifc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
     }
 
-    public final void a(MediaMetadataCompat mediaMetadataCompat) {
-        byte b = this.d;
-        MediaDescriptionCompat mediaDescriptionCompat = null;
-        ep epVar = this.e;
-        switch (b) {
-            case 0:
-                bv6 bv6Var = (bv6) epVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                bv6Var.m0 = mediaDescriptionCompat;
-                bv6Var.r();
-                bv6Var.q(false);
-                return;
-            default:
-                wv6 wv6Var = (wv6) epVar;
-                if (mediaMetadataCompat != null) {
-                    mediaDescriptionCompat = mediaMetadataCompat.a();
-                }
-                wv6Var.c0 = mediaDescriptionCompat;
-                wv6Var.f();
-                wv6Var.k();
-                return;
+    public yu6(Uri uri, String str, vu6 vu6Var, pu6 pu6Var, List list, String str2, kq5 kq5Var, long j2) {
+        this.a = uri;
+        this.b = hi7.n(str);
+        this.c = vu6Var;
+        this.d = pu6Var;
+        this.e = list;
+        this.f = str2;
+        this.g = kq5Var;
+        hq5 p2 = kq5.p();
+        for (int i2 = 0; i2 < kq5Var.size(); i2++) {
+            cv6 cv6Var = (cv6) kq5Var.get(i2);
+            ?? obj = new Object();
+            obj.a = cv6Var.a;
+            obj.b = cv6Var.b;
+            obj.c = cv6Var.c;
+            obj.d = cv6Var.d;
+            obj.e = cv6Var.e;
+            obj.f = cv6Var.f;
+            obj.g = cv6Var.g;
+            p2.c(new cv6(obj));
         }
+        p2.f();
+        this.h = j2;
     }
 
-    public final void b(PlaybackStateCompat playbackStateCompat) {
-        switch (this.d) {
-            case 0:
-                bv6 bv6Var = (bv6) this.e;
-                bv6Var.l0 = playbackStateCompat;
-                bv6Var.q(false);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void binderDied() {
-        e(8, null, null);
-    }
-
-    public final void d() {
-        byte b = this.d;
-        ep epVar = this.e;
-        switch (b) {
-            case 0:
-                bv6 bv6Var = (bv6) epVar;
-                um4 um4Var = bv6Var.j0;
-                if (um4Var != null) {
-                    um4Var.e0(bv6Var.k0);
-                    bv6Var.j0 = null;
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof yu6) {
+                yu6 yu6Var = (yu6) obj;
+                if (this.a.equals(yu6Var.a) && Objects.equals(this.b, yu6Var.b) && Objects.equals(this.c, yu6Var.c) && Objects.equals(this.d, yu6Var.d) && this.e.equals(yu6Var.e) && Objects.equals(this.f, yu6Var.f) && this.g.equals(yu6Var.g) && this.h == yu6Var.h) {
+                    return true;
                 }
-                return;
-            default:
-                wv6 wv6Var = (wv6) epVar;
-                um4 um4Var2 = wv6Var.a0;
-                if (um4Var2 != null) {
-                    um4Var2.e0(wv6Var.b0);
-                    wv6Var.a0 = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    public final void e(int i, Object obj, Bundle bundle) {
-        ra3 ra3Var = this.b;
-        if (ra3Var != null) {
-            Message obtainMessage = ra3Var.obtainMessage(i, obj);
-            obtainMessage.setData(bundle);
-            obtainMessage.sendToTarget();
-        }
-    }
-
-    public final void f(Handler handler) {
-        if (handler == null) {
-            ra3 ra3Var = this.b;
-            if (ra3Var != null) {
-                ra3Var.b = false;
-                ra3Var.removeCallbacksAndMessages(null);
-                this.b = null;
-                return;
+                return false;
             }
-            return;
+            return false;
         }
-        ra3 ra3Var2 = new ra3(this, handler.getLooper());
-        this.b = ra3Var2;
-        ra3Var2.b = true;
+        return true;
     }
 
-    public final void c(PlaybackStateCompat playbackStateCompat) {
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = this.a.hashCode() * 31;
+        int i2 = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i3 = (hashCode4 + hashCode) * 31;
+        vu6 vu6Var = this.c;
+        if (vu6Var == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = vu6Var.hashCode();
+        }
+        int i4 = (i3 + hashCode2) * 31;
+        pu6 pu6Var = this.d;
+        if (pu6Var == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = pu6Var.hashCode();
+        }
+        int hashCode5 = (this.e.hashCode() + ((i4 + hashCode3) * 31)) * 31;
+        String str2 = this.f;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        }
+        return (int) (((this.g.hashCode() + ((hashCode5 + i2) * 31)) * 31 * 31) + this.h);
     }
 }

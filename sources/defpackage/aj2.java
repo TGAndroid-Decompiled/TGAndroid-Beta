@@ -1,21 +1,20 @@
 package defpackage;
+public abstract class aj2 extends h2 {
+    public static final tk3 e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class aj2 extends c4 {
-    public static final Parcelable.Creator<aj2> CREATOR = new g31((byte) 9);
-    public final boolean a;
-
-    public aj2(boolean z) {
-        this.a = z;
+    static {
+        x94 x94Var = new x94(aj2.class, "ChunkOffsetBox.java");
+        e = x94Var.e(x94Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        bye.s(parcel, r);
+    public final String toString() {
+        t1d b = x94.b(e, this, this);
+        te9.a().getClass();
+        te9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        h3b h3bVar = (h3b) this;
+        bq1.r(x94.b(h3b.h, h3bVar, h3bVar));
+        return mk9.l(sb, h3bVar.f.length, "]");
     }
 }

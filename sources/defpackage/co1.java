@@ -1,33 +1,41 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class co1 implements View.OnClickListener {
+public final class co1 implements hh7 {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final zv1 b;
 
-    public co1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
+    public co1(zv1 zv1Var, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = zv1Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(int i) {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                if (zv1Var.getParentActivity() != null && zv1Var.fragmentView != null && i > 0) {
+                    d41.b0(zv1Var).m(c41.r, i, 0, 0, zv1Var.Ca).j();
+                    return;
+                }
                 return;
             case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
-            case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                zv1 zv1Var2 = this.b;
+                if (i == 0) {
+                    zv1Var2.E6 = false;
+                    zv1Var2.X9();
+                    return;
+                }
+                zv1Var2.J(i, 0, 0, 0, false, true);
                 return;
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                return;
+                if (i == 0) {
+                    zv1Var.Ad(true);
+                    return;
+                } else {
+                    zv1Var.finishFragment();
+                    return;
+                }
         }
     }
 }

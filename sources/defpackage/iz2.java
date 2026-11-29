@@ -1,45 +1,146 @@
 package defpackage;
-public abstract class iz2 {
-    public static final float[][] a = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
-    public static final float[][] b = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
-    public static final float[] c = {95.047f, 100.0f, 108.883f};
-    public static final float[][] d = {new float[]{0.41233894f, 0.35762063f, 0.18051042f}, new float[]{0.2126f, 0.7152f, 0.0722f}, new float[]{0.01932141f, 0.11916382f, 0.9503448f}};
 
-    public static int a(float f) {
-        float f2;
-        if (f < 1.0f) {
-            return -16777216;
-        }
-        if (f > 99.0f) {
-            return -1;
-        }
-        float f3 = (f + 16.0f) / 116.0f;
-        if (f > 8.0f) {
-            f2 = f3 * f3 * f3;
-        } else {
-            f2 = f / 903.2963f;
-        }
-        float f4 = f3 * f3 * f3;
-        if (f4 <= 0.008856452f) {
-            f4 = ((f3 * 116.0f) - 16.0f) / 903.2963f;
-        }
-        float f5 = f4;
-        float[] fArr = c;
-        return vm2.e(f5 * fArr[0], f2 * fArr[1], f4 * fArr[2]);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class iz2 extends Drawable {
+    public final byte a = 0;
+    public final TextPaint b;
+    public String c;
+    public final RectF d;
+    public float e;
+    public final Paint f;
+    public final Object g;
+
+    public iz2(wt9 wt9Var) {
+        this.g = wt9Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Paint(1);
+        String M0 = nd6.M0(2131743094, null);
+        this.c = M0;
+        this.d = new RectF();
+        textPaint.setTextSize(hm.L(11.0f));
+        textPaint.setTypeface(hm.o());
+        textPaint.setColor(-1);
+        this.e = textPaint.measureText(M0);
     }
 
-    public static float b(int i) {
-        float pow;
-        float f = i / 255.0f;
-        if (f <= 0.04045f) {
-            pow = f / 12.92f;
-        } else {
-            pow = (float) Math.pow((f + 0.055f) / 1.055f, 2.4000000953674316d);
+    @Override
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        Object obj = this.g;
+        Paint paint = this.f;
+        RectF rectF = this.d;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+                canvas.drawRoundRect(rectF, hm.L(12.0f), hm.L(12.0f), (TextPaint) paint);
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(hm.L(2.0f) + bounds.left, hm.L(1.0f) + bounds.top, drawable.getIntrinsicWidth() + hm.L(2.0f) + bounds.left, drawable.getIntrinsicHeight() + hm.L(1.0f) + getBounds().top);
+                drawable.draw(canvas);
+                String str = this.c;
+                if (str != null) {
+                    canvas.drawText(str, hm.L(16.5f) + bounds.left, hm.L(13.0f) + bounds.top, textPaint);
+                    return;
+                }
+                return;
+            default:
+                Rect bounds2 = getBounds();
+                int i = bounds2.left;
+                int L = hm.L(6.0f) + bounds2.left;
+                float f = this.e;
+                rectF.set(hm.L(6.0f) + i, bounds2.top, mk9.w(16.0f, (int) Math.ceil(f), L), bounds2.bottom);
+                wt9 wt9Var = (wt9) obj;
+                paint.setColor(co2.f(wt9Var.x0, -12761513, -1163700));
+                canvas.drawRoundRect(rectF, hm.L(9.0f), hm.L(9.0f), paint);
+                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+                canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), rectF.centerY() - ((fontMetrics.ascent + fontMetrics.descent) / 2.0f), textPaint);
+                if (wt9Var.w0) {
+                    paint.setColor(-1163700);
+                    canvas.drawCircle(rectF.right + hm.L(10.0f), rectF.centerY(), hm.L(4.0f), paint);
+                    return;
+                }
+                return;
         }
-        return pow * 100.0f;
     }
 
-    public static float c() {
-        return ((float) Math.pow(0.5689655172413793d, 3.0d)) * 100.0f;
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return hm.L(18.0f);
+            default:
+                return hm.L(18.0f);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        int i;
+        switch (this.a) {
+            case 0:
+                return (int) (hm.L(23.0f) + this.e);
+            default:
+                int w = mk9.w(16.0f, (int) Math.ceil(this.e), hm.L(6.0f));
+                if (((wt9) this.g).w0) {
+                    i = hm.L(14.0f);
+                } else {
+                    i = 0;
+                }
+                return w + i;
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -1;
+            default:
+                return -3;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    public iz2(Context context) {
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        this.d = new RectF();
+        textPaint.setColor(-1);
+        textPaint.setTypeface(hm.o());
+        textPaint.setTextSize(hm.L(12.0f));
+        textPaint2.setColor(-6915073);
+        this.g = context.getDrawable(2131231933);
     }
 }

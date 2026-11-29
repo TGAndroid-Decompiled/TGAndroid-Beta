@@ -3,19 +3,19 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import java.io.Serializable;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_agent;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.m;
-public final class m0 implements fd, nr7, l8, ay2, s69, eq7, fq7, x66, qy9, h22, on5, zbc, hj, ry4 {
+public final class m0 implements fe, st7, k8, gz2, j99, pfc, pc, ks7, ls7, v86, j1a, i32, jp5, bfc, hk {
     public final byte a;
     public final Object b;
 
@@ -25,193 +25,127 @@ public final class m0 implements fd, nr7, l8, ay2, s69, eq7, fq7, x66, qy9, h22,
     }
 
     @Override
-    public final boolean C(View view) {
-        return false;
+    public final void A() {
+        pn pnVar = (pn) this.b;
+        pnVar.b();
+        pnVar.e();
     }
 
     @Override
-    public final void H() {
-        pm pmVar = (pm) this.b;
-        pmVar.b();
-        pmVar.f();
+    public final void G(int i, Drawable drawable) {
+        byte b = this.a;
     }
 
     @Override
-    public final l2d S(View view, l2d l2dVar) {
-        zc zcVar;
+    public final t5d R(View view, t5d t5dVar) {
+        zd zdVar;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 1:
                 ActionBarLayout actionBarLayout = (ActionBarLayout) obj;
                 Drawable drawable = ActionBarLayout.w1;
-                mq5 H0 = hl.H0(l2dVar, false);
-                mq5 H02 = hl.H0(l2dVar, true);
+                gs5 H0 = hm.H0(t5dVar, false);
+                gs5 H02 = hm.H0(t5dVar, true);
                 actionBarLayout.u1 = H0;
                 actionBarLayout.v1 = H02;
-                actionBarLayout.t1 = l2dVar;
+                actionBarLayout.t1 = t5dVar;
                 int childCount = actionBarLayout.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    actionBarLayout.m(actionBarLayout.getChildAt(i), l2dVar);
+                    actionBarLayout.m(actionBarLayout.getChildAt(i), t5dVar);
                 }
-                return l2d.b;
+                return t5d.b;
             default:
-                vh4 vh4Var = (vh4) obj;
-                vh4Var.getClass();
-                mq5 H03 = hl.H0(l2dVar, false);
-                tb0 tb0Var = (tb0) vh4Var.d;
-                if (tb0Var == view && (zcVar = tb0Var.b) != null) {
-                    zcVar.setPadding(H03.a, H03.b, H03.c, H03.d);
+                bj4 bj4Var = (bj4) obj;
+                bj4Var.getClass();
+                gs5 H03 = hm.H0(t5dVar, false);
+                tc0 tc0Var = (tc0) bj4Var.d;
+                if (tc0Var == view && (zdVar = tc0Var.b) != null) {
+                    zdVar.setPadding(H03.a, H03.b, H03.c, H03.d);
                 }
-                return l2d.b;
+                return t5d.b;
         }
     }
 
     @Override
     public final void a(int i, ArrayList arrayList) {
-        hl.d3(new a30((p1) this.b, arrayList, (byte) 4), 100L);
+        hm.d3(new x30((p1) this.b, arrayList, (byte) 5), 100L);
     }
 
     @Override
     public final void b(int i) {
-        xd xdVar = (xd) this.b;
+        xe xeVar = (xe) this.b;
         if (i == 0) {
-            xdVar.run();
+            xeVar.run();
         }
     }
 
     @Override
-    public final void d(float r8, float r9, int r10, android.view.View r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.d(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final void e(boolean z) {
+    public final void d(boolean z) {
         m mVar = (m) this.b;
-        tw twVar = mVar.M.L;
-        if (twVar != null) {
+        sx sxVar = mVar.M.L;
+        if (sxVar != null) {
             mVar.h = true;
-            twVar.a(true);
+            sxVar.a(true);
         }
     }
 
     @Override
-    public final void g(float f) {
-        cu cuVar = (cu) this.b;
-        r47 r47Var = cuVar.N;
-        if (r47Var == null) {
-            return;
-        }
-        r47Var.b0 = f;
-        MediaController.z().k0(cuVar.N, f);
-    }
-
-    @Override
-    public final void i(hq7 hq7Var, int i) {
-        si siVar = (si) this.b;
+    public final void e(ns7 ns7Var, int i) {
+        sj sjVar = (sj) this.b;
         try {
             if (i == 0) {
-                siVar.setText(ob6.M0(2131751399, null));
+                sjVar.setText(nd6.M0(2131751367, null));
             } else {
-                siVar.setText(ob6.M0(2131745268, null));
+                sjVar.setText(nd6.M0(2131745236, null));
             }
         } catch (Exception unused) {
         }
     }
 
     @Override
-    public final void k(int i) {
-        boolean z;
-        byte b;
-        eg0 eg0Var = (eg0) this.b;
-        vy4 vy4Var = eg0Var.a;
-        jy4 jy4Var = eg0Var.g;
-        if (Build.VERSION.SDK_INT >= 31 && jy4Var != null) {
-            ArrayList arrayList = jy4Var.a;
-            if (eg0Var.l || vy4.f().a) {
-                if (vsd.a(i, 4) || vsd.a(i, 2)) {
-                    fz4 e = vy4Var.e();
-                    ViewGroup viewGroup = eg0Var.n;
-                    if (viewGroup != null) {
-                        e.b(viewGroup.getY(), eg0Var.m.getWidth(), eg0Var.n.getY() + eg0Var.n.getHeight());
-                    }
-                    jy4Var.b = e.b;
-                    while (jy4Var.b > arrayList.size()) {
-                        arrayList.add(new hy4(arrayList.size()));
-                    }
-                    for (int i2 = 0; i2 < jy4Var.b; i2++) {
-                        hy4 hy4Var = (hy4) arrayList.get(i2);
-                        hy4Var.a.set(e.c(i2));
-                        hy4Var.b(jy4Var.m, jy4Var.n, jy4Var.o);
-                        hy4Var.c(jy4Var.k);
-                        int i3 = jy4Var.p;
-                        int i4 = jy4Var.q;
-                        int i5 = jy4Var.r;
-                        int i6 = jy4Var.s;
-                        hy4Var.u = i3;
-                        hy4Var.v = i4;
-                        hy4Var.w = i5;
-                        hy4Var.x = i6;
-                    }
-                }
-                jy4Var.c = eg0Var.o;
-                jy4Var.d = eg0Var.m;
-                byte b2 = 1;
-                if (vy4Var.j > 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                boolean z2 = !z;
-                if (jy4Var.l != z2) {
-                    jy4Var.l = z2;
-                    if (!z) {
-                        b = 5;
-                    } else {
-                        b = 1;
-                    }
-                    jy4Var.m = b;
-                    if (!z) {
-                        b2 = 10;
-                    }
-                    jy4Var.n = b2;
-                    jy4Var.o = Math.max((int) b, (int) b2);
-                    for (int i7 = 0; i7 < jy4Var.b; i7++) {
-                        ((hy4) arrayList.get(i7)).b(jy4Var.m, jy4Var.n, jy4Var.o);
-                    }
-                    jy4Var.f();
-                }
-                int i8 = vy4Var.k;
-                int i9 = vy4Var.l;
-                jy4Var.t = i8;
-                jy4Var.u = i9;
-                jy4Var.f();
-                jy4Var.e();
-                Runnable runnable = eg0Var.j;
-                if (runnable != null) {
-                    runnable.run();
-                }
+    public final void g(float f) {
+        bv bvVar = (bv) this.b;
+        s67 s67Var = bvVar.N;
+        if (s67Var == null) {
+            return;
+        }
+        s67Var.b0 = f;
+        MediaController.z().k0(bvVar.N, f);
+    }
+
+    @Override
+    public final void h(float r8, float r9, int r10, android.view.View r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.h(float, float, int, android.view.View):void");
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        kc kcVar = (kc) this.b;
+        ebc ebcVar = (ebc) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        if (!kcVar.l2 && ebcVar.d == 1) {
+            Object obj3 = ebcVar.H;
+            if (obj3 instanceof TL_agent.agentProvider) {
+                TL_agent.agentProvider agentprovider = (TL_agent.agentProvider) obj3;
+                kcVar.k2 = agentprovider;
+                kcVar.g2.setText("");
+                kcVar.d1(false);
+                kcVar.j2.i(nd6.a0(null, null, 2131754290, agentprovider.title), false, true);
+                kcVar.e1();
+                kcVar.b2.g3.O(false);
+                kcVar.Z1.b(1, true);
+                hm.d3(new gc(kcVar, (byte) 1), 250L);
             }
         }
-    }
-
-    @Override
-    public final void l(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 3:
-                ((j9) obj).a(j, true);
-                return;
-            default:
-                ((l9) obj).b(j);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
     }
 
     @Override
@@ -220,33 +154,123 @@ public final class m0 implements fd, nr7, l8, ay2, s69, eq7, fq7, x66, qy9, h22,
     }
 
     @Override
-    public final void o(KeyEvent keyEvent) {
-        n8 n8Var;
-        s7 s7Var = (s7) this.b;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = s7Var.d) != null && n8Var.isShowing()) {
-            s7Var.d.d(true);
+    public final void o(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 3:
+                ((i9) obj).a(j, true);
+                return;
+            default:
+                ((k9) obj).b(j);
+                return;
         }
     }
 
     @Override
-    public final void r(ImageReceiver imageReceiver) {
+    public final void q(KeyEvent keyEvent) {
+        m8 m8Var;
+        r7 r7Var = (r7) this.b;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = r7Var.d) != null && m8Var.isShowing()) {
+            r7Var.d.d(true);
+        }
+    }
+
+    @Override
+    public final void t(ImageReceiver imageReceiver) {
         byte b = this.a;
     }
 
     @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final boolean u(View view) {
+        return false;
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
-            case 21:
+            case 0:
+                s0 s0Var = (s0) obj;
+                l11 g = ieVar.g(-1, true, true);
+                g.d();
+                TL_aicompose.deleteTone deletetone = new TL_aicompose.deleteTone();
+                deletetone.tone = TL_aicompose.InputAiComposeTone.from(s0Var.e2);
+                ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(deletetone, new lc((byte) 0), new p(s0Var, g, ieVar, (byte) 2));
+                return;
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 8:
+            case 9:
+            case 11:
+            case 17:
+            default:
+                ((vz) obj).run();
+                return;
+            case 6:
+                cc ccVar = (cc) obj;
+                ccVar.getClass();
+                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
+                updatestarrefprogram.bot = ccVar.getMessagesController().p1(ccVar.S);
+                updatestarrefprogram.commission_permille = 0;
+                ie ieVar2 = new ie(3, null, ccVar.getParentActivity());
+                ieVar2.q(150L);
+                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, ieVar2, (byte) 0));
+                return;
+            case 7:
+                ((pb) obj).run();
+                return;
+            case 10:
+                ie ieVar3 = (ie) obj;
+                DialogInterface.OnCancelListener onCancelListener = ieVar3.K;
+                if (onCancelListener != null) {
+                    onCancelListener.onCancel(ieVar3);
+                }
+                ieVar3.dismiss();
+                return;
+            case 12:
+                ((ju) obj).run();
+                return;
+            case 13:
+                ((uf) obj).run();
+                return;
+            case 14:
+                ((vf) obj).run();
+                return;
+            case 15:
+                ((pf3) obj).run();
+                return;
+            case 16:
+                ((h72) obj).run();
+                ieVar.dismiss();
+                return;
+            case 18:
+                ((xf2) obj).run();
+                return;
+            case 19:
+                ((rb7) obj).run();
+                return;
+        }
+    }
+
+    @Override
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 23:
                 ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-                duration.addUpdateListener(new g0((yx) obj, (byte) 8));
+                duration.addUpdateListener(new g0((yy) obj, (byte) 9));
                 duration.start();
                 return;
             default:
-                de0 de0Var = (de0) obj;
+                df0 df0Var = (df0) obj;
                 if (z && !z2) {
-                    de0Var.a();
+                    df0Var.a();
                     return;
                 }
                 return;
@@ -254,90 +278,16 @@ public final class m0 implements fd, nr7, l8, ay2, s69, eq7, fq7, x66, qy9, h22,
     }
 
     @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                s0 s0Var = (s0) obj;
-                l01 g = idVar.g(-1, true, true);
-                g.d();
-                TL_aicompose.deleteTone deletetone = new TL_aicompose.deleteTone();
-                deletetone.tone = TL_aicompose.InputAiComposeTone.from(s0Var.e2);
-                ConnectionsManager.getInstance(s0Var.a).sendRequestTyped(deletetone, new ic((byte) 0), new p(s0Var, g, idVar, (byte) 2));
-                return;
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 9:
-            case 15:
-            default:
-                ((wy) obj).run();
-                return;
-            case 6:
-                cc ccVar = (cc) obj;
-                ccVar.getClass();
-                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = ccVar.getMessagesController().o1(ccVar.S);
-                updatestarrefprogram.commission_permille = 0;
-                id idVar2 = new id(3, null, ccVar.getParentActivity());
-                idVar2.q(150L);
-                ccVar.getConnectionsManager().sendRequest(updatestarrefprogram, new qb(ccVar, idVar2, (byte) 0));
-                return;
-            case 7:
-                ((pb) obj).run();
-                return;
-            case 8:
-                id idVar3 = (id) obj;
-                DialogInterface.OnCancelListener onCancelListener = idVar3.K;
-                if (onCancelListener != null) {
-                    onCancelListener.onCancel(idVar3);
-                }
-                idVar3.dismiss();
-                return;
-            case 10:
-                ((kt) obj).run();
-                return;
-            case 11:
-                ((te) obj).run();
-                return;
-            case 12:
-                ((ue) obj).run();
-                return;
-            case 13:
-                ((ge3) obj).run();
-                return;
-            case 14:
-                ((e62) obj).run();
-                idVar.dismiss();
-                return;
-            case 16:
-                ((re2) obj).run();
-                return;
-            case 17:
-                ((o97) obj).run();
-                return;
-        }
-    }
-
-    @Override
     public final void y(int i, int i2, boolean z) {
         int i3;
-        a70 a70Var = (a70) this.b;
+        z70 z70Var = (z70) this.b;
         int i4 = i * 60;
         if (i == 0) {
             i3 = 71;
         } else {
             i3 = 70;
         }
-        a70Var.H(i4, i3);
-    }
-
-    @Override
-    public final void z(int i, Drawable drawable) {
-        byte b = this.a;
+        z70Var.D(i4, i3);
     }
 
     @Override
@@ -351,24 +301,24 @@ public final class m0 implements fd, nr7, l8, ay2, s69, eq7, fq7, x66, qy9, h22,
     private final void s(ImageReceiver imageReceiver) {
     }
 
-    private final void t(ImageReceiver imageReceiver) {
+    private final void x(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final void h(float f) {
+    public final void i(float f) {
     }
 
     @Override
-    public final void j(boolean z) {
+    public final void k(boolean z) {
     }
 
     private final void f(int i, Drawable drawable) {
     }
 
-    private final void q(int i, Drawable drawable) {
+    private final void j(int i, Drawable drawable) {
     }
 
     @Override
-    public final void u(View view, float f, float f2) {
+    public final void r(View view, float f, float f2) {
     }
 }

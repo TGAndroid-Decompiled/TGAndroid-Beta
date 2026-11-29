@@ -1,161 +1,136 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class wq7 {
-    public transient Object[] a;
-    public transient int[] b;
-    public transient int c;
-    public transient int[] d;
-    public transient long[] e;
-    public transient float f;
-    public transient int g;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class wq7 extends View implements tqb {
+    public final Paint a;
+    public final Paint b;
+    public final mn c;
+    public final io d;
+    public int e;
+    public float f;
+    public ValueAnimator h;
 
-    public final void a(int i) {
-        if (i > this.e.length) {
-            f(i);
-        }
-        if (i >= this.g) {
-            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
-        }
-    }
-
-    public final int b(Object obj) {
-        int c = c(obj);
-        if (c == -1) {
-            return 0;
-        }
-        return this.b[c];
-    }
-
-    public final int c(Object obj) {
-        int b = yne.b(obj);
-        int[] iArr = this.d;
-        int i = iArr[(iArr.length - 1) & b];
-        while (i != -1) {
-            long j = this.e[i];
-            if (((int) (j >>> 32)) == b && tue.a(obj, this.a[i])) {
-                return i;
-            }
-            i = (int) j;
-        }
-        return -1;
-    }
-
-    public final void d(int i) {
-        boolean z;
-        if (i >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.e("Initial capacity must be non-negative", z);
-        int max = Math.max(i, 2);
-        int highestOneBit = Integer.highestOneBit(max);
-        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
-            highestOneBit = 1073741824;
-        }
-        int[] iArr = new int[highestOneBit];
-        Arrays.fill(iArr, -1);
-        this.d = iArr;
+    public wq7(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        r53 r53Var = r53.h;
+        this.c = new mn(this, 0L, 320L, r53Var);
+        io ioVar = new io(false, true, true);
+        this.d = ioVar;
         this.f = 1.0f;
-        this.a = new Object[i];
-        this.b = new int[i];
-        long[] jArr = new long[i];
-        Arrays.fill(jArr, -1L);
-        this.e = jArr;
-        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
+        paint.setColor(brb.w0(null, brb.Fi, false));
+        paint2.setColor(brb.w0(null, brb.h5, false));
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(hm.L(4.0f));
+        ioVar.setCallback(this);
+        ioVar.n(0.35f, 200L, r53Var);
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = ioVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(hm.L(0.24f));
+        textPaint.setStrokeJoin(Paint.Join.ROUND);
+        ioVar.w(hm.L(13.3f));
+        ioVar.u(brb.w0(null, brb.Ji, false));
+        ioVar.N = hm.L(64.0f);
+        ioVar.b = 1;
     }
 
-    public final void e(int i, Object obj) {
-        long j;
-        if (i > 0) {
-            long[] jArr = this.e;
-            Object[] objArr = this.a;
-            int[] iArr = this.b;
-            int b = yne.b(obj);
-            int[] iArr2 = this.d;
-            int length = (iArr2.length - 1) & b;
-            int i2 = this.c;
-            int i3 = iArr2[length];
-            if (i3 == -1) {
-                iArr2[length] = i2;
-                j = 4294967295L;
+    public final boolean a(int i) {
+        String str;
+        int i2 = this.e;
+        boolean z = false;
+        if (i2 != i) {
+            if (i2 < i) {
+                z = true;
+            }
+            this.e = i;
+            if (i > 0) {
+                str = String.valueOf(i);
             } else {
-                while (true) {
-                    long j2 = jArr[i3];
-                    j = 4294967295L;
-                    if (((int) (j2 >>> 32)) == b && tue.a(obj, objArr[i3])) {
-                        int i4 = iArr[i3];
-                        iArr[i3] = i;
-                        return;
-                    }
-                    int i5 = (int) j2;
-                    if (i5 == -1) {
-                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
-                        break;
-                    }
-                    i3 = i5;
-                }
+                str = "";
             }
-            int i6 = Integer.MAX_VALUE;
-            if (i2 != Integer.MAX_VALUE) {
-                int i7 = i2 + 1;
-                int length2 = this.e.length;
-                if (i7 > length2) {
-                    int max = Math.max(1, length2 >>> 1) + length2;
-                    if (max >= 0) {
-                        i6 = max;
-                    }
-                    if (i6 != length2) {
-                        f(i6);
-                    }
+            this.d.t(str, true, true);
+            if (z) {
+                ValueAnimator valueAnimator = this.h;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.h = null;
                 }
-                this.e[i2] = (b << 32) | j;
-                this.a[i2] = obj;
-                this.b[i2] = i;
-                this.c = i7;
-                if (i2 >= this.g) {
-                    g(this.d.length << 1);
-                    return;
-                }
-                return;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.h = ofFloat;
+                ofFloat.addUpdateListener(new ah4(this, (byte) 29));
+                this.h.addListener(new zb5(this, (byte) 20));
+                b10.o(2.0f, this.h);
+                this.h.setDuration(200L);
+                this.h.start();
             }
-            grb.i("Cannot contain more than Integer.MAX_VALUE elements!");
-            return;
         }
-        lq5.j(uh9.k(i, "count must be positive but was: "));
+        return z;
     }
 
-    public final void f(int i) {
-        this.a = Arrays.copyOf(this.a, i);
-        this.b = Arrays.copyOf(this.b, i);
-        long[] jArr = this.e;
-        int length = jArr.length;
-        long[] copyOf = Arrays.copyOf(jArr, i);
-        if (i > length) {
-            Arrays.fill(copyOf, length, i, -1L);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.e > 0) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        this.e = copyOf;
+        float e = this.c.e(false, f);
+        canvas.save();
+        float f2 = this.f;
+        canvas.scale(f2 * e, f2 * e, getWidth() / 2.0f, getHeight() / 2.0f);
+        io ioVar = this.d;
+        float N = hm.N(12.66f) + ioVar.c();
+        float N2 = hm.N(20.3f);
+        RectF rectF = hm.P;
+        rectF.set((getWidth() - N) / 2.0f, (getHeight() - N2) / 2.0f, (getWidth() + N) / 2.0f, (getHeight() + N2) / 2.0f);
+        int i = (int) (e * 255.0f);
+        Paint paint = this.b;
+        paint.setAlpha(i);
+        canvas.drawRoundRect(rectF, hm.L(30.0f), hm.L(30.0f), paint);
+        Paint paint2 = this.a;
+        paint2.setAlpha(i);
+        canvas.drawRoundRect(rectF, hm.L(30.0f), hm.L(30.0f), paint2);
+        canvas.save();
+        canvas.translate(0.0f, -hm.L(1.0f));
+        ioVar.setBounds(0, 0, getWidth(), getHeight());
+        ioVar.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final void g(int i) {
-        if (this.d.length >= 1073741824) {
-            this.g = Integer.MAX_VALUE;
-            return;
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setColor(brb.w0(null, brb.Fi, false));
+            this.b.setColor(brb.w0(null, brb.h5, false));
+            invalidate();
+        } catch (Exception e) {
+            fd4.g(e, true);
         }
-        int i2 = ((int) (i * this.f)) + 1;
-        int[] iArr = new int[i];
-        Arrays.fill(iArr, -1);
-        long[] jArr = this.e;
-        int i3 = i - 1;
-        for (int i4 = 0; i4 < this.c; i4++) {
-            int i5 = (int) (jArr[i4] >>> 32);
-            int i6 = i5 & i3;
-            int i7 = iArr[i6];
-            iArr[i6] = i4;
-            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.d && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        this.g = i2;
-        this.d = iArr;
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

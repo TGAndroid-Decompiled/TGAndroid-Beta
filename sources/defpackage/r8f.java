@@ -1,12 +1,28 @@
 package defpackage;
-public final class r8f {
-    public final Long a;
-    public final daf b;
-    public final Boolean c;
 
-    public r8f(htd htdVar) {
-        this.a = (Long) htdVar.b;
-        this.b = (daf) htdVar.c;
-        this.c = (Boolean) htdVar.d;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class r8f {
+    public static boolean a(yda ydaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof nld) {
+            collection = ((nld) collection).zza();
+        }
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > ydaVar.size()) {
+            Iterator<E> it = ydaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= ydaVar.remove(obj);
+        }
+        return z;
     }
 }

@@ -1,23 +1,21 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public abstract class omc {
-    public static final int[] a;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
+public final class omc implements EglBase14.Context {
+    public final EGLContext a;
 
-    static {
-        int[] iArr = new int[RendererCommon.ScalingType.values().length];
-        a = iArr;
-        try {
-            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
+    public omc(EGLContext eGLContext) {
+        this.a = eGLContext;
+    }
+
+    @Override
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
+    }
+
+    @Override
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

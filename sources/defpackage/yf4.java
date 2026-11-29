@@ -1,16 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class yf4 extends y46 {
-    public final of2 r;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class yf4 extends FrameLayout {
+    public ImageView a;
+    public TextView b;
+    public int c;
+    public boolean d;
+    public Boolean e;
 
-    public yf4(of2 of2Var, Context context) {
-        super(context);
-        this.r = of2Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        TextView textView = this.b;
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), brb.j0);
+        }
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.a89 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf4.g(android.view.View, a89):void");
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(48.0f), 1073741824));
     }
 }

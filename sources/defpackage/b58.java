@@ -1,43 +1,71 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class b58 implements pcc {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
+public final class b58 extends AnimatorListenerAdapter {
     public final byte a;
-    public final o68 b;
+    public final boolean b;
+    public final p c;
 
-    public b58(o68 o68Var, byte b) {
+    public b58(p pVar, boolean z, byte b) {
         this.a = b;
-        this.b = o68Var;
+        this.c = pVar;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        o68 o68Var = this.b;
+        p pVar = this.c;
         switch (b) {
             case 0:
-                o68Var.getClass();
-                o68Var.u3 = ((Long) obj).longValue();
-                h58 h58Var = o68Var.L1;
-                if (h58Var != null) {
-                    h58Var.P(true);
-                    o68Var.L1.K2();
-                }
-                o68Var.h0(true);
-                return;
-            default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus == null) {
-                    lcb lcbVar = o68Var.t0;
-                    if (lcbVar != null) {
-                        lcbVar.k1 = false;
-                        lcbVar.U();
-                        return;
-                    }
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
                     return;
                 }
-                o68Var.s3 = tL_premium_boostsStatus;
-                uc7.s1(o68Var.m2).G0().b(o68Var.l1, tL_premium_boostsStatus, new v35(o68Var, tL_premium_boostsStatus, (byte) 18));
+                return;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.V.setVisibility(4);
+                        return;
+                    }
+                }
                 return;
         }
     }

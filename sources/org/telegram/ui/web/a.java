@@ -10,56 +10,56 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements pcc {
-    public final psb a;
+public final class a implements rfc {
+    public final rvb a;
     public final boolean[] b;
-    public final qsb c;
-    public final rxc d;
-    public final pcc e;
+    public final svb c;
+    public final z0d d;
+    public final rfc e;
 
-    public a(psb psbVar, boolean[] zArr, qsb qsbVar, rxc rxcVar, pcc pccVar) {
-        this.a = psbVar;
+    public a(rvb rvbVar, boolean[] zArr, svb svbVar, z0d z0dVar, rfc rfcVar) {
+        this.a = rvbVar;
         this.b = zArr;
-        this.c = qsbVar;
-        this.d = rxcVar;
-        this.e = pccVar;
+        this.c = svbVar;
+        this.d = z0dVar;
+        this.e = rfcVar;
     }
 
     @Override
     public final void a(Object obj) {
-        psb psbVar = this.a;
+        rvb rvbVar = this.a;
         boolean[] zArr = this.b;
-        qsb qsbVar = this.c;
-        rxc rxcVar = this.d;
-        pcc pccVar = this.e;
+        svb svbVar = this.c;
+        z0d z0dVar = this.d;
+        rfc rfcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        qsb.a(psbVar);
+        svb.a(rvbVar);
         if (zArr[0]) {
             return;
         }
-        psb d = qsb.d(qsbVar, "readHTML");
-        String str = rxcVar.a;
-        final hu0 hu0Var = new hu0(d, zArr, qsbVar, rxcVar, pccVar, (byte) 9);
+        rvb d = svb.d(svbVar, "readHTML");
+        String str = z0dVar.a;
+        final hv0 hv0Var = new hv0(d, zArr, svbVar, z0dVar, rfcVar, (byte) 9);
         if (inputStream == null) {
-            hu0Var.a(null);
+            hv0Var.a(null);
             return;
         }
         Context context = LaunchActivity.H1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
-        Activity W = hl.W(context);
+        Activity W = hm.W(context);
         if (W == null) {
-            hu0Var.a(null);
+            hv0Var.a(null);
             return;
         }
         View rootView = W.findViewById(16908290).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            hu0Var.a(null);
+            hv0Var.a(null);
             return;
         }
-        final ir8 ir8Var = new ir8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(ir8Var);
+        final xt8 xt8Var = new xt8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(xt8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements pcc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new mxc(rxcVar, inputStream));
+        webView.setWebViewClient(new u0d(z0dVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        ir8Var.addView(webView, tre.c(-1.0f, -1));
+        xt8Var.addView(webView, dve.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                hl.c3(new uwa(zArr2, webView, ir8Var, str2, hu0Var, (byte) 11));
+                hm.c3(new pza(zArr2, webView, xt8Var, str2, hv0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

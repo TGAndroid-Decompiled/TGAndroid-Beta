@@ -1,16 +1,18 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public interface qu4 {
-    void H();
+import java.util.ArrayList;
+import java.util.Comparator;
+public final class qu4 implements Comparator {
+    public final byte a;
+    public final ArrayList b;
 
-    boolean onDown(MotionEvent motionEvent);
+    public qu4(ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = arrayList;
+    }
 
-    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    void onLongPress(MotionEvent motionEvent);
-
-    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
-
-    boolean onSingleTapUp(MotionEvent motionEvent);
+    @Override
+    public final int compare(java.lang.Object r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qu4.compare(java.lang.Object, java.lang.Object):int");
+    }
 }

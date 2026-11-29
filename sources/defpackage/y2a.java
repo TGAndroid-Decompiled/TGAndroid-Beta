@@ -1,38 +1,36 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class y2a implements View.OnKeyListener {
-    public boolean a;
-    public final HashSet b;
-    public final Runnable c;
-    public final b3a d;
+public final class y2a extends View {
+    public final byte a;
+    public final Integer b;
 
-    public y2a(b3a b3aVar, HashSet hashSet, Runnable runnable) {
-        this.d = b3aVar;
-        this.b = hashSet;
-        this.c = runnable;
+    public y2a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        b3a b3aVar = this.d;
-        ArrayList arrayList = b3aVar.e;
-        if (i == 67) {
-            boolean z = true;
-            if (keyEvent.getAction() == 0) {
-                if (b3aVar.b.length() != 0) {
-                    z = false;
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
                 }
-                this.a = z;
-                return false;
-            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                b3aVar.a((zc5) c00.g(1, arrayList), this.b, this.c);
-                return true;
-            }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

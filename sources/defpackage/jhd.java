@@ -1,3 +1,4 @@
 package defpackage;
-public final class jhd extends ko9 {
+public abstract class jhd {
+    public static final i7f a = new i7f((byte) 19);
 }

@@ -1,59 +1,61 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class ml0 implements nl0, b86, xx6, ot2, NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ml0 {
+    public static long u = 1;
+    public final long a;
+    public TL_iv.PageBlock b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public n27 g;
+    public ArrayList h;
+    public boolean i;
+    public final ArrayList j;
+    public final ArrayList k;
+    public int l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public long t;
 
-    public ml0(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public ml0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
+        this.j = new ArrayList();
+        this.k = new ArrayList();
+        this.b = pageBlock;
+        this.c = i;
+        this.d = i2;
+        this.a = j;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 4:
-                ((og8) obj).J(this.b, this.c);
-                return;
-            default:
-                ((og8) obj).s0(this.b, this.c);
-                return;
+    public final boolean a() {
+        if (this.c > 0 && this.e) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void b(ww6 ww6Var, int i) {
-        ww6Var.c(i, this.b, this.c);
-    }
-
-    @Override
-    public final Object call(long j) {
-        Boolean lambda$startAecDump$10;
-        lambda$startAecDump$10 = PeerConnectionFactory.lambda$startAecDump$10(this.b, this.c, j);
-        return lambda$startAecDump$10;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 1:
-                ((bg8) obj).M(this.b, this.c);
-                return;
-            default:
-                ((bg8) obj).M(this.b, this.c);
-                return;
+    public final boolean b() {
+        if (this.c > 0) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final int l(vnb vnbVar, boolean z) {
-        if (z) {
-            return this.b;
+    public final boolean c() {
+        if (this.d > 0) {
+            return true;
         }
-        return this.c;
+        return false;
+    }
+
+    public ml0(org.telegram.tgnet.tl.TL_iv.PageBlock r7, int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ml0.<init>(org.telegram.tgnet.tl.TL_iv$PageBlock, int, int):void");
     }
 }

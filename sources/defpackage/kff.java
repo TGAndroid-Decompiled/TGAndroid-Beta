@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class kff {
+public final class kff extends e7d implements ajf {
 }

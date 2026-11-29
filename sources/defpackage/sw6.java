@@ -1,20 +1,39 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class sw6 {
-    public final long a;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class sw6 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final View d;
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if ((obj instanceof sw6) && this.a == ((sw6) obj).a && vue.a(null, null)) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    public sw6(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
+    @Override
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                zw6.o(i2 - ((int) ((i2 - i) * f)), view);
+                return;
+            default:
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = ux6.k0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                return;
+        }
     }
 }

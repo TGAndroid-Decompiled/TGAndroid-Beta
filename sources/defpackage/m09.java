@@ -1,53 +1,52 @@
 package defpackage;
-public class m09 {
-    public static final m09 d = new m09(0, 0, (byte) 0);
-    public final byte a;
-    public int b;
-    public int c;
 
-    public m09(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class m09 extends c4 {
+    public static final Parcelable.Creator<m09> CREATOR = new vcd((byte) 28);
+    public final p09 a;
+    public final t61 b;
 
-    public final int a() {
-        int i = this.c;
-        if (i != 2) {
-            if (i != 5) {
-                if (i != 29) {
-                    if (i != 42) {
-                        if (i != 22) {
-                            if (i != 23) {
-                                return 0;
-                            }
-                            return 15;
-                        }
-                        return 1073741824;
-                    }
-                    return 16;
-                }
-                return 12;
+    public m09(String str, int i) {
+        hze.h(str);
+        try {
+            this.a = p09.a(str);
+            try {
+                this.b = t61.a(i);
+            } catch (s61 e) {
+                throw new IllegalArgumentException(e);
             }
-            return 11;
+        } catch (o09 e2) {
+            throw new IllegalArgumentException(e2);
         }
-        return 10;
     }
 
-    public final int b() {
-        return this.b | this.c;
+    public final boolean equals(Object obj) {
+        if (obj instanceof m09) {
+            m09 m09Var = (m09) obj;
+            if (this.a.equals(m09Var.a) && this.b.equals(m09Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(m09.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return uh9.l(sb, this.c, "]");
-            default:
-                return super.toString();
-        }
+        return b10.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        this.a.getClass();
+        m1f.l(parcel, 2, "public-key");
+        m1f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        m1f.s(parcel, r);
     }
 }

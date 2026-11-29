@@ -1,8 +1,7 @@
 package defpackage;
-public abstract class nld {
-    public static final int a = 0;
 
-    static {
-        nld.class.getClassLoader();
-    }
+import java.util.Collection;
+import java.util.Set;
+public interface nld extends Collection {
+    Set zza();
 }

@@ -1,15 +1,31 @@
 package defpackage;
 
-import android.app.Activity;
 import android.view.View;
-public interface yq5 {
-    void G(no6 no6Var, oec oecVar, boolean z, int i, boolean z2, long j);
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class yq5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public t49 c;
+    public LinearLayout d;
 
-    int getClassGuid();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(80.0f), 1073741824));
+    }
 
-    View getFragmentView();
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
 
-    Activity getParentActivity();
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 
-    boolean y();
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        asb.q(textView);
+        textView.setTextColor(i);
+    }
 }

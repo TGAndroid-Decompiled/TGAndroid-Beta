@@ -1,16 +1,34 @@
 package defpackage;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
 public final class dcc {
-    public final byte a;
+    public ccc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
 
-    public dcc(byte b) {
-        this.a = b;
+    public final boolean a() {
+        return !this.c.isEmpty();
     }
 
-    public final java.lang.String a(int r10, int r11, byte[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dcc.a(int, int, byte[]):java.lang.String");
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        hm.c3(new l0c(this, (byte) 10));
     }
 
-    public final int b(java.lang.String r25, byte[] r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dcc.b(java.lang.String, byte[], int, int):int");
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
+        }
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        ((Runnable) hashMap.get(uuid)).run();
+        hm.c3(new l0c(this, (byte) 10));
     }
 }

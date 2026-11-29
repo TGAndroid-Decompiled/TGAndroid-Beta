@@ -1,151 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class yb5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final gk0 f;
-    public final gk0 g;
-    public boolean h;
-    public byte i;
-    public float d = 0.0f;
-    public float j = 0.0f;
+import android.animation.ValueAnimator;
+public final class yb5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final ec5 b;
 
-    public yb5(int i, int i2) {
-        gk0 gk0Var = new gk0(6);
-        this.f = gk0Var;
-        gk0 gk0Var2 = new gk0(8);
-        this.g = gk0Var2;
-        float f = i;
-        gk0Var.a = f;
-        float f2 = i2;
-        gk0Var.b = f2;
-        gk0Var2.a = f;
-        gk0Var2.b = f2;
-        gk0Var.b();
-        gk0Var2.b();
-        int i3 = aob.hh;
-        gk0Var.d.setColor(vm2.o(aob.w0(null, i3, false), 38));
-        gk0Var2.d.setColor(vm2.o(aob.w0(null, i3, false), 38));
+    public yb5(ec5 ec5Var, byte b) {
+        this.a = b;
+        this.b = ec5Var;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        int i;
-        gk0 gk0Var = this.f;
-        Paint paint = gk0Var.d;
-        if (i86.e(512)) {
-            float f3 = (this.a * 0.4f) + 0.8f;
-            if (this.e || this.d != 0.0f) {
-                canvas.save();
-                float interpolation = k43.f.getInterpolation(this.d) * f3;
-                canvas.scale(interpolation, interpolation, f, f2);
-                if (!this.h) {
-                    byte b = this.i;
-                    float f4 = this.j;
-                    if (b != 1) {
-                        if (f4 != 1.0f) {
-                            float f5 = f4 + 0.10666667f;
-                            this.j = f5;
-                            if (f5 > 1.0f) {
-                                this.j = 1.0f;
-                            }
-                        }
-                    } else if (f4 != 0.0f) {
-                        float f6 = f4 - 0.10666667f;
-                        this.j = f6;
-                        if (f6 < 0.0f) {
-                            this.j = 0.0f;
-                        }
-                    }
-                    int w0 = aob.w0(null, aob.hh, false);
-                    if (this.i == 2) {
-                        i = aob.jh;
-                    } else {
-                        i = aob.gh;
-                    }
-                    paint.setColor(vm2.o(vm2.f(this.j, w0, aob.w0(null, i, false)), 38));
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        ec5 ec5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ec5Var.a0 = floatValue;
+                ec5Var.b0.setAlpha(floatValue);
+                ec5Var.a.invalidate();
+                return;
+            default:
+                ac5 ac5Var = ec5Var.a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue2 < 0.5f) {
+                    z = false;
+                } else {
+                    floatValue2 -= 1.0f;
+                    z = true;
                 }
-                gk0Var.e(this.a, 1.0f);
-                gk0Var.a(f, f2, canvas, paint);
-                float f7 = this.a;
-                gk0 gk0Var2 = this.g;
-                gk0Var2.e(f7, 1.0f);
-                gk0Var2.a(f, f2, canvas, paint);
-                canvas.restore();
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
-            }
-        }
-    }
-
-    public final float b() {
-        float interpolation = k43.g.getInterpolation(this.d);
-        return qd4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
-    }
-
-    public final void c(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void d(int i) {
-        this.h = true;
-        this.f.d.setColor(i);
-    }
-
-    public final void e(View view, boolean z) {
-        if (this.e != z) {
-            view.invalidate();
-        }
-        this.e = z;
-    }
-
-    public final void f() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
+                if (z && !ec5Var.I0) {
+                    ec5Var.x0.setAlpha(1.0f);
+                    ec5Var.I0 = true;
+                    ac5Var.d.a();
                 }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        float f5 = this.d;
-        if (z) {
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                }
-            }
-        } else if (f5 != 0.0f) {
-            float f7 = f5 - 0.045714285f;
-            this.d = f7;
-            if (f7 < 0.0f) {
-                this.d = 0.0f;
-            }
+                float f = floatValue2 * 180.0f;
+                ec5Var.x0.setRotationY(f);
+                ac5Var.d.setRotationY(f);
+                return;
         }
     }
 }

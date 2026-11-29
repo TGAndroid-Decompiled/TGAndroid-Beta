@@ -1,42 +1,97 @@
 package defpackage;
-public final class zl7 implements Runnable {
-    public final byte a;
-    public final lm7 b;
-    public final int c;
-    public final r47 d;
 
-    public zl7(int i, r47 r47Var, lm7 lm7Var) {
-        this.a = (byte) 2;
-        this.b = lm7Var;
-        this.d = r47Var;
-        this.c = i;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class zl7 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final mn d;
+    public boolean e;
+
+    public zl7(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new mn(new c97(this, (byte) 7), 200L, r53.g, 0);
+        this.a = b10.e(context, 2131231174);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(hm.N(1.566f));
+        paint.setColor(-1);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Join join = Paint.Join.ROUND;
+        paint.setStrokeJoin(join);
+        paint2.setStyle(style);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStrokeWidth(hm.N(4.5f));
+        paint2.setColor(-65536);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeJoin(join);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        r47 r47Var = this.d;
-        lm7 lm7Var = this.b;
-        switch (b) {
-            case 0:
-                lm7Var.H0(i, r47Var, true);
-                return;
-            case 1:
-                lm7Var.H0(i, r47Var, false);
-                return;
-            default:
-                hl.g(lm7Var.A0(r47Var));
-                d31.b0(lm7Var).k(false).j();
-                lm7Var.D0(lm7Var.m0(i, r47Var, "forward", "copy_link"));
-                return;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+        Drawable drawable = this.a;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float d = this.d.d(this.e);
+        if (d > 0.0f) {
+            float N = hm.N(0.783f);
+            float centerX = (bounds.centerX() - hm.L(9.0f)) + N;
+            float centerY = (bounds.centerY() - hm.L(9.0f)) + N;
+            float L = (hm.L(9.0f) + bounds.centerX()) - N;
+            float L2 = (hm.L(9.0f) + bounds.centerY()) - N;
+            if (this.e) {
+                centerX = hm.R1(L, centerX, d);
+                centerY = hm.R1(L2, centerY, d);
+            } else {
+                L = hm.R1(centerX, L, d);
+                L2 = hm.R1(centerY, L2, d);
+            }
+            float f = L2;
+            float f2 = centerX;
+            float f3 = centerY;
+            float f4 = L;
+            canvas.drawLine(f2, f3, f4, f, this.c);
+            Paint paint = this.b;
+            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
+            canvas.drawLine(f2, f3, f4, f, paint);
         }
+        canvas.restore();
     }
 
-    public zl7(lm7 lm7Var, int i, r47 r47Var, byte b) {
-        this.a = b;
-        this.b = lm7Var;
-        this.c = i;
-        this.d = r47Var;
+    @Override
+    public final int getIntrinsicHeight() {
+        return hm.L(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return hm.L(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

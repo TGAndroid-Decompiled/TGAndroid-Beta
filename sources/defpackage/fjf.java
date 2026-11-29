@@ -1,14 +1,16 @@
 package defpackage;
+
+import android.os.Build;
 public abstract class fjf {
-    public static final ejf a = new Object();
-    public static final ejf b;
+    public static final int a;
 
     static {
-        ejf ejfVar = null;
-        try {
-            ejfVar = (ejf) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
         }
-        b = ejfVar;
+        a = i;
     }
 }

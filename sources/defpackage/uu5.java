@@ -1,55 +1,24 @@
 package defpackage;
-public final class uu5 extends y1 {
-    public final tu5 a = new yi6();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
 
-    public uu5(int i) {
-        this.c = i;
-    }
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class uu5 extends xdc {
+    public final TextView c0;
+    public final TextView d0;
 
-    @Override
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override
-    public final hk0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final qk2 h(mp3 mp3Var) {
-        int i;
-        int i2 = mp3Var.e;
-        String str = mp3Var.a;
-        int length = str.length();
-        if (mp3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 < length) {
-                    if ('$' != str.charAt(i3)) {
-                        i = i3 - i2;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i = length - i2;
-                    break;
-                }
-            }
-            int i4 = this.c;
-            if (i == i4 && dve.b(' ', str, i2 + i4, length) == length) {
-                return new qk2(-1, -1, true);
-            }
-        }
-        return qk2.a(mp3Var.b);
+    public uu5(Context context) {
+        super(context, 6, 0, true);
+        LinearLayout j = mk9.j(context, 1);
+        TextView textView = new TextView(context);
+        this.c0 = textView;
+        te4.w(textView, brb.G6, null, 1, 16.0f);
+        j.addView(textView, dve.r(-2, -2, 5));
+        TextView textView2 = new TextView(context);
+        this.d0 = textView2;
+        asb.X(textView2, brb.z6, null);
+        textView2.setTextSize(1, 13.0f);
+        j.addView(textView2, dve.t(-2, -2, 5, 0, 1, 0, 0));
+        addView(j, dve.d(-2, -2.0f, (nd6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
     }
 }

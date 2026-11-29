@@ -1,29 +1,16 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class p4d {
-    public static final int a = 0;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public final class p4d {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    static {
-        p4d.class.getClassLoader();
+    public p4d(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(uh9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    public static defpackage.p4d a(java.lang.String r38, defpackage.lrb r39, float r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p4d.a(java.lang.String, lrb, float):p4d");
     }
 }

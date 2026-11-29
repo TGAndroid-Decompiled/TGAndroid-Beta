@@ -1,108 +1,38 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import java.util.Arrays;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class mu0 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Date;
+import org.telegram.ui.Components.RadioButton;
+public final class mu0 extends FrameLayout {
+    public final String a;
+    public final RadioButton b;
+    public final boolean c;
 
-    public mu0(rv0 rv0Var, boolean[] zArr, pv0 pv0Var, String str) {
-        this.a = (byte) 0;
-        this.c = rv0Var;
-        this.b = zArr;
-        this.d = pv0Var;
-        this.e = str;
+    public mu0(nu0 nu0Var, boolean z, Context context) {
+        super(context);
+        this.a = nu0Var.a;
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(hm.L(20.0f));
+        asb.O(radioButton, brb.D5, brb.E5, null);
+        addView(radioButton, dve.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView b = k3f.b(context, 16.0f, brb.G6, true, null);
+        b.setText(nu0Var.c);
+        addView(b, dve.t(-1, -2, 7, 62, 9, 8, 0));
+        TextView b2 = k3f.b(context, 14.0f, brb.y6, false, null);
+        b2.setText(nd6.a0(null, null, 2131752942, nd6.a0(null, null, 2131742382, nd6.T(nu0Var.d / 1000), nd6.D0().o0().format(new Date(nu0Var.d / 1000)))));
+        addView(b2, dve.t(-1, -2, 7, 62, 32, 8, 0));
+        this.c = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        boolean[] zArr = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                rv0 rv0Var = (rv0) obj3;
-                pv0 pv0Var = (pv0) obj2;
-                String str = (String) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    rv0Var.u(pv0Var, "requested_chat_failed", rv0.x(str, "req_id"));
-                    return;
-                }
-                return;
-            case 1:
-                TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) obj3;
-                nx0[] nx0VarArr = (nx0[]) obj2;
-                nx0[] nx0VarArr2 = (nx0[]) obj;
-                zArr[0] = true;
-                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
-                if (inputtonconnectoauthsession != null) {
-                    Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
-                    inputtonconnectoauthsessionArr[0] = null;
-                }
-                nx0 nx0Var = nx0VarArr[0];
-                if (nx0Var != null) {
-                    nx0Var.dismiss();
-                    nx0VarArr[0] = null;
-                }
-                uq7.a = null;
-                nx0 nx0Var2 = nx0VarArr2[0];
-                if (nx0Var2 != null) {
-                    nx0Var2.dismiss();
-                    nx0VarArr2[0] = null;
-                    return;
-                }
-                return;
-            case 2:
-                pcc pccVar = (pcc) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                icc iccVar = (icc) obj;
-                if (pccVar != null && !zArr[0]) {
-                    pccVar.a(Boolean.FALSE);
-                    if (!zArr2[0]) {
-                        iccVar.a("cancelled", 0L);
-                        zArr2[0] = true;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                pcc pccVar2 = (pcc) obj3;
-                boolean[] zArr3 = (boolean[]) obj2;
-                pcc pccVar3 = (pcc) obj;
-                if (pccVar2 != null && !zArr[0]) {
-                    pccVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && pccVar3 != null) {
-                        pccVar3.a("cancelled");
-                        zArr3[0] = true;
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(hm.L(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, brb.j0);
         }
-    }
-
-    public mu0(jxa jxaVar, pcc pccVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
-        this.a = b;
-        this.c = pccVar;
-        this.b = zArr;
-        this.d = zArr2;
-        this.e = obj;
-    }
-
-    public mu0(boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, nx0[] nx0VarArr, nx0[] nx0VarArr2) {
-        this.a = (byte) 1;
-        this.b = zArr;
-        this.c = inputtonconnectoauthsessionArr;
-        this.d = nx0VarArr;
-        this.e = nx0VarArr2;
     }
 }

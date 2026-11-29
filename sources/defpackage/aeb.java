@@ -1,18 +1,32 @@
 package defpackage;
+public final class aeb implements ul4 {
+    public final seb a;
 
-import android.graphics.Bitmap;
-public final class aeb {
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+    public aeb(seb sebVar) {
+        this.a = sebVar;
+    }
 
-    public aeb(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    @Override
+    public final void setInvert(float f) {
+        boolean z;
+        seb sebVar = this.a;
+        reb rebVar = sebVar.n;
+        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
+        boolean z2 = false;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        hm.j3(rebVar, z);
+        reb rebVar2 = sebVar.n;
+        if (i > 0) {
+            z2 = true;
+        }
+        hm.m3(rebVar2, z2);
+    }
+
+    @Override
+    public final void invalidate() {
     }
 }

@@ -1,16 +1,19 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class i5d implements m5d, IInterface {
-    public final IBinder a;
-
-    public i5d(IBinder iBinder) {
-        this.a = iBinder;
+public final class i5d extends h5d {
+    public i5d() {
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public void c(int i, gs5 gs5Var) {
+        this.c.setInsets(s5d.a(i), gs5Var.d());
+    }
+
+    @Override
+    public void i(int i, boolean z) {
+        this.c.setVisible(s5d.a(i), z);
+    }
+
+    public i5d(t5d t5dVar) {
+        super(t5dVar);
     }
 }

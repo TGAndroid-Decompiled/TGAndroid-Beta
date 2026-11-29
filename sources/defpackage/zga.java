@@ -1,63 +1,72 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class zga extends zo {
-    public final byte c;
-    public final Object d;
-    public final ViewGroup e;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class zga extends vm3 {
+    public final aha n;
 
-    public zga(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public zga(aha ahaVar, Context context, int i, wqb wqbVar) {
+        super(i, wqbVar, context, true, true);
+        this.n = ahaVar;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                zha zhaVar = (zha) obj;
-                j79 adapter = zhaVar.n.getAdapter();
-                eja ejaVar = (eja) viewGroup;
-                yia yiaVar = ejaVar.L;
-                if (adapter == yiaVar) {
-                    if (yiaVar.d(i) != 2) {
-                        return 1;
-                    }
-                    return zhaVar.r.J;
-                } else if (ejaVar.y1(adapter) == -1) {
-                    return 1;
+    public final void t(xa9 xa9Var, int i) {
+        TLRPC.Chat chat;
+        boolean z;
+        String str;
+        yh5 yh5Var = (yh5) xa9Var.a;
+        dha dhaVar = this.n.L;
+        TLRPC.User user = null;
+        if (dhaVar.c2 || dhaVar.d2) {
+            int i2 = brb.eh;
+            int i3 = brb.Wg;
+            asb.X(yh5Var.b, i2, null);
+            yh5Var.I = i3;
+            yh5Var.w.b(brb.B5, i3, brb.C5);
+        }
+        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) iu6.d0(dhaVar.a).j1.get(i);
+        TLRPC.Peer peer = tL_topPeer.peer;
+        long j = peer.user_id;
+        if (j != 0) {
+            user = ye7.t1(dhaVar.a).Y1(Long.valueOf(tL_topPeer.peer.user_id));
+            chat = null;
+        } else {
+            long j2 = peer.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                chat = ye7.t1(dhaVar.a).N0(Long.valueOf(tL_topPeer.peer.channel_id));
+            } else {
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    chat = ye7.t1(dhaVar.a).N0(Long.valueOf(tL_topPeer.peer.chat_id));
                 } else {
-                    ((bja) adapter).getClass();
-                    return 1;
+                    chat = null;
+                    j = 0;
                 }
-            case 1:
-                o9c o9cVar = (o9c) obj;
-                l9c l9cVar = ((q9c) viewGroup).g3;
-                if (l9cVar == null) {
-                    return o9cVar.J;
-                }
-                b8c G = l9cVar.G(i);
-                if (G != null && (i2 = G.v) != -1) {
-                    return i2;
-                }
-                return o9cVar.J;
-            default:
-                o9c o9cVar2 = (o9c) obj;
-                l9c l9cVar2 = ((q9c) viewGroup).g3;
-                if (l9cVar2 == null) {
-                    return o9cVar2.J;
-                }
-                b8c G2 = l9cVar2.G(i);
-                if (G2 != null && (i3 = G2.v) != -1) {
-                    return i3;
-                }
-                return o9cVar2.J;
+            }
+        }
+        boolean z2 = false;
+        if (j == yh5Var.getDialogId()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        yh5Var.setTag(Long.valueOf(j));
+        if (user != null) {
+            str = nec.k(user, true);
+        } else if (chat != null) {
+            str = chat.title;
+        } else {
+            str = "";
+        }
+        yh5Var.a(j, true, str);
+        if (dhaVar.P1.h(j) >= 0) {
+            z2 = true;
+        }
+        if (yh5Var.x) {
+            yh5Var.w.a(z2, z);
         }
     }
 }

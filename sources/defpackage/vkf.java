@@ -1,10 +1,16 @@
 package defpackage;
-public final class vkf extends p9f {
-    public final boolean i(Object obj) {
-        if (p9f.f.d(this, null, p9f.h)) {
-            p9f.d(this);
-            return true;
-        }
-        return false;
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class vkf implements IInterface {
+    public final IBinder a;
+
+    public vkf(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

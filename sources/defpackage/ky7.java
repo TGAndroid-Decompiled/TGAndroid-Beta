@@ -1,14 +1,28 @@
 package defpackage;
-public final class ky7 extends if0 {
-    public static final int w = 0;
-    public byte s;
+public final class ky7 implements Runnable {
+    public final byte a;
+    public final wdb b;
 
-    @Override
-    public final boolean b() {
-        return true;
+    public ky7(wdb wdbVar, byte b) {
+        this.a = b;
+        this.b = wdbVar;
     }
 
-    public int getSelectedType() {
-        return this.s;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        wdb wdbVar = this.b;
+        switch (b) {
+            case 0:
+                az7 az7Var = wdbVar.e2;
+                if (az7Var != null) {
+                    az7Var.J0();
+                    return;
+                }
+                return;
+            default:
+                wdbVar.u2.q1.setVisibility(8);
+                return;
+        }
     }
 }

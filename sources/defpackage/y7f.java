@@ -1,17 +1,10 @@
 package defpackage;
 public final class y7f {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof y7f)) {
-            return true;
-        }
-        return false;
-    }
+    public static final y7f c = new Object();
+    public volatile Thread a;
+    public volatile y7f b;
 
-    public final int hashCode() {
-        return -1705342425;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
+    public y7f() {
+        ycf.f.b(this, Thread.currentThread());
     }
 }

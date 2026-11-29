@@ -1,25 +1,24 @@
 package defpackage;
-public final class ek2 {
-    public final String a;
-    public final String b;
+public final class ek2 implements tpa {
+    public final ck2 a;
+    public final gk2 b;
 
-    public ek2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public ek2(gk2 gk2Var, ck2 ck2Var) {
+        this.b = gk2Var;
+        this.a = ck2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ek2) {
-            ek2 ek2Var = (ek2) obj;
-            if (this.a.equals(ek2Var.a) && this.b.equals(ek2Var.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    @Override
+    public final void l(int i) {
+        gk2 gk2Var = this.b;
+        gk2Var.t1 = i;
+        gk2Var.F0(true);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final void n() {
+        int measuredHeight = this.b.n1.getMeasuredHeight();
+        ck2 ck2Var = this.a;
+        ck2Var.z(0 - ck2Var.getScrollX(), measuredHeight - ck2Var.getScrollY(), false);
     }
 }

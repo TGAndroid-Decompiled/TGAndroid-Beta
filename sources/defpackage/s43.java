@@ -1,200 +1,289 @@
 package defpackage;
 
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodSubtype;
-import java.util.Currency;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class s43 {
-    public final int a;
-    public final c b;
-    public boolean c;
-    public TL_wallet.currencyRates d;
-    public String e = "en";
-    public String f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Crop.CropAreaView;
+public abstract class s43 extends FrameLayout {
+    public boolean E;
+    public final heb a;
+    public final mn b;
+    public final mn c;
+    public final r43 d;
+    public final FrameLayout e;
+    public final p43 f;
+    public final a53 h;
+    public final FrameLayout n;
+    public float r;
+    public final int[] s;
+    public final int[] w;
+    public final b53 x;
+    public zab y;
 
-    public s43(c cVar) {
-        this.b = cVar;
-        this.a = cVar.a;
-        try {
-            this.f = a.b.getSharedPreferences("gram_wallet", 0).getString("currency", g());
-        } catch (Exception e) {
-            cc4.e("[gram-wallet] failed to load currency prefs", e);
-        }
-        if (!TextUtils.equals(g(), "USD")) {
-            f();
-        }
-    }
+    public s43(Context context, heb hebVar) {
+        super(context);
+        this.r = 0.0f;
+        this.s = new int[2];
+        this.w = new int[2];
+        this.x = new Object();
+        this.a = hebVar;
+        r43 r43Var = new r43(this, context);
+        this.d = r43Var;
+        r53 r53Var = r53.h;
+        this.b = new mn(r43Var, 0L, 320L, r53Var);
+        this.c = new mn(this, 0L, 360L, r53Var);
+        p43 p43Var = new p43(this, context, (byte) 0);
+        this.f = p43Var;
+        p43Var.setListener(new jcd(this, (byte) 23));
+        addView(p43Var);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, dve.e(-1, -1, 119));
+        a53 a53Var = new a53(context);
+        this.h = a53Var;
+        a53Var.setListener(new q43(this, (byte) 0));
+        frameLayout.addView(a53Var, dve.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.n = frameLayout2;
+        frameLayout.addView(frameLayout2, dve.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        ht2.t(textView, 1, 14.0f);
+        textView.setBackground(brb.f0(-12763843, 0, -1));
+        textView.setTextColor(-1);
+        textView.setText(nd6.M0(2131752538, null));
+        textView.setPadding(hm.L(12.0f), 0, hm.L(12.0f), 0);
+        frameLayout2.addView(textView, dve.e(-2, -1, 115));
+        textView.setOnClickListener(new View.OnClickListener(this) {
+            public final s43 b;
 
-    public static void a(LinkedHashSet linkedHashSet, String str) {
-        if (!TextUtils.isEmpty(str)) {
-            try {
-                Currency currency = Currency.getInstance(new Locale("", str.toUpperCase(Locale.US)));
-                if (currency != null) {
-                    linkedHashSet.add(currency.getCurrencyCode());
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                s43 s43Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((deb) s43Var).F.l0(-1, false, true);
+                        return;
+                    case 1:
+                        s43Var.f.l(true);
+                        a53 a53Var2 = s43Var.h;
+                        a53Var2.setRotated(false);
+                        a53Var2.setMirrored(false);
+                        a53Var2.b(0.0f);
+                        s43Var.d.invalidate();
+                        return;
+                    default:
+                        zab zabVar = s43Var.y;
+                        if (zabVar != null) {
+                            zabVar.m0 = new dq6();
+                            s43Var.f.a(s43Var.y.m0);
+                            zab zabVar2 = s43Var.y;
+                            zabVar2.m0.z = zabVar2.Q;
+                        }
+                        ((deb) s43Var).F.l0(-1, false, true);
+                        return;
                 }
-            } catch (IllegalArgumentException unused) {
             }
-        }
+        });
+        TextView textView2 = new TextView(context);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(hm.o());
+        textView2.setBackground(brb.f0(-12763843, 0, -1));
+        textView2.setTextColor(-1);
+        textView2.setText(nd6.M0(2131751629, null));
+        textView2.setPadding(hm.L(12.0f), 0, hm.L(12.0f), 0);
+        frameLayout2.addView(textView2, dve.e(-2, -1, 113));
+        textView2.setOnClickListener(new View.OnClickListener(this) {
+            public final s43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                s43 s43Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((deb) s43Var).F.l0(-1, false, true);
+                        return;
+                    case 1:
+                        s43Var.f.l(true);
+                        a53 a53Var2 = s43Var.h;
+                        a53Var2.setRotated(false);
+                        a53Var2.setMirrored(false);
+                        a53Var2.b(0.0f);
+                        s43Var.d.invalidate();
+                        return;
+                    default:
+                        zab zabVar = s43Var.y;
+                        if (zabVar != null) {
+                            zabVar.m0 = new dq6();
+                            s43Var.f.a(s43Var.y.m0);
+                            zab zabVar2 = s43Var.y;
+                            zabVar2.m0.z = zabVar2.Q;
+                        }
+                        ((deb) s43Var).F.l0(-1, false, true);
+                        return;
+                }
+            }
+        });
+        TextView textView3 = new TextView(context);
+        textView3.setTextSize(1, 14.0f);
+        textView3.setTypeface(hm.o());
+        textView3.setBackground(brb.f0(-12763843, 0, -1));
+        textView3.setTextColor(-15098625);
+        textView3.setText(nd6.M0(2131744310, null));
+        textView3.setPadding(hm.L(12.0f), 0, hm.L(12.0f), 0);
+        frameLayout2.addView(textView3, dve.e(-2, -1, 117));
+        textView3.setOnClickListener(new View.OnClickListener(this) {
+            public final s43 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                s43 s43Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((deb) s43Var).F.l0(-1, false, true);
+                        return;
+                    case 1:
+                        s43Var.f.l(true);
+                        a53 a53Var2 = s43Var.h;
+                        a53Var2.setRotated(false);
+                        a53Var2.setMirrored(false);
+                        a53Var2.b(0.0f);
+                        s43Var.d.invalidate();
+                        return;
+                    default:
+                        zab zabVar = s43Var.y;
+                        if (zabVar != null) {
+                            zabVar.m0 = new dq6();
+                            s43Var.f.a(s43Var.y.m0);
+                            zab zabVar2 = s43Var.y;
+                            zabVar2.m0.z = zabVar2.Q;
+                        }
+                        ((deb) s43Var).F.l0(-1, false, true);
+                        return;
+                }
+            }
+        });
     }
 
-    public static void b(LinkedHashSet linkedHashSet, InputMethodSubtype inputMethodSubtype) {
-        String str;
-        if (inputMethodSubtype != null && "keyboard".equals(inputMethodSubtype.getMode())) {
-            if (Build.VERSION.SDK_INT >= 24) {
-                str = inputMethodSubtype.getLanguageTag();
-            } else {
-                str = null;
-            }
-            if (TextUtils.isEmpty(str)) {
-                str = inputMethodSubtype.getLocale();
-            }
-            if (!TextUtils.isEmpty(str)) {
-                c(linkedHashSet, Locale.forLanguageTag(str.replace('_', '-')));
-            }
+    public int getCurrentHeight() {
+        zab zabVar = this.y;
+        if (zabVar == null) {
+            return 1;
         }
+        int i = zabVar.Q;
+        heb hebVar = this.a;
+        if (i != 90 && i != 270) {
+            return hebVar.getContentHeight();
+        }
+        return hebVar.getContentWidth();
     }
 
-    public static void c(LinkedHashSet linkedHashSet, Locale locale) {
-        if (locale == null) {
+    public int getCurrentWidth() {
+        zab zabVar = this.y;
+        if (zabVar == null) {
+            return 1;
+        }
+        int i = zabVar.Q;
+        heb hebVar = this.a;
+        if (i != 90 && i != 270) {
+            return hebVar.getContentWidth();
+        }
+        return hebVar.getContentHeight();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    public float getAppearProgress() {
+        return this.r;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.f.setBottomPadding(hm.L(116.0f) + this.e.getPaddingBottom());
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    public void setAppearProgress(float f) {
+        if (Math.abs(this.r - f) < 0.001f) {
             return;
         }
-        String country = locale.getCountry();
-        if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-            country = ULocale.addLikelySubtags(ULocale.forLocale(locale)).getCountry();
-        }
-        a(linkedHashSet, country);
+        this.r = f;
+        r43 r43Var = this.d;
+        r43Var.setAlpha(f);
+        r43Var.invalidate();
+        p43 p43Var = this.f;
+        CropAreaView cropAreaView = p43Var.a;
+        CropAreaView cropAreaView2 = p43Var.a;
+        cropAreaView.setDimAlpha(0.5f * f);
+        cropAreaView2.setFrameAlpha(f);
+        cropAreaView2.invalidate();
+        this.a.invalidate();
     }
 
-    public static String d(String str, Locale locale) {
-        if (TextUtils.isEmpty(str)) {
-            return str;
+    public void setEntry(zab zabVar) {
+        b53 b53Var;
+        boolean z;
+        if (zabVar == null) {
+            return;
         }
-        int i = 0;
-        while (i < str.length()) {
-            int codePointAt = str.codePointAt(i);
-            int charCount = Character.charCount(codePointAt) + i;
-            if (Character.isLetter(codePointAt)) {
-                return str.substring(0, i) + str.substring(i, charCount).toUpperCase(locale) + str.substring(charCount);
-            }
-            i = charCount;
+        this.y = zabVar;
+        this.E = false;
+        p43 p43Var = this.f;
+        p43Var.K = true;
+        getLocationOnScreen(this.s);
+        int[] iArr = this.w;
+        heb hebVar = this.a;
+        hebVar.getLocationOnScreen(iArr);
+        dq6 dq6Var = zabVar.m0;
+        if (dq6Var == null) {
+            dq6Var = null;
         }
-        return str;
-    }
-
-    public static TL_wallet.currencyRate e() {
-        TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
-        currencyrate.currency = "USD";
-        currencyrate.rate = 1.0d;
-        currencyrate.title = ob6.M0(2131742798, null);
-        currencyrate.symbol = "$";
-        currencyrate.thousandsSeparator = ",";
-        currencyrate.decimalSeparator = ".";
-        currencyrate.symbolLeft = true;
-        currencyrate.spaceBetween = false;
-        currencyrate.dropZeros = false;
-        currencyrate.exp = 2;
-        return currencyrate;
-    }
-
-    public final TL_wallet.currencyRates f() {
-        String str;
-        if (this.d == null) {
-            if (this.c) {
-                return null;
-            }
-            this.c = true;
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_wallet.getCurrencyRates(), new ic((byte) 0), new n82(this, (byte) 16));
-        } else {
-            Locale locale = ob6.D0().y;
-            if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
-                str = "en";
+        p43Var.p(zabVar.Q, this.x, dq6Var);
+        float rotation = p43Var.getRotation();
+        a53 a53Var = this.h;
+        a53Var.setRotation(rotation);
+        mn mnVar = this.b;
+        if (dq6Var != null) {
+            a53Var.b(dq6Var.d);
+            if (dq6Var.k != 0) {
+                z = true;
             } else {
-                str = locale.getLanguage();
+                z = false;
             }
-            if (!TextUtils.equals(this.e, str)) {
-                boolean equals = TextUtils.equals(str, "en");
-                for (int i = 0; i < this.d.rates.size(); i++) {
-                    TL_wallet.currencyRate currencyrate = this.d.rates.get(i);
-                    if (currencyrate != null) {
-                        currencyrate.translatedTitle = null;
-                        if (!equals && !TextUtils.isEmpty(currencyrate.currency)) {
-                            try {
-                                currencyrate.translatedTitle = d(Currency.getInstance(currencyrate.currency).getDisplayName(locale), locale);
-                            } catch (IllegalArgumentException unused) {
-                            }
-                        }
-                    }
-                }
-                this.e = str;
-            }
+            a53Var.setRotated(z);
+            a53Var.setMirrored(dq6Var.l);
+            mnVar.f(dq6Var.l, false);
+        } else {
+            a53Var.b(0.0f);
+            a53Var.setRotated(false);
+            a53Var.setMirrored(false);
+            mnVar.getClass();
+            mnVar.e(false, 0.0f);
         }
-        return this.d;
-    }
-
-    public final String g() {
-        String str = this.f;
-        if (str == null) {
-            return "USD";
-        }
-        return str;
-    }
-
-    public final double h() {
-        String g = g();
-        if (TextUtils.equals(g, "USD")) {
-            return 1.0d;
-        }
-        if (this.d != null) {
-            for (int i = 0; i < this.d.rates.size(); i++) {
-                TL_wallet.currencyRate currencyrate = this.d.rates.get(i);
-                if (TextUtils.equals(currencyrate.currency, g)) {
-                    return currencyrate.rate;
-                }
-            }
-            return 0.0d;
-        }
-        return 0.0d;
-    }
-
-    public final String i() {
-        String g = g();
-        TL_wallet.currencyRates f = f();
-        if (f != null) {
-            for (int i = 0; i < f.rates.size(); i++) {
-                TL_wallet.currencyRate currencyrate = f.rates.get(i);
-                if (TextUtils.equals(currencyrate.currency, g)) {
-                    if (TextUtils.isEmpty(currencyrate.translatedTitle)) {
-                        return currencyrate.title;
-                    }
-                    return currencyrate.translatedTitle;
-                }
-            }
-            return "";
-        }
-        return "";
-    }
-
-    public final TL_wallet.currencyRate j() {
-        String g = g();
-        if (this.d == null) {
-            if (TextUtils.equals(g, "USD")) {
-                return e();
-            }
-            return null;
-        }
-        for (int i = 0; i < this.d.rates.size(); i++) {
-            TL_wallet.currencyRate currencyrate = this.d.rates.get(i);
-            if (TextUtils.equals(currencyrate.currency, g)) {
-                return currencyrate;
-            }
-        }
-        return null;
+        p43Var.r(false);
+        this.c.e(true, b53Var.i);
+        r43 r43Var = this.d;
+        r43Var.setVisibility(0);
+        r43Var.invalidate();
+        hebVar.setCropEditorDrawing(this);
     }
 }

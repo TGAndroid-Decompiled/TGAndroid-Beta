@@ -1,31 +1,39 @@
 package defpackage;
-public final class by6 implements py6 {
-    public final byte a;
-    public final qy6 b;
-    public final long c;
+public abstract class by6 {
+    public abstract void e(gy6 gy6Var);
 
-    public by6(qy6 qy6Var, long j, byte b) {
-        this.a = b;
-        this.b = qy6Var;
-        this.c = j;
+    public void h(iy6 iy6Var, gy6 gy6Var, int i) {
+        g(gy6Var);
     }
 
-    @Override
-    public final void a(xw6 xw6Var) {
-        byte b = this.a;
-        long j = this.c;
-        qy6 qy6Var = this.b;
-        switch (b) {
-            case 0:
-                yx6 yx6Var = qy6Var.j;
-                yx6Var.t();
-                yx6Var.t.W((int) j);
-                return;
-            default:
-                yx6 yx6Var2 = qy6Var.j;
-                yx6Var2.t();
-                yx6Var2.t.g(j);
-                return;
-        }
+    public void j(iy6 iy6Var, gy6 gy6Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(gy6 gy6Var) {
+    }
+
+    public void f(gy6 gy6Var) {
+    }
+
+    public void g(gy6 gy6Var) {
+    }
+
+    public void k(gy6 gy6Var) {
+    }
+
+    public void l(ky6 ky6Var) {
     }
 }

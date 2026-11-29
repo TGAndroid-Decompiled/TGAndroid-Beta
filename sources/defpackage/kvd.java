@@ -1,17 +1,13 @@
 package defpackage;
-public final class kvd implements zq7 {
-    public static final kvd a = new Object();
+public final class kvd {
+    public final k1e a;
+    public final u64 b;
+    public final zbf c;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public kvd(k1e k1eVar, u64 u64Var) {
+        zbf c = ldf.c();
+        this.a = k1eVar;
+        this.b = u64Var;
+        this.c = c;
     }
 }

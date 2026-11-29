@@ -1,36 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class rp7 implements Runnable {
-    public final byte a;
-    public final sp7 b;
-    public final String c;
-
-    public rp7(sp7 sp7Var, String str, byte b) {
-        this.a = b;
-        this.b = sp7Var;
-        this.c = str;
+import android.app.Notification;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+public abstract class rp7 {
+    public static Notification.MediaStyle a() {
+        return new Notification.MediaStyle();
     }
 
-    @Override
-    public final void run() {
-        boolean z = true;
-        switch (this.a) {
-            case 0:
-                sp7 sp7Var = this.b;
-                String str = this.c;
-                sp7Var.getClass();
-                hl.c3(new rp7(sp7Var, str, (byte) 1));
-                return;
-            default:
-                sp7 sp7Var2 = this.b;
-                String str2 = this.c;
-                sv9 sv9Var = sp7Var2.h;
-                int i = sp7Var2.n.s;
-                sv9Var.g(str2, true, (i == 1 || i == 3) ? false : false, true, false, 0L, false, 0, 0);
-                Utilities.g.c(new gd7((Object) sp7Var2, (Object) str2, new ArrayList(sp7Var2.n.x), (byte) 12));
-                return;
+    public static Notification.MediaStyle b(Notification.MediaStyle mediaStyle, int[] iArr, MediaSessionCompat$Token mediaSessionCompat$Token) {
+        if (iArr != null) {
+            e(mediaStyle, iArr);
         }
+        if (mediaSessionCompat$Token != null) {
+            c(mediaStyle, (MediaSession.Token) mediaSessionCompat$Token.b);
+        }
+        return mediaStyle;
+    }
+
+    public static void c(Notification.MediaStyle mediaStyle, MediaSession.Token token) {
+        mediaStyle.setMediaSession(token);
+    }
+
+    public static void d(Notification.Builder builder, Notification.MediaStyle mediaStyle) {
+        builder.setStyle(mediaStyle);
+    }
+
+    public static void e(Notification.MediaStyle mediaStyle, int... iArr) {
+        mediaStyle.setShowActionsInCompactView(iArr);
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class snd implements zq7 {
-    public static final snd a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class snd extends c4 {
+    public static final Parcelable.Creator<snd> CREATOR = new lhd((byte) 27);
+    public final int a;
+
+    public snd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.s(parcel, r);
     }
 }

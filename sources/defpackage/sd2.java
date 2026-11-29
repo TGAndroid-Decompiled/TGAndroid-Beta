@@ -1,66 +1,23 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
-public abstract class sd2 extends FrameLayout {
-    public uic a;
-    public float b;
-    public boolean c;
-    public float d;
-    public ValueAnimator e;
-
-    public abstract void a(boolean z);
-
-    public final void b(boolean z) {
-        float f;
-        this.c = z;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            this.e = null;
-            valueAnimator.cancel();
-        }
-        if (z) {
-            setVisibility(0);
-        }
-        float f2 = this.d;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.e = ofFloat;
-        ofFloat.addUpdateListener(new az1(this, (byte) 8));
-        this.e.setInterpolator(k43.h);
-        this.e.setDuration(320L);
-        this.e.addListener(new z7((byte) 19, this, z));
-        this.e.start();
-    }
-
-    public int getCurrentHeight() {
-        return (int) (getMeasuredHeight() * this.b);
-    }
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class sd2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    Path U;
 
     @Override
-    public final boolean isShown() {
-        return this.c;
-    }
-
-    public void setShown(float f) {
-        this.b = f;
-        uic uicVar = this.a;
-        if (uicVar != null) {
-            uicVar.setPivotX(uicVar.getWidth() / 2.0f);
-            this.a.setPivotY(0.0f);
-            this.a.setScaleX(hl.R1(0.8f, 1.0f, f));
-            this.a.setScaleY(hl.R1(0.8f, 1.0f, f));
-        }
-        setAlpha(f);
-        invalidate();
-    }
-
-    public void setTabs(uic uicVar) {
-        this.a = uicVar;
-        addView(uicVar, tre.c(-1.0f, -1));
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        canvas.save();
+        this.U.rewind();
+        RectF rectF = hm.P;
+        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+        this.U.addRoundRect(rectF, hm.L(6.0f), hm.L(6.0f), Path.Direction.CW);
+        canvas.clipPath(this.U);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

@@ -1,38 +1,56 @@
 package defpackage;
+public final class at7 {
+    public final Object a;
+    public int b;
+    public final bt7 c;
 
-import org.telegram.messenger.voip.OpusDred;
-public final class at7 implements Runnable {
-    public final byte a = 1;
-    public final jn7 b;
-    public final fn7[] c;
-
-    public at7(jn7 jn7Var, fn7[] fn7VarArr) {
-        this.b = jn7Var;
-        this.c = fn7VarArr;
+    public at7(bt7 bt7Var, int i) {
+        this.c = bt7Var;
+        this.a = bt7Var.a[i];
+        this.b = i;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fn7[] fn7VarArr = this.c;
-        jn7 jn7Var = this.b;
-        switch (b) {
-            case 0:
-                fn7 fn7Var = fn7VarArr[0];
-                if (fn7Var != null) {
-                    jn7Var.n(fn7Var, 1);
-                    fn7VarArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                OpusDred.lambda$loadDocument$12(jn7Var, fn7VarArr);
-                return;
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
+        bt7 bt7Var = this.c;
+        if (i == -1 || i >= bt7Var.c || !eye.a(obj, bt7Var.a[i])) {
+            this.b = bt7Var.c(obj);
         }
+        int i2 = this.b;
+        if (i2 == -1) {
+            return 0;
+        }
+        return bt7Var.b[i2];
     }
 
-    public at7(fn7[] fn7VarArr, jn7 jn7Var) {
-        this.c = fn7VarArr;
-        this.b = jn7Var;
+    public final boolean equals(Object obj) {
+        if (obj instanceof at7) {
+            at7 at7Var = (at7) obj;
+            if (a() == at7Var.a() && eye.a(this.a, at7Var.a)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        return hashCode ^ a();
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
+        }
+        return valueOf + " x " + a;
     }
 }

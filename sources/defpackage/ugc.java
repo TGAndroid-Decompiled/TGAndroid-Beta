@@ -1,14 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public interface ugc {
-    int A();
-
-    View B(int i);
-
-    int C(View view);
-
-    int c(View view);
-
-    int m();
+public abstract class ugc extends ug9 {
+    public static final int a = 0;
 }

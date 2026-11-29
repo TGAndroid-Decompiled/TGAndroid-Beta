@@ -1,3 +1,5 @@
 package defpackage;
-public interface d8 {
+
+import android.view.ViewGroup;
+public final class d8 extends ViewGroup.MarginLayoutParams {
 }

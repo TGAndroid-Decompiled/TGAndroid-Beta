@@ -1,936 +1,281 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.util.Log;
-import android.view.MotionEvent;
+import android.text.TextUtils;
+import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public class wka extends FrameLayout implements cl7 {
-    public final g79 E;
-    public d79 F;
-    public RecyclerView G;
-    public RecyclerView H;
-    public vic I;
-    public View J;
-    public View K;
-    public View L;
-    public View M;
-    public tka N;
-    public ska O;
-    public uka P;
-    public View Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public float V;
-    public float W;
-    public boolean a;
-    public float a0;
-    public int b;
-    public float b0;
-    public int c;
-    public float c0;
-    public long d;
-    public boolean d0;
-    public long e;
-    public boolean e0;
-    public long f;
-    public boolean f0;
-    public boolean g0;
-    public long h;
-    public boolean h0;
-    public boolean i0;
-    public final j09 j0;
-    public final e98 k0;
-    public final es1 l0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class wka extends t99 {
+    public final Context c;
+    public naa e;
     public int n;
-    public int r;
-    public final RectF s;
-    public final d26 w;
-    public final m09 x;
-    public final int[] y;
+    public final byte r;
+    public int s;
+    public final zla w;
+    public ArrayList d = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public int h = 0;
 
-    public wka(Context context) {
-        super(context);
-        this.s = new RectF();
-        this.x = new m09((byte) 3);
-        this.y = new int[2];
-        this.E = new Object();
-        this.j0 = new j09(this, (byte) 13);
-        this.k0 = new e98(this, (byte) 22);
-        this.l0 = new es1(this, (byte) 5);
-        setClipChildren(false);
-        setClipToPadding(false);
-        d26 d26Var = new d26(this, context);
-        this.w = d26Var;
-        addView(d26Var, new FrameLayout.LayoutParams(-1, -1));
+    public wka(zla zlaVar, Context context, int i) {
+        this.w = zlaVar;
+        this.c = context;
+        this.r = i;
     }
 
-    public static String h(View view) {
-        int b;
-        if (view == null) {
-            return "null";
-        }
-        String str = view.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(view)) + "(x=" + view.getTranslationX() + ",y=" + view.getTranslationY() + ",w=" + view.getWidth() + ",visibility=" + view.getVisibility() + ",attached=" + view.isAttachedToWindow() + ",top=" + view.getTop() + ",height=" + view.getHeight() + ",layoutRequested=" + view.isLayoutRequested();
-        if (view instanceof RecyclerView) {
-            RecyclerView recyclerView = (RecyclerView) view;
-            StringBuilder l = c00.l(str, ",scrollState=");
-            l.append(recyclerView.getScrollState());
-            l.append(",up=");
-            l.append(recyclerView.canScrollVertically(-1));
-            l.append(",down=");
-            l.append(recyclerView.canScrollVertically(1));
-            l.append(",layout=");
-            l.append(recyclerView.e0());
-            l.append(",pendingUpdates=");
-            l.append(recyclerView.b0());
-            l.append(",animating=");
-            l.append(recyclerView.d0());
-            l.append(",paddingTop=");
-            l.append(recyclerView.getPaddingTop());
-            l.append(",count=");
-            if (recyclerView.getAdapter() == null) {
-                b = 0;
-            } else {
-                b = recyclerView.getAdapter().b();
-            }
-            l.append(b);
-            str = l.toString();
-        }
-        return str.concat(")");
-    }
-
-    public static float j(RecyclerView recyclerView) {
-        q79 layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager == null || !recyclerView.canScrollVertically(-1)) {
-            return 0.0f;
-        }
-        View m = layoutManager.m(0);
-        if (m == null) {
-            return Float.POSITIVE_INFINITY;
-        }
-        return Math.max(0.0f, (recyclerView.getPaddingTop() - q79.y(m)) + ((ViewGroup.MarginLayoutParams) ((r79) m.getLayoutParams())).topMargin);
-    }
-
-    private void setBleed(RecyclerView recyclerView) {
-        ViewGroup.LayoutParams layoutParams = recyclerView.getLayoutParams();
-        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) layoutParams;
-            int i = marginLayoutParams.topMargin;
-            int i2 = this.T;
-            if (i == (-i2) && marginLayoutParams.bottomMargin == (-this.U)) {
-                return;
-            }
-            marginLayoutParams.topMargin = -i2;
-            marginLayoutParams.bottomMargin = -this.U;
-            recyclerView.setLayoutParams(marginLayoutParams);
-        }
-    }
-
-    private void setTabsPinned(boolean z) {
-        String str;
-        if (this.f0 == z) {
-            return;
-        }
-        this.f0 = z;
-        if (z) {
-            str = "TABS_PINNED";
-        } else {
-            str = "TABS_UNPINNED";
-        }
-        f(str, this.F, 0, 0, true);
-        this.N.t(z);
-    }
-
-    public static void w(RecyclerView recyclerView, int i, int i2) {
-        View view;
-        int i3;
-        if (recyclerView.getPaddingTop() != i || recyclerView.getPaddingBottom() != i2) {
-            q79 layoutManager = recyclerView.getLayoutManager();
-            int i4 = 0;
-            if (layoutManager != null && layoutManager.r() != 0) {
-                view = layoutManager.q(0);
-            } else {
-                view = null;
-            }
-            if (view == null) {
-                i3 = -1;
-            } else {
-                layoutManager.getClass();
-                int b = ((r79) view.getLayoutParams()).b();
-                int y = (q79.y(view) - recyclerView.getPaddingTop()) - ((ViewGroup.MarginLayoutParams) ((r79) view.getLayoutParams())).topMargin;
-                i3 = b;
-                i4 = y;
-            }
-            recyclerView.setPadding(recyclerView.getPaddingLeft(), i, recyclerView.getPaddingRight(), i2);
-            if (i3 != -1 && (layoutManager instanceof x46)) {
-                ((x46) layoutManager).g1(i3, i4);
-            }
-        }
-    }
-
-    public final void A(int i, int i2) {
-        this.T = Math.max(0, i);
-        this.U = Math.max(0, i2);
-        requestLayout();
-        C();
-    }
-
-    public final void B() {
-        View[] viewPages;
-        f("STOP_SCROLLING", null, 0, 0, true);
-        d79 d79Var = this.F;
-        if (d79Var != null) {
-            d79Var.E0();
-        }
-        vic vicVar = this.I;
-        if (vicVar != null && this.P != null) {
-            for (View view : vicVar.getViewPages()) {
-                if (view != null) {
-                    this.P.h(view).E0();
-                }
-            }
-        }
-    }
-
-    public final void C() {
-        View[] viewPages;
-        float b;
-        View view;
-        g79 g79Var = this.E;
-        if (!this.d0 && this.N != null) {
-            boolean z = true;
-            this.d0 = true;
-            try {
-                float f = this.b0;
-                D();
-                d79 d79Var = this.F;
-                if (d79Var != null && !this.i0) {
-                    setBleed(d79Var);
-                    d79 d79Var2 = this.F;
-                    int i = this.T;
-                    this.N.getClass();
-                    w(d79Var2, i, this.U);
-                }
-                vic vicVar = this.I;
-                if (vicVar != null && this.P != null && this.K != null) {
-                    for (View view2 : vicVar.getViewPages()) {
-                        if (view2 != null && view2.getParent() == this.I) {
-                            b(this.P.h(view2));
-                        }
-                    }
-                    t();
-                    float p = p();
-                    boolean isInfinite = Float.isInfinite(p);
-                    d26 d26Var = this.w;
-                    float f2 = 0.0f;
-                    if (isInfinite) {
-                        this.b0 = Float.POSITIVE_INFINITY;
-                        this.J.setVisibility(4);
-                        this.K.setVisibility(4);
-                        d79 d79Var3 = this.F;
-                        if (d79Var3 != null) {
-                            d79Var3.setTranslationY(0.0f);
-                        }
-                        setTabsPinned(false);
-                        if (f != this.b0) {
-                            d26Var.invalidate();
-                        }
-                    } else {
-                        float f3 = this.V;
-                        if (p > f3 + 0.5f) {
-                            f3 = p;
-                        }
-                        this.a0 = f3;
-                        this.J.setVisibility(0);
-                        this.K.setVisibility(0);
-                        if (this.e0) {
-                            this.b0 = g79Var.b();
-                            this.c0 = Math.max(g79Var.d, g79Var.b());
-                            View view3 = this.L;
-                            float max = Math.max(0.0f, g79Var.a - g79Var.d);
-                            if (!g79Var.f) {
-                                f2 = g79Var.b() - g79Var.b;
-                            }
-                            x(view3, max + f2);
-                            x(this.M, Math.max(g79Var.d, g79Var.b()) - g79Var.d);
-                        } else {
-                            RecyclerView recyclerView = this.G;
-                            if (recyclerView == null) {
-                                b = 0.0f;
-                            } else {
-                                b = this.P.b(recyclerView);
-                            }
-                            float max2 = this.a0 - Math.max(0.0f, Math.min(b, Math.max(0.0f, this.V - this.W)));
-                            this.b0 = max2;
-                            this.c0 = Math.max(this.V, max2);
-                            x(this.I.getCurrentView(), Math.max(0.0f, this.a0 - this.V));
-                        }
-                        this.F.setTranslationY(this.b0 - p);
-                        this.K.setTranslationY(this.c0 - view.getTop());
-                        if (this.c0 > this.V + 0.5f) {
-                            z = false;
-                        }
-                        setTabsPinned(z);
-                        this.N.getClass();
-                        if (f != this.b0) {
-                            d26Var.invalidate();
-                        }
-                    }
-                }
-            } finally {
-                this.d0 = false;
-            }
-        }
-    }
-
-    public final void D() {
-        boolean z;
-        tka tkaVar = this.N;
-        if (tkaVar == null) {
-            return;
-        }
-        float e0 = tkaVar.e0();
-        this.N.getClass();
-        if (!Float.isNaN(e0) && !Float.isInfinite(e0) && e0 >= 0.0f) {
-            if (this.g0 && (e0 != this.V || 0.0f != this.W)) {
-                float p = p();
-                if (!Float.isInfinite(p)) {
-                    float f = this.V;
-                    if (p > 0.5f + f && p >= e0) {
-                        z = false;
-                    } else {
-                        z = true;
-                    }
-                    if (z && e0 != f) {
-                        this.h0 = true;
-                    }
-                    if (this.e0) {
-                        g79 g79Var = this.E;
-                        float f2 = g79Var.e;
-                        if (z) {
-                            p = e0;
-                        }
-                        uka ukaVar = this.P;
-                        g79Var.a(p, ukaVar.b(ukaVar.h(this.L)), e0, 0.0f);
-                        g79Var.e = Math.max(0.0f, Math.min(1.0f, f2));
-                        this.w.invalidate();
-                    }
-                }
-            }
-            this.V = e0;
-            this.W = 0.0f;
-            this.g0 = true;
-            return;
-        }
-        lq5.j("Require finite 0 <= commonHiddenTop <= tabsPinnedTop");
-    }
-
-    public final void a() {
-        ska skaVar;
-        f("ALIGN_BOUNDARY", this.F, 0, 0, true);
-        if (this.F != null && (skaVar = this.O) != null && this.N != null) {
-            int c = skaVar.c();
-            q79 layoutManager = this.F.getLayoutManager();
-            if (c != -1 && (layoutManager instanceof x46)) {
-                D();
-                ((x46) layoutManager).g1(c, (Math.round(this.V) - this.F.getTop()) - this.F.getPaddingTop());
-                this.h0 = true;
-                requestLayout();
-            }
-        }
-    }
-
-    public final void b(RecyclerView recyclerView) {
-        int i;
-        if (this.N != null && recyclerView != null) {
-            D();
-            View view = this.K;
-            if (view == null) {
-                i = 0;
-            } else {
-                int height = view.getHeight();
-                View view2 = this.K;
-                if (height > 0) {
-                    i = view2.getHeight();
-                } else {
-                    i = view2.getLayoutParams().height;
-                }
-            }
-            setBleed(recyclerView);
-            w(recyclerView, Math.max(0, i) + Math.round(this.V) + this.T, this.N.j0() + this.U);
-            if (!recyclerView.isNestedScrollingEnabled()) {
-                recyclerView.setNestedScrollingEnabled(true);
-            }
-        }
-    }
-
-    public final boolean c() {
-        vic vicVar = this.I;
-        if (vicVar != null && vicVar.getCurrentView() != null && !Float.isInfinite(p()) && this.c0 < getHeight()) {
+    @Override
+    public final boolean D(xa9 xa9Var) {
+        if (this.f.size() + this.d.size() != 0) {
             return true;
         }
         return false;
     }
 
-    public final void d(android.graphics.Canvas r6, android.graphics.RectF r7, defpackage.vka r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wka.d(android.graphics.Canvas, android.graphics.RectF, vka):void");
+    public final s67 E(int i) {
+        if (i < this.d.size()) {
+            return (s67) this.d.get(i);
+        }
+        return (s67) this.f.get(i - this.d.size());
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        wka wkaVar;
-        String str;
-        if (motionEvent.getActionMasked() == 0) {
-            if (this.a) {
-                this.n++;
-                this.e = 0L;
-                wkaVar = this;
-                wkaVar.f("TOUCH_DOWN", null, 0, 0, true);
-            } else {
-                wkaVar = this;
+    public final void F(final int i, long j, long j2, final String str) {
+        e eVar = this.w.y1;
+        if (!fh3.B(j)) {
+            if (this.h != 0) {
+                eVar.getConnectionsManager().cancelRequest(this.h, true);
+                this.h = 0;
+                this.s--;
             }
-            wkaVar.B();
-        } else {
-            wkaVar = this;
-            if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-                if (motionEvent.getActionMasked() == 1) {
-                    str = "TOUCH_UP";
-                } else {
-                    str = "TOUCH_CANCEL";
+            if (str != null && str.length() != 0) {
+                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+                tL_messages_search.limit = 50;
+                tL_messages_search.offset_id = i;
+                byte b = this.r;
+                if (b == 1) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterDocument();
+                } else if (b == 3) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterUrl();
+                } else if (b == 4) {
+                    tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterMusic();
                 }
-                wkaVar.f(str, null, 0, 0, true);
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e(String str, View view, int i, int i2) {
-        String str2;
-        if (this.a) {
-            long uptimeMillis = SystemClock.uptimeMillis();
-            if (uptimeMillis - this.e < 250) {
-                return;
-            }
-            this.e = uptimeMillis;
-            if (i2 == 0) {
-                str2 = "_TOUCH";
-            } else {
-                str2 = "_NON_TOUCH";
-            }
-            f(str.concat(str2), view, i, i, true);
-        }
-    }
-
-    public final void f(String str, View view, int i, int i2, boolean z) {
-        View view2;
-        View view3;
-        long j;
-        int c;
-        q79 layoutManager;
-        int top;
-        int height;
-        float f;
-        uka ukaVar;
-        if (this.a) {
-            long uptimeMillis = SystemClock.uptimeMillis();
-            if (!z) {
-                if (uptimeMillis - this.d < 250) {
+                tL_messages_search.q = str;
+                tL_messages_search.peer = eVar.getMessagesController().k1(j);
+                if (j2 != 0) {
+                    int i2 = (j > eVar.getUserConfig().e() ? 1 : (j == eVar.getUserConfig().e() ? 0 : -1));
+                    int i3 = tL_messages_search.flags;
+                    if (i2 == 0) {
+                        tL_messages_search.flags = i3 | 4;
+                        tL_messages_search.saved_peer_id = eVar.getMessagesController().k1(j2);
+                    } else {
+                        tL_messages_search.flags = i3 | 2;
+                        tL_messages_search.top_msg_id = (int) j2;
+                    }
+                }
+                if (tL_messages_search.peer == null) {
                     return;
                 }
-                this.d = uptimeMillis;
-            }
-            vic vicVar = this.I;
-            int i3 = 0;
-            View view4 = null;
-            if (vicVar == null) {
-                view2 = null;
-            } else {
-                view2 = vicVar.getViewPages()[0];
-            }
-            vic vicVar2 = this.I;
-            if (vicVar2 == null) {
-                view3 = null;
-            } else {
-                view3 = vicVar2.getViewPages()[1];
-            }
-            StringBuilder sb = new StringBuilder("root=");
-            sb.append(Integer.toHexString(System.identityHashCode(this)));
-            sb.append(" gesture=");
-            sb.append(this.n);
-            sb.append(" transition=");
-            sb.append(this.r);
-            sb.append(" event=");
-            sb.append(str);
-            sb.append(" target=");
-            sb.append(h(view));
-            sb.append(" dy=");
-            sb.append(i);
-            sb.append(" used=");
-            sb.append(i2);
-            sb.append(" transitioning=");
-            sb.append(this.e0);
-            sb.append(" progress=");
-            sb.append(this.E.e);
-            sb.append(" ageMs=");
-            long j2 = 0;
-            if (this.e0) {
-                j = uptimeMillis - this.f;
-            } else {
-                j = 0;
-            }
-            sb.append(j);
-            sb.append(" unchangedMs=");
-            if (this.e0) {
-                j2 = uptimeMillis - this.h;
-            }
-            sb.append(j2);
-            sb.append(" depth=");
-            sb.append(this.R);
-            sb.append(" updating=");
-            sb.append(this.d0);
-            sb.append(" callback=");
-            sb.append(h(this.Q));
-            sb.append(" common=");
-            sb.append(h(this.F));
-            sb.append(" active=");
-            sb.append(h(this.G));
-            sb.append(" current=");
-            sb.append(h(view2));
-            sb.append(" other=");
-            sb.append(h(view3));
-            sb.append(" source=");
-            sb.append(h(this.L));
-            sb.append(" incoming=");
-            sb.append(h(this.M));
-            sb.append(" boundary=");
-            sb.append(p());
-            sb.append(" pin=");
-            sb.append(this.V);
-            sb.append(" tail=");
-            sb.append(this.b0);
-            sb.append(" alignPending=");
-            sb.append(this.h0);
-            ska skaVar = this.O;
-            int i4 = -1;
-            if (skaVar == null) {
-                c = -1;
-            } else {
-                c = skaVar.c();
-            }
-            d79 d79Var = this.F;
-            if (d79Var == null) {
-                layoutManager = null;
-            } else {
-                layoutManager = d79Var.getLayoutManager();
-            }
-            if (layoutManager != null && c != -1) {
-                view4 = layoutManager.m(c);
-            }
-            StringBuilder m = uh9.m(c, " row=", " anchor=");
-            m.append(h(view4));
-            m.append(" anchorTop=");
-            if (view4 == null) {
-                top = 0;
-            } else {
-                top = view4.getTop();
-            }
-            m.append(top);
-            m.append(" anchorHeight=");
-            if (view4 == null) {
-                height = 0;
-            } else {
-                height = view4.getHeight();
-            }
-            m.append(height);
-            m.append(" decoratedTop=");
-            if (view4 != null) {
-                layoutManager.getClass();
-                i3 = q79.y(view4);
-            }
-            m.append(i3);
-            m.append(" adapterPosition=");
-            if (view4 != null) {
-                this.F.getClass();
-                i4 = RecyclerView.S(view4);
-            }
-            m.append(i4);
-            m.append(" pageOffset=");
-            RecyclerView recyclerView = this.G;
-            if (recyclerView != null && (ukaVar = this.P) != null) {
-                f = ukaVar.b(recyclerView);
-            } else {
-                f = 0.0f;
-            }
-            m.append(f);
-            m.append(" tabsTop=");
-            m.append(this.c0);
-            m.append(" draw=");
-            m.append(this.c);
-            sb.append(m.toString());
-            Log.d("SiblingScroll", sb.toString());
-        }
-    }
-
-    public final void g(String str) {
-        f(str, this.I, 0, 0, true);
-    }
-
-    public int getBottomBleed() {
-        return this.U;
-    }
-
-    @Override
-    public int getNestedScrollAxes() {
-        return this.x.b();
-    }
-
-    public float getTabsTop() {
-        return this.c0;
-    }
-
-    public int getTopBleed() {
-        return this.T;
-    }
-
-    public final void i(String str) {
-        wka wkaVar;
-        if (this.a) {
-            wkaVar = this;
-            wkaVar.f("TRANSITION_END_".concat(str), null, 0, 0, true);
-        } else {
-            wkaVar = this;
-        }
-        wkaVar.e0 = false;
-        wkaVar.M = null;
-        wkaVar.L = null;
-        wkaVar.w.invalidate();
-    }
-
-    @Override
-    public final void k(int i, View view) {
-        String str;
-        if (i == 0) {
-            str = "NESTED_STOP_TOUCH";
-        } else {
-            str = "NESTED_STOP_NON_TOUCH";
-        }
-        f(str, view, 0, 0, true);
-        m09 m09Var = this.x;
-        if (i == 1) {
-            m09Var.c = 0;
-        } else {
-            m09Var.b = 0;
-        }
-    }
-
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        d79 d79Var;
-        boolean z;
-        if (this.R == 0 && (view == (d79Var = this.F) || view == this.G)) {
-            if (this.e0) {
-                e("POST_BLOCKED", view, i4, i5);
-                iArr[1] = iArr[1] + i4;
+                final int i4 = this.n + 1;
+                this.n = i4;
+                this.s++;
+                this.h = eVar.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate() {
+                    @Override
+                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                        ArrayList arrayList = new ArrayList();
+                        wka wkaVar = wka.this;
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            for (int i5 = 0; i5 < messages_messages.messages.size(); i5++) {
+                                TLRPC.Message message = messages_messages.messages.get(i5);
+                                int i6 = i;
+                                if (i6 == 0 || message.id <= i6) {
+                                    arrayList.add(new s67(wkaVar.w.y1.getCurrentAccount(), message, false, true));
+                                }
+                            }
+                        }
+                        hm.c3(new yha(wkaVar, i4, arrayList, str, (byte) 3));
+                    }
+                }, 2);
+                eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
                 return;
             }
-            this.Q = view;
-            try {
-                j09 j09Var = this.j0;
-                int i6 = 0;
-                if (view == d79Var) {
-                    z = true;
+            this.f.clear();
+            this.n = 0;
+            f();
+        }
+    }
+
+    public final void G(String str, boolean z) {
+        naa naaVar = this.e;
+        if (naaVar != null) {
+            hm.r(naaVar);
+            this.e = null;
+        }
+        if (!this.d.isEmpty() || !this.f.isEmpty()) {
+            this.d.clear();
+            this.f.clear();
+            f();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        int i = 0;
+        zla zlaVar = this.w;
+        if (isEmpty) {
+            if (!this.d.isEmpty() || !this.f.isEmpty() || this.s != 0) {
+                this.d.clear();
+                this.f.clear();
+                if (this.h != 0) {
+                    zlaVar.y1.getConnectionsManager().cancelRequest(this.h, true);
+                    this.h = 0;
+                    this.s--;
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        while (true) {
+            uka[] ukaVarArr = zlaVar.n0;
+            if (i < ukaVarArr.length) {
+                uka ukaVar = ukaVarArr[i];
+                if (ukaVar.F == this.r) {
+                    ukaVar.w.e(true, z);
+                }
+                i++;
+            } else {
+                naa naaVar2 = new naa(this, str, (byte) 8);
+                this.e = naaVar2;
+                hm.d3(naaVar2, 300L);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        int size2 = this.f.size();
+        if (size2 != 0) {
+            return size + size2;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        return 24;
+    }
+
+    @Override
+    public final void t(xa9 xa9Var, int i) {
+        boolean z;
+        char c;
+        boolean z2;
+        char c2;
+        boolean z3;
+        char c3;
+        View view = xa9Var.a;
+        zla zlaVar = this.w;
+        long j = zlaVar.m1;
+        SparseArray[] sparseArrayArr = zlaVar.c1;
+        boolean z4 = false;
+        byte b = this.r;
+        if (b == 1) {
+            if (view instanceof tha) {
+                tha thaVar = (tha) view;
+                s67 E = E(i);
+                if (i != b() - 1) {
+                    z3 = true;
                 } else {
-                    z = false;
+                    z3 = false;
                 }
-                if (z && i2 > 0 && i4 > 0) {
-                    wka wkaVar = (wka) j09Var.b;
-                    ska skaVar = wkaVar.O;
-                    if (skaVar != null && skaVar.c() != -1) {
-                        i6 = wkaVar.u(wkaVar.G, i4);
+                thaVar.c(E, z3);
+                if (zlaVar.F1) {
+                    if (s67.B0(E.k) == j) {
+                        c3 = 0;
+                    } else {
+                        c3 = 1;
                     }
-                } else if (!z && i4 < 0) {
-                    wka wkaVar2 = (wka) j09Var.b;
-                    i6 = wkaVar2.u(wkaVar2.F, i4);
+                    if (sparseArrayArr[c3].indexOfKey(E.e1()) >= 0) {
+                        z4 = true;
+                    }
+                    thaVar.b(z4, !zlaVar.e1);
+                    return;
                 }
-                iArr[1] = iArr[1] + i6;
-                f("POST", view, i4, i6, false);
-                return;
-            } finally {
-                this.Q = null;
-                C();
+                thaVar.b(false, !zlaVar.e1);
             }
-        }
-        f("POST_IGNORED", view, i4, 0, false);
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
-        int[] iArr = this.y;
-        iArr[1] = 0;
-        iArr[0] = 0;
-        l(view, i, i2, i3, i4, i5, iArr);
-    }
-
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        boolean z;
-        String str;
-        boolean z2 = false;
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.R == 0 && z && (view2 == this.F || view2 == this.G)) {
-            z2 = true;
-        }
-        if (this.a) {
-            if (z2) {
-                str = "NESTED_START";
+        } else if (b == 3) {
+            if (view instanceof wha) {
+                wha whaVar = (wha) view;
+                s67 E2 = E(i);
+                if (i != b() - 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                whaVar.E = z2;
+                whaVar.e();
+                whaVar.c0 = E2;
+                whaVar.requestLayout();
+                if (zlaVar.F1) {
+                    if (s67.B0(E2.k) == j) {
+                        c2 = 0;
+                    } else {
+                        c2 = 1;
+                    }
+                    if (sparseArrayArr[c2].indexOfKey(E2.e1()) >= 0) {
+                        z4 = true;
+                    }
+                    whaVar.f(z4, !zlaVar.e1);
+                    return;
+                }
+                whaVar.f(false, !zlaVar.e1);
+            }
+        } else if (b == 4 && (view instanceof pha)) {
+            pha phaVar = (pha) view;
+            s67 E3 = E(i);
+            if (i != b() - 1) {
+                z = true;
             } else {
-                str = "NESTED_REJECT";
+                z = false;
             }
-            f(str + "_axes=" + i + "_type=" + i2, view2, 0, 0, true);
-        }
-        return z2;
-    }
-
-    public final boolean o(float r4, float r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wka.o(float, float):boolean");
-    }
-
-    @Override
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.l0);
-    }
-
-    @Override
-    public void onDetachedFromWindow() {
-        B();
-        getViewTreeObserver().removeOnPreDrawListener(this.l0);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean onNestedPreFling(View view, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
-        r(view, i, i2, iArr, 0);
-    }
-
-    @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        m(view, i, i2, i3, i4, 0);
-    }
-
-    @Override
-    public final void onNestedScrollAccepted(View view, View view2, int i) {
-        q(view, view2, i, 0);
-    }
-
-    @Override
-    public final boolean onStartNestedScroll(View view, View view2, int i) {
-        return n(view, view2, i, 0);
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-        k(0, view);
-    }
-
-    public final float p() {
-        View m;
-        d79 d79Var = this.F;
-        if (d79Var != null && this.O != null && d79Var.getLayoutManager() != null) {
-            q79 layoutManager = this.F.getLayoutManager();
-            int c = this.O.c();
-            if (c != -1 && (m = layoutManager.m(c)) != null) {
-                return (q79.y(m) + this.F.getTop()) - ((ViewGroup.MarginLayoutParams) ((r79) m.getLayoutParams())).topMargin;
-            }
-            return Float.POSITIVE_INFINITY;
-        }
-        return Float.POSITIVE_INFINITY;
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        m09 m09Var = this.x;
-        if (i2 == 1) {
-            m09Var.c = i;
-        } else {
-            m09Var.b = i;
-        }
-    }
-
-    @Override
-    public final void r(android.view.View r12, int r13, int r14, int[] r15, int r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wka.r(android.view.View, int, int, int[], int):void");
-    }
-
-    public final void s() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wka.s():void");
-    }
-
-    public void setCommonInsetsManagedExternally(boolean z) {
-        if (this.i0 == z) {
-            return;
-        }
-        this.i0 = z;
-        C();
-        requestLayout();
-    }
-
-    public void setDebugLoggingEnabled(boolean z) {
-        this.a = z;
-        if (z) {
-            this.d = 0L;
-            this.e = 0L;
-            long uptimeMillis = SystemClock.uptimeMillis();
-            this.f = uptimeMillis;
-            this.h = uptimeMillis;
-            f("DEBUG_ENABLED", null, 0, 0, true);
-        }
-    }
-
-    public void setGeometry(tka tkaVar) {
-        this.N = tkaVar;
-        requestLayout();
-        C();
-    }
-
-    public final void t() {
-        RecyclerView recyclerView;
-        vic vicVar = this.I;
-        if (vicVar != null && this.P != null && vicVar.getCurrentView() != null) {
-            recyclerView = this.P.h(this.I.getCurrentView());
-        } else {
-            recyclerView = null;
-        }
-        RecyclerView recyclerView2 = recyclerView;
-        if (recyclerView2 != this.G) {
-            f("ACTIVE_CHANGE", recyclerView2, 0, 0, true);
-            RecyclerView recyclerView3 = this.G;
-            e98 e98Var = this.k0;
-            if (recyclerView3 != null) {
-                recyclerView3.E0();
-                ArrayList arrayList = this.G.x0;
-                if (arrayList != null) {
-                    arrayList.remove(e98Var);
+            phaVar.f(E3, z);
+            if (zlaVar.F1) {
+                if (s67.B0(E3.k) == j) {
+                    c = 0;
+                } else {
+                    c = 1;
                 }
-            }
-            this.G = recyclerView2;
-            if (recyclerView2 != null) {
-                recyclerView2.j(e98Var);
-            }
-        }
-    }
-
-    public final int u(RecyclerView recyclerView, int i) {
-        int min;
-        String str;
-        if (recyclerView != null && i != 0) {
-            if (recyclerView != this.Q) {
-                RecyclerView recyclerView2 = this.H;
-                int i2 = this.S;
-                this.H = recyclerView;
-                this.S = 0;
-                this.R++;
-                try {
-                    recyclerView.scrollBy(0, i);
-                    int i3 = this.S;
-                    if (i > 0) {
-                        min = Math.max(0, Math.min(i, i3));
-                    } else {
-                        min = Math.min(0, Math.max(i, i3));
-                    }
-                    int i4 = min;
-                    if (i3 == 0) {
-                        str = "TRANSFER_ZERO";
-                    } else {
-                        str = "TRANSFER";
-                    }
-                    f(str, recyclerView, i, i4, false);
-                    return i4;
-                } finally {
-                    this.R--;
-                    this.H = recyclerView2;
-                    this.S = i2;
+                if (sparseArrayArr[c].indexOfKey(E3.e1()) >= 0) {
+                    z4 = true;
                 }
+                phaVar.e(z4, !zlaVar.e1);
+                return;
             }
-            f("TRANSFER_REENTRY", recyclerView, i, 0, true);
-            grb.i("Reentrant scrollBy on nested source");
-            return 0;
+            phaVar.e(false, !zlaVar.e1);
         }
-        if (i != 0) {
-            f("TRANSFER_NO_TARGET", recyclerView, i, 0, false);
-        }
-        return 0;
     }
 
-    public final void v(d79 d79Var, ska skaVar) {
-        d79 d79Var2 = this.F;
-        d26 d26Var = this.w;
-        e98 e98Var = this.k0;
-        if (d79Var2 != null) {
-            d79Var2.E0();
-            ArrayList arrayList = this.F.x0;
-            if (arrayList != null) {
-                arrayList.remove(e98Var);
-            }
-            d26Var.removeView(this.F);
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        FrameLayout yh4Var;
+        zla zlaVar = this.w;
+        wqb wqbVar = zlaVar.I1;
+        Context context = this.c;
+        byte b = this.r;
+        if (b == 1) {
+            yh4Var = new tha(0, wqbVar, context);
+        } else if (b == 4) {
+            yh4Var = new yh4(this, context, wqbVar, (byte) 1);
+        } else {
+            wha whaVar = new wha(0, wqbVar, context);
+            whaVar.setDelegate(zlaVar.W1);
+            yh4Var = whaVar;
         }
-        this.F = d79Var;
-        this.O = skaVar;
-        d26Var.addView(d79Var, new FrameLayout.LayoutParams(-1, -1));
-        d79Var.j(e98Var);
-        d79Var.setNestedScrollingEnabled(true);
-        C();
-    }
-
-    public final void x(View view, float f) {
-        if (view == null) {
-            return;
-        }
-        RecyclerView h = this.P.h(view);
-        float f2 = this.V;
-        h.setTranslationY((f + f2) - Math.round(f2));
-    }
-
-    public final void y(View view, vic vicVar, uka ukaVar) {
-        View view2 = this.J;
-        if (view2 != null) {
-            removeView(view2);
-        }
-        this.J = view;
-        this.I = vicVar;
-        this.P = ukaVar;
-        addView(view, 0, new FrameLayout.LayoutParams(-1, -1));
-        C();
-    }
-
-    public final void z(View view) {
-        View view2 = this.K;
-        if (view2 != null) {
-            removeView(view2);
-        }
-        this.K = view;
-        addView(view, new FrameLayout.LayoutParams(-1, -2, 48));
-        C();
+        yh4Var.setLayoutParams(new ja9(-1, -2));
+        return new xa9(yh4Var);
     }
 }

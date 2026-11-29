@@ -1,17 +1,12 @@
 package defpackage;
-public final class toe implements zq7 {
-    public static final toe a = new Object();
-
-    static {
-        xnb.y(xnb.p(xmd.class, new skd(1)));
+public final class toe extends f8e {
+    public final void c(mqe mqeVar) {
+        b();
+        fpe.q((fpe) this.b, (fre) mqeVar.a());
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(vye vyeVar) {
+        b();
+        fpe.s((fpe) this.b, (dze) vyeVar.a());
     }
 }

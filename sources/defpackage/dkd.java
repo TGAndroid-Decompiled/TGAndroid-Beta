@@ -1,29 +1,23 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class dkd extends ghd {
-    public final ikd h;
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class dkd {
+    public static final bnf a = new bnf((byte) 23);
 
-    public dkd(ikd ikdVar) {
-        super((byte) 1);
-        this.h = ikdVar;
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        ikd ikdVar = this.h;
-        b9f.a(i, ikdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = ikdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.cx8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dkd.b(android.content.Context, java.util.concurrent.Executor, cx8, boolean):void");
     }
 }

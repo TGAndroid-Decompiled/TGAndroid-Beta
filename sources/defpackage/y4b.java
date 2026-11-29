@@ -1,27 +1,22 @@
 package defpackage;
-public final class y4b implements Runnable {
-    public final z4b a;
 
-    public y4b(z4b z4bVar) {
-        this.a = z4bVar;
-    }
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class y4b extends BasePendingResult {
+    public final byte o;
 
-    public final void a() {
-        z4b z4bVar = this.a;
-        if (z4bVar.R) {
-            return;
-        }
-        z4bVar.R = true;
-        z4bVar.J.clear();
-        z4bVar.K.clear();
-        z4bVar.G.clear();
-        z4bVar.F.clear();
-        z4bVar.H.clear();
-        z4bVar.I.clear();
+    public y4b(x9d x9dVar, byte b) {
+        super(x9dVar);
+        this.o = b;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y4b.run():void");
+    public final ch9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new xkd(status, (byte) 0);
+        }
     }
 }

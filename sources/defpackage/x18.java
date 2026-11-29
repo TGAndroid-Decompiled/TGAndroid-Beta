@@ -1,50 +1,24 @@
 package defpackage;
+public final class x18 implements fy2 {
+    public final po1 a;
 
-import org.telegram.ui.p;
-public final class x18 implements Runnable {
-    public final byte a;
-    public final p b;
-
-    public x18(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public x18(po1 po1Var) {
+        this.a = po1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                hl.E3(pVar.f[0]);
-                return;
-            case 1:
-                if (pVar.e0 != null) {
-                    pVar.A0();
-                    pVar.e0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                pVar.h0();
-                return;
-            default:
-                pVar.getMessagesController().c4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    z28 z28Var = pVar.a1;
-                    if (z28Var != null) {
-                        z28Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    return;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    return;
-                } else {
-                    return;
-                }
+    public final sy2 getContext() {
+        return z34.a;
+    }
+
+    @Override
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof ah9;
+        po1 po1Var = this.a;
+        if (z) {
+            po1Var.a(null, ((ah9) obj).a);
+        } else {
+            po1Var.a(obj, null);
         }
     }
 }

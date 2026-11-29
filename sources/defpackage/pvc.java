@@ -1,56 +1,59 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
-public final class pvc implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public ovc n;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class pvc extends dbc {
+    public static final int b = 0;
 
-    public pvc(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
+    static {
+        dbc.h(new dbc());
     }
 
-    public static float a(int i, int i2) {
-        float f = i;
-        float L = hl.L(16.0f) << 1;
-        float f2 = (f + L) / f;
-        float f3 = i2;
-        return Math.max(f2, (L + f3) / f3);
-    }
-
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
-                } else {
-                    sensorManager.unregisterListener(this);
-                }
-            }
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        qvc qvcVar = (qvc) view;
+        cwc cwcVar = qvcVar.y0;
+        if (cwcVar != null) {
+            cwcVar.h.remove(qvcVar);
+        }
+        ValueAnimator valueAnimator = qvcVar.B0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        qvcVar.z0 = 1.0f;
+        qvcVar.E.setAlpha(1.0f);
+        qvcVar.x0 = (TL_wallet.nftItem) ebcVar.H;
+        qvcVar.y0 = (cwc) ebcVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = qvcVar.x0.gift;
+        qvcVar.k(false, true, 0.0f);
+        qvcVar.i(savedStarGift, true, false);
+        cwc cwcVar2 = qvcVar.y0;
+        if (cwcVar2 != null) {
+            cwcVar2.i(qvcVar);
         }
     }
 
     @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pvc.onSensorChanged(android.hardware.SensorEvent):void");
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        ?? lz4Var = new lz4(i, wqbVar, context);
+        lz4Var.z0 = 1.0f;
+        lz4Var.setStateListAnimator(null);
+        lz4Var.setWillNotDraw(false);
+        return lz4Var;
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final boolean e(ebc ebcVar, ebc ebcVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) ebcVar.H).address, ((TL_wallet.nftItem) ebcVar2.H).address);
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

@@ -1,38 +1,28 @@
 package defpackage;
 
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import android.view.ContextThemeWrapper;
+import android.view.LayoutInflater;
 import android.view.View;
-public final class qd implements View.OnClickListener {
-    public final byte a;
-    public final sg2 b;
+import android.widget.ListAdapter;
+public final class qd {
+    public final ContextThemeWrapper a;
+    public final LayoutInflater b;
+    public Drawable c;
+    public CharSequence d;
+    public View e;
+    public CharSequence f;
+    public lk0 g;
+    public e47 h;
+    public ListAdapter i;
+    public DialogInterface.OnClickListener j;
+    public View k;
+    public boolean l;
+    public int m = -1;
 
-    public qd(sg2 sg2Var, byte b) {
-        this.a = b;
-        this.b = sg2Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        sg2 sg2Var = this.b;
-        switch (b) {
-            case 0:
-                sg2Var.c(!sg2Var.b(), true);
-                return;
-            case 1:
-                sg2Var.c(!sg2Var.b(), true);
-                return;
-            case 2:
-                sg2Var.c(!sg2Var.b(), true);
-                return;
-            case 3:
-                sg2Var.c(!sg2Var.b(), true);
-                return;
-            case 4:
-                sg2Var.c(!sg2Var.b(), true);
-                return;
-            default:
-                sg2Var.c(!sg2Var.b(), true);
-                return;
-        }
+    public qd(ContextThemeWrapper contextThemeWrapper) {
+        this.a = contextThemeWrapper;
+        this.b = (LayoutInflater) contextThemeWrapper.getSystemService("layout_inflater");
     }
 }

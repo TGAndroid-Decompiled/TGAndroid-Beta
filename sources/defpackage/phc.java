@@ -1,64 +1,128 @@
 package defpackage;
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
-public final class phc extends qf5 {
-    public static phc H;
-    public static final rj2 I = new rj2((byte) 29);
-    public final Application G;
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class phc extends TLObject {
+    public static final int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public gm2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public ln u;
+    public float v;
+    public SurfaceTexture z;
 
-    public phc(Application application) {
-        super((byte) 29);
-        this.G = application;
-    }
-
-    @Override
-    public final nhc f(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return k(cls, application);
-        }
-        qyc.c("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    @Override
-    public final nhc g(Class cls, e23 e23Var) {
-        e23Var.getClass();
-        if (this.G != null) {
-            return f(cls);
-        }
-        Application application = (Application) e23Var.b(I);
-        if (application != null) {
-            return k(cls, application);
-        }
-        if (!il.class.isAssignableFrom(cls)) {
-            return mqe.a(cls);
-        }
-        lq5.j("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
-    }
-
-    public final nhc k(Class cls, Application application) {
-        if (il.class.isAssignableFrom(cls)) {
-            try {
-                nhc nhcVar = (nhc) cls.getConstructor(Application.class).newInstance(application);
-                nhcVar.getClass();
-                return nhcVar;
-            } catch (IllegalAccessException e) {
-                vr9.k("Cannot create an instance of ", cls, e);
-                return null;
-            } catch (InstantiationException e2) {
-                vr9.k("Cannot create an instance of ", cls, e2);
-                return null;
-            } catch (NoSuchMethodException e3) {
-                vr9.k("Cannot create an instance of ", cls, e3);
-                return null;
-            } catch (InvocationTargetException e4) {
-                vr9.k("Cannot create an instance of ", cls, e4);
-                return null;
+    public static ArrayList a(zab zabVar) {
+        if (zabVar != null && zabVar.T != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < zabVar.T.size(); i++) {
+                zab zabVar2 = (zab) zabVar.T.get(i);
+                ?? tLObject = new TLObject();
+                tLObject.e = 1.0f;
+                tLObject.f = 0L;
+                tLObject.i = true;
+                tLObject.b = zabVar2.K;
+                tLObject.c = zabVar2.Y;
+                tLObject.d = zabVar2.L.getAbsolutePath();
+                tLObject.e = zabVar2.P;
+                tLObject.i = zabVar2.U;
+                tLObject.f = zabVar2.X;
+                tLObject.j = zabVar2.V;
+                tLObject.k = zabVar2.W;
+                tLObject.l = zabVar2.k0;
+                tLObject.m = zabVar2.l0;
+                tLObject.o = zabVar2.h0;
+                tLObject.r = (gm2) zabVar.S.e.get(i);
+                arrayList.add(tLObject);
             }
+            return arrayList;
         }
-        return mqe.a(cls);
+        return null;
+    }
+
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        boolean z3;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z4 = false;
+        if ((readInt32 & 1) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.b = z2;
+        if ((readInt32 & 2) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        if ((readInt32 & 4) != 0) {
+            z4 = true;
+        }
+        this.c = z4;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        boolean z = this.b;
+        int i4 = this.a;
+        if (z) {
+            i = i4 | 1;
+        } else {
+            i = i4 & (-2);
+        }
+        this.a = i;
+        if (this.i) {
+            i2 = i | 2;
+        } else {
+            i2 = i & (-3);
+        }
+        this.a = i2;
+        if (this.c) {
+            i3 = i2 | 4;
+        } else {
+            i3 = i2 & (-5);
+        }
+        this.a = i3;
+        outputSerializedData.writeInt32(i3);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

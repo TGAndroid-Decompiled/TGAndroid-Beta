@@ -1,92 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class b21 extends p66 {
-    public final byte M;
-
-    public b21(Context context, vnb vnbVar, byte b) {
-        super(context, vnbVar);
-        this.M = b;
-    }
-
-    @Override
-    public final int a() {
-        switch (this.M) {
-            case 6:
-                return 3;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.M) {
-            case 4:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 5:
-                if (getAlpha() < 0.95f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 6:
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-            case 7:
-                if (getAlpha() < 0.9f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.M) {
-            case 8:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.M) {
-            case 3:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent && motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.M) {
-            case 0:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 1:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 2:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-        }
-    }
+public abstract class b21 {
+    public static final qk1 a = new qk1(-1, null, null, 0);
+    public static final int b = b3f.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = b3f.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final ky5 d = new ky5("BUFFERED", (byte) 1);
+    public static final ky5 e = new ky5("SHOULD_BUFFER", (byte) 1);
+    public static final ky5 f = new ky5("S_RESUMING_BY_RCV", (byte) 1);
+    public static final ky5 g = new ky5("RESUMING_BY_EB", (byte) 1);
+    public static final ky5 h = new ky5("POISONED", (byte) 1);
+    public static final ky5 i = new ky5("DONE_RCV", (byte) 1);
+    public static final ky5 j = new ky5("INTERRUPTED_SEND", (byte) 1);
+    public static final ky5 k = new ky5("INTERRUPTED_RCV", (byte) 1);
+    public static final ky5 l = new ky5("CHANNEL_CLOSED", (byte) 1);
+    public static final ky5 m = new ky5("SUSPEND", (byte) 1);
+    public static final ky5 n = new ky5("SUSPEND_NO_WAITER", (byte) 1);
+    public static final ky5 o = new ky5("FAILED", (byte) 1);
+    public static final ky5 p = new ky5("NO_RECEIVE_RESULT", (byte) 1);
+    public static final ky5 q = new ky5("CLOSE_HANDLER_CLOSED", (byte) 1);
+    public static final ky5 r = new ky5("CLOSE_HANDLER_INVOKED", (byte) 1);
+    public static final ky5 s = new ky5("NO_CLOSE_CAUSE", (byte) 1);
 }

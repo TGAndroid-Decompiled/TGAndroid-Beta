@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class m6f {
-    public abstract void a(Exception exc);
+public final class m6f implements et7 {
+    public static final m6f a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

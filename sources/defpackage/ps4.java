@@ -1,3 +1,3 @@
 package defpackage;
-public interface ps4 extends js4 {
+public final class ps4 extends Exception {
 }

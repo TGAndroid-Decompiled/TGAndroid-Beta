@@ -1,51 +1,61 @@
 package defpackage;
 
 import android.view.View;
-public final class fla implements View.OnClickListener {
-    public final byte a;
-    public final jla b;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class fla extends if8 {
+    public final gla a;
 
-    public fla(jla jlaVar, byte b) {
-        this.a = b;
-        this.b = jlaVar;
+    public fla(gla glaVar) {
+        this.a = glaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        jla jlaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!jlaVar.M && jlaVar.L) {
-                    jlaVar.o(true);
-                    return;
-                }
-                d6 d6Var = jlaVar.f0;
-                if (d6Var != null) {
-                    d6Var.b(-1);
-                    return;
-                }
-                return;
-            case 1:
-                if (jlaVar.s.length() != 0) {
-                    jlaVar.s.setText("");
-                } else if (jlaVar.C()) {
-                    jlaVar.n();
-                }
-                jlaVar.s.requestFocus();
-                hl.E3(jlaVar.s);
-                return;
-            default:
-                if (jlaVar.s.length() != 0) {
-                    jlaVar.s.setText("");
-                    return;
-                } else if (jlaVar.C()) {
-                    jlaVar.n();
-                    return;
+    public final boolean K() {
+        return true;
+    }
+
+    @Override
+    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        bd2 bd2Var;
+        s67 messageObject;
+        ila ilaVar = this.a.c;
+        eja ejaVar = ilaVar.r;
+        if (ejaVar != null) {
+            int childCount = ejaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = ilaVar.r.getChildAt(i2);
+                if ((childAt instanceof bd2) && s67Var != null && (messageObject = (bd2Var = (bd2) childAt).getMessageObject()) != null && messageObject.e1() == s67Var.e1()) {
+                    ArrayList arrayList = messageObject.s0;
+                    if (arrayList != null && i >= 0 && i < arrayList.size()) {
+                        imageReceiver = bd2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
+                    } else {
+                        imageReceiver = bd2Var.V1(i);
+                    }
                 } else {
-                    jlaVar.o(true);
-                    return;
+                    imageReceiver = null;
                 }
+                if (imageReceiver != null) {
+                    int[] iArr = new int[2];
+                    childAt.getLocationInWindow(iArr);
+                    pf8 pf8Var = new pf8();
+                    pf8Var.b = iArr[0];
+                    pf8Var.c = childAt.getPaddingTop() + iArr[1];
+                    pf8Var.d = ilaVar.r;
+                    pf8Var.m = null;
+                    pf8Var.a = imageReceiver;
+                    if (z) {
+                        pf8Var.e = imageReceiver.p();
+                    }
+                    pf8Var.h = imageReceiver.z();
+                    pf8Var.j = 0;
+                    pf8Var.i = 0;
+                    return pf8Var;
+                }
+            }
         }
+        return null;
     }
 }

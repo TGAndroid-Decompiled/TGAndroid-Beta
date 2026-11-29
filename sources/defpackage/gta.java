@@ -1,43 +1,31 @@
 package defpackage;
+public abstract class gta {
+    public static final int a = 0;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-public final class gta extends LinearLayout {
-    public final byte a;
-    public final wua b;
-
-    public gta(wua wuaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = wuaVar;
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        wua wuaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!wuaVar.W2.c(0)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 1:
-                if (!wuaVar.W2.c(1)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            case 2:
-                if (!wuaVar.W2.c(2)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (!wuaVar.W2.c(3)) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
+    static {
+        Object ah9Var;
+        Object ah9Var2;
+        Exception exc = new Exception();
+        String simpleName = b7d.class.getSimpleName();
+        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
+        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
+        try {
+            ah9Var = qg0.class.getCanonicalName();
+        } catch (Throwable th) {
+            ah9Var = new ah9(th);
         }
+        if (bh9.a(ah9Var) != null) {
+            ah9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
+        }
+        String str = (String) ah9Var;
+        try {
+            ah9Var2 = gta.class.getCanonicalName();
+        } catch (Throwable th2) {
+            ah9Var2 = new ah9(th2);
+        }
+        if (bh9.a(ah9Var2) != null) {
+            ah9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
+        }
+        String str2 = (String) ah9Var2;
     }
 }

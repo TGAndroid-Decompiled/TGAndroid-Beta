@@ -1,26 +1,15 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class hec implements Runnable {
-    public final byte a;
-    public final VideoCapturerDevice b;
+import android.graphics.RectF;
+public final class hec {
+    public final qnb a;
+    public qnb b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    public hec(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                return;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                return;
-        }
+    public hec(CharSequence charSequence, String str, boolean z) {
+        this.a = new qnb(str, 12.0f, null);
+        this.b = new qnb(charSequence, 12.0f, hm.o());
+        this.c = z;
     }
 }

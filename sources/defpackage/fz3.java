@@ -1,37 +1,17 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
-public final class fz3 implements TransformationMethod {
-    public final TransformationMethod a;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class fz3 extends dha {
+    public final qz3 U2;
 
-    public fz3(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+    public fz3(qz3 qz3Var, Context context, String str, String str2, wqb wqbVar) {
+        super(context, null, str, false, str2, false, wqbVar);
+        this.U2 = qz3Var;
     }
 
     @Override
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
-        }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence != null && gx3.a().b() == 1) {
-            gx3 a = gx3.a();
-            a.getClass();
-            return a.e(0, charSequence.length(), charSequence);
-        }
-        return charSequence;
-    }
-
-    @Override
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        hm.d3(new eh7(this, zj6Var, i, (byte) 23), 100L);
     }
 }

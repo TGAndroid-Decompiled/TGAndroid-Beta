@@ -1,43 +1,51 @@
 package defpackage;
 
-import android.os.LocaleList;
-import java.util.Locale;
-public final class tb6 implements sb6 {
-    public final LocaleList a;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tb6 implements RequestDelegate {
+    public final byte a;
+    public final wb6 b;
 
-    public tb6(Object obj) {
-        this.a = (LocaleList) obj;
+    public tb6(wb6 wb6Var, byte b) {
+        this.a = b;
+        this.b = wb6Var;
     }
 
     @Override
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((sb6) obj).b());
-    }
-
-    @Override
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        wb6 wb6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    ye7.t1(wb6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+            case 1:
+                hm.c3(new gu5(wb6Var, tLObject, tL_error, (byte) 15));
+                return;
+            case 2:
+                int i = wb6Var.e;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    ye7.t1(i).k4(updates.users, false);
+                    ye7.t1(i).d4(updates.chats, false);
+                    ye7.t1(i).Z3(updates, false);
+                    return;
+                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                    hm.c3(new ub6(wb6Var, (byte) 7));
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    ye7.t1(wb6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
+                return;
+        }
     }
 }

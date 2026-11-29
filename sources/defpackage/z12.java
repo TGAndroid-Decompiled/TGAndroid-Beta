@@ -1,31 +1,36 @@
 package defpackage;
+public final class z12 extends so {
+    public final byte b;
+    public final o22 c;
 
-import android.animation.ValueAnimator;
-public final class z12 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final j22 b;
-
-    public z12(j22 j22Var, byte b) {
-        this.a = b;
-        this.b = j22Var;
+    public z12(o22 o22Var, byte b) {
+        super("translation", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = o22Var;
+                super("openProgress", (byte) 0);
+                return;
+            default:
+                this.c = o22Var;
+                return;
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        j22 j22Var = this.b;
-        switch (b) {
+    public final void c(java.lang.Object r8, float r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z12.c(java.lang.Object, float):void");
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        switch (this.b) {
             case 0:
-                j22Var.J.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+                g22 g22Var = (g22) obj;
+                return Float.valueOf(this.c.X1);
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                pw0 pw0Var = j22Var.n;
-                if (pw0Var.getWebView() != null) {
-                    pw0Var.getWebView().setScrollY(intValue);
-                    return;
-                }
-                return;
+                o22 o22Var = (o22) obj;
+                return Float.valueOf(0.0f);
         }
     }
 }

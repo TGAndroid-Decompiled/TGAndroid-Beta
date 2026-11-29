@@ -17,7 +17,7 @@ public final class j extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.b;
         if (animator.equals(chatActivityEnterView.i3)) {
             byte b = this.a;
-            if (b != 3 && chatActivityEnterView.F0 != null && !hl.A1()) {
+            if (b != 3 && chatActivityEnterView.F0 != null && !hm.A1()) {
                 chatActivityEnterView.F0.requestFocus();
             }
             chatActivityEnterView.F();
@@ -28,7 +28,7 @@ public final class j extends AnimatorListenerAdapter {
                 }
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
                 if (recordCircle != null) {
-                    recordCircle.h();
+                    recordCircle.i();
                 }
             }
         }

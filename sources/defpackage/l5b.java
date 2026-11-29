@@ -1,43 +1,194 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class l5b implements RequestDelegate {
-    public final byte a = 0;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class l5b extends t49 implements tqb {
+    public float E;
+    public float F;
+    public ValueAnimator G;
+    public ValueAnimator H;
+    public final p5b I;
+    public int r;
+    public float s;
+    public ValueAnimator w;
+    public boolean x;
+    public long y;
 
-    public l5b(c6b c6bVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = c6bVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
+    public l5b(p5b p5bVar, Context context) {
+        super(context);
+        int v0;
+        wqb wqbVar = p5bVar.o2;
+        this.I = p5bVar;
+        this.x = false;
+        this.E = 1.0f;
+        if (p5bVar.E3) {
+            v0 = co2.p(brb.v0(brb.Nl, wqbVar), 102);
+        } else {
+            v0 = brb.v0(brb.Ef, wqbVar);
+        }
+        k(v0);
+        setScaleType(ImageView.ScaleType.CENTER);
+        setLayerNum(null);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                hl.c3(new my6((c6b) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
-                return;
-            default:
-                hl.c3(new ma7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
-                return;
+    public final void c() {
+        this.x = true;
+        if (this.E < 1.0f) {
+            ValueAnimator valueAnimator = this.H;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.H = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, 1.0f);
+            this.H = ofFloat;
+            ofFloat.addUpdateListener(new i5b(this, (byte) 2));
+            this.H.addListener(new k5b(this, (byte) 0));
+            this.H.setDuration(320L);
+            this.H.setInterpolator(r53.h);
+            this.H.start();
         }
     }
 
-    public l5b(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
+    @Override
+    public final void draw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.F;
+            if (f != 1.0f) {
+                this.F = Utilities.i(((1000.0f / hm.r) / 100.0f) + f, 1.0f, 0.0f);
+                invalidate();
+                this.I.invalidate();
+            }
+        }
+        float A = te4.A(1.0f, this.F, 0.15f, 0.85f) * this.E;
+        int i = (A > 1.0f ? 1 : (A == 1.0f ? 0 : -1));
+        if (i != 0) {
+            canvas.save();
+            canvas.scale(A, A, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        }
+        super.draw(canvas);
+        if (i != 0) {
+            canvas.restore();
+        }
+    }
+
+    public final void j() {
+        if (System.currentTimeMillis() - this.y > 250) {
+            this.y = System.currentTimeMillis();
+            q49 animatedDrawable = getAnimatedDrawable();
+            if (animatedDrawable == null && getImageReceiver() != null) {
+                animatedDrawable = getImageReceiver().y();
+            }
+            if (animatedDrawable != null) {
+                animatedDrawable.stop();
+                animatedDrawable.H(0);
+                animatedDrawable.C(true);
+            } else if (animatedDrawable == null) {
+                setProgress(0.0f);
+                d();
+            }
+        }
+    }
+
+    public final void k(int i) {
+        if (this.r != i) {
+            this.r = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
+    }
+
+    public final void l(boolean z, boolean z2) {
+        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            float f = 0.0f;
+            if (z2) {
+                float f2 = this.s;
+                if (z) {
+                    f = 1.0f;
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new i5b(this, (byte) 1));
+                this.w.addListener(new k5b(this, (byte) 1));
+                this.w.setDuration(350L);
+                this.w.setInterpolator(r53.h);
+                this.w.start();
+                return;
+            }
+            if (z) {
+                f = 1.0f;
+            }
+            m(f);
+        }
+    }
+
+    public final void m(float f) {
+        this.s = f;
+        p5b p5bVar = this.I;
+        wqb wqbVar = p5bVar.o2;
+        if (p5bVar.E3) {
+            k(co2.p(brb.v0(brb.Nl, wqbVar), (int) (hm.R1(0.4f, 0.8f, f) * 255.0f)));
+        } else {
+            k(co2.f(this.s, brb.v0(brb.Ef, wqbVar), brb.v0(brb.Gf, wqbVar)));
+        }
+        invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        super.onMeasure(um8.f(4.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+    }
+
+    @Override
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            this.I.invalidate();
+            if (z && (valueAnimator = this.G) != null) {
+                valueAnimator.removeAllListeners();
+                this.G.cancel();
+            }
+            if (!z) {
+                float f = this.F;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.G = ofFloat;
+                    ofFloat.addUpdateListener(new i5b(this, (byte) 0));
+                    this.G.addListener(new k5b(this, (byte) 2));
+                    b10.o(3.0f, this.G);
+                    this.G.setDuration(350L);
+                    this.G.start();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.w == null) {
+                m(this.s);
+            }
+        } catch (Exception e) {
+            fd4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

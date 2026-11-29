@@ -1,27 +1,51 @@
 package defpackage;
-public final class w11 implements qs3 {
-    public final byte a;
-    public final z11 b;
-    public final pt2 c;
+public abstract class w11 {
+    private int flags;
 
-    public w11(pt2 pt2Var, z11 z11Var, byte b) {
-        this.a = b;
-        this.c = pt2Var;
-        this.b = z11Var;
+    public final void addFlag(int i) {
+        this.flags |= i;
     }
 
-    @Override
-    public final void a(vpa vpaVar, float f, float f2) {
-        byte b = this.a;
-        z11 z11Var = this.b;
-        pt2 pt2Var = this.c;
-        switch (b) {
-            case 0:
-                ((hw) pt2Var).accept(Float.valueOf(z11Var.getTranslationY()));
-                return;
-            default:
-                ((y42) pt2Var).accept(Float.valueOf(z11Var.getTranslationY()));
-                return;
+    public void clear() {
+        this.flags = 0;
+    }
+
+    public final void clearFlag(int i) {
+        this.flags &= ~i;
+    }
+
+    public final boolean getFlag(int i) {
+        if ((this.flags & i) == i) {
+            return true;
         }
+        return false;
+    }
+
+    public final boolean hasSupplementalData() {
+        return getFlag(268435456);
+    }
+
+    public final boolean isEndOfStream() {
+        return getFlag(4);
+    }
+
+    public final boolean isFirstSample() {
+        return getFlag(134217728);
+    }
+
+    public final boolean isKeyFrame() {
+        return getFlag(1);
+    }
+
+    public final boolean isLastSample() {
+        return getFlag(536870912);
+    }
+
+    public final boolean notDependedOn() {
+        return getFlag(67108864);
+    }
+
+    public final void setFlags(int i) {
+        this.flags = i;
     }
 }

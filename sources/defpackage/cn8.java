@@ -1,34 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-public final class cn8 implements Runnable {
+import androidx.recyclerview.widget.RecyclerView;
+public final class cn8 extends na9 {
     public final byte a;
-    public final PrivacyControlActivity b;
+    public final jn8 b;
 
-    public cn8(PrivacyControlActivity privacyControlActivity, byte b) {
+    public cn8(jn8 jn8Var, byte b) {
         this.a = b;
-        this.b = privacyControlActivity;
+        this.b = jn8Var;
     }
 
     @Override
-    public final void run() {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
+        jn8 jn8Var = this.b;
         switch (b) {
             case 0:
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                return;
-            case 1:
-                privacyControlActivity.G0();
-                return;
-            case 2:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                jn8Var.b.invalidate();
+                jn8Var.E0();
                 return;
             default:
-                privacyControlActivity.getClass();
-                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                jn8Var.b.invalidate();
+                jn8Var.E0();
                 return;
         }
     }

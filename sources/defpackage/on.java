@@ -1,11 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class on {
-    public static final ThreadLocal f = new ThreadLocal();
-    public rx6 d;
-    public final vla a = new vla(0);
-    public final ArrayList b = new ArrayList();
-    public final wz4 c = new wz4(this);
-    public boolean e = false;
+import android.view.View;
+public final class on implements x86, eg3 {
+    public final View a;
+    public boolean b;
+    public boolean c;
+    public byte d;
+    public int e;
+
+    public on(View view) {
+        this.a = view;
+    }
+
+    @Override
+    public final void a() {
+        if (!this.b) {
+            this.a.setVisibility(8);
+        }
+        this.c = false;
+    }
+
+    @Override
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof on) {
+            return this.a.equals(((on) obj).a);
+        }
+        return false;
+    }
+
+    @Override
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getWidth() {
+        return this.a.getMeasuredWidth();
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

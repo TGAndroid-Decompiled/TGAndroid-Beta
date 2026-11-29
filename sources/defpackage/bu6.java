@@ -1,174 +1,84 @@
 package defpackage;
 
-import android.os.Looper;
-import android.util.SparseIntArray;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class bu6 {
-    public long b;
-    public final v99 c;
-    public final tff f;
-    public BasePendingResult k;
-    public BasePendingResult l;
-    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
-    public final he6 a = new he6("MediaQueue", null);
-    public ArrayList d = new ArrayList();
-    public final SparseIntArray e = new SparseIntArray();
-    public final ArrayList g = new ArrayList();
-    public final ArrayDeque h = new ArrayDeque(20);
-    public final b99 i = new b99(Looper.getMainLooper(), (byte) 3);
-    public final vw3 j = new vw3(this, (byte) 4);
+import android.media.AudioTrack;
+import android.os.Handler;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class bu6 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public bu6(v99 v99Var) {
-        this.c = v99Var;
-        v99Var.p(new sff(this, (byte) 1));
-        this.f = new tff(this);
-        this.b = d();
-        c();
+    public bu6(TLObject tLObject, ye7 ye7Var, j5a j5aVar) {
+        this.a = (byte) 22;
+        this.d = tLObject;
+        this.c = ye7Var;
+        this.b = j5aVar;
     }
 
-    public static void a(bu6 bu6Var) {
-        SparseIntArray sparseIntArray = bu6Var.e;
-        sparseIntArray.clear();
-        for (int i = 0; i < bu6Var.d.size(); i++) {
-            sparseIntArray.put(((Integer) bu6Var.d.get(i)).intValue(), i);
-        }
-    }
-
-    public final void b() {
-        h();
-        this.d.clear();
-        this.e.clear();
-        this.f.evictAll();
-        this.g.clear();
-        this.i.removeCallbacks(this.j);
-        this.h.clear();
-        BasePendingResult basePendingResult = this.l;
-        if (basePendingResult != null) {
-            basePendingResult.c();
-            this.l = null;
-        }
-        BasePendingResult basePendingResult2 = this.k;
-        if (basePendingResult2 != null) {
-            basePendingResult2.c();
-            this.k = null;
-        }
-        f();
-        e();
-    }
-
-    public final void c() {
-        BasePendingResult basePendingResult;
-        BasePendingResult basePendingResult2;
-        xve.e("Must be called from the main thread.");
-        if (this.b != 0 && (basePendingResult = this.l) == null) {
-            if (basePendingResult != null) {
-                basePendingResult.c();
-                this.l = null;
+    private final void a() {
+        AudioTrack audioTrack = (AudioTrack) this.c;
+        Handler handler = (Handler) this.b;
+        ca6 ca6Var = (ca6) this.d;
+        try {
+            audioTrack.flush();
+            audioTrack.release();
+            if (handler.getLooper().getThread().isAlive()) {
+                handler.post(new f00(ca6Var, (byte) 5));
             }
-            BasePendingResult basePendingResult3 = this.k;
-            if (basePendingResult3 != null) {
-                basePendingResult3.c();
-                this.k = null;
-            }
-            v99 v99Var = this.c;
-            v99Var.getClass();
-            xve.e("Must be called from the main thread.");
-            if (!v99Var.w()) {
-                basePendingResult2 = v99.t();
-            } else {
-                qad qadVar = new qad(v99Var);
-                v99.x(qadVar);
-                basePendingResult2 = qadVar;
-            }
-            this.l = basePendingResult2;
-            basePendingResult2.i(new baf(this, (byte) 0));
-        }
-    }
-
-    public final long d() {
-        int i;
-        j07 e = this.c.e();
-        if (e != null) {
-            MediaInfo mediaInfo = e.a;
-            if (mediaInfo == null) {
-                i = -1;
-            } else {
-                i = mediaInfo.b;
-            }
-            int i2 = e.e;
-            int i3 = e.f;
-            int i4 = e.x;
-            if (i2 == 1) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            return 0L;
-                        }
-                    } else if (i != 2) {
-                        return 0L;
-                    }
-                }
-                if (i4 == 0) {
-                    return 0L;
+            synchronized (k50.s) {
+                int i = k50.u - 1;
+                k50.u = i;
+                if (i == 0) {
+                    ScheduledExecutorService scheduledExecutorService = k50.t;
+                    scheduledExecutorService.getClass();
+                    scheduledExecutorService.shutdown();
+                    k50.t = null;
                 }
             }
-            return e.b;
-        }
-        return 0L;
-    }
-
-    public final void e() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
+        } catch (Throwable th) {
+            if (handler.getLooper().getThread().isAlive()) {
+                handler.post(new f00(ca6Var, (byte) 5));
+            }
+            synchronized (k50.s) {
+                int i2 = k50.u - 1;
+                k50.u = i2;
+                if (i2 == 0) {
+                    ScheduledExecutorService scheduledExecutorService2 = k50.t;
+                    scheduledExecutorService2.getClass();
+                    scheduledExecutorService2.shutdown();
+                    k50.t = null;
                 }
-                throw new ClassCastException();
+                throw th;
             }
         }
     }
 
-    public final void f() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bu6.run():void");
     }
 
-    public final void g() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
+    public bu6(Object obj, TLObject tLObject, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = tLObject;
+        this.b = obj2;
     }
 
-    public final void h() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
+    public bu6(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+    }
+
+    public bu6(TLRPC.TL_error tL_error, rfc rfcVar, rfc rfcVar2) {
+        this.a = (byte) 20;
+        this.b = tL_error;
+        this.c = rfcVar;
+        this.d = rfcVar2;
     }
 }

@@ -1,29 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-public final class qi extends hq7 {
-    public final int[] z0;
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class qi extends FrameLayout {
+    public final ai2[] a;
 
-    public qi(Context context, vnb vnbVar, int[] iArr) {
-        super(context, vnbVar);
-        this.z0 = iArr;
+    public qi(Activity activity, ai2[] ai2VarArr) {
+        super(activity);
+        this.a = ai2VarArr;
     }
 
     @Override
-    public final CharSequence d(int i) {
-        int i2 = this.z0[i];
-        if (i2 == 0) {
-            return ob6.M0(2131753842, null);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ai2[] ai2VarArr = this.a;
+        if (ai2VarArr[0] != null) {
+            int measuredWidth = getMeasuredWidth();
+            int measuredHeight = getMeasuredHeight();
+            setMeasuredDimension(measuredWidth, hm.L(7.0f) + ai2VarArr[0].getMeasuredHeight() + measuredHeight);
         }
-        if (i2 < 10080) {
-            return ob6.G(i2 / 1440, "Days", new Object[0]);
-        }
-        if (i2 < 44640) {
-            return ob6.G(i2 / 1440, "Weeks", new Object[0]);
-        }
-        if (i2 < 525600) {
-            return ob6.G(i2 / 10080, "Months", new Object[0]);
-        }
-        return ob6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
     }
 }

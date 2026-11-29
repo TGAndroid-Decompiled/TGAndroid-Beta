@@ -2,222 +2,288 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class l7 extends FrameLayout {
-    public final byte a;
-    public boolean b;
-    public final Object c;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.UsersSelectActivity;
+public final class l7 extends EditTextBoldCursor {
+    public final byte N1;
+    public final Object O1;
 
-    public l7(Context context, CharSequence charSequence, String str, int i, boolean z) {
+    public l7(Context context) {
         super(context);
-        this.a = (byte) 2;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = z;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        textView.setText(charSequence);
-        textView.setTextSize(1, 16.0f);
-        textView.setTextColor(i);
-        textView.setSingleLine(true);
-        textView.setGravity(16);
-        if (str != null) {
-            LinearLayout linearLayout = new LinearLayout(context);
-            linearLayout.setOrientation(1);
-            linearLayout.setGravity(16);
-            linearLayout.addView(textView, tre.o(-2, -2));
-            TextView textView2 = new TextView(context);
-            SpannableStringBuilder append = new SpannableStringBuilder(str).append((CharSequence) " >");
-            append.setSpan(new zm3(), append.length() - 1, append.length(), 33);
-            textView2.setText(append);
-            textView2.setTextSize(1, 13.0f);
-            textView2.setTextColor(aob.p1(0.55f, i));
-            textView2.setSingleLine(true);
-            linearLayout.addView(textView2, tre.k(0.0f, 1.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, tre.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
-        } else {
-            addView(textView, tre.d(-2, -1.0f, 3, 18.0f, 0.0f, 44.0f, 0.0f));
-        }
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(hl.N(1.75f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(i);
+        this.N1 = (byte) 12;
+        this.O1 = new wn3((byte) 8);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
+    public final void onDraw(Canvas canvas) {
+        switch (this.N1) {
+            case 12:
+                wn3 wn3Var = (wn3) this.O1;
+                if (length() == 0) {
+                    super.onDraw(canvas);
+                    return;
+                }
+                canvas.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
+                super.onDraw(canvas);
+                RectF rectF = hm.P;
+                rectF.set(getScrollX(), 0.0f, hm.L(12.0f) + getScrollX(), getHeight());
+                wn3Var.r(canvas, rectF, 0, 1.0f);
+                rectF.set((getWidth() + getScrollX()) - hm.L(12.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                wn3Var.r(canvas, rectF, 2, 1.0f);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        float f;
+        byte b = this.N1;
+        Object obj = this.O1;
+        switch (b) {
             case 2:
-                Paint paint = (Paint) this.c;
-                super.dispatchDraw(canvas);
-                float height = getHeight() / 2.0f;
-                if (this.b) {
-                    float width = getWidth() - hl.L(26.0f);
-                    canvas.drawLine(width - hl.L(5.0f), height, width - hl.L(1.5f), height + hl.L(3.5f), paint);
-                    canvas.drawLine(width - hl.L(1.5f), hl.L(3.5f) + height, width + hl.L(5.5f), height - hl.L(4.0f), paint);
+                super.onFocusChanged(z, i, rect);
+                if (!z) {
+                    hm.t1(((yx3) obj).e);
                     return;
                 }
                 return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        wk5 wk5Var;
-        wk5 wk5Var2;
-        int i;
-        switch (this.a) {
-            case 3:
-                boolean drawChild = super.drawChild(canvas, view, j);
-                pqb pqbVar = (pqb) this.c;
-                if (view == pqbVar.u0) {
-                    wk5Var = ((e) pqbVar).parentLayout;
-                    if (wk5Var != null) {
-                        wk5Var2 = ((e) pqbVar).parentLayout;
-                        if (pqbVar.u0.getVisibility() == 0) {
-                            i = (int) (pqbVar.u0.getTranslationY() + pqbVar.u0.getMeasuredHeight());
-                        } else {
-                            i = 0;
-                        }
-                        ((ActionBarLayout) wk5Var2).o(canvas, i);
-                    }
+            case 5:
+                super.onFocusChanged(z, i, rect);
+                ow7 ow7Var = (ow7) obj;
+                if (!z && !isFocused()) {
+                    f = 0.0f;
+                } else {
+                    f = 1.0f;
                 }
-                return drawChild;
+                ow7Var.b(f, f, true);
+                return;
             default:
-                return super.drawChild(canvas, view, j);
+                super.onFocusChanged(z, i, rect);
+                return;
         }
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 2:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setChecked(this.b);
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                s7 s7Var = (s7) this.c;
-                super.onLayout(z, i, i2, i3, i4);
-                int i5 = 0;
-                if (!ob6.a0 && s7Var.h.getVisibility() == 0) {
-                    i5 = hl.L(4.0f) + s7Var.h.getMeasuredWidth();
-                }
-                if (s7Var.f.getVisibility() == 0) {
-                    i5 += s7Var.f.getMeasuredWidth();
-                }
-                m7 m7Var = s7Var.e;
-                m7Var.layout(i5, m7Var.getTop(), s7Var.e.getMeasuredWidth() + i5, s7Var.e.getBottom());
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l7.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
+        switch (this.N1) {
             case 1:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                StringBuilder sb = new StringBuilder();
+                sb.append((CharSequence) getText());
+                ya2 ya2Var = (ya2) this.O1;
+                sa2 sa2Var = ya2Var.h;
+                if (sa2Var != null && sa2Var.getTextView() != null && !TextUtils.isEmpty(ya2Var.h.getTextView().getText())) {
+                    sb.append("\n");
+                    sb.append(ya2Var.h.getTextView().getText());
                 }
+                accessibilityNodeInfo.setText(sb);
                 return;
-            case 2:
             default:
-                super.requestLayout();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        byte b = this.N1;
+        Object obj = this.O1;
+        switch (b) {
+            case 0:
+                r7 r7Var = (r7) obj;
+                if (i == 67 && r7Var.e.length() == 0 && ((r7Var.h.getVisibility() == 0 && r7Var.h.length() > 0) || r7Var.s())) {
+                    if (r7Var.s()) {
+                        vi4 vi4Var = (vi4) b10.g(1, r7Var.h0);
+                        n7 n7Var = r7Var.I;
+                        if (n7Var != null) {
+                            n7Var.j(vi4Var);
+                        }
+                        r7Var.J(vi4Var);
+                        return true;
+                    }
+                    r7Var.s.callOnClick();
+                    return true;
+                }
+                return super.onKeyDown(i, keyEvent);
+            case 3:
+                tr4 tr4Var = (tr4) obj;
+                if (i == 67 && tr4Var.r.length() == 0 && tr4Var.e()) {
+                    if (!tr4Var.e()) {
+                        return true;
+                    }
+                    vi4 vi4Var2 = (vi4) b10.g(1, tr4Var.H);
+                    sr4 sr4Var = tr4Var.J;
+                    if (sr4Var != null) {
+                        ((ek3) sr4Var).a(vi4Var2);
+                    }
+                    tr4Var.g(vi4Var2);
+                    return true;
+                }
+                return super.onKeyDown(i, keyEvent);
+            case 7:
+                eoa eoaVar = (eoa) obj;
+                if (i == 67 && length() == 0 && eoaVar.D()) {
+                    eoaVar.o();
+                    return true;
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 0:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(hm.L(3.0f) + Math.max(View.MeasureSpec.getSize(i), getMeasuredWidth()), getMeasuredHeight());
                 return;
             case 3:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
+                super.onMeasure(i, i2);
+                setPivotX(getPaddingLeft());
+                setPivotY(getMeasuredHeight() / 2.0f);
+                return;
+            default:
+                super.onMeasure(i, i2);
                 return;
         }
     }
 
     @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                s7 s7Var = (s7) this.c;
-                d7 d7Var = s7Var.s;
-                if (d7Var != null && d7Var.getTag() != null) {
-                    s7Var.s.setAlpha(f);
-                    s7Var.s.setScaleX(f);
-                    s7Var.s.setScaleY(f);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.N1) {
+            case 11:
+                super.onTextChanged(charSequence, i, i2, i3);
+                hy1 hy1Var = ((frc) this.O1).b;
+                if (hy1Var != null) {
+                    ChatActivityEnterView chatActivityEnterView = hy1Var.a;
+                    int i4 = ChatActivityEnterView.f8;
+                    chatActivityEnterView.Q2();
                     return;
                 }
                 return;
             default:
-                super.setAlpha(f);
+                super.onTextChanged(charSequence, i, i2, i3);
                 return;
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
+    public final boolean onTextContextMenuItem(int i) {
+        switch (this.N1) {
+            case 4:
+                if (i == 16908322 || i == 16908337) {
+                    ((th6) this.O1).E = true;
+                    postDelayed(new qn3(this, (byte) 28), 1000L);
+                }
+                return super.onTextContextMenuItem(i);
+            default:
+                return super.onTextContextMenuItem(i);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        byte b = this.N1;
+        Object obj = this.O1;
+        switch (b) {
             case 0:
-                super.setVisibility(i);
-                s7 s7Var = (s7) this.c;
-                d7 d7Var = s7Var.s;
-                if (d7Var != null) {
-                    d7Var.setVisibility(i);
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (motionEvent.getAction() == 1 && !hm.E3(this)) {
+                    clearFocus();
+                    requestFocus();
                 }
-                View view = s7Var.x;
-                if (view != null) {
-                    view.setVisibility(i);
+                return onTouchEvent;
+            case 2:
+                l7 l7Var = ((yx3) obj).e;
+                if (!l7Var.isEnabled()) {
+                    return super.onTouchEvent(motionEvent);
                 }
-                FrameLayout frameLayout = s7Var.a;
-                if (frameLayout != null) {
-                    frameLayout.setVisibility(i);
-                    return;
+                if (motionEvent.getAction() == 0) {
+                    l7Var.requestFocus();
+                    hm.E3(l7Var);
                 }
+                return super.onTouchEvent(motionEvent);
+            case 6:
+                t5a t5aVar = (t5a) obj;
+                te5 te5Var = t5aVar.f;
+                if (te5Var != null) {
+                    te5Var.a();
+                    t5aVar.f = null;
+                }
+                if (motionEvent.getAction() == 0 && !hm.E3(this)) {
+                    t5aVar.fullScroll(130);
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+            case 8:
+                tcb tcbVar = (tcb) obj;
+                te5 te5Var2 = tcbVar.f;
+                if (te5Var2 != null) {
+                    te5Var2.a();
+                    tcbVar.f = null;
+                }
+                if (motionEvent.getAction() == 0 && !hm.E3(this)) {
+                    tcbVar.fullScroll(130);
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+            case 9:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
+                te5 te5Var3 = usersSelectActivity.R;
+                if (te5Var3 != null) {
+                    te5Var3.a();
+                    usersSelectActivity.R = null;
+                }
+                if (motionEvent.getAction() == 0 && !hm.E3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void scrollTo(int i, int i2) {
+        switch (this.N1) {
+            case 10:
+                Layout layout = getLayout();
+                oqc oqcVar = ((wqc) this.O1).L;
+                if (i2 != 0 && layout != null && oqcVar != null) {
+                    float maxTextHeight = oqcVar.getMaxTextHeight();
+                    if (maxTextHeight > 0.0f && layout.getHeight() <= maxTextHeight + 1.0f) {
+                        i2 = 0;
+                    }
+                }
+                super.scrollTo(i, i2);
                 return;
             default:
-                super.setVisibility(i);
+                super.scrollTo(i, i2);
                 return;
         }
     }
 
     public l7(byte b, Context context, Object obj) {
         super(context);
-        this.a = b;
-        this.c = obj;
+        this.N1 = b;
+        this.O1 = obj;
     }
 }

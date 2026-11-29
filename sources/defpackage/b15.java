@@ -1,8 +1,17 @@
 package defpackage;
-public final class b15 extends Exception {
-    public final int a;
 
-    public b15(int i) {
-        this.a = i;
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
+public final class b15 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+
+    public b15(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

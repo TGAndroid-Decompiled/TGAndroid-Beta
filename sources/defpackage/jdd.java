@@ -1,3 +1,16 @@
 package defpackage;
-public final class jdd extends v3d {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class jdd implements IInterface {
+    public final IBinder a;
+
+    public jdd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

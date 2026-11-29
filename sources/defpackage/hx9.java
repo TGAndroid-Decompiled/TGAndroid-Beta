@@ -1,13 +1,6 @@
 package defpackage;
-public final class hx9 extends zb3 {
-    public final bj3 F;
+public interface hx9 {
+    void onScrollLimit(int i, int i2, int i3, boolean z);
 
-    public hx9(bj3 bj3Var) {
-        this.F = bj3Var;
-    }
-
-    @Override
-    public final void P(f89 f89Var) {
-        this.F.invalidate();
-    }
+    void onScrollProgress(int i, int i2, int i3, int i4);
 }

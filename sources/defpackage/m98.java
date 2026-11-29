@@ -1,159 +1,220 @@
 package defpackage;
+public final class m98 implements n9c {
+    public final fw3 a;
+    public final ze1 b = new ze1(10, new byte[10]);
+    public byte c = 0;
+    public int d;
+    public wvb e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class m98 extends FrameLayout {
-    public final byte a = 1;
-    public final de0 b;
-    public final View c;
-    public final View d;
-    public final View e;
-    public final Object f;
-
-    public m98(o98 o98Var, Context context) {
-        super(context);
-        this.f = o98Var;
-        de0 de0Var = new de0(context);
-        this.b = de0Var;
-        addView(de0Var, tre.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setBackgroundResource(2131230867);
-        addView(linearLayout, tre.e(-1, 60, 83));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(-1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setMaxLines(1);
-        textView.setGravity(80);
-        TextView m = ik8.m(linearLayout, textView, tre.m(1.0f, 0, -1, 8, 0, 5), context);
-        this.d = m;
-        m.setTextSize(1, 13.0f);
-        m.setTextColor(-1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setMaxLines(1);
-        m.setGravity(80);
-        linearLayout.addView(m, tre.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
-        View view = new View(context);
-        this.e = view;
-        view.setBackgroundDrawable(aob.L0(false));
-        addView(view, tre.c(-1.0f, -1));
-    }
-
-    public final void a(android.graphics.Canvas r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m98.a(android.graphics.Canvas):void");
+    public m98(fw3 fw3Var) {
+        this.a = fw3Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        ce8 ce8Var;
-        switch (this.a) {
-            case 1:
-                de8 de8Var = (de8) this.f;
-                float[] fArr = de8Var.Q;
-                if (de8Var.C == null) {
-                    float f2 = de8Var.P;
-                    if (f2 != 1.0f) {
-                        float f3 = f2 + 0.07272727f;
-                        de8Var.P = f3;
-                        if (f3 > 1.0f) {
-                            de8Var.P = 1.0f;
+    public final void a(int i, n08 n08Var) {
+        int i2;
+        byte b;
+        byte b2;
+        int i3;
+        long j;
+        this.e.getClass();
+        int i4 = i & 1;
+        int i5 = -1;
+        byte b3 = 2;
+        int i6 = 0;
+        byte b4 = 3;
+        fw3 fw3Var = this.a;
+        if (i4 != 0) {
+            byte b5 = this.c;
+            if (b5 != 0 && b5 != 1) {
+                if (b5 != 2) {
+                    if (b5 == 3) {
+                        if (this.j != -1) {
+                            rid.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                        }
+                        fw3Var.e();
+                    } else {
+                        okb.c();
+                        return;
+                    }
+                } else {
+                    rid.f("PesReader", "Unexpected start indicator reading extended header");
+                }
+            }
+            if (n08Var.c == 0) {
+                fw3Var.f();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
+        }
+        int i7 = i;
+        while (n08Var.a() > 0) {
+            byte b6 = this.c;
+            if (b6 != 0) {
+                ze1 ze1Var = this.b;
+                if (b6 != 1) {
+                    if (b6 != b3) {
+                        if (b6 == b4) {
+                            int a = n08Var.a();
+                            int i8 = this.j;
+                            if (i8 == i5) {
+                                i3 = i6;
+                            } else {
+                                i3 = a - i8;
+                            }
+                            if (i3 > 0) {
+                                a -= i3;
+                                n08Var.M(n08Var.b + a);
+                            }
+                            fw3Var.b(n08Var);
+                            int i9 = this.j;
+                            if (i9 != i5) {
+                                int i10 = i9 - a;
+                                this.j = i10;
+                                if (i10 == 0) {
+                                    fw3Var.e();
+                                    this.c = (byte) 1;
+                                    this.d = i6;
+                                }
+                            }
+                            i2 = i6;
+                            b = b4;
                         } else {
-                            de8Var.e();
+                            okb.c();
+                            return;
+                        }
+                    } else {
+                        if (b(n08Var, ze1Var.b, Math.min(10, this.i)) && b(n08Var, null, this.i)) {
+                            ze1Var.l(i6);
+                            int i11 = 4;
+                            if (this.f) {
+                                ze1Var.n(4);
+                                ze1Var.n(1);
+                                ze1Var.n(1);
+                                long f = (ze1Var.f(b4) << 30) | (ze1Var.f(15) << 15) | ze1Var.f(15);
+                                ze1Var.n(1);
+                                if (!this.h && this.g) {
+                                    ze1Var.n(4);
+                                    ze1Var.n(1);
+                                    ze1Var.n(1);
+                                    ze1Var.n(1);
+                                    this.e.b((ze1Var.f(b4) << 30) | (ze1Var.f(15) << 15) | ze1Var.f(15));
+                                    this.h = true;
+                                }
+                                j = this.e.b(f);
+                            } else {
+                                j = -9223372036854775807L;
+                            }
+                            if (!this.k) {
+                                i11 = 0;
+                            }
+                            i7 |= i11;
+                            fw3Var.g(i7, j);
+                            this.c = (byte) 3;
+                            this.d = 0;
+                            b4 = 3;
+                            i5 = -1;
+                            b3 = 2;
+                            i6 = 0;
+                        } else {
+                            b = b4;
+                            i2 = i6;
                         }
                     }
-                }
-                float interpolation = k43.f.getInterpolation(de8Var.P) * de8Var.A;
-                float measuredHeight = getMeasuredHeight();
-                float f4 = 0.0f;
-                if (interpolation != 1.0f && (ce8Var = de8Var.F) != null) {
-                    ce8Var.a(fArr);
-                    canvas.save();
-                    float f5 = 1.0f - interpolation;
-                    float f6 = fArr[0] * f5;
-                    float measuredHeight2 = (fArr[1] * f5) + (getMeasuredHeight() * interpolation);
-                    canvas.clipRect(0.0f, f6, getMeasuredWidth(), measuredHeight2);
-                    a(canvas);
-                    super.dispatchDraw(canvas);
-                    canvas.restore();
-                    f = measuredHeight2;
-                    f4 = f6;
                 } else {
-                    a(canvas);
-                    super.dispatchDraw(canvas);
-                    f = measuredHeight;
+                    b = b4;
+                    if (b(n08Var, ze1Var.b, 9)) {
+                        if (e()) {
+                            b2 = 2;
+                        } else {
+                            b2 = 0;
+                        }
+                        this.c = b2;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
+                    }
                 }
-                de8Var.c(canvas, 1.0f - interpolation, de8Var.o - getLeft(), de8Var.p - getTop(), f4, f);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+            } else {
+                i2 = i6;
+                b = b4;
+                n08Var.O(n08Var.a());
+            }
+            b4 = b;
+            i6 = i2;
+            i5 = -1;
+            b3 = 2;
         }
+    }
+
+    public final boolean b(n08 n08Var, byte[] bArr, int i) {
+        int min = Math.min(n08Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
+        }
+        if (bArr == null) {
+            n08Var.O(min);
+        } else {
+            n08Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        if (i2 == i) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                Paint paint = ((o98) this.f).e;
-                de0 de0Var = this.b;
-                if (!de0Var.getImageReceiver().E() || de0Var.getImageReceiver().i1 != 1.0f) {
-                    paint.setColor(aob.w0(null, aob.X9, false));
-                    canvas.drawRect(0.0f, 0.0f, de0Var.getMeasuredWidth(), de0Var.getMeasuredHeight(), paint);
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final void c(wvb wvbVar, j94 j94Var, m9c m9cVar) {
+        this.e = wvbVar;
+        this.a.h(j94Var, m9cVar);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                this.e.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void d() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.d();
     }
 
-    public m98(de8 de8Var, Context context) {
-        super(context);
-        this.f = de8Var;
-        new Paint(1);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setOutlineProvider(new yi((byte) 10));
-        frameLayout.setClipToOutline(true);
-        de0 de0Var = new de0(context);
-        this.b = de0Var;
-        frameLayout.addView(de0Var);
-        frameLayout.setWillNotDraw(false);
-        jx jxVar = new jx(context);
-        this.e = jxVar;
-        jxVar.setBackgroundColor(0);
-        frameLayout.addView(jxVar, tre.e(-1, -1, 17));
-        TextureView textureView = new TextureView(context);
-        this.d = textureView;
-        textureView.setOpaque(false);
-        jxVar.addView(textureView, tre.c(-1.0f, -1));
-        addView(frameLayout, tre.c(-2.0f, -2));
-        setWillNotDraw(false);
+    public final boolean e() {
+        ze1 ze1Var = this.b;
+        ze1Var.l(0);
+        int f = ze1Var.f(24);
+        if (f != 1) {
+            b10.p(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
+            return false;
+        }
+        ze1Var.n(8);
+        int f2 = ze1Var.f(16);
+        ze1Var.n(5);
+        this.k = ze1Var.e();
+        ze1Var.n(2);
+        this.f = ze1Var.e();
+        this.g = ze1Var.e();
+        ze1Var.n(6);
+        int f3 = ze1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
+        }
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            rid.f("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
+        }
+        return true;
     }
 }

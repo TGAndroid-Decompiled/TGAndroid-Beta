@@ -1,71 +1,44 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-import android.net.Uri;
-import java.io.IOException;
-public final class q7b extends MediaDataSource {
-    public final Uri a;
-    public final long b;
-    public volatile hd4 c;
-    public long d = -1;
-    public volatile boolean e;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class q7b extends t99 {
+    public final Activity c;
+    public final r7b d;
 
-    public q7b(long j, Uri uri) {
-        this.a = uri;
-        this.b = j;
+    public q7b(r7b r7bVar, Activity activity) {
+        this.d = r7bVar;
+        this.c = activity;
     }
 
     @Override
-    public final void close() {
-        this.e = true;
-        hd4 hd4Var = this.c;
-        if (hd4Var != null) {
-            try {
-                hd4Var.close();
-            } catch (Throwable unused) {
-            }
+    public final boolean D(xa9 xa9Var) {
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.c.size();
+    }
+
+    @Override
+    public final void t(xa9 xa9Var, int i) {
+        et etVar = (et) xa9Var.a;
+        ArrayList arrayList = this.d.c;
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
         }
+        etVar.b(stickerSetCovered, z);
     }
 
     @Override
-    public final long getSize() {
-        return this.b;
-    }
-
-    @Override
-    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
-        if (!this.e) {
-            int i3 = -1;
-            if (j >= this.b) {
-                return -1;
-            }
-            if (i2 == 0) {
-                return 0;
-            }
-            if (this.c == null || j != this.d) {
-                hd4 hd4Var = this.c;
-                this.c = null;
-                if (hd4Var != null) {
-                    hd4Var.close();
-                }
-                hd4 hd4Var2 = new hd4();
-                hd4Var2.open(new n73(j, this.a));
-                this.c = hd4Var2;
-                this.d = j;
-            }
-            int read = this.c.read(bArr, i, i2);
-            if (!this.e) {
-                if (read <= 0) {
-                    if (read == 0) {
-                        i3 = 0;
-                    }
-                    return i3;
-                }
-                this.d += read;
-                return read;
-            }
-            throw new IOException("closed");
-        }
-        throw new IOException("closed");
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        et etVar = new et(this.c, false);
+        etVar.setLayoutParams(new ja9(-1, hm.L(82.0f)));
+        return new xa9(etVar);
     }
 }

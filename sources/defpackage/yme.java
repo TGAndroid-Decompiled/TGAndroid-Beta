@@ -1,14 +1,17 @@
 package defpackage;
-public final class yme {
-    public final sxe a;
-    public final ame b;
-    public final mle c;
-    public final yse d;
+public final class yme implements et7 {
+    public static final yme a = new Object();
 
-    public yme(u8a u8aVar) {
-        this.a = (sxe) u8aVar.a;
-        this.b = (ame) u8aVar.b;
-        this.c = (mle) u8aVar.c;
-        this.d = (yse) u8aVar.d;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

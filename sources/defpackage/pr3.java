@@ -1,18 +1,21 @@
 package defpackage;
 
-import android.os.Looper;
-public interface pr3 {
-    public static final uif u = new uif((byte) 18);
+import org.telegram.tgnet.TLRPC;
+public final class pr3 implements Runnable {
+    public final byte a;
+    public final sr3 b;
+    public final TLRPC.Document c;
+    public final s67 d;
 
-    void a();
+    public pr3(sr3 sr3Var, TLRPC.Document document, s67 s67Var, byte b) {
+        this.a = b;
+        this.b = sr3Var;
+        this.c = document;
+        this.d = s67Var;
+    }
 
-    jr3 c(mr3 mr3Var, ko4 ko4Var);
-
-    or3 f(mr3 mr3Var, ko4 ko4Var);
-
-    void release();
-
-    void w(Looper looper, ig8 ig8Var);
-
-    int x(ko4 ko4Var);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pr3.run():void");
+    }
 }

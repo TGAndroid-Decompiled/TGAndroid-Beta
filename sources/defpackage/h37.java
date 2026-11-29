@@ -1,10 +1,15 @@
 package defpackage;
-public final class h37 {
-    public final vz6 a;
-    public final xt6 b;
+public final class h37 extends eq {
+    public final p37 g;
 
-    public h37(vz6 vz6Var, xt6 xt6Var) {
-        this.a = vz6Var;
-        this.b = xt6Var;
+    public h37(p37 p37Var, g37 g37Var) {
+        super(g37Var);
+        this.g = p37Var;
+    }
+
+    @Override
+    public final void o() {
+        super.o();
+        this.g.A0 = null;
     }
 }

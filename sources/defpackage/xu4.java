@@ -1,25 +1,45 @@
 package defpackage;
-public final class xu4 extends yu4 {
-    public xu4(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
+
+import android.graphics.Bitmap;
+import android.util.LruCache;
+public final class xu4 extends LruCache {
+    public final byte a;
+
+    public xu4(int i, byte b) {
+        super(i);
+        this.a = b;
+    }
+
+    @Override
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                Bitmap bitmap2 = (Bitmap) obj3;
+                if (!bitmap.isRecycled() && !yu4.f0.containsKey(str)) {
+                    bitmap.recycle();
+                    return;
+                }
                 return;
             default:
+                super.entryRemoved(z, obj, obj2, obj3);
                 return;
         }
     }
 
-    public xu4(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
+    @Override
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                Long l = (Long) obj;
+                return ((b15) obj2).d;
+            case 2:
+                Long l2 = (Long) obj;
+                bh8 bh8Var = (bh8) obj2;
+                return Math.max(1, gh8.a(bh8Var.q) + gh8.a(bh8Var.o) + gh8.a(bh8Var.n) + gh8.a(bh8Var.m) + gh8.a(bh8Var.l) + gh8.a(bh8Var.k) + gh8.a(bh8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
-        lq5.j("type must not be empty");
-        throw null;
     }
 }

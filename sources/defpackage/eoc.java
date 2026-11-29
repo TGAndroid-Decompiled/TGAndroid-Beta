@@ -1,28 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class eoc extends AnimatorListenerAdapter {
-    public final foc a;
+import android.view.WindowManager;
+public final class eoc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final hoc b;
 
-    public eoc(foc focVar) {
-        this.a = focVar;
+    public eoc(hoc hocVar, byte b) {
+        this.a = b;
+        this.b = hocVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator, boolean z) {
-        foc focVar = this.a;
-        focVar.e = focVar.c;
-        focVar.f = focVar.d;
-        SecureRandom secureRandom = Utilities.b;
-        focVar.c = hl.L(12.0f) + secureRandom.nextInt(hl.L(16.0f));
-        focVar.d = hl.L(12.0f) + secureRandom.nextInt(hl.L(16.0f));
-        ValueAnimator valueAnimator = focVar.b;
-        if (valueAnimator != null) {
-            valueAnimator.start();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hoc hocVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = hocVar.d;
+                layoutParams.x = (int) floatValue;
+                hm.N3(hocVar.c, hocVar.a, layoutParams);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = hocVar.d;
+                layoutParams2.y = (int) floatValue2;
+                hm.N3(hocVar.c, hocVar.a, layoutParams2);
+                return;
         }
     }
 }

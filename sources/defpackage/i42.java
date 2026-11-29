@@ -1,66 +1,88 @@
 package defpackage;
 
-import android.location.Location;
-import android.view.View;
-public final class i42 implements Runnable {
-    public final byte a;
-    public final s42 b;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class i42 extends v5b {
+    public final byte L = 1;
+    public final Object M;
 
-    public i42(s42 s42Var, byte b) {
-        this.a = b;
-        this.b = s42Var;
+    public i42(u2c u2cVar, Context context, xl4 xl4Var) {
+        super(context, xl4Var, 0, null);
+        this.M = u2cVar;
     }
 
     @Override
-    public final void run() {
-        Location location;
-        byte b = this.a;
-        s42 s42Var = this.b;
-        switch (b) {
-            case 0:
-            case 3:
-                s42Var.O();
-                return;
-            case 1:
-                s42Var.b0();
-                return;
+    public final void e(boolean z, boolean z2) {
+        switch (this.L) {
             case 2:
-                double[] dArr = s42Var.b.x4;
-                s42Var.f0(dArr[0], dArr[1]);
-                return;
-            case 4:
-                s42Var.getClass();
-                hl.c3(new i42(s42Var, (byte) 7));
-                return;
-            case 5:
-                vc6 vc6Var = s42Var.L;
-                if (s42Var.l0) {
-                    s42Var.l0 = false;
+                super.e(z, z2);
+                u2c u2cVar = (u2c) this.M;
+                w0c w0cVar = u2cVar.n;
+                float f = 1.0f;
+                if (z2) {
+                    ViewPropertyAnimator animate = ((TextView) w0cVar.d).animate();
+                    if (z) {
+                        f = 0.0f;
+                    }
+                    animate.alpha(f).start();
                     return;
                 }
-                x05 x05Var = s42Var.E;
-                if (x05Var != null && (location = s42Var.j0) != null) {
-                    location.setLatitude(((ak5) x05Var.d().b).a);
-                    s42Var.j0.setLongitude(((ak5) s42Var.E.d().b).b);
+                ((TextView) w0cVar.d).animate().cancel();
+                TextView textView = (TextView) u2cVar.n.d;
+                if (z) {
+                    f = 0.0f;
                 }
-                vc6Var.L(s42Var.j0);
-                vc6Var.H();
-                return;
-            case 6:
-                View view = s42Var.J;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    return;
-                }
-                return;
-            case 7:
-                View view2 = s42Var.J;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
+                textView.setAlpha(f);
                 return;
             default:
-                s42Var.f0(0.0d, 0.0d);
+                super.e(z, z2);
                 return;
         }
+    }
+
+    @Override
+    public final float getTranslationY() {
+        switch (this.L) {
+            case 0:
+                return super.getTranslationY() - ((v42) this.M).N;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.L) {
+            case 1:
+                r6a r6aVar = ((n6a) this.M).d;
+                super.onMeasure(i, um8.f(r6aVar.e, r6aVar.n - r6aVar.r.getPaddingTop(), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.L) {
+            case 0:
+                super.setTranslationY(f + ((v42) this.M).N);
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
+        }
+    }
+
+    public i42(int i, f73 f73Var, n6a n6aVar, Context context) {
+        super(context, null, i, f73Var);
+        this.M = n6aVar;
+    }
+
+    public i42(v42 v42Var, Context context, xl4 xl4Var, wqb wqbVar) {
+        super(context, xl4Var, 1, wqbVar);
+        this.M = v42Var;
     }
 }

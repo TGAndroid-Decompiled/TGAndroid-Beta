@@ -1,47 +1,19 @@
 package defpackage;
-
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
-public final class h5d {
-    public final String a;
-
-    public h5d(String str) {
-        int myUid = Process.myUid();
-        int myPid = Process.myPid();
-        this.a = ("UID: [" + myUid + "]  PID: [" + myPid + "] ").concat(str);
+public class h5d extends g5d {
+    public h5d() {
     }
 
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = qd4.q(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
-        }
-        return qd4.y(str, " : ", str2);
+    @Override
+    public void c(int i, gs5 gs5Var) {
+        this.c.setInsets(r5d.a(i), gs5Var.d());
     }
 
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
+    @Override
+    public void i(int i, boolean z) {
+        this.c.setVisible(r5d.a(i), z);
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    public h5d(t5d t5dVar) {
+        super(t5dVar);
     }
 }

@@ -1,120 +1,44 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
 public abstract class rte {
-    public static boolean a() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        try {
-            ji4.c();
-            ji4 c = ji4.c();
-            c.a();
-            Context context = c.a;
-            SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
-            if (sharedPreferences.contains("export_to_big_query")) {
-                return sharedPreferences.getBoolean("export_to_big_query", false);
-            }
-            try {
-                PackageManager packageManager = context.getPackageManager();
-                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
-                    return applicationInfo.metaData.getBoolean("delivery_metrics_exported_to_big_query_enabled", false);
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-            return false;
-        } catch (IllegalStateException unused2) {
-            Log.i("FirebaseMessaging", "FirebaseApp has not being initialized. Device might be in direct boot mode. Skip exporting delivery metrics to Big Query");
-            return false;
-        }
+    public static final void a(e5c e5cVar, String str) {
+        e5cVar.l(e5cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    public static void b(android.content.Intent r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rte.b(android.content.Intent):void");
-    }
-
-    public static void c(String str, Bundle bundle) {
-        String str2;
-        try {
-            ji4.c();
-            if (bundle == null) {
-                bundle = new Bundle();
-            }
-            Bundle bundle2 = new Bundle();
-            String string = bundle.getString("google.c.a.c_id");
-            if (string != null) {
-                bundle2.putString("_nmid", string);
-            }
-            String string2 = bundle.getString("google.c.a.c_l");
-            if (string2 != null) {
-                bundle2.putString("_nmn", string2);
-            }
-            String string3 = bundle.getString("google.c.a.m_l");
-            if (!TextUtils.isEmpty(string3)) {
-                bundle2.putString("label", string3);
-            }
-            String string4 = bundle.getString("google.c.a.m_c");
-            if (!TextUtils.isEmpty(string4)) {
-                bundle2.putString("message_channel", string4);
-            }
-            String string5 = bundle.getString("from");
-            String str3 = null;
-            if (string5 == null || !string5.startsWith("/topics/")) {
-                string5 = null;
-            }
-            if (string5 != null) {
-                bundle2.putString("_nt", string5);
-            }
-            String string6 = bundle.getString("google.c.a.ts");
-            if (string6 != null) {
-                try {
-                    bundle2.putInt("_nmt", Integer.parseInt(string6));
-                } catch (NumberFormatException e) {
-                    Log.w("FirebaseMessaging", "Error while parsing timestamp in GCM event", e);
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        String str;
+        int length;
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            String str2 = ".....";
+            if (i == -1) {
+                if (charSequence.length() - 60 > 0) {
+                    return "....." + charSequence.subSequence(length, charSequence.length()).toString();
                 }
-            }
-            if (bundle.containsKey("google.c.a.udt")) {
-                str3 = bundle.getString("google.c.a.udt");
-            }
-            if (str3 != null) {
-                try {
-                    bundle2.putInt("_ndt", Integer.parseInt(str3));
-                } catch (NumberFormatException e2) {
-                    Log.w("FirebaseMessaging", "Error while parsing use_device_time in GCM event", e2);
-                }
-            }
-            if (ot6.f(bundle)) {
-                str2 = "display";
             } else {
-                str2 = "data";
+                int i2 = i - 30;
+                int i3 = i + 30;
+                if (i2 > 0) {
+                    str = ".....";
+                } else {
+                    str = "";
+                }
+                if (i3 >= charSequence.length()) {
+                    str2 = "";
+                }
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length2 = charSequence.length();
+                if (i3 > length2) {
+                    i3 = length2;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
             }
-            if ("_nr".equals(str) || "_nf".equals(str)) {
-                bundle2.putString("_nmc", str2);
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Logging to scion event=" + str + " scionPayload=" + bundle2);
-            }
-            if (ji4.c().b(rj.class) == null) {
-                Log.w("FirebaseMessaging", "Unable to log event: analytics library is missing");
-            } else {
-                grb.o();
-            }
-        } catch (IllegalStateException unused) {
-            Log.e("FirebaseMessaging", "Default FirebaseApp has not been initialized. Skip logging event to GA.");
         }
-    }
-
-    public static boolean d(Intent intent) {
-        Bundle extras;
-        if (intent == null || "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT".equals(intent.getAction()) || (extras = intent.getExtras()) == null) {
-            return false;
-        }
-        return "1".equals(extras.getString("google.c.a.e"));
+        return charSequence;
     }
 }

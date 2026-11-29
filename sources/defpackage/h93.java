@@ -1,31 +1,15 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class h93 implements RequestDelegate {
+public final class h93 implements qn4 {
     public final byte a;
-    public final k93 b;
+    public final Object b;
 
-    public h93(k93 k93Var, byte b) {
+    public h93(Object obj, byte b) {
         this.a = b;
-        this.b = k93Var;
+        this.b = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        k93 k93Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                k93Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new h93(k93Var, (byte) 1));
-                return;
-            default:
-                k93Var.getMessagesController().a3(true);
-                return;
-        }
+    public final java.lang.Object c(java.lang.Object r9, defpackage.fy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h93.c(java.lang.Object, fy2):java.lang.Object");
     }
 }

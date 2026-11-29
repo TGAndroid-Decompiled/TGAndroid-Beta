@@ -1,41 +1,13 @@
 package defpackage;
+public final class rfb implements pd0 {
+    public final np4 a;
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
-public final class rfb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final byte a = 0;
-    public Object b;
-    public Object c;
-
-    public rfb(n27 n27Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = n27Var;
-        this.b = onMenuItemClickListener;
+    public rfb(np4 np4Var) {
+        this.a = np4Var;
     }
 
     @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    grb.m(e);
-                }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((n27) this.c).f(menuItem));
-        }
-    }
-
-    public rfb() {
+    public final int getType() {
+        return 1718776947;
     }
 }

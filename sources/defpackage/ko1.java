@@ -1,34 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ko1 implements RequestDelegate {
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.function.ToIntFunction;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ProfileActivity;
+public final class ko1 implements ToIntFunction {
     public final byte a;
-    public final zu1 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final TLRPC.User d;
+    public final Object b;
 
-    public ko1(zu1 zu1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+    public ko1(Object obj, byte b) {
         this.a = b;
-        this.b = zu1Var;
-        this.c = tL_attachMenuBot;
-        this.d = user;
+        this.b = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final int applyAsInt(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zu1 zu1Var = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                hl.c3(new ro1(zu1Var, tL_error, tL_attachMenuBot, user));
-                return;
+                return ((Integer) ((HashMap) obj2).get((View) obj)).intValue();
+            case 1:
+                RectF rectF = ProfileActivity.e7;
+                return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
+            case 2:
+                return ((SpannableStringBuilder) obj2).getSpanStart((wn9) obj);
             default:
-                hl.c3(new ro1(zu1Var, tL_attachMenuBot, tL_error, user));
-                return;
+                return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
         }
     }
 }

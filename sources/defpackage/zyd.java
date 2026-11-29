@@ -1,17 +1,23 @@
 package defpackage;
-public final class zyd implements zq7 {
-    public static final zyd a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zyd extends c4 {
+    public static final Parcelable.Creator<zyd> CREATOR = new rxd((byte) 3);
+    public final int a;
+    public final rgd b;
+
+    public zyd(int i, rgd rgdVar) {
+        this.a = i;
+        this.b = rgdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m1f.k(parcel, 3, this.b, i);
+        m1f.s(parcel, r);
     }
 }

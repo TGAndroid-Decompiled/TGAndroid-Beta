@@ -1,33 +1,45 @@
 package defpackage;
+public final class te9 {
+    public static final Throwable a;
+    public static final te9 b;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class te9 implements TextWatcher {
-    public final ue9 a;
-
-    public te9(ue9 ue9Var) {
-        this.a = ue9Var;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        ue9 ue9Var = this.a;
-        if (ue9Var.d2 != null) {
-            ue9Var.d2 = null;
-            ue9Var.a2.i(ob6.M0(2131754052, null), true, true);
-            l9c l9cVar = ue9Var.U1;
-            if (l9cVar != null) {
-                l9cVar.O(true);
-            }
+    static {
+        try {
+            b = new Object();
+        } catch (Throwable th) {
+            a = th;
         }
-        ue9Var.Z0();
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static te9 a() {
+        String stringBuffer;
+        te9 te9Var = b;
+        if (te9Var == null) {
+            Throwable th = a;
+            if (th == null) {
+                stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+            } else {
+                StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+                stringBuffer2.append(th);
+                stringBuffer = stringBuffer2.toString();
+            }
+            ?? runtimeException = new RuntimeException(stringBuffer);
+            runtimeException.a = th;
+            throw runtimeException;
+        }
+        return te9Var;
     }
 
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public static void b(t1d t1dVar) {
+        Object obj = t1dVar.c;
+        if (obj instanceof z1) {
+            if (!((z1) obj).isParsed()) {
+                ((z1) obj).parseDetails();
+                return;
+            }
+            return;
+        }
+        String name = z1.class.getName();
+        throw new RuntimeException("Only methods in subclasses of " + name + " can  be annotated with ParseDetail");
     }
 }

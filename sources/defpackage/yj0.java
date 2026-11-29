@@ -1,6 +1,8 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public interface yj0 {
-    Object a(Bitmap bitmap);
+import android.hardware.biometrics.BiometricPrompt;
+public abstract class yj0 {
+    public static void a(BiometricPrompt.Builder builder, int i) {
+        builder.setAllowedAuthenticators(i);
+    }
 }

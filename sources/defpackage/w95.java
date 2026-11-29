@@ -1,50 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.TLRPC;
-public abstract class w95 extends j79 implements GroupCallMessagesController.CallMessageListener {
-    public List c;
-    public boolean d;
-    public int e;
-    public TLRPC.InputGroupCall f;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
+public final class w95 extends a {
+    public final oi2 H1;
+    public final db5 I1;
 
-    @Override
-    public final int b() {
-        List list = this.c;
-        if (list != null) {
-            return list.size();
-        }
-        return 0;
+    public w95(db5 db5Var, LaunchActivity launchActivity, oi2 oi2Var) {
+        super(launchActivity, null);
+        this.I1 = db5Var;
+        this.H1 = oi2Var;
     }
 
     @Override
-    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
-        if (this.c == null) {
-            this.c = new ArrayList();
-        }
-        this.c.add(0, groupCallMessage);
-        i(0);
-    }
-
-    @Override
-    public final void onPopGroupCallMessage() {
-        List list = this.c;
-        if (list != null && !list.isEmpty()) {
-            int size = this.c.size() - 1;
-            this.c.remove(size);
-            s(size);
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
+            canvas.save();
+            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - hm.L(1.0f));
+            oi2 oi2Var = this.H1;
+            oi2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
+            oi2Var.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 
     @Override
-    public final void t(f89 f89Var, int i) {
-        u95 u95Var = (u95) f89Var;
-        List list = this.c;
-        if (list != null && list.size() > i) {
-            ((v95) u95Var.a).set((GroupCallMessage) this.c.get(i));
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.I1.b.invalidate();
         }
     }
 }

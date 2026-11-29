@@ -1,24 +1,70 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-public final class jv6 extends f89 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final kv6 z;
+import android.net.Uri;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class jv6 {
+    public CharSequence A;
+    public CharSequence B;
+    public CharSequence C;
+    public Integer D;
+    public Integer E;
+    public CharSequence F;
+    public CharSequence G;
+    public CharSequence H;
+    public Integer I;
+    public Bundle J;
+    public kq5 K;
+    public CharSequence a;
+    public CharSequence b;
+    public CharSequence c;
+    public CharSequence d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public Long h;
+    public h59 i;
+    public h59 j;
+    public byte[] k;
+    public l41 l;
+    public Integer m;
+    public Uri n;
+    public Integer o;
+    public Integer p;
+    public Integer q;
+    public Boolean r;
+    public Boolean s;
+    public Integer t;
+    public Integer u;
+    public Integer v;
+    public Integer w;
+    public Integer x;
+    public Integer y;
+    public CharSequence z;
 
-    public jv6(kv6 kv6Var, View view) {
-        super(view);
-        this.z = kv6Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(2131296570);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(2131296571);
-        nte.i(kv6Var.r.n, progressBar);
+    public jv6() {
+        iq5 iq5Var = kq5.b;
+        this.K = bc9.e;
+    }
+
+    public final void a(int i, byte[] bArr) {
+        if (this.k != null && i != 3 && Objects.equals(this.m, 3)) {
+            return;
+        }
+        this.k = (byte[]) bArr.clone();
+        this.l = null;
+        this.m = Integer.valueOf(i);
+    }
+
+    public final void b(byte[] bArr, Integer num) {
+        byte[] bArr2;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.k = bArr2;
+        this.l = null;
+        this.m = num;
     }
 }

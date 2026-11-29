@@ -1,5 +1,5 @@
 package defpackage;
 
-import android.os.Parcelable;
-public abstract class hgd implements Parcelable.Creator {
+import android.os.IInterface;
+public interface hgd extends IInterface {
 }

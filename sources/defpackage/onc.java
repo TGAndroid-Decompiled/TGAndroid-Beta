@@ -1,105 +1,51 @@
 package defpackage;
 
-import android.util.Log;
-public final class onc implements Runnable {
-    public final byte a;
-    public final snc b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+public final class onc extends View {
+    public final Paint a;
+    public final id0 b;
+    public qnb c;
 
-    public onc(snc sncVar, byte b) {
-        this.a = b;
-        this.b = sncVar;
+    public onc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-14538189);
+        id0 id0Var = new id0(this, false);
+        this.b = id0Var;
+        id0Var.p = hm.L(100.0f);
+        id0Var.o = hm.L(30.0f);
+        id0Var.x = false;
+        id0Var.s = hm.L(24.0f);
+        id0Var.h(hm.L(18.0f));
+        id0Var.t = 0.58f;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        String str;
-        byte b = this.a;
-        boolean z2 = true;
-        snc sncVar = this.b;
-        switch (b) {
-            case 0:
-                if (sncVar.c == 3) {
-                    if (!sncVar.b.c()) {
-                        sncVar.k("draft gone", true);
-                        return;
-                    } else {
-                        hl.d3(this, 300L);
-                        return;
-                    }
-                }
-                return;
-            case 1:
-                float[] fArr = sncVar.W;
-                if (sncVar.c == 4) {
-                    if (sncVar.b.b(fArr)) {
-                        float f = fArr[0];
-                        float f2 = fArr[1];
-                        if (fArr[2] > 0.5f) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (Math.abs(f - sncVar.Q) > 5.0E-4f || Math.abs(f2 - sncVar.R) > 5.0E-4f || z != sncVar.U) {
-                            if (z && !sncVar.U) {
-                                sncVar.S = sncVar.Q;
-                                sncVar.T = sncVar.R;
-                            }
-                            if (z != sncVar.U) {
-                                StringBuilder sb = new StringBuilder("field: trim ");
-                                if (z) {
-                                    str = "drag";
-                                } else {
-                                    str = "release";
-                                }
-                                sb.append(str);
-                                sb.append(" l=");
-                                sb.append(f);
-                                sb.append(" r=");
-                                sb.append(f2);
-                                sb.append(" total=");
-                                sb.append(sncVar.P);
-                                sb.append(" frozen=");
-                                if (sncVar.g0 == null) {
-                                    z2 = false;
-                                }
-                                sb.append(z2);
-                                Log.d("VoiceLive", sb.toString());
-                            }
-                            sncVar.Q = f;
-                            sncVar.R = f2;
-                            sncVar.U = z;
-                            sncVar.q();
-                            if (!z) {
-                                int i = 0;
-                                for (boolean z3 : sncVar.j(sncVar.b(), sncVar.Q, sncVar.R)) {
-                                    if (z3) {
-                                        i++;
-                                    }
-                                }
-                                StringBuilder m = uh9.m(i, "field: trim applied, ", " of ");
-                                m.append(sncVar.b().size());
-                                m.append(" words cut, text ");
-                                m.append(sncVar.n.length());
-                                m.append(" chars");
-                                Log.d("VoiceLive", m.toString());
-                            }
-                        }
-                    }
-                    hl.d3(this, 50L);
-                    return;
-                }
-                return;
-            default:
-                if (sncVar.c != 0) {
-                    sncVar.u();
-                    if (sncVar.c != 0) {
-                        hl.d3(this, 250L);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
+        id0 id0Var = this.b;
+        float c = id0Var.c() + hm.L(4.0f) + hm.L(7.0f) + this.c.c + hm.L(13.0f);
+        RectF rectF = hm.P;
+        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
+        float L = hm.L(30.0f) / 2.0f;
+        canvas.drawRoundRect(rectF, L, L, this.a);
+        canvas.save();
+        canvas.translate(rectF.left + hm.L(4.0f), 0.0f);
+        id0Var.g(canvas);
+        canvas.translate(id0Var.A + hm.L(7.0f), 0.0f);
+        this.c.c(0.0f, L, 1.0f, -1, canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), hm.L(30.0f));
     }
 }

@@ -1,6 +1,7 @@
 package defpackage;
-public interface io4 {
-    void a();
-
-    void b();
+public abstract class io4 extends u2 implements p2 {
+    @Override
+    public final boolean isCancelled() {
+        return this.a instanceof i2;
+    }
 }

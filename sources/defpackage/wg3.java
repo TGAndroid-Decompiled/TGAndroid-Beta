@@ -1,198 +1,163 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import j$.util.Comparator$CC;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBox;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class wg3 implements View.OnClickListener {
-    public final byte a;
-    public final uj3 b;
+import java.util.Collections;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class wg3 {
+    public final xg3 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public HashMap f;
+    public CharSequence g;
 
-    public wg3(uj3 uj3Var, byte b) {
-        this.a = b;
-        this.b = uj3Var;
+    public wg3(xg3 xg3Var) {
+        this.a = xg3Var;
     }
 
-    @Override
-    public final void onClick(View view) {
-        ii3 ii3Var;
-        ii3 ii3Var2;
+    public final void a(int i, s67 s67Var, TLRPC.Chat chat) {
+        int i2;
+        int i3;
+        int i4;
         ArrayList arrayList;
-        CharSequence charSequence;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                uj3 uj3Var = this.b;
-                uj3Var.k5(true, false, true, false);
-                uj3Var.Z.b(true);
-                hl.d3(new rg3(uj3Var, (byte) 24), 100L);
-                return;
-            case 1:
-                uj3 uj3Var2 = this.b;
-                if (uj3Var2.H0 && (ii3Var = uj3Var2.F0) != null && !ii3Var.g()) {
-                    uj3Var2.R4(true, true);
-                    return;
-                } else {
-                    uj3Var2.l5();
-                    return;
-                }
-            case 2:
-                uj3 uj3Var3 = this.b;
-                if (uj3Var3.H0 && (ii3Var2 = uj3Var3.F0) != null && !ii3Var2.g()) {
-                    uj3Var3.R4(true, true);
-                    return;
-                } else {
-                    uj3Var3.l5();
-                    return;
-                }
-            case 3:
-                uj3 uj3Var4 = this.b;
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", uj3Var4.a3);
-                uj3Var4.presentFragment(new io2(bundle));
-                return;
-            case 4:
-                uj3 uj3Var5 = this.b;
-                ArrayList arrayList2 = uj3Var5.K2;
-                if (uj3Var5.E2 != null && !arrayList2.isEmpty()) {
-                    uj3Var5.O2 = false;
-                    ArrayList arrayList3 = new ArrayList();
-                    while (i < arrayList2.size()) {
-                        arrayList3.add(jf7.a(((Long) arrayList2.get(i)).longValue(), 0L));
-                        i++;
-                    }
-                    uj3Var5.E2.q(uj3Var5, arrayList3, uj3Var5.D1.getFieldText(), false, uj3Var5.L2, uj3Var5.M2, uj3Var5.N2, null);
-                    return;
-                }
-                return;
-            case 5:
-                this.b.A3(true);
-                return;
-            case 6:
-                this.b.finishPreviewFragment();
-                return;
-            case 7:
-                uj3 uj3Var6 = this.b;
-                uj3Var6.A0.setIsEditing(false);
-                uj3Var6.d5(false);
-                return;
-            case 8:
-                uj3 uj3Var7 = this.b;
-                uj3Var7.showDialog(new xk8((e) uj3Var7, 2, true));
-                return;
-            case 9:
-                uj3 uj3Var8 = this.b;
-                uj3Var8.getContactsController().B();
-                uj3Var8.f5();
-                return;
-            case 10:
-                this.b.E4(view);
-                return;
-            case 11:
-                uj3 uj3Var9 = this.b;
-                if (uj3Var9.z3() && (arrayList = uj3Var9.F2) != null && !arrayList.isEmpty() && uj3Var9.getParentActivity() != null) {
-                    no6 no6Var = (no6) uj3Var9.F2.get(0);
-                    bi3 bi3Var = uj3Var9.D1;
-                    if (bi3Var != null) {
-                        charSequence = bi3Var.getFieldText();
+        long j;
+        boolean z;
+        int i5;
+        boolean z2;
+        if (s67Var != null && chat != null) {
+            i2 = s67Var.e1();
+        } else {
+            i2 = 0;
+        }
+        if (this.b != i2 || this.e) {
+            this.f = null;
+            this.c = 0;
+            this.d = false;
+            this.e = false;
+            this.b = i2;
+            TextPaint textPaint = brb.E0[0];
+            if (chat != null) {
+                ArrayList l = ye7.t1(i).h4.l(chat.id);
+                if (l != null && !l.isEmpty()) {
+                    ArrayList arrayList2 = new ArrayList(l);
+                    Collections.sort(arrayList2, Comparator$CC.comparingInt(new nn((byte) 4)));
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    if (s67Var != null && !de2.p0(chat)) {
+                        j = s67.b2(i, s67Var.k, true, false);
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        TLRPC.TL_forumTopic f = ye7.t1(i).h4.f(chat.id, j);
+                        if (f != null) {
+                            CharSequence k = up4.k(f, textPaint, null);
+                            spannableStringBuilder.append(k);
+                            if (f.unread_count > 0) {
+                                i5 = k.length();
+                            } else {
+                                i5 = 0;
+                            }
+                            this.c = k.length();
+                            if (s67Var.O3()) {
+                                this.d = false;
+                                z2 = false;
+                            } else {
+                                if (f.unread_count > 0) {
+                                    z2 = true;
+                                } else {
+                                    z2 = false;
+                                }
+                                this.d = z2;
+                            }
+                        } else {
+                            this.d = false;
+                            z2 = false;
+                            i5 = 0;
+                        }
+                        if (z2) {
+                            spannableStringBuilder.append((CharSequence) " ");
+                            spannableStringBuilder.setSpan(new vg3(hm.L(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+                            z = true;
+                        } else {
+                            z = false;
+                        }
                     } else {
-                        charSequence = no6Var.a;
+                        i4 = 1;
+                        arrayList = arrayList2;
+                        j = 0;
+                        z = false;
+                        i5 = 0;
                     }
-                    ArrayList arrayList4 = uj3Var9.F2;
-                    int size = arrayList4.size();
-                    while (i < size) {
-                        Object obj = arrayList4.get(i);
-                        i++;
-                        ((no6) obj).a = charSequence;
+                    if (de2.p0(chat)) {
+                        this.f = new HashMap();
+                        int i6 = 0;
+                        while (i6 < Math.min(4, arrayList.size())) {
+                            if (spannableStringBuilder.length() != 0) {
+                                spannableStringBuilder.append((CharSequence) "  ");
+                            }
+                            ArrayList arrayList3 = arrayList;
+                            long n = fh3.n(((TLRPC.TL_forumTopic) arrayList3.get(i6)).from_id);
+                            gd0 gd0Var = new gd0(i, this.a);
+                            gd0Var.h = false;
+                            gd0Var.c(n);
+                            this.f.put(Long.valueOf(n), gd0Var);
+                            SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(fh3.k(aec.t0, n));
+                            valueOf.insert(0, (CharSequence) "  ");
+                            valueOf.setSpan(gd0Var, 0, i4, 33);
+                            spannableStringBuilder.append((CharSequence) valueOf);
+                            i6++;
+                            arrayList = arrayList3;
+                            i4 = 1;
+                        }
+                    } else {
+                        ArrayList arrayList4 = arrayList;
+                        boolean z3 = true;
+                        for (int i7 = 0; i7 < Math.min(4, arrayList4.size()); i7++) {
+                            TextPaint textPaint2 = textPaint;
+                            if (((TLRPC.TL_forumTopic) arrayList4.get(i7)).id == j) {
+                                textPaint = textPaint2;
+                            } else {
+                                if (spannableStringBuilder.length() != 0) {
+                                    if (z3 && z) {
+                                        spannableStringBuilder.append((CharSequence) " ");
+                                    } else {
+                                        spannableStringBuilder.append((CharSequence) ", ");
+                                    }
+                                }
+                                textPaint = textPaint2;
+                                spannableStringBuilder.append(up4.k((TLRPC.ForumTopic) arrayList4.get(i7), textPaint, null));
+                                z3 = false;
+                            }
+                        }
                     }
-                    PhotoViewer.q0().T1(null, uj3Var9, uj3Var9.getResourceProvider());
-                    PhotoViewer.q0().u7 = true;
-                    PhotoViewer.q0().v7 = charSequence;
-                    ArrayList arrayList5 = new ArrayList(uj3Var9.F2);
-                    boolean[] zArr = new boolean[uj3Var9.F2.size()];
-                    Arrays.fill(zArr, true);
-                    PhotoViewer.q0().o1(arrayList5, 0, 0, false, new wi3(uj3Var9, zArr), null);
-                    PhotoViewer q0 = PhotoViewer.q0();
-                    q0.f4 = true;
-                    CheckBox checkBox = q0.O0;
-                    if (checkBox != null) {
-                        checkBox.setVisibility(8);
+                    if (i5 > 0) {
+                        Typeface o = hm.o();
+                        int i8 = brb.X8;
+                        ?? metricAffectingSpan = new MetricAffectingSpan();
+                        metricAffectingSpan.a = o;
+                        metricAffectingSpan.c = i8;
+                        metricAffectingSpan.b = brb.w0(null, i8, false);
+                        spannableStringBuilder.setSpan(metricAffectingSpan, 0, Math.min(spannableStringBuilder.length(), i5 + 2), 0);
                     }
-                    PhotoViewer.CounterView counterView = q0.P0;
-                    if (counterView != null) {
-                        counterView.setVisibility(8);
-                        return;
+                    this.g = spannableStringBuilder;
+                } else if (!ye7.t1(i).h4.e(chat.id)) {
+                    ye7.t1(i).h4.n(0, chat.id, true);
+                    this.g = nd6.M0(2131748501, null);
+                    this.e = true;
+                } else {
+                    if (de2.p0(chat)) {
+                        i3 = 2131747889;
+                    } else {
+                        i3 = 2131747836;
                     }
-                    return;
+                    this.g = nd6.M0(i3, null);
                 }
-                return;
-            case 12:
-                this.b.h4();
-                return;
-            case 13:
-                this.b.m4();
-                return;
-            case 14:
-                this.b.o4();
-                return;
-            case 15:
-                uj3 uj3Var10 = this.b;
-                uj3Var10.showDialog((nx0) jj.l(uj3Var10.getParentActivity(), ob6.M0(2131751203, null), ob6.M0(2131751208, null), null, new sg3(uj3Var10, (byte) 1), new rg3(uj3Var10, (byte) 6), false, false, uj3Var10.getResourceProvider()).b);
-                return;
-            case 16:
-                this.b.r4();
-                return;
-            case 17:
-                this.b.s4();
-                return;
-            case 18:
-                uj3 uj3Var11 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment.k0 = true;
-                uj3Var11.presentFragment(premiumPreviewFragment);
-                hl.d3(new rg3(uj3Var11, (byte) 20), 250L);
-                return;
-            case 19:
-                this.b.i4();
-                return;
-            case 20:
-                this.b.G4();
-                return;
-            case 21:
-                uj3 uj3Var12 = this.b;
-                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
-                premiumPreviewFragment2.k0 = true;
-                uj3Var12.presentFragment(premiumPreviewFragment2);
-                hl.d3(new rg3(uj3Var12, (byte) 3), 250L);
-                return;
-            case 22:
-                uj3 uj3Var13 = this.b;
-                uj3Var13.presentFragment(new z61());
-                hl.d3(new rg3(uj3Var13, (byte) 1), 250L);
-                return;
-            case 23:
-                this.b.F4();
-                return;
-            case 24:
-                this.b.v4();
-                return;
-            case 25:
-                this.b.j4();
-                return;
-            case 26:
-                uj3 uj3Var14 = this.b;
-                m01.u(uj3Var14.getParentActivity(), uj3Var14.getMessagesController().l4.w2.f);
-                return;
-            case 27:
-                this.b.k4();
-                return;
-            default:
-                this.b.P3();
-                return;
+            }
         }
     }
 }

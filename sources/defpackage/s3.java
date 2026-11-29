@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.concurrent.ThreadLocalRandom;
 import java.util.Random;
-public abstract class s3 extends l29 {
+public abstract class s3 extends a59 {
     public Random a() {
         ThreadLocalRandom current = ThreadLocalRandom.current();
         current.getClass();

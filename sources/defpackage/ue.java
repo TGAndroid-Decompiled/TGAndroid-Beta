@@ -1,26 +1,40 @@
 package defpackage;
-public final class ue implements Runnable {
-    public final byte a;
-    public final cf7 b;
 
-    public ue(cf7 cf7Var, byte b) {
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class ue implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Runnable b;
+
+    public ue(Runnable runnable, byte b) {
         this.a = b;
-        this.b = cf7Var;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        cf7 cf7Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                cf7Var.A(false);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
                 return;
             case 1:
-                cf7Var.A(false);
+                runnable.run();
+                return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
                 return;
             default:
-                cf7Var.A(true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
                 return;
         }
     }

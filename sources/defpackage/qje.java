@@ -1,121 +1,37 @@
 package defpackage;
+public abstract class qje {
+    public static final int[] a;
 
-import sun.misc.Unsafe;
-public final class qje extends cac {
-    public final byte b;
-
-    public qje(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (eke.g) {
-                    eke.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    eke.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (eke.g) {
-                    eke.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    eke.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (eke.g) {
-                    eke.c(obj, j, b);
-                    return;
-                } else {
-                    eke.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (eke.g) {
-                    eke.c(obj, j, b);
-                    return;
-                } else {
-                    eke.d(obj, j, b);
-                    return;
-                }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
         }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
         }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
         }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (eke.g) {
-                    return eke.j(obj, j);
-                }
-                return eke.k(obj, j);
-            default:
-                if (eke.g) {
-                    return eke.j(obj, j);
-                }
-                return eke.k(obj, j);
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
         }
     }
 }

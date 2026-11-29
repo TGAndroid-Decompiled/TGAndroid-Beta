@@ -1,71 +1,43 @@
 package defpackage;
+public final class k08 extends y1 {
+    public final j08 a = new yk6();
+    public final h86 b = new h86();
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class k08 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final b18 c;
-
-    public k08(b18 b18Var, boolean z, byte b) {
-        this.a = b;
-        this.c = b18Var;
-        this.b = z;
+    @Override
+    public final void a(java.lang.CharSequence r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k08.a(java.lang.CharSequence):void");
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        b18 b18Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = b18Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    b18Var.N = null;
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = b18Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    b18Var.N = null;
-                    return;
-                }
-                return;
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        b18 b18Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = b18Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        b18Var.O.setVisibility(4);
-                        return;
-                    } else {
-                        b18Var.M.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = b18Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        b18Var.Q.setVisibility(4);
-                        return;
-                    } else {
-                        b18Var.P.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
+    public final hl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final void g(or5 or5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            or5Var.a(sb.toString(), this.a);
         }
+    }
+
+    @Override
+    public final xl2 h(tq3 tq3Var) {
+        if (!tq3Var.h) {
+            return xl2.a(tq3Var.b);
+        }
+        return null;
     }
 }

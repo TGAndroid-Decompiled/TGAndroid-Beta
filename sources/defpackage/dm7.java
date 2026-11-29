@@ -1,34 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class dm7 extends View implements du5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final lm7 d;
+import java.util.Arrays;
+public final class dm7 {
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public dm7(lm7 lm7Var, Context context) {
-        super(context);
-        this.d = lm7Var;
-        this.a = new Paint();
+    public dm7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[131];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(aob.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, c00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{vm2.o(themedColor, (alpha * 232) / 285), vm2.o(themedColor, (alpha * 176) / 285), vm2.o(themedColor, (alpha * 96) / 285), vm2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.b) {
+            return;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        int i3 = i2 - i;
+        byte[] bArr2 = this.d;
+        int length = bArr2.length;
+        int i4 = this.e + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.d = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.e, i3);
+        this.e += i3;
+    }
+
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
+        }
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        boolean z = true;
+        kze.p(!this.b);
+        if (i != this.a) {
+            z = false;
+        }
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

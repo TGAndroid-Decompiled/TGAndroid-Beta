@@ -1,72 +1,62 @@
 package defpackage;
 
-import android.media.AudioRecord;
-import java.util.Arrays;
-public final class sm3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
-    public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile xn3 g;
-    public double h;
-    public int i;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class sm3 implements ym3, k99 {
+    public final an3 a;
 
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
+    public sm3(an3 an3Var) {
+        this.a = an3Var;
     }
 
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
-        }
-        return copyOfRange;
-    }
-
-    public final int c() {
-        int i;
-        synchronized (this.a) {
-            i = this.c;
-        }
-        return i;
-    }
-
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
-        }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
+    @Override
+    public final void a(zj6 zj6Var, ArrayList arrayList) {
+        an3 an3Var = this.a;
+        int i = an3Var.t0;
+        an3Var.u0 = arrayList;
+        an3Var.y0 = zj6Var;
+        for (int i2 = 0; i2 < an3Var.u0.size(); i2++) {
+            zm3 zm3Var = (zm3) an3Var.u0.get(i2);
+            TLObject tLObject = zm3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                ye7.t1(i).j4((TLRPC.User) zm3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                ye7.t1(i).b4((TLRPC.Chat) zm3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                ye7.t1(i).g4((TLRPC.EncryptedChat) zm3Var.a, true);
             }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
+        }
+        an3Var.G(null);
+        an3Var.f();
+    }
+
+    @Override
+    public final boolean d(int i, View view) {
+        TLRPC.User Y1;
+        jk3 jk3Var = this.a.V;
+        if (jk3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            bl3 bl3Var = jk3Var.a;
+            if (bl3Var.getParentActivity() != null && (Y1 = bl3Var.getMessagesController().Y1(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bl3Var.getParentActivity());
+                String M0 = nd6.M0(2131752167, null);
+                ie ieVar = alertDialog$Builder.a;
+                ieVar.S = M0;
+                ieVar.U = hm.S2(nd6.a0("ChatHintsDeleteAlert", null, 2131752168, rw2.m(0, Y1.first_name, Y1.last_name)));
+                alertDialog$Builder.j(nd6.M0(2131744480, null), new h12(jk3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                bl3Var.showDialog(ieVar);
+                TextView textView = (TextView) ieVar.c(-1);
+                if (textView != null) {
+                    asb.X(textView, brb.q7, bl3Var.getResourceProvider());
                 }
-            } catch (InterruptedException unused2) {
             }
-            this.e.release();
-            this.e = null;
         }
+        return true;
     }
 }

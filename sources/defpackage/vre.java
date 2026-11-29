@@ -1,17 +1,35 @@
 package defpackage;
-public final class vre implements zq7 {
-    public static final vre a = new Object();
+public final class vre extends dae {
+    private static final vre zzb;
 
     static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)), 3)), 4)));
+        ?? daeVar = new dae();
+        zzb = daeVar;
+        dae.k(vre.class, daeVar);
+    }
+
+    public static vre n() {
+        return zzb;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new f8e(zzb);
+                }
+                return new dae();
+            }
+            return new vie(zzb, "\u0004\u0000", null);
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

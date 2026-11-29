@@ -1,37 +1,93 @@
 package defpackage;
-public final class m30 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
 
-    public m30(int i, long j, long j2, String str) {
-        this.a = (byte) 2;
-        this.b = i;
-        this.e = str;
-        this.c = j;
-        this.d = j2;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.io.File;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class m30 implements pmf {
+    public long a;
+    public Object b;
+    public Object c;
+
+    public m30(File file, long j, byte[] bArr) {
+        byte[] bArr2;
+        this.b = file;
+        this.a = j;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.c = bArr2;
+    }
+
+    public static String b(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static m30 c(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (str.startsWith("{")) {
+            try {
+                JSONObject jSONObject = new JSONObject(str);
+                return new m30(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+            } catch (JSONException e) {
+                Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+                return null;
+            }
+        }
+        return new m30(0L, str, (Object) null);
+    }
+
+    public final n30 a() {
+        Object obj;
+        boolean z;
+        if (!((cvb) this.b).p() && (obj = this.c) != null) {
+            if (((cvb) this.b).b(obj) != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            kze.f(z);
+        }
+        return new n30(this);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m30.run():void");
+    public final ry zza() {
+        long j = this.a;
+        ?? obj = new Object();
+        obj.c = vcf.TYPE_THIN;
+        dvd dvdVar = new dvd((byte) 11);
+        dvdVar.d = ((vue) this.b).e.a();
+        dvdVar.b = (mdf) this.c;
+        dvdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new ljf(dvdVar);
+        return new ry((q0c) obj, 0);
     }
 
-    public m30(rf0 rf0Var, long j, long j2, int i, byte b) {
-        this.a = b;
-        this.e = rf0Var;
-        this.c = j;
-        this.d = j2;
-        this.b = i;
+    public m30() {
+        this.a = 0L;
+        this.b = cvb.a;
+        this.c = null;
     }
 
-    public m30(Object obj, int i, long j, long j2, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
+    public m30(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
     }
 }

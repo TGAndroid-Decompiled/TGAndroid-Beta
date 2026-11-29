@@ -1,83 +1,36 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class s8d extends v9c implements ListIterator {
-    public final int b;
-    public int c;
-    public final v8d d;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class s8d implements Runnable {
+    private final TaskCompletionSource a;
 
-    public s8d(v8d v8dVar, int i) {
-        super((byte) 2);
-        int size = v8dVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = v8dVar;
-            return;
+    public s8d() {
+        this.a = null;
+    }
+
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
         }
-        su3.g(q3f.c(i, size, "index"));
-        throw null;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
+    public abstract void b();
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final TaskCompletionSource c() {
+        return this.a;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
         }
-        return false;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        lq5.n();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        lq5.n();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public s8d(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

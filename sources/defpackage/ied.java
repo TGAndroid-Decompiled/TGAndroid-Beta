@@ -1,151 +1,98 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import java.util.ArrayList;
-public final class ied extends ew6 {
-    public static final he6 b = new he6("MediaRouterCallback", null);
-    public final ddd a;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+public abstract class ied {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final gq9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile rdd e = null;
 
-    public ied(ddd dddVar) {
-        xve.h(dddVar);
-        this.a = dddVar;
-    }
-
-    @Override
-    public final void d(jw6 jw6Var) {
-        try {
-            ddd dddVar = this.a;
-            String str = jw6Var.c;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 1);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteAdded", ddd.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void e(jw6 jw6Var) {
-        try {
-            ddd dddVar = this.a;
-            String str = jw6Var.c;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 2);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteChanged", ddd.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void f(jw6 jw6Var) {
-        try {
-            ddd dddVar = this.a;
-            String str = jw6Var.c;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            dddVar.V(R, 3);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", ddd.class.getSimpleName());
-        }
-    }
-
-    @Override
-    public final void h(lw6 lw6Var, jw6 jw6Var, int i) {
-        CastDevice b2;
-        String str;
-        CastDevice b3;
-        ddd dddVar = this.a;
-        Integer valueOf = Integer.valueOf(i);
-        String str2 = jw6Var.c;
-        he6 he6Var = b;
-        Log.i(he6Var.a, he6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
-        if (jw6Var.l != 1) {
+    public ied(gq9 gq9Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) gq9Var.b) != null) {
+            this.a = gq9Var;
+            String valueOf = String.valueOf((String) gq9Var.c);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
+            } else {
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) gq9Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
             return;
         }
-        if (str2 != null) {
-            try {
-                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(jw6Var.s)) != null) {
-                    String str3 = b2.a;
-                    if (str3.startsWith("__cast_nearby__")) {
-                        str3 = str3.substring(16);
-                    }
-                    lw6.b();
-                    ArrayList arrayList = lw6.c().j;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        jw6 jw6Var2 = (jw6) obj;
-                        str = jw6Var2.c;
-                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(jw6Var2.s)) != null) {
-                            String str4 = b3.a;
-                            if (str4.startsWith("__cast_nearby__")) {
-                                str4 = str4.substring(16);
-                            }
-                            if (TextUtils.equals(str4, str3)) {
-                                he6Var.b("routeId is changed from %s to %s", str2, str);
-                                break;
-                            }
-                        }
-                    }
+        no5.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
+    }
+
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
                 }
-            } catch (RemoteException e) {
-                he6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", ddd.class.getSimpleName());
-                return;
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
             }
         }
-        str = str2;
-        Parcel T = dddVar.T(dddVar.R(), 7);
-        int readInt = T.readInt();
-        T.recycle();
-        Bundle bundle = jw6Var.s;
-        if (readInt >= 220400000) {
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            R.writeString(str2);
-            ald.c(R, bundle);
-            dddVar.V(R, 8);
-            return;
-        }
-        Parcel R2 = dddVar.R();
-        R2.writeString(str);
-        ald.c(R2, bundle);
-        dddVar.V(R2, 4);
     }
 
-    @Override
-    public final void j(lw6 lw6Var, jw6 jw6Var, int i) {
-        Integer valueOf = Integer.valueOf(i);
-        String str = jw6Var.c;
-        he6 he6Var = b;
-        Log.i(he6Var.a, he6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
-        if (jw6Var.l != 1) {
-            he6Var.b("skip route unselection for non-cast route", new Object[0]);
-            return;
-        }
+    public static Object c(igd igdVar) {
         try {
-            ddd dddVar = this.a;
-            Bundle bundle = jw6Var.s;
-            Parcel R = dddVar.R();
-            R.writeString(str);
-            ald.c(R, bundle);
-            R.writeInt(i);
-            dddVar.V(R, 6);
-        } catch (RemoteException e) {
-            he6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", ddd.class.getSimpleName());
+            return igdVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return igdVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
         }
     }
+
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (sye.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
+    }
+
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ied.a():java.lang.Object");
+    }
+
+    public abstract Object d(String str);
 }

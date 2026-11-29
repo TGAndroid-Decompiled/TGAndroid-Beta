@@ -1,54 +1,32 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fc9 implements Comparator {
-    public final byte a;
-    public final nd9 b;
+import j$.util.Objects;
+public final class fc9 extends kq5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    public fc9(nd9 nd9Var, byte b) {
-        this.a = b;
-        this.b = nd9Var;
+    public fc9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        nd9 nd9Var = this.b;
-        switch (b) {
-            case 0:
-                ed9 ed9Var = nd9Var.e;
-                Integer num = (Integer) ed9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
-                Integer num2 = (Integer) ed9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
-                if (num == null) {
-                    return 1;
-                }
-                if (num2 == null) {
-                    return -1;
-                }
-                return num2.intValue() - num.intValue();
-            case 1:
-                ed9 ed9Var2 = nd9Var.e;
-                Integer num3 = (Integer) ed9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
-                Integer num4 = (Integer) ed9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
-                if (num3 == null) {
-                    return 1;
-                }
-                if (num4 == null) {
-                    return -1;
-                }
-                return num4.intValue() - num3.intValue();
-            default:
-                ed9 ed9Var3 = nd9Var.e;
-                Integer num5 = (Integer) ed9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
-                Integer num6 = (Integer) ed9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
-                if (num5 == null) {
-                    return 1;
-                }
-                if (num6 == null) {
-                    return -1;
-                }
-                return num6.intValue() - num5.intValue();
-        }
+    public final Object get(int i) {
+        kze.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

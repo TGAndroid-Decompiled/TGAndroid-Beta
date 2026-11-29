@@ -1,26 +1,14 @@
 package defpackage;
-public final class t08 implements fd {
-    public final byte a;
-    public final x08 b;
-
-    public t08(x08 x08Var, byte b) {
-        this.a = b;
-        this.b = x08Var;
-    }
+public final class t08 extends ig0 {
+    public static final int w = 0;
+    public byte s;
 
     @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        x08 x08Var = this.b;
-        switch (b) {
-            case 0:
-                x08Var.c(true);
-                x08Var.R.N1(null, 0, true);
-                return;
-            default:
-                x08Var.c(true);
-                x08Var.R.finishFragment();
-                return;
-        }
+    public final boolean b() {
+        return true;
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

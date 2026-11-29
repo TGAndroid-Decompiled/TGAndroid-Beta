@@ -1,6 +1,95 @@
 package defpackage;
-public interface yu8 {
-    void i(vp7 vp7Var);
 
-    void l();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.ui.Wallet.c;
+public final class yu8 extends jx8 {
+    public final Drawable R;
+    public final Drawable S;
+    public final qnb T;
+    public qnb U;
+    public final Paint V;
+    private final Path W;
+    public float a0;
+    public final DecimalFormat b0;
+
+    public yu8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.V = paint;
+        Path path = new Path();
+        this.W = path;
+        this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
+        this.R = b10.e(context, 2131232597);
+        this.S = b10.e(context, 2131232598);
+        this.T = new qnb(nd6.M0(2131744780, null).concat(":"), 11.0f, null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(hm.N(1.16f));
+        path.moveTo(0.0f, -hm.N(3.33f));
+        path.lineTo(hm.N(3.16f), 0.0f);
+        path.lineTo(0.0f, hm.N(3.33f));
+        setBalance(0L);
+    }
+
+    @Override
+    public final void b(Canvas canvas, float f) {
+        Drawable drawable;
+        float height = getHeight() / 2.0f;
+        canvas.translate(0.0f, (-hm.L(20.0f)) * this.a0);
+        float f2 = f * 0.85f;
+        this.T.c(0.0f, height, f2, this.F, canvas);
+        canvas.translate(this.T.j() + hm.L(4.0f), 0.0f);
+        if (!this.G && this.H < 0.8f) {
+            drawable = this.R;
+        } else {
+            drawable = this.S;
+        }
+        int L = hm.L(13.0f);
+        int i = ((int) height) - (L / 2);
+        drawable.setBounds(0, i, L, i + L);
+        drawable.setAlpha((int) (255.0f * f));
+        drawable.draw(canvas);
+        canvas.translate(hm.L(2.0f) + L, 0.0f);
+        this.U.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(hm.N(4.8f) + this.U.j(), height);
+        int p1 = brb.p1(f2, this.F);
+        Paint paint = this.V;
+        paint.setColor(p1);
+        canvas.drawPath(this.W, paint);
+    }
+
+    @Override
+    public final float c(float f) {
+        qnb qnbVar = this.T;
+        qnbVar.p = -1.0f;
+        this.U.p = -1.0f;
+        float max = Math.max(0.0f, f - hm.L(43.0f));
+        qnbVar.p = Math.max(0.0f, max - this.U.j());
+        this.U.p = Math.max(0.0f, max - qnbVar.j());
+        return this.U.j() + qnbVar.j() + hm.L(27.0f);
+    }
+
+    public void setBalance(long j) {
+        String format = this.b0.format(new BigDecimal(c.t(j, false)));
+        this.U = new qnb(format, 11.0f, hm.o());
+        setContentDescription(nd6.M0(2131744780, null) + ": " + format);
+        invalidate();
+    }
+
+    public void setEjectProgress(float f) {
+        if (this.a0 == f) {
+            return;
+        }
+        this.a0 = f;
+        invalidate();
+    }
 }

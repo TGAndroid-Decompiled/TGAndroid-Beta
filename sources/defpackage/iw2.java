@@ -1,22 +1,19 @@
 package defpackage;
+public final class iw2 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-import android.view.ViewGroup;
-public final class iw2 extends n8 {
-    public final nw2 o;
-
-    public iw2(nw2 nw2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.o = nw2Var;
+    public iw2(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        rw2 rw2Var = this.o.a;
-        rw2Var.k = null;
-        rw2Var.K = false;
-        if (rw2Var.R) {
-            rw2Var.b();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iw2.run():void");
     }
 }

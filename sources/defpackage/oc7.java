@@ -1,21 +1,38 @@
 package defpackage;
+public final class oc7 implements Runnable {
+    public final byte a;
+    public final ye7 b;
+    public final long c;
+    public final Runnable d;
 
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class oc7 {
-    public final int a;
-    public final HashSet b = new HashSet();
-    public boolean c;
-    public boolean d;
+    public oc7(ye7 ye7Var, long j, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = ye7Var;
+        this.c = j;
+        this.d = runnable;
+    }
 
-    public oc7(int i) {
-        this.a = i;
-        if (!this.c && !this.d) {
-            this.c = true;
-            TL_account.getSavedMusicIds getsavedmusicids = new TL_account.getSavedMusicIds();
-            getsavedmusicids.hash = 0L;
-            ConnectionsManager.getInstance(i).sendRequest(getsavedmusicids, new w15(this, (byte) 13));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.d;
+        long j = this.c;
+        ye7 ye7Var = this.b;
+        switch (b) {
+            case 0:
+                ye7Var.f3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            default:
+                ye7Var.f3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
     }
 }

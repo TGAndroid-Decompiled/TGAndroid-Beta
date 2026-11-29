@@ -1,221 +1,212 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
-public final class ns3 implements av3 {
-    public final byte a;
-    public boolean b;
-    public long c;
-    public int d;
-    public int e;
-    public final Object f;
-    public Object g;
-
-    public ns3(List list) {
-        this.a = (byte) 0;
-        this.f = list;
-        this.g = new x1c[list.size()];
-        this.c = -9223372036854775807L;
-    }
-
-    @Override
-    public final void b(ey7 ey7Var) {
-        x1c[] x1cVarArr;
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                if (this.b) {
-                    if (this.d == 2) {
-                        if (ey7Var.a() == 0) {
-                            z2 = false;
-                        } else {
-                            if (ey7Var.A() != 32) {
-                                this.b = false;
-                            }
-                            this.d--;
-                            z2 = this.b;
-                        }
-                        if (!z2) {
-                            return;
-                        }
-                    }
-                    if (this.d == 1) {
-                        if (ey7Var.a() == 0) {
-                            z = false;
-                        } else {
-                            if (ey7Var.A() != 0) {
-                                this.b = false;
-                            }
-                            this.d--;
-                            z = this.b;
-                        }
-                        if (!z) {
-                            return;
-                        }
-                    }
-                    int i = ey7Var.b;
-                    int a = ey7Var.a();
-                    for (x1c x1cVar : (x1c[]) this.g) {
-                        ey7Var.N(i);
-                        x1cVar.e(a, ey7Var);
-                    }
-                    this.e += a;
-                    return;
-                }
-                return;
-            default:
-                ey7 ey7Var2 = (ey7) this.f;
-                ((x1c) this.g).getClass();
-                if (this.b) {
-                    int a2 = ey7Var.a();
-                    int i2 = this.e;
-                    if (i2 < 10) {
-                        int min = Math.min(a2, 10 - i2);
-                        System.arraycopy(ey7Var.a, ey7Var.b, ey7Var2.a, this.e, min);
-                        if (this.e + min == 10) {
-                            ey7Var2.N(0);
-                            if (73 == ey7Var2.A() && 68 == ey7Var2.A() && 51 == ey7Var2.A()) {
-                                ey7Var2.O(3);
-                                this.d = ey7Var2.z() + 10;
-                            } else {
-                                efd.f("Id3Reader", "Discarding invalid ID3 tag");
-                                this.b = false;
-                                return;
-                            }
-                        }
-                    }
-                    int min2 = Math.min(a2, this.d - this.e);
-                    ((x1c) this.g).e(min2, ey7Var);
-                    this.e += min2;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void d() {
-        switch (this.a) {
-            case 0:
-                this.b = false;
-                this.c = -9223372036854775807L;
-                return;
-            default:
-                this.b = false;
-                this.c = -9223372036854775807L;
-                return;
-        }
-    }
-
-    @Override
-    public final void e() {
-        int i;
-        boolean z = true;
-        switch (this.a) {
-            case 0:
-                if (this.b) {
-                    if (this.c == -9223372036854775807L) {
-                        z = false;
-                    }
-                    yve.p(z);
-                    for (x1c x1cVar : (x1c[]) this.g) {
-                        x1cVar.a(this.c, 1, this.e, 0, null);
-                    }
-                    this.b = false;
-                    return;
-                }
-                return;
-            default:
-                ((x1c) this.g).getClass();
-                if (this.b && (i = this.d) != 0 && this.e == i) {
-                    if (this.c == -9223372036854775807L) {
-                        z = false;
-                    }
-                    yve.p(z);
-                    ((x1c) this.g).a(this.c, 1, this.d, 0, null);
-                    this.b = false;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f() {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        int i2 = i & 4;
-        switch (this.a) {
-            case 0:
-                if (i2 != 0) {
-                    this.b = true;
-                    this.c = j;
-                    this.e = 0;
-                    this.d = 2;
-                    return;
-                }
-                return;
-            default:
-                if (i2 != 0) {
-                    this.b = true;
-                    this.c = j;
-                    this.d = 0;
-                    this.e = 0;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void h(g84 g84Var, l6c l6cVar) {
-        switch (this.a) {
-            case 0:
-                x1c[] x1cVarArr = (x1c[]) this.g;
-                for (int i = 0; i < x1cVarArr.length; i++) {
-                    k6c k6cVar = (k6c) ((List) this.f).get(i);
-                    l6cVar.a();
-                    l6cVar.b();
-                    x1c e0 = g84Var.e0(l6cVar.d, 3);
-                    jo4 jo4Var = new jo4();
-                    l6cVar.b();
-                    jo4Var.a = l6cVar.e;
-                    jo4Var.r = eg7.n("video/mp2t");
-                    jo4Var.s = eg7.n("application/dvbsubs");
-                    jo4Var.v = Collections.singletonList(k6cVar.b);
-                    jo4Var.d = k6cVar.a;
-                    xnb.v(jo4Var, e0);
-                    x1cVarArr[i] = e0;
-                }
-                return;
-            default:
-                l6cVar.a();
-                l6cVar.b();
-                x1c e02 = g84Var.e0(l6cVar.d, 5);
-                this.g = e02;
-                jo4 jo4Var2 = new jo4();
-                l6cVar.b();
-                jo4Var2.a = l6cVar.e;
-                jo4Var2.r = eg7.n("video/mp2t");
-                jo4Var2.s = eg7.n("application/id3");
-                xnb.v(jo4Var2, e02);
-                return;
-        }
-    }
-
-    private final void a() {
-    }
-
-    private final void c() {
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.util.ArrayList;
+public abstract class ns3 implements kp7 {
+    public static ee M;
+    public final bq3 E;
+    public boolean F;
+    public boolean H;
+    public boolean J;
+    public int K;
+    public final int L;
+    public boolean a;
+    public Bitmap b;
+    public Canvas c;
+    public Bitmap d;
+    public Canvas e;
+    public boolean f;
+    public int n;
+    public boolean r;
+    public int w;
+    public int x;
+    public int y;
+    public byte h = 1;
+    public final Paint s = new Paint(1);
+    public final ms3 G = new ms3(this, (byte) 0);
+    public final ms3 I = new ms3(this, (byte) 1);
 
     public ns3() {
-        this.a = (byte) 1;
-        this.f = new ey7(10);
-        this.c = -9223372036854775807L;
+        int i = 0;
+        ee eeVar = M;
+        if (eeVar == null) {
+            eeVar = new ee((byte) 7);
+            M = eeVar;
+        }
+        int i2 = eeVar.b + 1;
+        eeVar.b = i2;
+        if (i2 > 1) {
+            eeVar.b = 0;
+        } else {
+            i = i2;
+        }
+        bq3[] bq3VarArr = (bq3[]) eeVar.c;
+        bq3 bq3Var = bq3VarArr[i];
+        if (bq3Var == null) {
+            bq3Var = new bq3("draw_background_queue_" + eeVar.b, true);
+            bq3VarArr[i] = bq3Var;
+        }
+        this.E = bq3Var;
+        this.L = M.b;
+    }
+
+    public void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.F) {
+            boolean z = f21.a;
+            return;
+        }
+        this.x = i2;
+        this.y = i;
+        if (this.H) {
+            this.H = false;
+            Bitmap bitmap = this.d;
+            Canvas canvas2 = this.e;
+            this.d = this.b;
+            this.e = this.c;
+            this.b = bitmap;
+            this.c = canvas2;
+        }
+        Bitmap bitmap2 = this.d;
+        if (bitmap2 == null || this.J) {
+            this.J = false;
+            if (bitmap2 != null) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(this.d);
+                hm.x2(arrayList);
+                this.d = null;
+            }
+            int i3 = this.x + 0;
+            Bitmap bitmap3 = this.d;
+            if (bitmap3 != null && bitmap3.getHeight() == i3 && this.d.getWidth() == this.y) {
+                this.d.eraseColor(0);
+            } else {
+                this.d = Bitmap.createBitmap(this.y, i3, Bitmap.Config.ARGB_8888);
+                this.e = new Canvas(this.d);
+            }
+            this.e.save();
+            this.e.translate(0.0f, 0);
+            d(this.e, f);
+            this.e.restore();
+        }
+        if (!this.f && !this.r) {
+            this.f = true;
+            i(j);
+            this.K = this.w;
+            this.E.postRunnable(this.G);
+        }
+        Bitmap bitmap4 = this.d;
+        if (bitmap4 != null) {
+            Paint paint = this.s;
+            paint.setAlpha((int) (f * 255.0f));
+            canvas.save();
+            canvas.translate(0.0f, -0);
+            b(canvas, bitmap4, paint);
+            canvas.restore();
+        }
+    }
+
+    public void b(Canvas canvas, Bitmap bitmap, Paint paint) {
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+    }
+
+    public abstract void c(Canvas canvas);
+
+    public abstract void d(Canvas canvas, float f);
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3;
+        if (i == op7.j1) {
+            Integer num = (Integer) objArr[0];
+            if (this.h < num.intValue()) {
+                if (num.intValue() != 512 || rha.o() < 2) {
+                    int intValue = this.n | num.intValue();
+                    this.n = intValue;
+                    if (intValue != 0 && !this.r) {
+                        this.r = true;
+                    }
+                }
+            }
+        } else if (i == op7.k1) {
+            Integer num2 = (Integer) objArr[0];
+            if (this.h < num2.intValue() && (i3 = this.n) != 0) {
+                int i4 = i3 & (~num2.intValue());
+                this.n = i4;
+                if (i4 == 0 && this.r) {
+                    this.r = false;
+                }
+            }
+        }
+    }
+
+    public final void e() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        this.F = false;
+        int i = op7.e().p & (~this.h);
+        this.n = i;
+        if (i == 0 && this.r) {
+            this.r = false;
+        }
+        op7.e().b(this, op7.j1);
+        op7.e().b(this, op7.k1);
+    }
+
+    public final void f() {
+        if (!this.a) {
+            return;
+        }
+        if (!this.f) {
+            j();
+        }
+        this.a = false;
+        op7.e().n(this, op7.j1);
+        op7.e().n(this, op7.k1);
+    }
+
+    public abstract void g();
+
+    public abstract void i(long j);
+
+    public final void j() {
+        ArrayList arrayList = new ArrayList();
+        Bitmap bitmap = this.d;
+        if (bitmap != null) {
+            arrayList.add(bitmap);
+        }
+        Bitmap bitmap2 = this.b;
+        if (bitmap2 != null) {
+            arrayList.add(bitmap2);
+        }
+        this.d = null;
+        this.b = null;
+        this.c = null;
+        this.e = null;
+        hm.x2(arrayList);
+    }
+
+    public final void k() {
+        this.J = true;
+        this.w++;
+        if (this.d != null) {
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(this.d);
+            this.d = null;
+            hm.x2(arrayList);
+        }
+    }
+
+    public final void l(int i) {
+        this.h = (byte) 7;
+        if (this.a) {
+            this.n = op7.e().p & (~this.h);
+        }
+    }
+
+    public final void h() {
     }
 }

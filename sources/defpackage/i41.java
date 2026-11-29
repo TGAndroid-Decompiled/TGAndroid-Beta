@@ -1,43 +1,11 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.View;
-public final class i41 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final View b;
+import android.os.Binder;
+public final class i41 extends Binder {
+    public static final int b = 0;
+    public final l41 a;
 
-    public i41(View view, byte b) {
-        this.a = b;
-        this.b = view;
-    }
-
-    @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                n41.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
-            case 1:
-                q84.i = null;
-                view.requestFocus();
-                return;
-            case 2:
-                x09.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
-                return;
-            default:
-                ow9.I = null;
-                view.requestFocus();
-                return;
-        }
+    public i41(l41 l41Var) {
+        this.a = l41Var;
     }
 }

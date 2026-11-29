@@ -1,9 +1,10 @@
 package defpackage;
-public final class ogb extends wkb {
-    public static final int M = 0;
-    public byte L;
+public final class ogb {
+    public final gq9 a;
+    public final rgb b;
 
-    public int getType() {
-        return this.L;
+    public ogb(gq9 gq9Var, rgb rgbVar) {
+        this.b = rgbVar;
+        this.a = gq9Var;
     }
 }

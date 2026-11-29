@@ -1,84 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class r52 extends CameraView {
-    public final t10 a;
-    public boolean b;
-    public final ChatAttachAlertPhotoLayout c;
+import android.widget.TextView;
+public final class r52 extends ve6 {
+    public final byte E = 0;
+    public final kp7 F;
 
-    public r52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
-        super(context, z, z2);
-        this.c = chatAttachAlertPhotoLayout;
-        this.a = new t10(this, (byte) 6);
+    public r52(te6 te6Var, Context context, wqb wqbVar, boolean z) {
+        super(wqbVar, context, false, z);
+        this.F = te6Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        RectF rectF;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        n12 n12Var = chatAttachAlertPhotoLayout.b;
-        if (hl.m0) {
-            return;
-        }
-        if (!this.b && (chatAttachAlertPhotoLayout.e0 || !chatAttachAlertPhotoLayout.c0)) {
-            float translationY = (n12Var.b.getTranslationY() + (n12Var.D2[1] + chatAttachAlertPhotoLayout.X0)) - chatAttachAlertPhotoLayout.Q.getTranslationY();
-            mb1 mb1Var = n12Var.B4;
-            if (mb1Var != null) {
-                f = mb1Var.d() + hl.L(8.0f);
-            } else {
-                f = 0.0f;
-            }
-            int min = (int) Math.min(translationY - f, getMeasuredHeight());
-            boolean z = chatAttachAlertPhotoLayout.e0;
-            if (z) {
-                rectF = hl.P;
-                float f2 = chatAttachAlertPhotoLayout.o1;
-                float f3 = 1.0f - chatAttachAlertPhotoLayout.f0;
-                rectF.set((0.0f * f3) + f2, (f3 * chatAttachAlertPhotoLayout.a0) + chatAttachAlertPhotoLayout.l1, chatAttachAlertPhotoLayout.n1, hl.R1(Math.min(min, chatAttachAlertPhotoLayout.m1), getMeasuredHeight(), chatAttachAlertPhotoLayout.f0));
-            } else if (!z && !chatAttachAlertPhotoLayout.c0) {
-                hl.P.set(0.0f, chatAttachAlertPhotoLayout.a0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
+    public final void f() {
+        byte b = this.E;
+        kp7 kp7Var = this.F;
+        switch (b) {
+            case 0:
+                t52 t52Var = (t52) kp7Var;
+                r52 r52Var = t52Var.O;
+                r7 r7Var = t52Var.x;
+                if (r7Var != null) {
+                    r7Var.setShowSearchProgress(r52Var.w);
+                }
+                TextView textView = t52Var.w;
+                if (textView != null) {
+                    textView.setText(nd6.a0(null, null, 2131747864, r52Var.h));
+                }
+                super.f();
                 return;
-            } else {
-                rectF = hl.P;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-            }
-            canvas.save();
-            canvas.clipRect(rectF);
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
+            default:
+                te6 te6Var = (te6) kp7Var;
+                moa moaVar = te6Var.r;
+                if (moaVar != null) {
+                    moaVar.setShowSearchProgress(te6Var.T.w);
+                }
+                TextView textView2 = te6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(nd6.a0(null, null, 2131747864, te6Var.T.h));
+                }
+                super.f();
+                return;
         }
-        super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        v21.a(chatAttachAlertPhotoLayout.Q, this.a);
-        chatAttachAlertPhotoLayout.F.invalidate();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v21.h(this.c.Q);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.c.F.invalidate();
-    }
-
-    @Override
-    public final void showTexture(boolean z, boolean z2) {
-        super.showTexture(z, z2);
-        this.c.F.invalidate();
+    public r52(t52 t52Var, Context context, wqb wqbVar, boolean z) {
+        super(wqbVar, context, z, false);
+        this.F = t52Var;
     }
 }

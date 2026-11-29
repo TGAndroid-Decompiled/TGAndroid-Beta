@@ -1,8 +1,28 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class wqb implements DialogInterface.OnCancelListener {
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-    }
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public interface wqb {
+    boolean a();
+
+    void b(float f, float f2, int i, int i2);
+
+    ColorFilter c();
+
+    Paint d(String str);
+
+    boolean e();
+
+    int f(int i);
+
+    boolean g();
+
+    Drawable getDrawable(String str);
+
+    int h(int i);
+
+    void i(int i, int i2);
+
+    int j(int i);
 }

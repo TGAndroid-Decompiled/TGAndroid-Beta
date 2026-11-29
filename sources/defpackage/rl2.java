@@ -1,73 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class rl2 extends tk4 {
-    public static int W;
-    public final byte V;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class rl2 extends MetricAffectingSpan {
+    public static final Typeface[] c;
+    public final int a;
+    public final int b;
 
-    public rl2(Context context, vnb vnbVar, byte b) {
-        super(context, vnbVar);
-        this.V = b;
+    static {
+        Typeface typeface = Typeface.MONOSPACE;
+        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
+    }
+
+    public rl2(int i) {
+        int i2;
+        this.b = i;
+        if ((i & 256) != 0) {
+            i2 = 1;
+        } else {
+            i2 = 0;
+        }
+        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
     }
 
     @Override
-    public final int getColumnsCount() {
-        switch (this.V) {
-            case 1:
-            case 3:
-                return 3;
-            case 2:
-            default:
-                return super.getColumnsCount();
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        updateMeasureState(textPaint);
     }
 
     @Override
-    public final int getViewType() {
-        switch (this.V) {
-            case 3:
-                return 2;
-            default:
-                return super.getViewType();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.V) {
-            case 0:
-                int i3 = 0;
-                if (getParent() instanceof ViewGroup) {
-                    ViewGroup viewGroup = (ViewGroup) getParent();
-                    int i4 = 0;
-                    while (i3 < viewGroup.getChildCount()) {
-                        View childAt = viewGroup.getChildAt(i3);
-                        if ((childAt instanceof ksc) && childAt.getMeasuredHeight() > 0) {
-                            i4 = Math.max(i4, childAt.getMeasuredHeight());
-                        }
-                        i3++;
-                    }
-                    i3 = i4;
-                }
-                if (i3 <= 0) {
-                    i3 = W;
-                }
-                if (i3 <= 0) {
-                    super.onMeasure(i, i2);
-                    return;
-                } else {
-                    setMeasuredDimension(View.MeasureSpec.getSize(i), i3);
-                    return;
-                }
-            case 1:
-            default:
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), hl.L(104.0f));
-                return;
-        }
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTypeface(c[this.a]);
     }
 }

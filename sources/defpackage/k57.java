@@ -1,37 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-public final class k57 extends wb2 {
-    public final kr Ld;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class k57 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public bd2 m;
 
-    public k57(kr krVar, Context context, int i, rx6 rx6Var, vnb vnbVar) {
-        super(context, i, false, rx6Var, vnbVar);
-        this.Ld = krVar;
+    public final void a() {
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float f = bounds.left - centerX;
+        float f2 = bounds.top - centerY;
+        this.g = (float) Math.ceil(Math.sqrt(te4.A(i2, centerY, f2, f * (i - centerX))));
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        ((m57) this.Ld.d).f.invalidate();
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k57.draw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = m57.e0;
-        ((m57) this.Ld.d).h(this);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void z3(r47 r47Var, m47 m47Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        super.z3(r47Var, m47Var, z, z2, z3, z4);
-        int i = m57.e0;
-        ((m57) this.Ld.d).h(this);
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        super.invalidate(i, i2, i3, i4);
-        ((m57) this.Ld.d).f.invalidate();
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

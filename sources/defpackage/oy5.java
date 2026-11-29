@@ -1,29 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class oy5 extends AnimatorListenerAdapter {
+import java.util.Map;
+public final class oy5 implements et7 {
     public final byte a;
-    public final wy5 b;
-
-    public oy5(wy5 wy5Var, byte b) {
-        this.a = b;
-        this.b = wy5Var;
-    }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wy5 wy5Var = this.b;
-        switch (b) {
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                wy5Var.T1.setTranslationY(0.0f);
+                ft7 ft7Var = (ft7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                ft7 ft7Var2 = (ft7) obj2;
+                ft7Var2.a(fz8.f, entry.getKey());
+                ft7Var2.a(fz8.g, entry.getValue());
                 return;
             default:
-                wy5Var.W1 = false;
-                wy5Var.T1.setTranslationY(0.0f);
-                wy5Var.j0();
-                return;
+                ft7 ft7Var3 = (ft7) obj2;
+                throw new RuntimeException("Couldn't find encoder for type " + obj.getClass().getCanonicalName());
         }
     }
 }

@@ -1,194 +1,34 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.animation.DecelerateInterpolator;
-public final class yl6 extends Drawable {
-    public em0 A;
-    public t37 B;
-    public LinearGradient C;
-    public Matrix D;
-    public boolean E;
-    public final TextPaint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final RectF f;
-    public PorterDuffColorFilter g;
-    public float h;
-    public final DecelerateInterpolator i;
-    public boolean j;
-    public float k;
-    public int l;
-    public String m;
-    public int n;
-    public float o;
-    public int p;
-    public int q;
-    public float r;
-    public float s;
-    public long t;
-    public boolean u;
-    public float v;
-    public float w;
-    public float x;
-    public float y;
-    public float z;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class yl6 extends dha {
+    public final zl6 U2;
 
-    public yl6() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        this.f = new RectF();
-        this.h = 1.0f;
-        this.i = new DecelerateInterpolator();
-        this.k = 400.0f;
-        this.l = -1;
-        this.o = 1.0f;
-        this.r = 1.0f;
-        paint.setColor(-1);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(hl.L(3.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint3.setColor(-1);
-        textPaint.setTypeface(hl.o());
-        textPaint.setTextSize(hl.L(13.0f));
-        textPaint.setColor(-1);
-        paint2.setColor(-1);
-    }
-
-    public final void a(boolean z) {
-        t37 t37Var = this.B;
-        if (t37Var != null && t37Var.l() && !this.E) {
-            Rect bounds = getBounds();
-            t37 t37Var2 = this.B;
-            Shader shader = t37Var2.a;
-            Matrix matrix = t37Var2.k;
-            matrix.reset();
-            this.B.a();
-            if (z) {
-                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
-            } else {
-                matrix.postTranslate(0.0f, -this.B.r);
-            }
-            shader.setLocalMatrix(matrix);
-        }
-    }
-
-    public final float b() {
-        if (this.u) {
-            return this.r;
-        }
-        return 1.0f;
-    }
-
-    public final void c(int i) {
-        int i2 = (-16777216) | i;
-        this.b.setColor(i2);
-        this.d.setColor(i2);
-        this.e.setColor(i2);
-        this.a.setColor(i2);
-        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
-    }
-
-    public final void d(int r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl6.d(int, boolean):void");
+    public yl6(zl6 zl6Var, Context context, String str, String str2, wqb wqbVar) {
+        super(context, null, str, false, str2, false, wqbVar);
+        this.U2 = zl6Var;
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yl6.draw(android.graphics.Canvas):void");
-    }
-
-    public final void e(boolean z, float f) {
-        if (this.w == f) {
+    public final void M0(zj6 zj6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        cm6 cm6Var = this.U2.L;
+        if (!z) {
             return;
         }
-        if (!z) {
-            this.x = f;
-            this.y = f;
-        } else {
-            float f2 = this.x;
-            if (f2 > f) {
-                this.x = f;
-                f2 = f;
+        if (zj6Var != null && zj6Var.m() == 1) {
+            long j = ((TLRPC.Dialog) zj6Var.n(0)).id;
+            if (j != 0 && j != cm6Var.getUserConfig().e()) {
+                a0 = nd6.a0(null, null, 2131748906, cm6Var.getMessagesController().B1(j, true));
+            } else {
+                a0 = nd6.M0(2131748907, null);
             }
-            this.y = f2;
+        } else {
+            a0 = nd6.a0(null, null, 2131748909, nd6.G(i, "Chats", new Object[0]));
         }
-        this.w = f;
-        this.z = 0.0f;
-        invalidateSelf();
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.L(48.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.L(48.0f);
-    }
-
-    @Override
-    public final int getMinimumHeight() {
-        return hl.L(48.0f);
-    }
-
-    @Override
-    public final int getMinimumWidth() {
-        return hl.L(48.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        em0 em0Var = this.A;
-        if (em0Var != null) {
-            em0Var.a.invalidate();
-        }
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        float L = (i3 - i) / hl.L(48.0f);
-        this.h = L;
-        if (L < 0.7f) {
-            this.b.setStrokeWidth(hl.L(2.0f));
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        v31 Q = d41.b0(cm6Var).Q(2131624029, 36, hm.S2(a0));
+        Q.s = false;
+        Q.k(true);
     }
 }

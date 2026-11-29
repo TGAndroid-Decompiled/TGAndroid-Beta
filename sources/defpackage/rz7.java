@@ -1,108 +1,76 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class rz7 implements TextView.OnEditorActionListener {
+import android.animation.ValueAnimator;
+public final class rz7 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final b18 b;
+    public final wz7 b;
 
-    public rz7(b18 b18Var, byte b) {
+    public rz7(wz7 wz7Var, byte b) {
         this.a = b;
-        this.b = b18Var;
+        this.b = wz7Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
         byte b = this.a;
-        b18 b18Var = this.b;
+        final wz7 wz7Var = this.b;
         switch (b) {
             case 0:
-                if (i == 5) {
-                    b18Var.Z[2].requestFocus();
-                    return true;
-                } else if (i != 6) {
-                    return false;
-                } else {
-                    b18Var.M.callOnClick();
-                    return true;
-                }
-            case 1:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr = b18Var.Z;
-                if (intValue >= editTextBoldCursorArr.length) {
-                    return true;
-                }
-                boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr2 = b18Var.Z;
-                if (isFocusable) {
-                    editTextBoldCursorArr2[intValue].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                hl.t1(textView);
-                return true;
-            case 2:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr3 = b18Var.b0;
-                if (intValue2 >= editTextBoldCursorArr3.length) {
-                    return true;
-                }
-                boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr4 = b18Var.b0;
-                if (isFocusable2) {
-                    editTextBoldCursorArr4[intValue2].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                hl.t1(textView);
-                return true;
-            case 3:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                b18Var.M.callOnClick();
-                return true;
-            case 4:
-                if (i != 5) {
-                    return false;
-                }
-                int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                EditTextBoldCursor[] editTextBoldCursorArr5 = b18Var.Z;
-                if (intValue3 >= editTextBoldCursorArr5.length) {
-                    return true;
-                }
-                boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                EditTextBoldCursor[] editTextBoldCursorArr6 = b18Var.Z;
-                if (isFocusable3) {
-                    editTextBoldCursorArr6[intValue3].requestFocus();
-                    return true;
-                }
-                editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                textView.clearFocus();
-                hl.t1(textView);
-                return true;
-            case 5:
-                if (i != 5 && i != 6) {
-                    return false;
-                }
-                b18Var.M.callOnClick();
-                return true;
+                wz7Var.f.f(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        wz7 wz7Var2 = wz7Var;
+                        switch (b2) {
+                            case 0:
+                                wz7Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var = wz7Var2.a;
+                                if (dr8Var != null) {
+                                    dr8Var.a0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                wz7Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var2 = wz7Var2.a;
+                                if (dr8Var2 != null) {
+                                    dr8Var2.a0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
             default:
-                if (i != 6 && i != 5) {
-                    return false;
-                }
-                b18Var.M.callOnClick();
-                return true;
+                wz7Var.f.f(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        wz7 wz7Var2 = wz7Var;
+                        switch (b2) {
+                            case 0:
+                                wz7Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var = wz7Var2.a;
+                                if (dr8Var != null) {
+                                    dr8Var.a0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                wz7Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                dr8 dr8Var2 = wz7Var2.a;
+                                if (dr8Var2 != null) {
+                                    dr8Var2.a0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

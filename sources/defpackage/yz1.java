@@ -1,47 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class yz1 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.Components.l;
+public final class yz1 implements Runnable {
     public final byte a;
-    public final n12 b;
+    public final l b;
+    public final c02 c;
 
-    public yz1(n12 n12Var, byte b) {
+    public yz1(l lVar, c02 c02Var, byte b) {
         this.a = b;
-        this.b = n12Var;
+        this.b = lVar;
+        this.c = c02Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        n12 n12Var = this.b;
+        c02 c02Var = this.c;
+        l lVar = this.b;
         switch (b) {
             case 0:
-                n12Var.M1();
+                lVar.removeView(c02Var);
                 return;
             case 1:
-                n12Var.A2.invalidate();
+                lVar.removeView(c02Var);
                 return;
             case 2:
-                f12 f12Var = n12Var.v2;
-                h42 h42Var = n12Var.q2;
-                if (f12Var == h42Var && h42Var != null) {
-                    h42Var.invalidate();
+                lVar.removeView(c02Var);
+                if (lVar.a == c02Var) {
+                    lVar.a = null;
                     return;
                 }
-                return;
-            case 3:
-                n12Var.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ex0 ex0Var = n12Var.c;
-                if (ex0Var != null) {
-                    ex0Var.invalidate();
-                    return;
-                }
-                return;
-            case 4:
-                n12Var.v1(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                n12Var.M1();
+                lVar.removeView(c02Var);
+                if (lVar.b == c02Var) {
+                    lVar.b = null;
+                    return;
+                }
                 return;
         }
     }

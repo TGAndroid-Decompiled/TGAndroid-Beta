@@ -1,22 +1,39 @@
 package defpackage;
-public final class kga extends u55 {
-    public final eja Q;
 
-    public kga(eja ejaVar) {
-        super(3);
-        this.Q = ejaVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kga implements ym3 {
+    public final dha a;
+
+    public kga(dha dhaVar) {
+        this.a = dhaVar;
     }
 
     @Override
-    public final int n0(int i, oh2 oh2Var, c89 c89Var) {
-        if (this.Q.r1) {
-            i = 0;
+    public final void a(zj6 zj6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((zm3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !de2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-        return super.n0(i, oh2Var, c89Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
+        dha dhaVar = this.a;
+        dhaVar.z2 = arrayList;
+        for (int i2 = 0; i2 < dhaVar.z2.size(); i2++) {
+            zm3 zm3Var = (zm3) dhaVar.z2.get(i2);
+            TLObject tLObject2 = zm3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                ye7.t1(dhaVar.a).j4((TLRPC.User) zm3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                ye7.t1(dhaVar.a).b4((TLRPC.Chat) zm3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                ye7.t1(dhaVar.a).g4((TLRPC.EncryptedChat) zm3Var.a, true);
+            }
+        }
+        dhaVar.H1.f();
     }
 }

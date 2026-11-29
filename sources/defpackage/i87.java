@@ -1,25 +1,43 @@
 package defpackage;
-public final class i87 implements Runnable {
-    public final byte a;
-    public final uc7 b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-    public final int f;
-    public final int h;
 
-    public i87(uc7 uc7Var, long j, int i, boolean z, int i2, int i3, byte b) {
-        this.a = b;
-        this.b = uc7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+import android.content.Context;
+public final class i87 extends a02 {
+    public final boolean A0;
+    public final r87 B0;
+    public final a02 z0;
+
+    public i87(r87 r87Var, Context context, int i, wqb wqbVar, a02 a02Var, boolean z) {
+        super(i, wqbVar, context, false);
+        this.B0 = r87Var;
+        this.z0 = a02Var;
+        this.A0 = z;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i87.run():void");
+    public final boolean b() {
+        return this.z0.b();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.z0.c();
+    }
+
+    @Override
+    public final boolean d() {
+        if (this.A0 && this.B0.u0 && this.w <= 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override
+    public final boolean j() {
+        return this.z0.j();
     }
 }

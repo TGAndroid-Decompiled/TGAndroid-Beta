@@ -1,36 +1,21 @@
 package defpackage;
-public final class y6f extends ljf {
-    private static final pjf zzb = new Object();
-    private static final y6f zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private ojf zzh = mjf.d;
 
-    static {
-        y6f y6fVar = new y6f();
-        zzd = y6fVar;
-        ljf.e(y6f.class, y6fVar);
-    }
-
-    @Override
-    public final Object h(int i, ljf ljfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new kjf(zzd);
-                }
-                return new y6f();
-            }
-            return new ilf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", z3f.E});
+import android.os.Bundle;
+import java.util.ArrayList;
+public abstract class y6f {
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            z7d z7dVar = (z7d) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", z7dVar.a);
+            bundle.putLong("event_timestamp", z7dVar.b);
+            arrayList2.add(bundle);
         }
-        return (byte) 1;
+        return arrayList2;
     }
 }

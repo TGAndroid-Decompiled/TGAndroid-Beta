@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class zcf {
+public final class zcf extends e7d {
 }

@@ -1,39 +1,23 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ie6 implements Runnable {
+import android.text.InputFilter;
+import android.text.Spanned;
+public final class ie6 implements InputFilter {
     public final byte a;
-    public final qh6 b;
-
-    public ie6(qh6 qh6Var, byte b) {
-        this.a = b;
-        this.b = qh6Var;
-    }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qh6 qh6Var = this.b;
-        switch (b) {
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
             case 0:
-                qh6Var.d0 = false;
-                return;
-            case 1:
-                qh6Var.y0 = false;
-                qh6Var.N1(true, true);
-                return;
-            default:
-                if (qh6Var.getParentActivity() != null && !qh6Var.getParentActivity().isFinishing() && qh6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(qh6Var.getParentActivity());
-                    String M0 = ob6.M0(2131745798, null);
-                    id idVar = alertDialog$Builder.a;
-                    idVar.S = M0;
-                    idVar.U = ob6.M0(2131745677, null);
-                    alertDialog$Builder.j(ob6.M0(2131747558, null), new ke6(qh6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    return;
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
                 }
-                return;
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
         }
     }
 }

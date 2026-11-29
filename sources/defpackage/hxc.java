@@ -1,82 +1,140 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class hxc extends FrameLayout implements snb {
-    public final ImageView a;
-    public final TextView b;
-    public final fx0 c;
-    public wl d;
-    public String e;
-    public boolean f;
-    public ShapeDrawable h;
+import android.graphics.Paint;
+import android.os.SystemClock;
+public final class hxc {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final ixc h;
 
-    public hxc(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        addView(imageView, tre.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        yob.X(textView, aob.G6, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setMaxLines(1);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        addView(textView, tre.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
-        fx0 fx0Var = new fx0((byte) 11, context, this);
-        this.c = fx0Var;
-        yob.X(fx0Var, aob.y6, null);
-        fx0Var.setTextSize(1, 13.0f);
-        fx0Var.setMaxLines(1);
-        fx0Var.setEllipsize(truncateAt);
-        fx0Var.setPivotX(0.0f);
-        addView(fx0Var, tre.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131231247);
-        yob.s(imageView2, aob.A6, null, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, tre.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawRect(hl.L(64.0f), getHeight() - 1, getWidth(), getHeight(), aob.j0);
+    public hxc(ixc ixcVar, hxc hxcVar, float f, boolean z) {
+        long uptimeMillis;
+        float f2;
+        float A;
+        float f3;
+        this.h = ixcVar;
+        this.f = z;
+        this.b = f;
+        this.a = hxcVar != null ? hxcVar.a : f;
+        if (hxcVar != null && !z) {
+            uptimeMillis = hxcVar.g;
+        } else {
+            uptimeMillis = SystemClock.uptimeMillis();
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hl.L(56.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.h;
-            if (shapeDrawable != null) {
-                aob.A1(aob.p1(0.1f, aob.w0(null, aob.G6, false)), shapeDrawable);
-                ImageView imageView = this.a;
-                if (imageView != null) {
-                    imageView.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            cc4.g(e, true);
+        this.g = uptimeMillis;
+        float f4 = 0.0f;
+        if (hxcVar != null && z) {
+            f2 = hxcVar.a();
+        } else {
+            f2 = 0.0f;
         }
+        if (hxcVar != null) {
+            float f5 = hxcVar.c;
+            f4 = te4.A(1.0f, f5, f2, f5);
+        }
+        this.c = f4;
+        if (hxcVar == null) {
+            A = ixcVar.P;
+        } else {
+            float f6 = hxcVar.d;
+            A = te4.A(1.0f, f6, f2, f6);
+        }
+        this.d = A;
+        if (hxcVar == null) {
+            f3 = (-hm.N(44.0f)) * 0.1f;
+        } else {
+            f3 = hxcVar.e * (1.0f - f2);
+        }
+        this.e = f3;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final float a() {
+        if (this.h.J >= 1.0f) {
+            return 1.0f;
+        }
+        return ixc.T.getInterpolation(Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - this.g)) / 320.0f));
+    }
+
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float f2;
+        float f3;
+        float a = a();
+        float f4 = 1.0f;
+        boolean z = this.f;
+        if (z) {
+            f2 = 0.0f;
+        } else {
+            f2 = 1.0f;
+        }
+        float f5 = this.c;
+        float A = te4.A(f2, f5, a, f5);
+        if (A <= 0.0f) {
+            return;
+        }
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f6 = i;
+        float f7 = this.e;
+        float f8 = f6 + f7;
+        if (z) {
+            f3 = hm.N(44.0f) * 0.1f;
+        } else {
+            f3 = 0.0f;
+        }
+        canvas.translate(d, te4.A(f3, f7, a, f8));
+        if (z) {
+            f4 = this.h.P;
+        }
+        float f9 = this.d;
+        float A2 = te4.A(f4, f9, a, f9);
+        canvas.scale(A2, A2, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * A));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    public final hxc c() {
+        ixc ixcVar = this.h;
+        if (ixcVar.J >= 1.0f) {
+            return new hxc(ixcVar, d());
+        }
+        return new hxc(ixcVar, d(), this);
+    }
+
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (ixc.T.getInterpolation(this.h.J) * (f - f2)) + f2;
+    }
+
+    public hxc(ixc ixcVar, float f) {
+        this.h = ixcVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
+    }
+
+    public hxc(ixc ixcVar, float f, hxc hxcVar) {
+        this.h = ixcVar;
+        this.f = hxcVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = hxcVar.c;
+        this.d = hxcVar.d;
+        this.e = hxcVar.e;
+        this.g = hxcVar.g;
     }
 }

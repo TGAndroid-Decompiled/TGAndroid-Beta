@@ -1,31 +1,35 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class mf3 extends ReplacementSpan {
-    public final int a;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class mf3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
 
-    public mf3(int i) {
-        this.a = i;
+    public mf3(lf3 lf3Var) {
+        this.n = lf3Var.a(new jcd(this, (byte) 27));
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt == null) {
-            fontMetricsInt = paint.getFontMetricsInt();
-        }
-        if (fontMetricsInt != null) {
-            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
-            fontMetricsInt.descent = i3;
-            fontMetricsInt.bottom = i3;
-            fontMetricsInt.ascent = -1;
-            fontMetricsInt.top = -1;
-        }
-        return this.a;
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void d() {
+        boolean z;
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        if ((obj instanceof u3) && ((u3) obj).a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        scheduledFuture.cancel(z);
+    }
+
+    @Override
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
     }
 }

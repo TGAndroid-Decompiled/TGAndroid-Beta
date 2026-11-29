@@ -1,17 +1,10 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class w15 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
+import java.util.Set;
+public abstract class w15 extends ih0 {
+    public final Set E;
 
-    public w15(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w15.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public w15(int r11, defpackage.c25 r12, defpackage.d25 r13, defpackage.q0c r14, android.content.Context r15, android.os.Looper r16) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w15.<init>(int, c25, d25, q0c, android.content.Context, android.os.Looper):void");
     }
 }

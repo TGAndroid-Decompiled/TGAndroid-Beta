@@ -1,5 +1,5 @@
 package defpackage;
-public final class sa implements pcc {
+public final class sa implements rfc {
     public final byte a;
     public final boolean b;
     public final Object c;

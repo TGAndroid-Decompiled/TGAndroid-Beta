@@ -1,3 +1,4 @@
 package defpackage;
-public interface as4 extends js4 {
+public final class as4 {
+    public static final as4 a = new Object();
 }

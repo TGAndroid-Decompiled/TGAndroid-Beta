@@ -1,8 +1,4 @@
 package defpackage;
-
-import android.view.View;
-public final class zt2 implements View.OnFocusChangeListener {
-    @Override
-    public final void onFocusChange(View view, boolean z) {
-    }
+public interface zt2 {
+    v96 run();
 }

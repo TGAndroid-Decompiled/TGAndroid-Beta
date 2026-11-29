@@ -1,30 +1,24 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class hp7 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
+import android.view.View;
+public final class hp7 implements View.OnAttachStateChangeListener {
+    public final gp7 a;
+    public final int b;
+    public final op7 c;
 
-    public hp7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+    public hp7(op7 op7Var, gp7 gp7Var, int i) {
+        this.c = op7Var;
+        this.a = gp7Var;
+        this.b = i;
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
-        }
-        return j;
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

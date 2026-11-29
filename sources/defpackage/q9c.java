@@ -1,225 +1,463 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public class q9c extends d79 {
-    public x46 f3;
-    public final l9c g3;
-    public lu5 h3;
-    public boolean i3;
-    public boolean j3;
-    public boolean k3;
-    public f89 l3;
-    public boolean m3;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
+import org.xmlpull.v1.XmlPullParserFactory;
+public final class q9c implements shb {
+    public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
+    public static final Pattern c = Pattern.compile("^([0-9]+(?:\\.[0-9]+)?)(h|m|s|ms|f|t)$");
+    public static final Pattern d = Pattern.compile("^(([0-9]*.)?[0-9]+)(px|em|%)$");
+    public static final Pattern e = Pattern.compile("^([-+]?\\d+\\.?\\d*?)%$");
+    public static final Pattern f = Pattern.compile("^([-+]?\\d+\\.?\\d*?)% ([-+]?\\d+\\.?\\d*?)%$");
+    public static final Pattern h = Pattern.compile("^([-+]?\\d+\\.?\\d*?)px ([-+]?\\d+\\.?\\d*?)px$");
+    public static final Pattern n = Pattern.compile("^(\\d+) (\\d+)$");
+    public static final p9c r = new p9c(30.0f, 1, 1);
+    public final XmlPullParserFactory a;
 
-    public q9c(Context context, int i, int i2, boolean z, icc iccVar, ncc nccVar, occ occVar, vnb vnbVar, int i3, int i4) {
-        super(context, vnbVar);
-        this.m3 = true;
-        if (i3 == -1) {
-            of2 of2Var = new of2(this, i4);
-            this.f3 = of2Var;
-            setLayoutManager(of2Var);
-        } else {
-            o9c o9cVar = new o9c(this, i3, (byte) 0);
-            o9cVar.O = new zga(this, o9cVar, (byte) 1);
-            this.f3 = o9cVar;
-            setLayoutManager(o9cVar);
+    public q9c() {
+        try {
+            XmlPullParserFactory newInstance = XmlPullParserFactory.newInstance();
+            this.a = newInstance;
+            newInstance.setNamespaceAware(true);
+        } catch (XmlPullParserException e2) {
+            okb.h("Couldn't create XmlPullParserFactory instance", e2);
+            throw null;
         }
-        l9c l9cVar = new l9c(this, context, i, i2, z, iccVar, vnbVar);
-        this.g3 = l9cVar;
-        setAdapter(l9cVar);
-        if (nccVar != null) {
-            setOnItemClickListener(new yw9(this, nccVar, (byte) 18));
-        }
-        if (occVar != null) {
-            setOnItemLongClickListener(new yw9(this, occVar, (byte) 19));
-        }
-        p9c p9cVar = new p9c(this);
-        p9cVar.m = false;
-        p9cVar.C = false;
-        p9cVar.o(k43.h);
-        p9cVar.n(350L);
-        setItemAnimator(p9cVar);
     }
 
-    public final void A1(boolean z) {
-        if (this.k3 == z) {
+    public static s9c a(s9c s9cVar) {
+        if (s9cVar == null) {
+            return new s9c();
+        }
+        return s9cVar;
+    }
+
+    public static boolean b(String str) {
+        if (!str.equals("tt") && !str.equals("head") && !str.equals("body") && !str.equals("div") && !str.equals("p") && !str.equals("span") && !str.equals("br") && !str.equals("style") && !str.equals("styling") && !str.equals("layout") && !str.equals("region") && !str.equals("metadata") && !str.equals("image") && !str.equals("data") && !str.equals("information")) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int c(XmlPullParser xmlPullParser) {
+        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "cellResolution");
+        if (attributeValue == null) {
+            return 15;
+        }
+        Matcher matcher = n.matcher(attributeValue);
+        if (!matcher.matches()) {
+            rid.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
+            return 15;
+        }
+        boolean z = true;
+        try {
+            String group = matcher.group(1);
+            group.getClass();
+            int parseInt = Integer.parseInt(group);
+            String group2 = matcher.group(2);
+            group2.getClass();
+            int parseInt2 = Integer.parseInt(group2);
+            kze.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : false);
+            return parseInt2;
+        } catch (NumberFormatException unused) {
+            rid.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
+            return 15;
+        }
+    }
+
+    public static void d(String str, s9c s9cVar) {
+        Matcher matcher;
+        String str2 = ifc.a;
+        char c2 = 65535;
+        String[] split = str.split("\\s+", -1);
+        int length = split.length;
+        Pattern pattern = d;
+        if (length == 1) {
+            matcher = pattern.matcher(str);
+        } else if (split.length == 2) {
+            matcher = pattern.matcher(split[1]);
+            rid.f("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
+        } else {
+            throw new Exception(mk9.l(new StringBuilder("Invalid number of entries for fontSize: "), split.length, "."));
+        }
+        if (matcher.matches()) {
+            String group = matcher.group(3);
+            group.getClass();
+            switch (group.hashCode()) {
+                case 37:
+                    if (group.equals("%")) {
+                        c2 = 0;
+                        break;
+                    }
+                    break;
+                case 3240:
+                    if (group.equals("em")) {
+                        c2 = 1;
+                        break;
+                    }
+                    break;
+                case 3592:
+                    if (group.equals("px")) {
+                        c2 = 2;
+                        break;
+                    }
+                    break;
+            }
+            switch (c2) {
+                case 0:
+                    s9cVar.j = 3;
+                    break;
+                case 1:
+                    s9cVar.j = 2;
+                    break;
+                case 2:
+                    s9cVar.j = 1;
+                    break;
+                default:
+                    throw new Exception(te4.y("Invalid unit for fontSize: '", group, "'."));
+            }
+            String group2 = matcher.group(1);
+            group2.getClass();
+            s9cVar.k = Float.parseFloat(group2);
             return;
         }
-        this.k3 = z;
-        this.g3.O = z;
-        hl.d0(this, new sh9(this, (byte) 23));
+        throw new Exception(te4.y("Invalid expression for fontSize: '", str, "'."));
     }
 
-    public final int B1(int i) {
-        int i2 = 0;
-        while (true) {
-            l9c l9cVar = this.g3;
-            if (i2 < l9cVar.E.size()) {
-                b8c G = l9cVar.G(i2);
-                if (G != null && G.d == i) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
-            }
-        }
-    }
-
-    public final View C1(int i) {
-        int i2 = 0;
-        while (true) {
-            l9c l9cVar = this.g3;
-            if (i2 < l9cVar.E.size()) {
-                b8c G = l9cVar.G(i2);
-                if (G != null && G.d == i) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        return V0(i2);
-    }
-
-    public final View D1(Object obj) {
-        int i = 0;
-        while (true) {
-            l9c l9cVar = this.g3;
-            if (i < l9cVar.E.size()) {
-                b8c G = l9cVar.G(i);
-                if (G != null && G.H == obj) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        return V0(i);
-    }
-
-    public boolean E1() {
-        return false;
-    }
-
-    public final void F1(icc iccVar, boolean z) {
-        this.j3 = z;
-        lu5 lu5Var = new lu5(new s10(this, (byte) 8));
-        this.h3 = lu5Var;
-        lu5Var.h(this);
-        this.g3.N = iccVar;
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
+    public static p9c e(XmlPullParser xmlPullParser) {
         int i;
-        if (!d1()) {
-            l9c l9cVar = this.g3;
-            ArrayList arrayList = l9cVar.H;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                i9c i9cVar = (i9c) arrayList.get(i2);
-                int i3 = i9cVar.b;
-                if (i3 >= 0) {
-                    int i4 = i9cVar.a;
-                    if (l9cVar.n) {
-                        i = aob.h5;
+        float f2;
+        String[] split;
+        boolean z;
+        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRate");
+        if (attributeValue != null) {
+            i = Integer.parseInt(attributeValue);
+        } else {
+            i = 30;
+        }
+        String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
+        if (attributeValue2 != null) {
+            String str = ifc.a;
+            if (attributeValue2.split(" ", -1).length == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            kze.e("frameRateMultiplier doesn't have 2 parts", z);
+            f2 = Integer.parseInt(split[0]) / Integer.parseInt(split[1]);
+        } else {
+            f2 = 1.0f;
+        }
+        p9c p9cVar = r;
+        int i2 = p9cVar.b;
+        String attributeValue3 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "subFrameRate");
+        if (attributeValue3 != null) {
+            i2 = Integer.parseInt(attributeValue3);
+        }
+        int i3 = p9cVar.c;
+        String attributeValue4 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "tickRate");
+        if (attributeValue4 != null) {
+            i3 = Integer.parseInt(attributeValue4);
+        }
+        return new p9c(i * f2, i2, i3);
+    }
+
+    public static void f(org.xmlpull.v1.XmlPullParser r21, java.util.HashMap r22, int r23, defpackage.b39 r24, java.util.HashMap r25, java.util.HashMap r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q9c.f(org.xmlpull.v1.XmlPullParser, java.util.HashMap, int, b39, java.util.HashMap, java.util.HashMap):void");
+    }
+
+    public static o9c g(XmlPullParser xmlPullParser, o9c o9cVar, HashMap hashMap, p9c p9cVar) {
+        long j;
+        char c2;
+        String[] split;
+        int attributeCount = xmlPullParser.getAttributeCount();
+        String[] strArr = null;
+        s9c h2 = h(xmlPullParser, null);
+        String str = null;
+        String str2 = "";
+        long j2 = -9223372036854775807L;
+        long j3 = -9223372036854775807L;
+        long j4 = -9223372036854775807L;
+        for (int i = 0; i < attributeCount; i++) {
+            String attributeName = xmlPullParser.getAttributeName(i);
+            String attributeValue = xmlPullParser.getAttributeValue(i);
+            attributeName.getClass();
+            switch (attributeName.hashCode()) {
+                case -934795532:
+                    if (attributeName.equals("region")) {
+                        c2 = 0;
+                        break;
+                    }
+                    c2 = 65535;
+                    break;
+                case 99841:
+                    if (attributeName.equals("dur")) {
+                        c2 = 1;
+                        break;
+                    }
+                    c2 = 65535;
+                    break;
+                case 100571:
+                    if (attributeName.equals("end")) {
+                        c2 = 2;
+                        break;
+                    }
+                    c2 = 65535;
+                    break;
+                case 93616297:
+                    if (attributeName.equals("begin")) {
+                        c2 = 3;
+                        break;
+                    }
+                    c2 = 65535;
+                    break;
+                case 109780401:
+                    if (attributeName.equals("style")) {
+                        c2 = 4;
+                        break;
+                    }
+                    c2 = 65535;
+                    break;
+                case 1292595405:
+                    if (attributeName.equals("backgroundImage")) {
+                        c2 = 5;
+                        break;
+                    }
+                    c2 = 65535;
+                    break;
+                default:
+                    c2 = 65535;
+                    break;
+            }
+            switch (c2) {
+                case 0:
+                    if (hashMap.containsKey(attributeValue)) {
+                        str2 = attributeValue;
+                        break;
                     } else {
-                        i = aob.d6;
+                        break;
                     }
-                    int v0 = aob.v0(i, l9cVar.x);
-                    if (i3 >= i4 && i4 >= 0 && i3 >= 0) {
-                        int i5 = Integer.MAX_VALUE;
-                        int i6 = Integer.MIN_VALUE;
-                        for (int i7 = 0; i7 < getChildCount(); i7++) {
-                            View childAt = getChildAt(i7);
-                            if (childAt != null) {
-                                int S = RecyclerView.S(childAt);
-                                int top = childAt.getTop();
-                                if (S >= i4 && S <= i3) {
-                                    i5 = Math.min(top, i5);
-                                    i6 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i6);
-                                }
-                            }
-                        }
-                        if (i5 < i6) {
-                            Paint paint = this.t2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.t2 = paint;
-                            }
-                            paint.setColor(v0);
-                            canvas.drawRect(0.0f, i5, getWidth(), i6, this.t2);
-                        }
+                case 1:
+                    j4 = i(attributeValue, p9cVar);
+                    break;
+                case 2:
+                    j3 = i(attributeValue, p9cVar);
+                    break;
+                case 3:
+                    j2 = i(attributeValue, p9cVar);
+                    break;
+                case 4:
+                    String trim = attributeValue.trim();
+                    if (trim.isEmpty()) {
+                        split = new String[0];
+                    } else {
+                        String str3 = ifc.a;
+                        split = trim.split("\\s+", -1);
                     }
+                    if (split.length > 0) {
+                        strArr = split;
+                        break;
+                    } else {
+                        break;
+                    }
+                case 5:
+                    if (attributeValue.startsWith("#")) {
+                        str = attributeValue.substring(1);
+                        break;
+                    } else {
+                        break;
+                    }
+            }
+        }
+        if (o9cVar != null) {
+            long j5 = o9cVar.d;
+            if (j5 != -9223372036854775807L) {
+                if (j2 != -9223372036854775807L) {
+                    j2 += j5;
+                } else {
+                    j2 = j5;
+                }
+                if (j3 != -9223372036854775807L) {
+                    j3 += j5;
                 }
             }
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public int getSpanCount() {
-        x46 x46Var = this.f3;
-        if (x46Var instanceof q74) {
-            return ((q74) x46Var).J;
+        if (j3 == -9223372036854775807L) {
+            if (j4 != -9223372036854775807L) {
+                j3 = j2 + j4;
+            } else if (o9cVar != null) {
+                long j6 = o9cVar.e;
+                if (j6 != -9223372036854775807L) {
+                    j = j6;
+                    return new o9c(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, o9cVar);
+                }
+            }
         }
-        return -1;
+        j = j3;
+        return new o9c(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, o9cVar);
     }
 
-    public void setReorderLongPressEnabled(boolean z) {
-        this.m3 = z;
+    public static defpackage.s9c h(org.xmlpull.v1.XmlPullParser r18, defpackage.s9c r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q9c.h(org.xmlpull.v1.XmlPullParser, s9c):s9c");
     }
 
-    public void setSpanCount(int i) {
-        x46 x46Var = this.f3;
-        if (x46Var instanceof q74) {
-            ((q74) x46Var).x1(i);
-        } else if (x46Var != null && i != -1) {
-            getContext();
-            o9c o9cVar = new o9c(this, i, (byte) 1);
-            o9cVar.O = new zga(this, o9cVar, (byte) 2);
-            this.f3 = o9cVar;
-            setLayoutManager(o9cVar);
+    public static long i(java.lang.String r13, defpackage.p9c r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q9c.i(java.lang.String, p9c):long");
+    }
+
+    public static b39 j(XmlPullParser xmlPullParser) {
+        String a = r6f.a(xmlPullParser, "extent");
+        if (a == null) {
+            return null;
+        }
+        Matcher matcher = h.matcher(a);
+        if (!matcher.matches()) {
+            rid.f("TtmlParser", "Ignoring non-pixel tts extent: ".concat(a));
+            return null;
+        }
+        try {
+            String group = matcher.group(1);
+            group.getClass();
+            int parseInt = Integer.parseInt(group);
+            String group2 = matcher.group(2);
+            group2.getClass();
+            return new b39(parseInt, Integer.parseInt(group2), (byte) 7);
+        } catch (NumberFormatException unused) {
+            rid.f("TtmlParser", "Ignoring malformed tts extent: ".concat(a));
+            return null;
         }
     }
 
     @Override
-    public final void t1(int i, float f, boolean z) {
-        u1(new p12(this, (byte) 11), new sb((byte) 13), i, f, z);
+    public final void J(byte[] bArr, int i, int i2, rhb rhbVar, tu2 tu2Var) {
+        rve.b(l(i, i2, bArr), rhbVar, tu2Var);
     }
 
-    public void G1() {
+    @Override
+    public final int V() {
+        return 1;
     }
 
-    public void H1() {
+    @Override
+    public final ihb l(int i, int i2, byte[] bArr) {
+        ihb ihbVar;
+        ihb ihbVar2 = null;
+        try {
+            XmlPullParser newPullParser = this.a.newPullParser();
+            HashMap hashMap = new HashMap();
+            HashMap hashMap2 = new HashMap();
+            HashMap hashMap3 = new HashMap();
+            hashMap2.put("", new r9c("", -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE));
+            newPullParser.setInput(new ByteArrayInputStream(bArr, i, i2), null);
+            ArrayDeque arrayDeque = new ArrayDeque();
+            int eventType = newPullParser.getEventType();
+            p9c p9cVar = r;
+            int i3 = 15;
+            int i4 = 0;
+            hn2 hn2Var = null;
+            b39 b39Var = null;
+            while (eventType != 1) {
+                o9c o9cVar = (o9c) arrayDeque.peek();
+                if (i4 == 0) {
+                    String name = newPullParser.getName();
+                    ihbVar = ihbVar2;
+                    if (eventType == 2) {
+                        try {
+                            if ("tt".equals(name)) {
+                                p9cVar = e(newPullParser);
+                                i3 = c(newPullParser);
+                                b39Var = j(newPullParser);
+                            }
+                            p9c p9cVar2 = p9cVar;
+                            int i5 = i3;
+                            b39 b39Var2 = b39Var;
+                            if (!b(name)) {
+                                rid.e("TtmlParser", "Ignoring unsupported tag: " + newPullParser.getName());
+                            } else {
+                                if ("head".equals(name)) {
+                                    f(newPullParser, hashMap, i5, b39Var2, hashMap2, hashMap3);
+                                } else {
+                                    try {
+                                        o9c g = g(newPullParser, o9cVar, hashMap2, p9cVar2);
+                                        arrayDeque.push(g);
+                                        if (o9cVar != null) {
+                                            ArrayList arrayList = o9cVar.m;
+                                            if (arrayList == null) {
+                                                arrayList = new ArrayList();
+                                                o9cVar.m = arrayList;
+                                            }
+                                            arrayList.add(g);
+                                        }
+                                    } catch (khb e2) {
+                                        rid.g("TtmlParser", "Suppressing parser error", e2);
+                                    }
+                                }
+                                b39Var = b39Var2;
+                                i3 = i5;
+                                p9cVar = p9cVar2;
+                            }
+                            i4++;
+                            b39Var = b39Var2;
+                            i3 = i5;
+                            p9cVar = p9cVar2;
+                        } catch (IOException e3) {
+                            e = e3;
+                            et3.f("Unexpected error when reading input.", e);
+                            return ihbVar;
+                        } catch (XmlPullParserException e4) {
+                            e = e4;
+                            et3.f("Unable to decode source", e);
+                            return ihbVar;
+                        }
+                    } else if (eventType == 4) {
+                        o9cVar.getClass();
+                        o9c a = o9c.a(newPullParser.getText());
+                        ArrayList arrayList2 = o9cVar.m;
+                        if (arrayList2 == null) {
+                            arrayList2 = new ArrayList();
+                            o9cVar.m = arrayList2;
+                        }
+                        arrayList2.add(a);
+                    } else if (eventType == 3) {
+                        if (newPullParser.getName().equals("tt")) {
+                            o9c o9cVar2 = (o9c) arrayDeque.peek();
+                            o9cVar2.getClass();
+                            hn2Var = new hn2(o9cVar2, hashMap, hashMap2, hashMap3);
+                        }
+                        arrayDeque.pop();
+                    }
+                } else {
+                    ihbVar = ihbVar2;
+                    if (eventType == 2) {
+                        i4++;
+                    } else if (eventType == 3) {
+                        i4--;
+                    }
+                }
+                newPullParser.next();
+                eventType = newPullParser.getEventType();
+                ihbVar2 = ihbVar;
+            }
+            ihbVar = ihbVar2;
+            hn2Var.getClass();
+            return hn2Var;
+        } catch (IOException e5) {
+            e = e5;
+            ihbVar = ihbVar2;
+        } catch (XmlPullParserException e6) {
+            e = e6;
+            ihbVar = ihbVar2;
+        }
     }
 
-    public void L1() {
-    }
-
-    public void I1(f89 f89Var) {
-    }
-
-    public void J1(f89 f89Var) {
-    }
-
-    public void K1(f89 f89Var) {
-    }
-
-    public q9c(Context context, int i, int i2, boolean z, icc iccVar, ncc nccVar, occ occVar, vnb vnbVar) {
-        this(context, i, i2, z, iccVar, nccVar, occVar, vnbVar, -1, 1);
-    }
-
-    public q9c(e eVar, icc iccVar, ncc nccVar, occ occVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, iccVar, nccVar, occVar, eVar.getResourceProvider());
+    @Override
+    public final void reset() {
     }
 }

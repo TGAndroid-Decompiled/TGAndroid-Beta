@@ -1,161 +1,155 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
 import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.ui.LaunchActivity;
 public final class enb {
-    public final int[] A;
-    public final int[] B;
-    public Bitmap C;
-    public final boolean D;
-    public final fnb E;
-    public final ArrayList a;
-    public long b;
-    public float c;
-    public boolean d;
-    public final Runnable e;
-    public Runnable f;
-    public float g;
-    public float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final float l;
-    public final float m;
-    public boolean n;
-    public final boolean o;
-    public final float[] p;
-    public final float[] q;
-    public final Matrix r;
-    public int s;
-    public final int t;
-    public final int u;
-    public int v;
-    public int w;
-    public float x;
-    public final float y;
-    public int z;
+    public static volatile enb p;
+    public final Context a;
+    public final oz6 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final zj6 h = new zj6();
+    public final zj6 i = new zj6();
+    public final zj6 j = new zj6();
+    public final zj6 k = new zj6();
+    public final zj6 l = new zj6();
+    public final ArrayList o = new ArrayList();
 
-    public enb(defpackage.fnb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.enb.<init>(fnb, java.util.ArrayList, java.lang.Runnable):void");
-    }
-
-    public static void b(Canvas canvas, wb2 wb2Var, int i, float f, float f2) {
-        float f3;
-        canvas.save();
-        if (wb2Var.a()) {
-            f3 = wb2Var.getAlpha();
-        } else {
-            f3 = 1.0f;
-        }
-        canvas.translate(f, f2);
-        boolean z = true;
-        wb2Var.setInvalidatesParent(true);
-        if (i == 0) {
-            wb2Var.A1(f3, canvas, true);
-        } else if (i == 1) {
-            wb2Var.h1(canvas, f3);
-        } else if (i == 2) {
-            if (wb2Var.getCurrentPosition() == null || (wb2Var.getCurrentPosition().l & 1) != 0) {
-                z = false;
+    public enb(Context context) {
+        this.a = context;
+        int i = aec.t0;
+        this.c = i;
+        this.d = hm.a1(ye7.t1(i).X3, "auto_lastSelectedDialog", 0L);
+        oz6 oz6Var = new oz6(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = oz6Var;
+        bz6 bz6Var = (bz6) oz6Var.b;
+        bz6Var.a.setFlags(3);
+        oz6Var.l0(new dnb(this), null);
+        bz6Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        bz6Var.a.setExtras(bundle);
+        oz6Var.j0(true);
+        ArrayList arrayList = new ArrayList();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        s67 s67Var = MediaController.z().v0;
+        if (s67Var != null) {
+            r3 = MediaController.z().G() ? 2477828L : 2477830L;
+            if (s67Var.I3()) {
+                r3 |= 48;
             }
-            wb2Var.Q0(f3, canvas, z);
-        } else if (wb2Var.getCurrentPosition() == null || (wb2Var.getCurrentPosition().l & 1) != 0) {
-            wb2Var.q1(canvas, f3, null);
-            wb2Var.V0(canvas, f3);
         }
-        wb2Var.setInvalidatesParent(false);
-        canvas.restore();
+        oz6Var.p0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        oz6Var.s0(rha.J0 ? 1 : 0);
+        op7.e().a(new tw2(this, (byte) 4), op7.f4);
     }
 
-    public final void a() {
-        try {
-            GLES20.glDeleteBuffers(2, this.B, 0);
-        } catch (Exception e) {
-            cc4.g(e, true);
+    public static enb a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (enb.class) {
+                if (p == null) {
+                    p = new enb(musicBrowserService.getApplicationContext());
+                }
+            }
         }
-        fnb fnbVar = this.E;
-        int i = fnbVar.x;
-        if (i != 0) {
+        return p;
+    }
+
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (rha.r.length() > 0) {
+            if (!rha.w) {
+                if ((rha.x != 0 && (i = rha.A) != 0 && i + rha.x <= elapsedRealtime) || elapsedRealtime + 5 < rha.A) {
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(String str, lh6 lh6Var) {
+        long j;
+        if (!this.e) {
+            this.o.add(new cnb(str, lh6Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            nh7 a0 = nh7.a0(i);
+            a0.a.c(new p59(this, a0, i, (byte) 23));
+            return;
+        }
+        if (str != null && str.startsWith("__CHAT_")) {
             try {
-                GLES20.glDeleteProgram(i);
-            } catch (Exception e2) {
-                cc4.g(e2, true);
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                fd4.g(e, true);
             }
-            fnbVar.x = 0;
+            if (j == 0 && this.j.f(j) == null) {
+                e(new kza(this, lh6Var, str, (byte) 18), j);
+                return;
+            }
+            ((MediaBrowserService.Result) lh6Var.b).sendResult(d(str));
         }
-        try {
-            GLES20.glDeleteTextures(1, this.A, 0);
-        } catch (Exception e3) {
-            cc4.g(e3, true);
+        j = 0;
+        if (j == 0) {
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            hnb.b(runnable);
-            this.f = null;
-        }
+        ((MediaBrowserService.Result) lh6Var.b).sendResult(d(str));
     }
 
-    public final void c() {
-        Matrix matrix = this.r;
-        float[] fArr = this.q;
-        matrix.getValues(fArr);
-        float f = fArr[0];
-        float[] fArr2 = this.p;
-        fArr2[0] = f;
-        fArr2[1] = fArr[3];
-        fArr2[2] = fArr[6];
-        fArr2[3] = fArr[1];
-        fArr2[4] = fArr[4];
-        fArr2[5] = fArr[7];
-        fArr2[6] = fArr[2];
-        fArr2[7] = fArr[5];
-        fArr2[8] = fArr[8];
-        this.n = false;
+    public final java.util.ArrayList d(java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.enb.d(java.lang.String):java.util.ArrayList");
     }
 
-    public enb(fnb fnbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.E = fnbVar;
-        this.a = new ArrayList();
-        this.b = -1L;
-        this.c = 0.0f;
-        this.d = true;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = 0.0f;
-        this.k = hl.p;
-        this.l = 1.5f;
-        this.m = 1.15f;
-        this.n = true;
-        this.o = false;
-        this.p = new float[9];
-        this.q = new float[9];
-        Matrix matrix2 = new Matrix();
-        this.r = matrix2;
-        this.y = (float) (Math.random() * 2.0d);
-        this.A = new int[1];
-        this.B = new int[2];
-        this.D = true;
-        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
-        matrix.mapPoints(fArr);
-        this.i = fArr[0];
-        this.j = fArr[1];
-        this.t = (int) dte.a(fArr[2], fArr[3], fArr[6], fArr[7]);
-        this.u = (int) dte.a(fArr[4], fArr[5], fArr[6], fArr[7]);
-        this.o = true;
-        matrix2.set(matrix);
-        c();
-        this.e = runnable;
-        this.f = runnable2;
-        this.l = 4.0f;
-        this.c = -0.1f;
-        this.C = bitmap;
+    public final void e(Runnable runnable, long j) {
+        zj6 zj6Var = this.l;
+        ArrayList arrayList = (ArrayList) zj6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        zj6Var.k(j, arrayList2);
+        int i = this.c;
+        nh7 a0 = nh7.a0(i);
+        a0.a.c(new u97(this, a0, j, i, (byte) 19));
     }
 
-    public enb(defpackage.fnb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.enb.<init>(fnb, android.view.View, float, java.lang.Runnable):void");
+    public final void f() {
+        int i = rha.O0;
+        int i2 = 2;
+        if (i != 1) {
+            if (i != 2) {
+                i2 = 0;
+            } else {
+                i2 = 1;
+            }
+        }
+        this.b.r0(i2);
     }
 }

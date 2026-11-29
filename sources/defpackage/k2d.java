@@ -1,50 +1,29 @@
 package defpackage;
 
-import android.view.WindowInsets;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 public abstract class k2d {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 4) {
-                            if (i3 != 8) {
-                                if (i3 != 16) {
-                                    if (i3 != 32) {
-                                        if (i3 != 64) {
-                                            if (i3 != 128) {
-                                                if (i3 == 512) {
-                                                    statusBars = WindowInsets.Type.systemOverlays();
-                                                }
-                                            } else {
-                                                statusBars = WindowInsets.Type.displayCutout();
-                                            }
-                                        } else {
-                                            statusBars = WindowInsets.Type.tappableElement();
-                                        }
-                                    } else {
-                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
-                                    }
-                                } else {
-                                    statusBars = WindowInsets.Type.systemGestures();
-                                }
-                            } else {
-                                statusBars = WindowInsets.Type.ime();
-                            }
-                        } else {
-                            statusBars = WindowInsets.Type.captionBar();
-                        }
-                    } else {
-                        statusBars = WindowInsets.Type.navigationBars();
-                    }
-                } else {
-                    statusBars = WindowInsets.Type.statusBars();
-                }
-                i2 |= statusBars;
-            }
+    public static final m2d a;
+
+    static {
+        m2d yk2Var;
+        try {
+            yk2Var = new e29((WebViewProviderFactoryBoundaryInterface) pz0.a(WebViewProviderFactoryBoundaryInterface.class, h6f.a()), (byte) 21);
+        } catch (ClassNotFoundException unused) {
+            yk2Var = new yk2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            okb.i(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            okb.i(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            okb.i(e);
+            return;
         }
-        return i2;
+        a = yk2Var;
     }
 }

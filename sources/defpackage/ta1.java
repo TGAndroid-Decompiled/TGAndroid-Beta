@@ -1,6 +1,6 @@
 package defpackage;
-public interface ta1 extends zw2 {
-    ow5 b(Object obj, ks4 ks4Var);
 
-    void e(Object obj);
+import java.io.Serializable;
+public final class ta1 implements Serializable {
+    public static final ta1 a = new Object();
 }

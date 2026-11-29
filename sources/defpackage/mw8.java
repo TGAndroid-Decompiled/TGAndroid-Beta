@@ -1,19 +1,28 @@
 package defpackage;
-public final class mw8 {
-    public static final mw8 a;
-    public static final mw8[] b;
+public final class mw8 extends hd3 {
+    public final xia F;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new mw8[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+    public mw8(xia xiaVar) {
+        this.F = xiaVar;
     }
 
-    public static mw8 valueOf(String str) {
-        return (mw8) Enum.valueOf(mw8.class, str);
+    @Override
+    public final void M() {
+        this.F.p();
     }
 
-    public static mw8[] values() {
-        return (mw8[]) b.clone();
+    @Override
+    public final void O() {
+        this.F.p();
+    }
+
+    @Override
+    public final void P(xa9 xa9Var) {
+        this.F.p();
+    }
+
+    @Override
+    public final void Q() {
+        this.F.p();
     }
 }

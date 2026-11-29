@@ -1,3 +1,11 @@
 package defpackage;
-public interface zi4 {
+public final class zi4 extends eh9 {
+    public final float c;
+    public final int d;
+
+    public zi4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
+    }
 }

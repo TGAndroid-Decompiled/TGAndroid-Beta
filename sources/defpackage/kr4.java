@@ -1,39 +1,23 @@
 package defpackage;
 
-import android.os.Trace;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
-public final class kr4 implements ViewTreeObserver.OnDrawListener {
-    public final byte a;
-    public final View b;
+import java.util.ArrayList;
+public final class kr4 implements jr4 {
+    public final int a;
+    public final mr4 b;
 
-    public kr4(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public kr4(mr4 mr4Var, int i) {
+        this.b = mr4Var;
+        this.a = i;
     }
 
     @Override
-    public final void onDraw() {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                ((mr4) view).e.incrementAndGet();
-                return;
-            default:
-                vl4 vl4Var = (vl4) view;
-                Trace.beginSection("OnDraw");
-                try {
-                    Iterator it = ((r89) vl4Var.b).iterator();
-                    while (it.hasNext()) {
-                        ((my4) it.next()).a();
-                    }
-                    return;
-                } finally {
-                    Trace.endSection();
-                    vl4Var.forceLayout();
-                }
+    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
+        mr4 mr4Var = this.b;
+        jq4 jq4Var = mr4Var.z;
+        int i = this.a;
+        if (jq4Var != null && i < 0 && jq4Var.l().T(-1, 0)) {
+            return false;
         }
+        return mr4Var.U(arrayList, arrayList2, i, 1);
     }
 }

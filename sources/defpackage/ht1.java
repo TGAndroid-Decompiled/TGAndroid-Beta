@@ -1,69 +1,39 @@
 package defpackage;
 
-import android.view.View;
-public final class ht1 extends rn {
-    public final byte b;
-    public final gt1 c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class ht1 implements w69 {
+    public final zv1 a;
 
-    public ht1(gt1 gt1Var, byte b) {
-        super("p2", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = gt1Var;
-                super("progress", (byte) 0);
-                return;
-            case 2:
-                this.c = gt1Var;
-                super("alpha", (byte) 0);
-                return;
-            default:
-                this.c = gt1Var;
-                return;
-        }
+    public ht1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        gt1 gt1Var = this.c;
-        switch (b) {
-            case 0:
-                ((n47) obj).e = f;
-                View view = gt1Var.c.R.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                ((n47) obj).g = f;
-                View view2 = gt1Var.c.R.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            default:
-                ((n47) obj).f = f;
-                View view3 = gt1Var.c.R.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-        }
+    public final void a(android.view.View r23, defpackage.l79 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ht1.a(android.view.View, l79, boolean, boolean):void");
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((n47) obj).e);
-            case 1:
-                return Float.valueOf(((n47) obj).g);
-            default:
-                return Float.valueOf(((n47) obj).f);
-        }
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void j(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

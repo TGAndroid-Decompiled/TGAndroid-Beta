@@ -1,51 +1,80 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class f58 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final o68 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.p;
+public final class f58 extends FrameLayout {
+    public final Paint a;
+    public float b;
+    public qsa c;
+    public final p d;
 
-    public f58(o68 o68Var, byte b) {
-        this.a = b;
-        this.b = o68Var;
+    public f58(p pVar, Context context) {
+        super(context);
+        this.d = pVar;
+        this.a = new Paint(1);
+        setWillNotDraw(false);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        float f;
+        float f2;
+        qsa qsaVar = this.c;
+        if (qsaVar != null) {
+            qsaVar.d();
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        if (z2) {
+            float f3 = this.b;
+            if (f3 == f) {
+                return;
+            }
+            qsa qsaVar2 = new qsa(new bm4(f3 * 100.0f));
+            rsa rsaVar = new rsa(f * 100.0f);
+            if (z) {
+                f2 = 500.0f;
+            } else {
+                f2 = 650.0f;
+            }
+            rsaVar.b(f2);
+            rsaVar.a(1.0f);
+            qsaVar2.m = rsaVar;
+            this.c = qsaVar2;
+            qsaVar2.b(new h20(this, (byte) 11));
+            this.c.a(new hx0(this, (byte) 6));
+            this.c.h();
+            return;
+        }
+        this.b = f;
+        TextView textView = this.d.V;
+        if (textView != null) {
+            textView.setAlpha((f * 0.2f) + 0.8f);
+        }
+        invalidate();
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        j58 j58Var;
-        Runnable runnable;
-        byte b = this.a;
-        o68 o68Var = this.b;
-        switch (b) {
-            case 0:
-                o68Var.d3 = 0.0f;
-                o68Var.b3.setAlpha(1.0f);
-                o68Var.b3.setVisibility(8);
-                o68Var.b3.k();
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                o68Var.x2.e();
-                o68Var.r2 = o68Var.Y1;
-                h58 h58Var = o68Var.L1;
-                if (h58Var != null && (runnable = h58Var.x) != null) {
-                    runnable.run();
-                    h58Var.x = null;
-                }
-                if (o68Var.u1 && !o68Var.f2) {
-                    lcb lcbVar = ((ccb) o68Var.A1).d;
-                    if (lcbVar.y) {
-                        lcbVar.y = false;
-                        lcbVar.U();
-                    }
-                }
-                if (!o68Var.f2 && (j58Var = o68Var.N2) != null) {
-                    j58Var.setVisibility(8);
-                }
-                o68Var.F2 = true;
-                o68Var.invalidate();
-                return;
+    public final void onDraw(Canvas canvas) {
+        int L;
+        super.onDraw(canvas);
+        int i = brb.O6;
+        p pVar = this.d;
+        canvas.drawColor(pVar.getThemedColor(i));
+        int themedColor = pVar.getThemedColor(brb.Vi);
+        Paint paint = this.a;
+        paint.setColor(themedColor);
+        if (nd6.a0) {
+            L = getWidth() - hm.L(28.0f);
+        } else {
+            L = hm.L(28.0f);
         }
+        canvas.drawCircle(L, -hm.L(28.0f), Math.max(getWidth(), getHeight()) * this.b, paint);
     }
 }

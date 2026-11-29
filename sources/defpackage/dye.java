@@ -1,15 +1,17 @@
 package defpackage;
+public final class dye implements et7 {
+    public static final dye a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class dye {
-    public static qs9 a(byte[] bArr, Parcelable.Creator creator) {
-        xve.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        qs9 qs9Var = (qs9) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return qs9Var;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

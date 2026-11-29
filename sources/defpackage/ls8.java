@@ -1,38 +1,44 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class ls8 implements on5 {
-    public final Runnable[] a;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class ls8 implements fh7, gv2 {
+    public final ProfileActivity a;
+    public final TLRPC.User b;
 
-    public ls8(Runnable[] runnableArr) {
-        this.a = runnableArr;
+    public ls8(ProfileActivity profileActivity, TLRPC.User user) {
+        this.a = profileActivity;
+        this.b = user;
     }
 
     @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (imageReceiver.B()) {
-            Runnable[] runnableArr = this.a;
-            if (runnableArr[0] != null) {
-                b29 y = imageReceiver.y();
-                if (y == null) {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                } else if (y.t()) {
-                    y.B0 = new uk8(runnableArr, (byte) 13);
-                } else {
-                    runnableArr[0].run();
-                    runnableArr[0] = null;
-                }
+    public final void A(boolean z) {
+        e eVar;
+        RectF rectF = ProfileActivity.e7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (fragmentStack != null && fragmentStack.size() >= 2) {
+                eVar = (e) bq1.m(2, fragmentStack);
+            } else {
+                eVar = null;
+            }
+            if (eVar instanceof zv1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
             }
         }
+        profileActivity.N1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(op7.J2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 
     @Override
-    public final void r(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void z(int i, Drawable drawable) {
+    public final void a() {
+        RectF rectF = ProfileActivity.e7;
+        this.a.J2(this.b);
     }
 }

@@ -1,69 +1,101 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.os.Build;
+import j$.util.Objects;
+import java.lang.Thread;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class f21 implements h49 {
-    public final g21 a;
+import org.telegram.messenger.a;
+public abstract class f21 {
+    public static boolean a = true;
+    public static final boolean b;
+    public static final String c;
+    public static final byte d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static String h;
+    public static final boolean i;
+    public static final boolean j;
+    public static Boolean k;
 
-    public f21(g21 g21Var) {
-        this.a = g21Var;
-    }
-
-    @Override
-    public final void e(View view, w49 w49Var, boolean z, boolean z2) {
-        boolean z3;
-        g21 g21Var = this.a;
-        e eVar = g21Var.f;
-        if (g21Var.e == null) {
-            return;
-        }
-        long e = yac.h(eVar.getCurrentAccount()).e();
-        if ((eVar instanceof zu1) && ((zu1) eVar).a() == e) {
-            z3 = true;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT <= 29) {
+            z = true;
         } else {
-            z3 = false;
+            z = false;
         }
-        int i = 0;
-        for (int i2 = 0; i2 < g21Var.e.size(); i2++) {
-            int keyAt = g21Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            r47 r47Var = new r47(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(w49Var);
-            eVar.getSendMessagesHelper().r0(r47Var, arrayList, w49Var, false, false, g21Var.f, null);
-            i = message.id;
+        b = z;
+        c = "13.4.0";
+        d = (byte) 4;
+        e = "014b35b6184100b085b0d0572f9b5103";
+        f = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
+        g = "https://play.google.com/store/apps/details?id=org.telegram.messenger";
+        h = "760348033671-81kmi3pi84p11ub8hp9a1funsv0rn2p9.apps.googleusercontent.com";
+        i = true;
+        j = true;
+        if (a.b != null) {
+            a.b.getSharedPreferences("systemConfig", 0);
+            a = true;
+            final Thread.UncaughtExceptionHandler defaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public final void uncaughtException(Thread thread, Throwable th) {
+                    fd4.i(th, false);
+                    Thread.UncaughtExceptionHandler uncaughtExceptionHandler = defaultUncaughtExceptionHandler;
+                    if (uncaughtExceptionHandler != null) {
+                        uncaughtExceptionHandler.uncaughtException(thread, th);
+                    }
+                }
+            });
         }
-        g21Var.j();
-        v21.e();
-        hl.d3(new e21(this, w49Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
-    @Override
-    public final boolean j() {
+    public static boolean a() {
+        boolean z;
+        Boolean bool = k;
+        if (bool == null) {
+            if (a.b != null && "org.telegram.messenger.beta".equals(a.b.getPackageName())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bool = Boolean.valueOf(z);
+            k = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean b() {
+        kr8 kr8Var;
+        if (!dj0.n) {
+            a.t();
+            a();
+            a.q();
+            if (dj0.h().j() && (kr8Var = dj0.l) != null) {
+                ArrayList arrayList = kr8Var.h;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    ArrayList arrayList2 = ((jr8) obj).b.a;
+                    int size2 = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        ir8 ir8Var = (ir8) obj2;
+                        for (String str : ye7.t1(aec.t0).m4.I3.f) {
+                            if (Objects.equals(ir8Var.c, str)) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
         return true;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean p() {
-        return false;
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void m(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

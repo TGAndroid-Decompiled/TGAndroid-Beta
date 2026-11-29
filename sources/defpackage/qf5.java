@@ -1,720 +1,255 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.text.style.CharacterStyle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.nio.ShortBuffer;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public class qf5 implements lx2, s99, s68, y2c, bl0, q30, qhc, rb2, j30, d23, oa6 {
-    public static qf5 F;
-    public final byte a;
-    public static final qf5 b = new qf5((byte) 1);
-    public static final qf5 c = new qf5((byte) 2);
-    public static final qf5 d = new qf5((byte) 3);
-    public static final qf5 e = new qf5((byte) 4);
-    public static final qf5 f = new qf5((byte) 5);
-    public static final qf5 h = new qf5((byte) 6);
-    public static final qf5 n = new qf5((byte) 7);
-    public static final qf5 r = new qf5((byte) 8);
-    public static final qf5 s = new qf5((byte) 9);
-    public static final qf5 w = new qf5((byte) 10);
-    public static final qf5 x = new qf5((byte) 11);
-    public static final qf5 y = new qf5((byte) 12);
-    public static final qf5 E = new qf5((byte) 13);
+public final class qf5 extends nz0 {
+    public final byte S1 = 1;
+    public final LinearLayout T1;
+    public ncc U1;
 
-    public qf5(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final boolean A1(hm hmVar) {
-        return false;
-    }
-
-    @Override
-    public final float B0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final float D0() {
-        return -1.0f;
-    }
-
-    @Override
-    public final boolean E(wb2 wb2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override
-    public final boolean G0(wb2 wb2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final Object J(ie9 ie9Var) {
-        return Integer.valueOf(((c7e) ie9Var).b);
-    }
-
-    @Override
-    public final de8 J1() {
-        return null;
-    }
-
-    @Override
-    public final boolean K() {
-        return false;
-    }
-
-    @Override
-    public final boolean L1(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean M() {
-        return false;
-    }
-
-    @Override
-    public final String M0(wb2 wb2Var) {
-        return null;
-    }
-
-    @Override
-    public final int N() {
-        return 0;
-    }
-
-    @Override
-    public final int P(wb2 wb2Var) {
-        return 0;
-    }
-
-    @Override
-    public final boolean P0(wb2 wb2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override
-    public final int Q1() {
-        return 0;
-    }
-
-    @Override
-    public final boolean R1(r47 r47Var) {
-        return true;
-    }
-
-    @Override
-    public final iv1 S() {
-        return null;
-    }
-
-    @Override
-    public final boolean V1(wb2 wb2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override
-    public final boolean W1(wb2 wb2Var) {
-        return false;
-    }
-
-    @Override
-    public final int X() {
-        return 0;
-    }
-
-    @Override
-    public final boolean Z() {
-        return false;
-    }
-
-    @Override
-    public final void a() {
-        synchronized (rhd.a) {
-            Object obj = rhd.b;
-            synchronized (obj) {
-                if (rhd.c) {
-                    return;
-                }
-                long b2 = rhd.b();
-                synchronized (obj) {
-                    SystemClock.elapsedRealtime();
-                    rhd.d = b2;
-                    rhd.c = true;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final CharacterStyle a0(wb2 wb2Var) {
-        return null;
-    }
-
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        he6 he6Var = rjd.H;
-        ((qbd) ((bmf) obj).k()).Z();
-        ((TaskCompletionSource) obj2).setResult(null);
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        return (byte[]) obj;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c0() {
-        return false;
-    }
-
-    public final void e(m34 m34Var) {
-        m34Var.a(gye.class, uce.a);
-        m34Var.a(u5f.class, zne.a);
-        m34Var.a(jye.class, zce.a);
-        m34Var.a(wye.class, jde.a);
-        m34Var.a(nye.class, fde.a);
-        m34Var.a(sye.class, ode.a);
-        m34Var.a(ote.class, n8e.a);
-        m34Var.a(ite.class, h8e.a);
-        m34Var.a(cwe.class, ibe.a);
-        m34Var.a(i5f.class, cme.a);
-        m34Var.a(fte.class, b8e.a);
-        m34Var.a(zse.class, v7e.a);
-        m34Var.a(i0f.class, dge.a);
-        m34Var.a(t7f.class, u9e.a);
-        m34Var.a(kve.class, hae.a);
-        m34Var.a(tue.class, o9e.a);
-        m34Var.a(n0f.class, ige.a);
-        m34Var.a(y4f.class, ole.a);
-        m34Var.a(ffd.class, ule.a);
-        m34Var.a(m4f.class, ile.a);
-        m34Var.a(nze.class, xee.a);
-        m34Var.a(r7f.class, w2e.a);
-        m34Var.a(lib.class, dfe.a);
-        m34Var.a(s0f.class, oge.a);
-        m34Var.a(b2f.class, the.a);
-        m34Var.a(s1f.class, nhe.a);
-        m34Var.a(h1f.class, ghe.a);
-        m34Var.a(s2f.class, rie.a);
-        m34Var.a(v2f.class, xie.a);
-        m34Var.a(c3f.class, jje.a);
-        m34Var.a(y2f.class, dje.a);
-        m34Var.a(jze.class, see.a);
-        m34Var.a(f3f.class, oje.a);
-        m34Var.a(i3f.class, sje.a);
-        m34Var.a(l3f.class, wje.a);
-        m34Var.a(q3f.class, cke.a);
-        m34Var.a(i4f.class, ale.a);
-        m34Var.a(f4f.class, fle.a);
-        m34Var.a(o2f.class, xhe.a);
-        m34Var.a(dxe.class, mce.a);
-        m34Var.a(h2f.class, fie.a);
-        m34Var.a(e2f.class, bie.a);
-        m34Var.a(l2f.class, kie.a);
-        m34Var.a(d5f.class, yle.a);
-        m34Var.a(e6f.class, soe.a);
-        m34Var.a(mqe.class, n4e.a);
-        m34Var.a(eqe.class, y3e.a);
-        m34Var.a(aqe.class, r3e.a);
-        m34Var.a(iqe.class, e4e.a);
-        m34Var.a(tqe.class, y4e.a);
-        m34Var.a(rqe.class, s4e.a);
-        m34Var.a(xqe.class, e5e.a);
-        m34Var.a(are.class, j5e.a);
-        m34Var.a(ure.class, q6e.a);
-        m34Var.a(cse.class, v6e.a);
-        m34Var.a(fse.class, z6e.a);
-        m34Var.a(qwd.class, b2e.a);
-        m34Var.a(xwd.class, m2e.a);
-        m34Var.a(twd.class, g2e.a);
-        m34Var.a(mwe.class, ace.a);
-        m34Var.a(ute.class, u8e.a);
-        m34Var.a(rr5.class, hxd.a);
-        m34Var.a(mqd.class, oxd.a);
-        m34Var.a(kue.class, e9e.a);
-        m34Var.a(crd.class, gyd.a);
-        m34Var.a(xqd.class, myd.a);
-        m34Var.a(ctd.class, nzd.a);
-        m34Var.a(usd.class, tzd.a);
-        m34Var.a(nrd.class, syd.a);
-        m34Var.a(ird.class, zyd.a);
-        m34Var.a(eud.class, yzd.a);
-        m34Var.a(std.class, c0e.a);
-        m34Var.a(rud.class, h0e.a);
-        m34Var.a(lud.class, l0e.a);
-        m34Var.a(lwd.class, u1e.a);
-        m34Var.a(gwd.class, y1e.a);
-        m34Var.a(bvd.class, q0e.a);
-        m34Var.a(xud.class, v0e.a);
-        m34Var.a(mvd.class, a1e.a);
-        m34Var.a(ivd.class, e1e.a);
-        m34Var.a(w6f.class, bne.a);
-        m34Var.a(g6f.class, z8e.a);
-        m34Var.a(o6f.class, kee.a);
-        m34Var.a(m5e.class, fee.a);
-        m34Var.a(i6f.class, cae.a);
-        m34Var.a(t6f.class, ume.a);
-        m34Var.a(r6f.class, rme.a);
-        m34Var.a(a7f.class, hne.a);
-        m34Var.a(l6f.class, obe.a);
-        m34Var.a(i7f.class, bpe.a);
-        m34Var.a(f7f.class, gpe.a);
-        m34Var.a(c7f.class, yoe.a);
-        m34Var.a(j5f.class, lne.a);
-        m34Var.a(gwe.class, ube.a);
-        m34Var.a(ixe.class, qce.a);
-        m34Var.a(upe.class, c3e.a);
-        m34Var.a(ove.class, bbe.a);
-        m34Var.a(zwe.class, fce.a);
-        m34Var.a(oue.class, j9e.a);
-        m34Var.a(edb.class, zde.a);
-        m34Var.a(aze.class, ude.a);
-        m34Var.a(t9.class, dxd.a);
-        m34Var.a(x5f.class, foe.a);
-        m34Var.a(c6f.class, ooe.a);
-        m34Var.a(z5f.class, koe.a);
-        m34Var.a(ppe.class, p2e.a);
-        m34Var.a(use.class, o7e.a);
-        m34Var.a(qse.class, k7e.a);
-        m34Var.a(kse.class, g7e.a);
-        m34Var.a(vze.class, jfe.a);
-        m34Var.a(e0f.class, zfe.a);
-        m34Var.a(zze.class, pfe.a);
-        m34Var.a(qsd.class, ezd.a);
-        m34Var.a(ksd.class, izd.a);
-        m34Var.a(t3f.class, hke.a);
-        m34Var.a(e4f.class, wke.a);
-        m34Var.a(x3f.class, mke.a);
-        m34Var.a(b4f.class, rke.a);
-        m34Var.a(zvd.class, j1e.a);
-        m34Var.a(tvd.class, n1e.a);
-        m34Var.a(o5f.class, une.a);
-        m34Var.a(l5f.class, pne.a);
-    }
-
-    public nhc f(Class cls) {
-        switch (this.a) {
-            case 21:
-                return new ta6();
-            default:
-                return mqe.a(cls);
-        }
-    }
-
-    public nhc g(Class cls, e23 e23Var) {
-        switch (this.a) {
-            case 21:
-                e23Var.getClass();
-                return f(cls);
-            default:
-                e23Var.getClass();
-                return f(cls);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        return true;
-    }
-
-    @Override
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i2(int i) {
-        return false;
-    }
-
-    @Override
-    public final nhc j(ki2 ki2Var, e23 e23Var) {
-        switch (this.a) {
-            case 21:
-                return xnb.a(this, ki2Var, e23Var);
-            default:
-                e23Var.getClass();
-                Class a = ki2Var.a();
-                a.getClass();
-                return g(a, e23Var);
-        }
-    }
-
-    @Override
-    public final boolean j1(r47 r47Var) {
-        return bp1.a(r47Var);
-    }
-
-    @Override
-    public final boolean j2(wb2 wb2Var, r47 r47Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean k0(wb2 wb2Var, boolean z) {
-        return false;
-    }
-
-    @Override
-    public final boolean k1(wb2 wb2Var, int i) {
-        return false;
-    }
-
-    @Override
-    public final bmb l2() {
-        return null;
-    }
-
-    @Override
-    public final int m0() {
-        return 0;
-    }
-
-    @Override
-    public final float m1() {
-        return 0.0f;
-    }
-
-    @Override
-    public final boolean o0(wb2 wb2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override
-    public final int o1() {
-        return 0;
-    }
-
-    @Override
-    public final void p0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
-        shortBuffer2.put(shortBuffer);
-    }
-
-    @Override
-    public final void s(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3) {
-        if (i < i2) {
-            q30.o.s(shortBuffer, i, shortBuffer2, i2, i3);
-        } else if (i > i2) {
-            q30.m.s(shortBuffer, i, shortBuffer2, i2, i3);
-        } else if (i == i2) {
-            shortBuffer2.put(shortBuffer);
+    public qf5(Activity activity, wqb wqbVar, op9 op9Var) {
+        super(activity, null, false, false, wqbVar);
+        int i;
+        J();
+        this.u1 = 0.2f;
+        Paint paint = new Paint(1);
+        paint.setStyle(Paint.Style.FILL);
+        int i2 = brb.Fi;
+        paint.setColor(brb.v0(i2, wqbVar));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.T1 = linearLayout;
+        linearLayout.setPadding(hm.L(6.0f) + this.u0, 0, hm.L(6.0f) + this.u0, 0);
+        linearLayout.setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        ImageView imageView = new ImageView(getContext());
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231605);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        ShapeDrawable K = brb.K(hm.L(80.0f), brb.v0(i2, wqbVar));
+        wrb M = asb.M(i2);
+        imageView.setBackground(K);
+        asb.j(imageView, K, M, null, wqbVar);
+        frameLayout.addView(imageView, dve.d(80, 80.0f, 1, 0.0f, 20.0f, 0.0f, 0.0f));
+        linearLayout.addView(frameLayout, dve.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 100));
+        TextView textView = new TextView(activity);
+        textView.setText(nd6.M0(2131745521, null));
+        textView.setTypeface(hm.o());
+        int i3 = brb.G6;
+        asb.X(textView, i3, wqbVar);
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        linearLayout.addView(textView, dve.t(-2, -2, 1, 22, 14, 22, 0));
+        TextView textView2 = new TextView(activity);
+        textView2.setText(nd6.M0(2131745522, null));
+        asb.X(textView2, i3, wqbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        linearLayout.addView(textView2, dve.t(-2, -2, 1, 22, 8, 22, 0));
+        linearLayout.addView(new xt8(this, activity, 2131231865, nd6.M0(2131745529, null), nd6.M0(2131745530, null)), dve.q(-1, -2, 0.0f, 0, 0, 20, 0, 0));
+        boolean p = aec.h(this.a).p();
+        String M0 = nd6.M0(2131745526, null);
+        if (p) {
+            i = 2131745527;
         } else {
-            lq5.j("Illegal use of PassThroughAudioResampler");
+            i = 2131745528;
+        }
+        linearLayout.addView(new xt8(this, activity, 2131231812, M0, hm.D2(hm.N2(nd6.M0(i, null), -1, 0, new tt6(this, p, op9Var, (byte) 21), null), true)), dve.q(-1, -2, 0.0f, 0, 0, 16, 0, 0));
+        View view = new View(getContext());
+        asb.h(brb.d7, wqbVar, view);
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, 1);
+        layoutParams.setMargins(hm.L(24.0f), hm.L(20.0f), hm.L(24.0f), hm.L(20.0f));
+        linearLayout.addView(view, layoutParams);
+        TextView textView3 = new TextView(activity);
+        textView3.setText(nd6.M0(2131745523, null));
+        textView3.setTypeface(hm.o());
+        asb.X(textView3, i3, wqbVar);
+        textView3.setTextSize(1, 20.0f);
+        textView3.setTextAlignment(4);
+        textView3.setGravity(17);
+        linearLayout.addView(textView3, dve.t(-2, -2, 1, 22, 0, 22, 0));
+        SpannableStringBuilder G2 = hm.G2(hm.S2(nd6.M0(2131745524, null)), hm.D2(hm.N2(nd6.M0(2131745525, null), -1, 0, new j89(this, (byte) 27), null), true), "%1$s");
+        n86 n86Var = new n86(activity, null);
+        n86Var.setText(G2);
+        asb.X(n86Var, i3, wqbVar);
+        asb.G(n86Var, brb.Xc, wqbVar);
+        n86Var.setTextSize(1, 14.0f);
+        n86Var.setGravity(1);
+        n86Var.setLineSpacing(hm.L(2.0f), 1.0f);
+        linearLayout.addView(n86Var, dve.t(-2, -2, 1, 26, 8, 26, 0));
+        TextView textView4 = new TextView(activity);
+        textView4.setLines(1);
+        textView4.setSingleLine(true);
+        textView4.setGravity(17);
+        textView4.setEllipsize(TextUtils.TruncateAt.END);
+        asb.X(textView4, brb.Ji, wqbVar);
+        textView4.setTypeface(hm.o());
+        textView4.setTextSize(1, 14.0f);
+        textView4.setText(nd6.M0(2131745520, null));
+        hg0 e = sqb.e(brb.v0(i2, wqbVar), 24.0f);
+        wrb M2 = asb.M(i2);
+        wrb e2 = asb.e(i2);
+        textView4.setBackground(e);
+        asb.j(textView4, e, M2, e2, wqbVar);
+        textView4.setOnClickListener(new uo8(this, (byte) 17));
+        linearLayout.addView(textView4, dve.t(-1, 48, 0, 14, 22, 14, 14));
+        this.U1.O(false);
+    }
+
+    public static wt8 Z0(Activity activity, TLObject tLObject, int i) {
+        wt8 wt8Var = new wt8(activity);
+        wt8Var.setRoundRadius(i / 2);
+        rc0 rc0Var = new rc0((wqb) null);
+        rc0Var.k(tLObject);
+        wt8Var.setImageDrawable(rc0Var);
+        wt8Var.setLayoutParams(new FrameLayout.LayoutParams(i, i));
+        return wt8Var;
+    }
+
+    @Override
+    public final t99 H0(u99 u99Var) {
+        switch (this.S1) {
+            case 0:
+                ncc nccVar = new ncc(this.n1, getContext(), this.a, 0, true, new iv4(this, (byte) 9), this.J0);
+                this.U1 = nccVar;
+                nccVar.r = false;
+                return nccVar;
+            case 1:
+                ncc nccVar2 = new ncc(u99Var, getContext(), this.a, 0, true, new tl8(this, (byte) 15), this.J0);
+                this.U1 = nccVar2;
+                return nccVar2;
+            default:
+                l84 l84Var = new l84(u99Var, getContext(), this.a, 0, true, new q92(this, (byte) 28), this.J0, (byte) 0);
+                this.U1 = l84Var;
+                return l84Var;
         }
     }
 
     @Override
-    public final boolean s0(wb2 wb2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override
-    public final String u(long j) {
-        return null;
-    }
-
-    @Override
-    public final void u1(wb2 wb2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m01.u(wb2Var.getContext(), str);
-    }
-
-    @Override
-    public final boolean w0(wb2 wb2Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean w1() {
-        return false;
-    }
-
-    @Override
-    public final int x0() {
-        return 0;
-    }
-
-    @Override
-    public final int x1() {
-        return 0;
-    }
-
-    @Override
-    public final boolean y0(long j) {
-        return false;
-    }
-
-    @Override
-    public final void Q0() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void d2() {
-    }
-
-    @Override
-    public final void i() {
-    }
-
-    @Override
-    public final void k2() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void r0() {
-    }
-
-    @Override
-    public final void z1() {
-    }
-
-    @Override
-    public final void A(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void C0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void G(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void G1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void I1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void J0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void N0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void N1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void O(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void Q(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void T(r47 r47Var) {
-    }
-
-    @Override
-    public final void U0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void Y(int i) {
-    }
-
-    @Override
-    public final void Y0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void a1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void d0(r47 r47Var) {
-    }
-
-    @Override
-    public final void e2(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void g0(String str) {
-    }
-
-    @Override
-    public final void h1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void j0(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void l(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void m2(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void n1(o47 o47Var) {
-    }
-
-    @Override
-    public final void v1(wb2 wb2Var) {
-    }
-
-    @Override
-    public final void A0(wb2 wb2Var, boolean z) {
-    }
-
-    @Override
-    public final void I0(wb2 wb2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void K1(String str, String str2) {
-    }
-
-    @Override
-    public final void M1(wb2 wb2Var, q38 q38Var) {
-    }
-
-    @Override
-    public final void U(wb2 wb2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override
-    public final void U1(wb2 wb2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override
-    public final void h0(wb2 wb2Var, int i) {
-    }
-
-    @Override
-    public final void l0(wb2 wb2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override
-    public final void l1(wb2 wb2Var, boolean z) {
-    }
-
-    @Override
-    public final void q1(wb2 wb2Var, int i) {
-    }
-
-    @Override
-    public final void u0(wb2 wb2Var, long j) {
-    }
-
-    @Override
-    public final void y1(wb2 wb2Var, iq0 iq0Var) {
-    }
-
-    @Override
-    public final void F(wb2 wb2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override
-    public final void F1(wb2 wb2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override
-    public final void K0(wb2 wb2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void L(wb2 wb2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override
-    public final void a2(wb2 wb2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void f1(wb2 wb2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void h2(wb2 wb2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void n0(wb2 wb2Var, int i, int i2) {
-    }
-
-    @Override
-    public final void r1(wb2 wb2Var, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final int s1(int i, int i2, int i3) {
-        return i;
-    }
-
-    @Override
-    public final void v(wb2 wb2Var, float f2, float f3) {
-    }
-
-    @Override
-    public final void W(wb2 wb2Var, TLRPC.User user, float f2, float f3) {
-    }
-
-    @Override
-    public final void m(wb2 wb2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override
-    public final void q0(wb2 wb2Var, float f2, float f3, boolean z) {
-    }
-
-    @Override
-    public final void z(wb2 wb2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override
-    public final void H(wb2 wb2Var, int i, float f2, float f3, boolean z) {
-    }
-
-    @Override
-    public final void V0(wb2 wb2Var, TLRPC.ReactionCount reactionCount, boolean z, float f2, float f3) {
-    }
-
-    @Override
-    public final void c1(wb2 wb2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void T1(wb2 wb2Var, TLRPC.Chat chat, int i, float f2, float f3, boolean z) {
-    }
-
-    @Override
-    public final void t1(r47 r47Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final CharSequence K0() {
+        switch (this.S1) {
+            case 0:
+                return "";
+            case 1:
+                return nd6.M0(2131754939, null);
+            default:
+                return nd6.M0(2131750793, null);
+        }
+    }
+
+    public qf5(Context context) {
+        super(context, null, false, false, null);
+        this.u1 = 0.1f;
+        J();
+        u99 u99Var = this.n1;
+        int i = this.u0;
+        u99Var.setPadding(i, 0, i, 0);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.T1 = linearLayout;
+        linearLayout.setOrientation(1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setClipChildren(false);
+        frameLayout.setClipToPadding(false);
+        o1b o1bVar = new o1b(context, 70, 0);
+        frameLayout.addView(o1bVar, dve.c(-1.0f, -1));
+        ku4 ku4Var = new ku4(context, 1, 2);
+        au4 au4Var = ku4Var.b;
+        au4Var.z = brb.Wk;
+        au4Var.A = brb.Xk;
+        au4Var.b();
+        ku4Var.setStarParticlesView(o1bVar);
+        frameLayout.addView(ku4Var, dve.d(170, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
+        ku4Var.setPaused(false);
+        linearLayout.addView(frameLayout, dve.c(150.0f, -1));
+        TextView textView = new TextView(context);
+        ht2.t(textView, 1, 20.0f);
+        int i2 = brb.j5;
+        asb.X(textView, i2, this.J0);
+        mk9.q(textView, 17, null, 2131750793);
+        TextView m = um8.m(linearLayout, textView, dve.t(-2, -2, 1, 0, 2, 0, 0), context);
+        m.setTextSize(1, 14.0f);
+        asb.X(m, i2, this.J0);
+        mk9.q(m, 17, null, 2131750792);
+        linearLayout.addView(m, dve.t(-1, -2, 1, 16, 9, 16, 18));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        c61 c61Var = new c61(this.J0, context, true);
+        c61Var.i(nd6.M0(2131750802, null), false, true);
+        c61Var.setOnClickListener(new jg3(this, (byte) 10));
+        frameLayout2.addView(c61Var, dve.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
+        int i3 = this.u0;
+        frameLayout2.setPadding(i3, 0, i3, 0);
+        asb.h(brb.h5, null, frameLayout2);
+        this.b.addView(frameLayout2, dve.e(-1, -2, 87));
+        ((l84) this.U1).O(false);
+    }
+
+    public qf5(Activity activity, wqb wqbVar, TLRPC.User user, TLObject tLObject, oe2 oe2Var) {
+        super(activity, null, false, false, 1, wqbVar);
+        J();
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.T1 = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(activity);
+        wt8 Z0 = Z0(activity, user, hm.L(60.0f));
+        wt8 Z02 = Z0(activity, tLObject, hm.L(60.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageResource(2131232062);
+        asb.s(imageView, brb.z6, wqbVar, PorterDuff.Mode.SRC_ATOP);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(16);
+        linearLayout2.setClipChildren(false);
+        linearLayout2.addView(Z0, dve.o(60, 60));
+        linearLayout2.addView(imageView, dve.t(24, 24, 16, 7, 0, 7, 0));
+        linearLayout2.addView(Z02, dve.o(60, 60));
+        frameLayout.addView(linearLayout2, dve.e(-2, -2, 17));
+        linearLayout.addView(frameLayout, dve.t(-1, -2, 1, 0, 23, 0, 19));
+        TextView textView = new TextView(activity);
+        textView.setTypeface(hm.o());
+        textView.setGravity(17);
+        textView.setText(nd6.M0(2131749091, null));
+        textView.setTextSize(1, 20.0f);
+        int i = brb.G6;
+        asb.X(textView, i, wqbVar);
+        linearLayout.addView(textView, dve.t(-1, -2, 17, 20, 0, 20, 6));
+        String t = fh3.t(user);
+        String t2 = fh3.t(tLObject);
+        TextView textView2 = new TextView(activity);
+        textView2.setGravity(17);
+        mk9.r(null, null, 2131749092, new Object[]{t, t2}, textView2);
+        textView2.setTextSize(1, 14.0f);
+        asb.X(textView2, i, wqbVar);
+        textView2.setLineSpacing(hm.L(2.66f), 1.0f);
+        linearLayout.addView(textView2, dve.t(-1, -2, 17, 24, 0, 24, 29));
+        c61 c61Var = new c61(wqbVar, activity, true);
+        c61Var.f();
+        c61Var.i(nd6.a0(null, null, 2131749090, t2), false, true);
+        c61Var.setOnClickListener(new sf3(this, oe2Var, (byte) 26));
+        linearLayout.addView(c61Var, dve.k(14.0f, 0.0f, 14.0f, 10.0f, -1, 48));
+        c61 c61Var2 = new c61(wqbVar, activity, true);
+        c61Var2.f();
+        c61Var2.e();
+        c61Var2.i(nd6.a0(null, null, 2131749093, t), false, true);
+        c61Var2.setOnClickListener(new fc5(this, (byte) 8));
+        linearLayout.addView(c61Var2, dve.k(14.0f, 0.0f, 14.0f, 14.0f, -1, 48));
+        u99 u99Var = this.n1;
+        int i2 = this.u0;
+        u99Var.setPadding(i2, 0, i2, 0);
+        this.U1.O(false);
     }
 }

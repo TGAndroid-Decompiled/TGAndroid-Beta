@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class ua implements fd, ncc {
+public final class ua implements fe, pfc {
     public final fb a;
 
     public ua(fb fbVar) {
@@ -10,32 +10,32 @@ public final class ua implements fd, ncc {
     }
 
     @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        vs vsVar;
-        b8c b8cVar = (b8c) obj;
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        vt vtVar;
+        ebc ebcVar = (ebc) obj;
         View view = (View) obj2;
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        boolean H = b8cVar.H(xa.class);
+        boolean H = ebcVar.H(xa.class);
         fb fbVar = this.a;
         if (H) {
-            String charSequence = b8cVar.m.toString();
-            gt gtVar = fbVar.M;
-            if (gtVar != null) {
-                gtVar.a(charSequence);
+            String charSequence = ebcVar.m.toString();
+            gu guVar = fbVar.M;
+            if (guVar != null) {
+                guVar.a(charSequence);
             }
-        } else if (b8cVar.H(bb.class) && (vsVar = fbVar.O) != null) {
+        } else if (ebcVar.H(bb.class) && (vtVar = fbVar.O) != null) {
             try {
-                vsVar.a(fb.a((r47) b8cVar.I));
+                vtVar.a(fb.a((s67) ebcVar.I));
             } catch (Exception e) {
-                cc4.g(e, true);
+                fd4.g(e, true);
             }
         }
     }
 
     @Override
-    public final void w(id idVar, int i) {
+    public final void v(ie ieVar, int i) {
         fb fbVar = this.a;
         fbVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
         fbVar.x.g3.O(true);

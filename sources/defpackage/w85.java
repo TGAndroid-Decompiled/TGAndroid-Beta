@@ -1,35 +1,17 @@
 package defpackage;
-public final class w85 implements Runnable {
-    public final byte a;
-    public final x85 b;
 
-    public w85(x85 x85Var, byte b) {
-        this.a = b;
-        this.b = x85Var;
+import androidx.recyclerview.widget.RecyclerView;
+public final class w85 extends na9 {
+    public final db5 a;
+
+    public w85(db5 db5Var) {
+        this.a = db5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        x85 x85Var = this.b;
-        switch (b) {
-            case 0:
-                tb tbVar = x85Var.b;
-                if (tbVar != null) {
-                    tbVar.setVisibility(0);
-                }
-                hl.d3(new w85(x85Var, (byte) 2), 16L);
-                return;
-            case 1:
-                tb tbVar2 = x85Var.b;
-                if (tbVar2 != null) {
-                    tbVar2.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                x85Var.b();
-                return;
-        }
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        db5 db5Var = this.a;
+        db5Var.b.invalidate();
+        db5Var.T3.invalidate();
     }
 }

@@ -1,110 +1,58 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class vf9 extends ze9 implements snb, zlb {
-    public final vnb n;
-    public final Paint r;
-    public final Paint s;
-    public nh9 w;
-    public boolean x;
+import org.telegram.tgnet.tl.TL_stars;
+public final class vf9 extends dbc {
+    public static final int b = 0;
 
-    public vf9(Context context, vnb vnbVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = vnbVar;
-        setWillNotDraw(false);
-        updateColors();
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aob.ml));
-        hashSet.add(Integer.valueOf(aob.lg));
-    }
-
-    @Override
-    public final void e(int i) {
-        invalidate();
-    }
-
-    public final int g() {
-        int i;
-        int measuredWidth = getMeasuredWidth();
-        if (this.x) {
-            i = this.c;
-        } else {
-            i = 0;
-        }
-        return measuredWidth - i;
-    }
-
-    public mk0 getRow() {
-        return this.a;
-    }
-
-    @Override
-    public final void k(ArrayList arrayList) {
-        int i;
-        if (this.x) {
-            i = 0;
-        } else {
-            i = this.c;
-        }
-        int g = (g() - i) / 4;
-        arrayList.add(oxe.a((i + g) - hl.L(12.0f), 0, hl.L(12.0f) + (g() - g), hl.L(12.0f)));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        Canvas canvas2;
-        amb textSelectionHelper;
-        if (this.x) {
-            i = 0;
-        } else {
-            i = this.c;
-        }
-        int g = (g() - i) / 4;
-        int i2 = i + g;
-        int g2 = g() - g;
-        nh9 nh9Var = this.w;
-        if (nh9Var != null && (textSelectionHelper = nh9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - hl.L(12.0f), 0.0f, hl.L(12.0f) + g2, hl.L(12.0f), hl.L(6.0f), hl.L(6.0f), this.s);
-                float L = (hl.L(12.0f) - hl.L(1.0f)) / 2.0f;
-                RectF rectF = hl.P;
-                rectF.set(i2, L, g2, hl.L(1.0f) + L);
-                canvas2.drawRoundRect(rectF, hl.L(0.5f), hl.L(0.5f), this.r);
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        wf9 wf9Var = (wf9) view;
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) ebcVar.H;
+        int i = ebcVar.A;
+        String str = (String) ebcVar.m;
+        boolean z2 = ebcVar.e;
+        wqb wqbVar = wf9Var.P;
+        t49 t49Var = wf9Var.c;
+        uf9 uf9Var = wf9Var.b0;
+        if (uf9Var == null || wf9Var.a0 != stargiftattributepattern.document.id) {
+            wf9Var.a0 = stargiftattributepattern.document.id;
+            if (uf9Var != null) {
+                uf9Var.o(t49Var);
             }
+            ?? wmVar = new wm(3, wf9Var.W, stargiftattributepattern.document);
+            wf9Var.b0 = wmVar;
+            asb.x(wf9Var, wmVar, brb.E8, wqbVar, PorterDuff.Mode.SRC_IN);
         }
-        canvas2 = canvas;
-        float L2 = (hl.L(12.0f) - hl.L(1.0f)) / 2.0f;
-        RectF rectF2 = hl.P;
-        rectF2.set(i2, L2, g2, hl.L(1.0f) + L2);
-        canvas2.drawRoundRect(rectF2, hl.L(0.5f), hl.L(0.5f), this.r);
+        if (t49Var.isAttachedToWindow()) {
+            wf9Var.b0.b(t49Var);
+        }
+        SpannableStringBuilder spannableStringBuilder = stargiftattributepattern.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = hm.u1(spannableStringBuilder, str, wqbVar);
+        }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new bbc(hm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        wf9Var.j(spannableStringBuilder, 0, wf9Var.b0);
+        wf9Var.setChecked(z2);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), hl.L(12.0f));
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = aob.ml;
-        vnb vnbVar = this.n;
-        this.r.setColor(aob.v0(i, vnbVar));
-        this.s.setColor(aob.v0(aob.lg, vnbVar));
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new wf9(i, wqbVar, context);
     }
 }

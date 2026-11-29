@@ -1,28 +1,22 @@
 package defpackage;
 
-import java.util.Comparator;
-public abstract class pp2 {
-    public static final np2 a = new Object();
-    public static final op2 b = new op2(-1);
-    public static final op2 c = new op2(1);
+import android.content.Context;
+import android.view.View;
+public final class pp2 extends dbc {
+    public static final int b = 0;
 
-    public pp2 a(int i, int i2) {
-        return np2.f(Integer.compare(i, i2));
+    static {
+        dbc.h(new dbc());
     }
 
-    public pp2 b(Object obj, Object obj2, Comparator comparator) {
-        return np2.f(comparator.compare(obj, obj2));
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        long j = ebcVar.C;
+        ((qp2) view).a((int) j, (int) (j >>> 32), ebcVar.k, ebcVar.m, ebcVar.o, ebcVar.r);
     }
 
-    public pp2 c(boolean z, boolean z2) {
-        return np2.f(Boolean.compare(z, z2));
-    }
-
-    public pp2 d(boolean z, boolean z2) {
-        return np2.f(Boolean.compare(z2, z));
-    }
-
-    public int e() {
-        return 0;
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new qp2(wqbVar, context, false);
     }
 }

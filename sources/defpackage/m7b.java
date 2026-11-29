@@ -1,10 +1,10 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public interface m7b {
-    void a(ArrayList arrayList);
+    boolean b();
 
-    void c(long j, long j2, boolean z);
+    boolean c();
 
-    void d();
+    void e(TLRPC.Document document, String str, Object obj, o67 o67Var, boolean z, boolean z2, int i, int i2);
 }

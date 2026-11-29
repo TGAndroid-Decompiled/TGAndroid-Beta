@@ -1,25 +1,21 @@
 package defpackage;
+public enum bg6 implements az8 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-import android.view.View;
-public final class bg6 implements View.OnAttachStateChangeListener {
-    public boolean b;
-    public final cg6 d;
-    public long a = System.currentTimeMillis();
-    public final ag6 c = new ag6(this, (byte) 0);
-
-    public bg6(cg6 cg6Var) {
-        this.d = cg6Var;
+    bg6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.b = true;
-        view.post(this.c);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        this.b = false;
-        view.removeCallbacks(this.c);
+    public final int a() {
+        return this.a;
     }
 }

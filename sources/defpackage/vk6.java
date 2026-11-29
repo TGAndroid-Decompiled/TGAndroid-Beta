@@ -1,19 +1,14 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class vk6 implements Comparator {
-    public final byte a;
+import java.util.logging.Logger;
+public final class vk6 extends g10 {
+    public static final Logger r = Logger.getLogger(vk6.class.getName());
 
-    public vk6(byte b) {
-        this.a = b;
+    public vk6(java.io.BufferedInputStream r28, long r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk6.<init>(java.io.BufferedInputStream, long):void");
     }
 
-    @Override
-    public final int compare(java.lang.Object r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk6.compare(java.lang.Object, java.lang.Object):int");
-    }
-
-    public vk6(uc7 uc7Var, byte b) {
-        this.a = b;
+    public static long b(defpackage.wk6 r29, long r30, defpackage.v21 r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vk6.b(wk6, long, v21):long");
     }
 }

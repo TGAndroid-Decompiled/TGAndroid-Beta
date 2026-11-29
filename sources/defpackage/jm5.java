@@ -1,8 +1,40 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface jm5 extends Closeable, h36, yt7 {
-    @Override
-    @es7(y26.ON_DESTROY)
-    void close();
+import org.telegram.tgnet.TLRPC;
+public interface jm5 {
+    boolean a();
+
+    void b(boolean z, boolean z2);
+
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    s67 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean j();
+
+    boolean m();
+
+    boolean n();
 }

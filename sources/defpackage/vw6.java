@@ -1,73 +1,94 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.HashSet;
-public final class vw6 {
-    public static final i9a f;
-    public static final i9a g;
-    public static final zf8 h;
-    public static final zf8 i;
-    public final i9a a;
-    public final zf8 b;
-    public final po5 c;
-    public final po5 d;
-    public final Bundle e;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.util.Log;
+import j$.util.Objects;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+public final class vw6 extends AsyncTask {
+    public final Bitmap a;
+    public final Uri b;
+    public int c;
+    public long d;
+    public final zw6 e;
 
-    static {
-        int i2;
-        HashSet hashSet = new HashSet();
-        j99 j99Var = h9a.d;
-        int i3 = 0;
-        while (true) {
-            int i4 = j99Var.d;
-            i2 = j99Var.d;
-            if (i3 >= i4) {
-                break;
-            }
-            hashSet.add(new h9a(((Integer) j99Var.get(i3)).intValue()));
-            i3++;
+    public vw6(zw6 zw6Var) {
+        Bitmap bitmap;
+        this.e = zw6Var;
+        MediaDescriptionCompat mediaDescriptionCompat = zw6Var.m0;
+        if (mediaDescriptionCompat == null) {
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
         }
-        j99 j99Var2 = h9a.e;
-        for (int i5 = 0; i5 < j99Var2.d; i5++) {
-            hashSet.add(new h9a(((Integer) j99Var2.get(i5)).intValue()));
+        if (bitmap != null && bitmap.isRecycled()) {
+            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
+            bitmap = null;
         }
-        f = new i9a(hashSet);
-        HashSet hashSet2 = new HashSet();
-        for (int i6 = 0; i6 < i2; i6++) {
-            hashSet2.add(new h9a(((Integer) j99Var.get(i6)).intValue()));
-        }
-        g = new i9a(hashSet2);
-        j09 j09Var = new j09();
-        j99 j99Var3 = h9a.f;
-        j09Var.g(j99Var3);
-        j09Var.g(h9a.g);
-        j09Var.g(h9a.d);
-        j09Var.g(h9a.e);
-        new i9a((HashSet) j09Var.b);
-        HashSet hashSet3 = new HashSet();
-        for (int i7 = 0; i7 < j99Var3.d; i7++) {
-            hashSet3.add(new h9a(((Integer) j99Var3.get(i7)).intValue()));
-        }
-        for (int i8 = 0; i8 < i2; i8++) {
-            hashSet3.add(new h9a(((Integer) j99Var.get(i8)).intValue()));
-        }
-        new i9a(hashSet3);
-        yf8 yf8Var = new yf8();
-        lk4 lk4Var = yf8.b;
-        n31 n31Var = yf8Var.a;
-        n31Var.c(lk4Var);
-        n31Var.c(yf8.c);
-        h = yf8Var.b();
-        yf8 yf8Var2 = new yf8();
-        yf8Var2.a.c(lk4Var);
-        i = yf8Var2.b();
+        this.a = bitmap;
+        MediaDescriptionCompat mediaDescriptionCompat2 = zw6Var.m0;
+        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
     }
 
-    public vw6(i9a i9aVar, zf8 zf8Var, po5 po5Var, po5 po5Var2, Bundle bundle) {
-        this.a = i9aVar;
-        this.b = zf8Var;
-        this.c = po5Var;
-        this.d = po5Var2;
-        this.e = bundle;
+    public final BufferedInputStream a(Uri uri) {
+        InputStream openInputStream;
+        String lowerCase = uri.getScheme().toLowerCase();
+        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
+            URLConnection openConnection = new URL(uri.toString()).openConnection();
+            short s = zw6.G0;
+            openConnection.setConnectTimeout(s);
+            openConnection.setReadTimeout(s);
+            openInputStream = openConnection.getInputStream();
+        } else {
+            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
+        }
+        if (openInputStream == null) {
+            return null;
+        }
+        return new BufferedInputStream(openInputStream);
+    }
+
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vw6.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        zw6 zw6Var = this.e;
+        zw6Var.n0 = null;
+        Bitmap bitmap2 = zw6Var.o0;
+        Bitmap bitmap3 = this.a;
+        boolean equals = Objects.equals(bitmap2, bitmap3);
+        Uri uri = this.b;
+        if (equals && Objects.equals(zw6Var.p0, uri)) {
+            return;
+        }
+        zw6Var.o0 = bitmap3;
+        zw6Var.r0 = bitmap;
+        zw6Var.p0 = uri;
+        zw6Var.s0 = this.c;
+        boolean z = true;
+        zw6Var.q0 = true;
+        if (SystemClock.uptimeMillis() - this.d <= 120) {
+            z = false;
+        }
+        zw6Var.q(z);
+    }
+
+    @Override
+    public final void onPreExecute() {
+        this.d = SystemClock.uptimeMillis();
+        zw6 zw6Var = this.e;
+        zw6Var.q0 = false;
+        zw6Var.r0 = null;
+        zw6Var.s0 = 0;
     }
 }

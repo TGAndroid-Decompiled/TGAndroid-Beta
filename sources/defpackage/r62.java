@@ -1,39 +1,44 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class r62 extends y46 {
-    public final q22 r;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.TextView;
+public final class r62 extends TextView {
+    public float a;
+    public boolean b;
+    public final Paint c;
 
-    public r62(q22 q22Var, Context context) {
+    public r62(Context context, Paint paint) {
         super(context);
-        this.r = q22Var;
+        this.c = paint;
+        this.a = 0.0f;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int i2;
-        a72 a72Var = (a72) this.r.V;
-        if (a72Var.W0) {
-            i = -1;
+    public final void onDraw(Canvas canvas) {
+        int i = (int) ((this.a * 130.0f) + 125.0f);
+        Paint paint = this.c;
+        paint.setAlpha(i);
+        boolean z = this.b;
+        float f = this.a;
+        if (!z) {
+            float f2 = f - 0.026666667f;
+            this.a = f2;
+            if (f2 <= 0.0f) {
+                this.a = 0.0f;
+                this.b = true;
+            }
+        } else {
+            float f3 = f + 0.026666667f;
+            this.a = f3;
+            if (f3 >= 1.0f) {
+                this.a = 1.0f;
+                this.b = false;
+            }
         }
-        int k = super.k(i, view);
-        if (a72Var.W0) {
-            k += hl.L(160.0f);
-        }
-        if (!a72Var.W0) {
-            k = uh9.f(7.0f, a72Var.S0 - hl.m, k);
-        }
-        if (a72Var.W0 && k == 0 && (i2 = a72Var.X0) >= 0) {
-            a72Var.j0(i2);
-            a72Var.X0 = -1;
-        }
-        a72Var.W0 = false;
-        return k;
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+        super.onDraw(canvas);
+        canvas.drawCircle(hm.L(14.0f), getMeasuredHeight() / 2, hm.L(4.0f), paint);
+        invalidate();
     }
 }

@@ -1,80 +1,87 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.os.Build;
-public final class tw7 extends zw3 {
-    public final int D1;
-    public final dx7 E1;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
+public final class tw7 implements hu3, igd {
+    public final byte a = 0;
+    public String b;
 
-    public tw7(dx7 dx7Var, Context context, uk5 uk5Var, int i) {
-        super(uk5Var, context, false, false);
-        this.E1 = dx7Var;
-        this.D1 = i;
+    public tw7(String str) {
+        this.b = str;
     }
 
     @Override
-    public final boolean E0(Integer num) {
-        zw7 zw7Var = this.E1.B0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < zw7Var.getChildCount(); i2++) {
-                if (zw7Var.getChildAt(i2) instanceof s39) {
-                    i++;
-                }
-            }
-            int f = uc7.s1(this.a).l4.F1.f();
-            ex0 ex0Var = this.c;
-            if (i >= f && !yac.h(this.a).p()) {
-                String G = ob6.G(uc7.s1(this.a).l4.G1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    ex0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new d31(ex0Var, this.J0).I(2131624211, ob6.M0(2131748953, null), hl.N2(G, aob.Xc, 0, new zg3(this, (byte) 28), this.J0)).k(true);
-                return false;
-            } else if (i >= uc7.s1(this.a).l4.G1.f()) {
-                try {
-                    ex0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new d31(ex0Var, this.J0).I(2131623982, ob6.M0(2131748732, "LimitReached"), ob6.G(uc7.s1(this.a).l4.G1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final int h(int i) {
+        return -1;
+    }
+
+    @Override
+    public final boolean i(int i) {
+        return false;
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return super.toString();
         }
-        return true;
     }
 
     @Override
-    public final boolean F0(java.lang.Integer r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tw7.F0(java.lang.Integer):boolean");
-    }
-
-    @Override
-    public final boolean G0(Runnable runnable) {
-        sbb sbbVar = ((wab) this.E1).o2;
-        Activity activity = sbbVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") != 0) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, 115);
-                    sbbVar.z2 = (hl3) runnable;
-                    return false;
-                }
-                return true;
-            } else if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0) {
-                activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, 115);
-                sbbVar.z2 = (hl3) runnable;
-                return false;
-            } else {
-                return true;
-            }
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.b;
+        ContentResolver contentResolver = ied.g.getContentResolver();
+        Uri uri = ppf.a;
+        synchronized (ppf.class) {
+            ppf.c(contentResolver);
+            obj = ppf.k;
         }
-        return true;
+        HashMap hashMap = ppf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) ppf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = ppf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (ppf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!ppf.d.matcher(b).matches()) {
+                    Log.w("Gservices", b10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                ppf.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            ppf.e(obj, hashMap, str, bool);
+            z = z2;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override
-    public final void k0() {
-        this.E1.Q0(this.D1);
+    public tw7() {
     }
 }

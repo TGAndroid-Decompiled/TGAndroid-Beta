@@ -1,60 +1,22 @@
 package defpackage;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class fhf extends n6f implements ScheduledFuture, x76, Future {
-    public final lgf b;
-    public final ScheduledFuture c;
-
-    public fhf(lgf lgfVar, ScheduledFuture scheduledFuture) {
-        this.b = lgfVar;
-        this.c = scheduledFuture;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+public final class fhf extends c4 {
+    public static final Parcelable.Creator<fhf> CREATOR = new c8f((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
-        }
-        return cancel;
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof dgf;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.m(parcel, 1, this.a);
+        m1f.g(parcel, 2, this.b);
+        m1f.k(parcel, 3, this.c, i);
+        m1f.c(parcel, 4, this.d);
+        m1f.s(parcel, r);
     }
 }

@@ -1,62 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
-import org.telegram.ui.Wallet.c;
-public final class y25 implements icc {
-    public final byte a;
-    public final a b;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.Signature;
+import android.util.Log;
+public final class y25 {
+    public static y25 b;
+    public final Context a;
 
-    public y25(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    public y25(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        String str = "NULL_ERROR";
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str2 = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof == null) {
-                    if (str2 != null) {
-                        str = str2;
-                    }
-                    c.m("disable backup: failed to prove challenge: ".concat(str));
-                    return;
-                }
-                TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
-                disablebackup.new_public_key = aVar.c;
-                TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
-                disablebackup.proof = walletownershipproof;
-                walletownershipproof.signature = importedWalletProof.signature;
-                walletownershipproof.timestamp = importedWalletProof.timestamp;
-                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new ic((byte) 0), new y25(aVar, (byte) 1));
-                return;
-            default:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    if (r5 != 0) {
-                        str = r5;
-                    }
-                    sb.append((Object) str);
-                    c.m(sb.toString());
-                    return;
-                }
-                cVar2.z0(walletState);
-                cVar2.Z();
-                hl.d3(new jm3((byte) 10), 1000L);
-                return;
+    public static y25 a(Context context) {
+        y25 y25Var;
+        hze.h(context);
+        synchronized (y25.class) {
+            y25Var = b;
+            if (y25Var == null) {
+                gdf.a(context);
+                y25Var = new y25(context);
+                b = y25Var;
+            }
         }
+        return y25Var;
+    }
+
+    public static final boolean b(android.content.pm.PackageInfo r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y25.b(android.content.pm.PackageInfo, boolean):boolean");
+    }
+
+    public static wue c(PackageInfo packageInfo, wue... wueVarArr) {
+        Signature[] signatureArr = packageInfo.signatures;
+        if (signatureArr != null) {
+            if (signatureArr.length != 1) {
+                Log.w("GoogleSignatureVerifier", "Package has more than one signature.");
+                return null;
+            }
+            d0f d0fVar = new d0f(packageInfo.signatures[0].toByteArray());
+            for (int i = 0; i < wueVarArr.length; i++) {
+                if (wueVarArr[i].equals(d0fVar)) {
+                    return wueVarArr[i];
+                }
+            }
+        }
+        return null;
     }
 }

@@ -1,6 +1,8 @@
 package defpackage;
-public final class ww7 extends w3b {
-    @Override
-    public final void q(b29 b29Var) {
+
+import android.content.pm.PackageManager;
+public abstract class ww7 {
+    public static boolean a(PackageManager packageManager) {
+        return packageManager.hasSystemFeature("android.hardware.fingerprint");
     }
 }

@@ -1,32 +1,65 @@
 package defpackage;
+public final class b53 {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class b53 extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final e53 d;
-
-    public b53(e53 e53Var) {
-        this.d = e53Var;
+    public final b53 clone() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        obj.i = this.i;
+        obj.j = this.j;
+        obj.k = this.k;
+        obj.l = this.l;
+        obj.m = this.m;
+        return obj;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        e53 e53Var = this.d;
-        float R1 = hl.R1(e53Var.e, hl.L(8.0f), e53Var.j);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight());
-        RectF rectF2 = e53Var.f;
-        float f = e53Var.j;
-        RectF rectF3 = this.c;
-        hl.X1(rectF2, rectF, f, rectF3);
-        Rect rect = this.a;
-        rectF3.round(rect);
-        outline.setRoundRect(rect, R1);
+    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.f = f4;
+        this.g = f3;
+        this.i = i;
+        while (true) {
+            int i2 = this.i;
+            if (i2 >= 0) {
+                break;
+            }
+            this.i = i2 + 360;
+        }
+        while (true) {
+            int i3 = this.i;
+            if (i3 >= 360) {
+                this.i = i3 - 360;
+            } else {
+                this.j = f7;
+                this.k = f8;
+                this.d = f9;
+                this.e = f10;
+                this.l = f5;
+                this.m = f6;
+                this.h = z2;
+                return;
+            }
+        }
     }
 }

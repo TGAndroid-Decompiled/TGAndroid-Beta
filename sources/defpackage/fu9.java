@@ -1,20 +1,11 @@
 package defpackage;
-public interface fu9 {
-    ju4 a();
-
-    void b(Object obj, Object obj2);
-
-    void c(Object obj);
-
-    boolean d(Object obj);
-
-    boolean e(ju4 ju4Var, ju4 ju4Var2);
-
-    int f(ju4 ju4Var);
-
-    void g(Object obj, z8d z8dVar);
-
-    int h(ju4 ju4Var);
-
-    void i(Object obj, cf0 cf0Var, v74 v74Var);
+public final class fu9 extends bq4 {
+    @Override
+    public final void g(np4 np4Var) {
+        mp4 a = np4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new np4(a));
+    }
 }

@@ -1,5 +1,6 @@
 package defpackage;
+public interface tm2 {
+    void onActionViewCollapsed();
 
-import android.graphics.LinearGradient;
-public final class tm2 extends LinearGradient {
+    void onActionViewExpanded();
 }

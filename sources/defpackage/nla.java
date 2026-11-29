@@ -1,249 +1,183 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.util.SparseArray;
 import android.view.View;
-public final class nla extends View implements s84 {
-    public int E;
-    public int F;
-    public int G;
-    public final jla a;
-    public final boolean b;
-    public final mla c;
-    public final lla d;
-    public final Drawable e;
-    public final di2 f;
-    public final TextPaint h;
-    public final Paint n;
-    public final RectF r;
-    public CharSequence s;
-    public float w;
-    public final fm0 x;
-    public final fm0 y;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class nla extends p99 {
+    public final Context r;
+    public final zla s;
 
-    public nla(Context context, jla jlaVar, String str) {
-        super(context);
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.n = new Paint(1);
-        this.r = new RectF();
-        k43 k43Var = k43.h;
-        this.x = new fm0(0, this, k43Var, 380L, true);
-        this.y = new fm0(1, this, k43Var, 250L, false);
-        this.a = jlaVar;
-        this.b = true;
-        this.c = (mla) phd.j.a();
-        this.d = (lla) phd.k.a();
-        this.s = str;
-        this.e = context.getDrawable(2131231245).mutate();
-        di2 di2Var = new di2(hl.L(18.0f), hl.L(2.0f), -1);
-        this.f = di2Var;
-        di2Var.setCallback(this);
-        textPaint.setTypeface(hl.o());
-        textPaint.setTextSize(hl.L(15.0f));
-        c();
-        CharSequence charSequence = this.s;
-        if (charSequence != null) {
-            f = textPaint.measureText(charSequence, 0, charSequence.length());
-        } else {
-            f = 0.0f;
-        }
-        this.w = f;
-        setContentDescription(str);
-        setOnClickListener(new kla(this, (byte) 0));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        boolean z3;
-        t84 t84Var;
-        fm0 fm0Var = this.x;
-        if (fm0Var.f == z && (z2 || (t84Var = fm0Var.h) == null || !t84Var.h)) {
-            return;
-        }
-        jla jlaVar = this.a;
-        if (z2 && jlaVar.A()) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        fm0Var.a(z, z3);
-        t(0, fm0Var.e, 0.0f, null);
-        jlaVar.requestLayout();
-    }
-
-    public final void b(boolean z) {
-        this.y.a(z, this.a.A());
-        invalidate();
-    }
-
-    public final void c() {
-        int i;
-        jla jlaVar = this.a;
-        vnb vnbVar = jlaVar.a;
-        this.E = aob.v0(aob.Fi, vnbVar);
-        this.F = vm2.f(0.5f, aob.v0(aob.a7, vnbVar), this.E);
-        int v0 = aob.v0(aob.Ji, vnbVar);
-        this.G = v0;
-        int i2 = jlaVar.m0;
-        mla mlaVar = this.c;
-        mla mlaVar2 = mla.b;
-        if (mlaVar != mlaVar2) {
-            v0 = i2;
-        }
-        this.e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        this.f.b(v0);
-        this.h.setColor(v0);
-        if (mlaVar == mlaVar2) {
-            i = aob.p1(0.2f, this.G);
-        } else {
-            i = jlaVar.o0;
-        }
-        setBackground(aob.Y(i, hl.L(23.0f), hl.L(23.0f)));
-        invalidate();
-    }
-
-    public int getButtonId() {
-        return this.b ? 1 : 0;
-    }
-
-    public int getButtonWidth() {
-        if (this.d != lla.a && !TextUtils.isEmpty(this.s)) {
-            return qu6.e(32.0f, (int) Math.ceil(this.w), hl.L(46.0f));
-        }
-        return hl.L(46.0f);
-    }
-
-    public lla getShape() {
-        return this.d;
-    }
-
-    public mla getStyle() {
-        return this.c;
-    }
-
-    public float getTargetVisibleFactor() {
-        if (this.c != mla.b && !this.x.f) {
-            return 0.0f;
-        }
-        return 1.0f;
-    }
-
-    public float getVisibleFactor() {
-        if (this.c == mla.b) {
-            return 1.0f;
-        }
-        return this.x.e;
+    public nla(zla zlaVar, Context context) {
+        this.s = zlaVar;
+        this.r = context;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        if (this.c == mla.b) {
-            int f2 = vm2.f(this.x.e, this.F, this.E);
-            Paint paint = this.n;
-            paint.setColor(f2);
-            RectF rectF = this.r;
-            rectF.set(0.0f, 0.0f, width, height);
-            float f3 = height / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-        }
-        float f4 = this.y.e;
-        if (f4 < 1.0f) {
-            float R1 = hl.R1(1.0f, 0.6f, f4);
-            canvas.save();
-            canvas.scale(R1, R1, width / 2.0f, height / 2.0f);
-            float f5 = 1.0f - f4;
-            int i = (int) (f5 * 255.0f);
-            if (this.d != lla.a && !TextUtils.isEmpty(this.s)) {
-                TextPaint textPaint = this.h;
-                int alpha = textPaint.getAlpha();
-                textPaint.setAlpha((int) (alpha * f5));
-                float descent = ((height - textPaint.descent()) - textPaint.ascent()) / 2.0f;
-                CharSequence charSequence = this.s;
-                f = 0.0f;
-                canvas.drawText(charSequence, 0, charSequence.length(), (width - this.w) / 2.0f, descent, textPaint);
-                textPaint.setAlpha(alpha);
-            } else {
-                f = 0.0f;
-                Drawable drawable = this.e;
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = drawable.getIntrinsicHeight();
-                drawable.setBounds((int) ((width - intrinsicWidth) / 2.0f), (int) ((height - intrinsicHeight) / 2.0f), (int) ((intrinsicWidth + width) / 2.0f), (int) ((intrinsicHeight + height) / 2.0f));
-                drawable.setAlpha(i);
-                drawable.draw(canvas);
-            }
-            canvas.restore();
-        } else {
-            f = 0.0f;
-        }
-        if (f4 > f) {
-            float R12 = hl.R1(0.6f, 1.0f, f4);
-            canvas.save();
-            canvas.scale(R12, R12, width / 2.0f, height / 2.0f);
-            di2 di2Var = this.f;
-            di2Var.setBounds(0, 0, (int) width, (int) height);
-            di2Var.setAlpha((int) (f4 * 255.0f));
-            di2Var.draw(canvas);
-            canvas.restore();
-        }
+    public final String F(int i) {
+        return null;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(getButtonWidth(), hl.L(46.0f));
-    }
-
-    public void setText(CharSequence charSequence) {
-        float f;
-        if (TextUtils.equals(this.s, charSequence)) {
-            return;
-        }
-        this.s = charSequence;
-        setContentDescription(charSequence);
-        CharSequence charSequence2 = this.s;
-        if (charSequence2 != null) {
-            f = this.h.measureText(charSequence2, 0, charSequence2.length());
-        } else {
-            f = 0.0f;
-        }
-        this.w = f;
-        requestLayout();
-        this.a.requestLayout();
+    public final void G(u99 u99Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
     @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void t(int i, float f, float f2, t84 t84Var) {
+    public final int M(int i) {
+        ola[] olaVarArr = this.s.w1;
+        int i2 = 1;
+        if ((olaVarArr[3].c.size() == 0 && !olaVarArr[3].g) || i >= olaVarArr[3].c.size()) {
+            return 1;
+        }
+        ola olaVar = olaVarArr[3];
+        int size = ((ArrayList) olaVar.d.get(olaVar.c.get(i))).size();
         if (i == 0) {
-            this.a.l();
+            i2 = 0;
         }
-        invalidate();
+        return size + i2;
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final Object O(int i, int i2) {
+        return null;
     }
 
     @Override
-    public final void v0(float f, int i) {
+    public final int P(int i, int i2) {
+        ola[] olaVarArr = this.s.w1;
+        if (olaVarArr[3].c.size() == 0 && !olaVarArr[3].g) {
+            return 5;
+        }
+        if (i < olaVarArr[3].c.size()) {
+            if (i != 0 && i2 == 0) {
+                return 3;
+            }
+            return 4;
+        }
+        return 6;
+    }
+
+    @Override
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nla.R():int");
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        zla zlaVar = this.s;
+        ola[] olaVarArr = zlaVar.w1;
+        if (view == null) {
+            view = new h75(28, zlaVar.I1, this.r);
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < olaVarArr[3].c.size()) {
+            view.setAlpha(1.0f);
+            ((h75) view).setText(nd6.e0(((s67) ((ArrayList) olaVarArr[3].d.get((String) olaVarArr[3].c.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, xa9 xa9Var) {
+        ola[] olaVarArr = this.s.w1;
+        if (olaVarArr[3].c.size() != 0 || olaVarArr[3].g) {
+            if (i != 0 && i2 == 0) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void W(int i, int i2, xa9 xa9Var) {
+        boolean z;
+        char c;
+        zla zlaVar = this.s;
+        ola[] olaVarArr = zlaVar.w1;
+        int i3 = xa9Var.f;
+        View view = xa9Var.a;
+        if (i3 != 6 && i3 != 5) {
+            ArrayList arrayList = (ArrayList) olaVarArr[3].d.get((String) olaVarArr[3].c.get(i));
+            int i4 = xa9Var.f;
+            boolean z2 = false;
+            if (i4 != 3) {
+                if (i4 == 4) {
+                    if (i != 0) {
+                        i2--;
+                    }
+                    if ((view instanceof wha) && i2 >= 0 && i2 < arrayList.size()) {
+                        wha whaVar = (wha) view;
+                        s67 s67Var = (s67) arrayList.get(i2);
+                        if (i2 == arrayList.size() - 1 && (i != olaVarArr[3].c.size() - 1 || !olaVarArr[3].g)) {
+                            z = false;
+                        } else {
+                            z = true;
+                        }
+                        whaVar.E = z;
+                        whaVar.e();
+                        whaVar.c0 = s67Var;
+                        whaVar.requestLayout();
+                        if (zlaVar.F1) {
+                            SparseArray[] sparseArrayArr = zlaVar.c1;
+                            if (s67.B0(s67Var.k) == zlaVar.m1) {
+                                c = 0;
+                            } else {
+                                c = 1;
+                            }
+                            if (sparseArrayArr[c].indexOfKey(s67Var.e1()) >= 0) {
+                                z2 = true;
+                            }
+                            whaVar.f(z2, !zlaVar.e1);
+                            return;
+                        }
+                        whaVar.f(false, !zlaVar.e1);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            s67 s67Var2 = (s67) arrayList.get(0);
+            if (view instanceof h75) {
+                ((h75) view).setText(nd6.e0(s67Var2.k.date, false));
+            }
+        }
+    }
+
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        h75 h75Var;
+        zla zlaVar = this.s;
+        wqb wqbVar = zlaVar.I1;
+        Context context = this.r;
+        if (i != 3) {
+            if (i != 4) {
+                if (i != 5) {
+                    xl4 xl4Var = new xl4(context, wqbVar);
+                    xl4Var.setIsSingleCell(true);
+                    xl4Var.x = false;
+                    xl4Var.setViewType(5);
+                    h75Var = xl4Var;
+                } else {
+                    cj G = zla.G(3, zlaVar.m1, wqbVar, context);
+                    G.setLayoutParams(new ja9(-1, -1));
+                    return new xa9(G);
+                }
+            } else {
+                wha whaVar = new wha(0, wqbVar, context);
+                whaVar.setDelegate(zlaVar.W1);
+                h75Var = whaVar;
+            }
+        } else {
+            h75Var = new h75(28, wqbVar, context);
+        }
+        return ow6.h(h75Var, h75Var, -1, -2);
     }
 }

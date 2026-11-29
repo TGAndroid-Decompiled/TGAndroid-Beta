@@ -1,325 +1,334 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
 import android.app.Activity;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.media.AudioManager;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.PorterDuff;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.VideoSource;
-public final class q38 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-
-    public q38(l09 l09Var, IOException iOException, boolean z) {
-        this.a = (byte) 20;
-        this.c = l09Var;
-        this.b = z;
-    }
-
-    @Override
-    public final void run() {
-        int i;
-        String str;
-        float f;
-        String str2;
-        int i2;
-        CheckBoxBase checkBoxBase;
-        CheckBoxBase[] checkBoxBaseArr;
-        CheckBoxBase checkBoxBase2;
-        byte b = this.a;
-        int i3 = 8;
-        int i4 = 0;
-        boolean z = false;
-        boolean z2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ((s38) obj).e.q0.J.F(1 - (z2 ? 1 : 0));
-                return;
-            case 1:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.d9;
-                if (!z2) {
-                    photoViewer.W0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) obj).Z3(z2, true);
-                return;
-            case 3:
-                FrameLayout frameLayout = (FrameLayout) obj;
-                if (z2) {
-                    i4 = 4;
-                }
-                frameLayout.setVisibility(i4);
-                return;
-            case 4:
-                Activity parentActivity = ((wr8) obj).e.getParentActivity();
-                if (z2) {
-                    i = 2131746431;
-                } else {
-                    i = 2131746433;
-                }
-                m01.u(parentActivity, ob6.M0(i, null));
-                return;
-            case 5:
-                dk9 dk9Var = (dk9) obj;
-                hl9 hl9Var = dk9Var.a;
-                boolean z3 = !z2 ? 1 : 0;
-                TLObject tLObject = dk9Var.H;
-                if (tLObject instanceof TL_iv.PageListItem) {
-                    ((TL_iv.PageListItem) tLObject).checked = z3;
-                } else if (tLObject instanceof TL_iv.PageListOrderedItem) {
-                    ((TL_iv.PageListOrderedItem) tLObject).checked = z3;
-                }
-                View view = hl9Var.Q;
-                if (view != null) {
-                    dk9Var.r.a = view;
-                }
-                dk9Var.r.f(-1, z3, true);
-                View view2 = hl9Var.Q;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            case 6:
-                nm9 nm9Var = (nm9) obj;
-                if (z2) {
-                    str = "shown after a change away";
-                } else {
-                    str = "shown, height differs";
-                }
-                nm9Var.p0(str, false);
-                return;
-            case 7:
-                on9 on9Var = (on9) obj;
-                on9Var.O = z2;
-                on9Var.P = on9Var.E();
-                on9Var.Q = 0;
-                on9Var.R = 0;
-                on9Var.j.b("torch requested: enabled=" + z2 + ", available=" + on9Var.E() + ", cameraId=" + on9Var.o + ", facing=" + on9Var.F);
-                on9Var.a();
-                return;
-            case 8:
-                dr9 dr9Var = (dr9) obj;
-                er9 er9Var = dr9Var.P;
-                if (z2) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                er9Var.X = f;
-                dr9Var.L = true;
-                dr9Var.requestLayout();
-                return;
-            case 9:
-                xz0 xz0Var = ((rr9) obj).e;
-                boolean z4 = !z2 ? 1 : 0;
-                xz0Var.getClass();
-                if (z4) {
-                    z = true;
-                }
-                xz0Var.y = z;
-                return;
-            case 10:
-                e eVar = ((aw9) obj).H;
-                if (z2) {
-                    str2 = "upload_speed";
-                } else {
-                    str2 = "download_speed";
-                }
-                eVar.presentFragment(new PremiumPreviewFragment(0, str2));
-                return;
-            case 11:
-                i2a i2aVar = (i2a) obj;
-                if (!z2) {
-                    i2aVar.setVisibility(8);
-                    return;
-                }
-                return;
-            case 12:
-                eja ejaVar = (eja) obj;
-                if (!z2) {
-                    ejaVar.p0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 13:
-                cga cgaVar = (cga) obj;
-                if (!z2) {
-                    cgaVar.W.t0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 14:
-                fga fgaVar = (fga) obj;
-                if (!z2) {
-                    fgaVar.x.t0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 15:
-                wma wmaVar = (wma) obj;
-                ArrayList arrayList = wmaVar.r;
-                vma vmaVar = wmaVar.n;
-                if (vmaVar != null) {
-                    vmaVar.L(wmaVar.f, z2);
-                }
-                for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    ((vma) arrayList.get(i5)).L(wmaVar.f, z2);
-                }
-                return;
-            case 16:
-                xma xmaVar = (xma) obj;
-                ArrayList arrayList2 = xmaVar.r;
-                vma vmaVar2 = xmaVar.n;
-                if (vmaVar2 != null) {
-                    vmaVar2.L(xmaVar.i0, z2);
-                }
-                for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                    ((vma) arrayList2.get(i6)).L(xmaVar.i0, z2);
-                }
-                return;
-            case 17:
-                gra graVar = (gra) obj;
-                if (!z2) {
-                    graVar.l2.setVisibility(8);
-                    return;
-                }
-                return;
-            case 18:
-                wua wuaVar = (wua) obj;
-                if (z2) {
-                    i2 = 2131750385;
-                } else {
-                    i2 = 2131750382;
-                }
-                wuaVar.v2(wuaVar.h3, hl.S2(ob6.a0(null, null, i2, wuaVar.t1())), true);
-                return;
-            case 19:
-                wua wuaVar2 = ((fta) obj).W;
-                TL_stars.SavedStarGift y1 = wuaVar2.y1(z2);
-                if (y1 != null) {
-                    wuaVar2.Z2 = true;
-                    wuaVar2.o2(y1, wuaVar2.B2);
-                } else {
-                    TL_stars.TL_starGiftUnique z1 = wuaVar2.z1(z2);
-                    if (z1 != null) {
-                        wuaVar2.Z2 = true;
-                        wuaVar2.n2(z1.slug, z1, wuaVar2.B2);
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public abstract class q38 {
+    public static void a(final int i, final sfc sfcVar, final nv0 nv0Var, final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, final p38 p38Var, final mfc mfcVar, final boolean z, final boolean z2, final h44 h44Var) {
+        if (!h44Var.a) {
+            final e S = LaunchActivity.S();
+            if (S != null && S.getContext() != null) {
+                final Activity parentActivity = S.getParentActivity();
+                TLRPC.User f = aec.h(i).f();
+                if (parentActivity != null && f != null) {
+                    final ie ieVar = new ie(3, null, S.getContext());
+                    if (z2) {
+                        ieVar.q(250L);
                     }
-                }
-                wuaVar2.P2 = -1;
-                v21 v21Var = v21.x;
-                if (v21Var != null) {
-                    v21Var.c(0L, false);
-                    return;
-                }
-                return;
-            case 20:
-                v34 v34Var = (v34) ((ny8) ((l09) obj).b).f;
-                v34Var.getClass();
-                ug5 ug5Var = (ug5) v34Var.b;
-                yve.p(ug5Var.k);
-                if (z2 && ug5Var.m == null) {
-                    ug5Var.f();
-                    return;
-                }
-                return;
-            case 21:
-                wab wabVar = (wab) obj;
-                if (!z2) {
-                    wabVar.o2.k1.setVisibility(8);
-                    return;
-                }
-                return;
-            case 22:
-                ktb ktbVar = (ktb) obj;
-                hl.c3(new ctb(ktbVar, (byte) 1));
-                wb2 wb2Var = ktbVar.L;
-                if (wb2Var != null) {
-                    wb2Var.setVisibility(0);
-                    if (!z2) {
-                        wb2 wb2Var2 = ktbVar.L;
-                        int e2 = wb2Var2.e2(ktbVar.P);
-                        itb itbVar = ktbVar.J;
-                        CheckBoxBase[] checkBoxBaseArr2 = wb2Var2.f7;
-                        if (checkBoxBaseArr2 != null && e2 >= 0 && e2 < checkBoxBaseArr2.length && (checkBoxBase = checkBoxBaseArr2[e2]) != null && itbVar != null && (checkBoxBaseArr = itbVar.f7) != null && e2 >= 0 && e2 < checkBoxBaseArr.length && (checkBoxBase2 = checkBoxBaseArr[e2]) != null) {
-                            ObjectAnimator objectAnimator = checkBoxBase.p;
-                            if (objectAnimator != null) {
-                                objectAnimator.cancel();
-                                checkBoxBase.p = null;
+                    rfc rfcVar = new rfc() {
+                        @Override
+                        public final void a(Object obj) {
+                            TLMethod tLMethod = (TLMethod) obj;
+                            final h44 h44Var2 = h44Var;
+                            boolean z3 = h44Var2.a;
+                            final ie ieVar2 = ieVar;
+                            if (!z3 && tLMethod != null) {
+                                final int i2 = i;
+                                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                                lc lcVar = new lc((byte) 0);
+                                final nv0 nv0Var2 = nv0Var;
+                                final p38 p38Var2 = p38Var;
+                                final mfc mfcVar2 = mfcVar;
+                                final sfc sfcVar2 = sfcVar;
+                                final Activity activity = parentActivity;
+                                final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP2 = tL_inputCheckPasswordSRP;
+                                final e eVar = S;
+                                final boolean z4 = z;
+                                final boolean z5 = z2;
+                                connectionsManager.sendRequestTyped(tLMethod, lcVar, new kfc() {
+                                    @Override
+                                    public final void a(Object obj2, Object obj3) {
+                                        TLObject tLObject = (TLObject) obj2;
+                                        final TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                                        ieVar2.dismiss();
+                                        final h44 h44Var3 = h44Var2;
+                                        if (h44Var3.a) {
+                                            return;
+                                        }
+                                        final p38 p38Var3 = p38Var2;
+                                        final mfc mfcVar3 = mfcVar2;
+                                        TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP3 = tL_inputCheckPasswordSRP2;
+                                        if (tL_error != null) {
+                                            boolean equals = "PASSWORD_MISSING".equals(tL_error.text);
+                                            final int i3 = i2;
+                                            final sfc sfcVar3 = sfcVar2;
+                                            final nv0 nv0Var3 = nv0Var2;
+                                            final boolean z6 = z4;
+                                            final boolean z7 = z5;
+                                            if (!equals && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
+                                                if ("SRP_ID_INVALID".equals(tL_error.text)) {
+                                                    ConnectionsManager.getInstance(i3).sendRequestTyped(new TL_account.getPassword(), new lc((byte) 0), new kfc() {
+                                                        @Override
+                                                        public final void a(Object obj4, Object obj5) {
+                                                            nv0 nv0Var4;
+                                                            sfc sfcVar4;
+                                                            int i4;
+                                                            p38 p38Var4;
+                                                            TL_account.Password password = (TL_account.Password) obj4;
+                                                            TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
+                                                            h44 h44Var4 = h44.this;
+                                                            if (h44Var4.a) {
+                                                                return;
+                                                            }
+                                                            if (tL_error2 == null) {
+                                                                p38 p38Var5 = p38Var3;
+                                                                int i5 = i3;
+                                                                sfc sfcVar5 = sfcVar3;
+                                                                nv0 nv0Var5 = nv0Var3;
+                                                                mfc mfcVar4 = mfcVar3;
+                                                                boolean z8 = z6;
+                                                                boolean z9 = z7;
+                                                                if (p38Var5 == null) {
+                                                                    p38Var4 = new p38(h44Var4);
+                                                                    p38Var4.setCurrentAccount(i5);
+                                                                    nv0Var4 = nv0Var5;
+                                                                    sfcVar4 = sfcVar5;
+                                                                    i4 = i5;
+                                                                    k38 k38Var = new k38(i4, sfcVar4, nv0Var4, p38Var4, mfcVar4, z8, z9, h44Var4, (byte) 1);
+                                                                    p38Var4.a0 = (byte) 1;
+                                                                    p38Var4.c0 = k38Var;
+                                                                    p38Var4.x0(new tt6(h44Var4, z8, p38Var4, (byte) 10));
+                                                                } else {
+                                                                    nv0Var4 = nv0Var5;
+                                                                    sfcVar4 = sfcVar5;
+                                                                    i4 = i5;
+                                                                    p38Var4 = p38Var5;
+                                                                }
+                                                                p38Var4.J = password;
+                                                                TwoStepVerificationActivity.f0(password);
+                                                                q38.a(i4, sfcVar4, nv0Var4, p38Var4.e0(), p38Var4, mfcVar4, z8, z9, h44Var4);
+                                                                return;
+                                                            }
+                                                            h44Var4.f();
+                                                        }
+                                                    }, 8);
+                                                    return;
+                                                }
+                                                h44Var3.b = true;
+                                                if (p38Var3 != null) {
+                                                    try {
+                                                        p38Var3.t0();
+                                                        p38Var3.finishFragment();
+                                                    } finally {
+                                                    }
+                                                }
+                                                mfcVar3.a(tLObject, tL_error, tL_inputCheckPasswordSRP3);
+                                                return;
+                                            }
+                                            if (p38Var3 != null) {
+                                                p38Var3.t0();
+                                            }
+                                            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(i3);
+                                            TL_account.getPassword getpassword = new TL_account.getPassword();
+                                            lc lcVar2 = new lc((byte) 0);
+                                            final Activity activity2 = activity;
+                                            final e eVar2 = eVar;
+                                            connectionsManager2.sendRequestTyped(getpassword, lcVar2, new kfc() {
+                                                @Override
+                                                public final void a(Object obj4, Object obj5) {
+                                                    int i4;
+                                                    int i5;
+                                                    int L;
+                                                    int i6;
+                                                    int i7;
+                                                    int L2;
+                                                    int i8;
+                                                    int i9;
+                                                    TL_account.Password password = (TL_account.Password) obj4;
+                                                    TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj5;
+                                                    h44 h44Var4 = h44.this;
+                                                    if (h44Var4.a) {
+                                                        return;
+                                                    }
+                                                    if (tL_error2 == null) {
+                                                        p38 p38Var4 = new p38(h44Var4);
+                                                        int i10 = i3;
+                                                        p38Var4.setCurrentAccount(i10);
+                                                        sfc sfcVar4 = sfcVar3;
+                                                        nv0 nv0Var4 = nv0Var3;
+                                                        mfc mfcVar4 = mfcVar3;
+                                                        boolean z8 = z6;
+                                                        k38 k38Var = new k38(i10, sfcVar4, nv0Var4, p38Var4, mfcVar4, z8, z7, h44Var4, (byte) 0);
+                                                        p38Var4.a0 = (byte) 1;
+                                                        p38Var4.c0 = k38Var;
+                                                        p38Var4.J = password;
+                                                        p38Var4.K = false;
+                                                        e S2 = LaunchActivity.S();
+                                                        if (S2 != 0 && S2.getContext() != null) {
+                                                            if (z8) {
+                                                                ?? obj6 = new Object();
+                                                                obj6.a = true;
+                                                                S2.showAsSheet(p38Var4, obj6);
+                                                                return;
+                                                            }
+                                                            S2.presentFragment(p38Var4);
+                                                            return;
+                                                        }
+                                                        h44Var4.f();
+                                                        return;
+                                                    }
+                                                    h44Var4.f();
+                                                    Activity activity3 = activity2;
+                                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity3);
+                                                    String M0 = nd6.M0(2131751230, null);
+                                                    ie ieVar3 = alertDialog$Builder.a;
+                                                    ieVar3.S = M0;
+                                                    LinearLayout linearLayout = new LinearLayout(activity3);
+                                                    linearLayout.setPadding(hm.L(24.0f), hm.L(2.0f), hm.L(24.0f), 0);
+                                                    linearLayout.setOrientation(1);
+                                                    alertDialog$Builder.n(linearLayout);
+                                                    TextView textView = new TextView(activity3);
+                                                    int i11 = brb.j5;
+                                                    asb.X(textView, i11, null);
+                                                    textView.setTextSize(1, 16.0f);
+                                                    if (nd6.a0) {
+                                                        i4 = 5;
+                                                    } else {
+                                                        i4 = 3;
+                                                    }
+                                                    textView.setGravity(i4 | 48);
+                                                    textView.setText(hm.S2(nd6.M0(2131742463, null)));
+                                                    linearLayout.addView(textView, dve.o(-1, -2));
+                                                    LinearLayout linearLayout2 = new LinearLayout(activity3);
+                                                    linearLayout2.setOrientation(0);
+                                                    linearLayout.addView(linearLayout2, dve.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                                    ImageView imageView = new ImageView(activity3);
+                                                    imageView.setImageResource(2131231628);
+                                                    if (nd6.a0) {
+                                                        i5 = hm.L(11.0f);
+                                                    } else {
+                                                        i5 = 0;
+                                                    }
+                                                    int L3 = hm.L(9.0f);
+                                                    if (nd6.a0) {
+                                                        L = 0;
+                                                    } else {
+                                                        L = hm.L(11.0f);
+                                                    }
+                                                    imageView.setPadding(i5, L3, L, 0);
+                                                    PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+                                                    asb.s(imageView, i11, null, mode);
+                                                    TextView textView2 = new TextView(activity3);
+                                                    asb.X(textView2, i11, null);
+                                                    textView2.setTextSize(1, 16.0f);
+                                                    if (nd6.a0) {
+                                                        i6 = 5;
+                                                    } else {
+                                                        i6 = 3;
+                                                    }
+                                                    textView2.setGravity(i6 | 48);
+                                                    textView2.setText(hm.S2(nd6.M0(2131751233, null)));
+                                                    if (nd6.a0) {
+                                                        linearLayout2.addView(textView2, dve.o(-1, -2));
+                                                        linearLayout2.addView(imageView, dve.r(-2, -2, 5));
+                                                    } else {
+                                                        linearLayout2.addView(imageView, dve.o(-2, -2));
+                                                        linearLayout2.addView(textView2, dve.o(-1, -2));
+                                                    }
+                                                    LinearLayout m = ht2.m(activity3, 0);
+                                                    linearLayout.addView(m, dve.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                                    ImageView imageView2 = new ImageView(activity3);
+                                                    imageView2.setImageResource(2131231628);
+                                                    if (nd6.a0) {
+                                                        i7 = hm.L(11.0f);
+                                                    } else {
+                                                        i7 = 0;
+                                                    }
+                                                    int L4 = hm.L(9.0f);
+                                                    if (nd6.a0) {
+                                                        L2 = 0;
+                                                    } else {
+                                                        L2 = hm.L(11.0f);
+                                                    }
+                                                    imageView2.setPadding(i7, L4, L2, 0);
+                                                    asb.s(imageView2, i11, null, mode);
+                                                    TextView textView3 = new TextView(activity3);
+                                                    asb.X(textView3, i11, null);
+                                                    textView3.setTextSize(1, 16.0f);
+                                                    if (nd6.a0) {
+                                                        i8 = 5;
+                                                    } else {
+                                                        i8 = 3;
+                                                    }
+                                                    textView3.setGravity(i8 | 48);
+                                                    textView3.setText(hm.S2(nd6.M0(2131751232, null)));
+                                                    if (nd6.a0) {
+                                                        m.addView(textView3, dve.o(-1, -2));
+                                                        m.addView(imageView2, dve.r(-2, -2, 5));
+                                                    } else {
+                                                        m.addView(imageView2, dve.o(-2, -2));
+                                                        m.addView(textView3, dve.o(-1, -2));
+                                                    }
+                                                    boolean equals2 = "PASSWORD_MISSING".equals(tL_error.text);
+                                                    e eVar3 = eVar2;
+                                                    if (equals2) {
+                                                        alertDialog$Builder.j(nd6.M0(2131751224, null), new h6(eVar3, (byte) 5));
+                                                        alertDialog$Builder.g(nd6.M0(2131752538, null), null);
+                                                    } else {
+                                                        TextView textView4 = new TextView(activity3);
+                                                        asb.X(textView4, i11, null);
+                                                        textView4.setTextSize(1, 16.0f);
+                                                        if (nd6.a0) {
+                                                            i9 = 5;
+                                                        } else {
+                                                            i9 = 3;
+                                                        }
+                                                        mk9.q(textView4, i9 | 48, null, 2131751231);
+                                                        linearLayout.addView(textView4, dve.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                                                        alertDialog$Builder.g(nd6.M0(2131747526, null), null);
+                                                    }
+                                                    p38 p38Var5 = p38Var3;
+                                                    if (p38Var5 != null) {
+                                                        p38Var5.showDialog(ieVar3);
+                                                    } else {
+                                                        eVar3.showDialog(ieVar3);
+                                                    }
+                                                }
+                                            }, 8);
+                                            return;
+                                        }
+                                        h44Var3.b = true;
+                                        if (p38Var3 != null) {
+                                            try {
+                                                p38Var3.t0();
+                                                p38Var3.finishFragment();
+                                            } finally {
+                                            }
+                                        }
+                                        mfcVar3.a(tLObject, tL_error, tL_inputCheckPasswordSRP3);
+                                    }
+                                });
+                                return;
                             }
-                            checkBoxBase.setProgress(checkBoxBase2.getProgress());
-                            checkBoxBase.f(-1, checkBoxBase2.q, true);
+                            ieVar2.dismiss();
+                            h44Var2.f();
                         }
+                    };
+                    if (sfcVar != null) {
+                        rfcVar.a((TLMethod) sfcVar.a(tL_inputCheckPasswordSRP));
+                        return;
+                    } else if (nv0Var != null) {
+                        nv0Var.a(tL_inputCheckPasswordSRP, rfcVar);
+                        return;
+                    } else {
+                        return;
                     }
-                    wb2 wb2Var3 = ktbVar.L;
-                    wb2Var3.c6 = -1;
-                    wb2Var3.invalidate();
                 }
-                st1 st1Var = ktbVar.d0;
-                if (st1Var != null) {
-                    hl.c3(st1Var);
-                    ktbVar.d0 = null;
-                    return;
-                }
+                h44Var.f();
                 return;
-            case 23:
-                ((icc) obj).a(null, Boolean.valueOf(z2));
-                return;
-            case 24:
-                ((l9c) obj).Q(z2);
-                return;
-            case 25:
-                ((VideoCapturerDevice) obj).lambda$new$0(z2);
-                return;
-            case 26:
-                ((VideoSource) obj).lambda$setIsScreencast$1(z2);
-                return;
-            case 27:
-                ((VoIPService) obj).lambda$startGroupCall$30(z2);
-                return;
-            case 28:
-                ((AudioManager) obj).setSpeakerphoneOn(z2);
-                return;
-            default:
-                View view3 = (View) obj;
-                if (z2) {
-                    i3 = 0;
-                }
-                view3.setVisibility(i3);
-                return;
+            }
+            h44Var.f();
         }
-    }
-
-    public q38(s38 s38Var, int i) {
-        this.a = (byte) 0;
-        this.c = s38Var;
-        this.b = i;
-    }
-
-    public q38(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
     }
 }

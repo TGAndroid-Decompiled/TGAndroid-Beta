@@ -1,43 +1,36 @@
 package defpackage;
-public final class jvc implements Runnable {
-    public final byte a = 0;
-    public final lvc b;
-    public final kvc c;
-    public final avc d;
 
-    public jvc(lvc lvcVar, avc avcVar, kvc kvcVar) {
-        this.b = lvcVar;
-        this.d = avcVar;
-        this.c = kvcVar;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class jvc implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final kfc c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
+
+    public jvc(WalletEngine2 walletEngine2, kfc kfcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = kfcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        avc avcVar = this.d;
-        kvc kvcVar = this.c;
-        lvc lvcVar = this.b;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        kfc kfcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                if (avcVar != null) {
-                    lvcVar.a(kvcVar, avcVar);
-                    return;
-                } else if (kvcVar.e != null) {
-                    lvcVar.c(kvcVar);
-                    return;
-                } else {
-                    lvcVar.e(kvcVar);
-                    return;
-                }
+                walletEngine2.lambda$emulateRotateKey$32(kfcVar, wallettransaction, str);
+                return;
             default:
-                lvcVar.a(kvcVar, avcVar);
+                walletEngine2.lambda$previewTonConnect$1(kfcVar, wallettransaction, str);
                 return;
         }
-    }
-
-    public jvc(lvc lvcVar, kvc kvcVar, avc avcVar) {
-        this.b = lvcVar;
-        this.c = kvcVar;
-        this.d = avcVar;
     }
 }

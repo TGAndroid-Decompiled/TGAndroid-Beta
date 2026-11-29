@@ -1,16 +1,17 @@
 package defpackage;
+public final class xge implements et7 {
+    public static final xge a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class xge implements IInterface {
-    public final IBinder a;
-
-    public xge(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,44 +1,17 @@
 package defpackage;
+public final class jre implements et7 {
+    public static final jre a = new Object();
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class jre extends u3d {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public jre(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
     @Override
-    public final void P(Status status, qp5 qp5Var) {
-        switch (this.b) {
-            case 0:
-                return;
-            default:
-                status.getClass();
-                vze.a(status, qp5Var, this.c);
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void f(Status status, n54 n54Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                vze.a(status, n54Var, this.c);
-                return;
-            default:
-                return;
-        }
-    }
-
-    private final void T(Status status, n54 n54Var) {
-    }
-
-    private final void U(Status status, qp5 qp5Var) {
+        throw new ClassCastException();
     }
 }

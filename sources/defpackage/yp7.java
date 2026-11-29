@@ -1,45 +1,34 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.IOException;
-import org.telegram.tgnet.TLRPC;
-public final class yp7 {
-    public boolean a;
-    public boolean b;
-    public int c;
-    public int d;
-    public TLRPC.Document e;
-    public String f;
-    public String g;
-
-    public final Uri a(int i) {
-        if (!TextUtils.isEmpty(this.g)) {
-            return Uri.fromFile(new File(this.g));
-        }
-        TLRPC.Document document = this.e;
-        if (document != null) {
-            String str = document.file_name_fixed;
-            String A = xb4.A(document);
-            if (A != null) {
-                String lowerCase = A.toLowerCase();
-                if (!str.endsWith(lowerCase)) {
-                    str = qd4.y(str, ".", lowerCase);
-                }
-                File file = new File(hl.D0(), str);
-                if (!file.exists()) {
-                    try {
-                        xb4.G(i);
-                        hl.E(xb4.I(this.e), file);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                return Uri.fromFile(file);
-            }
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
+public abstract class yp7 {
+    public static Notification.BubbleMetadata a(zp7 zp7Var) {
+        boolean z;
+        if (zp7Var == null) {
             return null;
         }
-        return null;
+        PendingIntent pendingIntent = zp7Var.a;
+        IconCompat iconCompat = zp7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder(pendingIntent, tse.a(iconCompat, null));
+        Notification.BubbleMetadata.Builder deleteIntent = builder.setDeleteIntent(null);
+        boolean z2 = true;
+        if ((zp7Var.d & 1) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Notification.BubbleMetadata.Builder autoExpandBubble = deleteIntent.setAutoExpandBubble(z);
+        if ((zp7Var.d & 2) == 0) {
+            z2 = false;
+        }
+        autoExpandBubble.setSuppressNotification(z2);
+        int i = zp7Var.c;
+        if (i != 0) {
+            builder.setDesiredHeight(i);
+        }
+        return builder.build();
     }
 }

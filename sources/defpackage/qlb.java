@@ -1,33 +1,36 @@
 package defpackage;
+public class qlb {
+    public int a;
+    public int b;
+    public int c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class qlb extends ju3 {
-    public final rlb i2;
-
-    public qlb(rlb rlbVar, Context context) {
-        super(context);
-        this.i2 = rlbVar;
+    public qlb() {
+        c();
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        g44 g44Var = this.i2.J;
-        if (g44Var != null && g44Var.getVisibility() == 0) {
-            return super.dispatchTouchEvent(motionEvent);
+    public int a(zlb zlbVar, slb slbVar, llb llbVar, int i, boolean z) {
+        return this.a - llbVar.a(slbVar, i);
+    }
+
+    public void b(int i, int i2) {
+        this.a = Math.max(this.a, i);
+        this.b = Math.max(this.b, i2);
+    }
+
+    public void c() {
+        this.a = Integer.MIN_VALUE;
+        this.b = Integer.MIN_VALUE;
+        this.c = 2;
+    }
+
+    public int d(boolean z) {
+        if (!z) {
+            int i = this.c;
+            llb llbVar = zlb.U;
+            if ((i & 2) != 0) {
+                return 100000;
+            }
         }
-        return false;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.i2.m();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.i2.m();
+        return this.a + this.b;
     }
 }

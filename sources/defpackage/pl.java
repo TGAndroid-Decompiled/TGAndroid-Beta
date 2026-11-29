@@ -1,39 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class pl implements Runnable {
+import android.graphics.Bitmap;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class pl implements PixelCopy.OnPixelCopyFinishedListener {
     public final byte a;
-    public final sl b;
-    public final ArrayList c;
-    public final HashSet d;
+    public final Object b;
+    public final Object c;
 
-    public pl(sl slVar, ArrayList arrayList, HashSet hashSet, byte b) {
+    public pl(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = slVar;
-        this.c = arrayList;
-        this.d = hashSet;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        HashSet hashSet = this.d;
-        ArrayList arrayList = this.c;
-        sl slVar = this.b;
-        switch (b) {
+    public final void onPixelCopyFinished(int i) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                hl.c3(new pl(slVar, arrayList, hashSet, (byte) 1));
+                boolean[] zArr = (boolean[]) this.b;
+                CountDownLatch countDownLatch = (CountDownLatch) this.c;
+                if (i == 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                zArr[0] = z;
+                countDownLatch.countDown();
+                return;
+            case 1:
+                rs0 rs0Var = (rs0) this.b;
+                Bitmap bitmap = (Bitmap) this.c;
+                rs0Var.getClass();
+                if (i == 0) {
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < 16; i2++) {
+                        for (int i3 = 0; i3 < 4; i3++) {
+                            f += hm.B(bitmap.getPixel(i2, i3));
+                        }
+                    }
+                    float f2 = f / 64.0f;
+                    bitmap.recycle();
+                    if (Math.abs(f2 - rs0Var.r) >= 0.02f) {
+                        rs0Var.r = f2;
+                        rs0Var.checkSystemBarColors();
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                slVar.d(arrayList);
-                if (!hashSet.isEmpty()) {
-                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                    tL_messages_getCustomEmojiDocuments.document_id = arrayList2;
-                    ConnectionsManager.getInstance(slVar.e).sendRequest(tL_messages_getCustomEmojiDocuments, new ql(slVar, arrayList2, (byte) 0));
+                jm6 jm6Var = (jm6) this.b;
+                Bitmap bitmap2 = (Bitmap) this.c;
+                jm6Var.h = false;
+                if (!jm6Var.i && i == 0) {
+                    jm6Var.f = jm6Var.e;
+                    jm6Var.e = bitmap2;
+                    jm6Var.a.run();
                     return;
                 }
                 return;

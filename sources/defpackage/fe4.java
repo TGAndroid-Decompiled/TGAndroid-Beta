@@ -1,33 +1,21 @@
 package defpackage;
+public final class fe4 extends gy2 {
+    public he4 a;
+    public od4 b;
+    public boolean c;
+    public Object d;
+    public final he4 e;
+    public int f;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class fe4 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final EditTextBoldCursor b;
-
-    public fe4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public fe4(he4 he4Var, gy2 gy2Var) {
+        super(gy2Var);
+        this.e = he4Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                hl.t1(editTextBoldCursor);
-                return;
-            case 1:
-                hl.t1(editTextBoldCursor);
-                return;
-            case 2:
-                hl.t1(editTextBoldCursor);
-                return;
-            default:
-                hl.t1(editTextBoldCursor);
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

@@ -1,127 +1,82 @@
 package defpackage;
+public final class c41 {
+    public static final c41 E;
+    public static final c41 F;
+    public static final c41 G;
+    public static final c41 H;
+    public static final c41 I;
+    public static final c41 J;
+    public static final c41[] K;
+    public static final c41 e;
+    public static final c41 f;
+    public static final c41 h;
+    public static final c41 n;
+    public static final c41 r;
+    public static final c41 s;
+    public static final c41 w;
+    public static final c41 x;
+    public static final c41 y;
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final b41 d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class c41 extends FrameLayout {
-    public final byte a = 0;
-    public int b;
-    public final Object c;
-    public final Object d;
-    public final fn7 e;
-
-    public c41(g41 g41Var, Context context) {
-        super(context);
-        this.e = g41Var;
-        this.b = -1;
-        this.c = new Rect();
-        this.d = new mm(220L, this, k43.h);
+    static {
+        b41 b41Var = b41.SAVED_TO_GALLERY;
+        c41 c41Var = new c41("PHOTO", 0, "PhotoSavedHint", 2131746959, b41Var);
+        e = c41Var;
+        c41 c41Var2 = new c41("PHOTOS", 1, "PhotosSavedHint", b41Var);
+        f = c41Var2;
+        c41 c41Var3 = new c41("VIDEO", 2, "VideoSavedHint", 2131743205, b41Var);
+        h = c41Var3;
+        c41 c41Var4 = new c41("VIDEOS", 3, "VideosSavedHint", b41Var);
+        n = c41Var4;
+        c41 c41Var5 = new c41("LIVEPHOTO", 4, "LivePhotoSavedHint", 2131748556, b41Var);
+        r = c41Var5;
+        c41 c41Var6 = new c41("LIVEPHOTOS", 5, "LivePhotosSavedHint", b41Var);
+        s = c41Var6;
+        c41 c41Var7 = new c41("MEDIA", 6, "MediaSavedHint", b41Var);
+        w = c41Var7;
+        b41 b41Var2 = b41.SAVED_TO_DOWNLOADS;
+        c41 c41Var8 = new c41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746958, b41Var2);
+        x = c41Var8;
+        c41 c41Var9 = new c41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743204, b41Var2);
+        y = c41Var9;
+        c41 c41Var10 = new c41("GIF", 9, "GifSavedHint", 2131750399, b41.SAVED_TO_GIFS);
+        E = c41Var10;
+        c41 c41Var11 = new c41("GIF_TO_DOWNLOADS", 10, "GifSavedToDownloadsHintLinked", 2131750398, b41Var2);
+        F = c41Var11;
+        b41 b41Var3 = b41.SAVED_TO_MUSIC;
+        c41 c41Var12 = new c41("AUDIO", 11, "AudioSavedHint", 2131753869, b41Var3);
+        G = c41Var12;
+        c41 c41Var13 = new c41("AUDIOS", 12, "AudiosSavedHint", b41Var3);
+        H = c41Var13;
+        c41 c41Var14 = new c41("UNKNOWN", 13, "FileSavedHintLinked", 2131750761, b41Var2);
+        I = c41Var14;
+        c41 c41Var15 = new c41("UNKNOWNS", 14, "FilesSavedHintLinked", b41Var2);
+        J = c41Var15;
+        K = new c41[]{c41Var, c41Var2, c41Var3, c41Var4, c41Var5, c41Var6, c41Var7, c41Var8, c41Var9, c41Var10, c41Var11, c41Var12, c41Var13, c41Var14, c41Var15};
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                pm3 pm3Var = (pm3) this.d;
-                Path path = (Path) this.c;
-                n12 n12Var = (n12) this.e;
-                jl0 jl0Var = n12Var.y2;
-                if (jl0Var != null) {
-                    jl0Var.setBounds(0, (int) n12Var.S3, getMeasuredWidth(), getMeasuredHeight());
-                    jl0Var.draw(canvas);
-                }
-                float L = hl.L(20.0f);
-                int L2 = hl.L(7.0f);
-                int L3 = hl.L(7.0f);
-                RectF rectF = hl.P;
-                float f = L2;
-                rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - L3);
-                path.rewind();
-                path.addRoundRect(rectF, L, L, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(path);
-                canvas.saveLayerAlpha(rectF, 255, 31);
-                super.dispatchDraw(canvas);
-                rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), hl.L(6.0f) + L2);
-                pm3Var.r(canvas, rectF, 1, 1.0f);
-                rectF.set(getPaddingLeft(), (getHeight() - L3) - hl.L(6.0f), getWidth() - getPaddingRight(), getHeight() - L3);
-                pm3Var.r(canvas, rectF, 3, 1.0f);
-                canvas.restore();
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
+    public c41(String str, int i, String str2, b41 b41Var) {
+        this.a = str2;
+        this.d = b41Var;
+        this.b = 0;
+        this.c = true;
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float width = getWidth() / 2.0f;
-                g41 g41Var = (g41) this.e;
-                float e = ((mm) this.d).e(false, g41Var.n.getWidth());
-                Rect rect = (Rect) this.c;
-                float f = e / 2.0f;
-                rect.set((int) (width - (g41Var.n.getScaleX() * f)), (int) (((1.0f - g41Var.n.getScaleY()) * g41Var.n.getHeight()) + g41Var.n.getY()), (int) ((g41Var.n.getScaleX() * f) + width), (int) (g41Var.n.getY() + g41Var.n.getHeight()));
-                g41Var.r.setBounds(rect);
-                g41Var.r.draw(canvas);
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public static c41 valueOf(String str) {
+        return (c41) Enum.valueOf(c41.class, str);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                int i5 = this.b;
-                ImageView imageView = ((n12) this.e).v1;
-                int top = i5 - imageView.getTop();
-                super.onLayout(z, i, i2, i3, i4);
-                this.b = getHeight();
-                if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
-                    imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-                    imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(k43.h).start();
-                    return;
-                }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public static c41[] values() {
+        return (c41[]) K.clone();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                g41 g41Var = (g41) this.e;
-                g41Var.n.measure(i, i2);
-                invalidate();
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.b, hl.L(36.0f) + g41Var.n.getMeasuredHeight()), 1073741824));
-                if (this.b < 0) {
-                    this.b = getMeasuredHeight();
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    public c41(n12 n12Var, Context context) {
-        super(context);
-        this.e = n12Var;
-        this.c = new Path();
-        this.d = new pm3((byte) 7);
+    public c41(String str, int i, String str2, int i2, b41 b41Var) {
+        this.a = str2;
+        this.b = i2;
+        this.d = b41Var;
+        this.c = false;
     }
 }

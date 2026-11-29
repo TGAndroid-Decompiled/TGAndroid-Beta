@@ -1,133 +1,87 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-public abstract class zha extends FrameLayout {
-    public hw6 E;
-    public int F;
-    public ir8 G;
-    public kba H;
-    public boolean I;
-    public int J;
-    public boolean K;
-    public float L;
-    public boolean M;
-    public final Paint N;
-    public vnb O;
-    public Drawable P;
-    public long a;
-    public boolean b;
-    public ObjectAnimator c;
-    public zb3 d;
-    public x79 e;
-    public x79 f;
-    public jga h;
-    public yha n;
-    public kga r;
-    public tga s;
-    public vga w;
-    public hga x;
-    public sga y;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+public final class zha implements View.OnClickListener {
+    public final byte a;
+    public final zla b;
 
-    public zha(Context context) {
-        super(context);
-        this.N = new Paint();
-    }
-
-    public static void a(zha zhaVar, boolean z) {
-        zhaVar.setDrawPageBackground(z);
-    }
-
-    public static void b(zha zhaVar, Drawable drawable) {
-        zhaVar.setWallpaper(drawable);
-    }
-
-    public void setDrawPageBackground(boolean z) {
-        if (this.M != z) {
-            this.M = z;
-            invalidate();
-        }
-    }
-
-    public void setWallpaper(Drawable drawable) {
-        Drawable drawable2 = this.P;
-        if (drawable2 != drawable) {
-            if (drawable2 != null) {
-                drawable2.setCallback(null);
-            }
-            this.P = drawable;
-            if (drawable != null) {
-                drawable.setCallback(this);
-            }
-            invalidate();
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        int min = Math.min(0, this.h.getTop());
-        int max = Math.max(getHeight(), this.h.getBottom());
-        int L = hl.L(2.0f);
-        if (this.P != null) {
-            canvas.save();
-            int i = -L;
-            canvas.clipRect(i, min, getWidth() + L, max);
-            this.P.setBounds(i, min, getWidth() + L, max);
-            this.P.draw(canvas);
-            canvas.restore();
-        } else if (this.M) {
-            int v0 = aob.v0(aob.a7, this.O);
-            Paint paint = this.N;
-            paint.setColor(v0);
-            canvas.drawRect(-L, min, getWidth() + L, max, paint);
-        }
+    public zha(zla zlaVar, byte b) {
+        this.a = b;
+        this.b = zlaVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        ir8 ir8Var;
-        c(canvas);
-        super.dispatchDraw(canvas);
-        ir8 ir8Var2 = this.G;
-        if (ir8Var2 != null && ir8Var2.getVisibility() == 0) {
-            k69 fastScroll = this.h.getFastScroll();
-            if (fastScroll != null) {
-                float L = hl.L(36.0f) + fastScroll.getScrollBarY();
-                if (this.F == 9) {
-                    L += hl.L(64.0f);
+    public final void onClick(View view) {
+        byte b = this.a;
+        zla zlaVar = this.b;
+        switch (b) {
+            case 0:
+                moa moaVar = zlaVar.J;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = moaVar.b;
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
                 }
-                int i = this.F;
-                if (i == 8 || eja.t0(i)) {
-                    L += hl.L(42.0f);
+                if (zlaVar.K(zlaVar.getClosestTab(), new et8(zlaVar, (byte) 12))) {
+                    moaVar.U(null, null);
+                    return;
                 }
-                this.G.setPivotX(ir8Var.getMeasuredWidth());
-                this.G.setPivotY(0.0f);
-                this.G.setTranslationX((getMeasuredWidth() - this.G.getMeasuredWidth()) - hl.L(16.0f));
-                this.G.setTranslationY(L);
-            }
-            if (fastScroll.getProgress() > 0.85f) {
-                eja.m1(this, null, false);
-            }
+                return;
+            case 1:
+                zlaVar.E(true);
+                return;
+            case 2:
+                aja ajaVar = zlaVar.c0;
+                xia xiaVar = zlaVar.b0;
+                if (zlaVar.t0.getAlpha() >= 0.1f) {
+                    if (xiaVar != null && xiaVar.g()) {
+                        xiaVar.i();
+                    }
+                    if (ajaVar != null && ajaVar.f) {
+                        yla t1 = zlaVar.t1(zlaVar.s1(zlaVar.getClosestTab()));
+                        uka P = zlaVar.P(t1.a);
+                        if (P != null) {
+                            ajaVar.setReorderingAlbums(false);
+                            eja ejaVar = P.h;
+                            for (int i = 0; i < ejaVar.getChildCount(); i++) {
+                                View childAt = ejaVar.getChildAt(i);
+                                if (childAt instanceof dma) {
+                                    ((dma) childAt).l(false, true);
+                                }
+                            }
+                            xla xlaVar = t1.c;
+                            if (xlaVar != null && xlaVar.y) {
+                                xlaVar.y = false;
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                e eVar = zlaVar.y1;
+                eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
+                seb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                return;
+            default:
+                int closestTab = zlaVar.getClosestTab();
+                bw5 I = bw5.I(zlaVar.y1, view);
+                I.J = false;
+                if (zlaVar.K(closestTab, new dr8(I, (byte) 16))) {
+                    if (closestTab != 13 && closestTab != 11) {
+                        I.e0 = true;
+                    } else {
+                        I.b0(0.0f, -hm.L(52.0f));
+                    }
+                    I.s = (short) 0;
+                    I.a0();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.n) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

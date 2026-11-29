@@ -1,18 +1,12 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class rld {
-    public static final int a = 0;
-
-    static {
-        rld.class.getClassLoader();
+import java.io.Serializable;
+public abstract class rld implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public boolean b() {
+        return false;
     }
 }

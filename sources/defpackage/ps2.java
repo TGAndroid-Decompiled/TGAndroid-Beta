@@ -1,43 +1,67 @@
 package defpackage;
-public final class ps2 extends z01 {
-    public final x01 G;
 
-    public ps2(int i, x01 x01Var) {
-        super(i);
-        this.G = x01Var;
-        if (x01Var != x01.a) {
-            if (i >= 1) {
-                return;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
+public abstract class ps2 {
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
+
+    public static ns2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
             }
-            bya.a(qd4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
-            throw null;
+            os2 os2Var = new os2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
+            }
+            os2 os2Var2 = new os2(num2.intValue(), 1);
+            ?? qw3Var = new qw3();
+            qw3Var.c = os2Var;
+            qw3Var.d = os2Var2;
+            return qw3Var;
         }
-        String b = s89.a(z01.class).b();
-        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
+        return null;
     }
 
-    public final java.lang.Object G(java.lang.Object r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ps2.G(java.lang.Object, boolean):java.lang.Object");
-    }
-
-    @Override
-    public final Object a(zw2 zw2Var, Object obj) {
-        if (!(G(obj, true) instanceof nj1)) {
-            return g9c.a;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
-        throw n();
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    @Override
-    public final Object d(Object obj) {
-        return G(obj, false);
-    }
-
-    @Override
-    public final boolean u() {
-        if (this.G == x01.b) {
-            return true;
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
+                    }
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
+                    }
+                    return null;
+                }
+            }
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
         }
-        return false;
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

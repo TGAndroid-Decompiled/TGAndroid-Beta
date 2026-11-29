@@ -1,218 +1,368 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-public final class st implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final int d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-    public final Object n;
+import java.util.Set;
+public final class st implements Collection, Set {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public st(int i, ArrayList arrayList, ArrayList arrayList2, Integer num, do6 do6Var, do6 do6Var2, do6 do6Var3) {
-        this.a = (byte) 14;
-        this.d = i;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.c = num;
-        this.b = do6Var;
-        this.h = do6Var2;
-        this.n = do6Var3;
+    public st(int i) {
+        this.a = wr3.c;
+        this.b = wr3.e;
+        if (i > 0) {
+            this.a = new int[i];
+            this.b = new Object[i];
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.st.run():void");
+    public final boolean add(Object obj) {
+        int i;
+        int a;
+        int i2 = this.c;
+        if (obj == null) {
+            a = rud.a(this, null, 0);
+            i = 0;
+        } else {
+            int hashCode = obj.hashCode();
+            i = hashCode;
+            a = rud.a(this, obj, hashCode);
+        }
+        if (a >= 0) {
+            return false;
+        }
+        int i3 = ~a;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i4 = 8;
+            if (i2 >= 8) {
+                i4 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i4 = 4;
+            }
+            Object[] objArr = this.b;
+            int[] iArr2 = new int[i4];
+            this.a = iArr2;
+            this.b = new Object[i4];
+            if (i2 == this.c) {
+                if (iArr2.length != 0) {
+                    tt.b(0, 0, iArr.length, iArr, iArr2);
+                    tt.d(0, objArr.length, 6, objArr, this.b);
+                }
+            } else {
+                bh.b();
+                return false;
+            }
+        }
+        if (i3 < i2) {
+            int[] iArr3 = this.a;
+            int i5 = i3 + 1;
+            tt.b(i5, i3, i2, iArr3, iArr3);
+            Object[] objArr2 = this.b;
+            tt.c(i5, i3, i2, objArr2, objArr2);
+        }
+        int i6 = this.c;
+        if (i2 == i6) {
+            int[] iArr4 = this.a;
+            if (i3 < iArr4.length) {
+                iArr4[i3] = i;
+                this.b[i3] = obj;
+                this.c = i6 + 1;
+                return true;
+            }
+        }
+        bh.b();
+        return false;
     }
 
-    public st(id idVar, l01 l01Var, TLObject tLObject, int i, Activity activity, TLRPC.TL_inputGroupCallSlug tL_inputGroupCallSlug, TLRPC.TL_error tL_error) {
-        this.a = (byte) 8;
-        this.e = idVar;
-        this.f = l01Var;
-        this.c = tLObject;
-        this.d = i;
-        this.b = activity;
-        this.h = tL_inputGroupCallSlug;
-        this.n = tL_error;
+    @Override
+    public final boolean addAll(Collection collection) {
+        collection.getClass();
+        int size = collection.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        boolean z = false;
+        if (iArr.length < size) {
+            Object[] objArr = this.b;
+            int[] iArr2 = new int[size];
+            this.a = iArr2;
+            this.b = new Object[size];
+            if (i > 0) {
+                tt.b(0, 0, i, iArr, iArr2);
+                tt.d(0, this.c, 6, objArr, this.b);
+            }
+        }
+        if (this.c == i) {
+            for (Object obj : collection) {
+                z |= add(obj);
+            }
+            return z;
+        }
+        bh.b();
+        return false;
     }
 
-    public st(id idVar, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
-        this.a = (byte) 19;
-        this.e = idVar;
-        this.c = tLObject;
-        this.d = i;
-        this.f = document;
-        this.b = tL_error;
-        this.h = obj;
-        this.n = tL_stickers_addStickerToSet;
+    @Override
+    public final void clear() {
+        int i = this.c;
+        if (i != 0) {
+            this.a = wr3.c;
+            this.b = wr3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i == 0) {
+            return;
+        }
+        bh.b();
     }
 
-    public st(rv0 rv0Var, String str, TLObject tLObject, TLRPC.TL_error tL_error, int i, nv0 nv0Var, pv0 pv0Var) {
-        this.a = (byte) 1;
-        this.e = rv0Var;
-        this.b = str;
-        this.c = tLObject;
-        this.f = tL_error;
-        this.d = i;
-        this.h = nv0Var;
-        this.n = pv0Var;
+    @Override
+    public final boolean contains(Object obj) {
+        int a;
+        if (obj == null) {
+            a = rud.a(this, null, 0);
+        } else {
+            a = rud.a(this, obj, obj.hashCode());
+        }
+        if (a < 0) {
+            return false;
+        }
+        return true;
     }
 
-    public st(zg6 zg6Var, String str, gi0 gi0Var, List list, String str2, String str3, int i) {
-        this.a = (byte) 13;
-        this.e = zg6Var;
-        this.b = str;
-        this.f = gi0Var;
-        this.c = list;
-        this.h = str2;
-        this.n = str3;
-        this.d = i;
+    @Override
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        for (Object obj : collection) {
+            if (!contains(obj)) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public st(n17 n17Var, int i, ArrayList arrayList, zh6 zh6Var, TLRPC.TL_error tL_error, TLObject tLObject, uc7 uc7Var) {
-        this.a = (byte) 15;
-        this.e = n17Var;
-        this.d = i;
-        this.f = arrayList;
-        this.b = zh6Var;
-        this.h = tL_error;
-        this.c = tLObject;
-        this.n = uc7Var;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Set) || this.c != ((Set) obj).size()) {
+            return false;
+        }
+        try {
+            int i = this.c;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (!((Set) obj).contains(this.b[i2])) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
+        }
     }
 
-    public st(fn7 fn7Var, TLObject tLObject, Object obj, TLObject tLObject2, Object obj2, int i, String str, byte b) {
-        this.a = b;
-        this.e = fn7Var;
-        this.c = tLObject;
-        this.f = obj;
-        this.h = tLObject2;
-        this.n = obj2;
-        this.d = i;
-        this.b = str;
+    public final void h(int i) {
+        int i2 = this.c;
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i2 <= 1) {
+            clear();
+            return;
+        }
+        int i3 = i2 - 1;
+        int[] iArr = this.a;
+        int i4 = 8;
+        if (iArr.length > 8 && i2 < iArr.length / 3) {
+            if (i2 > 8) {
+                i4 = i2 + (i2 >> 1);
+            }
+            int[] iArr2 = new int[i4];
+            this.a = iArr2;
+            this.b = new Object[i4];
+            if (i > 0) {
+                tt.b(0, 0, i, iArr, iArr2);
+                tt.d(0, i, 6, objArr, this.b);
+            }
+            if (i < i3) {
+                int i5 = i + 1;
+                tt.b(i, i5, i2, iArr, this.a);
+                tt.c(i, i5, i2, objArr, this.b);
+            }
+        } else {
+            if (i < i3) {
+                int i6 = i + 1;
+                tt.b(i, i6, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                tt.c(i, i6, i2, objArr2, objArr2);
+            }
+            this.b[i3] = null;
+        }
+        if (i2 == this.c) {
+            this.c = i3;
+        } else {
+            bh.b();
+        }
     }
 
-    public st(cga cgaVar, int i, String str, TL_stars.TL_starGiftCollection tL_starGiftCollection, Context context, vnb vnbVar, e eVar) {
-        this.a = (byte) 17;
-        this.e = cgaVar;
-        this.d = i;
-        this.b = str;
-        this.f = tL_starGiftCollection;
-        this.c = context;
-        this.h = vnbVar;
-        this.n = eVar;
+    @Override
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.c;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3];
+        }
+        return i2;
     }
 
-    public st(Object obj, int i, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.d = i;
-        this.f = obj2;
-        this.c = obj3;
-        this.b = obj4;
-        this.h = obj5;
-        this.n = obj6;
+    @Override
+    public final boolean isEmpty() {
+        if (this.c <= 0) {
+            return true;
+        }
+        return false;
     }
 
-    public st(Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.f = obj2;
-        this.d = i;
-        this.c = obj3;
-        this.b = obj4;
-        this.h = obj5;
-        this.n = obj6;
+    @Override
+    public final Iterator iterator() {
+        return new nt(this);
     }
 
-    public st(TLObject tLObject, id idVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, vnb vnbVar, gc5 gc5Var) {
-        this.a = (byte) 2;
-        this.c = tLObject;
-        this.e = idVar;
-        this.f = context;
-        this.d = i;
-        this.b = exportgroupcallinvite;
-        this.h = vnbVar;
-        this.n = gc5Var;
+    @Override
+    public final boolean remove(Object obj) {
+        int a;
+        if (obj == null) {
+            a = rud.a(this, null, 0);
+        } else {
+            a = rud.a(this, obj, obj.hashCode());
+        }
+        if (a < 0) {
+            return false;
+        }
+        h(a);
+        return true;
     }
 
-    public st(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, on1 on1Var) {
-        this.a = (byte) 5;
-        this.e = tL_error;
-        this.c = tLObject;
-        this.f = arrayList;
-        this.d = i;
-        this.b = atomicInteger;
-        this.h = arrayList2;
-        this.n = on1Var;
+    @Override
+    public final boolean removeAll(Collection collection) {
+        collection.getClass();
+        boolean z = false;
+        for (Object obj : collection) {
+            z |= remove(obj);
+        }
+        return z;
     }
 
-    public st(c cVar, tnc tncVar, wz4 wz4Var, ArrayList arrayList, ArrayList arrayList2, int i, nnc nncVar) {
-        this.a = (byte) 4;
-        this.e = cVar;
-        this.f = tncVar;
-        this.c = wz4Var;
-        this.b = arrayList;
-        this.h = arrayList2;
-        this.d = i;
-        this.n = nncVar;
+    @Override
+    public final boolean retainAll(Collection collection) {
+        boolean z;
+        collection.getClass();
+        int i = this.c - 1;
+        boolean z2 = false;
+        while (true) {
+            int i2 = -1;
+            if (-1 < i) {
+                Object obj = this.b[i];
+                Collection collection2 = collection;
+                if (collection2 instanceof Collection) {
+                    z = collection2.contains(obj);
+                } else {
+                    if (collection2 instanceof List) {
+                        i2 = ((List) collection2).indexOf(obj);
+                    } else {
+                        Iterator it = collection2.iterator();
+                        int i3 = 0;
+                        while (true) {
+                            if (!it.hasNext()) {
+                                break;
+                            }
+                            Object next = it.next();
+                            if (i3 >= 0) {
+                                if (pt5.a(obj, next)) {
+                                    i2 = i3;
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                throw new ArithmeticException("Index overflow has happened.");
+                            }
+                        }
+                    }
+                    if (i2 >= 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!z) {
+                    h(i);
+                    z2 = true;
+                }
+                i--;
+            } else {
+                return z2;
+            }
+        }
     }
 
-    public st(LaunchActivity launchActivity, TLObject tLObject, int i, uj3 uj3Var, e eVar, TLRPC.User user, String str) {
-        this.a = (byte) 10;
-        this.e = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.f = uj3Var;
-        this.h = eVar;
-        this.n = user;
-        this.b = str;
+    @Override
+    public final int size() {
+        return this.c;
     }
 
-    public st(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, id idVar, tg5 tg5Var, String str) {
-        this.a = (byte) 12;
-        this.e = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.h = idVar;
-        this.n = tg5Var;
-        this.b = str;
+    @Override
+    public final Object[] toArray() {
+        Object[] objArr = this.b;
+        int i = this.c;
+        objArr.getClass();
+        int length = objArr.length;
+        if (i <= length) {
+            Object[] copyOfRange = Arrays.copyOfRange(objArr, 0, i);
+            copyOfRange.getClass();
+            return copyOfRange;
+        }
+        throw new IndexOutOfBoundsException("toIndex (" + i + ") is greater than size (" + length + ").");
     }
 
-    public st(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, tg5 tg5Var, int i, String str) {
-        this.a = (byte) 11;
-        this.e = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.h = tL_inputInvoiceSlug;
-        this.n = tg5Var;
-        this.d = i;
-        this.b = str;
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 14);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object obj = this.b[i2];
+            if (obj != this) {
+                sb.append(obj);
+            } else {
+                sb.append("(this Set)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
     }
 
-    public st(ProfileActivity profileActivity, View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
-        this.a = (byte) 16;
-        this.e = profileActivity;
-        this.f = view;
-        this.b = str;
-        this.d = i;
-        this.c = zArr;
-        this.h = strArr;
-        this.n = str2;
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int i = this.c;
+        if (objArr.length < i) {
+            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
+        } else if (objArr.length > i) {
+            objArr[i] = null;
+        }
+        tt.c(0, 0, this.c, this.b, objArr);
+        return objArr;
     }
 }

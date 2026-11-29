@@ -1,28 +1,27 @@
 package defpackage;
-public final class yg2 extends iv5 implements xg2 {
-    public final ah2 e;
 
-    public yg2(ah2 ah2Var) {
-        this.e = ah2Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class yg2 implements fe5 {
+    public final le5 a;
+    public final hh2 b;
+
+    public yg2(hh2 hh2Var, le5 le5Var) {
+        this.b = hh2Var;
+        this.a = le5Var;
     }
 
     @Override
-    public final boolean a(Throwable th) {
-        return j().m(th);
+    public final void f(TLRPC.User user) {
+        this.b.x0(user.id, null, null, null, "", true, 0, false);
     }
 
     @Override
-    public final ev5 getParent() {
-        return j();
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        ((sv5) this.e).i(j());
+    public final void g(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
+        }
+        hh2 hh2Var = this.b;
+        hh2Var.getMessagesController().l(hh2Var.n, hh2Var, arrayList, i, new gx(this, (byte) 6), new u52((byte) 1), null);
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public final class tc0 implements pc0 {
-    public final int a;
-    public final int b;
-    public final int c;
 
-    public tc0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+import android.content.Context;
+public final class tc0 extends dd0 {
+    public final bj4 H;
 
-    @Override
-    public final int getType() {
-        return 1751742049;
+    public tc0(bj4 bj4Var, Context context, wqb wqbVar, wc0 wc0Var) {
+        super(context, wqbVar, wc0Var);
+        this.H = bj4Var;
     }
 }

@@ -1,26 +1,29 @@
 package defpackage;
-
-import org.telegram.ui.Dictation.DictationAsr;
 public final class km3 implements Runnable {
     public final byte a;
-    public final nm3 b;
+    public final a0a b;
+    public final int c;
+    public final String d;
+    public final String e;
 
-    public km3(nm3 nm3Var, byte b) {
-        this.a = b;
-        this.b = nm3Var;
+    public km3(a0a a0aVar, int i, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = a0aVar;
+        this.c = i;
+        this.d = str;
+        this.e = str2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        nm3 nm3Var = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.J(nm3Var);
-                return;
-            default:
-                DictationAsr.J(nm3Var);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.km3.run():void");
+    }
+
+    public km3(a0a a0aVar, String str, int i, String str2, byte b) {
+        this.a = b;
+        this.b = a0aVar;
+        this.d = str;
+        this.c = i;
+        this.e = str2;
     }
 }

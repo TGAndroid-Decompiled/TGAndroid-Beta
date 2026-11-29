@@ -1,115 +1,75 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
-public abstract class s91 implements dx5, Serializable {
-    public static final Object NO_RECEIVER = r91.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient dx5 reflected;
-    private final String signature;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class s91 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final AtomicBoolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
 
-    public s91(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    public s91(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = view;
+        this.b = atomicBoolean;
+        this.d = obj;
+        this.e = obj2;
     }
 
     @Override
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public dx5 compute() {
-        dx5 dx5Var = this.reflected;
-        if (dx5Var == null) {
-            dx5 computeReflected = computeReflected();
-            this.reflected = computeReflected;
-            return computeReflected;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        AtomicBoolean atomicBoolean = this.b;
+        View view = this.c;
+        switch (b) {
+            case 0:
+                FrameLayout frameLayout = (FrameLayout) view;
+                n86 n86Var = (n86) obj2;
+                String str = (String) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
+                frameLayout.setScaleX(abs);
+                frameLayout.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    n86Var.setText(str);
+                    return;
+                }
+                return;
+            default:
+                ImageView imageView = (ImageView) view;
+                boolean[] zArr = (boolean[]) obj2;
+                wqb wqbVar = (wqb) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
+                imageView.setScaleX(abs2);
+                imageView.setScaleY(abs2);
+                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    if (zArr[0]) {
+                        i = brb.Fi;
+                    } else {
+                        i = brb.z6;
+                    }
+                    asb.s(imageView, i, wqbVar, PorterDuff.Mode.SRC_IN);
+                    if (zArr[0]) {
+                        i2 = 2131232837;
+                    } else {
+                        i2 = 2131232838;
+                    }
+                    imageView.setImageResource(i2);
+                    return;
+                }
+                return;
         }
-        return dx5Var;
-    }
-
-    public dx5 computeReflected() {
-        s89.a.getClass();
-        return this;
-    }
-
-    @Override
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public ex5 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
-        }
-        if (this.isTopLevel) {
-            s89.a.getClass();
-            return new pu7(cls);
-        }
-        return s89.a(cls);
-    }
-
-    @Override
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract dx5 getReflected();
-
-    @Override
-    public ix5 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override
-    public jx5 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override
-    public boolean isOpen() {
-        return getReflected().isOpen();
     }
 }

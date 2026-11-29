@@ -1,4 +1,10 @@
 package defpackage;
-public abstract class chb {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+
+import java.util.ArrayList;
+public final class chb {
+    public final ArrayList a;
+
+    public chb(ArrayList arrayList) {
+        this.a = arrayList;
+    }
 }

@@ -1,15 +1,21 @@
 package defpackage;
+public final class ts1 extends ey6 {
+    public final zv1 x;
 
-import org.telegram.tgnet.TLRPC;
-public final class ts1 extends yc8 {
-    public final zu1 a;
-
-    public ts1(zu1 zu1Var) {
-        this.a = zu1Var;
+    public ts1(zv1 zv1Var, wr1 wr1Var, zr1 zr1Var) {
+        super(wr1Var, zr1Var);
+        this.x = zv1Var;
     }
 
     @Override
-    public final fd8 M(r47 r47Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.d7(r47Var, fileLocation, i, z, false);
+    public final void n(int i) {
+        if (this.x.ob) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
+            }
+        }
+        this.b = i;
     }
 }

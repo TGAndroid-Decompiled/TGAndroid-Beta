@@ -69,7 +69,7 @@ public class FileVideoCapturer implements VideoCapturer {
                         }
                         Logging.d("VideoReaderY4M", "Color space: " + str2);
                         if (!str2.equals("420") && !str2.equals("420mpeg2")) {
-                            lq5.j("Does not support any other color space than I420 or I420mpeg2");
+                            no5.i("Does not support any other color space than I420 or I420mpeg2");
                             throw null;
                         } else if (i % 2 != 1 && i2 % 2 != 1) {
                             this.frameWidth = i;
@@ -77,13 +77,13 @@ public class FileVideoCapturer implements VideoCapturer {
                             Logging.d("VideoReaderY4M", "frame dim: (" + i + ", " + i2 + ")");
                             return;
                         } else {
-                            lq5.j("Does not support odd width or height");
+                            no5.i("Does not support odd width or height");
                             throw null;
                         }
                     }
                     sb.append((char) read);
                 } else {
-                    xi4.l(c00.i("Found end of file before end of header for file: ", str));
+                    qj4.k(b10.i("Found end of file before end of header for file: ", str));
                     throw null;
                 }
             }
@@ -123,7 +123,7 @@ public class FileVideoCapturer implements VideoCapturer {
                 }
                 throw new RuntimeException("Frames should be delimited by FRAME plus newline, found delimter was: '" + str + "'");
             } catch (IOException e) {
-                grb.m(e);
+                okb.i(e);
                 return null;
             }
         }

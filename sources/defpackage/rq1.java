@@ -1,14 +1,24 @@
 package defpackage;
-public final class rq1 extends v2d {
-    public final zu1 I;
+public final class rq1 implements ql8 {
+    public boolean a = true;
+    public final x69 b;
 
-    public rq1(zu1 zu1Var, hm1 hm1Var) {
-        super(hm1Var);
-        this.I = zu1Var;
+    public rq1(x69 x69Var) {
+        this.b = x69Var;
     }
 
     @Override
-    public final l2d b(l2d l2dVar) {
-        return this.I.Q6(l2dVar);
+    public final void a(float f, float f2) {
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        x69 x69Var = this.b;
+        if (i == 0 && !this.a) {
+            x69Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            x69Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
+            }
+        }
     }
 }

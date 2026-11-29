@@ -1,3 +1,3 @@
 package defpackage;
-public final class k03 {
+public abstract class k03 {
 }

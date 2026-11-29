@@ -1,32 +1,20 @@
 package defpackage;
+public final class i85 extends yp {
+    public final db5 c;
 
-import android.view.ViewTreeObserver;
-public final class i85 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final j95 b;
-
-    public i85(j95 j95Var, byte b) {
-        this.a = b;
-        this.b = j95Var;
+    public i85(db5 db5Var) {
+        this.c = db5Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        j95 j95Var = this.b;
-        switch (b) {
-            case 0:
-                j95Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                j95Var.T3.h(null);
-                hl.V3(j95Var.e4);
-                j95Var.b.requestLayout();
-                return false;
-            default:
-                j95Var.J1.getViewTreeObserver().removeOnPreDrawListener(this);
-                j95Var.T3.h(null);
-                hl.V3(j95Var.e4);
-                j95Var.b.requestLayout();
-                return false;
+    public final int i(int i) {
+        int size = this.c.g4.e.size();
+        if (size > 1 && size != 2) {
+            if (size != 3 || i == 0 || i == 1) {
+                return 3;
+            }
+            return 6;
         }
+        return 6;
     }
 }

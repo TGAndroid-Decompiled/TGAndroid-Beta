@@ -1,20 +1,23 @@
 package defpackage;
-public final class jr5 implements hx5 {
-    public static final jr5 a = new Object();
-    public static final om8 b = new om8("kotlin.Int", nm8.d);
 
-    @Override
-    public final void b(d30 d30Var, Object obj) {
-        d30Var.d(((Number) obj).intValue());
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class jr5 {
+    public long a;
+    public float b;
+    public float c;
+    public boolean d;
+    public float e;
+    public final RectF f = new RectF();
+    public int g;
+    public final Paint h;
+    public final int i;
 
-    @Override
-    public final Object c(ykf ykfVar) {
-        return Integer.valueOf(ykfVar.d());
-    }
-
-    @Override
-    public final o8a d() {
-        return b;
+    public jr5(int i) {
+        this.i = i;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 }

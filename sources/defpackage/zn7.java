@@ -1,8 +1,16 @@
 package defpackage;
-
-import android.app.Notification;
 public abstract class zn7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addHistoricMessage(message);
+    public static final yn7 a;
+    public static final yn7 b;
+
+    static {
+        dz8 dz8Var = dz8.c;
+        yn7 yn7Var = null;
+        try {
+            yn7Var = (yn7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = yn7Var;
+        b = new Object();
     }
 }

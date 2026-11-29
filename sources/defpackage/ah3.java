@@ -1,40 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class ah3 implements Runnable {
-    public final byte a = 0;
-    public final uj3 b;
-    public final ArrayList c;
-    public final int d;
-    public final boolean e;
-    public final HashSet f;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
+public final class ah3 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Object b;
 
-    public ah3(uj3 uj3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = uj3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public ah3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
+                ch3 ch3Var = (ch3) obj;
+                Dialog dialog = ch3Var.w0;
+                if (dialog != null) {
+                    ch3Var.onDismiss(dialog);
+                    return;
+                }
                 return;
             default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new z48(this, (byte) 14)).setDuration(150L).start();
+                    return;
+                }
                 return;
         }
-    }
-
-    public ah3(uj3 uj3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = uj3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

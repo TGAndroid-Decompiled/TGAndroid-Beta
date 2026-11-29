@@ -1,37 +1,47 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
-public final class pa1 implements SurfaceTexture.OnFrameAvailableListener {
+import android.os.SystemClock;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class pa1 implements VideoSink {
     public final byte a;
-    public final Object b;
+    public final ViewGroup b;
 
-    public pa1(Object obj, byte b) {
+    public pa1(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
-                return;
-            case 1:
-                ((rf4) obj).b(false, true, true);
-                return;
-            case 2:
-                np9 np9Var = (np9) obj;
-                synchronized (np9Var.b) {
-                    np9Var.m = true;
-                    np9Var.b.notifyAll();
+                if (SystemClock.elapsedRealtime() - ((qa1) this.b).r > 1000) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                ((qa1) this.b).r = SystemClock.elapsedRealtime();
+                ((qa1) this.b).s = videoFrame.getRotatedWidth();
+                ((qa1) this.b).w = videoFrame.getRotatedHeight();
+                ((qa1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((qa1) this.b).x) {
+                    ((qa1) this.b).x = true;
+                    hm.c3(((qa1) this.b).y);
+                    return;
                 }
                 return;
             default:
-                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
+                ((vc5) this.b).s = SystemClock.elapsedRealtime();
+                ((vc5) this.b).w = videoFrame.getRotatedWidth();
+                ((vc5) this.b).x = videoFrame.getRotatedHeight();
+                kpc kpcVar = ((vc5) this.b).c;
+                if (kpcVar != null) {
+                    kpcVar.d.onFrame(videoFrame);
+                    return;
+                }
                 return;
         }
     }

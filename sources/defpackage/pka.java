@@ -1,82 +1,111 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Random;
-public final class pka {
-    public final Random a;
-    public final int[] b;
-    public final int[] c;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class pka extends t99 {
+    public final Context c;
+    public final zla d;
 
-    public pka(int[] iArr, Random random) {
-        this.b = iArr;
-        this.a = random;
-        this.c = new int[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            this.c[iArr[i]] = i;
+    public pka(zla zlaVar, Context context) {
+        this.d = zlaVar;
+        this.c = context;
+    }
+
+    @Override
+    public final boolean D(xa9 xa9Var) {
+        ola[] olaVarArr = this.d.w1;
+        if (olaVarArr[5].a.size() == 0 && !olaVarArr[5].g) {
+            return false;
         }
+        return true;
     }
 
-    public final pka a() {
-        return new pka(new Random(this.a.nextLong()));
-    }
-
-    public final pka b(int i, int i2) {
-        int[] iArr;
-        Random random;
-        int[] iArr2 = new int[i2];
-        int[] iArr3 = new int[i2];
-        int i3 = 0;
-        while (true) {
-            iArr = this.b;
-            random = this.a;
-            if (i3 >= i2) {
-                break;
-            }
-            iArr2[i3] = random.nextInt(iArr.length + 1);
-            int i4 = i3 + 1;
-            int nextInt = random.nextInt(i4);
-            iArr3[i3] = iArr3[nextInt];
-            iArr3[nextInt] = i3 + i;
-            i3 = i4;
+    @Override
+    public final int b() {
+        ola[] olaVarArr = this.d.w1;
+        if (olaVarArr[5].a.size() == 0 && !olaVarArr[5].g) {
+            return 1;
         }
-        Arrays.sort(iArr2);
-        int[] iArr4 = new int[iArr.length + i2];
-        int i5 = 0;
-        int i6 = 0;
-        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
-            if (i5 < i2 && i6 == iArr2[i5]) {
-                iArr4[i7] = iArr3[i5];
-                i5++;
-            } else {
-                int i8 = i6 + 1;
-                int i9 = iArr[i6];
-                iArr4[i7] = i9;
-                if (i9 >= i) {
-                    iArr4[i7] = i9 + i2;
-                }
-                i6 = i8;
-            }
-        }
-        return new pka(iArr4, new Random(random.nextLong()));
+        return olaVarArr[5].a.size();
     }
 
-    public final int c() {
-        return this.b.length;
+    @Override
+    public final long c(int i) {
+        return i;
     }
 
+    @Override
     public final int d(int i) {
-        int i2 = this.c[i] - 1;
-        if (i2 < 0) {
-            return -1;
+        ola[] olaVarArr = this.d.w1;
+        if (olaVarArr[5].a.size() == 0 && !olaVarArr[5].g) {
+            return 11;
         }
-        return this.b[i2];
+        return 12;
     }
 
-    public pka() {
-        this(new Random());
+    @Override
+    public final void t(xa9 xa9Var, int i) {
+        char c;
+        if (xa9Var.f == 12) {
+            zla zlaVar = this.d;
+            s67 s67Var = (s67) zlaVar.w1[5].a.get(i);
+            TLRPC.Document F0 = s67Var.F0();
+            if (F0 != null) {
+                View view = xa9Var.a;
+                if (view instanceof by2) {
+                    by2 by2Var = (by2) view;
+                    by2Var.d(s67Var.k.date, s67Var, F0);
+                    boolean z = false;
+                    if (zlaVar.F1) {
+                        SparseArray[] sparseArrayArr = zlaVar.c1;
+                        if (s67.B0(s67Var.k) == zlaVar.m1) {
+                            c = 0;
+                        } else {
+                            c = 1;
+                        }
+                        if (sparseArrayArr[c].indexOfKey(s67Var.e1()) >= 0) {
+                            z = true;
+                        }
+                        by2Var.c(z, !zlaVar.e1);
+                        return;
+                    }
+                    by2Var.c(false, !zlaVar.e1);
+                }
+            }
+        }
     }
 
-    public pka(Random random) {
-        this(new int[0], random);
+    @Override
+    public final xa9 x(ViewGroup viewGroup, int i) {
+        zla zlaVar = this.d;
+        wqb wqbVar = zlaVar.I1;
+        Context context = this.c;
+        if (i == 11) {
+            cj G = zla.G(5, zlaVar.m1, wqbVar, context);
+            G.setLayoutParams(new ja9(-1, -1));
+            return new xa9(G);
+        }
+        by2 by2Var = new by2(wqbVar, context, true);
+        by2Var.setCanPreviewGif(true);
+        return new xa9(by2Var);
+    }
+
+    @Override
+    public final void y(xa9 xa9Var) {
+        View view = xa9Var.a;
+        if (view instanceof by2) {
+            ImageReceiver photoImage = ((by2) view).getPhotoImage();
+            if (this.d.n0[0].F == 5) {
+                photoImage.u0 = true;
+                photoImage.w0(false);
+                return;
+            }
+            photoImage.u0 = false;
+            photoImage.x0();
+        }
     }
 }

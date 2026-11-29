@@ -1,100 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 public abstract class nte {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        int i;
-        if (!z) {
-            i = 2130968755;
-        } else {
-            i = 2130968615;
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        if (it.hasNext()) {
+            return it.next();
         }
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, i));
-        if (g(contextThemeWrapper, 2130968876) != 0) {
-            return new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper));
-        }
-        return contextThemeWrapper;
+        return str;
     }
 
-    public static int b(Context context) {
-        if (vm2.g(-1, f(context, 2130968731)) >= 3.0d) {
-            return -1;
-        }
-        return -570425344;
-    }
-
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(16842803, typedValue, true)) {
-            return typedValue.getFloat();
-        }
-        return 0.5f;
-    }
-
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = yqd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        obtainStyledAttributes.recycle();
-        return a;
-    }
-
-    public static int e(Context context) {
-        if (h(context)) {
-            if (b(context) == -570425344) {
-                return 2131755314;
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (iterable instanceof List) {
+            List list = (List) iterable;
+            if (!list.isEmpty()) {
+                return bq1.m(1, list);
             }
-            return 2131755315;
-        } else if (b(context) == -570425344) {
-            return 2131755316;
-        } else {
-            return 2131755313;
+            no5.n();
+            return null;
         }
+        Iterator it = iterable.iterator();
+        do {
+            next = it.next();
+        } while (it.hasNext());
+        return next;
     }
 
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        if (typedValue.resourceId != 0) {
-            return context.getResources().getColor(typedValue.resourceId);
+    public static void c(List list, bm8 bm8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (bm8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
         }
-        return typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
         }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(2130968817, typedValue, true) && typedValue.data != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        int i;
-        if (!progressBar.isIndeterminate()) {
-            return;
-        }
-        if (h(context)) {
-            i = 2131099757;
-        } else {
-            i = 2131099756;
-        }
-        progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(i), PorterDuff.Mode.SRC_IN);
     }
 }

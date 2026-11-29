@@ -1,39 +1,26 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
-public final class rt0 implements View.OnFocusChangeListener {
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class rt0 implements kfc {
     public final byte a;
-    public final Object b;
-    public final EditTextBoldCursor c;
+    public final au0 b;
 
-    public rt0(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public rt0(au0 au0Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = editTextBoldCursor;
+        this.b = au0Var;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        Object obj = this.b;
-        switch (b) {
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                ((lu7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            case 1:
-                ((lu7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                return;
-            case 2:
-                ((lu7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                this.b.p0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
                 return;
             default:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((ok2) editTextBoldCursor);
-                passcodeActivity.w.setDispatchBackWhenEmpty(true);
+                ncc nccVar = (ncc) obj2;
+                this.b.o0((ArrayList) obj);
                 return;
         }
     }

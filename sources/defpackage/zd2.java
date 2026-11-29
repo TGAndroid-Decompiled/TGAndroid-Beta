@@ -1,87 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.WallpapersListActivity;
-public final class zd2 implements View.OnClickListener {
-    public final byte a;
-    public final oe2 b;
+import android.os.SystemClock;
+import org.telegram.tgnet.TLRPC;
+public final class zd2 implements Runnable {
+    public final be2 a;
 
-    public zd2(oe2 oe2Var, byte b) {
-        this.a = b;
-        this.b = oe2Var;
+    public zd2(be2 be2Var) {
+        this.a = be2Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        oe2 oe2Var = this.b;
-        switch (b) {
-            case 0:
-                n12 n12Var = oe2Var.R1;
-                f12 f12Var = n12Var.v2;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = n12Var.d2;
-                in inVar = oe2Var.T1;
-                if (f12Var == chatAttachAlertPhotoLayout) {
-                    inVar.setText(ob6.M0(2131752103, null));
-                    n12 n12Var2 = oe2Var.R1;
-                    if (n12Var2.l2 == null) {
-                        Context context = n12Var2.getContext();
-                        vnb vnbVar = n12Var2.J0;
-                        ?? f12Var2 = new f12(n12Var2, vnbVar, context);
-                        f12Var2.r = hl.L(80.0f);
-                        f12Var2.x = (byte) 3;
-                        gu guVar = new gu(f12Var2, context, vnbVar, (byte) 7);
-                        f12Var2.n = guVar;
-                        ly0 ly0Var = new ly0(f12Var2, context);
-                        f12Var2.w = ly0Var;
-                        guVar.setAdapter(ly0Var);
-                        guVar.setClipToPadding(false);
-                        guVar.setItemAnimator(null);
-                        guVar.setLayoutAnimation(null);
-                        guVar.setVerticalScrollBarEnabled(false);
-                        yob.l(guVar, 21, aob.A5, vnbVar);
-                        f12Var2.addView(guVar, tre.c(-1.0f, -1));
-                        guVar.setOnScrollListener(new y(f12Var2, (byte) 17));
-                        ar0 ar0Var = new ar0(f12Var2, f12Var2.r, (byte) 1);
-                        f12Var2.s = ar0Var;
-                        ar0Var.O = new ar1(f12Var2, (byte) 1);
-                        guVar.setLayoutManager(ar0Var);
-                        n12Var2.l2 = f12Var2;
-                        f12Var2.setDelegate(new hw(n12Var2, (byte) 4));
+    public final void run() {
+        int i;
+        be2 be2Var = this.a;
+        zj6 zj6Var = be2Var.P;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i2 = 0;
+        boolean z = false;
+        while (i2 < zj6Var.m()) {
+            long j = zj6Var.j(i2);
+            if (uptimeMillis - ((TLRPC.GroupCallParticipant) zj6Var.f(j)).lastSpeakTime >= 500) {
+                zj6Var.l(j);
+                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                k5 k5Var = be2Var.C;
+                String str = null;
+                if (i3 > 0) {
+                    TLRPC.User Y1 = ye7.t1(k5Var.a).Y1(Long.valueOf(j));
+                    StringBuilder o = um8.o(j, "remove from speaking ", " ");
+                    if (Y1 != null) {
+                        str = Y1.first_name;
                     }
-                    n12Var2.B1(n12Var2.l2);
-                    m22 m22Var = oe2Var.R1.l2;
-                    boolean z = oe2Var.G1;
-                    ly0 ly0Var2 = m22Var.w;
-                    ((ArrayList) ly0Var2.e).clear();
-                    WallpapersListActivity.A0((ArrayList) ly0Var2.e, z);
-                    ly0Var2.f();
-                    return;
+                    ht2.x(o, str, "GroupCall");
+                    i = i2;
+                } else {
+                    i = i2;
+                    TLRPC.Chat N0 = ye7.t1(k5Var.a).N0(Long.valueOf(-j));
+                    StringBuilder o2 = um8.o(j, "remove from speaking ", " ");
+                    if (N0 != null) {
+                        str = N0.title;
+                    }
+                    ht2.x(o2, str, "GroupCall");
                 }
-                inVar.setText(ob6.M0(2131745265, null));
-                n12 n12Var3 = oe2Var.R1;
-                n12Var3.B1(n12Var3.d2);
-                return;
-            case 1:
-                if (oe2Var.K0()) {
-                    oe2Var.O0(true);
-                    oe2Var.V0(true);
-                    return;
-                }
-                oe2Var.dismiss();
-                return;
-            case 2:
-                if (oe2Var.M1 == null) {
-                    oe2Var.Q0(!oe2Var.G1);
-                    return;
-                }
-                return;
-            default:
-                oe2Var.F0(false);
-                return;
+                i2 = i - 1;
+                z = true;
+            }
+            i2++;
+        }
+        if (zj6Var.m() > 0) {
+            hm.d3(be2Var.Q, 550L);
+        }
+        if (z) {
+            op7.f(be2Var.C.a).k(op7.x2, Long.valueOf(be2Var.c), Long.valueOf(be2Var.b.id), Boolean.FALSE);
         }
     }
 }

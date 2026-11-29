@@ -1,60 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class pl4 extends FrameLayout {
-    public final byte a;
-    public final xl4 b;
+import android.os.Build;
+import android.util.SparseBooleanArray;
+public final class pl4 {
+    public final SparseBooleanArray a;
 
-    public pl4(xl4 xl4Var, Activity activity, byte b) {
-        super(activity);
-        this.a = b;
-        this.b = xl4Var;
+    public pl4(SparseBooleanArray sparseBooleanArray) {
+        this.a = sparseBooleanArray;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.dispatchDraw(canvas);
-                xl4 xl4Var = this.b;
-                cz9 cz9Var = xl4Var.J;
-                if (cz9Var != null && cz9Var.a()) {
-                    xl4Var.J.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    xl4Var.J.draw(canvas);
-                    return;
+    public final int a(int i) {
+        SparseBooleanArray sparseBooleanArray = this.a;
+        kze.j(i, sparseBooleanArray.size());
+        return sparseBooleanArray.keyAt(i);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof pl4) {
+                pl4 pl4Var = (pl4) obj;
+                SparseBooleanArray sparseBooleanArray = pl4Var.a;
+                int i = Build.VERSION.SDK_INT;
+                SparseBooleanArray sparseBooleanArray2 = this.a;
+                if (i < 24) {
+                    if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
+                        for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
+                            if (a(i2) == pl4Var.a(i2)) {
+                            }
+                        }
+                        return true;
+                    }
+                } else {
+                    return sparseBooleanArray2.equals(sparseBooleanArray);
                 }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pl4.dispatchTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                xl4 xl4Var = this.b;
-                rec recVar = xl4Var.I;
-                if (recVar.j) {
-                    recVar.setBounds(getLeft(), getTop(), getRight(), getBottom());
-                    recVar.draw(canvas);
-                }
-                canvas.save();
-                canvas.translate(getLeft(), getTop());
-                xl4Var.b.v0(canvas, getRight() - getLeft(), getBottom() - getTop());
-                canvas.restore();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        SparseBooleanArray sparseBooleanArray = this.a;
+        if (i < 24) {
+            int size = sparseBooleanArray.size();
+            for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+                size = (size * 31) + a(i2);
+            }
+            return size;
         }
+        return sparseBooleanArray.hashCode();
     }
 }

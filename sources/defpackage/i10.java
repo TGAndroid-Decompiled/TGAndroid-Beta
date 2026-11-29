@@ -1,195 +1,348 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-public final class i10 implements qs3 {
-    public final byte a;
-    public final Object b;
+import android.app.RemoteInput;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.icu.text.DateFormat;
+import android.icu.util.TimeZone;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.os.Build;
+import android.os.Looper;
+import android.view.MenuItem;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.Locale;
+import org.json.JSONObject;
+public abstract class i10 {
+    public static AudioManager a;
 
-    public i10(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static void a(AudioManager audioManager, f10 f10Var) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            Object obj = f10Var.f;
+            obj.getClass();
+            audioManager.abandonAudioFocusRequest((AudioFocusRequest) obj);
+            return;
+        }
+        audioManager.abandonAudioFocus(f10Var.b);
     }
 
-    @Override
-    public final void a(vpa vpaVar, float f, float f2) {
+    public static Icon b(Bitmap bitmap) {
+        return Icon.createWithAdaptiveBitmap(bitmap);
+    }
+
+    public static DateFormat c(JSONObject jSONObject, String str, Locale locale) {
+        boolean z;
         int i;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((j20) obj).M1.setBufferedProgress(f / 1000.0f);
-                return;
-            case 1:
-                v21 v21Var = (v21) obj;
-                v21Var.p = (int) f;
-                v21Var.l();
-                return;
-            case 2:
-                if (Math.abs(f) > ((z11) obj).getWidth()) {
-                    vpaVar.d();
-                    return;
+        boolean z2;
+        DateFormat dateFormat;
+        String str2;
+        String str3;
+        String str4;
+        String str5;
+        String str6;
+        String str7;
+        String optString = jSONObject.optString("dateStyle");
+        optString.getClass();
+        int i2 = 2;
+        boolean z3 = true;
+        switch (optString.hashCode()) {
+            case -1078030475:
+                if (optString.equals("medium")) {
+                    z = false;
+                    break;
                 }
-                return;
-            case 3:
-                n12 n12Var = (n12) ((v02) obj).d;
-                f12 f12Var = n12Var.w2;
-                if (f12Var == n12Var.g2 || f12Var == n12Var.h2 || (n12Var.z1 && n12Var.q3 != null)) {
-                    n12Var.L1(1);
+                z = true;
+                break;
+            case 3154575:
+                if (optString.equals("full")) {
+                    z = true;
+                    break;
                 }
-                n12Var.w2.m(n12Var.i4);
-                n12Var.X0.g();
-                n12Var.b.invalidate();
-                return;
-            case 4:
-                h42 h42Var = (h42) obj;
-                h42Var.n0 = f;
-                h42Var.l0();
-                return;
-            case 5:
-                ll4 ll4Var = (ll4) obj;
-                float f3 = f / 1000.0f;
-                tt ttVar = ll4Var.a;
-                ttVar.setPivotX(hl.L(28.0f));
-                ttVar.setPivotY(hl.L(28.0f));
-                ttVar.setScaleX(f3);
-                ttVar.setScaleY(f3);
-                ttVar.setAlpha(ete.a(f3, 0.0f, 1.0f));
-                ll4Var.invalidate();
-                return;
-            case 6:
-                wy5 wy5Var = (wy5) obj;
-                float f4 = f / 1000.0f;
-                wy5Var.n1 = f4;
-                zv7 zv7Var = wy5Var.f1;
-                zv7Var.setAlpha(f4);
-                zv7Var.invalidate();
-                wy5Var.N0.invalidate();
-                wy5Var.e1.getTypefaceCell().setAlpha(1.0f - wy5Var.n1);
-                return;
-            case 7:
-                eh6 eh6Var = ((qh6) obj).c0;
-                if (eh6Var != null) {
-                    int i2 = eh6.G;
-                    View view = eh6Var.c;
-                    ViewGroup viewGroup = eh6Var.b;
-                    PointF pointF = eh6Var.E;
-                    yic.b(view, viewGroup, pointF);
-                    zp4 zp4Var = eh6Var.h;
-                    zp4Var.setTranslationX(pointF.x);
-                    zp4Var.setTranslationY(pointF.y);
-                    eh6Var.requestLayout();
-                    return;
+                z = true;
+                break;
+            case 3327612:
+                if (optString.equals("long")) {
+                    z = true;
+                    break;
                 }
-                return;
-            case 8:
-                km7 km7Var = (km7) obj;
-                km7Var.a = f;
-                km7Var.d.y0();
-                return;
-            case 9:
-                dx7 dx7Var = (dx7) obj;
-                float f5 = f / 1000.0f;
-                dx7Var.d1 = f5;
-                zv7 zv7Var2 = dx7Var.W0;
-                zv7Var2.setAlpha(f5);
-                zv7Var2.invalidate();
-                dx7Var.E0.invalidate();
-                dx7Var.V0.getTypefaceCell().setAlpha(1.0f - dx7Var.d1);
-                return;
-            case 10:
-                ((ih7) obj).x();
-                return;
-            case 11:
-                w28 w28Var = (w28) obj;
-                float f6 = f / 100.0f;
-                w28Var.b = f6;
-                TextView textView = w28Var.d.V;
-                if (textView != null) {
-                    textView.setAlpha((f6 * 0.2f) + 0.8f);
+                z = true;
+                break;
+            case 109413500:
+                if (optString.equals("short")) {
+                    z = true;
+                    break;
                 }
-                w28Var.invalidate();
-                return;
-            case 12:
-                tc8 tc8Var = (tc8) obj;
-                tc8Var.c0 = f;
-                tc8Var.e0 = f2;
-                tc8Var.G();
-                return;
-            case 13:
-                kd8 kd8Var = (kd8) obj;
-                if (kd8Var.e > kd8Var.f) {
-                    i = hl.L(48.0f);
-                } else {
-                    i = 0;
-                }
-                sfc sfcVar = kd8Var.s.q3;
-                int measuredHeight = kd8Var.getMeasuredHeight();
-                sfcVar.h = (int) (((kd8Var.getMeasuredWidth() - hl.L(16.0f)) - f) - i);
-                sfcVar.i = measuredHeight;
-                View view2 = sfcVar.v;
-                if (view2 != null) {
-                    view2.invalidate();
-                    return;
-                }
-                return;
-            case 14:
-                li3 li3Var = (li3) obj;
-                li3Var.E = f / 1000.0f;
-                li3Var.invalidate();
-                return;
-            case 15:
-                ((dr9) obj).k(f);
-                return;
-            case 16:
-                ey9 ey9Var = (ey9) obj;
-                sfc sfcVar2 = ey9Var.r.P;
-                int measuredHeight2 = ey9Var.getMeasuredHeight();
-                sfcVar2.h = (int) (((ey9Var.getMeasuredWidth() - hl.L(16.0f)) - f) - 0.0f);
-                sfcVar2.i = measuredHeight2;
-                View view3 = sfcVar2.v;
-                if (view3 != null) {
-                    view3.invalidate();
-                    return;
-                }
-                return;
-            case 17:
-                nea neaVar = (nea) obj;
-                float f7 = f / 1000.0f;
-                ema emaVar = neaVar.c;
-                emaVar.setAlpha(f7);
-                c19 c19Var = neaVar.b;
-                float f8 = 1.0f - f7;
-                c19Var.setAlpha(f8);
-                emaVar.setTranslationX(f8 * (-hl.L(10.0f)));
-                c19Var.setTranslationX(f7 * hl.L(10.0f));
-                return;
-            case 18:
-                g7b g7bVar = (g7b) obj;
-                g7bVar.d0 = f;
-                g7bVar.f0 = f2;
-                return;
-            case 19:
-                l2c l2cVar = (l2c) obj;
-                l2cVar.H = f;
-                l2cVar.c();
-                return;
-            case 20:
-                itc itcVar = (itc) obj;
-                itcVar.e = f;
-                itcVar.setScaleX(f);
-                itcVar.setScaleY(f);
-                return;
-            case 21:
-                euc eucVar = (euc) obj;
-                eucVar.c0 = f;
-                eucVar.G0();
-                return;
+                z = true;
+                break;
             default:
-                ((duc) obj).d.setConversionWobble(f);
-                return;
+                z = true;
+                break;
         }
+        switch (z) {
+            case false:
+                i = 2;
+                break;
+            case true:
+                i = 0;
+                break;
+            case true:
+                i = 1;
+                break;
+            case true:
+                i = 3;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        String optString2 = jSONObject.optString("timeStyle");
+        optString2.getClass();
+        switch (optString2.hashCode()) {
+            case -1078030475:
+                if (optString2.equals("medium")) {
+                    z2 = false;
+                    break;
+                }
+                z2 = true;
+                break;
+            case 3154575:
+                if (optString2.equals("full")) {
+                    z2 = true;
+                    break;
+                }
+                z2 = true;
+                break;
+            case 3327612:
+                if (optString2.equals("long")) {
+                    z2 = true;
+                    break;
+                }
+                z2 = true;
+                break;
+            case 109413500:
+                if (optString2.equals("short")) {
+                    z2 = true;
+                    break;
+                }
+                z2 = true;
+                break;
+            default:
+                z2 = true;
+                break;
+        }
+        switch (z2) {
+            case false:
+                break;
+            case true:
+                i2 = 0;
+                break;
+            case true:
+                i2 = 1;
+                break;
+            case true:
+                i2 = 3;
+                break;
+            default:
+                i2 = -1;
+                break;
+        }
+        if (i >= 0) {
+            if (i2 >= 0) {
+                dateFormat = DateFormat.getDateTimeInstance(i, i2, locale);
+            } else {
+                dateFormat = DateFormat.getDateInstance(i, locale);
+            }
+        } else if (i2 >= 0) {
+            dateFormat = DateFormat.getTimeInstance(i2, locale);
+        } else {
+            dateFormat = null;
+        }
+        if (dateFormat == null) {
+            StringBuilder sb = new StringBuilder();
+            String optString3 = jSONObject.optString("era");
+            if (!optString3.isEmpty()) {
+                if (optString3.equals("long")) {
+                    str7 = "GGGG";
+                } else if (optString3.equals("narrow")) {
+                    str7 = "GGGGG";
+                } else {
+                    str7 = "G";
+                }
+                sb.append(str7);
+            }
+            String optString4 = jSONObject.optString("year");
+            if (!optString4.isEmpty()) {
+                if (optString4.equals("2-digit")) {
+                    str6 = "yy";
+                } else {
+                    str6 = "y";
+                }
+                sb.append(str6);
+            }
+            String optString5 = jSONObject.optString("month");
+            if (!optString5.isEmpty()) {
+                if (optString5.equals("long")) {
+                    str5 = "MMMM";
+                } else if (optString5.equals("short")) {
+                    str5 = "MMM";
+                } else if (optString5.equals("narrow")) {
+                    str5 = "MMMMM";
+                } else if (optString5.equals("2-digit")) {
+                    str5 = "MM";
+                } else {
+                    str5 = "M";
+                }
+                sb.append(str5);
+            }
+            String optString6 = jSONObject.optString("weekday");
+            if (!optString6.isEmpty()) {
+                if (optString6.equals("long")) {
+                    str4 = "EEEE";
+                } else if (optString6.equals("narrow")) {
+                    str4 = "EEEEE";
+                } else {
+                    str4 = "EEE";
+                }
+                sb.append(str4);
+            }
+            String optString7 = jSONObject.optString("day");
+            if (!optString7.isEmpty()) {
+                if (optString7.equals("2-digit")) {
+                    str3 = "dd";
+                } else {
+                    str3 = "d";
+                }
+                sb.append(str3);
+            }
+            String optString8 = jSONObject.optString("hour");
+            if (!optString8.isEmpty()) {
+                sb.append(f(jSONObject, optString8.equals("2-digit")));
+            }
+            if (jSONObject.has("minute")) {
+                sb.append("mm");
+            }
+            if (jSONObject.has("second")) {
+                sb.append("ss");
+            }
+            if (sb.length() == 0) {
+                boolean equals = str.equals("toLocaleTimeString");
+                if (!str.equals("toLocaleTimeString") && !str.equals("toLocaleString")) {
+                    z3 = false;
+                }
+                if (!equals) {
+                    sb.append("yMd");
+                }
+                if (z3) {
+                    sb.append(f(jSONObject, false));
+                    sb.append("mmss");
+                }
+            }
+            String optString9 = jSONObject.optString("timeZoneName");
+            if (!optString9.isEmpty()) {
+                if (optString9.equals("long")) {
+                    str2 = "zzzz";
+                } else {
+                    str2 = "z";
+                }
+                sb.append(str2);
+            }
+            dateFormat = DateFormat.getInstanceForSkeleton(sb.toString(), locale);
+        }
+        String optString10 = jSONObject.optString("timeZone");
+        if (!optString10.isEmpty()) {
+            dateFormat.setTimeZone(TimeZone.getTimeZone(optString10));
+        }
+        return dateFormat;
+    }
+
+    public static java.lang.String d(java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i10.d(java.lang.String):java.lang.String");
+    }
+
+    public static synchronized AudioManager e(Context context) {
+        synchronized (i10.class) {
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                a = null;
+            }
+            AudioManager audioManager = a;
+            if (audioManager != null) {
+                return audioManager;
+            }
+            Looper myLooper = Looper.myLooper();
+            if (myLooper != null && myLooper != Looper.getMainLooper()) {
+                us2 us2Var = new us2();
+                re0.a().execute(new bg2(applicationContext, us2Var, (byte) 29));
+                us2Var.b();
+                AudioManager audioManager2 = a;
+                audioManager2.getClass();
+                return audioManager2;
+            }
+            AudioManager audioManager3 = (AudioManager) applicationContext.getSystemService("audio");
+            a = audioManager3;
+            audioManager3.getClass();
+            return audioManager3;
+        }
+    }
+
+    public static java.lang.String f(org.json.JSONObject r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i10.f(org.json.JSONObject, boolean):java.lang.String");
+    }
+
+    public static boolean g(File file, File file2) {
+        try {
+            Files.move(file.toPath(), file2.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            return true;
+        } catch (IOException unused) {
+            return false;
+        }
+    }
+
+    public static Intent h(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
+        if ((i & 4) != 0) {
+            return context.registerReceiver(broadcastReceiver, intentFilter, rs.l(context), null);
+        }
+        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i & 1);
+    }
+
+    public static int i(android.media.AudioManager r4, defpackage.f10 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i10.i(android.media.AudioManager, f10):int");
+    }
+
+    public static void j(RemoteInput.Builder builder, String str) {
+        builder.setAllowDataType(str, true);
+    }
+
+    public static void k(MenuItem menuItem, char c, int i) {
+        menuItem.setAlphabeticShortcut(c, i);
+    }
+
+    public static void l(MenuItem menuItem, CharSequence charSequence) {
+        menuItem.setContentDescription(charSequence);
+    }
+
+    public static void m(MenuItem menuItem, ColorStateList colorStateList) {
+        menuItem.setIconTintList(colorStateList);
+    }
+
+    public static void n(MenuItem menuItem, PorterDuff.Mode mode) {
+        menuItem.setIconTintMode(mode);
+    }
+
+    public static void o(MenuItem menuItem, char c, int i) {
+        menuItem.setNumericShortcut(c, i);
+    }
+
+    public static void p(MenuItem menuItem, CharSequence charSequence) {
+        menuItem.setTooltipText(charSequence);
     }
 }

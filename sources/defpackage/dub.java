@@ -1,42 +1,63 @@
 package defpackage;
 
-import java.util.Locale;
-public enum dub extends rwb {
-    public dub() {
-        super("RcdataLessthanSign", 10);
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class dub extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
+
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+        this.c = z2;
     }
 
     @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        String str;
-        if (ik1Var.m('/')) {
-            bubVar.e();
-            bubVar.a(rwb.w);
-            return;
-        }
-        if (ik1Var.o() && bubVar.o != null) {
-            String str2 = "</" + bubVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str2.toLowerCase(locale);
-            String upperCase = str2.toUpperCase(locale);
-            if (ik1Var.p(lowerCase) <= -1 && ik1Var.p(upperCase) <= -1) {
-                wtb d = bubVar.d(false);
-                String str3 = bubVar.o;
-                d.e = str3;
-                if (str3 != null) {
-                    str = str3.toLowerCase(locale);
-                } else {
-                    str = "";
-                }
-                d.f = str;
-                bubVar.i = d;
-                bubVar.k();
-                ik1Var.q();
-                bubVar.c = rwb.a;
-                return;
+    public final void onDraw(Canvas canvas) {
+        float L;
+        int i;
+        if (this.c) {
+            if (nd6.a0) {
+                L = 0.0f;
+            } else {
+                L = hm.L(20.0f);
             }
+            float f = L;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (nd6.a0) {
+                i = hm.L(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, brb.j0);
         }
-        bubVar.h("<");
-        bubVar.c = rwb.c;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(50.0f) + (this.c ? 1 : 0), 1073741824));
+    }
+
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
     }
 }

@@ -1,26 +1,39 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoAds;
-public final class dec implements Runnable {
-    public final byte a;
-    public final VideoAds b;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
+public final class dec extends iv3 {
+    public final byte F;
+    public final UserInfoActivity G;
 
-    public dec(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
+    public dec(UserInfoActivity userInfoActivity, Context context, String str, int i, wqb wqbVar) {
+        super(context, str, true, false, i, wqbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
         switch (b) {
             case 0:
-                VideoAds.k(videoAds);
+                userInfoActivity.f0(true);
+                return;
+            case 1:
+                userInfoActivity.f0(true);
                 return;
             default:
-                VideoAds.n(videoAds);
+                userInfoActivity.f0(true);
+                userInfoActivity.j0();
                 return;
         }
+    }
+
+    public dec(UserInfoActivity userInfoActivity, Context context, String str, wqb wqbVar, byte b) {
+        super(context, str, false, false, -1, wqbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

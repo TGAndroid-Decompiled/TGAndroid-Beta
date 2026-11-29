@@ -1,63 +1,75 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class wp7 {
-    public final int a;
+import android.app.Notification;
+import java.util.ArrayList;
+public final class wp7 extends kq7 {
+    public final byte e;
+    public Object f;
 
-    public wp7(int i) {
-        this.a = i;
-    }
-
-    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
-    }
-
-    public final SharedPreferences b() {
-        return uc7.s1(this.a).X3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = ip7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains(str + p)) {
-            return qu6.g(str, p, b(), i);
+    public wp7(byte b) {
+        this.e = b;
+        switch (b) {
+            case 1:
+                this.f = new ArrayList();
+                return;
+            default:
+                return;
         }
-        return qu6.g(str, ip7.p(j, 0L, true), b(), i);
     }
 
-    public final long d(long j, long j2) {
-        String p = ip7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains("sound_document_id_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getLong("sound_document_id_" + p, 0L);
+    @Override
+    public final void b(q41 q41Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) q41Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    return;
+                }
+                return;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) q41Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                return;
         }
-        String p2 = ip7.p(j, 0L, true);
-        SharedPreferences b3 = b();
-        return b3.getLong("sound_document_id_" + p2, 0L);
     }
 
-    public final boolean e(long j, long j2) {
-        String p = ip7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("custom_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getBoolean("custom_" + p, false);
+    @Override
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
         }
-        String p2 = ip7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getBoolean("custom_" + p2, false);
     }
 
-    public final String f(long j, long j2) {
-        String p = ip7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("sound_path_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getString("sound_path_" + p, null);
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(bq7.c(str));
         }
-        String p2 = ip7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getString("sound_path_" + p2, null);
+    }
+
+    public final void e(String str) {
+        this.f = bq7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = bq7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = bq7.c(str);
+        this.d = true;
     }
 }

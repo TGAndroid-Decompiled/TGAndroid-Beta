@@ -1,118 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class xwc extends h44 {
-    public final ld6 s0;
-    public boolean t0;
-    public int u0;
-    public int v0;
-    public final vwc w0;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class xwc implements Runnable {
+    public final byte a;
+    public final jxc b;
 
-    public xwc(Context context, PointF pointF, int i, vwc vwcVar, float f, int i2) {
-        super(context, pointF);
-        ld6 ld6Var = new ld6(context, f);
-        this.s0 = ld6Var;
-        ld6Var.setMaxWidth(i2);
-        ld6Var.e(0, this.u0);
-        this.w0 = vwcVar;
-        String str = vwcVar.c;
-        String a = vwcVar.a();
-        ld6Var.d(i, str);
-        ld6Var.setText(a);
-        m();
-        addView(ld6Var, tre.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public xwc(jxc jxcVar, byte b) {
+        this.a = b;
+        this.b = jxcVar;
     }
 
     @Override
-    public final g44 a() {
-        return new r66(this, getContext());
-    }
-
-    public int getColor() {
-        return this.u0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override
-    public a69 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        jxc jxcVar = this.b;
+        switch (b) {
+            case 0:
+                if (jxcVar.J && (editTextBoldCursor = jxcVar.I) != null && editTextBoldCursor.isAttachedToWindow() && jxcVar.I.hasWindowFocus()) {
+                    jxcVar.I.requestFocus();
+                    if (hm.E3(jxcVar.I)) {
+                        jxcVar.J = false;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                float f = jxcVar.c0;
+                if (f < 1.0f && jxcVar.b0 == null) {
+                    qsa qsaVar = new qsa(new bm4(f));
+                    jxcVar.b0 = qsaVar;
+                    rsa rsaVar = new rsa(1.0f);
+                    rsaVar.a(0.55f);
+                    rsaVar.b(65.0f);
+                    qsaVar.m = rsaVar;
+                    jxcVar.b0.f(0.001f);
+                    jxcVar.b0.b(new h20(jxcVar, (byte) 21));
+                    jxcVar.b0.a(new hx0(jxcVar, (byte) 14));
+                    jxcVar.b0.h();
+                    return;
+                }
+                return;
+            case 2:
+                jxcVar.e0.setLoading(false);
+                return;
+            case 3:
+                jxcVar.e0.setLoading(false);
+                return;
+            case 4:
+                jxcVar.v0();
+                return;
+            case 5:
+                jxcVar.presentFragment(zv1.ha(jxcVar.f.id));
+                return;
+            default:
+                ht2.v(null, 2131742820, d41.b0(jxcVar), 2131623994, 36);
+                return;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float L = (hl.L(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float L2 = (hl.L(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = uh9.e(L, 2.0f, getPositionX(), scaleX);
-        return new a69(e, uh9.e(L2, 2.0f, getPositionY(), scaleX), ((L * scaleX) + e) - e, L2 * scaleX);
-    }
-
-    @Override
-    public float getStickyPaddingBottom() {
-        return this.s0.K;
-    }
-
-    @Override
-    public float getStickyPaddingLeft() {
-        return this.s0.J;
-    }
-
-    @Override
-    public float getStickyPaddingRight() {
-        return this.s0.J;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.s0.K;
-    }
-
-    public int getType() {
-        return this.v0;
-    }
-
-    public int getTypesCount() {
-        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.t0 = true;
-        this.u0 = i;
-    }
-
-    @Override
-    public void setIsVideo(boolean z) {
-        this.s0.setIsVideo(true);
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.v0 = i;
-        this.s0.e(i, this.u0);
     }
 }

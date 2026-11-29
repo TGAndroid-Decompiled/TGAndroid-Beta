@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public kea a;
+    public dha a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        hl.v(this, getResources().getConfiguration());
-        hl.r3(getWindow());
+        hm.v(this, getResources().getConfiguration());
+        hm.r3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                r47 r47Var = new r47(yac.t0, TLdeserialize, false, true);
-                r47Var.k.with_my_score = true;
+                s67 s67Var = new s67(aec.t0, TLdeserialize, false, true);
+                s67Var.k.with_my_score = true;
                 try {
-                    kea H0 = kea.H0(this, r47Var, null, false, string2);
+                    dha H0 = dha.H0(this, s67Var, null, false, string2);
                     this.a = H0;
                     H0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new dl8(this, (byte) 7));
+                    this.a.setOnDismissListener(new pn8(this, (byte) 7));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    cc4.g(e, true);
+                    fd4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            kea keaVar = this.a;
-            if (keaVar != null && keaVar.isShowing()) {
+            dha dhaVar = this.a;
+            if (dhaVar != null && dhaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            cc4.g(e, true);
+            fd4.g(e, true);
         }
     }
 }

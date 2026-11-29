@@ -1,18 +1,36 @@
 package defpackage;
-public interface r11 {
-    boolean a();
+public final class r11 extends v11 {
+    @Override
+    public final float a() {
+        return 1.0f;
+    }
 
-    void b(float f);
+    @Override
+    public final float c() {
+        return 1.0f;
+    }
 
-    void c(v21 v21Var);
+    @Override
+    public final int d() {
+        return 2131624128;
+    }
 
-    boolean d();
+    @Override
+    public final float f() {
+        return 0.35f;
+    }
 
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(v21 v21Var);
-
-    int h(int i);
+    @Override
+    public final String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return "brush";
+            }
+            return "compositeWithMaskEraser";
+        }
+        return "blitWithMaskEraser";
+    }
 }

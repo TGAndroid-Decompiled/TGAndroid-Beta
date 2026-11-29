@@ -1,62 +1,25 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
-public final class yec extends wec implements Choreographer$VsyncCallback {
-    public final Handler e;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class yec extends tr4 {
+    public final l7 L;
+    public final zec M;
 
-    public yec(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = gcc.q(null);
+    public yec(zec zecVar, Context context, wqb wqbVar) {
+        super(context, wqbVar);
+        this.M = zecVar;
+        l7 l7Var = this.r;
+        this.L = l7Var;
+        l7Var.setImeOptions(268435459);
+        l7Var.setHint(nd6.M0(2131742959, null));
+        l7Var.addTextChangedListener(new ti6(this, (byte) 23));
+        l7Var.setOnEditorActionListener(new j(this, (byte) 29));
     }
 
     @Override
-    public final void a() {
-        this.b.registerDisplayListener(this, gcc.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
-
-    @Override
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    public final void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
-        }
-    }
-
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        long j = -9223372036854775807L;
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            if (expectedPresentationTimeNanos != 0) {
-                j = expectedPresentationTimeNanos;
-            }
-            this.d = j;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new azb(this, (byte) 14), 500L);
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.M.F0(motionEvent, this.L);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

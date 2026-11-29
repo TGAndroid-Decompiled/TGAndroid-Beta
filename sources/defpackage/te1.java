@@ -1,131 +1,67 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
-public final class te1 extends p66 {
-    public final byte M;
-    public final Object N;
+import android.net.ConnectivityManager;
+import java.net.MalformedURLException;
+import java.net.URL;
+public final class te1 implements e8c {
+    public final dj4 a;
+    public final ConnectivityManager b;
+    public final Context c;
+    public final URL d;
+    public final wk2 e;
+    public final wk2 f;
 
-    public te1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.M = b;
-        this.N = obj;
+    public te1(Context context, wk2 wk2Var, wk2 wk2Var2) {
+        ry5 ry5Var = new ry5();
+        h60 h60Var = h60.a;
+        ry5Var.a(bi0.class, h60Var);
+        ry5Var.a(y80.class, h60Var);
+        o60 o60Var = o60.a;
+        ry5Var.a(dg6.class, o60Var);
+        ry5Var.a(db0.class, o60Var);
+        i60 i60Var = i60.a;
+        ry5Var.a(ok2.class, i60Var);
+        ry5Var.a(z80.class, i60Var);
+        g60 g60Var = g60.a;
+        ry5Var.a(cl.class, g60Var);
+        ry5Var.a(w80.class, g60Var);
+        n60 n60Var = n60.a;
+        ry5Var.a(ag6.class, n60Var);
+        ry5Var.a(cb0.class, n60Var);
+        j60 j60Var = j60.a;
+        ry5Var.a(hr2.class, j60Var);
+        ry5Var.a(a90.class, j60Var);
+        m60 m60Var = m60.a;
+        ry5Var.a(g94.class, m60Var);
+        ry5Var.a(va0.class, m60Var);
+        l60 l60Var = l60.a;
+        ry5Var.a(f94.class, l60Var);
+        ry5Var.a(ua0.class, l60Var);
+        p60 p60Var = p60.a;
+        ry5Var.a(mn7.class, p60Var);
+        ry5Var.a(fb0.class, p60Var);
+        k60 k60Var = k60.a;
+        ry5Var.a(i84.class, k60Var);
+        ry5Var.a(ta0.class, k60Var);
+        ry5Var.d = true;
+        this.a = new dj4(ry5Var, (byte) 10);
+        this.c = context;
+        this.b = (ConnectivityManager) context.getSystemService("connectivity");
+        this.d = b(q61.c);
+        this.e = wk2Var2;
+        this.f = wk2Var;
     }
 
-    @Override
-    public final int a() {
-        switch (this.M) {
-            case 4:
-                return ((UndoView) this.N).a;
-            default:
-                return super.a();
+    public static URL b(String str) {
+        try {
+            return new URL(str);
+        } catch (MalformedURLException e) {
+            throw new IllegalArgumentException(b10.i("Invalid url: ", str), e);
         }
     }
 
-    @Override
-    public final int c() {
-        switch (this.M) {
-            case 3:
-                Integer num = ((ilb) this.N).d;
-                if (num != null) {
-                    return num.intValue();
-                }
-                return super.c();
-            default:
-                return super.c();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.M;
-        Object obj = this.N;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((sg2) obj).f();
-                return;
-            case 3:
-                ilb ilbVar = (ilb) obj;
-                ilbVar.b();
-                super.onDraw(canvas);
-                ilbVar.a();
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        String str;
-        byte b = this.M;
-        Object obj = this.N;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = hl.S2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new ho4(aob.p7, ((ue1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    y7c[] y7cVarArr = (y7c[]) charSequence.getSpans(0, charSequence.length(), y7c.class);
-                    while (i < y7cVarArr.length) {
-                        charSequence.setSpan(new a31(this, (byte) 1), charSequence.getSpanStart(y7cVarArr[i]), charSequence.getSpanEnd(y7cVarArr[i]), 33);
-                        charSequence.removeSpan(y7cVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 1:
-                gi1 gi1Var = (gi1) obj;
-                if (charSequence != 0) {
-                    charSequence = hl.S2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new ho4(aob.p7, gi1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    y7c[] y7cVarArr2 = (y7c[]) charSequence.getSpans(0, charSequence.length(), y7c.class);
-                    EditTextBoldCursor editTextBoldCursor = gi1Var.y;
-                    if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
-                        str = gi1Var.y.getText().toString();
-                    } else {
-                        str = "";
-                    }
-                    while (i < y7cVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(y7cVarArr2[i]), charSequence.getSpanEnd(y7cVarArr2[i]), 33);
-                        charSequence.removeSpan(y7cVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                return;
-            case 2:
-                super.setText(pv3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            default:
-                super.setText(charSequence, bufferType);
-                return;
-        }
-    }
-
-    public te1(ilb ilbVar, Context context, m66 m66Var, vnb vnbVar) {
-        super(context, m66Var, vnbVar);
-        this.M = (byte) 3;
-        this.N = ilbVar;
-    }
-
-    public te1(UndoView undoView, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.M = (byte) 4;
-        this.N = undoView;
+    public final defpackage.ra0 a(defpackage.ra0 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.te1.a(ra0):ra0");
     }
 }

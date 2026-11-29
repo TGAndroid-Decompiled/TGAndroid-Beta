@@ -1,92 +1,52 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class mu5 extends v9c {
-    public int b;
-    public Object c;
-    public final byte d;
-    public final Iterator e;
-    public final Object f;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class mu5 implements View.OnClickListener {
+    public final byte a;
+    public final TLRPC.User b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final t99 h;
 
-    public mu5(cba cbaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = cbaVar;
-        this.e = cbaVar.a.iterator();
+    public mu5(t99 t99Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = t99Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
     @Override
-    public final boolean hasNext() {
-        boolean z;
-        Object next;
-        if (this.b != 4) {
-            z = true;
-        } else {
-            z = false;
+    public final void onClick(View view) {
+        int i;
+        wqb wqbVar;
+        byte b = this.a;
+        t99 t99Var = this.h;
+        switch (b) {
+            case 0:
+                wu5 wu5Var = ((ru5) t99Var).c;
+                tmb.b(wu5Var.getContext(), wu5Var.a, -wu5Var.a2, this.b, this.c, this.d, this.e, this.f, wu5Var.J0);
+                return;
+            case 1:
+                ProfileActivity profileActivity = ((lu8) t99Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                wqbVar = ((e) profileActivity).resourceProvider;
+                tmb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, wqbVar);
+                return;
+            default:
+                zla zlaVar = ((mka) t99Var).f;
+                tmb.b(zlaVar.getContext(), zlaVar.y1.getCurrentAccount(), zlaVar.m1, this.b, this.c, this.d, this.e, this.f, zlaVar.I1);
+                return;
         }
-        yve.p(z);
-        int F = ik8.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((pj8) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((cba) obj2).b.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.b = 2;
-            Object obj = this.c;
-            this.c = null;
-            return obj;
-        }
-        lq5.n();
-        return null;
-    }
-
-    public mu5(Iterator it, pj8 pj8Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = pj8Var;
-    }
-
-    public mu5() {
-        super((byte) 0);
-        this.b = 2;
     }
 }

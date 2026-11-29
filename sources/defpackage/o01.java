@@ -1,17 +1,24 @@
 package defpackage;
-public final class o01 extends v01 {
-    @Override
-    public final int b() {
-        return -30208;
+
+import java.util.HashMap;
+public final class o01 {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final HashMap f;
+
+    public o01(int i, byte[] bArr, int i2, long j, int i3, HashMap hashMap) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
+        this.f = hashMap;
     }
 
-    @Override
-    public final float c() {
-        return 0.25f;
-    }
-
-    @Override
-    public final float i() {
-        return 0.25f;
+    public o01(long j, byte[] bArr, int i, int i2) {
+        this(i, bArr, i2, j, 0, null);
     }
 }

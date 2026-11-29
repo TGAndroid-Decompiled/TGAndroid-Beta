@@ -1,50 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class n11 extends FrameLayout {
-    public final o11 a;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class n11 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public e1d d;
 
-    public n11(o11 o11Var, Context context) {
-        super(context);
-        this.a = o11Var;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        e1d e1dVar = new e1d();
+        this.d = e1dVar;
+        e1dVar.readParams(inputSerializedData, z);
     }
 
     @Override
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
-
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
-
-    @Override
-    public final void removeView(View view) {
-        o11 o11Var = this.a;
-        super.removeView(view);
-        try {
-            o11Var.dismiss();
-        } catch (Exception unused) {
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
         }
-        v21.h(o11Var.a);
-    }
-
-    public void setTouchable(boolean z) {
-        o11 o11Var = this.a;
-        WindowManager.LayoutParams layoutParams = o11Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (!z) {
-            layoutParams.flags = i | 16;
-        } else {
-            layoutParams.flags = i & (-17);
-        }
-        o11Var.getWindow().setAttributes(layoutParams);
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class r7d extends v3d {
+public interface r7d extends u7d {
 }

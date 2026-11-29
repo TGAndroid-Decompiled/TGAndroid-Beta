@@ -1,69 +1,74 @@
 package defpackage;
-public abstract class f4f {
-    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int i2;
-        int i3;
-        int a = g4f.a(obj);
-        int i4 = a & i;
-        int b = b(i4, obj3);
-        if (b != 0) {
-            int i5 = ~i;
-            int i6 = a & i5;
-            int i7 = -1;
-            while (true) {
-                i2 = b - 1;
-                i3 = iArr[i2];
-                if ((i3 & i5) != i6 || !l8f.a(obj, objArr[i2]) || (objArr2 != null && !l8f.a(obj2, objArr2[i2]))) {
-                    int i8 = i3 & i;
-                    if (i8 == 0) {
-                        break;
-                    }
-                    i7 = i2;
-                    b = i8;
+
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
+public final class f4f {
+    public static final f4f c = new f4f();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final rk6 a = new rk6((byte) 1);
+
+    public final x4f a(Class cls) {
+        boolean z;
+        x4f l;
+        Class cls2;
+        Charset charset = gwe.a;
+        if (cls != null) {
+            ConcurrentHashMap concurrentHashMap = this.b;
+            x4f x4fVar = (x4f) concurrentHashMap.get(cls);
+            if (x4fVar == null) {
+                Class cls3 = f5f.a;
+                if (!nve.class.isAssignableFrom(cls) && (cls2 = f5f.a) != null && !cls2.isAssignableFrom(cls)) {
+                    no5.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                    return null;
                 }
+                s4f zzb = ((v0f) this.a.b).zzb(cls);
+                if ((zzb.d & 2) == 2) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    if (nve.class.isAssignableFrom(cls)) {
+                        l = new y2f(f5f.d, fte.a, zzb.a);
+                    } else {
+                        m7f m7fVar = f5f.b;
+                        wse wseVar = fte.b;
+                        if (wseVar != null) {
+                            l = new y2f(m7fVar, wseVar, zzb.a);
+                        } else {
+                            okb.g("Protobuf runtime is not correctly loaded.");
+                            return null;
+                        }
+                    }
+                } else if (nve.class.isAssignableFrom(cls)) {
+                    if ((zzb.d & 1) == 1) {
+                        l = r2f.l(zzb, p3f.b, zye.b, f5f.d, fte.a, u1f.b);
+                    } else {
+                        l = r2f.l(zzb, p3f.b, zye.b, f5f.d, null, u1f.b);
+                    }
+                } else if ((zzb.d & 1) == 1) {
+                    t3f t3fVar = p3f.a;
+                    jze jzeVar = zye.a;
+                    m7f m7fVar2 = f5f.b;
+                    wse wseVar2 = fte.b;
+                    if (wseVar2 != null) {
+                        l = r2f.l(zzb, t3fVar, jzeVar, m7fVar2, wseVar2, u1f.a);
+                    } else {
+                        okb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    l = r2f.l(zzb, p3f.a, zye.a, f5f.c, null, u1f.a);
+                }
+                x4f x4fVar2 = (x4f) concurrentHashMap.putIfAbsent(cls, l);
+                if (x4fVar2 != null) {
+                    return x4fVar2;
+                }
+                return l;
             }
-            int i9 = i3 & i;
-            if (i7 == -1) {
-                d(i4, i9, obj3);
-                return i2;
-            }
-            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
-            return i2;
+            return x4fVar;
         }
-        return -1;
-    }
-
-    public static int b(int i, Object obj) {
-        if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
-        }
-        if (obj instanceof short[]) {
-            return (char) ((short[]) obj)[i];
-        }
-        return ((int[]) obj)[i];
-    }
-
-    public static Object c(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            if (i <= 256) {
-                return new byte[i];
-            }
-            if (i <= 65536) {
-                return new short[i];
-            }
-            return new int[i];
-        }
-        lq5.j(uh9.k(i, "must be power of 2 between 2^1 and 2^30: "));
+        w3d.j("messageType");
         return null;
-    }
-
-    public static void d(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
     }
 }

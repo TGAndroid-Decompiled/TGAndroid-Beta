@@ -1,15 +1,33 @@
 package defpackage;
-public final class zg9 {
-    public static final zg9 e = new zg9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+public abstract class zg9 extends qg0 implements ut4 {
+    public final byte a;
 
-    public zg9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+    public zg9(int i, fy2 fy2Var) {
+        super(fy2Var);
+        if (fy2Var != null && fy2Var.getContext() != z34.a) {
+            no5.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        } else {
+            this.a = i;
+        }
+    }
+
+    @Override
+    public final int getArity() {
+        return this.a;
+    }
+
+    @Override
+    public final sy2 getContext() {
+        return z34.a;
+    }
+
+    @Override
+    public final String toString() {
+        if (getCompletion() == null) {
+            kb9.a.getClass();
+            return lb9.a(this);
+        }
+        return super.toString();
     }
 }

@@ -1,4 +1,9 @@
 package defpackage;
-public interface ea9 {
-    void mo15call();
+
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+public class ea9 {
+    public EdgeEffect a(RecyclerView recyclerView, int i) {
+        return new EdgeEffect(recyclerView.getContext());
+    }
 }

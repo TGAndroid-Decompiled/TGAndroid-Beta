@@ -1,42 +1,65 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class le6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final qh6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
+public final class le6 implements oka {
+    public final te6 a;
 
-    public le6(qh6 qh6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = qh6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public le6(te6 te6Var) {
+        this.a = te6Var;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                return;
-            default:
-                this.b.u1(this.c, this.d, this.e, this.f, (ts9) obj);
-                return;
+    public final void V() {
+        int W;
+        boolean z;
+        te6 te6Var = this.a;
+        me6 me6Var = te6Var.R0;
+        if (me6Var == null) {
+            W = 0;
+        } else {
+            W = me6Var.W(8);
+        }
+        te6Var.S0.setText(nd6.G(W, "LocationStories", new Object[0]));
+        je6 je6Var = te6Var.Q;
+        if (W > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (je6Var.a0 != z) {
+            je6Var.a0 = z;
+            je6Var.f();
+            te6Var.R.y0(0, hm.L(200.0f), null);
         }
     }
 
-    public le6(qh6 qh6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = qh6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    @Override
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override
+    public final u99 d() {
+        return this.a.R;
+    }
+
+    @Override
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final void I() {
     }
 }

@@ -1,22 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class k22 extends y46 {
-    public final ar0 r;
+import android.view.MotionEvent;
+public final class k22 extends tr4 {
+    public final o22 L;
 
-    public k22(ar0 ar0Var, Context context) {
-        super(context);
-        this.r = ar0Var;
+    public k22(o22 o22Var, wqb wqbVar, Context context) {
+        super(context, wqbVar);
+        this.L = o22Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        return uh9.f(7.0f, ((m22) this.r.R).n.getPaddingTop(), super.k(i, view));
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.L.d1(this.r, true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

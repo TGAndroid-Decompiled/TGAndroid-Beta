@@ -1,96 +1,39 @@
 package defpackage;
+public final class z33 implements Runnable {
+    public final byte a;
+    public final c43 b;
+    public final Throwable c;
 
-import android.graphics.Matrix;
-public final class z33 {
-    public float a;
-    public float b;
-    public float f;
-    public float h;
-    public boolean j;
-    public final b43 l;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public float e = 1.0f;
-    public final float g = 0.0f;
-    public float i = 0.0f;
-    public final Matrix k = new Matrix();
-
-    public z33(b43 b43Var, int i, int i2) {
-        this.l = b43Var;
-        this.a = i;
-        this.b = i2;
+    public z33(c43 c43Var, Throwable th, byte b) {
+        this.a = b;
+        this.b = c43Var;
+        this.c = th;
     }
 
-    public final float a() {
-        if ((this.h + this.g) % 180.0f != 0.0f) {
-            return this.a;
-        }
-        return this.b;
-    }
-
-    public final float b() {
-        if ((this.h + this.g) % 180.0f != 0.0f) {
-            return this.b;
-        }
-        return this.a;
-    }
-
-    public final boolean c() {
-        if (Math.abs(this.c) <= 1.0E-5f && Math.abs(this.d) <= 1.0E-5f && Math.abs(this.e - this.f) <= 1.0E-5f && Math.abs(this.i) <= 1.0E-5f && Math.abs(this.h) <= 1.0E-5f) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void d(float f) {
-        Matrix matrix = this.k;
-        matrix.reset();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.i = 0.0f;
-        this.h = f;
-        h();
-        float f2 = this.f;
-        this.e = f2;
-        matrix.postScale(f2, f2);
-    }
-
-    public final void e(float f) {
-        this.i += f;
-        this.k.postRotate(f, 0.0f, 0.0f);
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.e *= f;
-        this.k.postScale(f, f, f2, f3);
-    }
-
-    public final void g(float f, float f2) {
-        this.c += f;
-        this.d += f2;
-        this.k.postTranslate(f, f2);
-    }
-
-    public final void h() {
-        float f;
-        float f2;
-        float f3 = this.h;
-        float f4 = this.g;
-        if ((f3 + f4) % 180.0f != 0.0f) {
-            f = this.b;
-        } else {
-            f = this.a;
-        }
-        if ((f3 + f4) % 180.0f != 0.0f) {
-            f2 = this.a;
-        } else {
-            f2 = this.b;
-        }
-        b43 b43Var = this.l;
-        if (b43Var.y) {
-            this.f = b43Var.a.getCropWidth() / f;
-        } else {
-            this.f = Math.max(b43Var.a.getCropWidth() / f, b43Var.a.getCropHeight() / f2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Throwable th = this.c;
+        c43 c43Var = this.b;
+        switch (b) {
+            case 0:
+                o33 o33Var = c43Var.f;
+                if (o33Var != null) {
+                    o33Var.a(new y23(new i1((byte) 26), th.getMessage()));
+                    return;
+                } else {
+                    pt5.e("callback");
+                    throw null;
+                }
+            default:
+                o33 o33Var2 = c43Var.f;
+                if (o33Var2 != null) {
+                    o33Var2.a(new a23(th.getMessage(), (byte) 2));
+                    return;
+                } else {
+                    pt5.e("callback");
+                    throw null;
+                }
         }
     }
 }

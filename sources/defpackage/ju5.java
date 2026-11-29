@@ -1,51 +1,45 @@
 package defpackage;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.content.Context;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
-public final class ju5 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final lu5 b;
+public final class ju5 extends u99 {
+    public int f3;
+    public final wu5 g3;
 
-    public ju5(lu5 lu5Var) {
-        this.b = lu5Var;
+    public ju5(wu5 wu5Var, Context context) {
+        super(context, null);
+        this.g3 = wu5Var;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-        f89 U;
-        if (this.a) {
-            lu5 lu5Var = this.b;
-            View m = lu5Var.m(motionEvent);
-            iu5 iu5Var = lu5Var.y;
-            if (m != null && (U = lu5Var.I.U(m)) != null) {
-                RecyclerView recyclerView = lu5Var.I;
-                int f = iu5Var.f(recyclerView, U);
-                WeakHashMap weakHashMap = ihc.a;
-                if ((iu5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                    int pointerId = motionEvent.getPointerId(0);
-                    int i = lu5Var.x;
-                    if (pointerId == i) {
-                        int findPointerIndex = motionEvent.findPointerIndex(i);
-                        float x = motionEvent.getX(findPointerIndex);
-                        float y = motionEvent.getY(findPointerIndex);
-                        lu5Var.d = x;
-                        lu5Var.e = y;
-                        lu5Var.r = 0.0f;
-                        lu5Var.n = 0.0f;
-                        if (iu5Var.l()) {
-                            lu5Var.q(U, 2);
-                        }
-                    }
-                }
+    public final void onMeasure(int i, int i2) {
+        wu5 wu5Var = this.g3;
+        ju5 ju5Var = wu5Var.P1;
+        if (this.f3 != View.MeasureSpec.getSize(i2)) {
+            this.f3 = View.MeasureSpec.getSize(i2);
+            wu5Var.U1 = true;
+            ju5Var.setPadding(0, 0, 0, 0);
+            wu5Var.U1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.f3;
+            int i4 = (int) ((i3 / 5.0f) * 2.0f);
+            if (i4 < hm.L(60.0f) + (i3 - measuredHeight)) {
+                i4 = this.f3 - measuredHeight;
             }
+            wu5Var.U1 = true;
+            ju5Var.setPadding(0, i4, 0, 0);
+            wu5Var.U1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
         }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.g3.U1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

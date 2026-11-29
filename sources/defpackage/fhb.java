@@ -1,79 +1,161 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class fhb implements Vector.TLDeserializer {
-    public final byte a;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class fhb implements shb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final n08 c = new n08();
 
-    public fhb(byte b) {
-        this.a = b;
+    public static defpackage.t53 a(android.text.Spanned r21, java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fhb.a(android.text.Spanned, java.lang.String):t53");
+    }
+
+    public static long b(Matcher matcher, int i) {
+        long j;
+        String group = matcher.group(i + 1);
+        if (group != null) {
+            j = Long.parseLong(group) * 3600000;
+        } else {
+            j = 0;
+        }
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong = (Long.parseLong(group2) * 60000) + j;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong2 += Long.parseLong(group4);
+        }
+        return parseLong2 * 1000;
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TLRPC.TL_contactStatus.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TLRPC.TL_importedContact.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.TL_popularContact.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.TL_sponsoredPeer.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.TL_topPeerCategoryPeers.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.DocumentAttribute.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.InputPeer.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.PhotoSize.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.EmojiKeyword.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TL_factCheck.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.TL_groupCallParticipantVideoSourceGroup.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TL_help_country.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.TL_help_countryCode.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.TL_help_peerColorOption.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TL_premiumSubscriptionOption.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.RecentMeUrl.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.TL_timezone.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.InputMedia.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TLRPC.InputDocument.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.InputUser.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.InputSecureFile.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_labeledPrice.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.JSONValue.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.TL_jsonObjectValue.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.LangPackString.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.TL_langPackLanguage.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.SecureValueType.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TodoItem.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.MessageExtendedMedia.TLdeserialize(inputSerializedData, i, z);
+    public final void J(byte[] bArr, int i, int i2, rhb rhbVar, tu2 tu2Var) {
+        ArrayList arrayList;
+        String n;
+        String str;
+        fhb fhbVar = this;
+        long j = rhbVar.a;
+        n08 n08Var = fhbVar.c;
+        n08Var.L(i + i2, bArr);
+        n08Var.N(i);
+        Charset J = n08Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
         }
+        long j2 = -9223372036854775807L;
+        if (j != -9223372036854775807L && rhbVar.b) {
+            arrayList = new ArrayList();
+        } else {
+            arrayList = null;
+        }
+        while (true) {
+            String n2 = n08Var.n(J);
+            if (n2 == null) {
+                break;
+            } else if (!n2.isEmpty()) {
+                try {
+                    Integer.parseInt(n2);
+                    n = n08Var.n(J);
+                } catch (NumberFormatException unused) {
+                    rid.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    rid.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = fhbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = fhbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = n08Var.n(J); !TextUtils.isEmpty(n3); n3 = n08Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
+                    }
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            str = (String) arrayList2.get(i4);
+                            if (str.matches("\\{\\\\an[1-9]\\}")) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            str = null;
+                            break;
+                        }
+                    }
+                    if (j4 != j3 && b2 < j4) {
+                        if (arrayList != null) {
+                            arrayList.add(new w53(b, b2 - b, kq5.u(a(fromHtml, str))));
+                        }
+                    } else {
+                        tu2Var.accept(new w53(b, b2 - b, kq5.u(a(fromHtml, str))));
+                    }
+                    fhbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    rid.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    fhbVar = this;
+                }
+            }
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                tu2Var.accept((w53) obj);
+            }
+        }
+    }
+
+    @Override
+    public final int V() {
+        return 1;
+    }
+
+    @Override
+    public final ihb l(int i, int i2, byte[] bArr) {
+        return mk9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void reset() {
     }
 }

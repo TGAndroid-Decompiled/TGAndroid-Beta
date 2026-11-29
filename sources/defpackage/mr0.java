@@ -1,159 +1,131 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-public final class mr0 implements yi5 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class mr0 extends FrameLayout {
+    public final osa a;
+    public final ImageView b;
+    public final TL_keyboard.KeyboardButton c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public final or0 n;
 
-    public mr0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void a(qeb qebVar, RectF rectF) {
-        byte b = this.a;
-        qebVar.b = true;
-    }
-
-    @Override
-    public final void g(Canvas canvas, RectF rectF) {
-        f12 f12Var;
-        float alpha;
-        f12 f12Var2;
-        View view;
-        byte b = this.a;
-        float f = 1.0f;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                rr0 rr0Var = (rr0) obj;
-                RectF rectF2 = rr0Var.E;
-                if (rr0Var.s == null) {
-                    sr0 sr0Var = rr0Var.d;
-                    uk0.a(sr0Var, canvas, rectF, sr0Var, rr0Var.c);
-                    return;
-                }
-                rr0Var.h0(rectF2);
-                canvas.save();
-                canvas.clipRect(rectF2);
-                sr0 sr0Var2 = rr0Var.d;
-                tt ttVar = rr0Var.c;
-                if (rr0Var.s != null) {
-                    f = Math.min(1.0f, rr0Var.x / 0.22f);
-                }
-                uk0.b(sr0Var2, canvas, rectF, sr0Var2, ttVar, (int) (f * 255.0f));
-                canvas.restore();
-                return;
-            case 1:
-                nx0 nx0Var = (nx0) obj;
-                ViewGroup viewGroup = nx0Var.b;
-                if (viewGroup != null && viewGroup.getVisibility() == 0 && viewGroup.getParent() == nx0Var.c) {
-                    canvas.save();
-                    canvas.translate(viewGroup.getX(), viewGroup.getY());
-                    viewGroup.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            case 2:
-                ((uf1) obj).X(canvas, rectF);
-                return;
-            case 3:
-                n12 n12Var = (n12) obj;
-                for (int i = 0; i < 2; i++) {
-                    if (i == 0) {
-                        f12Var = n12Var.v2;
-                    } else {
-                        f12Var = n12Var.w2;
-                    }
-                    if (f12Var != null && f12Var.c != null && f12Var.getVisibility() == 0) {
-                        if (i == 0 && (f12Var2 = n12Var.w2) != null && f12Var2.getVisibility() == 0) {
-                            alpha = (1.0f - n12Var.w2.getAlpha()) * f12Var.getAlpha();
-                        } else {
-                            alpha = f12Var.getAlpha();
-                        }
-                        uk0.b(f12Var.c, canvas, rectF, f12Var.d, n12Var.b, (int) (alpha * 255.0f));
-                    }
-                }
-                return;
-            case 4:
-                o24 o24Var = (o24) obj;
-                b14 b14Var = o24Var.Q;
-                uk0.a(b14Var, canvas, rectF, b14Var, o24Var);
-                rz3 rz3Var = o24Var.i0;
-                uk0.a(rz3Var, canvas, rectF, rz3Var, o24Var);
-                wz3 wz3Var = o24Var.E0;
-                uk0.a(wz3Var, canvas, rectF, wz3Var, o24Var);
-                return;
-            case 5:
-                ((uc6) obj).d0(canvas, rectF);
-                return;
-            case 6:
-                PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                d79 d79Var = premiumPreviewFragment.a;
-                uk0.a(d79Var, canvas, rectF, d79Var, premiumPreviewFragment.e0);
-                return;
-            case 7:
-                RectF rectF3 = ProfileActivity.Z6;
-                canvas.save();
-                canvas.translate(-view.getScrollX(), -view.getScrollY());
-                ((View) obj).draw(canvas);
-                canvas.restore();
-                return;
-            case 8:
-                RectF rectF4 = ProfileActivity.Z6;
-                is8 is8Var = ((ProfileActivity) obj).d1;
-                int i2 = is8.R;
-                is8Var.P = true;
-                is8Var.draw(canvas);
-                is8Var.P = false;
-                return;
-            case 9:
-                zp8 zp8Var = (zp8) obj;
-                zj0 zj0Var = zp8Var.S2;
-                if (zj0Var != null) {
-                    zj0Var.g(canvas, rectF);
-                    return;
-                }
-                p69 p69Var = zp8Var.H2;
-                if (p69Var != null) {
-                    p69Var.g(canvas, rectF);
-                    return;
-                }
-                return;
-            case 10:
-                r1a r1aVar = (r1a) obj;
-                d79 d79Var2 = r1aVar.n1;
-                uk0.b(d79Var2, canvas, rectF, d79Var2, r1aVar.b, 255);
-                return;
-            case 11:
-                kea keaVar = (kea) obj;
-                mda mdaVar = keaVar.A1;
-                uk0.a(mdaVar, canvas, rectF, mdaVar, keaVar.b);
-                return;
-            default:
-                uqc uqcVar = (uqc) obj;
-                wa waVar = uqcVar.a;
-                uk0.a(waVar, canvas, rectF, waVar, (ViewGroup) uqcVar.fragmentView);
-                iqc iqcVar = uqcVar.e;
-                if (iqcVar != null && uqcVar.n != null && iqcVar.getVisibility() == 0 && uqcVar.e.getAlpha() > 0.0f) {
-                    int save = canvas.save();
-                    canvas.translate(uqcVar.n.getX() + uqcVar.e.getLeft(), uqcVar.n.getY() + uqcVar.e.getTop());
-                    canvas.concat(uqcVar.e.getMatrix());
-                    if (uqcVar.e.getAlpha() < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, uqcVar.e.getWidth(), uqcVar.e.getHeight(), (int) (uqcVar.e.getAlpha() * 255.0f));
-                    }
-                    uqcVar.e.draw(canvas);
-                    canvas.restoreToCount(save);
-                    return;
-                }
-                return;
+    public mr0(or0 or0Var, Context context, TL_keyboard.KeyboardButton keyboardButton) {
+        super(context);
+        this.n = or0Var;
+        this.c = keyboardButton;
+        osa osaVar = new osa(context);
+        this.a = osaVar;
+        osaVar.r = false;
+        osaVar.setTextSize(1, 14.0f);
+        osaVar.setTypeface(hm.o());
+        op7.i(osaVar);
+        addView(osaVar, dve.e(-2, -2, 17));
+        op7.i(osaVar);
+        setTag(keyboardButton);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = keyboardButton.style;
+        if (keyboardButtonStyle != null && keyboardButtonStyle.icon != 0) {
+            spannableStringBuilder.append((CharSequence) "* ");
+            spannableStringBuilder.setSpan(new hn(keyboardButton.style.icon, osaVar.getPaint().getFontMetricsInt()), 0, 1, 33);
         }
+        spannableStringBuilder.append(uw3.m(keyboardButton.text, osaVar.getPaint().getFontMetricsInt(), false, null, 0));
+        ImageView imageView = new ImageView(getContext());
+        this.b = imageView;
+        asb.s(imageView, brb.Pf, or0Var.a, PorterDuff.Mode.SRC_ATOP);
+        if (ekb.b(keyboardButton)) {
+            imageView.setImageResource(2131230900);
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        addView(imageView, dve.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
+        osaVar.setText(spannableStringBuilder);
+    }
+
+    public final void a() {
+        int i;
+        int i2;
+        boolean z;
+        int i3;
+        boolean z2;
+        int i4;
+        int i5;
+        int i6;
+        int p1;
+        int l;
+        int L = hm.L(21.0f);
+        int L2 = hm.L(11.0f);
+        int i7 = brb.Qf;
+        wqb wqbVar = this.n.a;
+        int v0 = brb.v0(i7, wqbVar);
+        int v02 = brb.v0(brb.Rf, wqbVar);
+        int v03 = brb.v0(brb.Pf, wqbVar);
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.c.style;
+        if (keyboardButtonStyle != null) {
+            if (keyboardButtonStyle.bg_primary) {
+                p1 = brb.p1(0.8f, brb.v0(brb.Ul, wqbVar));
+                l = co2.l(brb.v0(brb.i6, wqbVar), p1);
+            } else if (keyboardButtonStyle.bg_danger) {
+                p1 = brb.p1(0.8f, brb.v0(brb.Vl, wqbVar));
+                l = co2.l(brb.v0(brb.i6, wqbVar), p1);
+            } else if (keyboardButtonStyle.bg_success) {
+                p1 = brb.p1(0.8f, brb.v0(brb.Wl, wqbVar));
+                l = co2.l(brb.v0(brb.i6, wqbVar), p1);
+            }
+            i = p1;
+            i2 = l;
+            v03 = -1;
+            this.b.setColorFilter(v03);
+            this.a.setTextColor(v03);
+            z = this.d;
+            if (!z && this.e) {
+                i3 = L;
+            } else {
+                i3 = L2;
+            }
+            z2 = this.f;
+            if (!z2 && this.e) {
+                i4 = L;
+            } else {
+                i4 = L2;
+            }
+            if (!z2 && this.h) {
+                i5 = L;
+            } else {
+                i5 = L2;
+            }
+            if (!z && this.h) {
+                i6 = L;
+            } else {
+                i6 = L2;
+            }
+            setBackground(brb.i0(i3, i4, i5, i6, i, i2, i2));
+        }
+        i = v0;
+        i2 = v02;
+        this.b.setColorFilter(v03);
+        this.a.setTextColor(v03);
+        z = this.d;
+        if (!z) {
+        }
+        i3 = L2;
+        z2 = this.f;
+        if (!z2) {
+        }
+        i4 = L2;
+        if (!z2) {
+        }
+        i5 = L2;
+        if (!z) {
+        }
+        i6 = L2;
+        setBackground(brb.i0(i3, i4, i5, i6, i, i2, i2));
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
+public final class nje implements et7 {
+    public static final nje a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class nje {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ft3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        yqb.y(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, yqb.u(yqb.q(ksd.class, new crd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return ft3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        et3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

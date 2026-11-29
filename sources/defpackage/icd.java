@@ -1,34 +1,35 @@
 package defpackage;
 
-import android.util.Log;
-public final class icd extends zad {
-    public final byte i;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+public abstract class icd {
+    public static final mi0 a = new mi0("GoogleSignInCommon", new String[0]);
 
-    public icd(ko9 ko9Var, String str, Object obj, byte b) {
-        super(ko9Var, str, obj);
-        this.i = b;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (gmf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (gmf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    public static void b(Context context) {
+        jcd.x1(context).B1();
+        Set<e25> set = e25.a;
+        synchronized (set) {
         }
+        for (e25 e25Var : set) {
+            e25Var.b();
+        }
+        f25.a();
     }
 }

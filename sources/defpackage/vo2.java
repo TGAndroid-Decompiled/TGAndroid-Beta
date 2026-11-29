@@ -1,65 +1,72 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public abstract class vo2 extends FrameLayout {
-    public a a;
-    public final jz1 b;
-    public final FrameLayout c;
-    public q9c d;
-    public boolean e;
-    public final xo2 f;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class vo2 extends FrameLayout implements tqb {
+    public final df0 a;
+    public final wqb b;
+    public final TextView c;
+    public final TextView d;
 
-    public vo2(xo2 xo2Var, Context context) {
+    public vo2(Context context, wqb wqbVar) {
         super(context);
-        this.f = xo2Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setPadding(0, 0, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, tre.e(-1, -1, 119));
-        jz1 jz1Var = new jz1(getContext());
-        this.b = jz1Var;
-        jz1Var.setupColorKey(aob.a7);
-        jz1Var.setFadeZoneBottom(hl.L(72.0f) + hl.n);
-        jz1Var.setFadeHeightBottom(hl.L(24.0f));
-        jz1Var.setFadeZoneTop(hl.L(64.0f) + hl.m);
-        jz1Var.a.b(-hl.L(20.0f), false);
-        frameLayout.addView(jz1Var, tre.g());
+        this.b = wqbVar;
+        df0 df0Var = new df0(context);
+        this.a = df0Var;
+        df0Var.setRoundRadius(hm.L(20.0f));
+        addView(df0Var, dve.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(hm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(17);
+        addView(textView, dve.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(17);
+        textView2.setLineSpacing(hm.L(2.0f), 1.0f);
+        addView(textView2, dve.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        updateColors();
     }
 
-    public final void a() {
-        this.d.j(new to2(this, (byte) 0));
-        uo2 uo2Var = new uo2(this);
-        uo2Var.n(350L);
-        uo2Var.o(k43.h);
-        uo2Var.C = false;
-        uo2Var.m = false;
-        this.d.setItemAnimator(uo2Var);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.G6));
+        hashSet.add(Integer.valueOf(brb.z6));
     }
 
-    public float b() {
-        float f = hl.q.y;
-        for (int i = 0; i < this.d.getChildCount(); i++) {
-            View childAt = this.d.getChildAt(i);
-            f89 U = this.d.U(childAt);
-            if (U != null) {
-                b8c G = this.d.g3.G(U.b());
-                if (G != null && G.d != 99) {
-                    f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
-                }
-            }
-        }
-        return f;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = brb.R0;
+        df0 df0Var = this.a;
+        is3.a(canvas, drawable, (df0Var.getWidth() / 2.0f) + df0Var.getLeft(), (df0Var.getHeight() / 2.0f) + df0Var.getTop(), df0Var.getHeight());
     }
 
-    public void c() {
-        float b = b();
-        a aVar = this.a;
-        if (aVar != null) {
-            aVar.setTranslationY(Math.max(hl.m, b));
-        }
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(218.0f), 1073741824));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = brb.G6;
+        wqb wqbVar = this.b;
+        this.c.setTextColor(brb.v0(i, wqbVar));
+        this.d.setTextColor(brb.v0(brb.z6, wqbVar));
     }
 }

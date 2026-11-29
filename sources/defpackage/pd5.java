@@ -1,58 +1,73 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class pd5 implements Runnable {
-    public final byte a;
-    public final rd5 b;
-    public final String c;
-    public final int d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
+public final class pd5 extends RadialProgressView {
+    public final byte O = 2;
+    public final Paint P;
+    public final Object Q;
 
-    public pd5(rd5 rd5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = rd5Var;
-        this.c = str;
-        this.d = i;
+    public pd5(td5 td5Var, Context context) {
+        super(context, null);
+        this.Q = td5Var;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 
     @Override
-    public final void run() {
-        long j;
-        ArrayList arrayList = null;
-        switch (this.a) {
+    public final void onDraw(Canvas canvas) {
+        byte b = this.O;
+        Object obj = this.Q;
+        Paint paint = this.P;
+        switch (b) {
             case 0:
-                rd5 rd5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (rd5Var.e != null) {
-                    rd5Var.e = null;
-                    hl.c3(new pd5(rd5Var, str, i, (byte) 1));
-                    return;
+                td5 td5Var = (td5) obj;
+                df0 df0Var = td5Var.b;
+                if (df0Var.getImageReceiver().E() && df0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (df0Var.getAlpha() * df0Var.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
                 }
+                td5Var.y.setProgressColor(co2.p(-1, (int) (df0Var.getAlpha() * df0Var.getImageReceiver().i1 * 255.0f)));
+                super.onDraw(canvas);
+                return;
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                xs8 xs8Var = profileActivity.f0;
+                if (xs8Var != null && xs8Var.getImageReceiver().E()) {
+                    paint.setAlpha((int) (profileActivity.f0.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
                 return;
             default:
-                rd5 rd5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                rd5Var2.e = null;
-                if (!xc2.T(rd5Var2.x.P1) && rd5Var2.x.Q1 != null) {
-                    arrayList = new ArrayList(rd5Var2.x.Q1.participants.participants);
+                mea meaVar = (mea) obj;
+                df0 df0Var2 = meaVar.H;
+                if (df0Var2 != null && df0Var2.getImageReceiver().E()) {
+                    paint.setAlpha((int) (meaVar.H.getImageReceiver().i1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
                 }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.c(new gp6(rd5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    rd5Var2.h = false;
-                }
-                sv9 sv9Var = rd5Var2.d;
-                boolean w = xc2.w(3, rd5Var2.x.P1);
-                if (xc2.T(rd5Var2.x.P1)) {
-                    j = rd5Var2.x.P1.id;
-                } else {
-                    j = 0;
-                }
-                sv9Var.g(str2, w, false, true, false, j, false, 2, i2);
+                super.onDraw(canvas);
                 return;
         }
+    }
+
+    public pd5(mea meaVar, Context context) {
+        super(context, null);
+        this.Q = meaVar;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
+    }
+
+    public pd5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.Q = profileActivity;
+        Paint paint = new Paint(1);
+        this.P = paint;
+        paint.setColor(1426063360);
     }
 }

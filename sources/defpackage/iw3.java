@@ -1,12 +1,19 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-public abstract class iw3 extends FrameLayout {
-    public int a;
+import android.content.DialogInterface;
+public final class iw3 implements DialogInterface.OnShowListener {
+    public final nw3 a;
 
-    public abstract void a(int i);
+    public iw3(nw3 nw3Var) {
+        this.a = nw3Var;
+    }
 
-    public abstract float b();
-
-    public abstract void c();
+    @Override
+    public final void onShow(DialogInterface dialogInterface) {
+        nw3 nw3Var = this.a;
+        p1d p1dVar = nw3Var.m1;
+        if (nw3Var.I0() && p1dVar.f()) {
+            p1dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
+        }
+    }
 }

@@ -1,17 +1,19 @@
 package defpackage;
-public final class i2f implements zq7 {
-    public static final i2f a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, new skd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class i2f {
+    public final yh7 a(ai7 ai7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = ai7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        kze.f(z);
+        return b(ai7Var, byteBuffer);
     }
+
+    public abstract yh7 b(ai7 ai7Var, ByteBuffer byteBuffer);
 }

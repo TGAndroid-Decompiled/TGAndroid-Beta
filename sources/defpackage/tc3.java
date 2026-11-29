@@ -1,206 +1,140 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.net.Uri;
+import android.os.SystemClock;
+import java.util.HashMap;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
 public final class tc3 {
-    public final ViewGroup a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public boolean d;
-    public boolean e;
+    public final kj5 a;
+    public final HashMap b;
+    public final boolean c;
+    public final uc3 d;
 
-    public tc3(ViewGroup viewGroup) {
-        viewGroup.getClass();
-        this.a = viewGroup;
-        this.b = new ArrayList();
-        this.c = new ArrayList();
+    public tc3(uc3 uc3Var, kj5 kj5Var, boolean z) {
+        this.d = uc3Var;
+        this.a = kj5Var;
+        HashMap hashMap = new HashMap();
+        xcc n = kj5Var.a().n();
+        while (n.hasNext()) {
+            String str = (String) n.next();
+            Uri uri = (Uri) kj5Var.b.get(str);
+            uri.getClass();
+            hashMap.put(uri, new sc3(this.d, uri, str));
+        }
+        this.b = hashMap;
+        this.c = z;
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        if (kq4.K(2)) {
-            Log.v("FragmentManager", "Collecting Effects");
+    public final boolean a(long j, Uri uri, String str) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        kze.p(hashMap.containsKey(uri));
+        sc3 sc3Var = (sc3) hashMap.get(uri);
+        sc3Var.getClass();
+        sc3Var.r = SystemClock.elapsedRealtime() + j;
+        uc3 uc3Var = this.d;
+        oi5 oi5Var = uc3Var.y;
+        if (((oi5Var == null || !oi5Var.k || str != null) && f(str, false)) || ((uri2 = uc3Var.I) != null && !uri.equals(uri2))) {
+            return true;
         }
-        Iterator it = arrayList.iterator();
-        if (!it.hasNext()) {
-            ListIterator listIterator = arrayList.listIterator(arrayList.size());
-            if (!listIterator.hasPrevious()) {
-                if (kq4.K(2)) {
-                    Log.v("FragmentManager", "Executing operations from null to null");
-                }
-                if (!arrayList.isEmpty()) {
-                    poa poaVar = (poa) c00.g(1, arrayList);
-                    throw null;
-                }
-                throw new NoSuchElementException("List is empty.");
+        kq5 kq5Var = uc3Var.E;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        for (int i = 0; i < kq5Var.size(); i++) {
+            Uri b = ((kj5) kq5Var.get(i)).b();
+            tc3 tc3Var = (tc3) uc3Var.d.get(b);
+            tc3Var.getClass();
+            if (!tc3Var.c(elapsedRealtime, b)) {
+                uc3Var.I = b;
+                tc3Var.d(b, uc3Var.d(b));
+                return true;
             }
-            poa poaVar2 = (poa) listIterator.previous();
-            throw null;
         }
-        poa poaVar3 = (poa) it.next();
-        throw null;
+        return false;
     }
 
-    public final void b() {
-        if (!this.a.isAttachedToWindow()) {
-            c();
-            this.e = false;
-            return;
+    public final zi5 b(Uri uri) {
+        HashMap hashMap = this.b;
+        kze.p(hashMap.containsKey(uri));
+        sc3 sc3Var = (sc3) hashMap.get(uri);
+        sc3Var.getClass();
+        return sc3Var.e;
+    }
+
+    public final boolean c(long j, Uri uri) {
+        HashMap hashMap = this.b;
+        kze.p(hashMap.containsKey(uri));
+        sc3 sc3Var = (sc3) hashMap.get(uri);
+        sc3Var.getClass();
+        if (j <= sc3Var.r) {
+            return true;
         }
-        synchronized (this.b) {
-            ArrayList arrayList = new ArrayList(this.c);
-            this.c.clear();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                poa poaVar = (poa) obj;
-                if (this.b.isEmpty()) {
-                    poaVar.getClass();
+        return false;
+    }
+
+    public final void d(Uri uri, Uri uri2) {
+        HashMap hashMap = this.b;
+        kze.p(hashMap.containsKey(uri));
+        sc3 sc3Var = (sc3) hashMap.get(uri);
+        sc3Var.getClass();
+        sc3Var.c(uri2);
+    }
+
+    public final void e(Uri uri, boolean z) {
+        Uri uri2;
+        HashMap hashMap = this.b;
+        kze.p(hashMap.containsKey(uri));
+        sc3 sc3Var = (sc3) hashMap.get(uri);
+        sc3Var.getClass();
+        if (z) {
+            uri2 = sc3Var.a();
+        } else {
+            uri2 = sc3Var.a;
+        }
+        sc3Var.c(uri2);
+    }
+
+    public final boolean f(String str, boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        kj5 kj5Var = this.a;
+        HashMap hashMap = this.b;
+        if (str != null) {
+            for (sc3 sc3Var : hashMap.values()) {
+                if (sc3Var.b.contains(str)) {
+                    sc3Var.r = 0L;
+                }
+            }
+        } else {
+            Iterator it = hashMap.values().iterator();
+            while (true) {
+                if (it.hasNext()) {
+                    sc3 sc3Var2 = (sc3) it.next();
+                    if (!sc3Var2.b.contains(kj5Var.d) && elapsedRealtime > sc3Var2.r) {
+                        str = (String) sc3Var2.b.iterator().next();
+                        break;
+                    }
                 } else {
-                    throw null;
+                    str = null;
+                    break;
                 }
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                poa poaVar2 = (poa) obj2;
-                if (this.d) {
-                    if (kq4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + poaVar2);
-                    }
-                    poaVar2.b();
-                    throw null;
-                }
-                if (kq4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + poaVar2);
-                }
-                poaVar2.a(this.a);
-                this.d = false;
-                this.c.add(poaVar2);
-            }
-            if (!this.b.isEmpty()) {
-                e();
-                ArrayList arrayList2 = new ArrayList(this.b);
-                if (arrayList2.isEmpty()) {
-                    return;
-                }
-                this.b.clear();
-                this.c.addAll(arrayList2);
-                if (kq4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
-                }
-                a(arrayList2, this.e);
-                throw null;
             }
         }
-    }
-
-    public final void c() {
-        String str;
-        String str2;
-        if (kq4.K(2)) {
-            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        if (str == null) {
+            return false;
         }
-        boolean isAttachedToWindow = this.a.isAttachedToWindow();
-        synchronized (this.b) {
-            e();
-            d(this.b);
-            ArrayList arrayList = new ArrayList(this.c);
-            int size = arrayList.size();
-            int i = 0;
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                ((poa) obj).getClass();
-            }
-            int size2 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size2) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                poa poaVar = (poa) obj2;
-                if (kq4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str2 = "";
-                    } else {
-                        str2 = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + poaVar);
-                }
-                poaVar.a(this.a);
-            }
-            ArrayList arrayList2 = new ArrayList(this.b);
-            int size3 = arrayList2.size();
-            int i4 = 0;
-            while (i4 < size3) {
-                Object obj3 = arrayList2.get(i4);
-                i4++;
-                ((poa) obj3).getClass();
-            }
-            int size4 = arrayList2.size();
-            while (i < size4) {
-                Object obj4 = arrayList2.get(i);
-                i++;
-                poa poaVar2 = (poa) obj4;
-                if (kq4.K(2)) {
-                    if (isAttachedToWindow) {
-                        str = "";
-                    } else {
-                        str = "Container " + this.a + " is not attached to window. ";
-                    }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + poaVar2);
-                }
-                poaVar2.a(this.a);
-            }
+        Uri b = kj5Var.b();
+        kze.p(kj5Var.b.containsKey(str));
+        kj5Var.d = str;
+        Uri b2 = kj5Var.b();
+        uc3 uc3Var = this.d;
+        if (b.equals(uc3Var.I)) {
+            uc3Var.h(b2, z);
         }
-    }
-
-    public final void d(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
-            ArrayList arrayList2 = new ArrayList();
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((poa) obj).getClass();
-                yl2.d(null, arrayList2);
-            }
-            List k = sl2.k(sl2.m(arrayList2));
-            int size2 = k.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                ooa ooaVar = (ooa) k.get(i2);
-                ooaVar.getClass();
-                ViewGroup viewGroup = this.a;
-                viewGroup.getClass();
-                if (!ooaVar.a) {
-                    ooaVar.c(viewGroup);
-                }
-                ooaVar.a = true;
-            }
-            return;
-        }
-        poa poaVar = (poa) arrayList.get(0);
-        throw null;
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((poa) obj).getClass();
-        }
+        sc3 sc3Var3 = (sc3) hashMap.get(b);
+        sc3Var3.getClass();
+        sc3 sc3Var4 = (sc3) hashMap.get(b2);
+        sc3Var4.getClass();
+        sc3Var4.x = sc3Var3.x;
+        sc3Var3.x = false;
+        return true;
     }
 }

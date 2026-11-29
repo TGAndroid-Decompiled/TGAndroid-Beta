@@ -1,31 +1,114 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.ui.o;
-public final class us implements View.OnApplyWindowInsetsListener {
-    public final byte a;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+import android.os.SystemClock;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.a;
+public final class us implements Application.ActivityLifecycleCallbacks {
+    public static us f;
+    public int a;
+    public boolean b = true;
+    public long c = 0;
+    public final CopyOnWriteArrayList d = new CopyOnWriteArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public us(c0a c0aVar) {
-        this.a = (byte) 3;
+    public us(a aVar) {
+        f = this;
+        aVar.registerActivityLifecycleCallbacks(this);
     }
 
-    @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        switch (this.a) {
-            case 0:
-                return o.J(windowInsets);
-            case 1:
-                return tx0.c(view, windowInsets);
-            case 2:
-                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-                return windowInsets;
-            default:
-                return j1a.e(view, windowInsets);
+    public final void a(Activity activity) {
+        int i = this.a + 1;
+        this.a = i;
+        if (i == 1) {
+            if (SystemClock.elapsedRealtime() - this.c < 200) {
+                this.b = false;
+            }
+            if (f21.a) {
+                fd4.b("switch to foreground");
+            }
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                try {
+                    ((lp4) it.next()).b();
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                }
+            }
         }
     }
 
-    public us(byte b) {
-        this.a = b;
+    public final void b(Activity activity) {
+        ArrayList arrayList = this.e;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Activity activity2 = (Activity) ((WeakReference) arrayList.get(size)).get();
+            if (activity2 == null || activity2 == activity) {
+                arrayList.remove(size);
+            }
+        }
+    }
+
+    @Override
+    public final void onActivityDestroyed(Activity activity) {
+        b(activity);
+    }
+
+    @Override
+    public final void onActivityPaused(Activity activity) {
+        b(activity);
+    }
+
+    @Override
+    public final void onActivityResumed(Activity activity) {
+        b(activity);
+        this.e.add(new WeakReference(activity));
+    }
+
+    @Override
+    public final void onActivityStarted(Activity activity) {
+        boolean z;
+        if (this.a == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a(activity);
+        if (z) {
+            a.c(true);
+        }
+    }
+
+    @Override
+    public final void onActivityStopped(Activity activity) {
+        int i = this.a - 1;
+        this.a = i;
+        if (i == 0) {
+            this.c = SystemClock.elapsedRealtime();
+            this.b = true;
+            if (f21.a) {
+                fd4.b("switch to background");
+            }
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                try {
+                    ((lp4) it.next()).a();
+                } catch (Exception e) {
+                    fd4.g(e, true);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+    }
+
+    @Override
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

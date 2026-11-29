@@ -1,43 +1,53 @@
 package defpackage;
 
-import org.webrtc.DataChannel;
-import org.webrtc.NativeLifecycleLock;
-public final class o63 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable {
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.EditText;
+public final class o63 implements Runnable {
     public final byte a;
-    public final DataChannel b;
+    public final r63 b;
 
-    public o63(DataChannel dataChannel, byte b) {
+    public o63(r63 r63Var, byte b) {
         this.a = b;
-        this.b = dataChannel;
-    }
-
-    @Override
-    public final Object call() {
-        byte b = this.a;
-        DataChannel dataChannel = this.b;
-        switch (b) {
-            case 1:
-                return DataChannel.a(dataChannel);
-            case 2:
-            default:
-                return DataChannel.b(dataChannel);
-            case 3:
-                return DataChannel.i(dataChannel);
-            case 4:
-                return DataChannel.e(dataChannel);
-        }
+        this.b = r63Var;
     }
 
     @Override
     public final void run() {
+        View view;
         byte b = this.a;
-        DataChannel dataChannel = this.b;
+        r63 r63Var = this.b;
         switch (b) {
             case 0:
-                DataChannel.d(dataChannel);
+                if (r63Var.b == null && (view = r63Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        r63Var.b = (EditText) findFocus;
+                    }
+                }
+                EditText editText = r63Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || r63Var.e) {
+                        try {
+                            r63Var.performHapticFeedback(3, 2);
+                            r63Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        r63Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        r63Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (r63Var.f) {
+                            r63Var.postDelayed(r63Var.h, 50L);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                DataChannel.g(dataChannel);
+                r63Var.n = false;
+                r63Var.f = true;
+                r63Var.h.run();
                 return;
         }
     }

@@ -1,26 +1,32 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class q48 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final MediaStreamTrack.MediaType b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class q48 implements h58 {
+    public final p a;
 
-    public q48(MediaStreamTrack.MediaType mediaType, byte b) {
-        this.a = b;
-        this.b = mediaType;
+    public q48(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final Object call(long j) {
-        byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
-        switch (b) {
-            case 0:
-                return PeerConnectionFactory.f(mediaType, j);
-            default:
-                return PeerConnectionFactory.b(mediaType, j);
-        }
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.H0(tL_payments_validateRequestedInfo.info);
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void a(TL_account.Password password) {
     }
 }

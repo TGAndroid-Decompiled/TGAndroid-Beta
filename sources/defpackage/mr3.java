@@ -1,55 +1,175 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-public final class mr3 {
-    public final int a;
-    public final vz6 b;
-    public final CopyOnWriteArrayList c;
+import android.app.Activity;
+import android.net.Uri;
+import android.os.Build;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+public final class mr3 extends ImageView {
+    public int a;
+    public FrameLayout b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public kj2 f;
+    public ddb h;
+    public lr3 n;
+    public zab r;
+    public jr3 s;
+    public Uri w;
+    public boolean x;
+    public boolean y;
 
-    public mr3(CopyOnWriteArrayList copyOnWriteArrayList, int i, vz6 vz6Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = vz6Var;
-    }
-
-    public final void a(rj2 rj2Var) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lr3 lr3Var = (lr3) it.next();
-            gcc.X(lr3Var.a, new cv2(this, lr3Var.b, rj2Var, (byte) 16));
+    public final void a() {
+        ddb ddbVar = this.h;
+        int i = Build.VERSION.SDK_INT;
+        if ((i <= 28 || f21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
+            Activity W = hm.W(getContext());
+            if (W != null) {
+                W.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 113);
+            }
+        } else if (!this.c && this.r != null) {
+            if (this.w != null) {
+                if (i >= 30) {
+                    getContext().getContentResolver().delete(this.w, null);
+                    this.w = null;
+                } else if (i < 29) {
+                    try {
+                        new File(this.w.toString()).delete();
+                    } catch (Exception e) {
+                        fd4.g(e, true);
+                    }
+                    this.w = null;
+                }
+            }
+            this.c = true;
+            lr3 lr3Var = this.n;
+            if (lr3Var != null) {
+                lr3Var.a();
+                this.n = null;
+            }
+            jr3 jr3Var = this.s;
+            if (jr3Var != null) {
+                jr3Var.a(true);
+                this.s = null;
+            }
+            if (ddbVar != null) {
+                this.e = true;
+                ddbVar.a(new gr3(this, (byte) 0));
+            }
+            d();
+            if (ddbVar == null) {
+                b();
+            }
         }
     }
 
     public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lr3 lr3Var = (lr3) it.next();
-            gcc.X(lr3Var.a, new kr3(this, lr3Var.b, (byte) 1));
+        zab zabVar;
+        if (this.e && (zabVar = this.r) != null) {
+            this.e = false;
+            if (zabVar.D()) {
+                this.d = true;
+                lr3 lr3Var = new lr3(getContext());
+                this.n = lr3Var;
+                lr3Var.setOnCancelListener(new gr3(this, (byte) 1));
+                this.b.addView(this.n);
+                File s0 = hm.s0(false);
+                this.s = new jr3(this.a, this.r, s0, new hr3(this, s0, (byte) 0), new ir3(this, (byte) 0), new gr3(this, (byte) 2));
+            } else {
+                this.d = false;
+                File q0 = hm.q0("png", false);
+                if (q0 == null) {
+                    this.n.b(2131624012, 3500, nd6.N0("UnknownError"));
+                    this.c = false;
+                    d();
+                    return;
+                }
+                Utilities.i.c(new hr3(this, q0, (byte) 1));
+            }
+            d();
         }
     }
 
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lr3 lr3Var = (lr3) it.next();
-            gcc.X(lr3Var.a, new sb4(this, lr3Var.b, i, (byte) 2));
+    public final void c(String str) {
+        lr3 lr3Var = this.n;
+        if (lr3Var != null) {
+            lr3Var.a();
+            this.n = null;
+        }
+        lr3 lr3Var2 = new lr3(getContext());
+        this.n = lr3Var2;
+        lr3Var2.b(2131624012, 3500, str);
+        this.b.addView(this.n);
+    }
+
+    public final void d() {
+        boolean z;
+        boolean z2;
+        float f;
+        boolean z3;
+        boolean z4 = this.x;
+        boolean z5 = this.c;
+        boolean z6 = false;
+        if (z5 && !this.d) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z4 != z) {
+            if (z5 && !this.d) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            this.x = z3;
+            if (z3) {
+                hm.M3(this, this.f);
+            } else {
+                hm.L3(this, 2131231743);
+            }
+        }
+        boolean z7 = this.y;
+        if (this.c && this.d) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z7 != z2) {
+            clearAnimation();
+            ViewPropertyAnimator animate = animate();
+            if (this.c && this.d) {
+                z6 = true;
+            }
+            this.y = z6;
+            if (z6) {
+                f = 0.4f;
+            } else {
+                f = 1.0f;
+            }
+            animate.alpha(f).start();
         }
     }
 
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lr3 lr3Var = (lr3) it.next();
-            gcc.X(lr3Var.a, new cv2(this, lr3Var.b, exc, (byte) 15));
+    public void setEntry(zab zabVar) {
+        this.w = null;
+        this.r = zabVar;
+        jr3 jr3Var = this.s;
+        if (jr3Var != null) {
+            jr3Var.a(true);
+            this.s = null;
         }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            lr3 lr3Var = (lr3) it.next();
-            gcc.X(lr3Var.a, new kr3(this, lr3Var.b, (byte) 0));
+        lr3 lr3Var = this.n;
+        if (lr3Var != null) {
+            lr3Var.a();
+            this.n = null;
+        }
+        if (zabVar == null) {
+            this.c = false;
+            d();
         }
     }
 }

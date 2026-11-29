@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class z17 extends p79 {
-    public final a27 a;
+import android.util.Pair;
+public final class z17 implements Runnable {
+    public final byte a;
+    public final c27 b;
+    public final Pair c;
+    public final hv6 d;
 
-    public z17(a27 a27Var) {
-        this.a = a27Var;
+    public z17(c27 c27Var, Pair pair, hv6 hv6Var, byte b) {
+        this.a = b;
+        this.b = c27Var;
+        this.c = pair;
+        this.d = hv6Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, c89 c89Var) {
-        int S;
-        int i = 0;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        q79 layoutManager = recyclerView.getLayoutManager();
-        b27 b27Var = this.a.j3;
-        if (layoutManager == b27Var.d && (S = RecyclerView.S(view)) != 0 && !b27Var.f.N()) {
-            if (b27Var.f.I() == null && b27Var.f.V == null) {
-                rect.top = hl.L(2.0f);
-            } else {
-                S--;
-                u17 u17Var = b27Var.d;
-                u17Var.z1();
-                if (S > u17Var.U) {
-                    rect.top = hl.L(2.0f);
-                }
-            }
-            if (!b27Var.d.C1(S)) {
-                i = hl.L(2.0f);
-            }
-            rect.right = i;
+    public final void run() {
+        byte b = this.a;
+        hv6 hv6Var = this.d;
+        Pair pair = this.c;
+        c27 c27Var = this.b;
+        switch (b) {
+            case 0:
+                mb3 mb3Var = c27Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                s17 s17Var = (s17) pair.second;
+                s17Var.getClass();
+                mb3Var.k(intValue, s17Var, hv6Var);
+                return;
+            default:
+                c27Var.b.i.j(((Integer) pair.first).intValue(), (s17) pair.second, hv6Var);
+                return;
         }
     }
 }

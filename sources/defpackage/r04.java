@@ -1,22 +1,47 @@
 package defpackage;
-public final class r04 extends cxe {
-    public final o24 a;
 
-    public r04(o24 o24Var) {
-        this.a = o24Var;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+public final class r04 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+
+    public r04(Object obj, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public final void a() {
-        o24 o24Var = this.a;
-        o24Var.g0 = false;
-        o24Var.Q.C1();
-    }
-
-    @Override
-    public final void b() {
-        o24 o24Var = this.a;
-        o24Var.Q.C1();
-        o24Var.g0 = true;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((t34) obj).O(false, z2, z);
+                return;
+            case 1:
+                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
+                return;
+            case 2:
+                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
+                return;
+            case 3:
+                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
+                return;
+            case 4:
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((kfc) obj, z2, z);
+                return;
+            default:
+                ((nmb) ((urc) obj).c).j(z2, z);
+                return;
+        }
     }
 }

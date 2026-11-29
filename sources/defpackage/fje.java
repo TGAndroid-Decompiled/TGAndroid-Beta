@@ -1,110 +1,96 @@
 package defpackage;
+public final class fje extends vqd {
+    private static volatile a1e zzbg;
+    private static final fje zzbiv;
+    private int zzbb;
+    private String zzbis = "";
+    private long zzbit;
+    private long zzbiu;
+    private int zzya;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class fje extends AbstractList implements bue {
-    public boolean a = true;
+    static {
+        fje fjeVar = new fje();
+        zzbiv = fjeVar;
+        vqd.c(fje.class, fjeVar);
+    }
 
-    @Override
-    public boolean add(Object obj) {
-        h();
-        return super.add(obj);
+    public static eje j() {
+        return (eje) ((tqd) zzbiv.a(5));
     }
 
     @Override
-    public boolean addAll(Collection collection) {
-        h();
-        return super.addAll(collection);
+    public final Object a(int i) {
+        a1e a1eVar;
+        switch (qje.a[i - 1]) {
+            case 1:
+                return new fje();
+            case 2:
+                return new tqd(zzbiv);
+            case 3:
+                return new f2e(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+            case 4:
+                return zzbiv;
+            case 5:
+                a1e a1eVar2 = zzbg;
+                if (a1eVar2 == null) {
+                    synchronized (fje.class) {
+                        a1e a1eVar3 = zzbg;
+                        a1eVar = a1eVar3;
+                        if (a1eVar3 == null) {
+                            ?? obj = new Object();
+                            zzbg = obj;
+                            a1eVar = obj;
+                        }
+                    }
+                    return a1eVar;
+                }
+                return a1eVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                w3d.b();
+                break;
+        }
+        return null;
     }
 
-    @Override
-    public void clear() {
-        h();
-        super.clear();
+    public final int e() {
+        return this.zzya;
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    public final boolean f() {
+        if ((this.zzbb & 1) == 1) {
             return true;
         }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        return false;
     }
 
-    public final void h() {
-        if (this.a) {
-            return;
-        }
-        p3d.a();
+    public final String g() {
+        return this.zzbis;
     }
 
-    @Override
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+    public final long h() {
+        return this.zzbit;
     }
 
-    @Override
-    public abstract Object remove(int i);
-
-    @Override
-    public final boolean remove(Object obj) {
-        h();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
+    public final long i() {
+        return this.zzbiu;
     }
 
-    @Override
-    public final boolean removeAll(Collection collection) {
-        h();
-        return super.removeAll(collection);
+    public final void k(String str) {
+        this.zzbb |= 2;
+        this.zzbis = str;
     }
 
-    @Override
-    public final boolean retainAll(Collection collection) {
-        h();
-        return super.retainAll(collection);
+    public final void l(long j) {
+        this.zzbb |= 4;
+        this.zzbit = j;
     }
 
-    @Override
-    public final boolean zza() {
-        return this.a;
-    }
-
-    @Override
-    public final void zzb() {
-        this.a = false;
-    }
-
-    @Override
-    public boolean addAll(int i, Collection collection) {
-        h();
-        return super.addAll(i, collection);
+    public final void m(long j) {
+        this.zzbb |= 8;
+        this.zzbiu = j;
     }
 }

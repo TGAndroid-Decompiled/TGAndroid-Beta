@@ -1,26 +1,51 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vm7 extends c4 {
-    public static final Parcelable.Creator<vm7> CREATOR = new nkf((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
+import java.io.Serializable;
+public final class vm7 extends jw7 implements Serializable {
+    public static final vm7 b = new vm7((byte) 0);
+    public static final vm7 c = new vm7((byte) 1);
+    public final byte a;
 
-    public vm7(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    public vm7(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.l(parcel, 2, this.a);
-        bye.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        bye.l(parcel, 4, this.c);
-        bye.s(parcel, r);
+    public final jw7 a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

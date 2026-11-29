@@ -1,28 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ldd extends kbd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class ldd {
+    public final ne1 a;
 
-    public ldd(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public ldd(ne1 ne1Var) {
+        this.a = ne1Var;
     }
 
-    @Override
-    public final Object get(int i) {
-        d9f.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void a() {
+        ne1 ne1Var = this.a;
+        hgd hgdVar = ne1Var.e;
+        if (hgdVar != null) {
+            try {
+                nc9 nc9Var = ne1Var.j;
+                if (nc9Var != null) {
+                    nc9Var.u();
+                }
+                wfd wfdVar = (wfd) hgdVar;
+                Parcel R = wfdVar.R();
+                int i = jod.a;
+                R.writeInt(0);
+                wfdVar.V(R, 1);
+            } catch (RemoteException e) {
+                ne1.m.a(e, "Unable to call %s on %s.", "onConnected", hgd.class.getSimpleName());
+            }
+            u6e u6eVar = ne1Var.l;
+            if (u6eVar != null) {
+                hn2.K((hn2) u6eVar.b, new wpf(new ah8(3)));
+            }
+        }
     }
 }

@@ -1,101 +1,92 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class nn6 implements Runnable {
-    public final MediaController a;
-    public final boolean b;
-    public final boolean c;
-    public final so6 d;
-    public final File e;
-    public final float f;
-    public final long h;
-    public final boolean n;
-    public final long r;
+import java.nio.ByteBuffer;
+public final class nn6 {
+    public static final nn6 j = new nn6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final nn6 k = new nn6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final nn6 l = new nn6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public static final nn6 m = new nn6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
+    public final double a;
+    public final double b;
+    public final double c;
+    public final double d;
+    public final double e;
+    public final double f;
+    public final double g;
+    public final double h;
+    public final double i;
 
-    public nn6(MediaController mediaController, boolean z, boolean z2, so6 so6Var, File file, float f, long j, boolean z3, long j2) {
-        this.a = mediaController;
-        this.b = z;
-        this.c = z2;
-        this.d = so6Var;
-        this.e = file;
-        this.f = f;
-        this.h = j;
-        this.n = z3;
-        this.r = j2;
+    public nn6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
+        this.a = d5;
+        this.b = d6;
+        this.c = d7;
+        this.d = d;
+        this.e = d2;
+        this.f = d3;
+        this.g = d4;
+        this.h = d8;
+        this.i = d9;
     }
 
-    @Override
-    public final void run() {
-        boolean z;
-        VideoEncodingService videoEncodingService;
-        char c;
-        long j;
-        MediaController mediaController = this.a;
-        boolean z2 = this.b;
-        boolean z3 = this.c;
-        so6 so6Var = this.d;
-        File file = this.e;
-        float f = this.f;
-        long j2 = this.h;
-        boolean z4 = this.n;
-        long j3 = this.r;
-        String[] strArr = MediaController.W1;
-        if (z2 || z3) {
-            boolean z5 = so6Var.b.V;
-            synchronized (mediaController.b) {
-                so6Var.b.V = false;
-            }
-            mediaController.c0.remove(so6Var);
-            mediaController.a0.remove(so6Var);
-            if (!z5 && !z2) {
-                z = false;
-            } else {
-                z = true;
-            }
-            mediaController.f(z);
-            if (so6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == so6Var) {
-                so6 so6Var2 = MediaController.z().b0;
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                if (so6Var2 != null) {
-                    videoEncodingService2.a(so6Var2);
-                } else {
-                    videoEncodingService2.stopSelf();
-                }
-            }
-            mediaController.C0();
+    public static nn6 a(ByteBuffer byteBuffer) {
+        double d = jte.d(byteBuffer);
+        double d2 = jte.d(byteBuffer);
+        double c = jte.c(byteBuffer);
+        return new nn6(d, d2, jte.d(byteBuffer), jte.d(byteBuffer), c, jte.c(byteBuffer), jte.c(byteBuffer), jte.d(byteBuffer), jte.d(byteBuffer));
+    }
+
+    public final void b(ByteBuffer byteBuffer) {
+        mte.b(byteBuffer, this.d);
+        mte.b(byteBuffer, this.e);
+        mte.a(byteBuffer, this.a);
+        mte.b(byteBuffer, this.f);
+        mte.b(byteBuffer, this.g);
+        mte.a(byteBuffer, this.b);
+        mte.b(byteBuffer, this.h);
+        mte.b(byteBuffer, this.i);
+        mte.a(byteBuffer, this.c);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (z2) {
-            jn7.f(so6Var.c).k(jn7.c2, so6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
-            return;
+        if (obj == null || nn6.class != obj.getClass()) {
+            return false;
         }
-        if (z4) {
-            c = 1;
-            jn7.f(so6Var.c).k(jn7.a2, so6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j2));
-        } else {
-            c = 1;
+        nn6 nn6Var = (nn6) obj;
+        if (Double.compare(nn6Var.d, this.d) == 0 && Double.compare(nn6Var.e, this.e) == 0 && Double.compare(nn6Var.f, this.f) == 0 && Double.compare(nn6Var.g, this.g) == 0 && Double.compare(nn6Var.h, this.h) == 0 && Double.compare(nn6Var.i, this.i) == 0 && Double.compare(nn6Var.a, this.a) == 0 && Double.compare(nn6Var.b, this.b) == 0 && Double.compare(nn6Var.c, this.c) == 0) {
+            return true;
         }
-        jn7 f2 = jn7.f(so6Var.c);
-        int i = jn7.b2;
-        r47 r47Var = so6Var.a;
-        String file2 = file.toString();
-        Long valueOf = Long.valueOf(j3);
-        if (z3) {
-            j = file.length();
-        } else {
-            j = 0;
+        return false;
+    }
+
+    public final int hashCode() {
+        long doubleToLongBits = Double.doubleToLongBits(this.a);
+        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
+        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
+        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
+        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
+        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
+        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
+        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
+        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
+        return (((((((((((((((((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)))) * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)))) * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)))) * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)))) * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)))) * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)))) * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)))) * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    }
+
+    public final String toString() {
+        if (equals(j)) {
+            return "Rotate 0°";
         }
-        Long valueOf2 = Long.valueOf(j);
-        Float valueOf3 = Float.valueOf(f);
-        Long valueOf4 = Long.valueOf(j2);
-        Object[] objArr = new Object[6];
-        objArr[0] = r47Var;
-        objArr[c] = file2;
-        objArr[2] = valueOf;
-        objArr[3] = valueOf2;
-        objArr[4] = valueOf3;
-        objArr[5] = valueOf4;
-        f2.k(i, objArr);
+        if (equals(k)) {
+            return "Rotate 90°";
+        }
+        if (equals(l)) {
+            return "Rotate 180°";
+        }
+        if (equals(m)) {
+            return "Rotate 270°";
+        }
+        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

@@ -1,147 +1,269 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.content.res.Resources;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.method.TransformationMethod;
+import android.util.Log;
+import android.util.TypedValue;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class zr extends FrameLayout implements fn7 {
-    public final int a;
-    public final p66 b;
-    public final Runnable c;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+public final class zr {
+    public static final RectF l = new RectF();
+    public static final ConcurrentHashMap m = new ConcurrentHashMap();
+    public int a = 0;
+    public boolean b = false;
+    public float c = -1.0f;
+    public float d = -1.0f;
+    public float e = -1.0f;
+    public int[] f = new int[0];
+    public boolean g = false;
+    public TextPaint h;
+    public final TextView i;
+    public final Context j;
+    public final wr k;
 
-    public zr(Context context, int i, vnb vnbVar, Runnable runnable, zg3 zg3Var) {
-        super(context);
-        int i2;
-        this.a = i;
-        this.c = runnable;
-        lv2.r(i).B();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, tre.e(-1, -2, 17));
-        ImageView imageView = new ImageView(context);
-        int L = hl.L(80.0f);
-        int i3 = aob.K7;
-        ShapeDrawable K = aob.K(L, aob.v0(i3, vnbVar));
-        uob M = yob.M(i3);
-        imageView.setBackground(K);
-        yob.j(imageView, K, M, null, vnbVar);
-        imageView.setImageResource(2131231605);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        if (zg3Var != null) {
-            i2 = 14;
+    public zr(TextView textView) {
+        this.i = textView;
+        this.j = textView.getContext();
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.k = new xr();
         } else {
-            i2 = 0;
-        }
-        linearLayout.addView(imageView, tre.t(80, 80, 49, 0, i2, 0, 14));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        yob.X(textView, aob.j5, vnbVar);
-        textView.setTypeface(hl.o());
-        textView.setGravity(1);
-        textView.setText(ob6.M0(2131754160, null));
-        linearLayout.addView(textView, tre.t(-1, -2, 1, 32, 0, 32, 9));
-        p66 p66Var = new p66(context, null);
-        this.b = p66Var;
-        p66Var.setTextSize(1, 14.0f);
-        yob.X(p66Var, aob.z6, vnbVar);
-        p66Var.setGravity(1);
-        b();
-        linearLayout.addView(p66Var, tre.t(-1, -2, 1, 32, 0, 32, 25));
-        linearLayout.addView(a(2131232057, ob6.N0("ArchiveHintSection1"), ob6.N0("ArchiveHintSection1Info"), vnbVar), tre.t(-1, -2, 7, 32, 0, 32, 16));
-        linearLayout.addView(a(2131232058, ob6.N0("ArchiveHintSection2"), ob6.N0("ArchiveHintSection2Info"), vnbVar), tre.t(-1, -2, 7, 32, 0, 32, 16));
-        linearLayout.addView(a(2131232060, ob6.N0("ArchiveHintSection3"), ob6.N0("ArchiveHintSection3Info"), vnbVar), tre.t(-1, -2, 7, 32, 0, 32, 16));
-        if (zg3Var != null) {
-            c51 i4 = xnb.i(24, vnbVar, context, true);
-            i4.i(ob6.N0("GotIt"), false, true);
-            i4.setOnClickListener(new k1(zg3Var, (byte) 9));
-            linearLayout.addView(i4, tre.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+            this.k = new wr();
         }
     }
 
-    public final FrameLayout a(int i, String str, String str2, vnb vnbVar) {
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        ImageView imageView = new ImageView(getContext());
-        int i2 = aob.j5;
-        yob.s(imageView, i2, vnbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, tre.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(getContext());
-        yob.X(textView, i2, vnbVar);
-        textView.setTypeface(hl.o());
-        textView.setTextSize(0, hl.L(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, tre.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(getContext());
-        yob.X(textView2, aob.z6, vnbVar);
-        textView2.setTextSize(0, hl.L(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, tre.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, tre.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    public static int[] b(int[] iArr) {
+        int length = iArr.length;
+        if (length != 0) {
+            Arrays.sort(iArr);
+            ArrayList arrayList = new ArrayList();
+            for (int i : iArr) {
+                if (i > 0 && Collections.binarySearch(arrayList, Integer.valueOf(i)) < 0) {
+                    arrayList.add(Integer.valueOf(i));
+                }
+            }
+            if (length != arrayList.size()) {
+                int size = arrayList.size();
+                int[] iArr2 = new int[size];
+                for (int i2 = 0; i2 < size; i2++) {
+                    iArr2[i2] = ((Integer) arrayList.get(i2)).intValue();
+                }
+                return iArr2;
+            }
+        }
+        return iArr;
     }
 
-    public final void b() {
+    public static Method d(String str) {
+        try {
+            ConcurrentHashMap concurrentHashMap = m;
+            Method method = (Method) concurrentHashMap.get(str);
+            if (method == null && (method = TextView.class.getDeclaredMethod(str, null)) != null) {
+                method.setAccessible(true);
+                concurrentHashMap.put(str, method);
+            }
+            return method;
+        } catch (Exception e) {
+            Log.w("ACTVAutoSizeHelper", "Failed to retrieve TextView#" + str + "() method", e);
+            return null;
+        }
+    }
+
+    public static Object e(Object obj, Object obj2, String str) {
+        try {
+            return d(str).invoke(obj, null);
+        } catch (Exception e) {
+            Log.w("ACTVAutoSizeHelper", "Failed to invoke TextView#" + str + "() method", e);
+            return obj2;
+        }
+    }
+
+    public final void a() {
+        int measuredWidth;
+        if (f()) {
+            if (this.b) {
+                if (this.i.getMeasuredHeight() > 0 && this.i.getMeasuredWidth() > 0) {
+                    if (this.k.b(this.i)) {
+                        measuredWidth = 1048576;
+                    } else {
+                        measuredWidth = (this.i.getMeasuredWidth() - this.i.getTotalPaddingLeft()) - this.i.getTotalPaddingRight();
+                    }
+                    int height = (this.i.getHeight() - this.i.getCompoundPaddingBottom()) - this.i.getCompoundPaddingTop();
+                    if (measuredWidth > 0 && height > 0) {
+                        RectF rectF = l;
+                        synchronized (rectF) {
+                            rectF.setEmpty();
+                            rectF.right = measuredWidth;
+                            rectF.bottom = height;
+                            float c = c(rectF);
+                            if (c != this.i.getTextSize()) {
+                                g(c, 0);
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            this.b = true;
+        }
+    }
+
+    public final int c(RectF rectF) {
+        CharSequence charSequence;
+        CharSequence transformation;
+        int length = this.f.length;
+        if (length != 0) {
+            int i = length - 1;
+            int i2 = 0;
+            int i3 = 1;
+            while (true) {
+                int[] iArr = this.f;
+                if (i3 <= i) {
+                    int i4 = (i3 + i) / 2;
+                    int i5 = iArr[i4];
+                    TextView textView = this.i;
+                    CharSequence text = textView.getText();
+                    TransformationMethod transformationMethod = textView.getTransformationMethod();
+                    if (transformationMethod != null && (transformation = transformationMethod.getTransformation(text, textView)) != null) {
+                        charSequence = transformation;
+                    } else {
+                        charSequence = text;
+                    }
+                    int b = tr.b(textView);
+                    TextPaint textPaint = this.h;
+                    if (textPaint == null) {
+                        this.h = new TextPaint();
+                    } else {
+                        textPaint.reset();
+                    }
+                    this.h.set(textView.getPaint());
+                    this.h.setTextSize(i5);
+                    StaticLayout a = vr.a(charSequence, (Layout.Alignment) e(textView, Layout.Alignment.ALIGN_NORMAL, "getLayoutAlignment"), Math.round(rectF.right), b, this.i, this.h, this.k);
+                    if ((b != -1 && (a.getLineCount() > b || a.getLineEnd(a.getLineCount() - 1) != charSequence.length())) || a.getHeight() > rectF.bottom) {
+                        i2 = i4 - 1;
+                        i = i2;
+                    } else {
+                        int i6 = i4 + 1;
+                        i2 = i3;
+                        i3 = i6;
+                    }
+                } else {
+                    return iArr[i2];
+                }
+            }
+        } else {
+            okb.g("No available text sizes to choose from.");
+            return 0;
+        }
+    }
+
+    public final boolean f() {
+        if (j() && this.a != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void g(float f, int i) {
+        Resources resources;
+        Context context = this.j;
+        if (context == null) {
+            resources = Resources.getSystem();
+        } else {
+            resources = context.getResources();
+        }
+        float applyDimension = TypedValue.applyDimension(i, f, resources.getDisplayMetrics());
+        TextView textView = this.i;
+        if (applyDimension != textView.getPaint().getTextSize()) {
+            textView.getPaint().setTextSize(applyDimension);
+            boolean a = ur.a(textView);
+            if (textView.getLayout() != null) {
+                this.b = false;
+                try {
+                    Method d = d("nullLayouts");
+                    if (d != null) {
+                        d.invoke(textView, null);
+                    }
+                } catch (Exception e) {
+                    Log.w("ACTVAutoSizeHelper", "Failed to invoke TextView#nullLayouts() method", e);
+                }
+                if (!a) {
+                    textView.requestLayout();
+                } else {
+                    textView.forceLayout();
+                }
+                textView.invalidate();
+            }
+        }
+    }
+
+    public final boolean h() {
+        if (j() && this.a == 1) {
+            if (!this.g || this.f.length == 0) {
+                int floor = ((int) Math.floor((this.e - this.d) / this.c)) + 1;
+                int[] iArr = new int[floor];
+                for (int i = 0; i < floor; i++) {
+                    iArr[i] = Math.round((i * this.c) + this.d);
+                }
+                this.f = b(iArr);
+            }
+            this.b = true;
+            return true;
+        }
+        this.b = false;
+        return false;
+    }
+
+    public final boolean i() {
+        int[] iArr;
+        int length;
         boolean z;
-        String str;
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = lv2.r(this.a).Y;
-        if (globalPrivacySettings != null) {
-            z = globalPrivacySettings.keep_archived_unmuted;
-        } else {
+        if (this.f.length > 0) {
             z = true;
-        }
-        if (z) {
-            str = "ArchiveHintSubtitle";
         } else {
-            str = "ArchiveHintSubtitleUnmutedMove";
+            z = false;
         }
-        String N0 = ob6.N0(str);
-        int i = aob.Xc;
-        SpannableStringBuilder N2 = hl.N2(N0, i, 0, this.c, null);
-        SpannableString spannableString = new SpannableString(">");
-        Drawable mutate = getContext().getResources().getDrawable(2131232064).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        wm2 wm2Var = new wm2(0, mutate);
-        wm2Var.a(i);
-        wm2Var.c(hl.L(18.0f));
-        wm2Var.F = hl.L(11.0f);
-        wm2Var.r = -hl.L(5.0f);
-        spannableString.setSpan(wm2Var, 0, spannableString.length(), 33);
-        this.b.setText(hl.G2(N2, spannableString, ">"));
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.k0) {
-            b();
+        this.g = z;
+        if (z) {
+            this.a = 1;
+            this.d = iArr[0];
+            this.e = iArr[length - 1];
+            this.c = -1.0f;
         }
+        return z;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        jn7.f(this.a).b(this, jn7.k0);
-        b();
+    public final boolean j() {
+        return !(this.i instanceof hq);
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        jn7.f(this.a).n(this, jn7.k0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(hl.L(400.0f), View.MeasureSpec.getSize(i)), 1073741824), i2);
+    public final void k(float f, float f2, float f3) {
+        if (f > 0.0f) {
+            if (f2 > f) {
+                if (f3 > 0.0f) {
+                    this.a = 1;
+                    this.d = f;
+                    this.e = f2;
+                    this.c = f3;
+                    this.g = false;
+                    return;
+                }
+                throw new IllegalArgumentException("The auto-size step granularity (" + f3 + "px) is less or equal to (0px)");
+            }
+            throw new IllegalArgumentException("Maximum auto-size text size (" + f2 + "px) is less or equal to minimum auto-size text size (" + f + "px)");
+        }
+        throw new IllegalArgumentException("Minimum auto-size text size (" + f + "px) is less or equal to (0px)");
     }
 }

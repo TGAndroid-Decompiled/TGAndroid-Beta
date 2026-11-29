@@ -1,93 +1,70 @@
 package defpackage;
-
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
 public abstract class xve {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        lq5.j(str);
+    public static int a(int r7, java.lang.CharSequence r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xve.a(int, java.lang.CharSequence):int");
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        iy8.d();
-    }
-
-    public static void c(boolean z, String str, Object... objArr) {
-        if (z) {
-            return;
-        }
-        throw new IllegalArgumentException(String.format(str, objArr));
-    }
-
-    public static void d(Handler handler) {
-        String str;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            if (myLooper != null) {
-                str = myLooper.getThread().getName();
-            } else {
-                str = "null current looper";
+    public static int b(int i, CharSequence charSequence) {
+        while (i < charSequence.length()) {
+            switch (charSequence.charAt(i)) {
+                case '[':
+                    return -1;
+                case '\\':
+                    int i2 = i + 1;
+                    if (!qye.a(i2, charSequence)) {
+                        break;
+                    } else {
+                        i = i2;
+                        break;
+                    }
+                case ']':
+                    return i;
             }
-            String name = handler.getLooper().getThread().getName();
-            int length = String.valueOf(name).length();
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
-            qu6.u(sb, "Must be called on ", name, " thread, but got ", str);
-            grb.k(sb, ".");
+            i++;
         }
+        return charSequence.length();
     }
 
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
+    public static int c(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return -1;
         }
-        grb.i(str);
+        char charAt = charSequence.charAt(i);
+        char c = '\"';
+        if (charAt != '\"') {
+            c = '\'';
+            if (charAt != '\'') {
+                if (charAt != '(') {
+                    return -1;
+                }
+                c = ')';
+            }
+        }
+        int d = d(charSequence, i + 1, c);
+        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
+            return -1;
+        }
+        return d + 1;
     }
 
-    public static void f(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
+    public static int d(CharSequence charSequence, int i, char c) {
+        while (i < charSequence.length()) {
+            char charAt = charSequence.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (qye.a(i2, charSequence)) {
+                    i = i2;
+                    i++;
+                }
+            }
+            if (charAt == c) {
+                return i;
+            }
+            if (c == ')' && charAt == '(') {
+                return -1;
+            }
+            i++;
         }
-        lq5.j("Given String is empty or null");
-    }
-
-    public static void g(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
-        }
-        lq5.j(str2);
-    }
-
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
-        }
-        p3d.h("null reference");
-    }
-
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        p3d.h(str);
-    }
-
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        grb.i(str);
-    }
-
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        grb.g();
+        return charSequence.length();
     }
 }

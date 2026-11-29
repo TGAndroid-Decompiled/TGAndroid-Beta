@@ -1,52 +1,48 @@
 package defpackage;
+public final class qb6 extends rb6 implements c56 {
+    public final f56 e;
+    public final vl7 f;
 
-import android.os.Build;
-import java.util.Locale;
-public final class qb6 {
-    public static final qb6 b = a(new Locale[0]);
-    public final sb6 a;
-
-    public qb6(sb6 sb6Var) {
-        this.a = sb6Var;
+    public qb6(vl7 vl7Var, f56 f56Var, ht7 ht7Var) {
+        super(vl7Var, ht7Var);
+        this.f = vl7Var;
+        this.e = f56Var;
     }
 
-    public static qb6 a(Locale... localeArr) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new qb6(new tb6(lh0.e(localeArr)));
+    @Override
+    public final void b(f56 f56Var, v46 v46Var) {
+        f56 f56Var2 = this.e;
+        w46 w46Var = f56Var2.m().b;
+        if (w46Var == w46.a) {
+            this.f.h(this.a);
+            return;
         }
-        return new qb6(new rb6(localeArr));
-    }
-
-    public static qb6 b(String str) {
-        if (str != null && !str.isEmpty()) {
-            String[] split = str.split(",", -1);
-            int length = split.length;
-            Locale[] localeArr = new Locale[length];
-            for (int i = 0; i < length; i++) {
-                String str2 = split[i];
-                int i2 = pb6.a;
-                localeArr[i] = Locale.forLanguageTag(str2);
-            }
-            return a(localeArr);
+        w46 w46Var2 = null;
+        while (w46Var2 != w46Var) {
+            a(e());
+            w46Var2 = w46Var;
+            w46Var = f56Var2.m().b;
         }
-        return b;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qb6) {
-            if (this.a.equals(((qb6) obj).a)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void c() {
+        this.e.m().b(this);
+    }
+
+    @Override
+    public final boolean d(f56 f56Var) {
+        if (this.e == f56Var) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override
+    public final boolean e() {
+        if (this.e.m().b.compareTo(w46.d) >= 0) {
+            return true;
+        }
+        return false;
     }
 }

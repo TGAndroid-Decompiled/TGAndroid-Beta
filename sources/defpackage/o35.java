@@ -1,49 +1,17 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.hardware.fingerprint.FingerprintManager;
-public final class o35 extends FingerprintManager.AuthenticationCallback {
-    public final p35 a;
+import org.telegram.tgnet.RequestDelegate;
+public final class o35 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public o35(p35 p35Var) {
-        this.a = p35Var;
+    public o35(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        if (this.a.f()) {
-            p35 p35Var = this.a;
-            if (!p35Var.f) {
-                if (i == 5) {
-                    p35Var.c("AUTH_CANCELED");
-                } else {
-                    p35Var.a();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void onAuthenticationFailed() {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(ob6.M0(2131742767, null));
-        }
-    }
-
-    @Override
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        AlertDialog alertDialog;
-        if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(charSequence);
-        }
-    }
-
-    @Override
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        p35 p35Var = this.a;
-        if (!p35Var.f) {
-            p35Var.c(null);
-        }
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o35.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

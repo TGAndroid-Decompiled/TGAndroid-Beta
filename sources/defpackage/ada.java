@@ -1,59 +1,51 @@
 package defpackage;
-public final class ada extends cda {
-    public final byte f;
-    public final zca g;
-    public final dda h;
 
-    public ada(dda ddaVar, zca zcaVar, byte b) {
-        this.f = b;
-        this.h = ddaVar;
-        this.g = zcaVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class ada extends c4 {
+    public static final Parcelable.Creator<ada> CREATOR = new rxd((byte) 4);
+    public final iv6 a;
+    public String b;
+    public final JSONObject c;
+
+    public ada(iv6 iv6Var, JSONObject jSONObject) {
+        this.a = iv6Var;
+        this.c = jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ada)) {
+            return false;
+        }
+        ada adaVar = (ada) obj;
+        if (!wy5.a(this.c, adaVar.c)) {
+            return false;
+        }
+        return fye.a(this.a, adaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        dda ddaVar = this.h;
-        switch (b) {
-            case 0:
-                uca ucaVar = ddaVar.h;
-                float f = ucaVar.i;
-                float f2 = ucaVar.j;
-                this.d = f;
-                this.e = f2;
-                return;
-            default:
-                uca ucaVar2 = ddaVar.h;
-                float f3 = ucaVar2.d;
-                float f4 = ucaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
         }
-    }
-
-    @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        zca zcaVar = this.g;
-        dda ddaVar = this.h;
-        switch (b) {
-            case 0:
-                uca ucaVar = ddaVar.h;
-                ucaVar.i = f;
-                ucaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                zcaVar.a();
-                return;
-            default:
-                uca ucaVar2 = ddaVar.h;
-                ucaVar2.d = f;
-                ucaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                zcaVar.a();
-                return;
-        }
+        this.b = jSONObject;
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 2, this.a, i);
+        m1f.l(parcel, 3, this.b);
+        m1f.s(parcel, r);
     }
 }

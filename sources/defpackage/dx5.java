@@ -1,23 +1,8 @@
 package defpackage;
-
-import java.util.List;
-import java.util.Map;
-public interface dx5 extends cx5 {
-    Object call(Object... objArr);
-
-    Object callBy(Map map);
-
-    List getParameters();
-
-    ix5 getReturnType();
-
-    List getTypeParameters();
-
-    jx5 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+public final class dx5 extends wt4 implements ws4 {
+    @Override
+    public final Object invoke(Object obj) {
+        ((ex5) this.receiver).l((Throwable) obj);
+        return icc.a;
+    }
 }

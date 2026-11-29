@@ -1,88 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.q;
-public final class uq5 extends TextureView {
-    public final byte a;
-    public final Object b;
-
-    public uq5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
-    }
+import j$.util.Collection;
+import java.util.Arrays;
+public abstract class uq5 extends eq5 implements Collection, java.util.Collection {
+    public static final int d = 0;
+    public transient bc9 b;
+    public transient wq5 c;
 
     @Override
-    public final void invalidate() {
-        ip9 ip9Var;
-        switch (this.a) {
-            case 0:
-                q qVar = (q) this.b;
-                if (!qVar.K0 && (ip9Var = qVar.S) != null && ip9Var.a == 3) {
-                    qVar.K0 = true;
-                    try {
-                        qVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        qVar.B();
-                    } finally {
-                        qVar.K0 = false;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof uq5) {
+                uq5 uq5Var = (uq5) obj;
+                hc9 hc9Var = (hc9) this;
+                if (hc9Var.size() == uq5Var.size() && o().size() == uq5Var.o().size()) {
+                    for (at7 at7Var : uq5Var.o()) {
+                        if (hc9Var.e.b(at7Var.a) != at7Var.a()) {
+                            return false;
+                        }
                     }
+                    return true;
                 }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                mpa mpaVar = (mpa) this.b;
-                setMeasuredDimension(mpaVar.g, mpaVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final kq5 h() {
+        bc9 bc9Var = this.b;
+        if (bc9Var == null) {
+            kq5 h = super.h();
+            this.b = (bc9) h;
+            return h;
         }
+        return bc9Var;
     }
 
     @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                rf4 rf4Var = ((c98) this.b).m0;
-                if (rf4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    yl0 yl0Var = rf4Var.J;
-                    if (yl0Var != null) {
-                        Matrix matrix2 = yl0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        yl0Var.c(matrix2);
-                        rf4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
+    public final int hashCode() {
+        return a2f.c(o());
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        xcc n = o().n();
+        while (n.hasNext()) {
+            at7 at7Var = (at7) n.next();
+            Arrays.fill(objArr, i, at7Var.a() + i, at7Var.a);
+            i += at7Var.a();
         }
+        return i;
+    }
+
+    @Override
+    public final xcc iterator() {
+        return new rq5(o().n());
+    }
+
+    public final wq5 o() {
+        wq5 wq5Var = this.c;
+        if (wq5Var == null) {
+            if (isEmpty()) {
+                wq5Var = ic9.s;
+            } else {
+                wq5Var = new tq5(this, (byte) 0);
+            }
+            this.c = wq5Var;
+        }
+        return wq5Var;
+    }
+
+    @Override
+    public final String toString() {
+        return o().toString();
     }
 }

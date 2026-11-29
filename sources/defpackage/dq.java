@@ -1,118 +1,209 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.view.ViewTreeObserver;
-import android.widget.ListAdapter;
-public final class dq extends s76 implements fq {
-    public CharSequence T;
-    public aq U;
-    public final Rect V;
-    public int W;
-    public final gq X;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import androidx.appcompat.widget.Toolbar;
+public abstract class dq extends xr2 {
+    public bq d;
+    public final cq e;
 
-    public dq(gq gqVar, Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, 2130968938);
-        this.X = gqVar;
-        this.V = new Rect();
-        this.F = gqVar;
-        this.O = true;
-        this.P.setFocusable(true);
-        this.G = new bq(this, (byte) 0);
+    public dq(android.view.ContextThemeWrapper r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dq.<init>(android.view.ContextThemeWrapper, int):void");
     }
 
     @Override
-    public final CharSequence e() {
-        return this.T;
+    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        bq bqVar = (bq) c();
+        bqVar.k();
+        ((ViewGroup) bqVar.K.findViewById(16908290)).addView(view, layoutParams);
+        bqVar.h.a(bqVar.f.getCallback());
+    }
+
+    public final pp c() {
+        bq bqVar = this.d;
+        if (bqVar == null) {
+            int i = pp.a;
+            bq bqVar2 = new bq(this, this);
+            this.d = bqVar2;
+            return bqVar2;
+        }
+        return bqVar;
+    }
+
+    public final boolean d(KeyEvent keyEvent) {
+        return super.dispatchKeyEvent(keyEvent);
     }
 
     @Override
-    public final void h(CharSequence charSequence) {
-        this.T = charSequence;
+    public void dismiss() {
+        super.dismiss();
+        bq bqVar = (bq) c();
+        dq dqVar = bqVar.d;
+        if (bqVar.i0) {
+            bqVar.f.getDecorView().removeCallbacks(bqVar.k0);
+        }
+        bqVar.a0 = true;
+        if (bqVar.c0 != -100) {
+            dq dqVar2 = bqVar.d;
+        }
+        bq.r0.remove(bqVar.d.getClass().getName());
+        xp xpVar = bqVar.g0;
+        if (xpVar != null) {
+            xpVar.c();
+        }
+        xp xpVar2 = bqVar.h0;
+        if (xpVar2 != null) {
+            xpVar2.c();
+        }
     }
 
     @Override
-    public final void k(int i) {
-        this.W = i;
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        return cue.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override
-    public final void l(int i, int i2) {
-        ViewTreeObserver viewTreeObserver;
-        op opVar = this.P;
-        boolean isShowing = opVar.isShowing();
-        q();
-        opVar.setInputMethodMode(2);
-        g();
-        vr3 vr3Var = this.c;
-        vr3Var.setChoiceMode(1);
-        xp.d(vr3Var, i);
-        xp.c(vr3Var, i2);
-        gq gqVar = this.X;
-        int selectedItemPosition = gqVar.getSelectedItemPosition();
-        vr3 vr3Var2 = this.c;
-        if (opVar.isShowing() && vr3Var2 != null) {
-            vr3Var2.setListSelectionHidden(false);
-            vr3Var2.setSelection(selectedItemPosition);
-            if (vr3Var2.getChoiceMode() != 0) {
-                vr3Var2.setItemChecked(selectedItemPosition, true);
+    public final View findViewById(int i) {
+        bq bqVar = (bq) c();
+        bqVar.k();
+        return bqVar.f.findViewById(i);
+    }
+
+    @Override
+    public final void invalidateOptionsMenu() {
+        bq bqVar = (bq) c();
+        if (bqVar.n != null) {
+            bqVar.p().getClass();
+            bqVar.q(0);
+        }
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        bq bqVar = (bq) c();
+        LayoutInflater from = LayoutInflater.from(bqVar.e);
+        if (from.getFactory() == null) {
+            from.setFactory2(bqVar);
+        } else if (!(from.getFactory2() instanceof bq)) {
+            Log.i("AppCompatDelegate", "The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's");
+        }
+        super.onCreate(bundle);
+        c().a();
+    }
+
+    @Override
+    public final void onStop() {
+        dmc dmcVar;
+        super.onStop();
+        x4d p = ((bq) c()).p();
+        if (p != null && (dmcVar = p.s) != null) {
+            dmcVar.a();
+        }
+    }
+
+    @Override
+    public final void setContentView(int i) {
+        bq bqVar = (bq) c();
+        bqVar.k();
+        ViewGroup viewGroup = (ViewGroup) bqVar.K.findViewById(16908290);
+        viewGroup.removeAllViews();
+        LayoutInflater.from(bqVar.e).inflate(i, viewGroup);
+        bqVar.h.a(bqVar.f.getCallback());
+    }
+
+    @Override
+    public void setTitle(int i) {
+        super.setTitle(i);
+        pp c = c();
+        String string = getContext().getString(i);
+        bq bqVar = (bq) c;
+        bqVar.r = string;
+        ActionBarOverlayLayout actionBarOverlayLayout = bqVar.s;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setWindowTitle(string);
+            return;
+        }
+        x4d x4dVar = bqVar.n;
+        if (x4dVar != null) {
+            k0c k0cVar = (k0c) x4dVar.e;
+            if (!k0cVar.g) {
+                Toolbar toolbar = k0cVar.a;
+                k0cVar.h = string;
+                if ((k0cVar.b & 8) != 0) {
+                    toolbar.setTitle(string);
+                    if (k0cVar.g) {
+                        lkc.m(toolbar.getRootView(), string);
+                        return;
+                    }
+                    return;
+                }
+                return;
             }
+            return;
         }
-        if (!isShowing && (viewTreeObserver = gqVar.getViewTreeObserver()) != null) {
-            vp vpVar = new vp(this, (byte) 1);
-            viewTreeObserver.addOnGlobalLayoutListener(vpVar);
-            opVar.setOnDismissListener(new cq(this, vpVar, (byte) 0));
+        TextView textView = bqVar.L;
+        if (textView != null) {
+            textView.setText(string);
         }
     }
 
     @Override
-    public final void n(ListAdapter listAdapter) {
-        super.n(listAdapter);
-        this.U = (aq) listAdapter;
+    public final void setContentView(View view) {
+        bq bqVar = (bq) c();
+        bqVar.k();
+        ViewGroup viewGroup = (ViewGroup) bqVar.K.findViewById(16908290);
+        viewGroup.removeAllViews();
+        viewGroup.addView(view);
+        bqVar.h.a(bqVar.f.getCallback());
     }
 
-    public final void q() {
-        int i;
-        int i2;
-        op opVar = this.P;
-        Drawable background = opVar.getBackground();
-        gq gqVar = this.X;
-        Rect rect = gqVar.n;
-        if (background != null) {
-            background.getPadding(rect);
-            if (fjc.a(gqVar)) {
-                i = rect.right;
-            } else {
-                i = -rect.left;
+    @Override
+    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        bq bqVar = (bq) c();
+        bqVar.k();
+        ViewGroup viewGroup = (ViewGroup) bqVar.K.findViewById(16908290);
+        viewGroup.removeAllViews();
+        viewGroup.addView(view, layoutParams);
+        bqVar.h.a(bqVar.f.getCallback());
+    }
+
+    @Override
+    public void setTitle(CharSequence charSequence) {
+        super.setTitle(charSequence);
+        bq bqVar = (bq) c();
+        bqVar.r = charSequence;
+        ActionBarOverlayLayout actionBarOverlayLayout = bqVar.s;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setWindowTitle(charSequence);
+            return;
+        }
+        x4d x4dVar = bqVar.n;
+        if (x4dVar != null) {
+            k0c k0cVar = (k0c) x4dVar.e;
+            if (k0cVar.g) {
+                return;
             }
-        } else {
-            i = 0;
-            rect.right = 0;
-            rect.left = 0;
-        }
-        int paddingLeft = gqVar.getPaddingLeft();
-        int paddingRight = gqVar.getPaddingRight();
-        int width = gqVar.getWidth();
-        int i3 = gqVar.h;
-        if (i3 == -2) {
-            int a = gqVar.a(this.U, opVar.getBackground());
-            int i4 = (gqVar.getContext().getResources().getDisplayMetrics().widthPixels - rect.left) - rect.right;
-            if (a > i4) {
-                a = i4;
+            Toolbar toolbar = k0cVar.a;
+            k0cVar.h = charSequence;
+            if ((k0cVar.b & 8) != 0) {
+                toolbar.setTitle(charSequence);
+                if (k0cVar.g) {
+                    lkc.m(toolbar.getRootView(), charSequence);
+                    return;
+                }
+                return;
             }
-            p(Math.max(a, (width - paddingLeft) - paddingRight));
-        } else if (i3 == -1) {
-            p((width - paddingLeft) - paddingRight);
-        } else {
-            p(i3);
+            return;
         }
-        if (fjc.a(gqVar)) {
-            i2 = (((width - paddingRight) - this.e) - this.W) + i;
-        } else {
-            i2 = paddingLeft + this.W + i;
+        TextView textView = bqVar.L;
+        if (textView != null) {
+            textView.setText(charSequence);
         }
-        this.f = i2;
     }
 }

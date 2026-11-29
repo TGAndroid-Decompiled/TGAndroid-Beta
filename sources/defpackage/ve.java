@@ -1,27 +1,53 @@
 package defpackage;
+
+import android.app.Activity;
+import android.content.Context;
 public final class ve implements Runnable {
     public final byte a;
-    public final pcc b;
-    public final long c;
+    public final ie b;
+    public final Context c;
 
-    public ve(pcc pccVar, long j, byte b) {
-        this.a = b;
-        this.b = pccVar;
-        this.c = j;
+    public ve(ie ieVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = ieVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        pcc pccVar = this.b;
+        ie ieVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                pccVar.a(Long.valueOf(j));
+                if (ieVar != null) {
+                    ieVar.dismiss();
+                }
+                m11.u(context, nd6.M0(2131752844, null));
+                return;
+            case 1:
+                if (ieVar != null) {
+                    ieVar.dismiss();
+                }
+                m11.u(context, nd6.M0(2131752844, null));
                 return;
             default:
-                pccVar.a(Long.valueOf(j));
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        ieVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        fd4.g(e, true);
+                        return;
+                    }
+                }
                 return;
         }
+    }
+
+    public ve(ie ieVar, Context context, byte b) {
+        this.a = b;
+        this.b = ieVar;
+        this.c = context;
     }
 }

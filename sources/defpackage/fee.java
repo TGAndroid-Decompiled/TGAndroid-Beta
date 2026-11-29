@@ -1,17 +1,24 @@
 package defpackage;
-public final class fee implements zq7 {
-    public static final fee a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)));
+import android.os.Bundle;
+public final class fee extends ocd {
+    public final ih0 g;
+
+    public fee(ih0 ih0Var, int i, Bundle bundle) {
+        super(ih0Var, i, bundle);
+        this.g = ih0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(cu2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(cu2 cu2Var) {
+        ih0 ih0Var = this.g;
+        ih0Var.o.a(cu2Var);
+        ih0Var.s(cu2Var);
     }
 }

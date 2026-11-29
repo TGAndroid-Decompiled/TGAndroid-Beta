@@ -1,28 +1,29 @@
 package defpackage;
-public final class mk4 implements Runnable {
-    public final byte a;
-    public final rk4 b;
-    public final sh9 c;
 
-    public mk4(rk4 rk4Var, sh9 sh9Var, byte b) {
+import android.content.Context;
+import java.io.File;
+public final class mk4 implements us4 {
+    public final byte a;
+    public final Context b;
+
+    public mk4(Context context, byte b) {
         this.a = b;
-        this.b = rk4Var;
-        this.c = sh9Var;
+        this.b = context;
     }
 
     @Override
-    public final void run() {
+    public final Object invoke() {
         byte b = this.a;
-        sh9 sh9Var = this.c;
-        rk4 rk4Var = this.b;
-        rk4Var.getClass();
+        Context context = this.b;
         switch (b) {
             case 0:
-                hl.d3(new mk4(rk4Var, sh9Var, (byte) 1), 320L);
-                return;
+                File a = nke.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                nk4.b(a);
+                return a;
             default:
-                sh9Var.a(new zj3(rk4Var, (byte) 9));
-                return;
+                File a2 = nke.a(context, "firebaseSessions/sessionDataStore.data");
+                nk4.b(a2);
+                return a2;
         }
     }
 }

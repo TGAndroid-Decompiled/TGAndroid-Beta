@@ -1,16 +1,12 @@
 package defpackage;
-public abstract class vsd {
-    public static boolean a(int i, int i2) {
-        if ((i & i2) != 0) {
-            return true;
-        }
-        return false;
+
+import java.io.IOException;
+public final class vsd extends IOException {
+    public static vsd a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    public static int b(int i, int i2, boolean z) {
-        if (z) {
-            return i | i2;
-        }
-        return i & (~i2);
+    public static vsd b() {
+        return new IOException("Failed to parse the message.");
     }
 }

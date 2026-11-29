@@ -1,6 +1,17 @@
 package defpackage;
-public interface uye {
-    boolean zza(Class cls);
+public final class uye implements et7 {
+    public static final uye a = new Object();
 
-    j1f zzb(Class cls);
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -2,41 +2,33 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
 public final class zy7 extends AnimatorListenerAdapter {
     public final byte a;
-    public final az7 b;
+    public final mz7 b;
 
-    public zy7(az7 az7Var, byte b) {
+    public zy7(mz7 mz7Var, byte b) {
         this.a = b;
-        this.b = az7Var;
+        this.b = mz7Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        az7 az7Var = this.b;
+        mz7 mz7Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = (AnimatorSet) az7Var.e;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    az7Var.e = null;
-                    return;
-                }
+                mz7Var.R1 = 0.0f;
+                mz7Var.P1.setAlpha(1.0f);
+                mz7Var.P1.setVisibility(8);
+                mz7Var.P1.k();
                 return;
             case 1:
-                AnimatorSet animatorSet2 = (AnimatorSet) az7Var.e;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    az7Var.e = null;
-                    return;
-                }
+                mz7Var.j2.setTranslationY(0.0f);
                 return;
             default:
-                AnimatorSet animatorSet3 = (AnimatorSet) az7Var.e;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    az7Var.e = null;
-                    return;
-                }
+                mz7Var.m2 = false;
+                mz7Var.j2.setTranslationY(0.0f);
+                mz7Var.t0();
                 return;
         }
     }

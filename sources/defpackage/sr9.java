@@ -1,47 +1,24 @@
 package defpackage;
 
-import android.view.Surface;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-public final class sr9 implements qr9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+import android.content.Context;
+import java.io.File;
+public final class sr9 {
+    public final Context a;
+    public final ps5 b;
+    public File c;
+    public ur9 d;
+    public zr9 e;
+    public vr9 f;
+    public wr9 g;
+    public int h;
+    public boolean i = true;
+    public boolean j;
+    public dj4 k;
+    public inb l;
+    public ux4 m;
 
-    public sr9() {
-        EglBase.Context context;
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        if (eglBase != null) {
-            context = eglBase.getEglBaseContext();
-        } else {
-            context = null;
-        }
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", context);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new c01(this, (byte) 1));
-        }
-    }
-
-    @Override
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sr9.b():boolean");
-    }
-
-    @Override
-    public final Surface getSurface() {
-        return this.c;
+    public sr9(Context context, ps5 ps5Var) {
+        this.a = context;
+        this.b = ps5Var;
     }
 }

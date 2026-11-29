@@ -1,151 +1,64 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public final class os implements Set {
-    public final qs a;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class os extends u99 implements kp7 {
+    public ArrayList f3;
+    public v66 g3;
+    public int h3;
 
-    public os(qs qsVar) {
-        this.a = qsVar;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.a.j(collection);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        qs qsVar = this.a;
-        if (this != obj) {
-            if (obj instanceof Set) {
-                Set set = (Set) obj;
-                try {
-                    if (qsVar.c == set.size()) {
-                        if (qsVar.j(set)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
-                } catch (ClassCastException | NullPointerException unused) {
-                    return false;
+    public final void B1() {
+        ArrayList arrayList = this.f3;
+        arrayList.clear();
+        arrayList.addAll(Arrays.asList(d46.values()));
+        if (ye7.t1(this.h3).N3()) {
+            int i = 0;
+            while (i < arrayList.size()) {
+                if (((d46) arrayList.get(i)).e) {
+                    arrayList.remove(i);
+                    i--;
                 }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        qs qsVar = this.a;
-        int i = 0;
-        for (int i2 = qsVar.c - 1; i2 >= 0; i2--) {
-            Object f = qsVar.f(i2);
-            if (f == null) {
-                hashCode = 0;
-            } else {
-                hashCode = f.hashCode();
-            }
-            i += hashCode;
-        }
-        return i;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new ns(this.a, (byte) 0);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        qs qsVar = this.a;
-        int d = qsVar.d(obj);
-        if (d >= 0) {
-            qsVar.g(d);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        return this.a.k(collection);
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        qs qsVar = this.a;
-        int i = qsVar.c;
-        for (int i2 = i - 1; i2 >= 0; i2--) {
-            if (!collection.contains(qsVar.f(i2))) {
-                qsVar.g(i2);
+                i++;
             }
         }
-        if (i != qsVar.c) {
-            return true;
+        getAdapter().f();
+        c0();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (cve.a((d46) arrayList.get(i2))) {
+                this.g3.g1(i2, hm.L(16.0f));
+                return;
+            }
         }
-        return false;
     }
 
     @Override
-    public final int size() {
-        return this.a.c;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == op7.k5) {
+            B1();
+        }
     }
 
     @Override
-    public final Object[] toArray(Object[] objArr) {
-        qs qsVar = this.a;
-        int i = qsVar.c;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = qsVar.f(i2);
-        }
-        if (objArr.length > i) {
-            objArr[i] = null;
-        }
-        return objArr;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        op7.e().b(this, op7.k5);
     }
 
     @Override
-    public final Object[] toArray() {
-        qs qsVar = this.a;
-        int i = qsVar.c;
-        Object[] objArr = new Object[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = qsVar.f(i2);
-        }
-        return objArr;
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        op7.e().n(this, op7.k5);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        c0();
     }
 }

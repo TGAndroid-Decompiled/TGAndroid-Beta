@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public interface vnb {
-    boolean a();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class vnb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final xnb c;
 
-    void b(float f, float f2, int i, int i2);
+    public vnb(xnb xnbVar, int i, byte b) {
+        this.a = b;
+        this.c = xnbVar;
+        this.b = i;
+    }
 
-    ColorFilter c();
-
-    Paint d(String str);
-
-    boolean e();
-
-    int f(int i);
-
-    boolean g();
-
-    Drawable getDrawable(String str);
-
-    int h(int i);
-
-    void i(int i, int i2);
-
-    int j(int i);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        xnb xnbVar = this.c;
+        switch (b) {
+            case 0:
+                xnbVar.r = 0;
+                xnbVar.setBackgroundColor(i);
+                xnbVar.invalidate();
+                return;
+            default:
+                xnbVar.setBackgroundColor(i);
+                xnbVar.r = 0;
+                xnbVar.invalidate();
+                return;
+        }
+    }
 }

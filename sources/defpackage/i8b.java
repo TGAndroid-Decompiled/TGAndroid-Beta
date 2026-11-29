@@ -1,17 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-public final class i8b extends h66 {
-    public final k8b u0;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class i8b implements RequestDelegate {
+    public final byte a = 1;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public i8b(k8b k8bVar, Context context, float f) {
-        super(context, f);
-        this.u0 = k8bVar;
+    public i8b(z8b z8bVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
+        this.d = z8bVar;
+        this.b = z;
+        this.e = tL_stories_getAllStories;
+        this.c = z2;
     }
 
     @Override
-    public final void invalidate() {
-        this.u0.d.invalidate();
-        super.invalidate();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                hm.c3(new j07((z8b) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                return;
+            default:
+                hm.c3(new qc7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                return;
+        }
+    }
+
+    public i8b(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

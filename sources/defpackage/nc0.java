@@ -1,228 +1,240 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public final class nc0 extends z1 {
-    public static final xh4 E;
-    public static final xh4 b;
-    public static final xh4 c;
-    public static final xh4 d;
-    public static final xh4 e;
-    public static final xh4 f;
-    public static final xh4 h;
-    public static final xh4 n;
-    public static final xh4 r;
-    public static final xh4 s;
-    public static final xh4 w;
-    public static final xh4 x;
-    public static final xh4 y;
-    public oc0 a;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public abstract class nc0 extends FrameLayout {
+    public float E;
+    public float F;
+    public final oc0 G;
+    public long a;
+    public TLRPC.Document b;
+    public final mc0 c;
+    public final g35 d;
+    public final g35 e;
+    public float f;
+    public jc0 h;
+    public boolean n;
+    public final PorterDuffColorFilter r;
+    public final mn s;
+    public boolean w;
+    public float x;
+    public float y;
 
-    static {
-        u84 u84Var = new u84(nc0.class, "AvcConfigurationBox.java");
-        u84Var.e(u84Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        u84Var.e(u84Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        e = u84Var.e(u84Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
-        f = u84Var.e(u84Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
-        h = u84Var.e(u84Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
-        n = u84Var.e(u84Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
-        u84Var.e(u84Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        r = u84Var.e(u84Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
-        u84Var.e(u84Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        s = u84Var.e(u84Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
-        u84Var.e(u84Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        w = u84Var.e(u84Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
-        u84Var.e(u84Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        u84Var.e(u84Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        u84Var.e(u84Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
-        u84Var.e(u84Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
-        u84Var.e(u84Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
-        x = u84Var.e(u84Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
-        y = u84Var.e(u84Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        u84Var.e(u84Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        u84Var.e(u84Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        u84Var.e(u84Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
-        E = u84Var.e(u84Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
-        u84Var.e(u84Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        u84Var.e(u84Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        u84Var.e(u84Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        u84Var.e(u84Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        b = u84Var.e(u84Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
-        c = u84Var.e(u84Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
-        d = u84Var.e(u84Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
+    public nc0(oc0 oc0Var, Activity activity) {
+        super(activity);
+        this.G = oc0Var;
+        this.d = new g35();
+        this.e = new g35();
+        this.f = 1.0f;
+        this.r = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+        this.s = new mn(200L, this, r53.g);
+        this.x = -1.0f;
+        mc0 mc0Var = new mc0((byte) 0, activity, this);
+        this.c = mc0Var;
+        mc0Var.getImageReceiver().N(1);
+        mc0Var.getImageReceiver().S0 = true;
+        setClipChildren(false);
+        addView(mc0Var, dve.e(70, 70, 17));
+    }
+
+    public final void a(Canvas canvas, float f, float f2, float f3, float f4, Paint paint) {
+        float f5 = this.s.c;
+        if (f5 == 0.0f) {
+            canvas.drawCircle(f, f2, f4, paint);
+            return;
+        }
+        float R1 = hm.R1(f3, 0.0f, f5);
+        RectF rectF = hm.P;
+        rectF.set(f - f4, f2 - f4, f + f4, f2 + f4);
+        canvas.drawRoundRect(rectF, R1, R1, paint);
+    }
+
+    public final void b(jc0 jc0Var, boolean z) {
+        jc0 jc0Var2 = this.h;
+        if (jc0Var2 != null) {
+            this.e.d(jc0Var2.c, jc0Var2.d, jc0Var2.e, jc0Var2.f);
+            this.f = 0.0f;
+            this.G.n = true;
+        }
+        this.h = jc0Var;
+        this.n = z;
+        op7.e().k(op7.u4, new Object[0]);
+        invalidate();
     }
 
     @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
+    public final void dispatchDraw(Canvas canvas) {
+        float L;
+        float f;
         int i;
-        ?? obj = new Object();
-        obj.f = new ArrayList();
-        obj.g = new ArrayList();
-        obj.h = true;
-        obj.i = 1;
-        obj.j = 0;
-        obj.k = 0;
-        obj.l = new ArrayList();
-        obj.m = 63;
-        obj.n = 7;
-        obj.o = 31;
-        obj.p = 31;
-        obj.q = 31;
-        obj.a = zpe.i(byteBuffer);
-        obj.b = zpe.a(byteBuffer.get());
-        obj.c = zpe.a(byteBuffer.get());
-        obj.d = zpe.a(byteBuffer.get());
-        ir7 ir7Var = new ir7(byteBuffer, (byte) 1);
-        obj.m = ir7Var.a(6);
-        obj.e = ir7Var.a(2);
-        obj.n = ir7Var.a(3);
-        int a = ir7Var.a(5);
-        for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[zpe.f(byteBuffer)];
-            byteBuffer.get(bArr);
-            obj.f.add(bArr);
+        nc0 nc0Var;
+        Canvas canvas2;
+        int L2;
+        this.E = getMeasuredWidth() / 2.0f;
+        this.F = getMeasuredHeight() / 2.0f;
+        oc0 oc0Var = this.G;
+        if (oc0Var.V) {
+            L = getMeasuredWidth() * 0.3f;
+        } else {
+            L = hm.L(50.0f);
         }
-        long a2 = zpe.a(byteBuffer.get());
-        for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[zpe.f(byteBuffer)];
-            byteBuffer.get(bArr2);
-            obj.g.add(bArr2);
+        float f2 = L;
+        if (this.w) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-        if (byteBuffer.remaining() < 4) {
-            obj.h = false;
+        mn mnVar = this.s;
+        mnVar.e(false, f);
+        float f3 = this.x;
+        if (f3 >= 0.0f) {
+            mnVar.e(true, f3);
         }
-        if (obj.h && ((i = obj.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            ir7 ir7Var2 = new ir7(byteBuffer, (byte) 1);
-            obj.o = ir7Var2.a(6);
-            obj.i = ir7Var2.a(2);
-            obj.p = ir7Var2.a(5);
-            obj.j = ir7Var2.a(3);
-            obj.q = ir7Var2.a(5);
-            obj.k = ir7Var2.a(3);
-            long a3 = zpe.a(byteBuffer.get());
-            for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[zpe.f(byteBuffer)];
-                byteBuffer.get(bArr3);
-                obj.l.add(bArr3);
+        float R1 = hm.R1(f2, getMeasuredWidth() / 2.0f, mnVar.c);
+        this.y = R1;
+        this.y = hm.R1(R1, hm.L(21.0f), oc0Var.O);
+        this.E = hm.R1(this.E, (getMeasuredWidth() - hm.L(12.0f)) - hm.L(21.0f), oc0Var.O);
+        canvas.save();
+        canvas.clipRect(0.0f, (-i) / 2.0f, getMeasuredWidth(), (((oc0Var.d - oc0Var.c) / 2.0f) * oc0Var.F) + getMeasuredHeight());
+        jc0 jc0Var = this.h;
+        if (jc0Var != null) {
+            int i2 = jc0Var.c;
+            int i3 = jc0Var.d;
+            int i4 = jc0Var.e;
+            int i5 = jc0Var.f;
+            g35 g35Var = this.d;
+            g35Var.d(i2, i3, i4, i5);
+            Paint paint = g35Var.c;
+            float f4 = this.E;
+            float f5 = this.y;
+            float f6 = this.F;
+            g35Var.b(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (this.f != 1.0f) {
+                float f7 = this.E;
+                float f8 = this.y;
+                float f9 = f7 - f8;
+                float f10 = this.F;
+                float f11 = f10 - f8;
+                float f12 = f7 + f8;
+                float f13 = f10 + f8;
+                g35 g35Var2 = this.e;
+                g35Var2.b(f9, f11, f12, f13);
+                Paint paint2 = g35Var2.c;
+                paint2.setAlpha(255);
+                nc0Var = this;
+                nc0Var.a(canvas, this.E, this.F, f2, this.y, paint2);
+                paint.setAlpha((int) (nc0Var.f * 255.0f));
+                nc0Var.a(canvas, nc0Var.E, nc0Var.F, f2, nc0Var.y, paint);
+                float f14 = nc0Var.f + 0.064f;
+                nc0Var.f = f14;
+                if (f14 > 1.0f) {
+                    nc0Var.f = 1.0f;
+                }
+                nc0Var.invalidate();
+                canvas2 = canvas;
+            } else {
+                nc0Var = this;
+                paint.setAlpha(255);
+                canvas2 = canvas;
+                nc0Var.a(canvas2, nc0Var.E, nc0Var.F, f2, nc0Var.y, paint);
             }
         } else {
-            obj.i = -1;
-            obj.j = -1;
-            obj.k = -1;
+            nc0Var = this;
+            canvas2 = canvas;
         }
-        this.a = obj;
+        if (oc0Var.V) {
+            L2 = (int) (f2 * 2.0f * 0.7f);
+        } else {
+            L2 = hm.L(70.0f);
+        }
+        float R12 = hm.R1(hm.U1(mnVar.c, L2, (int) (nc0Var.getMeasuredWidth() * 0.7f)), (int) (hm.L(42.0f) * 0.7f), oc0Var.O) / 2.0f;
+        mc0 mc0Var = nc0Var.c;
+        wm wmVar = mc0Var.e;
+        if (wmVar != null) {
+            nm nmVar = wmVar.k;
+            if (nmVar != null) {
+                nmVar.q0((int) (2.0f * R12 * 0.13f));
+            }
+            wm wmVar2 = mc0Var.e;
+            float f15 = nc0Var.E;
+            float f16 = nc0Var.F;
+            wmVar2.setBounds((int) (f15 - R12), (int) (f16 - R12), (int) (f15 + R12), (int) (f16 + R12));
+            mc0Var.e.setColorFilter(nc0Var.r);
+            mc0Var.e.draw(canvas2);
+            return;
+        }
+        ImageReceiver imageReceiver = mc0Var.a;
+        float f17 = nc0Var.E - R12;
+        float f18 = nc0Var.F - R12;
+        float f19 = R12 * 2.0f;
+        imageReceiver.i0(f17, f18, f19, f19);
+        mc0Var.a.q0((int) (f19 * 0.13f));
+        mc0Var.a.h(canvas2, null);
     }
 
-    public final void d(int i) {
-        bp1.r(u84.c(e, this, this, new Integer(i)));
-        this.a.d = i;
+    public long getDuration() {
+        mc0 mc0Var = this.c;
+        ImageReceiver imageReceiver = mc0Var.getImageReceiver();
+        wm wmVar = mc0Var.e;
+        if (wmVar != null) {
+            imageReceiver = wmVar.k;
+        }
+        if (imageReceiver != null && imageReceiver.y() != null) {
+            return imageReceiver.y().m();
+        }
+        return 5000L;
     }
 
-    public final void e(int i) {
-        bp1.r(u84.c(c, this, this, new Integer(i)));
-        this.a.b = i;
+    public ImageReceiver getImageReceiver() {
+        mc0 mc0Var = this.c;
+        ImageReceiver imageReceiver = mc0Var.getImageReceiver();
+        wm wmVar = mc0Var.e;
+        if (wmVar != null) {
+            nm nmVar = wmVar.k;
+            wmVar.setColorFilter(this.r);
+            return nmVar;
+        }
+        return imageReceiver;
     }
 
     @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        bp1.r(u84.c(y, this, this, byteBuffer));
-        oc0 oc0Var = this.a;
-        aqe.f(oc0Var.a, byteBuffer);
-        byteBuffer.put((byte) (oc0Var.b & 255));
-        byteBuffer.put((byte) (oc0Var.c & 255));
-        byteBuffer.put((byte) (oc0Var.d & 255));
-        ir7 ir7Var = new ir7(byteBuffer, (byte) 2);
-        ir7Var.c(oc0Var.m, 6);
-        ir7Var.c(oc0Var.e, 2);
-        ir7Var.c(oc0Var.n, 3);
-        ir7Var.c(oc0Var.g.size(), 5);
-        ArrayList arrayList = oc0Var.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            byte[] bArr = (byte[]) obj;
-            aqe.d(bArr.length, byteBuffer);
-            byteBuffer.put(bArr);
-        }
-        byteBuffer.put((byte) (oc0Var.g.size() & 255));
-        ArrayList arrayList2 = oc0Var.g;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            byte[] bArr2 = (byte[]) obj2;
-            aqe.d(bArr2.length, byteBuffer);
-            byteBuffer.put(bArr2);
-        }
-        if (oc0Var.h) {
-            int i4 = oc0Var.b;
-            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
-                ir7 ir7Var2 = new ir7(byteBuffer, (byte) 2);
-                ir7Var2.c(oc0Var.o, 6);
-                ir7Var2.c(oc0Var.i, 2);
-                ir7Var2.c(oc0Var.p, 5);
-                ir7Var2.c(oc0Var.j, 3);
-                ir7Var2.c(oc0Var.q, 5);
-                ir7Var2.c(oc0Var.k, 3);
-                ArrayList arrayList3 = oc0Var.l;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    Object obj3 = arrayList3.get(i);
-                    i++;
-                    byte[] bArr3 = (byte[]) obj3;
-                    aqe.d(bArr3.length, byteBuffer);
-                    byteBuffer.put(bArr3);
-                }
-            }
-        }
+    public void invalidate() {
+        super.invalidate();
+        this.G.fragmentView.invalidate();
     }
 
     @Override
-    public final long getContentSize() {
-        int i;
-        bp1.r(u84.b(x, this, this));
-        oc0 oc0Var = this.a;
-        ArrayList arrayList = oc0Var.f;
-        int size = arrayList.size();
-        long j = 6;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            j = j + 2 + ((byte[]) obj).length;
+    public final void onMeasure(int i, int i2) {
+        if (this.G.V) {
+            super.onMeasure(i, i2);
+        } else {
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hm.L(140.0f), 1073741824));
         }
-        long j2 = j + 1;
-        ArrayList arrayList2 = oc0Var.g;
-        int size2 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList2.get(i4);
-            i4++;
-            j2 = j2 + 2 + ((byte[]) obj2).length;
-        }
-        if (oc0Var.h && ((i = oc0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            long j3 = j2 + 4;
-            ArrayList arrayList3 = oc0Var.l;
-            int size3 = arrayList3.size();
-            while (i2 < size3) {
-                Object obj3 = arrayList3.get(i2);
-                i2++;
-                j3 = j3 + 2 + ((byte[]) obj3).length;
-            }
-            return j3;
-        }
-        return j2;
     }
 
-    public final String toString() {
-        lyc b2 = u84.b(E, this, this);
-        zb9.a().getClass();
-        zb9.b(b2);
-        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
+    public void setExpanded(boolean z) {
+        nm nmVar;
+        if (this.w == z) {
+            return;
+        }
+        this.w = z;
+        if (z) {
+            mc0 mc0Var = this.c;
+            wm wmVar = mc0Var.e;
+            if (wmVar != null && (nmVar = wmVar.k) != null) {
+                nmVar.w0(false);
+            }
+            mc0Var.a.w0(false);
+        }
+        op7.e().k(op7.u4, new Object[0]);
+        invalidate();
     }
 }

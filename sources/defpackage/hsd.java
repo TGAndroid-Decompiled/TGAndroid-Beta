@@ -1,69 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class hsd extends d05 {
-    public final vla F;
-    public final vla G;
-    public final vla H;
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class hsd extends d7d {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public hsd(k05 k05Var, l05 l05Var, oxb oxbVar, Context context, Looper looper) {
-        super(23, k05Var, l05Var, oxbVar, context, looper);
-        this.F = new vla(0);
-        this.G = new vla(0);
-        this.H = new vla(0);
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        if (queryLocalInterface instanceof q7f) {
-            return (q7f) queryLocalInterface;
-        }
-        return new v3d(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override
-    public final a94[] f() {
-        return cpd.a;
-    }
-
-    @Override
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
+    public hsd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                return;
+            default:
+                this.c = taskCompletionSource;
+                return;
         }
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i != 1) {
+                    return false;
+                }
+                rod.b(parcel);
+                g3f.a((Status) rod.a(parcel, Status.CREATOR), (Location) rod.a(parcel, Location.CREATOR), taskCompletionSource);
+                return true;
+            default:
+                if (i != 1) {
+                    return false;
+                }
+                of6 of6Var = (of6) rod.a(parcel, of6.CREATOR);
+                rod.b(parcel);
+                Status status = of6Var.a;
+                ?? obj = new Object();
+                obj.a = of6Var;
+                g3f.a(status, obj, taskCompletionSource);
+                return true;
+        }
     }
 }

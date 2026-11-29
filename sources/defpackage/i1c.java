@@ -1,29 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class i1c implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+public final class i1c implements Runnable {
     public final byte a;
-    public final k1c b;
+    public final s1c b;
+    public final long c;
+    public final ArrayList d;
+    public final boolean e;
+    public final long f;
 
-    public i1c(k1c k1cVar, byte b) {
+    public i1c(s1c s1cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
         this.a = b;
-        this.b = k1cVar;
+        this.b = s1cVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        k1c k1cVar = this.b;
-        switch (b) {
-            case 0:
-                k1cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k1cVar.h();
-                k1cVar.g();
-                return;
-            default:
-                k1cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                k1cVar.h.invalidate();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i1c.run():void");
     }
 }

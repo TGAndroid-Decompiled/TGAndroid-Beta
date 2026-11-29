@@ -1,60 +1,44 @@
 package defpackage;
+public final class ijc {
+    public static final ijc d = new ijc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class ijc extends d4 {
-    public int f;
-    public int h;
-    public String n;
-    public final long[] r;
-
-    public ijc(String str) {
-        super(str);
-        this.n = "";
-        this.r = new long[3];
+    static {
+        String str = ifc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        ByteBuffer allocate = ByteBuffer.allocate(78);
-        allocate.position(6);
-        aqe.d(1, allocate);
-        aqe.d(0, allocate);
-        aqe.d(0, allocate);
-        long[] jArr = this.r;
-        allocate.putInt((int) jArr[0]);
-        allocate.putInt((int) jArr[1]);
-        allocate.putInt((int) jArr[2]);
-        aqe.d(this.f, allocate);
-        aqe.d(this.h, allocate);
-        aqe.b(allocate, 72.0d);
-        aqe.b(allocate, 72.0d);
-        allocate.putInt(0);
-        aqe.d(1, allocate);
-        allocate.put((byte) (h2f.b(this.n) & 255));
-        allocate.put(h2f.a(this.n));
-        int b = h2f.b(this.n);
-        while (b < 31) {
-            b++;
-            allocate.put((byte) 0);
-        }
-        aqe.d(24, allocate);
-        aqe.d(65535, allocate);
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        c(writableByteChannel);
+    public ijc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override
-    public final long getSize() {
-        int i;
-        long b = b();
-        long j = 78 + b;
-        if (b + 86 >= 4294967296L) {
-            i = 16;
-        } else {
-            i = 8;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return j + i;
+        if (obj instanceof ijc) {
+            ijc ijcVar = (ijc) obj;
+            if (this.a == ijcVar.a && this.b == ijcVar.b && this.c == ijcVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    }
+
+    public ijc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

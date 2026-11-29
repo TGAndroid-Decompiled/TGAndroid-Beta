@@ -1,44 +1,67 @@
 package defpackage;
-public final class ggc {
-    public static final ggc d = new ggc(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+public final class ggc implements x1a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-    static {
-        String str = gcc.a;
-        e = "0";
-        f = "1";
-        g = "3";
+    public ggc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = mxe.a(j3 - j2, j);
     }
 
-    public ggc(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
+    @Override
+    public final long a() {
+        return this.e;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ggc) {
-            ggc ggcVar = (ggc) obj;
-            if (this.a == ggcVar.a && this.b == ggcVar.b && this.c == ggcVar.c) {
-                return true;
-            }
-        }
+    @Override
+    public final long b() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
         return false;
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    @Override
+    public final r1a e(long j) {
+        long[] jArr = this.a;
+        int f = ifc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        u1a u1aVar = new u1a(j2, jArr2[f]);
+        if (j2 < j && f != jArr.length - 1) {
+            int i = f + 1;
+            return new r1a(u1aVar, new u1a(jArr[i], jArr2[i]));
+        }
+        return new r1a(u1aVar, u1aVar);
     }
 
-    public ggc(int i, int i2) {
-        this(1.0f, i, i2);
+    @Override
+    public final long f(long j) {
+        return this.a[ifc.f(this.b, j, true)];
+    }
+
+    @Override
+    public final int g() {
+        return this.f;
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

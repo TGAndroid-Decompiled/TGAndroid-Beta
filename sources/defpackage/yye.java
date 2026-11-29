@@ -1,19 +1,17 @@
 package defpackage;
+public final class yye implements et7 {
+    public static final yye a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class yye {
-    public final vf7 a(xf7 xf7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = xf7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        yve.f(z);
-        return b(xf7Var, byteBuffer);
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)));
     }
 
-    public abstract vf7 b(xf7 xf7Var, ByteBuffer byteBuffer);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

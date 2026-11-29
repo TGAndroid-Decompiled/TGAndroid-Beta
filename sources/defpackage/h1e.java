@@ -1,17 +1,22 @@
 package defpackage;
-public final class h1e implements zq7 {
-    public static final h1e a = new Object();
+
+import java.util.concurrent.CancellationException;
+public final class h1e {
+    public static final h1e b;
+    public static final h1e c;
+    public final CancellationException a;
 
     static {
-        xnb.y(xnb.o(bdd.class, new ubd(1)));
+        if (ycf.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new h1e(null);
+        b = new h1e(null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public h1e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

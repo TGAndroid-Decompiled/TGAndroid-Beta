@@ -1,36 +1,39 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
-public final class h86 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final es4 b;
+import java.util.ArrayList;
+public final class h86 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public h86(List list, es4 es4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = es4Var;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new f86(this, this.a.listIterator(i), (byte) 1);
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
+        }
+        String a = z54.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = z54.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? yk6Var = new yk6();
+        yk6Var.g = str2;
+        yk6Var.h = a;
+        yk6Var.i = str;
+        this.c.add(yk6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

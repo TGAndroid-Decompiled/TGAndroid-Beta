@@ -1,36 +1,19 @@
 package defpackage;
 
-import android.os.BadParcelableException;
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public abstract class n8d {
-    public static final int a = 0;
-
-    static {
-        n8d.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+public abstract class n8d extends t7d {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            y7d.b(parcel);
+            b((Bundle) y7d.a(parcel));
+            return true;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(uh9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
-
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
+    public abstract void b(Bundle bundle);
 }

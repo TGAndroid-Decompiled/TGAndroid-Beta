@@ -1,17 +1,17 @@
 package defpackage;
-public final class z2f implements zq7 {
-    public static final z2f a = new Object();
 
-    static {
-        xnb.y(xnb.p(xmd.class, xnb.t(xnb.p(xmd.class, new skd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+import java.io.Serializable;
+public abstract class z2f {
+    public static mib a(mib mibVar) {
+        if (!(mibVar instanceof oib)) {
+            if (mibVar instanceof nib) {
+                return mibVar;
+            }
+            if (mibVar instanceof Serializable) {
+                return new nib(mibVar);
+            }
+            return new oib(mibVar);
         }
-        throw new ClassCastException();
+        return mibVar;
     }
 }

@@ -1,52 +1,25 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-public final class kt8 implements View.OnClickListener {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final FrameLayout d;
+import org.telegram.ui.ProfileActivity;
+public final class kt8 extends if8 {
+    public final ProfileActivity a;
 
-    public kt8(FrameLayout frameLayout, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+    public kt8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                cga cgaVar = (cga) frameLayout;
-                if (cgaVar.e.h() && cgaVar.h.getCurrentPosition() != 0) {
-                    cgaVar.a();
-                    return;
-                }
-                int i = this.c;
-                if (z) {
-                    yx4 yx4Var = new yx4(cgaVar.getContext(), i, cgaVar.c, null, null);
-                    yx4Var.b1(pj0.a(i).c(cgaVar.c));
-                    yx4Var.show();
-                    return;
-                }
-                bx4.g1(false, pj0.a(i).b());
-                return;
-            default:
-                eja ejaVar = (eja) frameLayout;
-                e eVar = ejaVar.y1;
-                if (z) {
-                    ejaVar.U0(this.c, ejaVar.m1, eVar);
-                    return;
-                }
-                eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
-                sbb.C(eVar.getParentActivity(), eVar.getCurrentAccount()).Q(null);
-                return;
-        }
+    public final void F() {
+        this.a.f0.getImageReceiver().v0(true, true);
+    }
+
+    @Override
+    public final defpackage.pf8 M(defpackage.s67 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kt8.M(s67, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):pf8");
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
+        this.a.r0.p(str, str2, z);
     }
 }

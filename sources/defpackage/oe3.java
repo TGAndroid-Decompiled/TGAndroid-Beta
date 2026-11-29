@@ -1,19 +1,63 @@
 package defpackage;
-public final class oe3 {
-    public final qkb a;
-    public final char b;
-    public final boolean c;
-    public final boolean d;
-    public oe3 e;
-    public oe3 f;
-    public int g = 1;
-    public int h = 1;
 
-    public oe3(qkb qkbVar, char c, boolean z, boolean z2, oe3 oe3Var) {
-        this.a = qkbVar;
-        this.b = c;
-        this.c = z;
-        this.d = z2;
-        this.e = oe3Var;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import java.util.HashMap;
+import java.util.Map;
+public final class oe3 extends c5c {
+    public final boolean J;
+    public final boolean K;
+    public final boolean L;
+    public final boolean M;
+    public final boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final SparseArray Q;
+    public final SparseBooleanArray R;
+
+    public oe3(pe3 pe3Var) {
+        d(pe3Var);
+        this.J = pe3Var.w0;
+        this.K = pe3Var.x0;
+        this.L = pe3Var.y0;
+        this.M = pe3Var.z0;
+        this.N = pe3Var.A0;
+        this.O = pe3Var.B0;
+        this.P = pe3Var.C0;
+        SparseArray sparseArray = pe3Var.D0;
+        SparseArray sparseArray2 = new SparseArray();
+        for (int i = 0; i < sparseArray.size(); i++) {
+            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+        }
+        this.Q = sparseArray2;
+        this.R = pe3Var.E0.clone();
+    }
+
+    @Override
+    public final void a(a5c a5cVar) {
+        this.H.put(a5cVar.a, a5cVar);
+    }
+
+    @Override
+    public final d5c b() {
+        return new pe3(this);
+    }
+
+    @Override
+    public final c5c c() {
+        super.c();
+        return this;
+    }
+
+    public oe3() {
+        this.Q = new SparseArray();
+        this.R = new SparseBooleanArray();
+        this.J = true;
+        this.K = true;
+        this.L = true;
+        this.M = true;
+        this.N = true;
+        this.O = true;
+        this.P = true;
     }
 }

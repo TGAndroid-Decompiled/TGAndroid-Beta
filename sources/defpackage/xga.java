@@ -1,28 +1,26 @@
 package defpackage;
+public final class xga implements Runnable {
+    public final byte a;
+    public final aha b;
+    public final int c;
+    public final String d;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class xga extends FragmentContextView {
-    public final eja X0;
-
-    public xga(eja ejaVar, Context context, e eVar, eja ejaVar2, vnb vnbVar) {
-        super(context, eVar, ejaVar2, false, vnbVar);
-        this.X0 = ejaVar;
+    public xga(aha ahaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = ahaVar;
+        this.c = i;
+        this.d = str;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        eja ejaVar = this.X0;
-        xj3 xj3Var = ejaVar.S0;
-        FrameLayout frameLayout = ejaVar.T0;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        xj3Var.j(frameLayout, z, true);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xga.run():void");
+    }
+
+    public xga(aha ahaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = ahaVar;
+        this.d = str;
+        this.c = i;
     }
 }

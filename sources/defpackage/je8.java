@@ -1,86 +1,29 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-public interface je8 {
-    boolean A0();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class je8 extends ejc {
+    public final PhotoViewer i0;
 
-    boolean E();
+    public je8(PhotoViewer photoViewer, Context context, oc8 oc8Var) {
+        super(context, oc8Var);
+        this.i0 = photoViewer;
+    }
 
-    boolean E0();
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.e9;
+        this.i0.R2();
+    }
 
-    boolean G(boolean z, float f, cz9 cz9Var);
-
-    void G0(int i);
-
-    boolean H();
-
-    void J(Rect rect);
-
-    View K(LaunchActivity launchActivity);
-
-    void L(View view);
-
-    void N(View view);
-
-    View P();
-
-    boolean Q();
-
-    void R(ne8 ne8Var);
-
-    int S();
-
-    void T();
-
-    int U();
-
-    void V(float f);
-
-    boolean X();
-
-    boolean Y();
-
-    dg8 a0();
-
-    void b();
-
-    boolean d0();
-
-    void g(long j);
-
-    void g0();
-
-    long getDuration();
-
-    boolean i();
-
-    void j();
-
-    long k();
-
-    void l(View view);
-
-    void o0(View view);
-
-    void p0();
-
-    int q();
-
-    int q0();
-
-    float r0();
-
-    void s(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    void u0(int i, ArrayList arrayList);
-
-    boolean v();
-
-    void v0(Canvas canvas, int i, int i2);
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            this.i0.R2();
+        }
+    }
 }

@@ -1,5 +1,9 @@
 package defpackage;
+public final class fr5 extends hl0 {
+    public String g;
 
-import java.util.RandomAccess;
-public abstract class fr5 extends t3 implements RandomAccess {
+    @Override
+    public final void a(ntd ntdVar) {
+        ntdVar.j(this);
+    }
 }

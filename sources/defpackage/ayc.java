@@ -1,92 +1,53 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-public final class ayc implements Runnable {
-    public final byte a;
-    public final hyc b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class ayc extends FrameLayout implements tqb {
+    public final wqb a;
+    public final df0 b;
+    public final TextView c;
+    public final TextView d;
 
-    public ayc(hyc hycVar, byte b) {
-        this.a = b;
-        this.b = hycVar;
+    public ayc(Context context, wqb wqbVar) {
+        super(context);
+        this.a = wqbVar;
+        df0 df0Var = new df0(context);
+        this.b = df0Var;
+        df0Var.setRoundRadius(hm.L(10.0f));
+        addView(df0Var, dve.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, dve.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = um8.m(linearLayout, textView, dve.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, dve.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hyc hycVar = this.b;
-        switch (b) {
-            case 0:
-                dyc dycVar = hycVar.g0;
-                kfc kfcVar = hycVar.a;
-                if (kfcVar != null && kfcVar.c0()) {
-                    dycVar.c((int) (kfcVar.S() / 1000));
-                    dycVar.x = (int) (kfcVar.N() / 1000);
-                    dycVar.invalidate();
-                    hl.d3(hycVar.j0, 1000L);
-                    return;
-                }
-                return;
-            default:
-                dyc dycVar2 = hycVar.g0;
-                ImageView imageView = hycVar.e;
-                TextureView textureView = hycVar.d;
-                hycVar.a0 = false;
-                Bitmap bitmap = hycVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    hycVar.h = null;
-                }
-                hycVar.T = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = lc1.a(width, height);
-                        hycVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = hycVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            hycVar.h = null;
-                        }
-                        cc4.g(th, true);
-                    }
-                    if (hycVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(hycVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                hycVar.V = true;
-                hycVar.n();
-                hycVar.o();
-                hycVar.k();
-                hycVar.m();
-                ViewGroup viewGroup = (ViewGroup) dycVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(dycVar2);
-                }
-                eyc eycVar = hycVar.w;
-                dyc dycVar3 = hycVar.g0;
-                boolean z = hycVar.V;
-                int i = hycVar.h0;
-                int i2 = hycVar.i0;
-                hycVar.c.getVideoRotation();
-                TextureView f = eycVar.f(dycVar3, z, i, i2, hycVar.J);
-                hycVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                dycVar2.d(false, false);
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(brb.G6));
+        hashSet.add(Integer.valueOf(brb.z6));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = brb.G6;
+        wqb wqbVar = this.a;
+        this.c.setTextColor(brb.v0(i, wqbVar));
+        this.d.setTextColor(brb.v0(brb.z6, wqbVar));
     }
 }

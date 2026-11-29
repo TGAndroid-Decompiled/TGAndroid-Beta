@@ -1,18 +1,4 @@
 package defpackage;
 public abstract class gid {
-    public static final Object a = new Object();
-    public static int b;
-    public static boolean c;
-
-    public static void a() {
-        synchronized (a) {
-            if (c) {
-                return;
-            }
-            c = true;
-            Thread thread = new Thread(new osa((byte) 21), "widget-engine-memory");
-            thread.setDaemon(true);
-            thread.start();
-        }
-    }
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 }

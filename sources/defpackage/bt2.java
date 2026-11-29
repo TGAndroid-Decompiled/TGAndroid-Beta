@@ -1,38 +1,85 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class bt2 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final int d;
+import android.view.View;
+import java.util.HashMap;
+public abstract class bt2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public bt2(boolean z, int i, int i2) {
-        this.a = (byte) 1;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
-                return;
-            default:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
-                return;
+    public final void o(String str) {
+        this.b = str;
+    }
+
+    public abstract void p(int i);
+
+    public final void q(pt2 pt2Var, et2 et2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            et2Var.b = (String) this.c;
         }
+        HashMap hashMap = pt2Var.a;
+        String str2 = et2Var.a;
+        if (!hashMap.containsKey(str2)) {
+            if (pt2Var.b.add(et2Var.e())) {
+                hashMap.put(str2, et2Var);
+                return;
+            } else {
+                no5.o(et2Var.e(), "Config storage key used twice: ");
+                return;
+            }
+        }
+        okb.g(b10.i("Config key registered twice: ", str2));
     }
 
-    public bt2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.c = i;
-        this.b = z;
-        this.d = i2;
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
+        }
+        String s = s();
+        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
+        }
+        okb.g("Config key without a name");
+        return null;
+    }
+
+    public final void t(String str) {
+        this.c = str;
     }
 }

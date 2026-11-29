@@ -1,3 +1,3 @@
 package defpackage;
-public interface wj5 {
+public final class wj5 extends z1d {
 }

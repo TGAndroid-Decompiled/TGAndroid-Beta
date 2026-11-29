@@ -1,31 +1,29 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class a88 extends FrameLayout {
-    public final byte a;
-    public RectF b;
+import android.graphics.Bitmap;
+public final class a88 extends sbb {
+    public final lfb I;
+    public final x88 J;
 
-    public a88(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public a88(x88 x88Var, Context context, c88 c88Var, f73 f73Var, lfb lfbVar) {
+        super(context, c88Var, f73Var);
+        this.J = x88Var;
+        this.I = lfbVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, hl.L(4.0f), hl.L(4.0f), aob.i2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, hl.L(4.0f), hl.L(4.0f), aob.i2);
-                return;
+    public final void b(boolean z) {
+        s88 s88Var = this.J.G1;
+        if (s88Var != null) {
+            lfb lfbVar = ((cfb) s88Var).d;
+            lfbVar.i1 = z;
+            lfbVar.U();
         }
+    }
+
+    @Override
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

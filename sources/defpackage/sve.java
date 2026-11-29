@@ -1,17 +1,20 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.content.Context;
 public abstract class sve {
-    public static final void a(int i, int i2, o8a o8aVar) {
-        o8aVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(o8aVar.g(i4));
-            }
-            i3 >>>= 1;
-        }
-        throw new jg7(o8aVar.a(), arrayList);
+    public static lr2 a(String str, String str2) {
+        ab0 ab0Var = new ab0(str, str2);
+        kr2 b = lr2.b(ab0.class);
+        b.e = true;
+        b.f = new jr2(ab0Var, (byte) 1);
+        return b.b();
+    }
+
+    public static lr2 b(String str, et3 et3Var) {
+        kr2 b = lr2.b(ab0.class);
+        b.e = true;
+        b.a(zf3.b(Context.class));
+        b.f = new z44(str, et3Var, (byte) 16);
+        return b.b();
     }
 }

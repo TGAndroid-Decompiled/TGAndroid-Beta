@@ -1,52 +1,29 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-public final class w8d extends jg0 {
-    public final byte q;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class w8d extends s8d {
+    public final TaskCompletionSource h;
+    public final s8d n;
+    public final h7d r;
 
-    public w8d(o6d o6dVar, byte b) {
-        super(q40.a, o6dVar);
-        this.q = b;
+    public w8d(h7d h7dVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, s8d s8dVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = s8dVar;
+        this.r = h7dVar;
     }
 
     @Override
-    public final void a(ie9 ie9Var) {
-        a(ie9Var);
-    }
-
-    @Override
-    public final ie9 d(Status status) {
-        byte b = this.q;
-        return status;
-    }
-
-    @Override
-    public final void n(d05 d05Var) {
-        switch (this.q) {
-            case 0:
-                q8d q8dVar = (q8d) d05Var;
-                a9d a9dVar = (a9d) q8dVar.k();
-                t8d t8dVar = new t8d(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = q8dVar.F;
-                Parcel e = a9dVar.e();
-                int i = n8d.a;
-                e.writeStrongBinder(t8dVar);
-                n8d.c(e, googleSignInOptions);
-                a9dVar.f(e, 102);
-                return;
-            default:
-                q8d q8dVar2 = (q8d) d05Var;
-                a9d a9dVar2 = (a9d) q8dVar2.k();
-                t8d t8dVar2 = new t8d(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = q8dVar2.F;
-                Parcel e2 = a9dVar2.e();
-                int i2 = n8d.a;
-                e2.writeStrongBinder(t8dVar2);
-                n8d.c(e2, googleSignInOptions2);
-                a9dVar2.f(e2, 103);
-                return;
+    public final void b() {
+        synchronized (this.r.f) {
+            h7d h7dVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            h7dVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new ufb(h7dVar, taskCompletionSource, false, (byte) 8));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            h7d.b(this.r, this.n);
         }
     }
 }

@@ -1,176 +1,127 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class d19 extends LinearLayout implements snb {
-    public final byte a = 0;
-    public final vnb b;
-    public final TextView c;
-    public final View d;
-    public final TextView e;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
+public final class d19 {
+    public final AtomicReference a;
+    public final Object b;
+    public final Object c;
+    public Object d;
+    public final Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    public d19(Activity activity, int i, long j, String str, vnb vnbVar) {
-        super(activity);
-        String str2;
-        setOrientation(1);
-        this.b = vnbVar;
-        TextView textView = new TextView(activity);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(hl.o());
-        textView.setTextAlignment(4);
-        textView.setLineSpacing(hl.L(1.66f), 1.0f);
-        textView.setGravity(17);
-        c19 c19Var = new c19(activity, (byte) 0);
-        this.d = c19Var;
-        c19Var.setTextAlignment(4);
-        c19Var.setGravity(17);
-        c19Var.setTextSize(1, 12.0f);
-        c19Var.setLineSpacing(hl.L(2.0f), 1.0f);
-        c19Var.setGravity(1);
-        ImageView imageView = new ImageView(activity);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        c19Var.setMaxWidth(hl.L(160.0f));
-        int i2 = 22;
-        if (i == 9) {
-            imageView.setImageResource(2131231610);
-            textView.setText(ob6.M0(2131742527, null));
-            c19Var.setText(ob6.M0(2131742528, null));
-            c19Var.setMaxWidth(Math.min(hl.L(160.0f), kg5.a(c19Var.getText(), c19Var.getPaint())));
-        } else if ("hello".equalsIgnoreCase(str)) {
-            imageView.setImageResource(2131231610);
-            textView.setText(ob6.M0(2131752746, null));
-            c19Var.setText(ob6.M0(2131752747, null));
-            c19Var.setMaxWidth(Math.min(hl.L(160.0f), kg5.a(c19Var.getText(), c19Var.getPaint())));
-        } else if ("away".equalsIgnoreCase(str)) {
-            imageView.setImageResource(2131231607);
-            textView.setText(ob6.M0(2131752814, null));
-            c19Var.setText(ob6.M0(2131752815, null));
-            c19Var.setMaxWidth(Math.min(hl.L(160.0f), kg5.a(c19Var.getText(), c19Var.getPaint())));
-        } else {
-            if (i == 5) {
-                imageView.setImageResource(2131231618);
-                a19 c = b19.f(yac.t0).c(j);
-                if (c == null) {
-                    str2 = str;
-                } else {
-                    str2 = c.b;
-                }
-                textView.setText(ob6.M0(2131752648, null));
-                c19Var.setMaxWidth(hl.L(208.0f));
-                c19Var.setTextAlignment(2);
-                c19Var.setGravity(3);
-                c19Var.setText(hl.S2(ob6.a0(null, null, 2131752650, str2)));
-                c19Var.setPadding(hl.L(28.0f), 0, 0, 0);
-                c19 c19Var2 = new c19(activity, (byte) 0);
-                this.e = c19Var2;
-                c19Var2.setMaxWidth(hl.L(208.0f));
-                c19Var2.setTextAlignment(2);
-                c19Var2.setGravity(3);
-                c19Var2.setTextSize(1, 13.0f);
-                c19Var2.setText(hl.S2(ob6.M0(2131752649, null)));
-                c19Var2.setPadding(hl.L(28.0f), 0, 0, 0);
-            }
-            i2 = 12;
-        }
-        int i3 = i2;
-        addView(imageView, tre.t(78, 78, 49, 20, 17, 20, 9));
-        addView(textView, tre.t(-2, -2, 49, 20, 0, 20, 6));
-        addView(c19Var, tre.t(-2, -2, 49, i3, 0, i3, ((c19) this.e) == null ? 19 : 9));
-        View view = (c19) this.e;
-        if (view != null) {
-            addView(view, tre.t(-2, -2, 49, 12, 0, 12, 19));
-        }
-        updateColors();
+    public d19(Context context, ddb ddbVar) {
+        this.a = new AtomicReference();
+        this.b = new AtomicBoolean(false);
+        this.h = new a19(this, (byte) 0);
+        this.c = ddbVar;
+        this.e = ye7.t1(aec.t0).N2;
+        Utilities.e.c(new lr8(this, context, (byte) 21));
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                hashSet.add(Integer.valueOf(aob.G6));
-                return;
+    public static void e(String str, JSONObject jSONObject) {
+        String str2 = str + jSONObject.toString();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str2, null);
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(hl.L(48.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+    public final void a(xdb xdbVar) {
+        this.f = xdbVar;
+        if (this.a.get() != null && !((AtomicBoolean) this.b).get()) {
+            Utilities.e.a((a19) this.h);
+            Utilities.e.d((a19) this.h, d());
         }
     }
 
-    @Override
-    public final void updateColors() {
-        byte b = this.a;
-        TextView textView = this.e;
-        TextView textView2 = this.c;
-        vnb vnbVar = this.b;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                c19 c19Var = (c19) view;
-                if (textView2 != null && c19Var != null) {
-                    int i = aob.Zc;
-                    textView2.setTextColor(aob.v0(i, vnbVar));
-                    c19Var.setTextColor(aob.v0(i, vnbVar));
-                    c19 c19Var2 = (c19) textView;
-                    if (c19Var2 != null) {
-                        c19Var2.setTextColor(aob.v0(i, vnbVar));
-                        return;
+    public final aea b(int i) {
+        aea aeaVar = null;
+        try {
+            if (!um8.c(2, i)) {
+                JSONObject E = ((rk6) this.e).E();
+                if (E != null) {
+                    aea d0 = ((dr8) this.d).d0(E);
+                    e("Loaded cached settings: ", E);
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (!um8.c(3, i) && d0.c < currentTimeMillis) {
+                        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                            Log.v("FirebaseCrashlytics", "Cached settings have expired.", null);
+                            return null;
+                        }
+                    } else {
+                        try {
+                            if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                                Log.v("FirebaseCrashlytics", "Returning cached settings.", null);
+                            }
+                            return d0;
+                        } catch (Exception e) {
+                            aeaVar = d0;
+                            e = e;
+                            Log.e("FirebaseCrashlytics", "Failed to get cached settings", e);
+                            return aeaVar;
+                        }
                     }
+                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", "No cached settings data found.", null);
+                }
+            }
+            return null;
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+    public final aea c() {
+        return (aea) this.a.get();
+    }
+
+    public final long d() {
+        if (((b19) this.d) == null) {
+            return 750L;
+        }
+        int o = rha.o();
+        if (o != 1) {
+            if (o != 2) {
+                return 800L;
+            }
+            return 80L;
+        }
+        return 400L;
+    }
+
+    public final void f(boolean z) {
+        if (((AtomicBoolean) this.b).getAndSet(z) != z) {
+            if (z) {
+                Utilities.e.a((a19) this.h);
+                if (((b19) this.d) != null) {
+                    this.d = null;
+                    hm.c3(new a19(this, (byte) 1));
                     return;
                 }
                 return;
-            default:
-                int i2 = aob.G6;
-                ((ImageView) view).setColorFilter(new PorterDuffColorFilter(aob.v0(i2, vnbVar), PorterDuff.Mode.SRC_IN));
-                textView2.setTextColor(aob.v0(i2, vnbVar));
-                textView.setTextColor(aob.p1(0.75f, aob.v0(i2, vnbVar)));
-                return;
+            }
+            Utilities.e.a((a19) this.h);
+            Utilities.e.d((a19) this.h, d());
         }
     }
 
-    private final void a(HashSet hashSet) {
-    }
-
-    public d19(Context context, kf9 kf9Var, vnb vnbVar) {
-        super(context);
-        this.b = vnbVar;
-        setOrientation(0);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tre.t(42, 42, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setGravity(5);
-        addView(textView, tre.t(-2, -2, 19, 8, 0, 0, 0));
-        addView(new Space(context), tre.p(0, -2, 1.0f, 119));
-        addView(textView2, tre.t(-2, -2, 21, 8, 0, 0, 0));
-        imageView.setImageResource(kf9Var.a);
-        textView.setText(kf9Var.b);
-        textView2.setText((CharSequence) kf9Var.c.get(0));
-        updateColors();
+    public d19(Context context, uea ueaVar, i7f i7fVar, dr8 dr8Var, rk6 rk6Var, ae3 ae3Var, x73 x73Var) {
+        AtomicReference atomicReference = new AtomicReference();
+        this.a = atomicReference;
+        this.h = new AtomicReference(new TaskCompletionSource());
+        this.b = context;
+        this.c = ueaVar;
+        this.d = dr8Var;
+        this.e = rk6Var;
+        this.f = ae3Var;
+        this.g = x73Var;
+        atomicReference.set(odf.z0(i7fVar));
     }
 }

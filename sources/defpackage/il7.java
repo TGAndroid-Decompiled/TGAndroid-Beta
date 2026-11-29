@@ -1,26 +1,22 @@
 package defpackage;
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
-public final class il7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final yv2 a;
+import android.os.FileObserver;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class il7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
 
-    public il7(yv2 yv2Var) {
-        this.a = yv2Var;
+    public il7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        boolean z;
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        int i = 5;
-        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
-            z = false;
-        } else {
-            z = true;
+    @Override
+    public final void onEvent(int i, String str) {
+        for (ws4 ws4Var : this.a) {
+            ws4Var.invoke(str);
         }
-        if (z) {
-            i = 10;
-        }
-        this.a.i(i);
     }
 }

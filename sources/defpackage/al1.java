@@ -1,39 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public interface al1 {
-    void B(dl1 dl1Var, int i);
+import java.util.Arrays;
+public class al1 extends fl1 {
+    public final byte a = 1;
+    public final Object b;
 
-    void I(long j);
+    public al1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
+    }
 
-    void J(dl1 dl1Var);
+    @Override
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                return !((fl1) obj).b(c);
+        }
+    }
 
-    void X(dl1 dl1Var);
+    @Override
+    public final fl1 c() {
+        switch (this.a) {
+            case 1:
+                return (fl1) this.b;
+            default:
+                return super.c();
+        }
+    }
 
-    long a();
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(fl1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((fl1) obj) + ".negate()";
+        }
+    }
 
-    long c();
-
-    void f0(dl1 dl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean h();
-
-    boolean i0(dl1 dl1Var, float f, float f2);
-
-    void j(dl1 dl1Var);
-
-    void k(dl1 dl1Var, String str);
-
-    void n(dl1 dl1Var, int i, int i2);
-
-    void o(dl1 dl1Var);
-
-    void q(dl1 dl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
-
-    e w();
-
-    void x(TLRPC.TL_chatInviteExported tL_chatInviteExported);
-
-    void y(dl1 dl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    public al1(fl1 fl1Var) {
+        this.b = fl1Var;
+    }
 }

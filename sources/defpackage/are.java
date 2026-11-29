@@ -1,29 +1,28 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
+import android.opengl.EGL14;
+import android.opengl.EGLDisplay;
 public abstract class are {
-    public static iz5 a() {
-        String a;
-        hz5 hz5Var = (hz5) kg7.c().a(hz5.class);
-        tae taeVar = hz5Var.b;
-        taeVar.getClass();
-        j2f j2fVar = hz5Var.a;
-        iz5 iz5Var = new iz5(taeVar, j2fVar, (Executor) hz5Var.c.a.get());
-        ?? obj = new Object();
-        obj.c = iz5Var.f;
-        htd htdVar = new htd((byte) 6);
-        htdVar.c = iz5.e();
-        obj.d = new yse(htdVar);
-        rx rxVar = new rx((u8a) obj, 1);
-        Task task = j2fVar.e;
-        if (task.isSuccessful()) {
-            a = (String) task.getResult();
-        } else {
-            a = v26.c.a(j2fVar.g);
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
         }
-        xnb.c(1, new dd1(j2fVar, rxVar, ame.ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE, a, (byte) 2));
-        ((tae) iz5Var.d.get()).b.incrementAndGet();
-        return iz5Var;
+        iq5 iq5Var = kq5.b;
+        throw new zz4(str, bc9.e);
+    }
+
+    public static boolean b(String str) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        a("No EGL display.", !eglGetDisplay.equals(EGL14.EGL_NO_DISPLAY));
+        a("Error in eglInitialize.", EGL14.eglInitialize(eglGetDisplay, new int[1], 0, new int[1], 0));
+        int eglGetError = EGL14.eglGetError();
+        if (eglGetError == 12288) {
+            String eglQueryString = EGL14.eglQueryString(eglGetDisplay, 12373);
+            if (eglQueryString == null || !eglQueryString.contains(str)) {
+                return false;
+            }
+            return true;
+        }
+        throw new zz4("Error in getDefaultEglDisplay, error code: 0x" + Integer.toHexString(eglGetError), kq5.u(Integer.valueOf(eglGetError)));
     }
 }

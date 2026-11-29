@@ -1,45 +1,48 @@
 package defpackage;
+public final class zxe extends dae {
+    private static final zxe zzb;
+    private int zzd;
+    private fre zze;
+    private long zzf;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class zxe {
-    public static rxe a(Object obj, Object obj2) {
-        rxe rxeVar = (rxe) obj;
-        rxe rxeVar2 = (rxe) obj2;
-        if (!rxeVar2.isEmpty()) {
-            if (!rxeVar.a) {
-                if (rxeVar.isEmpty()) {
-                    rxeVar = new rxe();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(rxeVar);
-                    linkedHashMap.a = true;
-                    rxeVar = linkedHashMap;
-                }
-            }
-            rxeVar.c();
-            if (!rxeVar2.isEmpty()) {
-                rxeVar.putAll(rxeVar2);
-            }
-        }
-        return rxeVar;
+    static {
+        ?? daeVar = new dae();
+        zzb = daeVar;
+        dae.k(zxe.class, daeVar);
     }
 
-    public static void b(Object obj, Object obj2) {
-        rxe rxeVar = (rxe) obj;
-        if (obj2 == null) {
-            if (!rxeVar.isEmpty()) {
-                Iterator it = rxeVar.entrySet().iterator();
-                if (!it.hasNext()) {
-                    return;
+    public static void n(zxe zxeVar, fre freVar) {
+        zxeVar.zze = freVar;
+        zxeVar.zzd |= 1;
+    }
+
+    public static void o(zxe zxeVar, long j) {
+        zxeVar.zzd |= 2;
+        zxeVar.zzf = j;
+    }
+
+    public static oxe p() {
+        return (oxe) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new f8e(zzb);
                 }
-                Map.Entry entry = (Map.Entry) it.next();
-                entry.getKey();
-                entry.getValue();
-                throw new NoSuchMethodError();
+                return new dae();
             }
-            return;
+            return new vie(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        grb.o();
+        return (byte) 1;
     }
 }

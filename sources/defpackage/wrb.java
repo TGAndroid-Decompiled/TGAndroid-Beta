@@ -1,27 +1,14 @@
 package defpackage;
-public final class wrb extends asb {
-    @Override
-    public final int b(Object obj) {
-        return -1;
-    }
+public final class wrb {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-    @Override
-    public final xrb f(int i, xrb xrbVar, boolean z) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int h() {
-        return 0;
-    }
-
-    @Override
-    public final Object l(int i) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    @Override
-    public final int o() {
-        return 0;
+    public wrb(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

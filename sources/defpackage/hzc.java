@@ -1,24 +1,29 @@
 package defpackage;
-public final class hzc extends d6 {
-    public final jzc a;
 
-    public hzc(jzc jzcVar) {
-        this.a = jzcVar;
+import org.telegram.tgnet.TLObject;
+public final class hzc implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+
+    public hzc(TLObject tLObject, q3d q3dVar) {
+        this.a = (byte) 16;
+        this.c = tLObject;
+        this.b = q3dVar;
+    }
+
+    private final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hzc.a():void");
     }
 
     @Override
-    public final void b(int i) {
-        jzc jzcVar = this.a;
-        r47 r47Var = jzcVar.n;
-        if (i == -1) {
-            jzcVar.finishFragment();
-        } else if (i == 1) {
-            if (r47Var != null) {
-                r47Var.k.with_my_score = false;
-                jzcVar.showDialog(kea.H0(jzcVar.getParentActivity(), r47Var, null, false, jzcVar.h));
-            }
-        } else if (i == 2) {
-            jzc.Z(jzcVar.d, r47Var, jzcVar.getParentActivity(), jzcVar.r, jzcVar.e);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hzc.run():void");
+    }
+
+    public hzc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

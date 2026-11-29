@@ -1,34 +1,76 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class lmd extends vjd {
-    public final smd c;
-
-    public lmd(smd smdVar) {
-        this.c = smdVar;
+import java.util.List;
+import java.util.Map;
+public abstract class lmd {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                eld eldVar = eld.c;
+                sb.append(q9f.a(new eld(((String) obj).getBytes(erd.a))));
+                sb.append('\"');
+            } else if (obj instanceof eld) {
+                sb.append(": \"");
+                sb.append(q9f.a((eld) obj));
+                sb.append('\"');
+            } else {
+                if (obj instanceof vqd) {
+                    sb.append(" {");
+                    b((vqd) obj, sb, i + 2);
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else if (obj instanceof Map.Entry) {
+                    sb.append(" {");
+                    Map.Entry entry2 = (Map.Entry) obj;
+                    int i4 = i + 2;
+                    a(sb, i4, "key", entry2.getKey());
+                    a(sb, i4, "value", entry2.getValue());
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else {
+                    sb.append(": ");
+                    sb.append(obj.toString());
+                    return;
+                }
+                sb.append("}");
+            }
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        smd smdVar = this.c;
-        k4f.a(i, smdVar.e);
-        Object[] objArr = smdVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public static void b(defpackage.vqd r17, java.lang.StringBuilder r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lmd.b(vqd, java.lang.StringBuilder, int):void");
     }
 
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.e;
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

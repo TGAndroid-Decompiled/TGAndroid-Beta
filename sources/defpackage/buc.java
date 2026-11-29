@@ -1,12 +1,26 @@
 package defpackage;
-public final class buc {
-    public final String a;
-    public final boolean b;
-    public final cuc c;
+public final class buc implements Runnable {
+    public final byte a;
+    public final euc b;
 
-    public buc(duc ducVar, String str, boolean z, cuc cucVar) {
-        this.a = str;
-        this.b = z;
-        this.c = new cuc(ducVar, cucVar, cucVar.a, true);
+    public buc(euc eucVar, byte b) {
+        this.a = b;
+        this.b = eucVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        euc eucVar = this.b;
+        switch (b) {
+            case 0:
+                eucVar.performClick();
+                return;
+            default:
+                eucVar.h.invalidate();
+                eucVar.n.invalidate();
+                eucVar.e.invalidate();
+                return;
+        }
     }
 }

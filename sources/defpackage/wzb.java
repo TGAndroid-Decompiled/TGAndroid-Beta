@@ -1,54 +1,64 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class wzb implements r69 {
-    public final zzb a;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class wzb extends n7 {
+    public boolean a = false;
+    public final b0c b;
 
-    public wzb(zzb zzbVar) {
-        this.a = zzbVar;
+    public wzb(b0c b0cVar) {
+        this.b = b0cVar;
     }
 
     @Override
-    public final void e(int i, View view) {
-        zzb zzbVar = this.a;
-        ArrayList arrayList = zzbVar.d;
-        if (((yzb) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -zzbVar.c);
-            bundle.putBoolean("for_select", true);
-            tzb tzbVar = new tzb(bundle);
-            tzbVar.B0 = zzbVar.e;
-            tzbVar.w = new uzb(this);
-            zzbVar.presentFragment(tzbVar);
+    public final void h() {
+        b0c b0cVar = this.b;
+        if (b0cVar.a.getVisibility() != 0) {
+            b0cVar.a.setVisibility(0);
+            b0cVar.a.setAlpha(0.0f);
         }
-        if (((yzb) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((yzb) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", zzbVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            zu8 zu8Var = new zu8(bundle2, null);
-            zu8Var.s = new vzb(this, tL_forumTopic);
-            zzbVar.presentFragment(zu8Var);
+        b0cVar.r.setVisibility(8);
+        b0cVar.d.f();
+        b0cVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
+        b0cVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new vzb(this, (byte) 0)).start();
+        this.a = false;
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        String obj = editTextBoldCursor.getText().toString();
+        a0c a0cVar = this.b.e;
+        if (a0cVar.e != null) {
+            Utilities.g.a(a0cVar.e);
+            a0cVar.e = null;
         }
-        if (((yzb) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zzbVar.getParentActivity());
-            String M0 = ob6.M0(2131747640, null);
-            id idVar = alertDialog$Builder.a;
-            idVar.S = M0;
-            idVar.U = ob6.M0(2131747641, null);
-            alertDialog$Builder.j(ob6.M0(2131751563, null), new uzb(this));
-            alertDialog$Builder.g(ob6.M0(2131752570, null), null);
-            zzbVar.showDialog(idVar);
-            TextView textView = (TextView) idVar.c(-1);
-            if (textView != null) {
-                yob.X(textView, aob.q7, null);
+        if (TextUtils.isEmpty(obj)) {
+            a0cVar.c.clear();
+            a0cVar.d.clear();
+            a0cVar.f();
+            a0cVar.h.r.setVisibility(8);
+        } else {
+            int i = a0cVar.f + 1;
+            a0cVar.f = i;
+            aq3 aq3Var = Utilities.g;
+            zzb zzbVar = new zzb(a0cVar, obj, i, (byte) 0);
+            a0cVar.e = zzbVar;
+            aq3Var.d(zzbVar, 300L);
+        }
+        if (!this.a && !TextUtils.isEmpty(obj)) {
+            if (this.b.s.getVisibility() != 0) {
+                this.b.s.setVisibility(0);
+                this.b.s.setAlpha(0.0f);
             }
+            this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new vzb(this, (byte) 1)).start();
+            this.b.e.d.clear();
+            this.b.e.c.clear();
+            this.b.e.f();
+            this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
+            this.a = true;
+        } else if (this.a && TextUtils.isEmpty(obj)) {
+            h();
         }
     }
 }

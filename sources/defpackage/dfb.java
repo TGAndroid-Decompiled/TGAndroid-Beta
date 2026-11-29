@@ -1,10 +1,20 @@
 package defpackage;
-public final class dfb {
-    public final pkb a;
-    public final pkb b;
 
-    public dfb(pkb pkbVar, pkb pkbVar2) {
-        this.a = pkbVar;
-        this.b = pkbVar2;
+import android.content.Context;
+public final class dfb extends ok5 {
+    public final lfb a;
+
+    public dfb(lfb lfbVar, Context context) {
+        super(context);
+        this.a = lfbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        c40 c40Var = this.a.G0;
+        if (c40Var != null) {
+            c40Var.m();
+        }
     }
 }

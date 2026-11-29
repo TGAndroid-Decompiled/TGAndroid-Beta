@@ -1,120 +1,264 @@
 package defpackage;
+public final class kt3 implements Comparable {
+    public static final long b;
+    public static final long c;
+    public static final int d = 0;
+    public final long a;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public class kt3 extends View {
-    public final pkb a;
-    public final Drawable b;
-    public final ImageReceiver c;
-    public final Rect d;
-    public final RectF e;
-    public jl0 f;
-
-    public kt3(Context context, String str) {
-        super(context);
-        this.d = new Rect();
-        this.e = new RectF();
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        imageReceiver.q0(hl.L(22.66f));
-        this.a = new pkb(str, 14.0f, hl.o());
-        Drawable e = c00.e(context, 2131230872);
-        this.b = e;
-        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    static {
+        int i = mt3.a;
+        b = wme.a(4611686018427387903L);
+        c = wme.a(-4611686018427387903L);
     }
 
-    public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize w = xb4.w(photo.sizes, hl.L(48.0f), false, null, true);
-        TLRPC.PhotoSize w2 = xb4.w(photo.sizes, hl.L(24.0f), false, w, false);
-        this.c.Z(jn5.i(w, photo), "24_24", jn5.i(w2, photo), "24_24", null, 0L, null, obj, 0);
+    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
+        CharSequence charSequence;
+        sb.append(i);
+        if (i2 != 0) {
+            sb.append('.');
+            String valueOf = String.valueOf(i2);
+            valueOf.getClass();
+            if (i3 >= 0) {
+                if (i3 <= valueOf.length()) {
+                    charSequence = valueOf.subSequence(0, valueOf.length());
+                } else {
+                    StringBuilder sb2 = new StringBuilder(i3);
+                    int length = i3 - valueOf.length();
+                    int i4 = 1;
+                    if (1 <= length) {
+                        while (true) {
+                            sb2.append('0');
+                            if (i4 == length) {
+                                break;
+                            }
+                            i4++;
+                        }
+                    }
+                    sb2.append((CharSequence) valueOf);
+                    charSequence = sb2;
+                }
+                String obj = charSequence.toString();
+                int i5 = -1;
+                int length2 = obj.length() - 1;
+                if (length2 >= 0) {
+                    while (true) {
+                        int i6 = length2 - 1;
+                        if (obj.charAt(length2) != '0') {
+                            i5 = length2;
+                            break;
+                        } else if (i6 < 0) {
+                            break;
+                        } else {
+                            length2 = i6;
+                        }
+                    }
+                }
+                int i7 = i5 + 1;
+                if (!z && i7 < 3) {
+                    sb.append((CharSequence) obj, 0, i7);
+                } else {
+                    sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
+                }
+            } else {
+                no5.i(te4.n(i3, "Desired length ", " is less than zero."));
+                return;
+            }
+        }
+        sb.append(str);
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) && motionEvent.getAction() == 0) {
+    public static int b(long j, long j2) {
+        long j3 = j ^ j2;
+        if (j3 >= 0 && (((int) j3) & 1) != 0) {
+            int i = (((int) j) & 1) - (((int) j2) & 1);
+            if (j < 0) {
+                return -i;
+            }
+            return i;
+        }
+        int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        if (i2 < 0) {
+            return -1;
+        }
+        if (i2 != 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public static final boolean c(long j) {
+        if (j != b && j != c) {
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return true;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        int L;
-        ImageReceiver imageReceiver = this.c;
-        boolean B = imageReceiver.B();
-        if (B) {
-            f = 30.33f;
+    public static final long d(long j, ot3 ot3Var) {
+        ot3 ot3Var2;
+        if (j == b) {
+            return Long.MAX_VALUE;
+        }
+        if (j == c) {
+            return Long.MIN_VALUE;
+        }
+        long j2 = j >> 1;
+        if ((((int) j) & 1) == 0) {
+            ot3Var2 = ot3.NANOSECONDS;
         } else {
-            f = 11.33f;
+            ot3Var2 = ot3.MILLISECONDS;
         }
-        int L2 = hl.L(19.0f) + ((int) Math.ceil(this.a.c)) + hl.L(f);
-        int L3 = hl.L(24.0f);
-        int width = (getWidth() - L2) / 2;
-        int height = getHeight() / 2;
-        int i = height - (L3 / 2);
-        int i2 = L2 + width;
-        Rect rect = this.d;
-        rect.set(width, i, i2, L3 + i);
-        rect.inset(-hl.L(4.0f), -hl.L(4.0f));
-        jl0 jl0Var = this.f;
-        if (jl0Var != null) {
-            jl0Var.setBounds(rect);
-            this.f.draw(canvas);
-        }
-        if (B) {
-            float f2 = height;
-            float L4 = (hl.L(22.66f) / 2.0f) + f2;
-            RectF rectF = this.e;
-            rectF.set(hl.L(0.66f) + width, f2 - (hl.L(22.66f) / 2.0f), hl.L(23.32f) + width, L4);
-            imageReceiver.k0(rectF);
-            imageReceiver.h(canvas, null);
-        }
-        this.a.c(width + L, height, 1.0f, -1, canvas);
-        Drawable drawable = this.b;
-        drawable.setBounds(i2 - hl.L(17.0f), height - hl.L(6.0f), i2 - hl.L(5.0f), hl.L(6.0f) + height);
-        drawable.draw(canvas);
+        return ot3Var.a.convert(j2, ot3Var2.a);
     }
 
-    public void setBlurredBackgroundDrawable(jl0 jl0Var) {
-        jl0Var.q(hl.L(4.0f));
-        jl0Var.r(hl.L(11.0f));
-        this.f = jl0Var;
+    @Override
+    public final int compareTo(Object obj) {
+        return b(this.a, ((kt3) obj).a);
     }
 
-    public void setImage(String str) {
-        if (str == null) {
-            setImage((Bitmap) null);
+    public final boolean equals(Object obj) {
+        if (obj instanceof kt3) {
+            if (this.a != ((kt3) obj).a) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        boolean z;
+        int d2;
+        int d3;
+        int d4;
+        long j;
+        int i;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        long j2 = this.a;
+        int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+        if (i2 == 0) {
+            return "0s";
+        }
+        if (j2 == b) {
+            return "Infinity";
+        }
+        if (j2 == c) {
+            return "-Infinity";
+        }
+        int i3 = 0;
+        if (i2 < 0) {
+            z = true;
         } else {
-            Utilities.e.c(new wd3(this, str, (byte) 23));
+            z = false;
         }
-    }
-
-    public void setImage(Bitmap bitmap) {
-        this.c.f0(bitmap);
-        invalidate();
+        StringBuilder sb = new StringBuilder();
+        if (z) {
+            sb.append('-');
+        }
+        if (i2 < 0) {
+            j2 = (((int) j2) & 1) + ((-(j2 >> 1)) << 1);
+            int i4 = mt3.a;
+        }
+        long d5 = d(j2, ot3.DAYS);
+        if (c(j2)) {
+            d2 = 0;
+        } else {
+            d2 = (int) (d(j2, ot3.HOURS) % 24);
+        }
+        if (c(j2)) {
+            d3 = 0;
+        } else {
+            d3 = (int) (d(j2, ot3.MINUTES) % 60);
+        }
+        if (c(j2)) {
+            d4 = 0;
+        } else {
+            d4 = (int) (d(j2, ot3.SECONDS) % 60);
+        }
+        if (c(j2)) {
+            i = 0;
+        } else {
+            int i5 = ((int) j2) & 1;
+            long j3 = j2 >> 1;
+            if (i5 == 1) {
+                j = (j3 % 1000) * 1000000;
+            } else {
+                j = j3 % 1000000000;
+            }
+            i = (int) j;
+        }
+        if (d5 != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (d2 != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (d3 != 0) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (d4 == 0 && i == 0) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z2) {
+            sb.append(d5);
+            sb.append('d');
+            i3 = 1;
+        }
+        if (z3 || (z2 && (z4 || z5))) {
+            int i6 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d2);
+            sb.append('h');
+            i3 = i6;
+        }
+        if (z4 || (z5 && (z3 || z2))) {
+            int i7 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d3);
+            sb.append('m');
+            i3 = i7;
+        }
+        if (z5) {
+            int i8 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            if (d4 == 0 && !z2 && !z3 && !z4) {
+                if (i >= 1000000) {
+                    a(sb, i / 1000000, i % 1000000, 6, "ms", false);
+                } else if (i >= 1000) {
+                    a(sb, i / 1000, i % 1000, 3, "us", false);
+                } else {
+                    sb.append(i);
+                    sb.append("ns");
+                }
+            } else {
+                a(sb, d4, i, 9, "s", false);
+            }
+            i3 = i8;
+        }
+        if (z && i3 > 1) {
+            sb.insert(1, '(').append(')');
+        }
+        return sb.toString();
     }
 }

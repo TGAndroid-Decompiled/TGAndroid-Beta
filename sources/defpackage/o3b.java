@@ -1,57 +1,83 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class o3b extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final q3b c;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.View;
+public final class o3b extends xlc {
+    public boolean W;
+    public final q4b a0;
 
-    public o3b(q3b q3bVar, boolean z, byte b) {
-        this.a = b;
-        this.c = q3bVar;
-        this.b = z;
+    public o3b(q4b q4bVar, Activity activity) {
+        super(activity, null);
+        this.a0 = q4bVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        q3b q3bVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    q3bVar.h.setVisibility(4);
-                    return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            q4b q4bVar = this.a0;
+            if (q4bVar.k0 != null) {
+                View currentView = getCurrentView();
+                jk1 jk1Var = q4bVar.k0;
+                if (currentView == jk1Var) {
+                    boolean H = jk1Var.H(motionEvent.getX() - q4bVar.k0.getX(), motionEvent.getY() - q4bVar.k0.getY());
+                    jk1Var.Q0 = H;
+                    if (H && jk1Var.a1.b.canScrollHorizontally(-1)) {
+                        z = true;
+                        this.W = z;
+                    }
                 }
-                return;
-            default:
-                if (!z) {
-                    q3bVar.y.setVisibility(4);
-                    return;
-                }
-                return;
+            }
+            z = false;
+            this.W = z;
+        }
+        try {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (actionMasked != 1 && actionMasked != 3) {
+                return dispatchTouchEvent;
+            }
+            this.W = false;
+            return dispatchTouchEvent;
+        } catch (Throwable th) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.W = false;
+            }
+            throw th;
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        q3b q3bVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    q3bVar.h.setVisibility(0);
-                    return;
-                }
-                return;
-            default:
-                if (z) {
-                    q3bVar.y.setVisibility(0);
-                    return;
-                }
-                return;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.W && C(motionEvent)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void v() {
+        q4b q4bVar = this.a0;
+        q4bVar.p0(q4bVar.i0.getCurrentPosition(), true);
+        q4bVar.q0(false, 0.0f);
+    }
+
+    @Override
+    public final void x(boolean z) {
+        q4b q4bVar = this.a0;
+        float positionAnimated = q4bVar.i0.getPositionAnimated();
+        q4bVar.q0(!z, positionAnimated);
+        if (!z) {
+            q4bVar.p0(Math.round(positionAnimated), true);
         }
     }
 }

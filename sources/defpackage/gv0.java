@@ -1,44 +1,52 @@
 package defpackage;
 
-import android.webkit.JsResult;
-public final class gv0 implements fd {
+import org.json.JSONObject;
+public final class gv0 implements Runnable {
     public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
+    public final String[] b;
+    public final int c;
+    public final mw0 d;
+    public final ow0 e;
 
-    public gv0(boolean[] zArr, JsResult jsResult, byte b) {
+    public gv0(String[] strArr, int i, mw0 mw0Var, ow0 ow0Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+        this.b = strArr;
+        this.c = i;
+        this.d = mw0Var;
+        this.e = ow0Var;
     }
 
     @Override
-    public final void w(id idVar, int i) {
+    public final void run() {
         byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
+        ow0 ow0Var = this.e;
+        mw0 mw0Var = this.d;
+        int i = this.c;
+        String[] strArr = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    return;
+                if (strArr[0] != null) {
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("status", strArr[0]);
+                        qw0.t(i, mw0Var, ow0Var, "phone_requested", jSONObject);
+                        return;
+                    } catch (Exception e) {
+                        fd4.g(e, true);
+                        return;
+                    }
                 }
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
+                try {
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("status", strArr[0]);
+                    qw0.t(i, mw0Var, ow0Var, "write_access_requested", jSONObject2);
+                    return;
+                } catch (Exception e2) {
+                    fd4.g(e2, true);
                     return;
                 }
-                return;
         }
     }
 }

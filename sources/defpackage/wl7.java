@@ -1,108 +1,98 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-public final class wl7 implements Runnable {
-    public final byte a;
-    public final lm7 b;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class wl7 {
+    public final LinkedHashMap a;
+    public final rk6 b;
 
-    public wl7(lm7 lm7Var, byte b) {
-        this.a = b;
-        this.b = lm7Var;
+    public wl7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new rk6(z);
     }
 
-    @Override
-    public final void run() {
-        int i;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        long j;
-        boolean z5;
-        byte b = this.a;
-        j1d j1dVar = null;
-        r3 = null;
-        fj6 fj6Var = null;
-        lm7 lm7Var = this.b;
-        switch (b) {
-            case 0:
-                lm7Var.R = null;
-                lm7Var.w0(2, true);
-                return;
-            case 1:
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity != null) {
-                    j1dVar = launchActivity.g1;
-                }
-                if ((j1dVar == null || j1dVar.c <= 0) && lm7Var.O != (i = lm7Var.P)) {
-                    lm7Var.O = i;
-                    lm7Var.K0(false);
-                    return;
-                }
-                return;
-            case 2:
-                na4 na4Var = lm7Var.a0;
-                da4[] da4VarArr = lm7Var.Y;
-                if (lm7Var.getParentLayout() != null) {
-                    for (e eVar : lm7Var.getParentLayout().getFragmentStack()) {
-                        if (eVar instanceof fj6) {
-                            fj6Var = (fj6) eVar;
-                        }
-                    }
-                }
-                if (fj6Var != null && fj6Var.b0() == lm7Var) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (ea4.e(fj6Var) && !ea4.b(lm7Var)) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (z && z2) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                if (PhotoViewer.C0() && PhotoViewer.q0().V0()) {
-                    z4 = true;
-                } else {
-                    z4 = false;
-                }
-                na4Var.c(z2, z3, z4, ea4.l(lm7Var));
-                if (!z && lm7Var.c0) {
-                    na4Var.b();
-                }
-                lm7Var.c0 = z;
-                boolean z6 = false;
-                for (int i2 = 0; i2 < da4VarArr.length; i2++) {
-                    if (z2 && ea4.d(lm7Var.b[i2].f)) {
-                        z5 = true;
-                    } else {
-                        z5 = false;
-                    }
-                    z6 |= z5;
-                    lm7Var.M0(i2);
-                    da4VarArr[i2].a.b(z5);
-                    da4VarArr[i2].a.c();
-                }
-                wl7 wl7Var = lm7Var.Z;
-                if (!z6 && !z3) {
-                    j = 400;
-                } else {
-                    j = 100;
-                }
-                hl.d3(wl7Var, j);
-                return;
-            case 3:
-                lm7Var.H.setVisibility(8);
-                return;
-            default:
-                lm7Var.i0();
-                return;
+    public final Map a() {
+        a08 a08Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = um6.b(bn2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                a08Var = new a08(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                a08Var = new a08(entry.getKey(), entry.getValue());
+            }
+            linkedHashMap.put(a08Var.a, a08Var.b);
+        }
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
+    }
+
+    public final void b() {
+        if (!((AtomicBoolean) this.b.b).get()) {
+            return;
+        }
+        okb.g("Do mutate preferences once returned to DataStore.");
+    }
+
+    public final void c(lm8 lm8Var, Object obj) {
+        lm8Var.getClass();
+        d(lm8Var, obj);
+    }
+
+    public final void d(lm8 lm8Var, Object obj) {
+        lm8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(lm8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(zm2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(lm8Var, unmodifiableSet);
+        } else if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(lm8Var, Arrays.copyOf(bArr, bArr.length));
+        } else {
+            linkedHashMap.put(lm8Var, obj);
+        }
+    }
+
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wl7.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : this.a.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                hashCode = Arrays.hashCode((byte[]) value);
+            } else {
+                hashCode = value.hashCode();
+            }
+            i += hashCode;
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return zm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", ce4.d, 24);
+    }
+
+    public wl7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

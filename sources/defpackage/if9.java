@@ -1,137 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class if9 {
-    public final dg9 a;
-    public final vnb b;
-    public final hf9 c;
-    public boolean d;
+import org.telegram.tgnet.tl.TL_stars;
+public final class if9 extends dbc {
+    public static final int b = 0;
 
-    public if9(Context context, vnb vnbVar, hf9 hf9Var) {
-        this.b = vnbVar;
-        this.c = hf9Var;
-        dg9 dg9Var = new dg9(context, vnbVar);
-        this.a = dg9Var;
-        dg9Var.setPadding(hl.L(2.0f), hl.L(4.0f), hl.L(2.0f), hl.L(2.0f));
-        dg9Var.setAllowNewlines(false);
-        dg9Var.setInputType(147457);
-        dg9Var.setGravity(8388659);
-        dg9Var.setTextSize(1, Math.max(8, xea.S0 - 2));
-        dg9Var.setHint(ob6.M0(2131754447, null));
-        dg9Var.setListener(new um4(this, hf9Var, false, (byte) 25));
-        dg9Var.setDelegate(new m88(this, hf9Var, (byte) 22));
-        a();
+    static {
+        dbc.h(new dbc());
     }
 
-    public static void d(TL_iv.PageBlock pageBlock) {
-        if (pageBlock != null) {
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption == null) {
-                pageCaption = new TL_iv.PageCaption();
-                pageBlock.caption = pageCaption;
-            }
-            if (pageCaption.text == null) {
-                pageCaption.text = new TL_iv.textEmpty();
-            }
-            TL_iv.PageCaption pageCaption2 = pageBlock.caption;
-            if (pageCaption2.credit == null) {
-                pageCaption2.credit = new TL_iv.textEmpty();
-            }
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        jf9 jf9Var = (jf9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) ebcVar.H;
+        int i = ebcVar.A;
+        String str = (String) ebcVar.m;
+        boolean z2 = ebcVar.e;
+        jf9Var.getClass();
+        ShapeDrawable K = brb.K(hm.L(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        SpannableStringBuilder spannableStringBuilder = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            spannableStringBuilder = hm.u1(spannableStringBuilder, str, jf9Var.P);
         }
-    }
-
-    public final void a() {
-        dg9 dg9Var = this.a;
-        dg9Var.updateColors();
-        int i = aob.G6;
-        vnb vnbVar = this.b;
-        aob.v0(i, vnbVar);
-        yob.Y(dg9Var, yob.K(0.5f, i), vnbVar);
-        uob K = yob.K(0.35f, i);
-        yob.n(dg9Var, 1, K.a, -1, 2, K.d, vnbVar);
-    }
-
-    public final void b() {
-        TL_iv.PageBlock pageBlock;
-        mk0 X0 = this.c.X0();
-        if (X0 != null && (pageBlock = X0.b) != null) {
-            d(pageBlock);
-            TL_iv.RichText richText = X0.b.caption.text;
-            String l = mm9.l(richText);
-            dg9 dg9Var = this.a;
-            if (!String.valueOf(dg9Var.getText()).equals(l)) {
-                dg9Var.setTextSilently(mm9.r(richText, null, true));
-                dg9Var.f();
-            }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder2.setSpan(new bbc(hm.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
         }
+        jf9Var.j(spannableStringBuilder, 0, K);
+        jf9Var.setChecked(z2);
     }
 
-    public final void c(Canvas canvas) {
-        hf9 hf9Var = this.c;
-        amb E0 = hf9Var.E0();
-        if (E0 != null) {
-            dg9 dg9Var = this.a;
-            if (dg9Var.getLayout() != null) {
-                canvas.save();
-                canvas.translate(dg9Var.getPaddingLeft() + dg9Var.getLeft(), dg9Var.getPaddingTop() + dg9Var.getTop());
-                E0.Y(canvas, hf9Var.S0(), 0);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        dg9 dg9Var = this.a;
-        Layout layout = dg9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new gf9(this, layout, dg9Var.getPaddingLeft() + dg9Var.getLeft(), dg9Var.getPaddingTop() + dg9Var.getTop()));
-    }
-
-    public final boolean f(int i, int i2) {
-        int lineForVertical;
-        dg9 dg9Var = this.a;
-        Layout layout = dg9Var.getLayout();
-        if (layout == null) {
-            return false;
-        }
-        int paddingLeft = i - (dg9Var.getPaddingLeft() + dg9Var.getLeft());
-        int paddingTop = i2 - (dg9Var.getPaddingTop() + dg9Var.getTop());
-        if (paddingTop >= 0 && paddingTop < layout.getHeight() && (lineForVertical = layout.getLineForVertical(paddingTop)) >= 0 && lineForVertical < layout.getLineCount()) {
-            float f = paddingLeft;
-            if (f >= layout.getLineLeft(lineForVertical) && f <= layout.getLineRight(lineForVertical)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void g(int i, int i2, int i3, int i4) {
-        int L = hl.L(16.0f) + i;
-        int max = Math.max(L, (i3 - i2) - hl.L(16.0f));
-        dg9 dg9Var = this.a;
-        dg9Var.layout(L, i4, max, dg9Var.getMeasuredHeight() + i4);
-    }
-
-    public final int h(int i, int i2, int i3) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, ((i3 - i) - i2) - (hl.L(16.0f) << 1)), 1073741824);
-        dg9 dg9Var = this.a;
-        dg9Var.measure(makeMeasureSpec, 0);
-        return dg9Var.getMeasuredHeight();
-    }
-
-    public final void i() {
-        TL_iv.PageBlock pageBlock;
-        mk0 X0 = this.c.X0();
-        if (X0 != null && (pageBlock = X0.b) != null) {
-            d(pageBlock);
-            X0.b.caption.text = mm9.f(this.a.getText());
-        }
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        a8 a8Var = new a8(0, wqbVar, context, false, false);
+        a8Var.setPadding(hm.L(18.0f), 0, hm.L(18.0f), 0);
+        a8Var.c(brb.E8, brb.F8);
+        a8Var.g(-1, PorterDuff.Mode.MULTIPLY);
+        a8Var.c.setTranslationX(hm.L(2.0f));
+        a8Var.a(2);
+        a8Var.setBackground(null);
+        return a8Var;
     }
 }

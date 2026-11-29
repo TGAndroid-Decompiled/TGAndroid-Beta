@@ -1,161 +1,43 @@
 package defpackage;
-
-import android.text.Layout;
-import android.text.TextPaint;
-import java.text.BreakIterator;
-import java.util.ArrayList;
 public abstract class sze {
-    public static int[] a(int i, int i2, int i3, ArrayList arrayList) {
-        int i4;
-        int[] iArr = null;
-        for (int i5 = 1; i5 <= 4; i5++) {
-            iArr = c(i, i5, i3, arrayList);
-            int i6 = 0;
-            for (int i7 : iArr) {
-                i6 += i7;
-            }
-            if (i6 <= i2) {
-                break;
-            }
-        }
-        if (iArr == null) {
-            return new int[Math.max(0, i)];
-        }
-        int i8 = 0;
-        for (int i9 : iArr) {
-            i8 += i9;
-        }
-        int i10 = i2 - i8;
-        if (i10 > 0) {
-            int[] c = c(i, 1, i3, arrayList);
-            int i11 = 0;
-            for (int i12 = 0; i12 < i; i12++) {
-                i11 += Math.max(0, c[i12] - iArr[i12]);
-            }
-            if (i11 > 0) {
-                float min = Math.min(1.0f, i10 / i11);
-                for (int i13 = 0; i13 < i; i13++) {
-                    iArr[i13] = iArr[i13] + ((int) Math.floor(Math.max(0, c[i13] - i4) * min));
+    public static final int a(int i, int i2, int i3) {
+        if (i3 > 0) {
+            if (i < i2) {
+                int i4 = i2 % i3;
+                if (i4 < 0) {
+                    i4 += i3;
                 }
+                int i5 = i % i3;
+                if (i5 < 0) {
+                    i5 += i3;
+                }
+                int i6 = (i4 - i5) % i3;
+                if (i6 < 0) {
+                    i6 += i3;
+                }
+                return i2 - i6;
             }
-        }
-        return iArr;
-    }
-
-    public static jib b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
-        float f;
-        float measureText;
-        float measureText2;
-        ?? obj = new Object();
-        obj.a = i;
-        int i6 = 1;
-        obj.b = Math.max(1, i2);
-        obj.c = i3;
-        int i7 = 0;
-        obj.e = Math.max(0, Math.min(i4, i5));
-        if (charSequence != null && charSequence.length() != 0 && textPaint != null) {
-            int length = charSequence.length();
-            for (int i8 = 0; i8 < length; i8++) {
-                if (charSequence.charAt(i8) == '\n') {
-                    i6++;
+        } else if (i3 < 0) {
+            if (i > i2) {
+                int i7 = -i3;
+                int i8 = i % i7;
+                if (i8 < 0) {
+                    i8 += i7;
                 }
-            }
-            obj.f = new float[i6];
-            int length2 = charSequence.length();
-            int i9 = 0;
-            int i10 = 0;
-            while (true) {
-                f = 0.0f;
-                if (i7 > length2) {
-                    break;
+                int i9 = i2 % i7;
+                if (i9 < 0) {
+                    i9 += i7;
                 }
-                if (i7 == length2 || charSequence.charAt(i7) == '\n') {
-                    float[] fArr = obj.f;
-                    int i11 = i10 + 1;
-                    if (i7 > i9) {
-                        try {
-                            measureText2 = Layout.getDesiredWidth(charSequence, i9, i7, textPaint);
-                        } catch (Exception unused) {
-                            measureText2 = textPaint.measureText(charSequence, i9, i7);
-                        }
-                        f = measureText2;
-                    }
-                    fArr[i10] = f;
-                    i9 = i7 + 1;
-                    i10 = i11;
+                int i10 = (i8 - i9) % i7;
+                if (i10 < 0) {
+                    i10 += i7;
                 }
-                i7++;
-            }
-            String charSequence2 = charSequence.toString();
-            BreakIterator lineInstance = BreakIterator.getLineInstance();
-            lineInstance.setText(charSequence2);
-            int first = lineInstance.first();
-            while (true) {
-                int i12 = first;
-                first = lineInstance.next();
-                if (first != -1) {
-                    int i13 = first;
-                    while (true) {
-                        if (i13 <= i12) {
-                            break;
-                        } else if (!Character.isWhitespace(charSequence2.charAt(i13 - 1))) {
-                            try {
-                                measureText = Layout.getDesiredWidth(charSequence, i12, i13, textPaint);
-                            } catch (Exception unused2) {
-                                measureText = textPaint.measureText(charSequence, i12, i13);
-                            }
-                            f = Math.max(f, measureText);
-                            break;
-                        } else {
-                            i13--;
-                        }
-                    }
-                } else {
-                    obj.d = Math.min(obj.e, (int) Math.ceil(f));
-                    return obj;
-                }
+                return i10 + i2;
             }
         } else {
-            obj.d = obj.e;
-            obj.g = true;
-            return obj;
+            no5.i("Step is zero.");
+            return 0;
         }
-    }
-
-    public static int[] c(int i, int i2, int i3, ArrayList arrayList) {
-        int i4;
-        int i5;
-        int max = Math.max(0, i);
-        int[] iArr = new int[max];
-        for (int i6 = 0; i6 < max; i6++) {
-            iArr[i6] = i3;
-        }
-        int size = arrayList.size();
-        for (int i7 = 0; i7 < size; i7++) {
-            jib jibVar = (jib) arrayList.get(i7);
-            if (jibVar.b == 1 && (i5 = jibVar.a) >= 0 && i5 < i) {
-                iArr[i5] = Math.max(iArr[i5], jibVar.b(i2));
-            }
-        }
-        int size2 = arrayList.size();
-        for (int i8 = 0; i8 < size2; i8++) {
-            jib jibVar2 = (jib) arrayList.get(i8);
-            int i9 = jibVar2.b;
-            if (i9 > 1 && (i4 = jibVar2.a) >= 0 && i4 < i) {
-                int min = Math.min(i, i4 + i9);
-                int i10 = 0;
-                for (int i11 = jibVar2.a; i11 < min; i11++) {
-                    i10 += iArr[i11];
-                }
-                int b = jibVar2.b(i2) - i10;
-                for (int i12 = jibVar2.a; i12 < min && b > 0; i12++) {
-                    int i13 = min - i12;
-                    int i14 = ((b + i13) - 1) / i13;
-                    iArr[i12] = iArr[i12] + i14;
-                    b -= i14;
-                }
-            }
-        }
-        return iArr;
+        return i2;
     }
 }

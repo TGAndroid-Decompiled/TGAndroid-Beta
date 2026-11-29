@@ -1,35 +1,49 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class uib extends ViewGroup.MarginLayoutParams {
-    public wib a;
-    public wib b;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
+public interface uib extends MenuItem {
+    uib a(i47 i47Var);
 
-    public uib() {
-        super(-2, -2);
-        wib wibVar = wib.e;
-        this.a = wibVar;
-        this.b = wibVar;
-        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
-        this.a = wibVar;
-        this.b = wibVar;
-    }
+    i47 b();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || uib.class != obj.getClass()) {
-            return false;
-        }
-        uib uibVar = (uib) obj;
-        if (this.b.equals(uibVar.b) && this.a.equals(uibVar.a)) {
-            return true;
-        }
-        return false;
-    }
+    @Override
+    int getAlphabeticModifiers();
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
+    @Override
+    CharSequence getContentDescription();
+
+    @Override
+    ColorStateList getIconTintList();
+
+    @Override
+    PorterDuff.Mode getIconTintMode();
+
+    @Override
+    int getNumericModifiers();
+
+    @Override
+    CharSequence getTooltipText();
+
+    @Override
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override
+    uib setContentDescription(CharSequence charSequence);
+
+    @Override
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override
+    uib setTooltipText(CharSequence charSequence);
 }

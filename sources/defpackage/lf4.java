@@ -1,108 +1,115 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public class lf4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public vnb s;
-    public String w;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class lf4 extends ff4 {
+    public final mf4 F;
 
-    public lf4(int i) {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(hl.o());
-        paint.setStyle(Paint.Style.FILL);
-        if (i < 0) {
-            f = 12.0f;
-        } else {
-            f = i;
-        }
-        textPaint.setTextSize(hl.L(f));
-    }
-
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, hl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
-        }
-    }
-
-    @Override
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float f2;
-        a();
-        if (this.n) {
-            this.f = aob.v0(this.r, this.s);
-        }
-        int i7 = this.f;
-        if (i7 == 0) {
-            i7 = paint.getColor();
-        }
-        Paint paint2 = this.b;
-        paint2.setColor(i7);
-        if (hl.B(i7) > 0.721f) {
-            i6 = -16777216;
-        } else {
-            i6 = -1;
-        }
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i6);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float L = f + hl.L(2.0f);
-        float L2 = (i4 - this.e) + hl.L(1.0f);
-        RectF rectF = hl.P;
-        rectF.set(L, L2, this.d + L, this.e + L2);
-        float L3 = hl.L(4.4f);
-        float L4 = hl.L(-4.0f);
-        if (this.h == 8) {
-            f2 = -3.66f;
-        } else {
-            f2 = -2.33f;
-        }
-        rectF.inset(L4, hl.L(f2));
-        canvas.drawRoundRect(rectF, L3, L3, paint2);
-        canvas.save();
-        canvas.translate(L, L2);
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (hl.L(10.0f) + this.d);
-    }
-
-    public lf4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(hl.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(hl.L(10.0f));
+    public lf4(mf4 mf4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = mf4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int L = hm.L(8.0f);
+        int i = brb.e7;
+        int w0 = brb.w0(null, i, false);
+        int w02 = brb.w0(null, i, false);
+        int i2 = brb.i6;
+        int v = brb.v(w02, brb.w0(null, i2, false));
+        Drawable i0 = brb.i0(L, L, L, L, w0, v, v);
+        wrb M = asb.M(i);
+        wrb p = asb.p(i, i2);
+        frameLayout.setBackground(i0);
+        asb.j(frameLayout, i0, M, p, null);
+        frameLayout.setOnClickListener(new cf4(this, (byte) 0));
+        addView(frameLayout, dve.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        yoa yoaVar = new yoa(activity);
+        this.b = yoaVar;
+        yoaVar.setTextSize(16);
+        int i3 = brb.G6;
+        asb.W(yoaVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        ?? obj = new Object();
+        obj.a |= 256;
+        spannableString.setSpan(new tpb(obj, 0), 0, spannableString.length(), 33);
+        yoaVar.l(spannableString, false);
+        yoaVar.setAlpha(1.0f);
+        frameLayout.addView(yoaVar, dve.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        yoa yoaVar2 = new yoa(activity);
+        this.c = yoaVar2;
+        yoaVar2.setTextSize(16);
+        asb.W(yoaVar2, i3, null);
+        yoaVar2.l(spannableString, false);
+        yoaVar2.setAlpha(0.0f);
+        frameLayout.addView(yoaVar2, dve.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231248));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        asb.s(imageView, brb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(nd6.M0(2131754834, null));
+        imageView.setOnClickListener(new cf4(this, (byte) 1));
+        frameLayout.addView(imageView, dve.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        ef4 ef4Var = new ef4(activity);
+        this.e = ef4Var;
+        addView(ef4Var, dve.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        xb xbVar = new xb(activity, (byte) 19);
+        this.f = xbVar;
+        xbVar.setGravity(17);
+        int i4 = brb.Ji;
+        asb.X(xbVar, i4, null);
+        xbVar.setBackground(brb.Y(822083583, 8, 8));
+        xbVar.setTypeface(hm.o());
+        xbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new do2(0, activity.getDrawable(2131232110)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new vg3(hm.L(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) nd6.M0(2131748648, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new vg3(hm.L(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        xbVar.setText(spannableStringBuilder);
+        xbVar.setOnClickListener(new cf4(this, (byte) 2));
+        xbVar.setAlpha(0.0f);
+        xbVar.setVisibility(8);
+        ef4Var.addView(xbVar, dve.e(-1, -1, 3));
+        xb xbVar2 = new xb(activity, (byte) 20);
+        this.h = xbVar2;
+        xbVar2.setGravity(17);
+        asb.X(xbVar2, i4, null);
+        xbVar2.setBackground(brb.Y(822083583, 8, 8));
+        xbVar2.setTypeface(hm.o());
+        xbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new do2(0, activity.getDrawable(2131232370)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new vg3(hm.L(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) nd6.M0(2131748647, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new vg3(hm.L(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        xbVar2.setText(spannableStringBuilder2);
+        xbVar2.setOnClickListener(new cf4(this, (byte) 3));
+        xbVar2.setAlpha(0.0f);
+        xbVar2.setVisibility(8);
+        ef4Var.addView(xbVar2, dve.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        asb.X(textView, i4, null);
+        textView.setBackground(brb.Y(822083583, 8, 8));
+        textView.setTypeface(hm.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new x10(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        ef4Var.addView(textView, dve.c(-1.0f, -1));
     }
 }

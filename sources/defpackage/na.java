@@ -4,8 +4,8 @@ import android.os.SystemClock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-public final class na extends wg0 {
-    public final la3 h;
+public final class na extends wh0 {
+    public final tb3 h;
     public final long i;
     public final long j;
     public final long k;
@@ -13,21 +13,21 @@ public final class na extends wg0 {
     public final short m;
     public final float n;
     public final float o;
-    public final po5 p;
-    public final vgb q;
+    public final kq5 p;
+    public final vjb q;
     public float r;
     public int s;
     public int t;
     public long u;
-    public fm6 v;
+    public do6 v;
 
-    public na(t1c t1cVar, int[] iArr, la3 la3Var, long j, long j2, long j3, po5 po5Var) {
-        super(0, t1cVar, iArr);
+    public na(u4c u4cVar, int[] iArr, tb3 tb3Var, long j, long j2, long j3, kq5 kq5Var) {
+        super(0, u4cVar, iArr);
         if (j3 < j) {
-            efd.f("AdaptiveTrackSelection", "Adjusting minDurationToRetainAfterDiscardMs to be at least minDurationForQualityIncreaseMs");
+            rid.f("AdaptiveTrackSelection", "Adjusting minDurationToRetainAfterDiscardMs to be at least minDurationForQualityIncreaseMs");
             j3 = j;
         }
-        this.h = la3Var;
+        this.h = tb3Var;
         this.i = j * 1000;
         this.j = j2 * 1000;
         this.k = j3 * 1000;
@@ -35,8 +35,8 @@ public final class na extends wg0 {
         this.m = (short) 719;
         this.n = 0.7f;
         this.o = 0.75f;
-        this.p = po5.q(po5Var);
-        this.q = vgb.a;
+        this.p = kq5.q(kq5Var);
+        this.q = vjb.a;
         this.r = 1.0f;
         this.t = 0;
         this.u = -9223372036854775807L;
@@ -48,19 +48,19 @@ public final class na extends wg0 {
             j += j2;
         }
         for (int i = 0; i < arrayList.size(); i++) {
-            mo5 mo5Var = (mo5) arrayList.get(i);
-            if (mo5Var != null) {
-                mo5Var.c(new ma(j, jArr[i]));
+            hq5 hq5Var = (hq5) arrayList.get(i);
+            if (hq5Var != null) {
+                hq5Var.c(new ma(j, jArr[i]));
             }
         }
     }
 
     public static long y(List list) {
         if (!list.isEmpty()) {
-            fm6 fm6Var = (fm6) dqe.b(list);
-            long j = fm6Var.h;
+            do6 do6Var = (do6) nte.b(list);
+            long j = do6Var.h;
             if (j != -9223372036854775807L) {
-                long j2 = fm6Var.n;
+                long j2 = do6Var.n;
                 if (j2 != -9223372036854775807L) {
                     return j2 - j;
                 }
@@ -70,23 +70,23 @@ public final class na extends wg0 {
     }
 
     @Override
-    public final void b(long j, long j2, long j3, List list, gm6[] gm6VarArr) {
+    public final void b(long j, long j2, long j3, List list, eo6[] eo6VarArr) {
         long y;
         int e;
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         int i = this.s;
-        if (i < gm6VarArr.length && gm6VarArr[i].next()) {
-            gm6 gm6Var = gm6VarArr[this.s];
-            y = gm6Var.g() - gm6Var.a();
+        if (i < eo6VarArr.length && eo6VarArr[i].next()) {
+            eo6 eo6Var = eo6VarArr[this.s];
+            y = eo6Var.c() - eo6Var.a();
         } else {
-            int length = gm6VarArr.length;
+            int length = eo6VarArr.length;
             int i2 = 0;
             while (true) {
                 if (i2 < length) {
-                    gm6 gm6Var2 = gm6VarArr[i2];
-                    if (gm6Var2.next()) {
-                        y = gm6Var2.g() - gm6Var2.a();
+                    eo6 eo6Var2 = eo6VarArr[i2];
+                    if (eo6Var2.next()) {
+                        y = eo6Var2.c() - eo6Var2.a();
                         break;
                     }
                     i2++;
@@ -108,10 +108,10 @@ public final class na extends wg0 {
         if (list.isEmpty()) {
             e = -1;
         } else {
-            e = e(((fm6) dqe.b(list)).d);
+            e = e(((do6) nte.b(list)).d);
         }
         if (e != -1) {
-            i3 = ((fm6) dqe.b(list)).e;
+            i3 = ((do6) nte.b(list)).e;
             i4 = e;
         }
         int w = w(elapsedRealtime, 1, x);
@@ -148,34 +148,34 @@ public final class na extends wg0 {
 
     @Override
     public final int k(long j, List list) {
-        fm6 fm6Var;
+        do6 do6Var;
         int i;
         int i2;
         this.q.getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long j2 = this.u;
-        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((fm6) dqe.b(list)).equals(this.v))) {
+        if (j2 != -9223372036854775807L && elapsedRealtime - j2 < 1000 && (list.isEmpty() || ((do6) nte.b(list)).equals(this.v))) {
             return list.size();
         }
         this.u = elapsedRealtime;
         if (list.isEmpty()) {
-            fm6Var = null;
+            do6Var = null;
         } else {
-            fm6Var = (fm6) dqe.b(list);
+            do6Var = (do6) nte.b(list);
         }
-        this.v = fm6Var;
+        this.v = do6Var;
         if (list.isEmpty()) {
             return 0;
         }
         int size = list.size();
-        long H = gcc.H(((fm6) list.get(size - 1)).h - j, this.r);
+        long H = ifc.H(((do6) list.get(size - 1)).h - j, this.r);
         long j3 = this.k;
         if (H >= j3) {
-            ko4 ko4Var = this.d[w(elapsedRealtime, -1, x(y(list)))];
+            np4 np4Var = this.d[w(elapsedRealtime, -1, x(y(list)))];
             for (int i3 = 0; i3 < size; i3++) {
-                fm6 fm6Var2 = (fm6) list.get(i3);
-                ko4 ko4Var2 = fm6Var2.d;
-                if (gcc.H(fm6Var2.h - j, this.r) >= j3 && ko4Var2.k < ko4Var.k && (i = ko4Var2.B) != -1 && i <= this.m && (i2 = ko4Var2.A) != -1 && i2 <= this.l && i < ko4Var.B) {
+                do6 do6Var2 = (do6) list.get(i3);
+                np4 np4Var2 = do6Var2.d;
+                if (ifc.H(do6Var2.h - j, this.r) >= j3 && np4Var2.k < np4Var.k && (i = np4Var2.B) != -1 && i <= this.m && (i2 = np4Var2.A) != -1 && i2 <= this.l && i < np4Var.B) {
                     return i3;
                 }
             }
@@ -204,28 +204,28 @@ public final class na extends wg0 {
     }
 
     public final int w(long j, int i, long j2) {
-        ko4[] ko4VarArr;
+        np4[] np4VarArr;
         HashMap hashMap = new HashMap();
         ArrayList arrayList = new ArrayList();
         int i2 = 0;
         int i3 = 0;
         while (true) {
             int i4 = this.b;
-            ko4VarArr = this.d;
+            np4VarArr = this.d;
             if (i3 >= i4) {
                 break;
             }
             if (j == Long.MIN_VALUE || !a(i3, j)) {
-                ko4 ko4Var = ko4VarArr[i3];
-                int max = Math.max(ko4Var.A, ko4Var.B);
+                np4 np4Var = np4VarArr[i3];
+                int max = Math.max(np4Var.A, np4Var.B);
                 if (!hashMap.containsKey(Integer.valueOf(max))) {
                     hashMap.put(Integer.valueOf(max), Integer.valueOf(i3));
                     arrayList.add(Integer.valueOf(i3));
                 } else {
                     Integer num = (Integer) hashMap.get(Integer.valueOf(max));
-                    ko4 ko4Var2 = ko4VarArr[num.intValue()];
-                    boolean z = ko4Var2.o;
-                    if ((!z || ko4Var.o) && ((!z && ko4Var.o) || ko4Var.k < ko4Var2.k)) {
+                    np4 np4Var2 = np4VarArr[num.intValue()];
+                    boolean z = np4Var2.o;
+                    if ((!z || np4Var.o) && ((!z && np4Var.o) || np4Var.k < np4Var2.k)) {
                         hashMap.put(Integer.valueOf(max), Integer.valueOf(i3));
                         arrayList.remove(num);
                         arrayList.add(Integer.valueOf(i3));
@@ -241,7 +241,7 @@ public final class na extends wg0 {
                 Object obj = arrayList.get(i5);
                 i5++;
                 int intValue = ((Integer) obj).intValue();
-                if (ko4VarArr[intValue].o) {
+                if (np4VarArr[intValue].o) {
                     return intValue;
                 }
             }
@@ -252,9 +252,9 @@ public final class na extends wg0 {
             Object obj2 = arrayList.get(i6);
             i6++;
             i2 = ((Integer) obj2).intValue();
-            ko4 ko4Var3 = ko4VarArr[i2];
-            int i7 = ko4Var3.k;
-            if (!ko4Var3.o) {
+            np4 np4Var3 = np4VarArr[i2];
+            int i7 = np4Var3.k;
+            if (!np4Var3.o) {
                 if (i7 <= j2) {
                     break;
                 }
@@ -268,16 +268,16 @@ public final class na extends wg0 {
     public final long x(long j) {
         long j2;
         long b = (((float) this.h.b()) * this.n) / this.r;
-        po5 po5Var = this.p;
-        if (po5Var.isEmpty()) {
+        kq5 kq5Var = this.p;
+        if (kq5Var.isEmpty()) {
             return b;
         }
         int i = 1;
-        while (i < po5Var.size() - 1 && ((ma) po5Var.get(i)).a < b) {
+        while (i < kq5Var.size() - 1 && ((ma) kq5Var.get(i)).a < b) {
             i++;
         }
-        ma maVar = (ma) po5Var.get(i - 1);
-        ma maVar2 = (ma) po5Var.get(i);
+        ma maVar = (ma) kq5Var.get(i - 1);
+        ma maVar2 = (ma) kq5Var.get(i);
         long j3 = maVar.a;
         return maVar.b + ((((float) (b - j3)) / ((float) (maVar2.a - j3))) * ((float) (maVar2.b - j2)));
     }

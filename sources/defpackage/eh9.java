@@ -1,33 +1,32 @@
 package defpackage;
-public final class eh9 implements Runnable {
-    public final byte a;
-    public final pi9 b;
-    public final int c;
+public abstract class eh9 {
+    public final float a;
+    public final float b;
 
-    public eh9(pi9 pi9Var, int i, byte b) {
-        this.a = b;
-        this.b = pi9Var;
-        this.c = i;
+    public eh9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        pi9 pi9Var = this.b;
-        switch (b) {
-            case 0:
-                pi9Var.f4(i);
-                return;
-            case 1:
-                pi9Var.e4(i);
-                return;
-            case 2:
-                pi9Var.g4(i);
-                return;
-            default:
-                pi9Var.scrollBy(0, i);
-                return;
+    public static float a(eh9 eh9Var, eh9 eh9Var2) {
+        return nwe.a(eh9Var.a, eh9Var.b, eh9Var2.a, eh9Var2.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof eh9) {
+            eh9 eh9Var = (eh9) obj;
+            if (this.a == eh9Var.a && this.b == eh9Var.b) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

@@ -1,18 +1,22 @@
 package defpackage;
-public final class ot5 extends iv5 {
-    public final ur4 e;
 
-    public ot5(ur4 ur4Var) {
-        this.e = ur4Var;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class ot5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final i9c a;
+
+    public ot5(i9c i9cVar) {
+        this.a = i9cVar;
+    }
+
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 
     @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public final void run() {
     }
 }

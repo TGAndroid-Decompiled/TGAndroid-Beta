@@ -1,255 +1,291 @@
 package defpackage;
 
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashSet;
-import org.telegram.ui.m;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class iw extends d79 {
-    public final byte f3 = 1;
-    public final Object g3;
-    public final KeyEvent.Callback h3;
+public final class iw extends View implements bpb {
+    public final rk5 a;
+    public final ey b;
+    public bx c;
+    public bx d;
+    public boolean e;
+    public boolean f;
+    public final ImageReceiver h;
+    public zx n;
+    public TLObject r;
+    public final int s;
+    public final int w;
+    public int x;
 
-    public iw(el2 el2Var, Activity activity) {
-        super(activity, null);
-        this.h3 = el2Var;
-        this.g3 = new pm3((byte) 7);
+    public iw(Activity activity, rk5 rk5Var, ey eyVar) {
+        super(activity);
+        this.s = hm.L(18.0f);
+        this.w = hm.L(10.0f);
+        this.a = rk5Var;
+        this.b = eyVar;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.h = imageReceiver;
+        imageReceiver.q0(hm.L(6.0f));
     }
 
-    public final void A1(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 90 && childAt.getBottom() < getMeasuredHeight()) {
-                int measuredHeight = getMeasuredHeight();
-                childAt.layout(0, measuredHeight - childAt.getMeasuredHeight(), childAt.getMeasuredWidth(), measuredHeight);
-                return;
-            }
+    @Override
+    public final void k(ArrayList arrayList) {
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            arrayList.add(bxVar);
+        }
+        bx bxVar2 = this.d;
+        if (bxVar2 != null) {
+            arrayList.add(bxVar2);
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.f3;
-        KeyEvent.Callback callback = this.h3;
-        Object obj = this.g3;
-        switch (b) {
-            case 0:
-                HashSet hashSet = o.d1;
-                ((o) obj).k();
-                super.dispatchDraw(canvas);
-                return;
-            case 1:
-                el2 el2Var = (el2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (el2Var.d * 255.0f), 31);
-                canvas.save();
-                float paddingLeft = getPaddingLeft();
-                float width = getWidth() - getPaddingRight();
-                canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - el2Var.d) * width, 0.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                canvas.save();
-                RectF rectF = hl.P;
-                rectF.set(paddingLeft, 0.0f, hl.L(12.0f) + paddingLeft, getHeight());
-                pm3 pm3Var = (pm3) obj;
-                pm3Var.r(canvas, rectF, 0, el2Var.d);
-                rectF.set(width - hl.L(12.0f), 0.0f, width, getHeight());
-                pm3Var.r(canvas, rectF, 2, el2Var.d);
-                canvas.restore();
-                canvas.restore();
-                return;
-            default:
-                Paint paint = (Paint) obj;
-                ly3 ly3Var = (ly3) callback;
-                mm mmVar = ly3Var.G1;
-                if (mmVar != null && ly3Var.E1 >= 0 && ly3Var.F1 >= 0 && ly3Var.r1 != null && this.H) {
-                    float e = mmVar.e(false, 0.0f);
-                    if (e > 0.0f) {
-                        int i = Integer.MAX_VALUE;
-                        int i2 = Integer.MIN_VALUE;
-                        for (int i3 = 0; i3 < getChildCount(); i3++) {
-                            View childAt = getChildAt(i3);
-                            int S = RecyclerView.S(childAt);
-                            if (S != -1 && S >= ly3Var.E1 && S <= ly3Var.F1) {
-                                i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
-                                i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
-                            }
-                        }
-                        if (i < i2) {
-                            paint.setColor(aob.p1(e, aob.v0(aob.Ce, this.o2)));
-                            canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
-                        }
-                        invalidate();
-                    }
-                }
-                super.dispatchDraw(canvas);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            bxVar.i(this);
         }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 1:
-                if (motionEvent.getX() > getPaddingLeft() && motionEvent.getX() < getWidth() - getPaddingRight()) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.f3) {
-            case 2:
-                return false;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void n0(int i) {
-        sw swVar;
-        switch (this.f3) {
-            case 0:
-                tw twVar = ((o) this.g3).L;
-                if (twVar != null && (swVar = twVar.c) != null) {
-                    swVar.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-            default:
-                return;
-            case 2:
-                ly3 ly3Var = (ly3) this.h3;
-                ly3Var.p1.a();
-                ly3Var.b.invalidate();
-                return;
+        bx bxVar2 = this.d;
+        if (bxVar2 != null) {
+            bxVar2.i(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
-        switch (this.f3) {
-            case 2:
-                super.onDetachedFromWindow();
-                ly3 ly3Var = (ly3) this.h3;
-                hm.release(ly3Var.b, ly3Var.l1);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+        super.onDetachedFromWindow();
+        bx bxVar = this.c;
+        if (bxVar != null) {
+            bxVar.f(this);
+        }
+        bx bxVar2 = this.d;
+        if (bxVar2 != null) {
+            bxVar2.f(this);
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        MotionEvent motionEvent2;
-        n8 n8Var;
-        switch (this.f3) {
-            case 0:
-                o oVar = (o) this.g3;
-                if (oVar.d != null && oVar.b == null && (((n8Var = oVar.I) == null || !n8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
-                    oVar.b = null;
-                    oVar.d = null;
-                    oVar.f = null;
-                } else if (oVar.d != null && oVar.b != null && motionEvent.getAction() == 1 && (getAdapter() instanceof ex)) {
-                    motionEvent2 = motionEvent;
-                    o.i(oVar, (ex) getAdapter(), motionEvent2, oVar.f, oVar.d, 0, 0);
-                    return super.onInterceptTouchEvent(motionEvent2);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        if (this.n != null) {
+            if (this.f) {
+                this.h.h(canvas, null);
+            }
+            canvas.save();
+            canvas.translate(this.s, hm.L(10.0f));
+            bx bxVar = this.c;
+            rk5 rk5Var = this.a;
+            int i2 = 0;
+            if (bxVar != null) {
+                o.s(rk5Var, canvas, this, 0);
+                this.c.d(canvas, this);
+                i = 1;
+            } else {
+                i = 0;
+            }
+            float f = 0.0f;
+            if (this.d != null) {
+                canvas.translate(0.0f, this.x);
+                o.s(rk5Var, canvas, this, i);
+                this.d.d(canvas, this);
+            }
+            canvas.restore();
+            if (this.e) {
+                ey eyVar = this.b;
+                if (eyVar == null || !eyVar.H) {
+                    f = hm.L(17.0f);
                 }
-                motionEvent2 = motionEvent;
-                return super.onInterceptTouchEvent(motionEvent2);
-            case 1:
-                if (motionEvent.getX() <= getPaddingLeft() || motionEvent.getX() >= getWidth() - getPaddingRight()) {
-                    return false;
+                float f2 = f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (eyVar != null && eyVar.H) {
+                    i2 = hm.L(17.0f);
                 }
-                getParent().requestDisallowInterceptTouchEvent(true);
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                rw2 e = rw2.e();
-                ly3 ly3Var = (ly3) this.h3;
-                boolean g = e.g(motionEvent, ly3Var.q1, ly3Var.H1, this.o2);
-                if (!super.onInterceptTouchEvent(motionEvent) && !g) {
-                    return false;
-                }
-                return true;
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i2, getMeasuredHeight() - 1, o.t1);
+            }
         }
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.f3;
-        KeyEvent.Callback callback = this.h3;
-        switch (b) {
-            case 0:
-                A1(z, i, i2, i3, i4);
-                ((m) callback).K = -1.0f;
-                return;
-            case 1:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-            case 2:
-                super.onLayout(z, i, i2, i3, i4);
-                ((ly3) callback).p1.a();
-                return;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        CharSequence g;
+        CharSequence g2;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        bx bxVar = this.c;
+        ey eyVar = this.b;
+        rk5 rk5Var = this.a;
+        if (bxVar != null && (g2 = o.g(rk5Var, eyVar, bxVar)) != null) {
+            spannableStringBuilder.append(g2);
         }
+        bx bxVar2 = this.d;
+        if (bxVar2 != null && (g = o.g(rk5Var, eyVar, bxVar2)) != null) {
+            if (spannableStringBuilder.length() > 0) {
+                spannableStringBuilder.append((CharSequence) ", ");
+            }
+            spannableStringBuilder.append(g);
+        }
+        if (spannableStringBuilder.length() == 0) {
+            return;
+        }
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) nd6.M0(2131754853, null));
+        accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.f3) {
-            case 2:
-                View.MeasureSpec.getSize(i);
-                ((ly3) this.h3).x1.x1(40);
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        boolean z;
+        TLRPC.Photo photo;
+        ImageReceiver imageReceiver;
+        int i3;
+        int i4;
+        int i5;
+        float f;
+        int i6;
+        int i7;
+        String str;
+        Layout.Alignment alignment;
+        int L;
+        int size = View.MeasureSpec.getSize(i);
+        zx zxVar = this.n;
+        if (zxVar.b != zxVar.a.articles.size() - 1) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        n8 n8Var;
-        switch (this.f3) {
-            case 0:
-                o oVar = (o) this.g3;
-                if (oVar.d != null && oVar.b == null && (((n8Var = oVar.I) == null || !n8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
-                    oVar.b = null;
-                    oVar.d = null;
-                    oVar.f = null;
+        this.e = z;
+        zx zxVar2 = this.n;
+        TL_iv.pageRelatedArticle pagerelatedarticle = zxVar2.a.articles.get(zxVar2.b);
+        int L2 = hm.L(rha.V0 - 16);
+        long j = pagerelatedarticle.photo_id;
+        int i8 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        ey eyVar = this.b;
+        if (i8 != 0) {
+            if (eyVar != null) {
+                photo = dy.e(eyVar.F, j);
+            } else {
+                photo = dy.d(j, this.r);
+            }
+        } else {
+            photo = null;
+        }
+        ImageReceiver imageReceiver2 = this.h;
+        if (photo != null) {
+            this.f = true;
+            TLRPC.PhotoSize w = ad4.w(photo.sizes, hm.Y0(false), false, null, false);
+            TLRPC.PhotoSize w2 = ad4.w(photo.sizes, 80, true, null, false);
+            if (w == w2) {
+                w2 = null;
+            }
+            imageReceiver2.Z(ep5.i(w, photo), "64_64", ep5.i(w2, photo), "64_64_b", null, w.size, null, this.r, 1);
+            imageReceiver = imageReceiver2;
+        } else {
+            imageReceiver = imageReceiver2;
+            this.f = false;
+        }
+        int L3 = hm.L(60.0f);
+        int L4 = size - hm.L(36.0f);
+        if (this.f) {
+            float L5 = hm.L(44.0f);
+            imageReceiver.i0((size - L) - hm.L(8.0f), hm.L(8.0f), L5, L5);
+            L4 = (int) (L4 - (imageReceiver.N0 + hm.L(6.0f)));
+        }
+        int L6 = hm.L(18.0f);
+        String str2 = pagerelatedarticle.title;
+        if (str2 != null) {
+            i4 = L4;
+            i5 = 1;
+            i3 = L3;
+            f = 6.0f;
+            this.c = o.n(this.a, this, str2, null, i4, this.w, this.n, Layout.Alignment.ALIGN_NORMAL, 3, this.b);
+        } else {
+            i3 = L3;
+            i4 = L4;
+            i5 = 1;
+            f = 6.0f;
+        }
+        bx bxVar = this.c;
+        int i9 = this.s;
+        int i10 = this.w;
+        if (bxVar != null) {
+            int lineCount = bxVar.d.getLineCount();
+            i6 = 4 - lineCount;
+            this.x = mk9.w(f, this.c.d.getHeight(), L2);
+            L6 = this.c.d.getHeight() + L6;
+            int i11 = 0;
+            while (true) {
+                if (i11 < lineCount) {
+                    if (this.c.d.getLineLeft(i11) != 0.0f) {
+                        i7 = i5;
+                        break;
+                    }
+                    i11++;
+                } else {
+                    i7 = 0;
+                    break;
                 }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+            }
+            bx bxVar2 = this.c;
+            bxVar2.s = i9;
+            bxVar2.w = i10;
+        } else {
+            this.x = 0;
+            i6 = 4;
+            i7 = 0;
         }
-    }
-
-    public iw(ly3 ly3Var, Context context, vnb vnbVar) {
-        super(context, vnbVar);
-        this.h3 = ly3Var;
-        this.g3 = new Paint(1);
-    }
-
-    public iw(m mVar, Activity activity) {
-        super(activity, null);
-        this.h3 = mVar;
-        this.g3 = mVar.M;
+        int i12 = i6;
+        if (pagerelatedarticle.published_date != 0 && !TextUtils.isEmpty(pagerelatedarticle.author)) {
+            String format = nd6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+            String str3 = pagerelatedarticle.author;
+            Object[] objArr = new Object[2];
+            objArr[0] = format;
+            objArr[i5] = str3;
+            str = nd6.a0(null, null, 2131754001, objArr);
+        } else if (!TextUtils.isEmpty(pagerelatedarticle.author)) {
+            Object[] objArr2 = new Object[i5];
+            objArr2[0] = pagerelatedarticle.author;
+            str = nd6.a0(null, null, 2131754017, objArr2);
+        } else if (pagerelatedarticle.published_date != 0) {
+            str = nd6.D0().h0().format(pagerelatedarticle.published_date * 1000);
+        } else if (!TextUtils.isEmpty(pagerelatedarticle.description)) {
+            str = pagerelatedarticle.description;
+        } else {
+            str = pagerelatedarticle.url;
+        }
+        int i13 = this.x + i10;
+        String str4 = str;
+        zx zxVar3 = this.n;
+        if ((eyVar != null && eyVar.H) || i7 != 0) {
+            alignment = i3b.a();
+        } else {
+            alignment = Layout.Alignment.ALIGN_NORMAL;
+        }
+        bx n = o.n(this.a, this, str4, null, i4, i13, zxVar3, alignment, i12, this.b);
+        this.d = n;
+        if (n != null) {
+            int height = n.d.getHeight() + L6;
+            if (this.c != null) {
+                height = mk9.w(f, L2, height);
+            }
+            L6 = height;
+            bx bxVar3 = this.d;
+            bxVar3.s = i9;
+            bxVar3.w = i10 + this.x;
+        }
+        setMeasuredDimension(size, Math.max(i3, L6) + (this.e ? 1 : 0));
     }
 }

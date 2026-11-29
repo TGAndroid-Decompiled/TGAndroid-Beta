@@ -1,31 +1,31 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-public final class ng3 implements Runnable {
+public final class ng3 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final og3 b;
+    public final xg3 b;
 
-    public ng3(og3 og3Var, byte b) {
+    public ng3(xg3 xg3Var, byte b) {
         this.a = b;
-        this.b = og3Var;
+        this.b = xg3Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        og3 og3Var = this.b;
+        xg3 xg3Var = this.b;
         switch (b) {
             case 0:
-                ii3 ii3Var = og3Var.c0;
-                ValueAnimator valueAnimator = ii3Var.k0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                ii3Var.l0 = null;
+                xg3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xg3Var.invalidate();
+                return;
+            case 1:
+                xg3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xg3Var.invalidate();
                 return;
             default:
-                og3Var.x = false;
-                og3Var.invalidate();
+                xg3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xg3Var.invalidate();
                 return;
         }
     }

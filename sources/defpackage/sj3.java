@@ -1,216 +1,217 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.ImageView;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class sj3 extends iu5 {
-    public f89 e;
-    public boolean f;
-    public boolean g;
-    public final tj3 h;
-    public final uj3 i;
+public final class sj3 extends jp9 {
+    public boolean T;
+    public al3 U;
+    public final uk3 V;
+    public final Context W;
+    public final bl3 a0;
 
-    public sj3(uj3 uj3Var, tj3 tj3Var) {
-        this.i = uj3Var;
-        this.h = tj3Var;
+    public sj3(bl3 bl3Var, Context context, uk3 uk3Var, Context context2) {
+        super(context);
+        this.a0 = bl3Var;
+        this.V = uk3Var;
+        this.W = context2;
+        this.e = 0.0f;
+        this.n = new qo((int[]) null);
+        this.N = true;
     }
 
     @Override
-    public final int b(int i, int i2) {
-        if (this.g) {
-            return 0;
+    public final void d(boolean z) {
+        al3 al3Var = this.U;
+        al3Var.c.G = true;
+        al3Var.d.N(this.U.a, c());
+        al3 al3Var2 = this.U;
+        al3Var2.d.H = false;
+        al3Var2.H.H = false;
+        bl3 bl3Var = this.a0;
+        bl3Var.U4(false, true);
+        this.U.a.setClipChildren(true);
+        this.U.a.invalidate();
+        this.U.d.f();
+        this.U.H.f();
+        this.U.a.D1(null, 0.0f, z);
+        bl3Var.E = false;
+        this.V.requestLayout();
+        if (!c()) {
+            bl3Var.R = true;
+            if (bl3Var.O != 0.0f) {
+                bl3Var.S = true;
+            }
+            View view = bl3Var.fragmentView;
+            if (view != null) {
+                view.invalidate();
+            }
         }
-        return super.b(i, i2);
-    }
-
-    @Override
-    public final long d(RecyclerView recyclerView, int i, float f, float f2) {
-        uj3 uj3Var;
-        of3 of3Var;
-        if (i == 4) {
-            return 200L;
+        hk3 hk3Var = bl3Var.D0;
+        if (hk3Var != null) {
+            hk3Var.T();
         }
-        if (i == 8 && (of3Var = (uj3Var = this.i).Z0) != null) {
-            hl.d3(new vc(of3Var, (byte) 1), this.h.y.e);
-            uj3Var.Z0 = null;
+        bl3Var.s5(false, true);
+        bl3Var.Z2();
+        bl3Var.q5();
+    }
+
+    @Override
+    public final void e(boolean z) {
+        int i;
+        float f;
+        o05 o05Var;
+        int i2;
+        bl3 bl3Var = this.a0;
+        bl3Var.E = true;
+        bl3Var.F = z;
+        this.V.requestLayout();
+        al3 al3Var = bl3Var.f0[0];
+        this.U = al3Var;
+        if (al3Var.G == null) {
+            al3Var.G = new u99(this.W, null);
+            o05Var = ((e) bl3Var).glassEngine;
+            o05Var.b(this.U.G);
+            this.U.G.setLayoutManager(new rj3(this, this.U));
+            al3 al3Var2 = this.U;
+            int i3 = this.U.s;
+            int i4 = bl3Var.Y2;
+            boolean z2 = bl3Var.n2;
+            ArrayList arrayList = bl3Var.K2;
+            i2 = ((e) bl3Var).currentAccount;
+            al3Var2.H = new ml3(bl3Var, this.W, i3, i4, z2, arrayList, i2, bl3Var.H);
+            al3 al3Var3 = this.U;
+            ml3 ml3Var = al3Var3.H;
+            ml3Var.T = true;
+            al3Var3.G.setAdapter(ml3Var);
+            al3 al3Var4 = this.U;
+            al3Var4.addView(al3Var4.G);
         }
-        return super.d(recyclerView, i, f, f2);
+        if (!z) {
+            bl3Var.R = false;
+            if (bl3Var.y3() && this.U.s == 0) {
+                i = 1;
+            } else {
+                i = 0;
+            }
+            xa9 M = this.U.a.M(i, false);
+            if (M != null && M.a.getTop() >= this.U.a.getPaddingTop()) {
+                f = 0.0f;
+            } else {
+                f = -bl3Var.q3();
+            }
+            bl3Var.W4(f);
+        }
+        this.U.a.E0();
+        al3 al3Var5 = this.U;
+        ml3 ml3Var2 = al3Var5.H;
+        ml3Var2.h = al3Var5.s;
+        ml3Var2.f();
+        al3 al3Var6 = this.U;
+        al3Var6.d.N(al3Var6.a, false);
+        al3 al3Var7 = this.U;
+        al3Var7.d.H = true;
+        al3Var7.H.H = true;
+        al3Var7.c.H = false;
+        bl3Var.U4(true, true);
+        bl3Var.B3(this.T);
+        this.U.d.f();
+        this.U.H.f();
+        float f2 = bl3Var.O;
+        if (z) {
+            f2 = -f2;
+        }
+        al3 al3Var8 = this.U;
+        al3Var8.a.D1(al3Var8.G, f2, false);
+        this.U.a.setClipChildren(false);
+        this.U.a.E0();
+        bl3Var.Z2();
+        bl3Var.q5();
     }
 
     @Override
-    public final int f(androidx.recyclerview.widget.RecyclerView r13, defpackage.f89 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj3.f(androidx.recyclerview.widget.RecyclerView, f89):int");
-    }
-
-    @Override
-    public final float g(float f) {
-        return 3500.0f;
-    }
-
-    @Override
-    public final float h() {
-        return 0.45f;
-    }
-
-    @Override
-    public final float i(float f) {
-        return Float.MAX_VALUE;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, f89 f89Var, f89 f89Var2) {
-        char c;
-        uj3 uj3Var = this.i;
-        ArrayList arrayList = uj3Var.c1;
-        View view = f89Var2.a;
-        char c2 = 0;
-        if (view instanceof of3) {
-            long dialogId = ((of3) view).getDialogId();
-            TLRPC.Dialog dialog = (TLRPC.Dialog) uj3Var.getMessagesController().R.f(dialogId);
-            if (dialog != null && uj3Var.H3(dialog) && !wf3.C(dialogId)) {
-                int b = f89Var.b();
-                int b2 = f89Var2.b();
-                tj3 tj3Var = this.h;
-                if (tj3Var.a.getItemAnimator() == null) {
-                    tj3Var.a.setItemAnimator(tj3Var.y);
-                }
-                yh3 yh3Var = tj3Var.d;
-                uj3 uj3Var2 = yh3Var.S;
-                int i = yh3Var.G;
-                ArrayList o3 = uj3Var2.o3(i, yh3Var.h, yh3Var.r, false);
-                int H = yh3Var.H(b);
-                int H2 = yh3Var.H(b2);
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) o3.get(H);
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) o3.get(H2);
-                int i2 = yh3Var.h;
-                if (i2 != 7 && i2 != 8) {
-                    int i3 = dialog2.pinnedNum;
-                    dialog2.pinnedNum = dialog3.pinnedNum;
-                    dialog3.pinnedNum = i3;
-                } else {
-                    ac7[] ac7VarArr = uc7.s1(i).N;
-                    if (yh3Var.h == 8) {
-                        c = 1;
-                    } else {
-                        c = 0;
-                    }
-                    LongSparseIntArray longSparseIntArray = ac7VarArr[c].j;
-                    int i4 = longSparseIntArray.get(dialog2.id);
-                    longSparseIntArray.put(dialog2.id, longSparseIntArray.get(dialog3.id));
-                    longSparseIntArray.put(dialog3.id, i4);
-                }
-                Collections.swap(o3, H, H2);
-                yh3Var.S(null);
-                int i5 = uj3Var.f0[0].s;
-                if (i5 != 7 && i5 != 8) {
-                    uj3Var.b1 = true;
-                    return true;
-                }
-                ac7[] ac7VarArr2 = uj3Var.getMessagesController().N;
-                if (uj3Var.f0[0].s == 8) {
-                    c2 = 1;
-                }
-                ac7 ac7Var = ac7VarArr2[c2];
-                if (!arrayList.contains(ac7Var)) {
-                    arrayList.add(ac7Var);
-                    return true;
-                }
+    public final boolean getOccupyStatusbar() {
+        a aVar;
+        a aVar2;
+        bl3 bl3Var = this.a0;
+        aVar = ((e) bl3Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) bl3Var).actionBar;
+            if (aVar2.getOccupyStatusBar()) {
                 return true;
             }
+            return false;
         }
         return false;
     }
 
     @Override
-    public final void q(f89 f89Var, int i) {
-        if (f89Var != null) {
-            this.h.a.f1(false);
+    public final void setOpenProgress(float f) {
+        boolean z;
+        a aVar;
+        a aVar2;
+        xk3 xk3Var;
+        a aVar3;
+        a aVar4;
+        a aVar5;
+        a aVar6;
+        float f2 = 0.0f;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.e = f89Var;
-        if (f89Var != null) {
-            View view = f89Var.a;
-            if (view instanceof of3) {
-                ((of3) view).x = false;
+        if (this.T != z) {
+            this.T = z;
+        }
+        bl3 bl3Var = this.a0;
+        View view = bl3Var.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
+        aVar = ((e) bl3Var).actionBar;
+        if (aVar.getTitleTextView() != null) {
+            aVar4 = ((e) bl3Var).actionBar;
+            aVar4.getTitleTextView().setAlpha(1.0f - f);
+            aVar5 = ((e) bl3Var).actionBar;
+            if (aVar5.getTitleTextView().getAlpha() > 0.0f) {
+                aVar6 = ((e) bl3Var).actionBar;
+                aVar6.getTitleTextView().setVisibility(0);
             }
         }
-    }
-
-    @Override
-    public final void r(f89 f89Var) {
-        int i;
-        uj3 uj3Var = this.i;
-        if (f89Var != null) {
-            of3 of3Var = (of3) f89Var.a;
-            long dialogId = of3Var.getDialogId();
-            boolean C = wf3.C(dialogId);
-            int i2 = 0;
-            tj3 tj3Var = this.h;
-            if (C) {
-                qj3 qj3Var = tj3Var.a;
-                int i3 = qj3.C3;
-                qj3Var.D1(false, of3Var);
-                return;
+        aVar2 = ((e) bl3Var).actionBar;
+        if (aVar2.getBackButton() != null) {
+            aVar3 = ((e) bl3Var).actionBar;
+            ImageView backButton = aVar3.getBackButton();
+            if (f != 1.0f) {
+                f2 = 1.0f;
             }
-            TLRPC.Dialog dialog = (TLRPC.Dialog) uj3Var.getMessagesController().R.f(dialogId);
-            if (dialog == null) {
-                return;
-            }
-            if (!uj3Var.getMessagesController().G2(dialogId, false) && uj3Var.Y2 == 0) {
-                i = ((e) uj3Var).currentAccount;
-                if (xea.m(i) == 1) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Long.valueOf(dialogId));
-                    if (dialog.unread_count > 0 || dialog.unread_mark) {
-                        i2 = 1;
-                    }
-                    uj3Var.P2 = i2;
-                    uj3Var.K4(arrayList, 101, true, false, null);
-                    return;
-                }
-            }
-            if (xc2.Y(uj3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Long.valueOf(dialogId));
-                uj3Var.K4(arrayList2, 111, true, false, null);
-                return;
-            }
-            uj3Var.Y0 = of3Var;
-            aq1 aq1Var = new aq1(this, dialog, tj3Var.d.b(), f89Var.b(), (byte) 4);
-            uj3Var.U4(true, true);
-            if (Utilities.b.nextInt(1000) == 1) {
-                su7 su7Var = uj3Var.X0;
-                su7 su7Var2 = su7Var;
-                if (su7Var == null) {
-                    qj3 qj3Var2 = tj3Var.a;
-                    ?? obj = new Object();
-                    obj.a = new Paint(1);
-                    Paint paint = new Paint(1);
-                    obj.b = paint;
-                    obj.e = 0L;
-                    obj.f = new RectF();
-                    paint.setStyle(Paint.Style.STROKE);
-                    paint.setStrokeWidth(hl.L(2.0f));
-                    obj.c = qj3Var2;
-                    uj3Var.X0 = obj;
-                    su7Var2 = obj;
-                }
-                su7Var2.d = aq1Var;
-                su7Var2.h = 0.0f;
-                su7Var2.g = 0.0f;
-                su7Var2.e = System.currentTimeMillis();
-                su7Var2.c.invalidate();
-                return;
-            }
-            aq1Var.run();
-            return;
+            backButton.setAlpha(f2);
         }
-        uj3Var.Y0 = null;
+        if (bl3Var.Y2 != 0 || bl3Var.a3 != 0) {
+            Paint paint = bl3Var.h1;
+            int i = brb.d6;
+            paint.setColor(co2.f(f, bl3Var.getThemedColor(i), bl3Var.getThemedColor(i)));
+        }
+        al3 al3Var = this.U;
+        if (al3Var != null) {
+            al3Var.a.setOpenRightFragmentProgress(f);
+        }
+        bl3Var.Y2();
+        bl3Var.d3();
+        bl3Var.Q2();
+        bl3Var.a3();
+        al3 al3Var2 = bl3Var.f0[0];
+        if (al3Var2 != null && (xk3Var = al3Var2.a) != null) {
+            xk3Var.requestLayout();
+        }
+        View view2 = bl3Var.fragmentView;
+        if (view2 != null) {
+            view2.invalidate();
+        }
     }
 }

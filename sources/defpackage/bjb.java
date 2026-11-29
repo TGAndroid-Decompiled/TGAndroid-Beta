@@ -1,3 +1,10 @@
 package defpackage;
-public final class bjb extends g53 {
+
+import android.graphics.RectF;
+public final class bjb {
+    public final RectF a;
+
+    public bjb(RectF rectF) {
+        this.a = rectF;
+    }
 }

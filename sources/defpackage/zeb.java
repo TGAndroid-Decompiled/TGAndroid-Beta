@@ -1,269 +1,304 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.graphics.Canvas;
 import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
-import android.view.animation.OvershootInterpolator;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-public class zeb extends FrameLayout implements fn7, snb {
-    public boolean E;
-    public boolean F;
-    public PorterDuffColorFilter G;
-    public int H;
-    public s8b I;
-    public byte J;
-    public String K;
-    public int L;
-    public String[] M;
-    public Runnable N;
-    public long O;
-    public Path P;
-    public Path Q;
-    public Paint R;
-    public mm S;
-    public mm T;
-    public mm U;
-    public mm V;
-    public mv3 W;
-    public final int a;
-    public float a0;
-    public final vnb b;
-    public Integer b0;
-    public xeb c;
-    public Integer c0;
-    public h8b d;
-    public float d0;
-    public web e;
-    public mm e0;
-    public t20 f;
-    public mm f0;
-    public mm g0;
-    public int h;
-    public int n;
-    public veb r;
-    public boolean s;
-    public boolean w;
-    public ArrayList x;
-    public boolean y;
+import org.telegram.ui.ActionBar.e;
+public final class zeb extends rpa {
+    public float m0;
+    public float n0;
+    public float o0;
+    public final float[] p0;
+    final Path q0;
+    public final RectF r0;
+    public final RectF s0;
+    public final RectF t0;
+    public final RectF u0;
+    public final RectF v0;
+    public final SparseArray w0;
+    public final e x0;
+    public final lfb y0;
 
-    public zeb(Context context, int i, nr1 nr1Var, vnb vnbVar) {
-        super(context);
-        this.h = 0;
-        this.n = hl.L(10.0f);
-        this.O = 0L;
-        this.a = i;
-        this.c = nr1Var;
-        this.b = vnbVar;
-        postDelayed(new gw0(i, (byte) 16), 260L);
-    }
-
-    public pw2 getPreviewDelegate() {
-        veb vebVar = this.r;
-        if (vebVar == null) {
-            veb vebVar2 = new veb(this);
-            this.r = vebVar2;
-            return vebVar2;
-        }
-        return vebVar;
-    }
-
-    public final void b() {
-        if (this.e == null) {
-            this.P = new Path();
-            this.Q = new Path();
-            h8b h8bVar = new h8b((byte) 2, getContext(), this);
-            this.d = h8bVar;
-            k43 k43Var = k43.h;
-            this.S = new mm(h8bVar, 120L, 350L, k43Var);
-            this.T = new mm(this.d, 150L, 600L, k43Var);
-            new OvershootInterpolator(0.4f);
-            this.U = new mm(300L, this.d, k43Var);
-            this.V = new mm(300L, this.d, k43Var);
-            this.e0 = new mm(200L, this.d, k43Var);
-            this.f0 = new mm(350L, this.d, k43Var);
-            this.g0 = new mm(350L, this.d, k43Var);
-            web webVar = new web(this, getContext());
-            this.e = webVar;
-            t20 t20Var = new t20(this, this, (byte) 16);
-            this.f = t20Var;
-            webVar.setAdapter(t20Var);
-            getContext();
-            x46 x46Var = new x46();
-            x46Var.i1(0);
-            this.e.setLayoutManager(x46Var);
-            zb3 zb3Var = new zb3();
-            zb3Var.n(45L);
-            zb3Var.o = k43Var;
-            this.e.setItemAnimator(zb3Var);
-            yob.J(this.e, aob.i6, this.b);
-            web webVar2 = this.e;
-            t39 t39Var = new t39(this, (byte) 18);
-            webVar2.setOnItemClickListener(t39Var);
-            this.e.setOnTouchListener(new g8(this, t39Var, (byte) 8));
-            this.d.addView(this.e, tre.c(52.0f, -1));
-            addView(this.d, tre.a(-1.0f, 66.66f, 80));
-            xeb xebVar = this.c;
-            if (xebVar != null) {
-                xebVar.d(new nh6(this, (byte) 16));
-            }
-        }
-    }
-
-    public int c() {
-        return 2;
-    }
-
-    public final void d() {
-        s8b s8bVar = this.I;
-        if (s8bVar != null) {
-            hl.r(s8bVar);
-        }
-        s8b s8bVar2 = new s8b(this, (byte) 9);
-        this.I = s8bVar2;
-        hl.d3(s8bVar2, 16L);
+    public zeb(lfb lfbVar, Context context, e eVar) {
+        super(context, null);
+        this.y0 = lfbVar;
+        this.x0 = eVar;
+        this.p0 = new float[8];
+        this.q0 = new Path();
+        this.r0 = new RectF();
+        this.s0 = new RectF();
+        this.t0 = new RectF();
+        this.u0 = new RectF();
+        this.v0 = new RectF();
+        this.w0 = new SparseArray();
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == jn7.L2) {
-            ArrayList arrayList = this.x;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                d();
+    public final void dispatchDraw(android.graphics.Canvas r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zeb.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        int keyCode = keyEvent.getKeyCode();
+        lfb lfbVar = this.y0;
+        if (keyCode != 24 && keyEvent.getKeyCode() != 25) {
+            if (keyEvent.getKeyCode() == 4 && keyEvent.getAction() == 1) {
+                lfbVar.p();
+                return true;
             }
-        } else if (i == jn7.l4 && this.e != null) {
-            for (int i3 = 0; i3 < this.e.getChildCount(); i3++) {
-                this.e.getChildAt(i3).invalidate();
-            }
+            return super.dispatchKeyEventPreIme(keyEvent);
         }
+        lfbVar.r(keyEvent);
+        return true;
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        web webVar = this.e;
-        if (webVar == null) {
-            return super.dispatchTouchEvent(motionEvent);
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        float floatValue;
+        int i;
+        bfb bfbVar;
+        int i2;
+        x69 x69Var;
+        lfb lfbVar = this.y0;
+        float[] fArr = lfbVar.p0;
+        x88 currentPeerView = lfbVar.o0.getCurrentPeerView();
+        if (currentPeerView != null) {
+            h88 h88Var = currentPeerView.A0;
+            if (h88Var.W.w()) {
+                float x = currentPeerView.getX();
+                float y = ((View) currentPeerView.getParent()).getY() + currentPeerView.getY();
+                motionEvent.offsetLocation(-x, -y);
+                if (!h88Var.W.m(currentPeerView.getContext()).onTouchEvent(motionEvent)) {
+                    motionEvent.offsetLocation(x, y);
+                }
+                return true;
+            }
         }
-        float f = this.g0.c;
-        float f2 = this.f0.c;
-        RectF rectF = hl.P;
-        float f3 = f / 2.0f;
-        rectF.set(this.e.getTranslationX() + (f2 - f3) + webVar.getPaddingLeft(), this.e.getPaddingTop() + this.e.getTop(), Math.min(this.e.getTranslationX() + f2 + f3 + this.e.getPaddingLeft(), getWidth() - this.d.getPaddingRight()), this.e.getBottom());
-        rectF.offset(this.d.getX(), this.d.getY());
-        if (this.s && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-            return super.dispatchTouchEvent(motionEvent);
+        float f = 0.0f;
+        if (lfbVar.p1 && currentPeerView != null && (x69Var = currentPeerView.h3) != null) {
+            float f2 = 0.0f;
+            for (View view = currentPeerView; view != null && (view.getParent() instanceof View); view = (View) view.getParent()) {
+                f += view.getX();
+                f2 += view.getY();
+            }
+            if (currentPeerView.h3.getReactionsWindow() != null && currentPeerView.h3.getReactionsWindow().c != null) {
+                motionEvent.offsetLocation(-f, (-f2) - currentPeerView.h3.getReactionsWindow().c.getTranslationY());
+                currentPeerView.h3.getReactionsWindow().c.dispatchTouchEvent(motionEvent);
+                return true;
+            }
+            Rect rect = hm.Q;
+            x69Var.getHitRect(rect);
+            rect.offset((int) f, (int) f2);
+            if (motionEvent.getAction() == 0 && !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                currentPeerView.W0(false);
+                return true;
+            }
+            motionEvent.offsetLocation(-rect.left, -rect.top);
+            x69Var.dispatchTouchEvent(motionEvent);
+            return true;
+        }
+        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+            z = false;
+        } else {
+            lfbVar.k0 = false;
+            hm.r(lfbVar.b1);
+            float f3 = lfbVar.Y;
+            if (f3 != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
+                lfbVar.H = ofFloat;
+                ofFloat.addUpdateListener(new web(this, (byte) 0));
+                lfbVar.H.addListener(new xeb(this, (byte) 0));
+                lfbVar.H.setDuration(250L);
+                lfbVar.H.setInterpolator(r53.f);
+                lfbVar.H.start();
+            }
+            if (lfbVar.W >= 0.3f) {
+                lfbVar.o(true);
+            }
+            lfbVar.O(false);
+            lfbVar.P(false);
+            z = true;
         }
         if (motionEvent.getAction() == 0) {
-            return false;
+            lfbVar.b0 = false;
+            if (currentPeerView != null) {
+                b6 b6Var = currentPeerView.o0;
+                xcb xcbVar = currentPeerView.s0;
+                c88 c88Var = currentPeerView.S0;
+                ei5 ei5Var = currentPeerView.v0;
+                if (ei5Var != null && ei5Var.W && xcbVar != null) {
+                    if (!ei5Var.D0.contains(motionEvent.getX() - (currentPeerView.v0.getX() + (c88Var.getX() + currentPeerView.getX())), motionEvent.getY() - (currentPeerView.v0.getY() + (c88Var.getY() + currentPeerView.getY()))) && !currentPeerView.z0(xcbVar, motionEvent)) {
+                        currentPeerView.v0.f(true);
+                    }
+                }
+                ei5 ei5Var2 = currentPeerView.w0;
+                if (ei5Var2 != null && ei5Var2.W && b6Var != null && !ei5Var2.D0.contains(motionEvent.getX() - (currentPeerView.w0.getX() + (c88Var.getX() + currentPeerView.getX())), motionEvent.getY() - (currentPeerView.w0.getY() + (c88Var.getY() + currentPeerView.getY()))) && !currentPeerView.z0(b6Var, motionEvent)) {
+                    currentPeerView.w0.f(true);
+                }
+            }
+            lfbVar.o0.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
         }
-        if (motionEvent.getAction() == 0) {
-            motionEvent.setAction(3);
+        if (!lfbVar.y && !lfbVar.H0 && !lfbVar.I0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e() {
-        s8b s8bVar = this.I;
-        if (s8bVar != null) {
-            hl.r(s8bVar);
-            this.I = null;
+        int i3 = (lfbVar.f0 > 0.0f ? 1 : (lfbVar.f0 == 0.0f ? 0 : -1));
+        SparseArray sparseArray = this.w0;
+        if (i3 == 0 && !lfbVar.k0 && lfbVar.o0.G0 == 1 && motionEvent.getAction() == 2 && z2 && (((((Float) sparseArray.get(motionEvent.getPointerId(0), Float.valueOf(0.0f))).floatValue() - motionEvent.getX(0)) != 0.0f && (((i2 = (bfbVar = lfbVar.o0).J0) == 0 && bfbVar.L0 == 0.0f && floatValue < 0.0f) || (i2 == bfbVar.getAdapter().b() - 1 && bfbVar.L0 == 0.0f && i > 0))) || lfbVar.Y != 0.0f)) {
+            float f4 = lfbVar.Y;
+            if (f4 == 0.0f) {
+                lfbVar.Z = -floatValue;
+            }
+            if ((floatValue < 0.0f && lfbVar.Z > 0.0f) || (i > 0 && lfbVar.Z < 0.0f)) {
+                floatValue *= 0.2f;
+            }
+            lfbVar.Y = f4 - floatValue;
+            lfbVar.V();
+            float f5 = lfbVar.Y;
+            if ((f5 > 0.0f && lfbVar.Z < 0.0f) || (f5 < 0.0f && lfbVar.Z > 0.0f)) {
+                lfbVar.Y = 0.0f;
+            }
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        this.s = false;
-        this.w = true;
-        h8b h8bVar = this.d;
-        if (h8bVar != null) {
-            h8bVar.invalidate();
+        if (currentPeerView != null && lfbVar.f0 == 0.0f && !lfbVar.k0 && !lfbVar.L0 && !lfbVar.I0 && lfbVar.o0.G0 != 1) {
+            hm.p1(currentPeerView.S0, this, fArr);
+            motionEvent.offsetLocation(-fArr[0], -fArr[1]);
+            x88 currentPeerView2 = lfbVar.o0.getCurrentPeerView();
+            currentPeerView2.N2.b(motionEvent, currentPeerView2.S0, null, null, 0);
+            motionEvent.offsetLocation(fArr[0], fArr[1]);
         }
-    }
-
-    public final boolean f(t39 t39Var, MotionEvent motionEvent) {
-        return rw2.e().h(motionEvent, this.e, t39Var, getPreviewDelegate(), this.b);
-    }
-
-    public xeb getDelegate() {
-        return this.c;
-    }
-
-    public int getDirection() {
-        return this.h;
+        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+            for (int i4 = 0; i4 < motionEvent.getPointerCount(); i4++) {
+                sparseArray.put(motionEvent.getPointerId(i4), Float.valueOf(motionEvent.getX(i4)));
+            }
+        } else {
+            sparseArray.clear();
+        }
+        if (!z3) {
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (lfbVar.f0 != 0.0f && !lfbVar.g1 && lfbVar.q0 < hm.L(20.0f)) {
+                    if (lfbVar.x.f > 0.5f) {
+                        z4 = true;
+                    } else {
+                        z4 = false;
+                    }
+                    lfbVar.k(z4);
+                }
+                x88 w = lfbVar.w();
+                if (w != null) {
+                    w.A0.w0 = false;
+                }
+            }
+            if (z && !lfbVar.b0) {
+                lfbVar.h();
+            }
+            if (!dispatchTouchEvent && (!lfb.x1 || !lfbVar.r0)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
-    public final boolean isShown() {
-        return this.s;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.y0.z0) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        jn7.e().b(this, jn7.l4);
-        jn7.f(this.a).b(this, jn7.L2);
+        lfb lfbVar = this.y0;
+        if (lfbVar.b && !lfbVar.c) {
+            e eVar = this.x0;
+            hm.V2(eVar.getParentActivity(), eVar.getClassGuid());
+        }
+        setTag(2131296353, new yeb(this));
+        op7.f(lfbVar.h).b(lfbVar, op7.A5);
+        op7.f(lfbVar.h).b(lfbVar, op7.y5);
+        op7.f(lfbVar.h).b(lfbVar, op7.d1);
+        op7.f(lfbVar.h).b(lfbVar, op7.c1);
+        op7.f(lfbVar.h).b(lfbVar, op7.z5);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        jn7.e().n(this, jn7.l4);
-        jn7.f(this.a).n(this, jn7.L2);
-    }
-
-    public void setDelegate(xeb xebVar) {
-        this.c = xebVar;
-    }
-
-    public void setDirection(int i) {
-        if (this.h != i) {
-            this.h = i;
-            requestLayout();
-        }
-    }
-
-    public void setHorizontalPadding(int i) {
-        this.n = i;
+        setTag(2131296353, null);
+        lfb lfbVar = this.y0;
+        op7.f(lfbVar.h).n(lfbVar, op7.A5);
+        op7.f(lfbVar.h).n(lfbVar, op7.y5);
+        op7.f(lfbVar.h).n(lfbVar, op7.d1);
+        op7.f(lfbVar.h).n(lfbVar, op7.c1);
+        op7.f(lfbVar.h).n(lfbVar, op7.z5);
     }
 
     @Override
-    public final void updateColors() {
-        Paint paint = this.R;
-        vnb vnbVar = this.b;
-        if (paint != null) {
-            paint.setColor(aob.v0(aob.tf, vnbVar));
-        }
-        int v0 = aob.v0(aob.tf, vnbVar);
-        if (this.G == null || this.H != v0) {
-            this.H = v0;
-            this.G = new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY);
-        }
-        Drawable drawable = aob.E4;
-        if (drawable != null) {
-            ColorFilter colorFilter = drawable.getColorFilter();
-            PorterDuffColorFilter porterDuffColorFilter = this.G;
-            if (colorFilter != porterDuffColorFilter) {
-                aob.E4.setColorFilter(porterDuffColorFilter);
-            }
-        }
-        Drawable drawable2 = aob.F4;
-        if (drawable2 != null) {
-            ColorFilter colorFilter2 = drawable2.getColorFilter();
-            PorterDuffColorFilter porterDuffColorFilter2 = this.G;
-            if (colorFilter2 != porterDuffColorFilter2) {
-                aob.F4.setColorFilter(porterDuffColorFilter2);
-            }
-        }
-        h8b h8bVar = this.d;
-        if (h8bVar != null) {
-            h8bVar.invalidate();
-        }
+    public final boolean onInterceptTouchEvent(android.view.MotionEvent r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zeb.onInterceptTouchEvent(android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        lfb lfbVar = this.y0;
+        ((FrameLayout.LayoutParams) lfbVar.d1.getLayoutParams()).topMargin = hm.m - hm.L(2.0f);
+        lfbVar.d1.getLayoutParams().height = hm.L(2.0f);
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        k78 k78Var;
+        int action = motionEvent.getAction();
+        lfb lfbVar = this.y0;
+        if (action == 1 || motionEvent.getAction() == 3) {
+            lfbVar.k0 = false;
+            lfbVar.O(false);
+            if (lfbVar.W >= 1.0f) {
+                lfbVar.o(true);
+            } else if (!lfbVar.H0) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(lfbVar.X, 0.0f);
+                lfbVar.H = ofFloat;
+                ofFloat.addUpdateListener(new web(this, (byte) 1));
+                lfbVar.H.addListener(new xeb(this, (byte) 1));
+                lfbVar.H.setDuration(150L);
+                lfbVar.H.setInterpolator(r53.f);
+                lfbVar.H.start();
+            }
+            x88 w = lfbVar.w();
+            if (w != null && (k78Var = w.B0) != null) {
+                k78Var.setAllowTouches(true);
+            }
+        }
+        if (!lfbVar.k0 && !lfbVar.y && lfbVar.a0 == 0.0f && ((lfbVar.f0 == 0.0f || (!lfbVar.g0 && !lfbVar.h0)) && !lfbVar.j1)) {
+            return false;
+        }
+        lfbVar.j0.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        super.requestDisallowInterceptTouchEvent(z);
+        this.y0.g0 = false;
     }
 }

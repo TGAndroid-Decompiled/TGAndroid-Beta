@@ -60,7 +60,7 @@ public class VideoFileRenderer implements VideoSink {
             });
             return;
         }
-        lq5.j("Does not support uneven width or height");
+        no5.i("Does not support uneven width or height");
         throw null;
     }
 
@@ -93,7 +93,7 @@ public class VideoFileRenderer implements VideoSink {
             Logging.d("VideoFileRenderer", "Video written to disk as " + this.outputFileName + ". The number of frames is " + this.frameCount + " and the dimensions of the frames are " + this.outputFileWidth + "x" + this.outputFileHeight + ".");
             this.fileThread.quit();
         } catch (IOException e) {
-            grb.j("Error closing output file", e);
+            okb.h("Error closing output file", e);
         }
     }
 
@@ -105,7 +105,7 @@ public class VideoFileRenderer implements VideoSink {
             this.videoOutFile.write(this.outputFrameBuffer.array(), this.outputFrameBuffer.arrayOffset(), this.outputFrameSize);
             this.frameCount++;
         } catch (IOException e) {
-            grb.j("Error writing video to disk", e);
+            okb.h("Error writing video to disk", e);
         }
     }
 
@@ -138,20 +138,20 @@ public class VideoFileRenderer implements VideoSink {
         videoFrame.release();
         VideoFrame.I420Buffer i420 = cropAndScale.toI420();
         cropAndScale.release();
-        this.fileThreadHandler.post(new b6c(this, i420, videoFrame, (byte) 7));
+        this.fileThreadHandler.post(new c9c(this, i420, videoFrame, (byte) 7));
     }
 
     @Override
     public void onFrame(VideoFrame videoFrame) {
         videoFrame.retain();
-        this.renderThreadHandler.post(new c9c(this, videoFrame, (byte) 11));
+        this.renderThreadHandler.post(new mac(this, videoFrame, (byte) 13));
     }
 
     public void release() {
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        this.renderThreadHandler.post(new c9c(this, countDownLatch, (byte) 12));
+        this.renderThreadHandler.post(new mac(this, countDownLatch, (byte) 14));
         ThreadUtils.awaitUninterruptibly(countDownLatch);
-        this.fileThreadHandler.post(new azb(this, (byte) 13));
+        this.fileThreadHandler.post(new l0c(this, (byte) 16));
         try {
             this.fileThread.join();
         } catch (InterruptedException e) {

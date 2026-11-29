@@ -1,70 +1,48 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class rw8 implements m34 {
-    public final byte a;
-    public final HashMap b;
-    public final HashMap c;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.view.View;
+public final class rw8 extends dbc {
+    public static final int b = 0;
 
-    public rw8(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-        }
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final m34 a(Class cls, zq7 zq7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 1:
-                hashMap2.put(cls, zq7Var);
-                hashMap.remove(cls);
-                return this;
-            case 2:
-                hashMap2.put(cls, zq7Var);
-                hashMap.remove(cls);
-                return this;
-            default:
-                hashMap2.put(cls, zq7Var);
-                hashMap.remove(cls);
-                return this;
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        wqb wqbVar;
+        n86 n86Var = (n86) view;
+        n86Var.setGravity(ebcVar.A);
+        Object obj = ebcVar.I;
+        Typeface typeface = null;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            Object obj2 = ebcVar.H;
+            if (obj2 instanceof wqb) {
+                wqbVar = (wqb) obj2;
+            } else {
+                wqbVar = null;
+            }
+            asb.X(n86Var, intValue, wqbVar);
+        } else {
+            zrb zrbVar = asb.a;
+            n86Var.setTag(2131296711, null);
+            n86Var.setTextColor((int) ebcVar.C);
         }
+        n86Var.setTextSize(1, ebcVar.B);
+        if (ebcVar.r) {
+            typeface = hm.o();
+        }
+        n86Var.setTypeface(typeface);
+        int i = ebcVar.i;
+        n86Var.setPadding(i, 0, i, ebcVar.k);
+        n86Var.setText(ebcVar.m);
     }
 
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        qw8 qw8Var = new qw8(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
-        }
-        zq7 zq7Var = (zq7) hashMap2.get(obj.getClass());
-        if (zq7Var != null) {
-            zq7Var.a(obj, qw8Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
-    }
-
-    public rw8(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new b31(context, null, (byte) 8);
     }
 }

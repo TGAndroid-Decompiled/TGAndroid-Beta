@@ -1,17 +1,11 @@
 package defpackage;
-public final class lrd implements zq7 {
-    public static final lrd a = new Object();
+public final class lrd {
+    public static final lrd b = new lrd(new krd("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final lrd c = new lrd(new krd("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public lrd(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

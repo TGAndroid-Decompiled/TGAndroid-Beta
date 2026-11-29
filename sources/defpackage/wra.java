@@ -1,35 +1,15 @@
 package defpackage;
-public final class wra implements Runnable {
-    public final byte a;
-    public final wua b;
-    public final hw4 c;
 
-    public wra(wua wuaVar, hw4 hw4Var, byte b) {
-        this.a = b;
-        this.b = wuaVar;
-        this.c = hw4Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        hw4 hw4Var = this.c;
-        wua wuaVar = this.b;
-        switch (b) {
-            case 0:
-                if (hw4Var != null) {
-                    hw4Var.dismiss();
-                    wuaVar.O0 = true;
-                }
-                wuaVar.dismiss();
-                return;
-            default:
-                if (hw4Var != null) {
-                    hw4Var.dismiss();
-                    wuaVar.O0 = true;
-                }
-                wuaVar.dismiss();
-                return;
-        }
-    }
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public final class wra {
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / hm.r;
+    public final float[] d = new float[800];
 }

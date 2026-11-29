@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.view.ActionProvider;
-public final class k27 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public xh4 b;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+public final class k27 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final AudioTrack c;
 
-    public k27(n27 n27Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
+    public k27(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
     @Override
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        xh4 xh4Var = this.b;
-        if (xh4Var != null) {
-            f27 f27Var = ((j27) xh4Var.b).n;
-            f27Var.h = true;
-            f27Var.p(true);
+    public final Object call(long j) {
+        byte b = this.a;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                return MediaStream.d(mediaStream, audioTrack, j);
+            default:
+                return MediaStream.g(mediaStream, audioTrack, j);
         }
     }
 }

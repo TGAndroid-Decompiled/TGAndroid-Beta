@@ -1,35 +1,33 @@
 package defpackage;
-
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
 public final class gva implements Runnable {
     public final byte a;
-    public final jva b;
+    public final sxa b;
+    public final zv1 c;
+    public final long d;
 
-    public gva(jva jvaVar, byte b) {
+    public gva(sxa sxaVar, zv1 zv1Var, long j, byte b) {
         this.a = b;
-        this.b = jvaVar;
+        this.b = sxaVar;
+        this.c = zv1Var;
+        this.d = j;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        jva jvaVar = this.b;
+        long j = this.d;
+        zv1 zv1Var = this.c;
+        sxa sxaVar = this.b;
         switch (b) {
             case 0:
-                jvaVar.invalidate();
-                hl.c3(new gva(jvaVar, (byte) 1));
+                v31 I = d41.b0(zv1Var).I(2131624029, nd6.M0(2131749811, null), hm.S2(nd6.a0(null, null, 2131749812, sxaVar.t1(), fh3.s(j))));
+                I.u = true;
+                I.j();
                 return;
             default:
-                iva ivaVar = jvaVar.e;
-                if (ivaVar != null) {
-                    jvaVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((bp8) ivaVar).b;
-                    RectF rectF = ProfileActivity.Z6;
-                    profileActivity.r.setTranslationX(profileActivity.g2(profileActivity.B6, profileActivity.D6));
-                    profileActivity.r.setTranslationY(profileActivity.h2(profileActivity.E6));
-                    return;
-                }
+                v31 I2 = d41.b0(zv1Var).I(2131624029, nd6.M0(2131749811, null), hm.S2(nd6.a0(null, null, 2131749812, sxaVar.t1(), fh3.s(j))));
+                I2.u = true;
+                I2.j();
                 return;
         }
     }

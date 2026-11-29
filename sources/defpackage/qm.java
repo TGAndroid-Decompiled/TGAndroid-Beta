@@ -1,285 +1,236 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.Components.PollVotesAlert$UserCell;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.SecretMediaViewer;
-public final class qm extends rn {
-    public final byte b;
+import android.app.Activity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.concurrent.Executor;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class qm implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public qm(String str, byte b) {
-        super(str, (byte) 0);
-        this.b = b;
+    public qm(String str, ArrayList arrayList) {
+        this.a = (byte) 4;
+        this.c = arrayList;
+        this.b = str;
     }
 
     @Override
-    public final void c(Object obj, float f) {
-        i19 i19Var;
-        double sqrt;
-        boolean z;
-        boolean z2;
-        float f2;
-        ema emaVar;
-        ema emaVar2;
-        switch (this.b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        int indexOf;
+        switch (this.a) {
             case 0:
-                rm rmVar = (rm) obj;
-                if (rmVar.e != f) {
-                    rmVar.e = f;
-                    rmVar.g.invalidate();
-                    return;
-                }
+                sm smVar = (sm) this.b;
+                op7.f(smVar.e).d(new rm(smVar, (ArrayList) this.c, tLObject, (byte) 0));
                 return;
             case 1:
-                ((ImageReceiver) obj).i1 = f;
+                hm.c3(new bu6((i30) this.b, (ie) this.c, tLObject, (byte) 10));
                 return;
             case 2:
-                ((ClippingImageView) obj).setAnimationProgress(f);
+                hm.c3(new bu6(tLObject, (ye7) this.b, (j5a) this.c));
                 return;
             case 3:
-                ((PhotoViewer) obj).setAnimationValue(f);
-                return;
-            case 4:
-                ((of3) obj).setClipProgress(f);
-                return;
-            case 5:
-                ((z11) obj).setInOutOffset(f);
-                return;
-            case 6:
-                zu1.Ad = (int) f;
-                return;
-            case 7:
-                ((wb2) obj).setTimeAlpha(f);
-                return;
-            case 8:
-                ((n47) obj).d = f;
-                return;
-            case 9:
-                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
-                return;
-            case 10:
-                ((hr8) obj).setCrossfadeProgress(f);
-                return;
-            case 11:
-                i19 i19Var2 = (i19) obj;
-                i19Var2.H = f;
-                RectF rectF = i19Var2.w;
-                RectF rectF2 = i19Var2.s;
-                float interpolation = 1.0f - h19.p.getInterpolation(f);
-                float interpolation2 = (h19.h.getInterpolation(i19Var2.H) - h19.i.getInterpolation(i19Var2.H)) * hl.L(13.0f);
-                RectF rectF3 = i19Var2.n;
-                RectF rectF4 = i19Var2.h;
-                rectF3.set(rectF4);
-                rectF3.offset(0.0f, -interpolation2);
-                float g = i19.g(rectF3.height(), (hl.L(2.0f) * interpolation) + hl.L(56), h19.l.getInterpolation(i19Var2.H)) / 2.0f;
-                g19 g19Var = h19.m;
-                float g2 = i19.g(rectF3.width(), (hl.L(10.0f) * interpolation) + i19Var2.h(), g19Var.getInterpolation(i19Var2.H));
-                float f3 = g * 2.0f;
-                float max = Math.max(g2, f3);
-                float interpolation3 = (g19Var.getInterpolation(i19Var2.H) * Math.min(hl.L(-12.0f) + i19Var2.G, (max - Math.max(rectF3.width(), f3)) / 2.0f)) + rectF4.centerX() + g;
-                float interpolation4 = ((rectF4.bottom - g) - 1.0f) - (h19.n.getInterpolation(i19Var2.H) * ((hl.L(6.0f) * interpolation) + hl.L(38.0f)));
-                RectF rectF5 = i19Var2.r;
-                rectF5.left = interpolation3 - max;
-                rectF5.top = interpolation4 - g;
-                rectF5.right = interpolation3;
-                rectF5.bottom = interpolation4 + g;
-                if (i19Var2.R && !i19Var2.N) {
-                    float g3 = i19.g(hl.L(5.0f), hl.L(3.0f), h19.o.getInterpolation(i19Var2.H));
-                    float f4 = rectF5.bottom + g3;
-                    double width = (rectF3.width() / 2.0f) + g3;
-                    double abs = Math.abs(f4 - rectF3.centerY());
-                    if (width <= abs) {
-                        sqrt = 0.0d;
-                    } else {
-                        sqrt = Math.sqrt((width * width) - (abs * abs));
-                    }
-                    float f5 = (float) sqrt;
-                    float centerX = rectF3.centerX() - f5;
-                    if (centerX < (rectF5.height() / 2.0f) + rectF5.left) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        PointF f6 = i19.f(rectF3.centerX(), rectF3.centerY(), (rectF3.height() / 2.0f) + g3, (rectF5.height() / 2.0f) + rectF5.left, rectF5.centerY(), (rectF5.height() / 2.0f) + g3, true);
-                        if (f6 != null) {
-                            centerX = f6.x;
-                            f4 = f6.y;
-                        } else {
-                            i19Var2.R = false;
+                ye7 ye7Var = (ye7) this.b;
+                i45 i45Var = (i45) this.c;
+                if (tLObject instanceof TLRPC.TL_contacts_found) {
+                    TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
+                    ye7Var.k4(tL_contacts_found.users, false);
+                    ArrayList arrayList = new ArrayList();
+                    for (int i2 = 0; i2 < tL_contacts_found.users.size(); i2++) {
+                        TLRPC.User user = tL_contacts_found.users.get(i2);
+                        if (!user.self && !nec.z(user) && !nec.C(user.id)) {
+                            arrayList.add(user);
                         }
                     }
-                    rectF2.set(centerX - g3, f4 - g3, centerX + g3, f4 + g3);
-                    float f7 = rectF5.bottom + g3;
-                    float centerX2 = rectF3.centerX() + f5;
-                    if (centerX2 > rectF5.right - (rectF5.height() / 2.0f)) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        PointF f8 = i19.f(rectF3.centerX(), rectF3.centerY(), (rectF3.height() / 2.0f) + g3, rectF5.right - (rectF5.height() / 2.0f), rectF5.centerY(), (rectF5.height() / 2.0f) + g3, false);
-                        if (f8 != null) {
-                            centerX2 = f8.x;
-                            f7 = f8.y;
-                        } else {
-                            i19Var2.R = false;
-                        }
-                    }
-                    rectF.set(centerX2 - g3, f7 - g3, centerX2 + g3, f7 + g3);
-                    float abs2 = Math.abs(rectF2.centerX() - rectF.centerX());
-                    float abs3 = Math.abs(rectF2.centerY() - rectF.centerY());
-                    if (Math.sqrt((abs3 * abs3) + (abs2 * abs2)) <= (rectF.width() + rectF2.width()) / 2.0f && i19Var2.R) {
-                        i19Var2.R = false;
-                    }
-                    if (i19Var2.R) {
-                        Path path = i19Var2.e;
-                        path.reset();
-                        float b = i19.b(rectF3.centerX(), rectF3.centerY(), rectF.centerX(), rectF.centerY());
-                        float b2 = i19.b(rectF3.centerX(), rectF3.centerY(), rectF2.centerX(), rectF2.centerY());
-                        i19Var = i19Var2;
-                        i19Var.a(path, rectF3, b, b2, false, false);
-                        float f9 = -90.0f;
-                        if (z) {
-                            f2 = i19.b(rectF2.centerX(), rectF2.centerY(), (rectF5.height() / 2.0f) + rectF5.left, rectF5.centerY());
-                        } else {
-                            f2 = -90.0f;
-                        }
-                        float j = i19.j(b2);
-                        float f10 = f2;
-                        i19Var.a(path, rectF2, j, f10, true, true);
-                        if (!z) {
-                            path.lineTo((rectF5.height() / 2.0f) + rectF5.left, rectF5.bottom);
-                        }
-                        RectF rectF6 = i19.c0;
-                        float f11 = rectF5.left;
-                        rectF6.set(f11, rectF5.top, rectF5.height() + f11, rectF5.bottom);
-                        i19Var.a(path, rectF6, i19.j(f10), -90.0f, false, false);
-                        path.lineTo(rectF5.right - (rectF5.height() / 2.0f), rectF5.top);
-                        if (z2) {
-                            f9 = i19.b(rectF.centerX(), rectF.centerY(), rectF5.right - (rectF5.height() / 2.0f), rectF5.centerY());
-                        }
-                        rectF6.set(rectF5.right - rectF5.height(), rectF5.top, rectF5.right, rectF5.bottom);
-                        i19Var.a(path, rectF6, -90.0f, i19.j(f9), false, false);
-                        if (!z2) {
-                            path.lineTo(rectF.centerX(), rectF5.bottom);
-                        }
-                        i19Var.a(path, rectF, f9, i19.j(b), true, true);
-                        path.close();
-                        i19Var.invalidateSelf();
-                        return;
-                    }
-                }
-                i19Var = i19Var2;
-                i19Var.invalidateSelf();
-                return;
-            case 12:
-                i19 i19Var3 = (i19) obj;
-                i19Var3.I = f;
-                i19Var3.invalidateSelf();
-                return;
-            case 13:
-                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
-                return;
-            case 14:
-                ((SecretMediaViewer) obj).setAnimationValue(f);
-                return;
-            case 15:
-                ey9 ey9Var = (ey9) obj;
-                if (ey9Var.a != f) {
-                    ey9Var.a = f;
-                    SecretMediaViewer secretMediaViewer = ey9Var.r;
-                    secretMediaViewer.R.setAlpha(f);
-                    if (ey9Var.b) {
-                        secretMediaViewer.R.setPivotX(emaVar.getWidth());
-                        secretMediaViewer.R.setPivotY(emaVar2.getHeight());
-                        float f12 = 1.0f - f;
-                        float f13 = 1.0f - (0.1f * f12);
-                        secretMediaViewer.R.setScaleX(f13);
-                        secretMediaViewer.R.setScaleY(f13);
-                        sfc sfcVar = secretMediaViewer.P;
-                        if (sfcVar.y != f12) {
-                            sfcVar.y = f12;
-                            sfcVar.v.invalidate();
-                            return;
-                        }
-                        return;
-                    }
-                    if (ey9Var.c) {
-                        ey9Var.setTranslationY((1.0f - f) * hl.N(24.0f));
-                    }
-                    secretMediaViewer.Q.setAlpha(f);
+                    hm.c3(new x30(i45Var, arrayList, (byte) 12));
                     return;
                 }
                 return;
-            case 16:
-                wkb wkbVar = (wkb) obj;
-                wkbVar.setAnimationProgress(f);
-                wkbVar.invalidate();
+            case 4:
+                hm.c3(new rb7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
                 return;
+            case 5:
+                hm.c3(new bu6((Object) ((au0) this.b), tLObject, (Object) ((Context) this.c), (byte) 26));
+                return;
+            case 6:
+                hm.c3(new rb7((zt0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
+                return;
+            case 7:
+                hm.c3(new bu6((Object) ((boolean[]) this.b), tLObject, (Object) ((qu0) this.c), (byte) 27));
+                return;
+            case 8:
+                hm.c3(new tv0((r51) this.b, tLObject, (TL_account.TL_businessChatLink) this.c, (byte) 7));
+                return;
+            case 9:
+                hm.c3(new rb7((m91) this.b, tL_error, tLObject, (Calendar) this.c, (byte) 19));
+                return;
+            case 10:
+                nh1 nh1Var = (nh1) this.b;
+                nh1Var.getClass();
+                hm.c3(new tv0(nh1Var, tLObject, (ie) this.c, (byte) 18));
+                return;
+            case 11:
+                hm.c3(new tv0((ui1) this.b, tLObject, (arb) this.c, (byte) 19));
+                return;
+            case 12:
+                hm.c3(new tv0((jk1) this.b, tLObject, (Activity) this.c, (byte) 22));
+                return;
+            case 13:
+                zv1 zv1Var = (zv1) this.b;
+                TLObject tLObject2 = (TLObject) this.c;
+                zv1Var.getClass();
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    if (!messages_messages.messages.isEmpty()) {
+                        i = ((TLRPC.messages_Messages) tLObject2).offset_id_offset - messages_messages.offset_id_offset;
+                    } else {
+                        i = ((TLRPC.messages_Messages) tLObject2).offset_id_offset;
+                    }
+                    hm.c3(new um1(zv1Var, i, (byte) 4));
+                    return;
+                }
+                return;
+            case 14:
+                hm.c3(new oo1((zv1) this.b, tLObject, (TLRPC.User) this.c, (byte) 0));
+                return;
+            case 15:
+                hm.c3(new bp1((zv1) this.b, tLObject, tL_error, (nh7) this.c, (byte) 0));
+                return;
+            case 16:
+                zv1 zv1Var2 = (zv1) this.b;
+                TLRPC.TL_messages_sendScheduledMessages tL_messages_sendScheduledMessages = (TLRPC.TL_messages_sendScheduledMessages) this.c;
+                zv1Var2.getClass();
+                if (tL_error == null) {
+                    zv1Var2.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    hm.c3(new vj1(zv1Var2, tL_messages_sendScheduledMessages, (byte) 12));
+                    return;
+                } else if (tL_error.text != null) {
+                    hm.c3(new vj1(zv1Var2, tL_error, (byte) 13));
+                    return;
+                } else {
+                    return;
+                }
             case 17:
-                xkb xkbVar = (xkb) obj;
-                xkb.a(xkbVar, f);
-                xkbVar.invalidate();
+                hm.c3(new oo1((cu1) this.b, tLObject, (s67) this.c, (byte) 5));
                 return;
             case 18:
-                ulb ulbVar = (ulb) obj;
-                ulb.a(ulbVar, f);
-                ulbVar.invalidate();
+                hm.c3(new zy1((o22) this.b, (h22) this.c, (byte) 8));
+                return;
+            case 19:
+                hm.c3(new zy1((o22) this.b, (TLRPC.TL_attachMenuBot) this.c, (byte) 9));
+                return;
+            case 20:
+                ja2 ja2Var = (ja2) this.b;
+                TL_bots.setBotInfo setbotinfo = (TL_bots.setBotInfo) this.c;
+                TLRPC.UserFull userFull = ja2Var.E0;
+                if (userFull != null) {
+                    userFull.about = setbotinfo.about;
+                    ja2Var.getMessagesStorage().l2(ja2Var.E0, false);
+                }
+                hm.c3(new ea2(ja2Var, (byte) 2));
+                return;
+            case 21:
+                hm.c3(new hb2((rb2) this.b, (ie[]) this.c, (byte) 0));
+                return;
+            case 22:
+                we2 we2Var = (we2) this.b;
+                we2Var.getClass();
+                hm.c3(new bp1(we2Var, tL_error, tLObject, (TwoStepVerificationActivity) this.c, false, (byte) 9));
+                return;
+            case 23:
+                hm.c3(new oo1((sf2) this.b, tLObject, (arb) this.c, (byte) 22));
+                return;
+            case 24:
+                hm.c3(new hb2((jh2) this.b, (rg7) this.c, (byte) 18));
+                return;
+            case 25:
+                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (kfc) this.c, tLObject, tL_error);
+                return;
+            case 26:
+                rw2 rw2Var = (rw2) this.b;
+                bq8 bq8Var = (bq8) this.c;
+                if (tL_error == null) {
+                    rw2Var.a0.clear();
+                    rw2Var.Z.clear();
+                    rw2Var.n0 = 0;
+                    rw2Var.s = false;
+                    rw2Var.e = false;
+                    rw2Var.h = false;
+                    rw2Var.b = false;
+                    rw2Var.r = false;
+                    rw2Var.w = "";
+                    hm.c3(new hw2(rw2Var, bq8Var, (byte) 0));
+                    return;
+                }
+                hm.c3(bq8Var);
+                return;
+            case 27:
+                rw2 rw2Var2 = (rw2) this.b;
+                TLRPC.User user2 = (TLRPC.User) this.c;
+                if (tL_error == null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    TLRPC.UserProfilePhoto userProfilePhoto = user2.photo;
+                    if (userProfilePhoto != null && userProfilePhoto.personal) {
+                        for (int i3 = 0; i3 < updates.users.size(); i3++) {
+                            if (updates.users.get(i3).id == user2.id) {
+                                updates.users.get(i3).photo = user2.photo;
+                            }
+                        }
+                    }
+                    rw2Var2.getMessagesController().Z3(updates, false);
+                    for (int i4 = 0; i4 < updates.users.size(); i4++) {
+                        TLRPC.User user3 = updates.users.get(i4);
+                        if (user3.id == user2.id) {
+                            Utilities.h.c(new hw2(rw2Var2, user3, (byte) 1));
+                            TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
+                            tL_contact.user_id = user3.id;
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(tL_contact);
+                            rw2Var2.getMessagesStorage().d1(arrayList2, false);
+                            if (!TextUtils.isEmpty(user3.phone)) {
+                                rw2.m(0, user3.first_name, user3.last_name);
+                                rw2Var2.getMessagesStorage().e(user3.phone, "");
+                                ow2 ow2Var = (ow2) rw2Var2.a0.get(user3.phone);
+                                if (ow2Var != null && (indexOf = ow2Var.g.indexOf(user3.phone)) != -1) {
+                                    ow2Var.h.set(indexOf, 0);
+                                }
+                            }
+                        }
+                    }
+                    hm.c3(new iw2(rw2Var2, updates, user2, (byte) 0));
+                    return;
+                }
+                return;
+            case 28:
+                rw2 rw2Var3 = (rw2) this.b;
+                SharedPreferences.Editor editor = (SharedPreferences.Editor) this.c;
+                if (tLObject instanceof Vector) {
+                    hm.c3(new iw2(rw2Var3, editor, (Vector) tLObject, (byte) 1));
+                    return;
+                }
                 return;
             default:
-                ((xbc) obj).I0(f);
+                hm.c3(new iw2((yw3) this.b, tLObject, (s67) this.c, (byte) 19));
                 return;
         }
     }
 
-    @Override
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(((rm) obj).e);
-            case 1:
-                return Float.valueOf(((ImageReceiver) obj).i1);
-            case 2:
-                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
-            case 3:
-                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
-            case 4:
-                return Float.valueOf(((of3) obj).getClipProgress());
-            case 5:
-                return Float.valueOf(((z11) obj).inOutOffset);
-            case 6:
-                return Float.valueOf(zu1.Ad);
-            case 7:
-                return Float.valueOf(((wb2) obj).getTimeAlpha());
-            case 8:
-                return Float.valueOf(((n47) obj).d);
-            case 9:
-                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
-            case 10:
-                return Float.valueOf(((hr8) obj).T);
-            case 11:
-                return Float.valueOf(((i19) obj).H);
-            case 12:
-                return Float.valueOf(((i19) obj).I);
-            case 13:
-                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
-            case 14:
-                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
-            case 15:
-                return Float.valueOf(((ey9) obj).a);
-            case 16:
-                return Float.valueOf(((wkb) obj).s);
-            case 17:
-                return Float.valueOf(((xkb) obj).h);
-            case 18:
-                return Float.valueOf(((ulb) obj).f);
-            default:
-                return Float.valueOf(((xbc) obj).y1);
-        }
+    public qm(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

@@ -1,73 +1,76 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
 import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class rb9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final g5c h;
-    public final ym4 i;
-    public int j;
-    public long k;
+import android.util.SparseArray;
+public final class rb9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final rd b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final xb9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
 
-    public rb9(g5c g5cVar, hba hbaVar, ym4 ym4Var) {
-        double d = hbaVar.d;
-        double d2 = hbaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = hbaVar.f * 1000;
-        this.h = g5cVar;
-        this.i = ym4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    public rb9(xb9 xb9Var, Messenger messenger) {
+        this.r = xb9Var;
+        this.a = messenger;
+        rd rdVar = new rd(this);
+        this.b = rdVar;
+        this.c = new Messenger(rdVar);
     }
 
-    public final int a() {
-        int max;
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
-        }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        if (size == this.e) {
-            max = Math.min(100, i + currentTimeMillis);
-        } else {
-            max = Math.max(0, i - currentTimeMillis);
-        }
-        if (this.j != max) {
-            this.j = max;
-            this.k = System.currentTimeMillis();
-        }
-        return max;
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
     }
 
-    public final void b(d80 d80Var, TaskCompletionSource taskCompletionSource) {
-        boolean z;
-        String str = "Sending report through Google DataTransport: " + d80Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i != 2) {
+                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+                return false;
+            }
+            return false;
         }
-        if (SystemClock.elapsedRealtime() - this.d < 2000) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.h.a(new p90(null, d80Var.a, pm8.c, null), new ag(this, taskCompletionSource, z, d80Var, (byte) 6));
+    }
+
+    @Override
+    public final void binderDied() {
+        this.r.s.post(new qb9(this, (byte) 1));
+    }
+
+    public final void c(int i, int i2) {
+        Bundle j = ow6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(7, i3, i, null, j);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle j = ow6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(8, i3, i, null, j);
     }
 }

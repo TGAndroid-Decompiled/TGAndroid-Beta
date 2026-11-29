@@ -1,13 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class m96 {
-    public int a;
-    public boolean b;
-    public long c;
-    public int d;
-    public boolean e;
-    public TLRPC.TL_textWithEntities f;
-    public long g;
-    public int h;
+import android.view.View;
+import android.widget.PopupWindow;
+public abstract class m96 {
+    public static int a(PopupWindow popupWindow, View view, int i, boolean z) {
+        return popupWindow.getMaxAvailableHeight(view, i, z);
+    }
 }

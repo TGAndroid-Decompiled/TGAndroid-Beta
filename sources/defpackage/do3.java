@@ -1,22 +1,31 @@
 package defpackage;
+public final class do3 implements Runnable {
+    public final byte a;
+    public final io3 b;
+    public final String c;
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class do3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
-
-    public final float a(long j) {
-        long j2 = this.a;
-        if (j2 == 0) {
-            return 0.5f;
-        }
-        return (ho3.b(Math.max(0.0f, Math.min(1.0f, ((float) (j - j2)) / 300.0f))) * 0.5f) + 0.5f;
+    public do3(io3 io3Var, String str, byte b) {
+        this.a = b;
+        this.b = io3Var;
+        this.c = str;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        io3 io3Var = this.b;
+        switch (b) {
+            case 0:
+                io3Var.D(str);
+                return;
+            default:
+                io3Var.L = str;
+                jn3 jn3Var = new jn3(s6c.F0(s6c.K0(str, null, null)), 0L, null, false);
+                jn3Var.e = str;
+                jn3Var.f = 2131232493;
+                io3Var.c(jn3Var);
+                return;
+        }
     }
 }

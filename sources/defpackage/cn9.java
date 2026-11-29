@@ -1,104 +1,67 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-public final class cn9 extends d2b {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+import android.graphics.Rect;
+public final class cn9 extends vm9 {
+    public final Paint X;
 
-    public cn9(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
-        }
+    public cn9(zn9 zn9Var, Rect rect, int i) {
+        super(zn9Var, rect, i);
+        this.X = new Paint(1);
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
-        }
+    public final int H() {
+        Rect rect = this.b;
+        return mk9.w(6.0f, rect.top, 1) + rect.bottom;
     }
 
     @Override
-    public final void c(boolean z) {
-        this.a = z;
+    public final int J() {
+        Rect rect = this.b;
+        return hm.L(32.0f) + rect.left + rect.right;
     }
 
     @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
+    public final void V(Canvas canvas) {
+        int i;
+        int i2;
         float f;
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = aob.c2;
-        }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        float L = hl.L(6.0f);
-        if (this.a) {
-            f = 8.0f;
+        zn9 zn9Var = this.a;
+        if (zn9Var.D()) {
+            i = brb.xl;
         } else {
-            f = 9.0f;
+            i = brb.wl;
         }
-        canvas.drawCircle(L, hl.L(f), hl.L(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
+        int v0 = brb.v0(i, zn9Var.D);
+        Paint paint = this.X;
+        paint.setColor(v0);
+        float f2 = -zn9Var.S;
+        int i3 = zn9Var.C + zn9Var.T;
+        Rect rect = this.b;
+        float f3 = (i3 - rect.left) - rect.right;
+        float f4 = 0.0f;
+        if (zn9Var.s) {
+            if (this.S) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
             }
-            float f2 = this.d;
-            int i = this.e;
-            float f3 = (((float) (i * j)) / 400.0f) + f2;
-            this.d = f3;
-            if (i > 0 && f3 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f3 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
+            if (this.R) {
+                f4 = 1.0f;
             }
-            a();
+            f4 = hm.R1(f, f4, zn9Var.t);
+        } else if (this.R) {
+            f4 = 1.0f;
         }
-    }
-
-    @Override
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return hl.L(10.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return hl.L(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        bn9 bn9Var = this.M;
+        if (bn9Var != null) {
+            i2 = bn9Var.b.bottom;
+        } else {
+            i2 = 0;
+        }
+        float R1 = hm.R1((-1.0f) - i2, hm.L(6.0f), f4);
+        canvas.drawRect(f2, R1, f3, R1 + 1.0f, paint);
     }
 }

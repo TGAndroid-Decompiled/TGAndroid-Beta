@@ -1,17 +1,21 @@
 package defpackage;
-public final class jwd implements zq7 {
-    public static final jwd a = new Object();
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+import java.nio.charset.Charset;
+public final class jwd {
+    public static final sqd b = new sqd((byte) 1);
+    public final xwd a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public jwd() {
+        pyd pydVar;
+        try {
+            pydVar = (pyd) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            pydVar = b;
         }
-        throw new ClassCastException();
+        pyd[] pydVarArr = {sqd.b, pydVar};
+        ?? obj = new Object();
+        obj.a = pydVarArr;
+        Charset charset = erd.a;
+        this.a = obj;
     }
 }

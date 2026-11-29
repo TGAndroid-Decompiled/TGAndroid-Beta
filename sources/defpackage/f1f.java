@@ -1,20 +1,17 @@
 package defpackage;
+public final class f1f implements et7 {
+    public static final f1f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class f1f extends c4 {
-    public static final Parcelable.Creator<f1f> CREATOR = new t4f((byte) 3);
-    public final int a;
-
-    public f1f(int i) {
-        this.a = i;
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = bye.r(parcel, 20293);
-        bye.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        bye.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

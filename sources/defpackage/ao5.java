@@ -1,119 +1,111 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class ao5 {
-    public float a;
-    public float b;
-    public float c;
-    public boolean e;
-    public final coc f;
-    public final coc g;
-    public ValueAnimator j;
-    public int k;
-    public float d = 0.0f;
-    public boolean h = false;
-    public float i = 1.0f;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+public final class ao5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
 
-    public ao5(int i, int i2, int i3, int i4) {
-        ?? gk0Var = new gk0(i4 - 1);
-        this.f = gk0Var;
-        ?? gk0Var2 = new gk0(i4);
-        this.g = gk0Var2;
-        gk0Var.a = i;
-        gk0Var.b = i2;
-        gk0Var2.a = i - i3;
-        gk0Var2.b = i2 - i3;
-        gk0Var.b();
-        gk0Var2.b();
-        gk0Var.d.setColor(-1);
-        gk0Var.d.setAlpha(20);
-        gk0Var2.d.setColor(-1);
-        gk0Var2.d.setAlpha(36);
+    public ao5(URL url) {
+        this.a = url;
     }
 
-    public final void a(Canvas canvas, float f, float f2, View view) {
-        coc cocVar = this.f;
-        Paint paint = cocVar.d;
-        float f3 = (this.a * 0.4f) + 0.8f;
-        if (this.e || this.d != 0.0f) {
-            canvas.save();
-            float interpolation = k43.f.getInterpolation(this.d) * f3;
-            canvas.scale(interpolation, interpolation, f, f2);
-            cocVar.g(this.a, this.i);
-            cocVar.a(f, f2, canvas, paint);
-            float f4 = this.a;
-            float f5 = this.i;
-            coc cocVar2 = this.g;
-            cocVar2.g(f4, f5);
-            cocVar2.a(f, f2, canvas, paint);
-            canvas.restore();
+    public final Bitmap a() {
+        byte[] a;
+        int i;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
         }
-        if (!this.h || this.k != 0) {
-            int i = this.k;
-            if (i != 0) {
-                this.k = i - 1;
-            }
-            if (this.d != 0.0f) {
-                view.invalidate();
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() <= 1048576) {
+            InputStream inputStream = openConnection.getInputStream();
+            try {
+                i61 i61Var = new i61(inputStream);
+                ArrayDeque arrayDeque = new ArrayDeque(20);
+                int i2 = 128;
+                int i3 = 0;
+                loop0: while (true) {
+                    int i4 = 2;
+                    if (i3 < 2147483639) {
+                        int min = Math.min(i2, 2147483639 - i3);
+                        byte[] bArr = new byte[min];
+                        arrayDeque.add(bArr);
+                        int i5 = 0;
+                        while (i5 < min) {
+                            int read = i61Var.read(bArr, i5, min - i5);
+                            if (read == -1) {
+                                a = cyd.a(arrayDeque, i3);
+                                break loop0;
+                            }
+                            i5 += read;
+                            i3 += read;
+                        }
+                        long j = i2;
+                        if (i2 < 4096) {
+                            i4 = 4;
+                        }
+                        long j2 = j * i4;
+                        if (j2 > 2147483647L) {
+                            i = Integer.MAX_VALUE;
+                        } else if (j2 < -2147483648L) {
+                            i = Integer.MIN_VALUE;
+                        } else {
+                            i = (int) j2;
+                        }
+                        i2 = i;
+                    } else if (i61Var.read() == -1) {
+                        a = cyd.a(arrayDeque, 2147483639);
+                    } else {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                }
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+                if (Log.isLoggable("FirebaseMessaging", 2)) {
+                    Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
+                }
+                if (a.length <= 1048576) {
+                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+                    if (decodeByteArray != null) {
+                        if (Log.isLoggable("FirebaseMessaging", 3)) {
+                            Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+                        }
+                        return decodeByteArray;
+                    }
+                    bh.f(url, "Failed to decode image: ");
+                    return null;
+                }
+                et3.d("Image exceeds max size of 1048576");
+                return null;
+            } catch (Throwable th) {
+                if (inputStream != null) {
+                    try {
+                        inputStream.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                }
+                throw th;
             }
         }
+        et3.d("Content-Length exceeds max size of 1048576");
+        return null;
     }
 
-    public final void b(double d) {
-        float f = ((float) d) / 80.0f;
-        float f2 = 0.0f;
-        if (!this.e) {
-            f = 0.0f;
-        }
-        if (f > 1.0f) {
-            f2 = 1.0f;
-        } else if (f >= 0.0f) {
-            f2 = f;
-        }
-        this.b = f2;
-        this.c = (f2 - this.a) / 200.0f;
-    }
-
-    public final void c() {
-        float f = this.b;
-        float f2 = this.a;
-        if (f != f2) {
-            float f3 = this.c;
-            float f4 = (16.0f * f3) + f2;
-            this.a = f4;
-            if (f3 > 0.0f) {
-                if (f4 > f) {
-                    this.a = f;
-                }
-            } else if (f4 < f) {
-                this.a = f;
-            }
-        }
-        boolean z = this.e;
-        if (z) {
-            float f5 = this.d;
-            if (f5 != 1.0f) {
-                float f6 = f5 + 0.045714285f;
-                this.d = f6;
-                if (f6 > 1.0f) {
-                    this.d = 1.0f;
-                    return;
-                }
-                return;
-            }
-        }
-        if (!z) {
-            float f7 = this.d;
-            if (f7 != 0.0f) {
-                float f8 = f7 - 0.045714285f;
-                this.d = f8;
-                if (f8 < 0.0f) {
-                    this.d = 0.0f;
-                }
-            }
-        }
+    @Override
+    public final void close() {
+        this.b.cancel(true);
     }
 }

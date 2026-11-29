@@ -1,35 +1,48 @@
 package defpackage;
 
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class k81 implements View.OnClickListener {
-    public final byte a;
-    public final i91 b;
+public final class k81 extends if8 {
+    public u99 a;
+    public final x81 b;
 
-    public k81(i91 i91Var, byte b) {
-        this.a = b;
-        this.b = i91Var;
+    public k81(x81 x81Var) {
+        this.b = x81Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                Long l = (Long) view.getTag();
-                i91 i91Var = this.b;
-                vc2 g1 = i91Var.getMessagesController().g1(l.longValue(), false, null);
-                TLRPC.Chat M0 = i91Var.getMessagesController().M0(l);
-                i91Var.M = M0;
-                if (g1 != null) {
-                    xkc.l(M0, null, false, null, i91Var.getParentActivity(), i91Var, i91Var.getAccountInstance());
-                    return;
+    public final pf8 M(s67 s67Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        dma dmaVar;
+        u99 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 < listView.getChildCount()) {
+                View childAt = listView.getChildAt(i2);
+                if (RecyclerView.S(childAt) == i && (childAt instanceof dma)) {
+                    dmaVar = (dma) childAt;
+                    break;
                 }
-                i91Var.N = l;
-                i91Var.getMessagesController().e3(0, l.longValue(), true);
-                return;
-            default:
-                i91.j0(this.b);
-                return;
+                i2++;
+            } else {
+                dmaVar = null;
+                break;
+            }
         }
+        if (dmaVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        dmaVar.getLocationInWindow(iArr);
+        pf8 pf8Var = new pf8();
+        pf8Var.b = iArr[0];
+        pf8Var.c = iArr[1];
+        pf8Var.d = this.a;
+        ImageReceiver imageReceiver = dmaVar.c;
+        pf8Var.a = imageReceiver;
+        pf8Var.e = imageReceiver.p();
+        pf8Var.k = dmaVar.getScaleX();
+        return pf8Var;
     }
 }

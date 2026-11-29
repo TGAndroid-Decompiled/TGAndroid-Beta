@@ -1,10 +1,13 @@
 package defpackage;
-public interface jf9 {
-    boolean a(int i, int i2);
 
-    void b();
-
-    dg9 getCaptionEditText();
-
-    mk0 getRow();
+import android.view.View;
+public final class jf9 extends a8 {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = hm.L(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+    }
 }

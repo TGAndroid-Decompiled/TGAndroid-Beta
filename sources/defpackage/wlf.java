@@ -1,123 +1,125 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
-public abstract class wlf {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final cac c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Locale;
+public class wlf implements Iterable, Serializable {
+    public static final wlf c = new wlf(dnf.b);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wlf.<clinit>():void");
+        int i = mlf.a;
     }
 
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
+    public wlf(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = dif.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
+    public static void k(int i) {
+        if ((47 | (i - 47)) >= 0) {
+            return;
         }
-        if (field == null) {
-            try {
-                field2 = Buffer.class.getDeclaredField("address");
-            } catch (Throwable unused2) {
-                field2 = null;
+        et3.g(mk9.k(i, "End index: 47 >= "));
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof wlf) && j() == ((wlf) obj).j()) {
+                if (j() != 0) {
+                    if (obj instanceof wlf) {
+                        wlf wlfVar = (wlf) obj;
+                        int i = this.a;
+                        int i2 = wlfVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int j = j();
+                            if (j <= wlfVar.j()) {
+                                if (j <= wlfVar.j()) {
+                                    byte[] bArr = wlfVar.b;
+                                    int i3 = 0;
+                                    int i4 = 0;
+                                    while (i3 < j) {
+                                        if (this.b[i3] == bArr[i4]) {
+                                            i3++;
+                                            i4++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                no5.i(b10.h(j, wlfVar.j(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            w3d.c(j, j());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
             }
-            if (field2 == null || field2.getType() != Long.TYPE) {
-                return null;
-            }
-            return field2;
-        }
-        return field;
-    }
-
-    public static void c(Object obj, long j, byte b2) {
-        cac cacVar = c;
-        long j2 = (-4) & j;
-        int i = cacVar.a.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        cacVar.a.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        cac cacVar = c;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        cacVar.a.putInt(obj, j2, (cacVar.a.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static boolean j(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean k(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean l(Class cls) {
-        int i = dif.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
             return false;
         }
+        return true;
     }
 
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int j = j();
+            Charset charset = dnf.a;
+            int i2 = j;
+            for (int i3 = 0; i3 < j; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
         }
-        return -1;
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new k61(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = ldf.a(this);
+        } else {
+            k(j());
+            byte[] bArr = this.b;
+            wlf wlfVar = new wlf(bArr);
+            k(bArr.length);
+            concat = ldf.a(wlfVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return b10.k(sb, concat, "\">");
     }
 }

@@ -1,44 +1,26 @@
 package defpackage;
+public final class p93 extends yib implements ws4 {
+    public Throwable a;
+    public byte b;
+    public final w93 c;
 
-import java.util.Locale;
-public final class p93 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public long k;
-    public int l;
+    public p93(w93 w93Var, fy2 fy2Var) {
+        super(1, fy2Var);
+        this.c = w93Var;
+    }
 
-    public final String toString() {
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.c;
-        int i4 = this.d;
-        int i5 = this.e;
-        int i6 = this.f;
-        int i7 = this.g;
-        int i8 = this.h;
-        int i9 = this.i;
-        int i10 = this.j;
-        long j = this.k;
-        int i11 = this.l;
-        String str = gcc.a;
-        Locale locale = Locale.US;
-        StringBuilder p = bs2.p("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
-        bs2.w(p, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
-        bs2.w(p, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
-        bs2.w(p, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
-        bs2.w(p, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
-        p.append(j);
-        p.append("\n videoFrameProcessingOffsetCount=");
-        p.append(i11);
-        p.append("\n}");
-        return p.toString();
+    @Override
+    public final fy2 create(fy2 fy2Var) {
+        return new p93(this.c, fy2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj) {
+        return ((p93) create((fy2) obj)).invokeSuspend(icc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

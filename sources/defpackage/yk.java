@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class yk extends ClickableSpan {
-    public final int a;
-    public final int b;
-    public final vnb c;
-    public final Runnable d;
+import android.os.Build;
+import java.util.ArrayList;
+public final class yk {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final zq8 d;
+    public final ArrayList e;
 
-    public yk(int i, int i2, vnb vnbVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = vnbVar;
-        this.d = runnable;
+    public yk(String str, String str2, String str3, zq8 zq8Var, ArrayList arrayList) {
+        String str4 = Build.MANUFACTURER;
+        str2.getClass();
+        str3.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = zq8Var;
+        this.e = arrayList;
     }
 
-    @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof yk) {
+                yk ykVar = (yk) obj;
+                if (this.a.equals(ykVar.a) && pt5.a(this.b, ykVar.b) && pt5.a(this.c, ykVar.c)) {
+                    String str = Build.MANUFACTURER;
+                    if (!pt5.a(str, str) || !this.d.equals(ykVar.d) || !this.e.equals(ykVar.e)) {
+                        return false;
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        if (i == 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(aob.v0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(hl.o());
-        }
+    public final int hashCode() {
+        int j = ht2.j(ht2.j(ht2.j(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER);
+        return this.e.hashCode() + ((this.d.hashCode() + j) * 31);
+    }
+
+    public final String toString() {
+        return "AndroidApplicationInfo(packageName=" + this.a + ", versionName=" + this.b + ", appBuildVersion=" + this.c + ", deviceManufacturer=" + Build.MANUFACTURER + ", currentProcessDetails=" + this.d + ", appProcessDetails=" + this.e + ')';
     }
 }

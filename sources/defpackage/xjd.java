@@ -1,17 +1,14 @@
 package defpackage;
-public final class xjd implements zq7 {
-    public static final xjd a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)));
-    }
+import android.os.Looper;
+public final class xjd {
+    public static final hg6 c = new hg6("MediaRouterOPTListener", null);
+    public final yld a;
+    public final tb9 b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public xjd(yld yldVar) {
+        hze.h(yldVar);
+        this.a = yldVar;
+        this.b = new tb9(Looper.getMainLooper(), (byte) 3);
     }
 }

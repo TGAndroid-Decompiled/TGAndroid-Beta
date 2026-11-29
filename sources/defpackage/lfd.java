@@ -1,6 +1,7 @@
 package defpackage;
-public final class lfd {
-    public int a;
-    public long b;
-    public Object c;
+
+import java.io.Serializable;
+public final class lfd extends jfd implements Serializable, rmd {
+    public transient rq2 c;
+    public transient int d;
 }

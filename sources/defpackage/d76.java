@@ -1,10 +1,17 @@
 package defpackage;
-public final class d76 {
-    public final c76 a;
-    public final int b;
 
-    public d76(c76 c76Var, int i) {
-        this.a = c76Var;
-        this.b = i;
+import android.content.Context;
+public final class d76 extends z09 {
+    public final g76 t1;
+
+    public d76(g76 g76Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.t1 = g76Var;
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        this.t1.F = null;
     }
 }

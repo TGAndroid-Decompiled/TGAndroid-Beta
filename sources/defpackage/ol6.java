@@ -1,92 +1,175 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ol6 {
-    public static final ol6 j = new ol6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final ol6 k = new ol6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final ol6 l = new ol6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final ol6 m = new ol6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class ol6 implements RequestDelegate {
+    public final byte a;
+    public final cm6 b;
+    public final TLRPC.TL_chatInviteExported c;
 
-    public ol6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
+    public ol6(cm6 cm6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, byte b) {
+        this.a = b;
+        this.b = cm6Var;
+        this.c = tL_chatInviteExported;
     }
 
-    public static ol6 a(ByteBuffer byteBuffer) {
-        double d = zpe.d(byteBuffer);
-        double d2 = zpe.d(byteBuffer);
-        double c = zpe.c(byteBuffer);
-        return new ol6(d, d2, zpe.d(byteBuffer), zpe.d(byteBuffer), c, zpe.c(byteBuffer), zpe.c(byteBuffer), zpe.d(byteBuffer), zpe.d(byteBuffer));
-    }
-
-    public final void b(ByteBuffer byteBuffer) {
-        aqe.b(byteBuffer, this.d);
-        aqe.b(byteBuffer, this.e);
-        aqe.a(byteBuffer, this.a);
-        aqe.b(byteBuffer, this.f);
-        aqe.b(byteBuffer, this.g);
-        aqe.a(byteBuffer, this.b);
-        aqe.b(byteBuffer, this.h);
-        aqe.b(byteBuffer, this.i);
-        aqe.a(byteBuffer, this.c);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                final cm6 cm6Var = this.b;
+                cm6Var.getClass();
+                final TLRPC.TL_chatInviteExported tL_chatInviteExported = this.c;
+                hm.c3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        TLRPC.TL_chatInviteExported tL_chatInviteExported2 = tL_chatInviteExported;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        cm6 cm6Var2 = cm6Var;
+                        switch (b) {
+                            case 0:
+                                cm6Var2.getClass();
+                                if (tL_error2 == null) {
+                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
+                                    cm6Var2.e = tL_chatInviteExported3;
+                                    TLRPC.ChatFull chatFull = cm6Var2.d;
+                                    if (chatFull != null) {
+                                        chatFull.exported_invite = tL_chatInviteExported3;
+                                    }
+                                    if (cm6Var2.getParentActivity() != null) {
+                                        tL_chatInviteExported2.revoked = true;
+                                        ul6 l0 = cm6Var2.l0();
+                                        cm6Var2.k0.add(0, tL_chatInviteExported2);
+                                        cm6Var2.n0(l0);
+                                        ht2.v(null, 2131748839, d41.b0(cm6Var2), 2131624080, 36);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = cm6Var2.j0;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
+                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
+                                        if (!cm6Var2.p0) {
+                                            cm6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
+                                        }
+                                        tL_chatInviteExported2.revoked = true;
+                                        ul6 l02 = cm6Var2.l0();
+                                        if (cm6Var2.p0 && cm6Var2.f == aec.h(cm6Var2.getAccountInstance().a).e()) {
+                                            arrayList.remove(tL_chatInviteExported2);
+                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
+                                        } else if (cm6Var2.e != null) {
+                                            cm6Var2.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
+                                        }
+                                        cm6Var2.k0.add(0, tL_chatInviteExported2);
+                                        cm6Var2.n0(l02);
+                                    } else {
+                                        cm6Var2.t0.b(tL_chatInviteExported2, tLObject2);
+                                        TLRPC.ChatFull chatFull2 = cm6Var2.d;
+                                        if (chatFull2 != null) {
+                                            int i = chatFull2.invitesCount - 1;
+                                            chatFull2.invitesCount = i;
+                                            if (i < 0) {
+                                                chatFull2.invitesCount = 0;
+                                            }
+                                            cm6Var2.getMessagesStorage().x1(cm6Var2.d.invitesCount, cm6Var2.n);
+                                        }
+                                    }
+                                    if (cm6Var2.getParentActivity() != null) {
+                                        ht2.v(null, 2131748839, d41.b0(cm6Var2), 2131624080, 36);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                final cm6 cm6Var2 = this.b;
+                final TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.c;
+                hm.c3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b = r5;
+                        TLRPC.TL_chatInviteExported tL_chatInviteExported22 = tL_chatInviteExported2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        cm6 cm6Var22 = cm6Var2;
+                        switch (b) {
+                            case 0:
+                                cm6Var22.getClass();
+                                if (tL_error2 == null) {
+                                    TLRPC.TL_chatInviteExported tL_chatInviteExported3 = (TLRPC.TL_chatInviteExported) tLObject2;
+                                    cm6Var22.e = tL_chatInviteExported3;
+                                    TLRPC.ChatFull chatFull = cm6Var22.d;
+                                    if (chatFull != null) {
+                                        chatFull.exported_invite = tL_chatInviteExported3;
+                                    }
+                                    if (cm6Var22.getParentActivity() != null) {
+                                        tL_chatInviteExported22.revoked = true;
+                                        ul6 l0 = cm6Var22.l0();
+                                        cm6Var22.k0.add(0, tL_chatInviteExported22);
+                                        cm6Var22.n0(l0);
+                                        ht2.v(null, 2131748839, d41.b0(cm6Var22), 2131624080, 36);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList = cm6Var22.j0;
+                                if (tL_error2 == null) {
+                                    if (tLObject2 instanceof TLRPC.TL_messages_exportedChatInviteReplaced) {
+                                        TLRPC.TL_messages_exportedChatInviteReplaced tL_messages_exportedChatInviteReplaced = (TLRPC.TL_messages_exportedChatInviteReplaced) tLObject2;
+                                        if (!cm6Var22.p0) {
+                                            cm6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
+                                        }
+                                        tL_chatInviteExported22.revoked = true;
+                                        ul6 l02 = cm6Var22.l0();
+                                        if (cm6Var22.p0 && cm6Var22.f == aec.h(cm6Var22.getAccountInstance().a).e()) {
+                                            arrayList.remove(tL_chatInviteExported22);
+                                            arrayList.add(0, (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite);
+                                        } else if (cm6Var22.e != null) {
+                                            cm6Var22.e = (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInviteReplaced.new_invite;
+                                        }
+                                        cm6Var22.k0.add(0, tL_chatInviteExported22);
+                                        cm6Var22.n0(l02);
+                                    } else {
+                                        cm6Var22.t0.b(tL_chatInviteExported22, tLObject2);
+                                        TLRPC.ChatFull chatFull2 = cm6Var22.d;
+                                        if (chatFull2 != null) {
+                                            int i = chatFull2.invitesCount - 1;
+                                            chatFull2.invitesCount = i;
+                                            if (i < 0) {
+                                                chatFull2.invitesCount = 0;
+                                            }
+                                            cm6Var22.getMessagesStorage().x1(cm6Var22.d.invitesCount, cm6Var22.n);
+                                        }
+                                    }
+                                    if (cm6Var22.getParentActivity() != null) {
+                                        ht2.v(null, 2131748839, d41.b0(cm6Var22), 2131624080, 36);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                cm6 cm6Var3 = this.b;
+                cm6Var3.getClass();
+                hm.c3(new aj6(cm6Var3, tL_error, this.c, (byte) 2));
+                return;
         }
-        if (obj == null || ol6.class != obj.getClass()) {
-            return false;
-        }
-        ol6 ol6Var = (ol6) obj;
-        if (Double.compare(ol6Var.d, this.d) == 0 && Double.compare(ol6Var.e, this.e) == 0 && Double.compare(ol6Var.f, this.f) == 0 && Double.compare(ol6Var.g, this.g) == 0 && Double.compare(ol6Var.h, this.h) == 0 && Double.compare(ol6Var.i, this.i) == 0 && Double.compare(ol6Var.a, this.a) == 0 && Double.compare(ol6Var.b, this.b) == 0 && Double.compare(ol6Var.c, this.c) == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (((((((((((((((((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)))) * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)))) * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)))) * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)))) * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)))) * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)))) * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)))) * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
-    }
-
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
-        }
-        if (equals(k)) {
-            return "Rotate 90°";
-        }
-        if (equals(l)) {
-            return "Rotate 180°";
-        }
-        if (equals(m)) {
-            return "Rotate 270°";
-        }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
     }
 }

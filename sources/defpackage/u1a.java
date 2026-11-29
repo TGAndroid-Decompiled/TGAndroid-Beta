@@ -1,75 +1,35 @@
 package defpackage;
+public final class u1a {
+    public static final u1a c = new u1a(0, 0);
+    public final long a;
+    public final long b;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class u1a implements TextWatcher {
-    public final ux9 a = new ux9(this, (byte) 8);
-    public final b2a b;
-
-    public u1a(b2a b2aVar) {
-        this.b = b2aVar;
+    public u1a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    public final void a() {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
-        b2a b2aVar = this.b;
-        String obj = b2aVar.X1.getText().toString();
-        tL_channelParticipantsSearch.q = obj;
-        a2a a2aVar = b2aVar.b2;
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = a2aVar.c;
-        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
-            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
-            z2 = false;
-        } else {
-            z = true;
-            z2 = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a2aVar.c = tL_channelParticipantsSearch;
-        if (z) {
-            if (z2) {
-                a2aVar.r = false;
-                if (a2aVar.n >= 0) {
-                    ConnectionsManager.getInstance(a2aVar.a).cancelRequest(a2aVar.n, true);
-                    a2aVar.n = -1;
-                }
-                a2aVar.f = false;
-                a2aVar.d.clear();
-                a2aVar.h = false;
-            } else {
-                a2aVar.r = true;
-                a2aVar.h = false;
+        if (obj != null && u1a.class == obj.getClass()) {
+            u1a u1aVar = (u1a) obj;
+            if (this.a == u1aVar.a && this.b == u1aVar.b) {
+                return true;
             }
-            a2aVar.b();
         }
-        l9c l9cVar = b2aVar.d2;
-        if (l9cVar != null) {
-            l9cVar.O(true);
-        }
+        return false;
     }
 
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        int length = editable.length();
-        ux9 ux9Var = this.a;
-        if (length <= 0) {
-            hl.r(ux9Var);
-            a();
-            return;
-        }
-        hl.r(ux9Var);
-        hl.d3(ux9Var, 300L);
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return ow6.p(sb, this.b, "]");
     }
 }

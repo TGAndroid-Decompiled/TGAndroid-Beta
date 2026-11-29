@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-public final class db implements fn7 {
+public final class db implements kp7 {
     public final int b;
     public final Runnable c;
     public final String d;
@@ -23,8 +23,8 @@ public final class db implements fn7 {
         if (!this.h) {
             this.h = true;
             int i = this.b;
-            jn7.f(i).b(this, jn7.V);
-            jn7.f(i).b(this, jn7.H1);
+            op7.f(i).b(this, op7.V);
+            op7.f(i).b(this, op7.H1);
             if (TextUtils.isEmpty(this.d)) {
                 d();
             }
@@ -36,7 +36,7 @@ public final class db implements fn7 {
         while (true) {
             ArrayList arrayList2 = this.a;
             if (i < arrayList2.size()) {
-                if (arrayList.contains(Integer.valueOf(((r47) arrayList2.get(i)).e1()))) {
+                if (arrayList.contains(Integer.valueOf(((s67) arrayList2.get(i)).e1()))) {
                     arrayList2.remove(i);
                     i--;
                 }
@@ -53,8 +53,8 @@ public final class db implements fn7 {
         }
         this.h = false;
         int i = this.b;
-        jn7.f(i).n(this, jn7.V);
-        jn7.f(i).n(this, jn7.H1);
+        op7.f(i).n(this, op7.V);
+        op7.f(i).n(this, op7.H1);
         ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
         this.n = false;
     }
@@ -65,7 +65,7 @@ public final class db implements fn7 {
         if (!this.n && !this.f) {
             this.n = true;
             int i2 = this.b;
-            long e = yac.h(i2).e();
+            long e = aec.h(i2).e();
             int i3 = 0;
             int i4 = Integer.MAX_VALUE;
             while (true) {
@@ -73,10 +73,10 @@ public final class db implements fn7 {
                 if (i3 >= arrayList.size()) {
                     break;
                 }
-                i4 = Math.min(i4, ((r47) arrayList.get(i3)).e1());
+                i4 = Math.min(i4, ((s67) arrayList.get(i3)).e1());
                 i3++;
             }
-            ls6 d0 = ls6.d0(i2);
+            iu6 d0 = iu6.d0(i2);
             if (arrayList.isEmpty()) {
                 i = 30;
             } else {
@@ -85,13 +85,13 @@ public final class db implements fn7 {
             if (i4 == Integer.MAX_VALUE) {
                 i4 = 0;
             }
-            d0.P0(e, i, i4, 0, 3, 0L, 1, this.e, 0, null, this.d);
+            d0.Q0(e, i, i4, 0, 3, 0L, 1, this.e, 0, null, this.d);
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = jn7.V;
+        int i3 = op7.V;
         ArrayList arrayList = this.a;
         if (i == i3) {
             if (((Integer) objArr[3]).intValue() == this.e) {
@@ -100,8 +100,8 @@ public final class db implements fn7 {
                 arrayList.addAll((ArrayList) objArr[2]);
                 this.c.run();
             }
-        } else if (i == jn7.H1) {
-            arrayList.add(0, (r47) objArr[0]);
+        } else if (i == op7.H1) {
+            arrayList.add(0, (s67) objArr[0]);
         }
     }
 }

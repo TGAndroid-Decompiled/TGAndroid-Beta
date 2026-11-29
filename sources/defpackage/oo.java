@@ -1,224 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.ActionMode;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.CheckedTextView;
-public final class oo extends CheckedTextView implements zsb {
-    public final po a;
-    public final lo b;
-    public final qq c;
-    public jp d;
+import android.os.Handler;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import java.util.ArrayList;
+public final class oo implements Choreographer.FrameCallback {
+    public final byte a;
+    public final Object b;
 
-    public oo(android.content.Context r8, android.util.AttributeSet r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oo.<init>(android.content.Context, android.util.AttributeSet):void");
-    }
-
-    private jp getEmojiTextViewHelper() {
-        jp jpVar = this.d;
-        if (jpVar == null) {
-            jp jpVar2 = new jp(this);
-            this.d = jpVar2;
-            return jpVar2;
-        }
-        return jpVar;
+    public oo(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        qq qqVar = this.c;
-        if (qqVar != null) {
-            qqVar.b();
-        }
-        lo loVar = this.b;
-        if (loVar != null) {
-            loVar.b();
-        }
-        po poVar = this.a;
-        if (poVar != null) {
-            poVar.b();
-        }
-    }
-
-    @Override
-    public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return c0f.d(super.getCustomSelectionActionModeCallback());
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        lo loVar = this.b;
-        if (loVar != null) {
-            return loVar.e();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        lo loVar = this.b;
-        if (loVar != null) {
-            return loVar.f();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCheckMarkTintList() {
-        po poVar = this.a;
-        if (poVar != null) {
-            return (ColorStateList) poVar.a;
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportCheckMarkTintMode() {
-        po poVar = this.a;
-        if (poVar != null) {
-            return (PorterDuff.Mode) poVar.b;
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportCompoundDrawablesTintList() {
-        return this.c.d();
-    }
-
-    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
-        return this.c.e();
-    }
-
-    @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        xqd.a(editorInfo, onCreateInputConnection, this);
-        return onCreateInputConnection;
-    }
-
-    @Override
-    public void setAllCaps(boolean z) {
-        super.setAllCaps(z);
-        getEmojiTextViewHelper().b(z);
-    }
-
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        lo loVar = this.b;
-        if (loVar != null) {
-            loVar.h();
-        }
-    }
-
-    @Override
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        lo loVar = this.b;
-        if (loVar != null) {
-            loVar.i(i);
-        }
-    }
-
-    @Override
-    public void setCheckMarkDrawable(Drawable drawable) {
-        super.setCheckMarkDrawable(drawable);
-        po poVar = this.a;
-        if (poVar != null) {
-            if (poVar.e) {
-                poVar.e = false;
+    public final void doFrame(long j) {
+        boolean z;
+        float f;
+        float min;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                po poVar = (po) ((p15) ((oz6) this.b).b).a;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                ArrayList arrayList = poVar.b;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    qsa qsaVar = (qsa) arrayList.get(i);
+                    if (qsaVar != null) {
+                        poa poaVar = poVar.a;
+                        Long l = (Long) poaVar.get(qsaVar);
+                        if (l != null) {
+                            if (l.longValue() < uptimeMillis2) {
+                                poaVar.remove(qsaVar);
+                            }
+                        }
+                        long j2 = qsaVar.i;
+                        if (j2 == 0) {
+                            qsaVar.i = uptimeMillis;
+                            qsaVar.g(qsaVar.b);
+                        } else {
+                            long j3 = uptimeMillis - j2;
+                            qsaVar.i = uptimeMillis;
+                            int i2 = (qsaVar.n > Float.MAX_VALUE ? 1 : (qsaVar.n == Float.MAX_VALUE ? 0 : -1));
+                            rsa rsaVar = qsaVar.m;
+                            if (i2 != 0) {
+                                double d = rsaVar.i;
+                                z = true;
+                                long j4 = j3 / 2;
+                                s1 c = rsaVar.c(qsaVar.b, qsaVar.a, j4);
+                                rsa rsaVar2 = qsaVar.m;
+                                rsaVar2.i = qsaVar.n;
+                                qsaVar.n = Float.MAX_VALUE;
+                                s1 c2 = rsaVar2.c(c.a, c.b, j4);
+                                f = c2.a;
+                                qsaVar.b = f;
+                                qsaVar.a = c2.b;
+                            } else {
+                                z = true;
+                                s1 c3 = rsaVar.c(qsaVar.b, qsaVar.a, j3);
+                                f = c3.a;
+                                qsaVar.b = f;
+                                qsaVar.a = c3.b;
+                            }
+                            float max = Math.max(f, qsaVar.h);
+                            qsaVar.b = max;
+                            qsaVar.b = Math.min(max, qsaVar.g);
+                            float f2 = qsaVar.a;
+                            rsa rsaVar3 = qsaVar.m;
+                            if (Math.abs(f2) < rsaVar3.e && Math.abs(min - ((float) rsaVar3.i)) < rsaVar3.d) {
+                                qsaVar.b = (float) qsaVar.m.i;
+                                qsaVar.a = 0.0f;
+                                z2 = z;
+                            } else {
+                                z2 = false;
+                            }
+                            float min2 = Math.min(qsaVar.b, qsaVar.g);
+                            qsaVar.b = min2;
+                            float max2 = Math.max(min2, qsaVar.h);
+                            qsaVar.b = max2;
+                            qsaVar.g(max2);
+                            if (z2) {
+                                qsaVar.e(false);
+                            }
+                        }
+                    }
+                }
+                if (poVar.e) {
+                    for (int size = arrayList.size() - 1; size >= 0; size--) {
+                        if (arrayList.get(size) == null) {
+                            arrayList.remove(size);
+                        }
+                    }
+                    poVar.e = false;
+                }
+                if (arrayList.size() > 0) {
+                    oz6 oz6Var = poVar.d;
+                    if (oz6Var == null) {
+                        oz6Var = new oz6(poVar.c);
+                        poVar.d = oz6Var;
+                    }
+                    ((Choreographer) oz6Var.c).postFrameCallback((oo) oz6Var.d);
+                    return;
+                }
                 return;
-            }
-            poVar.e = true;
-            poVar.b();
+            default:
+                gqb gqbVar = ((iqb) this.b).a;
+                if (gqbVar != null) {
+                    Handler handler = gqbVar.getHandler();
+                    if (handler != null && gqbVar.b.get()) {
+                        handler.sendMessage(handler.obtainMessage(0));
+                    }
+                    if (((iqb) this.b).a.T) {
+                        Choreographer.getInstance().postFrameCallback(this);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
-        qq qqVar = this.c;
-        if (qqVar != null) {
-            qqVar.b();
-        }
-    }
-
-    @Override
-    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
-        qq qqVar = this.c;
-        if (qqVar != null) {
-            qqVar.b();
-        }
-    }
-
-    @Override
-    public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(c0f.e(callback, this));
-    }
-
-    public void setEmojiCompatEnabled(boolean z) {
-        getEmojiTextViewHelper().c(z);
-    }
-
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        lo loVar = this.b;
-        if (loVar != null) {
-            loVar.m(colorStateList);
-        }
-    }
-
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        lo loVar = this.b;
-        if (loVar != null) {
-            loVar.n(mode);
-        }
-    }
-
-    public void setSupportCheckMarkTintList(ColorStateList colorStateList) {
-        po poVar = this.a;
-        if (poVar != null) {
-            poVar.a = colorStateList;
-            poVar.c = true;
-            poVar.b();
-        }
-    }
-
-    public void setSupportCheckMarkTintMode(PorterDuff.Mode mode) {
-        po poVar = this.a;
-        if (poVar != null) {
-            poVar.b = mode;
-            poVar.d = true;
-            poVar.b();
-        }
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
-        qq qqVar = this.c;
-        qqVar.l(colorStateList);
-        qqVar.b();
-    }
-
-    @Override
-    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
-        qq qqVar = this.c;
-        qqVar.m(mode);
-        qqVar.b();
-    }
-
-    @Override
-    public final void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
-        qq qqVar = this.c;
-        if (qqVar != null) {
-            qqVar.g(context, i);
-        }
-    }
-
-    @Override
-    public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(yqd.a(getContext(), i));
     }
 }

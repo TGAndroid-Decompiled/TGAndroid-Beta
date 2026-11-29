@@ -1,96 +1,31 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class mi9 {
-    public final mk0 a;
-    public final int b;
-    public final pi9 c;
+import android.content.Context;
+import android.view.View;
+public final class mi9 extends dbc {
+    public static final int b = 0;
 
-    public mi9(pi9 pi9Var, mk0 mk0Var, int i) {
-        this.c = pi9Var;
-        this.a = mk0Var;
-        this.b = i;
+    static {
+        dbc.h(new dbc());
     }
 
-    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
-        TL_iv.pageBlockButtonRow d;
-        boolean z;
-        TL_keyboard.PageButton pageButton;
-        if (!TextUtils.isEmpty(str) && dj9.c(inlineButtonType) && (d = d()) != null) {
-            int i = this.b;
-            if (i >= 0 && i < d.buttons.size()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z || d.buttons.size() < 8) {
-                pi9 pi9Var = this.c;
-                ch9 ch9Var = pi9Var.R3;
-                if (ch9Var != null) {
-                    ch9Var.d();
-                }
-                if (z) {
-                    pageButton = d.buttons.get(i);
-                } else {
-                    pageButton = new TL_keyboard.PageButton();
-                }
-                pageButton.text = mm9.f(str);
-                pageButton.type = inlineButtonType;
-                if (pageButton.style == null) {
-                    pageButton.style = new TL_keyboard.RichButtonStyle();
-                }
-                if (!z) {
-                    d.buttons.add(pageButton);
-                }
-                pi9Var.g3.O(false);
-                ch9 ch9Var2 = pi9Var.R3;
-                if (ch9Var2 != null) {
-                    ch9Var2.h();
-                }
-                pi9Var.p3.onContentChanged();
-            }
-        }
+    @Override
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        ni9 ni9Var = (ni9) view;
+        ml0 ml0Var = (ml0) ebcVar.H;
+        ni9Var.a = ml0Var;
+        ni9Var.w = (fk9) ebcVar.I;
+        ni9Var.x = nd6.a0;
+        ni9Var.c(ml0Var);
     }
 
-    public final void b() {
-        int i;
-        TL_iv.pageBlockButtonRow d = d();
-        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
-            pi9 pi9Var = this.c;
-            ch9 ch9Var = pi9Var.R3;
-            if (ch9Var != null) {
-                ch9Var.d();
-            }
-            d.buttons.remove(i);
-            pi9Var.g3.O(false);
-            ch9 ch9Var2 = pi9Var.R3;
-            if (ch9Var2 != null) {
-                ch9Var2.h();
-            }
-            pi9Var.p3.onContentChanged();
-        }
+    @Override
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        return new ni9(context, wqbVar);
     }
 
-    public final boolean c() {
-        int i;
-        TL_iv.pageBlockButtonRow d = d();
-        if (d != null && (i = this.b) >= 0 && i < d.buttons.size()) {
-            return true;
-        }
+    @Override
+    public final boolean f() {
         return false;
-    }
-
-    public final TL_iv.pageBlockButtonRow d() {
-        mk0 mk0Var = this.a;
-        if (mk0Var != null) {
-            TL_iv.PageBlock pageBlock = mk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                return (TL_iv.pageBlockButtonRow) pageBlock;
-            }
-            return null;
-        }
-        return null;
     }
 }

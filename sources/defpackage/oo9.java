@@ -1,37 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-public final class oo9 extends CameraView {
-    public final Path a;
-    public final qo9 b;
+import android.view.View;
+import android.view.ViewGroup;
+public final class oo9 extends ViewGroup {
+    public final int a;
+    public final po9 b;
 
-    public oo9(qo9 qo9Var, Context context) {
-        super(context, true, false);
-        this.b = qo9Var;
-        this.a = new Path();
+    public oo9(po9 po9Var, Context context) {
+        super(context);
+        this.b = po9Var;
+        this.a = hm.L(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        Path path = this.a;
-        path.rewind();
-        path.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(path);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ro9 ro9Var = this.b.w;
+        int measuredWidth = ro9Var.getMeasuredWidth();
+        int measuredHeight = ro9Var.getMeasuredHeight();
+        int i5 = this.a;
+        ro9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
     @Override
-    public final void receivedAmplitude(double d) {
-        ((xb1) this.b).G.setAmplitude(d);
-    }
-
-    @Override
-    public final boolean square() {
-        return true;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        ro9 ro9Var = this.b.w;
+        ro9Var.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
+        int measuredWidth = ro9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), ro9Var.getMeasuredHeight());
     }
 }

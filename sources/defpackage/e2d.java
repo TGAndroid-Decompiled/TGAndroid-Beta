@@ -1,44 +1,55 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
-public class e2d extends d2d {
-    public e2d(l2d l2dVar, WindowInsets windowInsets) {
-        super(l2dVar, windowInsets);
+import java.util.ArrayList;
+public abstract class e2d extends Thread {
+    public final y1d a;
+
+    public e2d(String str, y1d y1dVar, int i) {
+        super(str);
+        this.a = y1dVar;
     }
 
-    @Override
-    public l2d a() {
-        return l2d.h(null, this.c.consumeDisplayCutout());
-    }
+    public abstract void a();
 
     @Override
-    public cp3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    public final void run() {
+        bj4 bj4Var = this.a.d;
+        int i = 0;
+        if (bj4Var != null) {
+            ArrayList arrayList = (ArrayList) bj4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                l55 l55Var = (l55) obj;
+                try {
+                    try {
+                        l55Var.getClass();
+                    } catch (Throwable unused) {
+                        l55Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
+            }
         }
-        return new cp3(displayCutout);
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        a();
+        if (bj4Var != null) {
+            ArrayList arrayList2 = (ArrayList) bj4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                l55 l55Var2 = (l55) obj2;
+                try {
+                    try {
+                        l55Var2.getClass();
+                    } catch (Throwable unused3) {
+                        l55Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
         }
-        if (!(obj instanceof e2d)) {
-            return false;
-        }
-        e2d e2dVar = (e2d) obj;
-        if (Objects.equals(this.c, e2dVar.c) && Objects.equals(this.g, e2dVar.g) && c2d.B(this.h, e2dVar.h)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public int hashCode() {
-        return this.c.hashCode();
     }
 }

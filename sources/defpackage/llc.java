@@ -1,38 +1,60 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class llc implements RequestDelegate {
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class llc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final VoIPService b;
-    public final long c;
-    public final HashSet d;
-    public final AtomicInteger e;
-    public final int f;
-    public final String g;
+    public final xlc b;
 
-    public llc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+    public llc(xlc xlcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+        this.b = xlcVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xlc xlcVar = this.b;
+        switch (b) {
             case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                xlcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = xlcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (xlcVar.E) {
+                        xlcVar.G(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        View view2 = viewArr[0];
+                        xlcVar.G(view2, (-view2.getMeasuredWidth()) * floatValue);
+                    } else {
+                        xlcVar.G(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        View view3 = viewArr[0];
+                        xlcVar.G(view3, view3.getMeasuredWidth() * floatValue);
+                    }
+                    xlcVar.c = floatValue;
+                    xlcVar.y(true);
+                    nlc nlcVar = xlcVar.N;
+                    if (nlcVar != null) {
+                        nlcVar.w.invalidate();
+                        xlcVar.N.w.j1();
+                        xlcVar.N.invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                xlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                xlcVar.O.onAnimationUpdate(valueAnimator);
+                xlcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xlcVar.N.w.j1();
+                xlcVar.N.invalidate();
                 return;
             default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                xlcVar.getClass();
+                xlcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 return;
         }
     }

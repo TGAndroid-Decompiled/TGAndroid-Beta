@@ -1,45 +1,37 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-public class li5 extends k73 {
-    public final byte b;
+import android.os.SystemClock;
+import java.util.List;
+public final class li5 extends wh0 {
+    public int h;
 
-    public li5(java.io.IOException r2, int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.li5.<init>(java.io.IOException, int, int):void");
-    }
-
-    public static li5 a(IOException iOException, int i) {
-        int i2;
-        String message = iOException.getMessage();
-        if (iOException instanceof SocketTimeoutException) {
-            i2 = 2002;
-        } else if (iOException instanceof InterruptedIOException) {
-            i2 = 1004;
-        } else if (message != null && jrd.c(message).matches("cleartext.*not permitted.*")) {
-            i2 = 2007;
-        } else {
-            i2 = 2001;
+    @Override
+    public final void b(long j, long j2, long j3, List list, eo6[] eo6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
         }
-        if (i2 == 2007) {
-            return new li5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
         }
-        return new li5(iOException, i2, i);
+        okb.c();
     }
 
-    public li5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override
+    public final int d() {
+        return this.h;
     }
 
-    public li5() {
-        super(2008);
-        this.b = (byte) 1;
+    @Override
+    public final int o() {
+        return 0;
     }
 
-    public li5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    @Override
+    public final Object r() {
+        return null;
     }
 }

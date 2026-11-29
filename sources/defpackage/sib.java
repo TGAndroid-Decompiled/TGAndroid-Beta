@@ -1,326 +1,189 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.util.Log;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 public final class sib {
-    public uib a;
-    public rib b;
-    public TL_iv.pageTableCell c;
-    public final int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
+    public CharSequence A;
+    public CharSequence B;
+    public final tib E;
+    public final Menu a;
+    public boolean h;
     public int i;
     public int j;
-    public int k;
-    public int l;
+    public CharSequence k;
+    public CharSequence l;
     public int m;
-    public int n;
+    public char n;
     public int o;
-    public int p;
+    public char p;
     public int q;
-    public int r = -1;
-    public final zib s;
+    public int r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public String x;
+    public String y;
+    public i47 z;
+    public ColorStateList C = null;
+    public PorterDuff.Mode D = null;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public int e = 0;
+    public boolean f = true;
+    public boolean g = true;
 
-    public sib(zib zibVar, int i) {
-        this.s = zibVar;
-        this.d = i;
+    public sib(tib tibVar, Menu menu) {
+        this.E = tibVar;
+        this.a = menu;
     }
 
-    public final void a(Canvas canvas, View view, boolean z) {
-        boolean z2;
-        boolean z3;
-        int i;
-        Paint paint;
-        Paint paint2;
-        int i2;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        RectF rectF;
-        int i3;
-        int i4;
-        amb ambVar;
-        Canvas canvas2 = canvas;
-        if (this.c != null) {
-            int i5 = this.p + this.k;
-            zib zibVar = this.s;
-            int i6 = zibVar.E;
-            Path path = zibVar.M;
-            float[] fArr = zibVar.O;
-            yib yibVar = zibVar.P;
-            RectF rectF2 = zibVar.N;
-            boolean z4 = false;
-            if (i5 == i6) {
-                z2 = true;
+    public final Object a(String str, Class[] clsArr, Object[] objArr) {
+        try {
+            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
+            constructor.setAccessible(true);
+            return constructor.newInstance(objArr);
+        } catch (Exception e) {
+            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+            return null;
+        }
+    }
+
+    public final void b(MenuItem menuItem) {
+        boolean z;
+        tib tibVar = this.E;
+        Context context = tibVar.c;
+        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
+        boolean z2 = false;
+        if (this.r >= 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
+        int i = this.v;
+        if (i >= 0) {
+            menuItem.setShowAsAction(i);
+        }
+        if (this.y != null) {
+            if (!context.isRestricted()) {
+                Object obj = tibVar.d;
+                if (obj == null) {
+                    obj = tib.a(context);
+                    tibVar.d = obj;
+                }
+                String str = this.y;
+                rib ribVar = new rib();
+                ribVar.b = obj;
+                Class<?> cls = obj.getClass();
+                try {
+                    ribVar.c = cls.getMethod(str, rib.d);
+                    menuItem.setOnMenuItemClickListener(ribVar);
+                } catch (Exception e) {
+                    StringBuilder p = um8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
+                    p.append(cls.getName());
+                    InflateException inflateException = new InflateException(p.toString());
+                    inflateException.initCause(e);
+                    throw inflateException;
+                }
             } else {
-                z2 = false;
+                okb.g("The android:onClick attribute cannot be used within a restricted context");
+                return;
             }
-            if (this.q + this.l == zibVar.F) {
-                z3 = true;
+        }
+        if (this.r >= 2) {
+            if (menuItem instanceof h47) {
+                h47 h47Var = (h47) menuItem;
+                h47Var.x = (h47Var.x & (-5)) | 4;
+            } else if (menuItem instanceof l47) {
+                l47 l47Var = (l47) menuItem;
+                uib uibVar = l47Var.c;
+                try {
+                    Method method = l47Var.d;
+                    if (method == null) {
+                        method = uibVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
+                        l47Var.d = method;
+                    }
+                    method.invoke(uibVar, Boolean.TRUE);
+                } catch (Exception e2) {
+                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+                }
+            }
+        }
+        String str2 = this.x;
+        if (str2 != null) {
+            menuItem.setActionView((View) a(str2, tib.e, tibVar.a));
+            z2 = true;
+        }
+        int i2 = this.w;
+        if (i2 > 0) {
+            if (!z2) {
+                menuItem.setActionView(i2);
             } else {
-                z3 = false;
-            }
-            int L = hl.L(8.0f);
-            boolean z5 = this.c.header;
-            if (z5 || (zibVar.I && this.a.a.b.a % 2 == 0)) {
-                int i7 = this.p;
-                if (i7 == 0 && this.q == 0) {
-                    float f5 = L;
-                    fArr[1] = f5;
-                    fArr[0] = f5;
-                    z4 = true;
-                } else {
-                    fArr[1] = 0.0f;
-                    fArr[0] = 0.0f;
-                }
-                if (z2 && this.q == 0) {
-                    float f6 = L;
-                    fArr[3] = f6;
-                    fArr[2] = f6;
-                    z4 = true;
-                } else {
-                    fArr[3] = 0.0f;
-                    fArr[2] = 0.0f;
-                }
-                if (z2 && z3) {
-                    float f7 = L;
-                    fArr[5] = f7;
-                    fArr[4] = f7;
-                    z4 = true;
-                } else {
-                    fArr[5] = 0.0f;
-                    fArr[4] = 0.0f;
-                }
-                if (i7 == 0 && z3) {
-                    float f8 = L;
-                    fArr[7] = f8;
-                    fArr[6] = f8;
-                    z4 = true;
-                } else {
-                    fArr[7] = 0.0f;
-                    fArr[6] = 0.0f;
-                }
-                if (z4) {
-                    rectF2.set(i7, this.q, i7 + this.k, i + this.l);
-                    path.reset();
-                    path.addRoundRect(rectF2, fArr, Path.Direction.CW);
-                    if (this.c.header) {
-                        canvas2.drawPath(path, yibVar.getHeaderPaint());
-                    } else {
-                        canvas2.drawPath(path, yibVar.getStripPaint());
-                    }
-                } else {
-                    int i8 = this.q;
-                    int i9 = this.k;
-                    if (z5) {
-                        canvas2.drawRect(i7, i8, i7 + i9, i8 + this.l, yibVar.getHeaderPaint());
-                        canvas2 = canvas;
-                    } else {
-                        canvas2 = canvas;
-                        canvas2.drawRect(i7, i8, i7 + i9, this.l + i8, yibVar.getStripPaint());
-                    }
-                }
-            }
-            if (z && this.b != null) {
-                canvas2.save();
-                canvas2.translate(b(), c());
-                if (this.r >= 0 && (ambVar = zibVar.a) != null) {
-                    ambVar.Y(canvas2, (zlb) zibVar.getParent().getParent(), this.r);
-                }
-                this.b.d(canvas2, view);
-                canvas2.restore();
-            }
-            if (zibVar.H) {
-                Paint linePaint = yibVar.getLinePaint();
-                Paint linePaint2 = yibVar.getLinePaint();
-                float strokeWidth = linePaint.getStrokeWidth() / 2.0f;
-                float strokeWidth2 = linePaint2.getStrokeWidth() / 2.0f;
-                int i10 = this.p;
-                int i11 = this.q;
-                int i12 = this.l;
-                if (i10 == 0) {
-                    float f9 = i11;
-                    float f10 = i12 + i11;
-                    if (i11 == 0) {
-                        f9 += L;
-                    }
-                    float f11 = f9;
-                    if (f10 == zibVar.F) {
-                        f10 -= L;
-                    }
-                    float f12 = i10 + strokeWidth;
-                    canvas2.drawLine(f12, f11, f12, f10, linePaint);
-                    paint = linePaint;
-                    paint2 = linePaint2;
-                } else {
-                    paint = linePaint;
-                    float f13 = i10 - strokeWidth2;
-                    paint2 = linePaint2;
-                    canvas.drawLine(f13, i11, f13, i11 + i12, paint2);
-                }
-                int i13 = this.q;
-                int i14 = this.p;
-                int i15 = this.k;
-                if (i13 == 0) {
-                    float f14 = i14;
-                    float f15 = i15 + i14;
-                    if (i14 == 0) {
-                        f14 += L;
-                    }
-                    float f16 = f14;
-                    if (f15 == zibVar.E) {
-                        f15 -= L;
-                    }
-                    float f17 = f15;
-                    float f18 = i13 + strokeWidth;
-                    canvas.drawLine(f16, f18, f17, f18, paint);
-                } else {
-                    float f19 = i13 - strokeWidth2;
-                    canvas.drawLine(i14, f19, i15 + i14, f19, paint2);
-                }
-                if (z2 && (i2 = this.q) == 0) {
-                    f = i2 + L;
-                } else {
-                    i2 = this.q;
-                    f = i2 - strokeWidth;
-                }
-                float f20 = f;
-                if (z2 && z3) {
-                    f2 = (i2 + this.l) - L;
-                } else {
-                    f2 = (i2 + this.l) - strokeWidth;
-                }
-                float f21 = (this.p + this.k) - strokeWidth;
-                Paint paint3 = paint;
-                canvas.drawLine(f21, f20, f21, f2, paint3);
-                int i16 = this.p;
-                if (i16 == 0 && z3) {
-                    f3 = i16 + L;
-                } else {
-                    f3 = i16 - strokeWidth;
-                }
-                if (z2 && z3) {
-                    f4 = (i16 + this.k) - L;
-                } else {
-                    f4 = (i16 + this.k) - strokeWidth;
-                }
-                float f22 = (this.q + this.l) - strokeWidth;
-                canvas.drawLine(f3, f22, f4, f22, paint3);
-                int i17 = this.p;
-                if (i17 == 0 && (i4 = this.q) == 0) {
-                    float f23 = i17 + strokeWidth;
-                    float f24 = i4 + strokeWidth;
-                    float f25 = L << 1;
-                    rectF2.set(f23, f24, f23 + f25, f25 + f24);
-                    rectF = rectF2;
-                    canvas.drawArc(rectF, -180.0f, 90.0f, false, paint3);
-                } else {
-                    rectF = rectF2;
-                }
-                if (z2 && (i3 = this.q) == 0) {
-                    float f26 = (this.p + this.k) - strokeWidth;
-                    float f27 = L << 1;
-                    float f28 = i3 + strokeWidth;
-                    rectF.set(f26 - f27, f28, f26, f27 + f28);
-                    canvas.drawArc(rectF, 0.0f, -90.0f, false, paint3);
-                }
-                int i18 = this.p;
-                if (i18 == 0 && z3) {
-                    float f29 = i18 + strokeWidth;
-                    float f30 = (this.q + this.l) - strokeWidth;
-                    float f31 = L << 1;
-                    rectF.set(f29, f30 - f31, f31 + f29, f30);
-                    canvas.drawArc(rectF, 180.0f, -90.0f, false, paint3);
-                }
-                if (z2 && z3) {
-                    float f32 = (this.p + this.k) - strokeWidth;
-                    float f33 = L << 1;
-                    float f34 = (this.q + this.l) - strokeWidth;
-                    rectF.set(f32 - f33, f34 - f33, f32, f34);
-                    canvas.drawArc(rectF, 0.0f, 90.0f, false, paint3);
-                }
+                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
             }
         }
-    }
-
-    public final int b() {
-        return this.p + this.g;
-    }
-
-    public final int c() {
-        return this.q + this.h;
-    }
-
-    public final void d(int r4, int r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sib.d(int, int, boolean):void");
-    }
-
-    public final void e(rib ribVar) {
-        Layout layout;
-        int min;
-        this.b = ribVar;
-        if (ribVar != null) {
-            layout = ribVar.a();
-        } else {
-            layout = null;
-        }
-        if (layout != null) {
-            this.e = 0;
-            this.i = 0;
-            int lineCount = layout.getLineCount();
-            for (int i = 0; i < lineCount; i++) {
-                float lineLeft = layout.getLineLeft(i);
-                if (i == 0) {
-                    min = (int) Math.ceil(lineLeft);
-                } else {
-                    min = Math.min(this.i, (int) Math.ceil(lineLeft));
-                }
-                this.i = min;
-                this.e = (int) Math.ceil(Math.max(layout.getLineWidth(i), this.e));
+        i47 i47Var = this.z;
+        if (i47Var != null) {
+            if (menuItem instanceof uib) {
+                ((uib) menuItem).a(i47Var);
+            } else {
+                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
             }
-            this.f = layout.getHeight();
-            return;
         }
-        this.i = 0;
-        this.e = 0;
-        this.f = 0;
-    }
-
-    public final void f() {
-        int i = -this.i;
-        this.g = i;
-        TL_iv.pageTableCell pagetablecell = this.c;
-        boolean z = pagetablecell.align_right;
-        zib zibVar = this.s;
-        if (z) {
-            this.g = ((this.k - this.e) - zibVar.w) + i;
-        } else if (pagetablecell.align_center) {
-            this.g = Math.round((this.k - this.e) / 2.0f) + i;
-        } else {
-            this.g = i + zibVar.w;
+        CharSequence charSequence = this.A;
+        boolean z3 = menuItem instanceof uib;
+        if (z3) {
+            ((uib) menuItem).setContentDescription(charSequence);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            i10.l(menuItem, charSequence);
         }
-    }
-
-    public final void g() {
-        TL_iv.pageTableCell pagetablecell = this.c;
-        if (pagetablecell.valign_middle) {
-            this.h = (this.l - this.f) / 2;
-            return;
+        CharSequence charSequence2 = this.B;
+        if (z3) {
+            ((uib) menuItem).setTooltipText(charSequence2);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            i10.p(menuItem, charSequence2);
         }
-        boolean z = pagetablecell.valign_bottom;
-        zib zibVar = this.s;
-        if (z) {
-            this.h = (this.l - this.f) - zibVar.s;
-        } else {
-            this.h = zibVar.r;
+        char c = this.n;
+        int i3 = this.o;
+        if (z3) {
+            ((uib) menuItem).setAlphabeticShortcut(c, i3);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            i10.k(menuItem, c, i3);
+        }
+        char c2 = this.p;
+        int i4 = this.q;
+        if (z3) {
+            ((uib) menuItem).setNumericShortcut(c2, i4);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            i10.o(menuItem, c2, i4);
+        }
+        PorterDuff.Mode mode = this.D;
+        if (mode != null) {
+            if (z3) {
+                ((uib) menuItem).setIconTintMode(mode);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                i10.n(menuItem, mode);
+            }
+        }
+        ColorStateList colorStateList = this.C;
+        if (colorStateList != null) {
+            if (z3) {
+                ((uib) menuItem).setIconTintList(colorStateList);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                i10.m(menuItem, colorStateList);
+            }
         }
     }
 }

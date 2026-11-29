@@ -1,27 +1,39 @@
 package defpackage;
-
-import android.content.Context;
-import java.util.ArrayList;
-public final class ezb extends rzb {
-    public final tzb p3;
-
-    public ezb(tzb tzbVar, Context context) {
-        super(tzbVar, context);
-        this.p3 = tzbVar;
+public enum ezb extends szb {
+    public ezb() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
     @Override
-    public final boolean T0() {
-        ArrayList arrayList = this.p3.b;
-        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((kzb) arrayList.get(0)).c == null || ((kzb) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
-            return false;
+    public final void c(cxb cxbVar, il1 il1Var) {
+        char d = il1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    nxb nxbVar = szb.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            cxbVar.m(this);
+                            cxbVar.c = szb.D0;
+                            return;
+                        }
+                        cxbVar.l(this);
+                        cxbVar.j();
+                        cxbVar.c = nxbVar;
+                        return;
+                    }
+                    cxbVar.j();
+                    cxbVar.c = nxbVar;
+                    return;
+                }
+                cxbVar.m(this);
+                cxbVar.c = szb.B0;
+                return;
+            }
+            cxbVar.m(this);
+            cxbVar.c = szb.A0;
+            return;
         }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.p3.z0();
+        cxbVar.c = szb.x0;
     }
 }

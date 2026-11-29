@@ -1,11 +1,12 @@
 package defpackage;
+public final class on5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public interface on5 {
-    void r(ImageReceiver imageReceiver);
-
-    void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
-
-    void z(int i, Drawable drawable);
+    public on5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+    }
 }

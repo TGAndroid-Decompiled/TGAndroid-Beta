@@ -1,12 +1,9 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class er7 {
-    public final byte a;
-    public final ByteBuffer b;
-
-    public er7(int i, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = byteBuffer;
+import android.graphics.ImageDecoder;
+public final class er7 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new Object());
     }
 }

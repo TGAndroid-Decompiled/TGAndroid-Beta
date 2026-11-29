@@ -1,43 +1,44 @@
 package defpackage;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class gwe {
-    public static final int a(int i, int i2, int i3) {
-        if (i3 > 0) {
-            if (i < i2) {
-                int i4 = i2 % i3;
-                if (i4 < 0) {
-                    i4 += i3;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
                 }
-                int i5 = i % i3;
-                if (i5 < 0) {
-                    i5 += i3;
-                }
-                int i6 = (i4 - i5) % i3;
-                if (i6 < 0) {
-                    i6 += i3;
-                }
-                return i2 - i6;
+                throw fxe.a();
             }
-        } else if (i3 < 0) {
-            if (i > i2) {
-                int i7 = -i3;
-                int i8 = i % i7;
-                if (i8 < 0) {
-                    i8 += i7;
-                }
-                int i9 = i2 % i7;
-                if (i9 < 0) {
-                    i9 += i7;
-                }
-                int i10 = (i8 - i9) % i7;
-                if (i10 < 0) {
-                    i10 += i7;
-                }
-                return i10 + i2;
-            }
-        } else {
-            lq5.j("Step is zero.");
-            return 0;
+            throw fxe.b();
+        } catch (fxe e) {
+            throw new IllegalArgumentException(e);
         }
-        return i2;
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static nve b(Object obj, Object obj2) {
+        nve nveVar = (nve) ((qle) obj);
+        jve jveVar = (jve) nveVar.d(5);
+        jveVar.a(nveVar);
+        qle qleVar = (qle) obj2;
+        if (jveVar.a.getClass().isInstance(qleVar)) {
+            jveVar.a((nve) qleVar);
+            return jveVar.e();
+        }
+        no5.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

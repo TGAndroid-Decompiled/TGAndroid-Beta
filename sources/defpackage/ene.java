@@ -1,11 +1,6 @@
 package defpackage;
-public final class ene {
-    public static final e2a a;
+public abstract class ene {
+    public abstract void a(Throwable th);
 
-    static {
-        int i = dnd.r;
-        Object[] objArr = jqd.F;
-        new qrd("FIDO");
-        a = new e2a(Boolean.FALSE);
-    }
+    public abstract void b(nba nbaVar);
 }

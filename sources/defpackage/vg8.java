@@ -1,45 +1,49 @@
 package defpackage;
-public final class vg8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
 
-    public vg8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.webrtc.EglBase;
+import org.webrtc.EglRenderer;
+import org.webrtc.GlRectDrawer;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class vg8 implements VideoSink {
+    public final EglRenderer a;
+    public SurfaceTexture b;
+    public boolean c;
+
+    public vg8(yg8 yg8Var) {
+        EglRenderer eglRenderer = new EglRenderer("pip-egl");
+        this.a = eglRenderer;
+        eglRenderer.init(VideoCapturerDevice.getEglBase().getEglBaseContext(), EglBase.CONFIG_PLAIN, new GlRectDrawer());
+        yg8Var.setSurfaceTextureListener(new rt5(this, (byte) 1));
+        SurfaceTexture surfaceTexture = yg8Var.getSurfaceTexture();
+        if (surfaceTexture != null && yg8Var.a != null) {
+            int width = yg8Var.getWidth();
+            int height = yg8Var.getHeight();
+            if (!this.c && this.b != surfaceTexture) {
+                this.b = surfaceTexture;
+                if (width > 0 && height > 0) {
+                    eglRenderer.setLayoutAspectRatio(width / height);
+                }
+                eglRenderer.createEglSurface(surfaceTexture);
+            }
+        }
     }
 
-    public final float a(vg8 vg8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - vg8Var.c, 2.0d) + Math.pow(this.b - vg8Var.b, 2.0d) + Math.pow(this.a - vg8Var.a, 2.0d));
+    public final void a() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        this.a.release();
+        this.b = null;
     }
 
-    public final vg8 b(vg8 vg8Var) {
-        return new vg8((this.a + vg8Var.a) * 0.5d, (this.b + vg8Var.b) * 0.5d, (this.c + vg8Var.c) * 0.5d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        if (!this.c) {
+            this.a.onFrame(videoFrame);
         }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vg8)) {
-            return false;
-        }
-        vg8 vg8Var = (vg8) obj;
-        if (this.a != vg8Var.a || this.b != vg8Var.b || this.c != vg8Var.c) {
-            return false;
-        }
-        return true;
-    }
-
-    public vg8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
     }
 }

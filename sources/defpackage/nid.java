@@ -1,11 +1,9 @@
 package defpackage;
 public abstract class nid {
-    public static final a94 a;
-    public static final a94[] b;
+    public static final jh5 a = new jh5((byte) 18);
 
-    static {
-        a94 a94Var = new a94("moduleinstall", 7L);
-        a = a94Var;
-        b = new a94[]{a94Var};
+    public static final void a(my5 my5Var, hba hbaVar) {
+        hbaVar.getClass();
+        pt5.a(hbaVar.e(), ugb.b);
     }
 }

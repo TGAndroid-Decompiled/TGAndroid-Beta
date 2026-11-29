@@ -1,72 +1,84 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-public final class mk8 extends in {
-    public final byte s;
-    public final ok8 w;
+import android.graphics.Rect;
+import android.view.View;
+public final class mk8 extends xj8 {
+    public final io d;
+    public final v49 e;
+    public final fn0 f;
+    public float h;
 
-    public mk8(ok8 ok8Var, Context context, byte b) {
-        super(context, true, true, true);
-        this.s = b;
-        this.w = ok8Var;
+    public mk8(View view, wqb wqbVar) {
+        super(wqbVar);
+        v49 v49Var = new v49(view);
+        this.e = v49Var;
+        v49Var.d(null, true, false);
+        v49Var.t = 650.0f;
+        v49Var.e(false, 0.69f);
+        v49Var.p.setStrokeWidth(hm.L(1.5f));
+        this.f = new fn0(260L, view, r53.h);
+        io ioVar = new io(true, false, false);
+        this.d = ioVar;
+        ioVar.x(hm.o());
+        ioVar.w(hm.L(13.0f));
+        ioVar.b = 17;
+        int v0 = brb.v0(brb.i6, wqbVar);
+        if (this.b != v0) {
+            brb.F1(this.a, v0, false);
+            this.b = v0;
+        }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        ok8 ok8Var = this.w;
-        switch (b) {
-            case 0:
-                if (ok8Var.P > 0.0f) {
-                    if (ok8Var.O == null) {
-                        ok8Var.O = new di2(ok8Var.f.getTextColor());
-                    }
-                    int L = (int) ((1.0f - ok8Var.P) * hl.L(24.0f));
-                    ok8Var.O.setBounds(0, L, getWidth(), getHeight() + L);
-                    ok8Var.O.setAlpha((int) (ok8Var.P * 255.0f));
-                    ok8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f = ok8Var.P;
-                if (f < 1.0f) {
-                    if (f != 0.0f) {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (ok8Var.P * hl.L(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (ok8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        return;
-                    }
-                    super.onDraw(canvas);
-                    return;
-                }
-                return;
-            default:
-                if (ok8Var.P > 0.0f) {
-                    if (ok8Var.O == null) {
-                        ok8Var.O = new di2(ok8Var.f.getTextColor());
-                    }
-                    int L2 = (int) ((1.0f - ok8Var.P) * hl.L(24.0f));
-                    ok8Var.O.setBounds(0, L2, getWidth(), getHeight() + L2);
-                    ok8Var.O.setAlpha((int) (ok8Var.P * 255.0f));
-                    ok8Var.O.draw(canvas);
-                    invalidate();
-                }
-                float f2 = ok8Var.P;
-                if (f2 < 1.0f) {
-                    if (f2 != 0.0f) {
-                        canvas.save();
-                        canvas.translate(0.0f, (int) (ok8Var.P * hl.L(-24.0f)));
-                        canvas.scale(1.0f, 1.0f - (ok8Var.P * 0.4f));
-                        super.onDraw(canvas);
-                        canvas.restore();
-                        return;
-                    }
-                    super.onDraw(canvas);
-                    return;
-                }
-                return;
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        this.d.C = i;
+    }
+
+    public final float b() {
+        return this.f.e;
+    }
+
+    public final void c(int i) {
+        this.d.u(i);
+        this.e.o = i;
+    }
+
+    public final void d(float f) {
+        if (this.h != f) {
+            this.h = f;
+            Rect bounds = getBounds();
+            int i = (int) this.h;
+            this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
         }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f = this.f.e;
+        if (f < 1.0f) {
+            is3.b(canvas, this.d, 1.0f - f);
+        }
+        if (f > 0.0f) {
+            float exactCenterX = getBounds().exactCenterX();
+            float exactCenterY = getBounds().exactCenterY();
+            canvas.save();
+            canvas.scale(f, f, exactCenterX, exactCenterY);
+            this.e.a(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        Rect bounds = getBounds();
+        int i = (int) this.h;
+        this.d.setBounds(bounds.left, bounds.top + i, bounds.right, bounds.bottom + i);
+        int L = hm.L(11.0f);
+        int centerX = rect.centerX();
+        int centerY = rect.centerY();
+        this.e.f(centerX - L, centerY - L, centerX + L, centerY + L);
     }
 }

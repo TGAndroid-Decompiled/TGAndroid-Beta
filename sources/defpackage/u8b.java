@@ -1,41 +1,103 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.List;
 import org.telegram.tgnet.tl.TL_stories;
-public final class u8b extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final ld6 b;
+public final class u8b extends s8b {
+    public final ArrayList C;
 
-    public u8b(Context context, ld6 ld6Var, TL_stories.MediaArea mediaArea) {
-        super(context);
-        this.a = mediaArea;
-        this.b = ld6Var;
-        addView(ld6Var);
+    public u8b(int i, ArrayList arrayList) {
+        super(i, 0L, 3, -1, null);
+        this.C = new ArrayList();
+        F(arrayList);
+    }
+
+    public final void F(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
+                break;
+            }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                s67 s67Var = new s67(i, storyItem);
+                s67Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(s67Var);
+                i3++;
+            }
+            i2++;
+        }
+        if (i3 > 0) {
+            op7.f(i).k(op7.A5, this);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ld6 ld6Var = this.b;
-        ld6Var.measure(i, i2);
-        int measuredWidth = (ld6Var.getMeasuredWidth() - ld6Var.getPaddingLeft()) - ld6Var.getPaddingRight();
-        int measuredHeight = (ld6Var.getMeasuredHeight() - ld6Var.getPaddingTop()) - ld6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        ld6Var.setPivotX(ld6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        ld6Var.setPivotY(ld6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        ld6Var.setTranslationX((f5 / 2.0f) - (f2 + ld6Var.getPaddingLeft()));
-        ld6Var.setTranslationY((f6 / 2.0f) - (f4 + ld6Var.getPaddingTop()));
-        ld6Var.setScaleX(min);
-        ld6Var.setScaleY(min);
+    public final s67 f(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.i;
+            if (i < arrayList.size()) {
+                return (s67) arrayList.get(i);
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override
+    public final ArrayList h() {
+        return new ArrayList(this.C);
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void x() {
     }
 }

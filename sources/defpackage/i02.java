@@ -1,255 +1,222 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Pair;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.LaunchActivity;
-public final class i02 implements hj, fd, bm3, on5, qc6, pz6, bs9, if7, lc5, cf7, f73 {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+import java.util.HashSet;
+public final class i02 extends View implements tqb {
+    public LinearGradient E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public rm0 a;
+    public rm0 b;
+    public int c;
+    public int d;
+    public h15 e;
+    public int f;
+    public int h;
+    public final Paint n;
+    public LinearGradient r;
+    public LinearGradient s;
+    public wqb w;
+    public final Paint x;
+    public LinearGradient y;
 
-    public i02(long j, ta0 ta0Var) {
-        this.a = (byte) 10;
-        this.b = j;
-        this.c = ta0Var;
+    public i02(Context context) {
+        super(context);
+        this.n = new Paint();
+        this.x = new Paint();
+    }
+
+    public final void a() {
+        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
+        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
+        this.s = null;
+        this.r = null;
     }
 
     @Override
-    public final void A(boolean z) {
-        zu1 zu1Var = ((l1c) this.c).s;
-        if (ik8.A(zu1Var)) {
-            zu1Var.Ia(this.b, false);
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final LinearGradient b(boolean z) {
+        int i = this.h;
+        int p = co2.p(i, (Color.alpha(i) << 1) / 3);
+        int p2 = co2.p(this.h, 0);
+        if (z) {
+            return new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, p, p2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP);
         }
+        return new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{p2, p, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
+    }
+
+    public final void c(lm0 lm0Var, om0 om0Var) {
+        jm0 c = lm0Var.c(this, null, false);
+        c.q(om0Var);
+        rm0 rm0Var = new rm0(c);
+        this.a = rm0Var;
+        rm0Var.b(-hm.L(30.0f), true);
+        jm0 c2 = lm0Var.c(this, null, false);
+        c2.q(om0Var);
+        rm0 rm0Var2 = new rm0(c2);
+        this.b = rm0Var2;
+        rm0Var2.b(hm.L(30.0f), true);
     }
 
     @Override
-    public final void a(String str) {
-        r9b r9bVar = (r9b) this.c;
-        uc7.s1(r9bVar.a0.a).O1().q(this.b, str, new j9b(r9bVar, (byte) 2));
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        ta0 ta0Var = (ta0) this.c;
-        SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        ContentValues contentValues = new ContentValues();
-        contentValues.put("next_request_ms", Long.valueOf(this.b));
-        String str = ta0Var.a;
-        pm8 pm8Var = ta0Var.c;
-        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(qm8.a(pm8Var))}) < 1) {
-            contentValues.put("backend_name", str);
-            contentValues.put("priority", Integer.valueOf(qm8.a(pm8Var)));
-            sQLiteDatabase.insert("transport_contexts", null, contentValues);
-        }
-        return null;
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 6:
-                float[] fArr = FragmentContextView.W0;
-                r7a.B(((hd6) obj).h.K1).q0(p7a.d(messageMedia, this.b, null, null, null, null, true, 0));
-                return;
-            default:
-                String str = LaunchActivity.C1;
-                r7a.B(((int[]) obj)[0]).q0(p7a.d(messageMedia, this.b, null, null, null, null, true, 0));
-                return;
-        }
-    }
-
-    @Override
-    public final void c(TLRPC.TL_error tL_error, String str) {
-        pcc pccVar = (pcc) this.c;
-        if (str == null) {
-            bn3.K(tL_error);
-        }
-        hl.d3(new ym3(pccVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
-    }
-
-    @Override
-    public final h73 createDataSource() {
-        return new gfc(((kfc) this.c).h.createDataSource(), this.b);
-    }
-
-    @Override
-    public final void f(int i, ArrayList arrayList) {
-        dzb dzbVar = (dzb) this.c;
-        e eVar = dzbVar.b;
-        int size = arrayList.size();
-        int[] iArr = new int[1];
-        TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
-        tL_messages_invitedUsers.updates = new TLRPC.TL_updates();
-        int i2 = 0;
-        while (i2 < size) {
-            uc7 messagesController = eVar.getMessagesController();
-            kc kcVar = new kc((byte) 10);
-            long j = this.b;
-            messagesController.j(j, (TLRPC.User) arrayList.get(i2), i, null, eVar, false, kcVar, null, new dg1(dzbVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
-            i2++;
-            size = size;
-            iArr = iArr;
-            tL_messages_invitedUsers = tL_messages_invitedUsers;
-        }
-    }
-
-    @Override
-    public final Object j(yx6 yx6Var, xw6 xw6Var, int i) {
-        try {
-            return yx6Var.o(xw6Var, po5.u(ft6.a(xw6Var.c, (Bundle) this.c)), 0, this.b);
-        } catch (RuntimeException e) {
-            efd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return fne.b(e);
-        }
-    }
-
-    @Override
-    public final void r(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void v(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        switch (this.a) {
-            case 4:
-                h01 h01Var = (h01) this.c;
-                long j = this.b;
-                mn5 p = imageReceiver.p();
-                if (z && p != null) {
-                    Bitmap bitmap = p.c;
-                    if (bitmap == null) {
-                        Drawable drawable = p.d;
-                        if (drawable instanceof BitmapDrawable) {
-                            bitmap = ((BitmapDrawable) drawable).getBitmap();
-                        }
-                    }
-                    h01Var.onComplete(new Pair(Long.valueOf(j), bitmap));
-                    return;
-                }
-                return;
-            default:
-                ResultCallback resultCallback = (ResultCallback) this.c;
-                long j2 = this.b;
-                mn5 p2 = imageReceiver.p();
-                if (z && p2 != null && !p2.c.isRecycled()) {
-                    Bitmap bitmap2 = p2.c;
-                    if (bitmap2 == null) {
-                        Drawable drawable2 = p2.d;
-                        if (drawable2 instanceof BitmapDrawable) {
-                            bitmap2 = ((BitmapDrawable) drawable2).getBitmap();
-                        }
-                    }
-                    if (bitmap2 != null) {
-                        if (resultCallback != null) {
-                            resultCallback.onComplete(new Pair(Long.valueOf(j2), bitmap2));
-                        }
-                        Utilities.e.c(new we2(j2, bitmap2, (byte) 1));
-                        return;
-                    } else if (resultCallback != null) {
-                        resultCallback.onComplete(null);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                gx9 gx9Var = ((uj3) obj).D0.e0;
-                sl3 sl3Var = (sl3) gx9Var.y0.f(j);
-                if (sl3Var != null) {
-                    gx9Var.y0.l(j);
-                    gx9Var.u0.remove(sl3Var);
-                    gx9Var.w0.remove(sl3Var);
-                    gx9Var.v0.remove(sl3Var);
-                    gx9Var.f();
-                    kf7.a0(gx9Var.t0).a.c(new kt(gx9Var, j, (byte) 15));
-                    return;
-                }
-                return;
-            default:
-                ((dj3) obj).a.getMediaDataController().Q1(j);
-                return;
-        }
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        boolean q1;
-        n12 n12Var = (n12) this.c;
-        f12 f12Var = n12Var.v2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = n12Var.d2;
-        long j = this.b;
-        if (f12Var != chatAttachAlertPhotoLayout && f12Var != n12Var.k2) {
-            if (!f12Var.K(z, i, i2, j, n12Var.b1())) {
-                n12Var.A4 = true;
-                n12Var.dismiss();
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Paint paint;
+        super.onDraw(canvas);
+        if (brb.g1(this.w)) {
+            int w0 = brb.w0(null, brb.Ca, false);
+            int w02 = brb.w0(null, brb.Da, false);
+            int measuredHeight = getMeasuredHeight();
+            if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
+                this.G = w0;
+                this.F = w02;
+                this.H = this.c;
+                this.I = this.d;
+                this.J = measuredHeight;
+                int[] iArr = {w0, w02, co2.p(w02, 0)};
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
+                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
             }
-            q1 = false;
+            int i = this.c;
+            Paint paint2 = this.x;
+            if (i > 0 && this.a.H > 0) {
+                paint2.setShader(this.y);
+                paint2.setAlpha(this.a.H);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
+            }
+            if (this.d > 0) {
+                paint2.setShader(this.E);
+                paint2.setAlpha(255);
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
+            } else {
+                canvas2 = canvas;
+            }
         } else {
-            q1 = n12Var.q1(z, i, i2, j, n12Var.b1());
+            canvas2 = canvas;
+            this.a.draw(canvas2);
+            this.b.draw(canvas2);
         }
-        ox1 ox1Var = n12Var.b2;
-        if (ox1Var != null) {
-            ox1Var.f(!q1);
-            n12Var.b2 = null;
+        if (Color.alpha(this.h) != 0) {
+            int i2 = this.c;
+            Paint paint3 = this.n;
+            if (i2 > 0 && this.a.H > 0) {
+                LinearGradient linearGradient = this.r;
+                if (linearGradient == null) {
+                    linearGradient = b(true);
+                    this.r = linearGradient;
+                }
+                paint3.setShader(linearGradient);
+                paint3.setAlpha(this.a.H);
+                paint = paint3;
+                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
+            } else {
+                paint = paint3;
+            }
+            if (this.d > 0) {
+                LinearGradient linearGradient2 = this.s;
+                if (linearGradient2 == null) {
+                    linearGradient2 = b(false);
+                    this.s = linearGradient2;
+                }
+                paint.setShader(linearGradient2);
+                paint.setAlpha(255);
+                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
+            }
         }
     }
 
     @Override
-    public final void z(int i, Drawable drawable) {
-        byte b = this.a;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 
-    public i02(bn3 bn3Var, long j, pcc pccVar) {
-        this.a = (byte) 3;
-        this.b = j;
-        this.c = pccVar;
+    public void setFadeHeightBottom(int i) {
+        this.b.b(i, true);
     }
 
-    public i02(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public void setFadeHeightTop(int i) {
+        this.a.b(-i, true);
     }
 
-    private final void h(ImageReceiver imageReceiver) {
+    public void setFadeTopAlpha(int i) {
+        rm0 rm0Var = this.a;
+        if (rm0Var.H != i) {
+            rm0Var.H = i;
+            invalidate();
+        }
     }
 
-    private final void i(ImageReceiver imageReceiver) {
+    public void setFadeZoneBottom(int i) {
+        if (this.d != i) {
+            this.d = i;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setFadeZoneTop(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setIgnoreFastWay(boolean z) {
+        this.a.G = z;
+        this.b.G = z;
+    }
+
+    public void setOverlayColor(int i) {
+        if (this.h != i) {
+            this.h = i;
+            this.s = null;
+            this.r = null;
+            invalidate();
+        }
+    }
+
+    public void setResourcesProvider(wqb wqbVar) {
+        this.w = wqbVar;
+    }
+
+    public void setup(lm0 lm0Var) {
+        c(lm0Var, null);
+    }
+
+    public void setupColorKey(int i) {
+        this.f = i;
+        if (this.e == null) {
+            h15 h15Var = new h15();
+            this.e = h15Var;
+            h15Var.a(brb.w0(null, i, false));
+            h15 h15Var2 = this.e;
+            setup(new lm0(h15Var2, h15Var2, h15Var2));
+        }
     }
 
     @Override
-    public final void d(TLRPC.User user) {
-    }
-
-    private final void e(int i, Drawable drawable) {
-    }
-
-    private final void g(int i, Drawable drawable) {
+    public final void updateColors() {
+        int i;
+        h15 h15Var = this.e;
+        if (h15Var != null && (i = this.f) != -1) {
+            h15Var.a(brb.w0(null, i, false));
+            invalidate();
+        }
     }
 }

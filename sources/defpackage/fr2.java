@@ -1,14 +1,10 @@
 package defpackage;
-public final class fr2 {
-    public int a;
-    public final int b;
-
-    public fr2(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+public class fr2 extends RuntimeException {
+    public fr2(java.lang.String r5, android.os.Parcel r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fr2.<init>(java.lang.String, android.os.Parcel):void");
     }
 
-    public final String toString() {
-        return "Entry{count=" + this.a + ", offset=" + this.b + '}';
+    public fr2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

@@ -1,23 +1,12 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class xn5 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
+    public static final lm8 c = new lm8("|S||P|");
+    public static final lm8 d = new lm8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final ww5 a;
+    public final String b;
 
-    public xn5(int i, TLObject tLObject) {
-        boolean z;
-        this.a = tLObject;
-        this.c = i;
-        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+    public xn5(defpackage.oj4 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xn5.<init>(oj4):void");
     }
 }

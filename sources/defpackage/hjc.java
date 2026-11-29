@@ -1,91 +1,53 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public class hjc {
-    public static long g;
-    public final c6b a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final azb f = new azb(this, (byte) 21);
+import android.view.Surface;
+import java.util.List;
+public interface hjc {
+    boolean a();
 
-    public hjc(int i, long j, c6b c6bVar) {
-        this.b = i;
-        this.a = c6bVar;
-        this.c = j;
-    }
+    Surface b();
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x != null && x.stories != null) {
-            int i = 0;
-            while (i < x.stories.size()) {
-                i = qd4.g(x.stories.get(i).id, i, 1, arrayList);
-            }
-        }
-    }
+    void c(Surface surface, lpa lpaVar);
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-            return;
-        }
-        this.e = false;
-        hl.r(this.f);
-        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-        this.d = 0;
-    }
+    void d(float f);
 
-    public final void c() {
-        if (!this.e) {
-            return;
-        }
-        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-        if (currentTimeMillis > 0) {
-            azb azbVar = this.f;
-            hl.r(azbVar);
-            hl.d3(azbVar, currentTimeMillis);
-            return;
-        }
-        if (this.d == 0) {
-            TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
-            a(tL_stories_getStoriesViews.id);
-            if (!tL_stories_getStoriesViews.id.isEmpty()) {
-                int i = this.b;
-                tL_stories_getStoriesViews.peer = uc7.s1(i).j1(this.c);
-                this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new isa(this, tL_stories_getStoriesViews, (byte) 22));
-                return;
-            }
-        }
-        this.d = 0;
-        this.e = false;
-    }
+    void e();
 
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            c6b c6bVar = this.a;
-            TL_stories.PeerStories x = c6bVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                o6b o6bVar = c6bVar.k;
-                o6bVar.b.a.c(new n6b(o6bVar, x, (byte) 0));
-                return true;
-            }
-        }
-        return false;
-    }
+    void f();
+
+    void g(ci4 ci4Var);
+
+    void h(np4 np4Var, long j, int i, List list);
+
+    void i(long j);
+
+    void j();
+
+    void k(int i);
+
+    void l();
+
+    boolean m(long j, xo6 xo6Var);
+
+    boolean n(np4 np4Var);
+
+    void o(boolean z);
+
+    void p(List list);
+
+    void q(long j, long j2);
+
+    void r(boolean z);
+
+    void release();
+
+    boolean s(boolean z);
+
+    void t(uhc uhcVar);
+
+    void u();
+
+    boolean v();
+
+    void w();
 }

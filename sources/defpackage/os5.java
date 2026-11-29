@@ -1,45 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class os5 extends d79 {
-    public int f3;
-    public final bt5 g3;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
+public final class os5 extends df0 {
+    public final ff1 H;
+    public final Paint I;
+    public final r J;
 
-    public os5(bt5 bt5Var, Context context) {
-        super(context, null);
-        this.g3 = bt5Var;
+    public os5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new ff1();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        bt5 bt5Var = this.g3;
-        os5 os5Var = bt5Var.P1;
-        if (this.f3 != View.MeasureSpec.getSize(i2)) {
-            this.f3 = View.MeasureSpec.getSize(i2);
-            bt5Var.U1 = true;
-            os5Var.setPadding(0, 0, 0, 0);
-            bt5Var.U1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.f3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < hl.L(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.f3 - measuredHeight;
-            }
-            bt5Var.U1 = true;
-            os5Var.setPadding(0, i4, 0, 0);
-            bt5Var.U1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.g3.U1) {
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.J.o0) {
             return;
         }
-        super.requestLayout();
+        float min = Math.min(getWidth(), getHeight()) * 0.5f;
+        RectF rectF = hm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, min, min, this.I);
+        rectF.inset(hm.L(1.0f), hm.L(1.0f));
+        int width = getWidth();
+        ff1 ff1Var = this.H;
+        ff1Var.f = width;
+        ff1Var.a(min, canvas, rectF, null);
+        invalidate();
     }
 }

@@ -1,3 +1,11 @@
 package defpackage;
-public final class od6 extends e23 {
+
+import java.util.Locale;
+public abstract class od6 {
+    public static final int a = 0;
+
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
+    }
 }

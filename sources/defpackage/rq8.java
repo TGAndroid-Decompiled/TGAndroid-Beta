@@ -1,17 +1,12 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class rq8 extends d1a {
-    public final ProfileActivity e;
-
-    public rq8(ProfileActivity profileActivity, qq8 qq8Var) {
-        super(qq8Var);
-        this.e = profileActivity;
+import org.webrtc.RendererCommon;
+public final class rq8 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.T5 = null;
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

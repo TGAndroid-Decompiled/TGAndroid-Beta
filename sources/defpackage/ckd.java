@@ -1,17 +1,4 @@
 package defpackage;
-public final class ckd implements zq7 {
-    public static final ckd a = new Object();
-
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class ckd {
+    public static final hba[] a = new hba[0];
 }

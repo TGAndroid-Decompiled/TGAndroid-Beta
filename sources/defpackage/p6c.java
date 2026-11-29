@@ -1,463 +1,327 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.ArrayDeque;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlPullParserFactory;
-public final class p6c implements reb {
-    public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
-    public static final Pattern c = Pattern.compile("^([0-9]+(?:\\.[0-9]+)?)(h|m|s|ms|f|t)$");
-    public static final Pattern d = Pattern.compile("^(([0-9]*.)?[0-9]+)(px|em|%)$");
-    public static final Pattern e = Pattern.compile("^([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern f = Pattern.compile("^([-+]?\\d+\\.?\\d*?)% ([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern h = Pattern.compile("^([-+]?\\d+\\.?\\d*?)px ([-+]?\\d+\\.?\\d*?)px$");
-    public static final Pattern n = Pattern.compile("^(\\d+) (\\d+)$");
-    public static final o6c r = new o6c(30.0f, 1, 1);
-    public final XmlPullParserFactory a;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class p6c extends FrameLayout {
+    public final ImageView a;
+    public final ey0 b;
+    public final qrb c;
+    public final TextView d;
+    public final n6c e;
+    public final View f;
+    public final View h;
+    public final s6c n;
 
-    public p6c() {
-        try {
-            XmlPullParserFactory newInstance = XmlPullParserFactory.newInstance();
-            this.a = newInstance;
-            newInstance.setNamespaceAware(true);
-        } catch (XmlPullParserException e2) {
-            grb.j("Couldn't create XmlPullParserFactory instance", e2);
-            throw null;
-        }
-    }
-
-    public static r6c a(r6c r6cVar) {
-        if (r6cVar == null) {
-            return new r6c();
-        }
-        return r6cVar;
-    }
-
-    public static boolean b(String str) {
-        if (!str.equals("tt") && !str.equals("head") && !str.equals("body") && !str.equals("div") && !str.equals("p") && !str.equals("span") && !str.equals("br") && !str.equals("style") && !str.equals("styling") && !str.equals("layout") && !str.equals("region") && !str.equals("metadata") && !str.equals("image") && !str.equals("data") && !str.equals("information")) {
-            return false;
-        }
-        return true;
-    }
-
-    public static int c(XmlPullParser xmlPullParser) {
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "cellResolution");
-        if (attributeValue == null) {
-            return 15;
-        }
-        Matcher matcher = n.matcher(attributeValue);
-        if (!matcher.matches()) {
-            efd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-        boolean z = true;
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            int parseInt2 = Integer.parseInt(group2);
-            yve.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : false);
-            return parseInt2;
-        } catch (NumberFormatException unused) {
-            efd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-    }
-
-    public static void d(String str, r6c r6cVar) {
-        Matcher matcher;
-        String str2 = gcc.a;
-        char c2 = 65535;
-        String[] split = str.split("\\s+", -1);
-        int length = split.length;
-        Pattern pattern = d;
-        if (length == 1) {
-            matcher = pattern.matcher(str);
-        } else if (split.length == 2) {
-            matcher = pattern.matcher(split[1]);
-            efd.f("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
-        } else {
-            throw new Exception(uh9.l(new StringBuilder("Invalid number of entries for fontSize: "), split.length, "."));
-        }
-        if (matcher.matches()) {
-            String group = matcher.group(3);
-            group.getClass();
-            switch (group.hashCode()) {
-                case 37:
-                    if (group.equals("%")) {
-                        c2 = 0;
-                        break;
-                    }
-                    break;
-                case 3240:
-                    if (group.equals("em")) {
-                        c2 = 1;
-                        break;
-                    }
-                    break;
-                case 3592:
-                    if (group.equals("px")) {
-                        c2 = 2;
-                        break;
-                    }
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    r6cVar.j = 3;
-                    break;
-                case 1:
-                    r6cVar.j = 2;
-                    break;
-                case 2:
-                    r6cVar.j = 1;
-                    break;
-                default:
-                    throw new Exception(qd4.y("Invalid unit for fontSize: '", group, "'."));
-            }
-            String group2 = matcher.group(1);
-            group2.getClass();
-            r6cVar.k = Float.parseFloat(group2);
-            return;
-        }
-        throw new Exception(qd4.y("Invalid expression for fontSize: '", str, "'."));
-    }
-
-    public static o6c e(XmlPullParser xmlPullParser) {
+    public p6c(s6c s6cVar, Context context) {
+        super(context);
         int i;
-        float f2;
-        String[] split;
-        boolean z;
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRate");
-        if (attributeValue != null) {
-            i = Integer.parseInt(attributeValue);
-        } else {
-            i = 30;
-        }
-        String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
-        if (attributeValue2 != null) {
-            String str = gcc.a;
-            if (attributeValue2.split(" ", -1).length == 2) {
-                z = true;
-            } else {
-                z = false;
+        int i2;
+        this.n = s6cVar;
+        View view = new View(context);
+        this.f = view;
+        int i3 = brb.h5;
+        wqb wqbVar = s6cVar.J0;
+        String str = s6cVar.t1;
+        asb.h(i3, wqbVar, view);
+        addView(view, dve.d(-1, 44.0f, 55, 0.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231244);
+        int i4 = brb.j5;
+        wqb wqbVar2 = s6cVar.J0;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        asb.s(imageView, i4, wqbVar2, mode);
+        int i5 = brb.i6;
+        hg0 f0 = brb.f0(brb.v0(i5, s6cVar.J0), 1, -1);
+        wrb M = asb.M(i5);
+        wqb wqbVar3 = s6cVar.J0;
+        imageView.setBackground(f0);
+        asb.j(imageView, f0, null, M, wqbVar3);
+        imageView.setAlpha(0.0f);
+        imageView.setOnClickListener(new View.OnClickListener(this) {
+            public final p6c b;
+
+            {
+                this.b = this;
             }
-            yve.e("frameRateMultiplier doesn't have 2 parts", z);
-            f2 = Integer.parseInt(split[0]) / Integer.parseInt(split[1]);
-        } else {
-            f2 = 1.0f;
-        }
-        o6c o6cVar = r;
-        int i2 = o6cVar.b;
-        String attributeValue3 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "subFrameRate");
-        if (attributeValue3 != null) {
-            i2 = Integer.parseInt(attributeValue3);
-        }
-        int i3 = o6cVar.c;
-        String attributeValue4 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "tickRate");
-        if (attributeValue4 != null) {
-            i3 = Integer.parseInt(attributeValue4);
-        }
-        return new o6c(i * f2, i2, i3);
-    }
 
-    public static void f(org.xmlpull.v1.XmlPullParser r21, java.util.HashMap r22, int r23, defpackage.m09 r24, java.util.HashMap r25, java.util.HashMap r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p6c.f(org.xmlpull.v1.XmlPullParser, java.util.HashMap, int, m09, java.util.HashMap, java.util.HashMap):void");
-    }
-
-    public static n6c g(XmlPullParser xmlPullParser, n6c n6cVar, HashMap hashMap, o6c o6cVar) {
-        long j;
-        char c2;
-        String[] split;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        String[] strArr = null;
-        r6c h2 = h(xmlPullParser, null);
-        String str = null;
-        String str2 = "";
-        long j2 = -9223372036854775807L;
-        long j3 = -9223372036854775807L;
-        long j4 = -9223372036854775807L;
-        for (int i = 0; i < attributeCount; i++) {
-            String attributeName = xmlPullParser.getAttributeName(i);
-            String attributeValue = xmlPullParser.getAttributeValue(i);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -934795532:
-                    if (attributeName.equals("region")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 99841:
-                    if (attributeName.equals("dur")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 100571:
-                    if (attributeName.equals("end")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 93616297:
-                    if (attributeName.equals("begin")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109780401:
-                    if (attributeName.equals("style")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1292595405:
-                    if (attributeName.equals("backgroundImage")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    if (hashMap.containsKey(attributeValue)) {
-                        str2 = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 1:
-                    j4 = i(attributeValue, o6cVar);
-                    break;
-                case 2:
-                    j3 = i(attributeValue, o6cVar);
-                    break;
-                case 3:
-                    j2 = i(attributeValue, o6cVar);
-                    break;
-                case 4:
-                    String trim = attributeValue.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str3 = gcc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    if (split.length > 0) {
-                        strArr = split;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 5:
-                    if (attributeValue.startsWith("#")) {
-                        str = attributeValue.substring(1);
-                        break;
-                    } else {
-                        break;
-                    }
-            }
-        }
-        if (n6cVar != null) {
-            long j5 = n6cVar.d;
-            if (j5 != -9223372036854775807L) {
-                if (j2 != -9223372036854775807L) {
-                    j2 += j5;
-                } else {
-                    j2 = j5;
-                }
-                if (j3 != -9223372036854775807L) {
-                    j3 += j5;
-                }
-            }
-        }
-        if (j3 == -9223372036854775807L) {
-            if (j4 != -9223372036854775807L) {
-                j3 = j2 + j4;
-            } else if (n6cVar != null) {
-                long j6 = n6cVar.e;
-                if (j6 != -9223372036854775807L) {
-                    j = j6;
-                    return new n6c(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, n6cVar);
-                }
-            }
-        }
-        j = j3;
-        return new n6c(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, n6cVar);
-    }
-
-    public static defpackage.r6c h(org.xmlpull.v1.XmlPullParser r18, defpackage.r6c r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p6c.h(org.xmlpull.v1.XmlPullParser, r6c):r6c");
-    }
-
-    public static long i(java.lang.String r13, defpackage.o6c r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p6c.i(java.lang.String, o6c):long");
-    }
-
-    public static m09 k(XmlPullParser xmlPullParser) {
-        String a = h3f.a(xmlPullParser, "extent");
-        if (a == null) {
-            return null;
-        }
-        Matcher matcher = h.matcher(a);
-        if (!matcher.matches()) {
-            efd.f("TtmlParser", "Ignoring non-pixel tts extent: ".concat(a));
-            return null;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            return new m09(parseInt, Integer.parseInt(group2), (byte) 7);
-        } catch (NumberFormatException unused) {
-            efd.f("TtmlParser", "Ignoring malformed tts extent: ".concat(a));
-            return null;
-        }
-    }
-
-    @Override
-    public final heb j(int i, int i2, byte[] bArr) {
-        heb hebVar;
-        heb hebVar2 = null;
-        try {
-            XmlPullParser newPullParser = this.a.newPullParser();
-            HashMap hashMap = new HashMap();
-            HashMap hashMap2 = new HashMap();
-            HashMap hashMap3 = new HashMap();
-            hashMap2.put("", new q6c("", -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE));
-            newPullParser.setInput(new ByteArrayInputStream(bArr, i, i2), null);
-            ArrayDeque arrayDeque = new ArrayDeque();
-            int eventType = newPullParser.getEventType();
-            o6c o6cVar = r;
-            int i3 = 15;
-            int i4 = 0;
-            am2 am2Var = null;
-            m09 m09Var = null;
-            while (eventType != 1) {
-                n6c n6cVar = (n6c) arrayDeque.peek();
-                if (i4 == 0) {
-                    String name = newPullParser.getName();
-                    hebVar = hebVar2;
-                    if (eventType == 2) {
-                        try {
-                            if ("tt".equals(name)) {
-                                o6cVar = e(newPullParser);
-                                i3 = c(newPullParser);
-                                m09Var = k(newPullParser);
+            @Override
+            public final void onClick(View view2) {
+                int measuredHeight;
+                boolean z;
+                String str2;
+                byte b = r2;
+                p6c p6cVar = this.b;
+                switch (b) {
+                    case 0:
+                        p6cVar.n.dismiss();
+                        return;
+                    default:
+                        n6c n6cVar = p6cVar.e;
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(p6cVar.getContext(), null);
+                        Drawable mutate = p6cVar.getContext().getDrawable(2131232581).mutate();
+                        int i6 = brb.G8;
+                        s6c s6cVar2 = p6cVar.n;
+                        asb.x(p6cVar, mutate, i6, s6cVar2.J0, PorterDuff.Mode.MULTIPLY);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
+                        Runnable[] runnableArr = new Runnable[1];
+                        List list = b8c.N;
+                        ArrayList arrayList = new ArrayList(nd6.D0().N.values());
+                        int i7 = 0;
+                        while (i7 < arrayList.size()) {
+                            ld6 ld6Var = (ld6) arrayList.get(i7);
+                            if (ld6Var == null || (((str2 = ld6Var.c) != null && str2.endsWith("_raw")) || !"remote".equals(ld6Var.d))) {
+                                arrayList.remove(i7);
+                                i7--;
                             }
-                            o6c o6cVar2 = o6cVar;
-                            int i5 = i3;
-                            m09 m09Var2 = m09Var;
-                            if (!b(name)) {
-                                efd.e("TtmlParser", "Ignoring unsupported tag: " + newPullParser.getName());
-                            } else {
-                                if ("head".equals(name)) {
-                                    f(newPullParser, hashMap, i5, m09Var2, hashMap2, hashMap3);
+                            i7++;
+                        }
+                        Collections.sort(arrayList, new h16(nd6.D0().B, (byte) 1));
+                        boolean z2 = true;
+                        for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                            ld6 ld6Var2 = (ld6) arrayList.get(i8);
+                            if (!ld6Var2.f.equals(s6cVar2.t1) && "remote".equals(ld6Var2.d)) {
+                                TextUtils.equals(s6cVar2.u1, ld6Var2.f);
+                                Context context2 = p6cVar.getContext();
+                                if (i8 == arrayList.size() - 1) {
+                                    z = true;
                                 } else {
-                                    try {
-                                        n6c g = g(newPullParser, n6cVar, hashMap2, o6cVar2);
-                                        arrayDeque.push(g);
-                                        if (n6cVar != null) {
-                                            ArrayList arrayList = n6cVar.m;
-                                            if (arrayList == null) {
-                                                arrayList = new ArrayList();
-                                                n6cVar.m = arrayList;
-                                            }
-                                            arrayList.add(g);
-                                        }
-                                    } catch (jeb e2) {
-                                        efd.g("TtmlParser", "Suppressing parser error", e2);
-                                    }
+                                    z = false;
                                 }
-                                m09Var = m09Var2;
-                                i3 = i5;
-                                o6cVar = o6cVar2;
+                                a8 a8Var = new a8(2, s6cVar2.J0, context2, z2, z);
+                                a8Var.setText(s6c.F0(s6c.K0(ld6Var2.f, null, null)));
+                                a8Var.setChecked(TextUtils.equals(s6cVar2.u1, ld6Var2.f));
+                                a8Var.setOnClickListener(new ey4(p6cVar, runnableArr, ld6Var2, (byte) 24));
+                                actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
+                                z2 = false;
                             }
-                            i4++;
-                            m09Var = m09Var2;
-                            i3 = i5;
-                            o6cVar = o6cVar2;
-                        } catch (IOException e3) {
-                            e = e3;
-                            su3.f("Unexpected error when reading input.", e);
-                            return hebVar;
-                        } catch (XmlPullParserException e4) {
-                            e = e4;
-                            su3.f("Unable to decode source", e);
-                            return hebVar;
                         }
-                    } else if (eventType == 4) {
-                        n6cVar.getClass();
-                        n6c a = n6c.a(newPullParser.getText());
-                        ArrayList arrayList2 = n6cVar.m;
-                        if (arrayList2 == null) {
-                            arrayList2 = new ArrayList();
-                            n6cVar.m = arrayList2;
+                        m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        runnableArr[0] = new jp1(m8Var, (byte) 1);
+                        m8Var.e = true;
+                        m8Var.c = (short) 220;
+                        m8Var.setOutsideTouchable(true);
+                        m8Var.setClippingEnabled(true);
+                        m8Var.setAnimationStyle(2131755192);
+                        m8Var.setFocusable(true);
+                        int[] iArr = new int[2];
+                        n6cVar.getLocationInWindow(iArr);
+                        Point point = hm.q;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(point.x, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(point.y, Integer.MIN_VALUE));
+                        int measuredHeight2 = actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
+                        int i9 = iArr[1];
+                        if (i9 > (point.y * 0.9f) - measuredHeight2) {
+                            measuredHeight = hm.L(8.0f) + (i9 - measuredHeight2);
+                        } else {
+                            measuredHeight = (n6cVar.getMeasuredHeight() + i9) - hm.L(8.0f);
                         }
-                        arrayList2.add(a);
-                    } else if (eventType == 3) {
-                        if (newPullParser.getName().equals("tt")) {
-                            n6c n6cVar2 = (n6c) arrayDeque.peek();
-                            n6cVar2.getClass();
-                            am2Var = new am2(n6cVar2, hashMap, hashMap2, hashMap3);
-                        }
-                        arrayDeque.pop();
-                    }
-                } else {
-                    hebVar = hebVar2;
-                    if (eventType == 2) {
-                        i4++;
-                    } else if (eventType == 3) {
-                        i4--;
-                    }
+                        m8Var.showAtLocation(s6cVar2.b, 51, iArr[0] - hm.L(8.0f), measuredHeight);
+                        return;
                 }
-                newPullParser.next();
-                eventType = newPullParser.getEventType();
-                hebVar2 = hebVar;
             }
-            hebVar = hebVar2;
-            am2Var.getClass();
-            return am2Var;
-        } catch (IOException e5) {
-            e = e5;
-            hebVar = hebVar2;
-        } catch (XmlPullParserException e6) {
-            e = e6;
-            hebVar = hebVar2;
+        });
+        addView(imageView, dve.d(54, 54.0f, 48, 1.0f, 1.0f, 1.0f, 1.0f));
+        ey0 ey0Var = new ey0((byte) 7, context, this);
+        this.b = ey0Var;
+        asb.X(ey0Var, i4, s6cVar.J0);
+        ey0Var.setTextSize(1, 20.0f);
+        ey0Var.setTypeface(hm.o());
+        ey0Var.setText(nd6.M0(2131753727, null));
+        ey0Var.setPivotX(0.0f);
+        ey0Var.setPivotY(0.0f);
+        addView(ey0Var, dve.d(-1, -2.0f, 55, 22.0f, 20.0f, 22.0f, 0.0f));
+        qrb qrbVar = new qrb((byte) 21, context, this);
+        this.c = qrbVar;
+        if (nd6.a0) {
+            qrbVar.setGravity(5);
         }
+        qrbVar.setPivotX(0.0f);
+        qrbVar.setPivotY(0.0f);
+        if (!TextUtils.isEmpty(str) && !"und".equals(str)) {
+            TextView textView = new TextView(context);
+            this.d = textView;
+            textView.setLines(1);
+            asb.X(textView, brb.Gj, s6cVar.J0);
+            textView.setTextSize(1, 14.0f);
+            textView.setText(s6c.F0(s6c.K0(str, null, null)));
+            textView.setPadding(0, hm.L(2.0f), 0, hm.L(2.0f));
+        }
+        ImageView k = te4.k(context, 2131232699);
+        int i6 = brb.Gj;
+        asb.s(k, i6, s6cVar.J0, mode);
+        if (nd6.a0) {
+            k.setScaleX(-1.0f);
+        }
+        n6c n6cVar = new n6c(this, context);
+        this.e = n6cVar;
+        if (nd6.a0) {
+            n6cVar.setGravity(5);
+        }
+        n6cVar.b(0.25f, 350L, r53.h);
+        asb.U(n6cVar, i6, s6cVar.J0);
+        n6cVar.setTextSize(hm.L(14.0f));
+        n6cVar.setText(s6c.F0(s6c.K0(s6cVar.u1, null, null)));
+        n6cVar.setPadding(hm.L(4.0f), hm.L(2.0f), hm.L(4.0f), hm.L(2.0f));
+        n6cVar.setOnClickListener(new View.OnClickListener(this) {
+            public final p6c b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                int measuredHeight;
+                boolean z;
+                String str2;
+                byte b = r2;
+                p6c p6cVar = this.b;
+                switch (b) {
+                    case 0:
+                        p6cVar.n.dismiss();
+                        return;
+                    default:
+                        n6c n6cVar2 = p6cVar.e;
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(p6cVar.getContext(), null);
+                        Drawable mutate = p6cVar.getContext().getDrawable(2131232581).mutate();
+                        int i62 = brb.G8;
+                        s6c s6cVar2 = p6cVar.n;
+                        asb.x(p6cVar, mutate, i62, s6cVar2.J0, PorterDuff.Mode.MULTIPLY);
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(mutate);
+                        Runnable[] runnableArr = new Runnable[1];
+                        List list = b8c.N;
+                        ArrayList arrayList = new ArrayList(nd6.D0().N.values());
+                        int i7 = 0;
+                        while (i7 < arrayList.size()) {
+                            ld6 ld6Var = (ld6) arrayList.get(i7);
+                            if (ld6Var == null || (((str2 = ld6Var.c) != null && str2.endsWith("_raw")) || !"remote".equals(ld6Var.d))) {
+                                arrayList.remove(i7);
+                                i7--;
+                            }
+                            i7++;
+                        }
+                        Collections.sort(arrayList, new h16(nd6.D0().B, (byte) 1));
+                        boolean z2 = true;
+                        for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                            ld6 ld6Var2 = (ld6) arrayList.get(i8);
+                            if (!ld6Var2.f.equals(s6cVar2.t1) && "remote".equals(ld6Var2.d)) {
+                                TextUtils.equals(s6cVar2.u1, ld6Var2.f);
+                                Context context2 = p6cVar.getContext();
+                                if (i8 == arrayList.size() - 1) {
+                                    z = true;
+                                } else {
+                                    z = false;
+                                }
+                                a8 a8Var = new a8(2, s6cVar2.J0, context2, z2, z);
+                                a8Var.setText(s6c.F0(s6c.K0(ld6Var2.f, null, null)));
+                                a8Var.setChecked(TextUtils.equals(s6cVar2.u1, ld6Var2.f));
+                                a8Var.setOnClickListener(new ey4(p6cVar, runnableArr, ld6Var2, (byte) 24));
+                                actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
+                                z2 = false;
+                            }
+                        }
+                        m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+                        runnableArr[0] = new jp1(m8Var, (byte) 1);
+                        m8Var.e = true;
+                        m8Var.c = (short) 220;
+                        m8Var.setOutsideTouchable(true);
+                        m8Var.setClippingEnabled(true);
+                        m8Var.setAnimationStyle(2131755192);
+                        m8Var.setFocusable(true);
+                        int[] iArr = new int[2];
+                        n6cVar2.getLocationInWindow(iArr);
+                        Point point = hm.q;
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(point.x, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(point.y, Integer.MIN_VALUE));
+                        int measuredHeight2 = actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
+                        int i9 = iArr[1];
+                        if (i9 > (point.y * 0.9f) - measuredHeight2) {
+                            measuredHeight = hm.L(8.0f) + (i9 - measuredHeight2);
+                        } else {
+                            measuredHeight = (n6cVar2.getMeasuredHeight() + i9) - hm.L(8.0f);
+                        }
+                        m8Var.showAtLocation(s6cVar2.b, 51, iArr[0] - hm.L(8.0f), measuredHeight);
+                        return;
+                }
+            }
+        });
+        boolean z = nd6.a0;
+        TextView textView2 = this.d;
+        if (z) {
+            if (textView2 != null) {
+                i2 = 3;
+            } else {
+                i2 = 0;
+            }
+            qrbVar.addView(n6cVar, dve.t(-2, -2, 16, 0, 0, i2, 0));
+            if (this.d != null) {
+                qrbVar.addView(k, dve.t(-2, -2, 16, 0, 1, 0, 0));
+                qrbVar.addView(this.d, dve.t(-2, -2, 16, 4, 0, 0, 0));
+            }
+        } else {
+            if (textView2 != null) {
+                qrbVar.addView(textView2, dve.t(-2, -2, 16, 0, 0, 4, 0));
+                qrbVar.addView(k, dve.t(-2, -2, 16, 0, 1, 0, 0));
+            }
+            if (this.d != null) {
+                i = 3;
+            } else {
+                i = 0;
+            }
+            qrbVar.addView(n6cVar, dve.t(-2, -2, 16, i, 0, 0, 0));
+        }
+        addView(qrbVar, dve.d(-1, -2.0f, 55, 22.0f, 43.0f, 22.0f, 0.0f));
+        View view2 = new View(context);
+        this.h = view2;
+        asb.h(brb.V5, s6cVar.J0, view2);
+        view2.setAlpha(0.0f);
+        addView(view2, dve.d(-1, hm.e1() / hm.N(1.0f), 55, 0.0f, 56.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void l(byte[] bArr, int i, int i2, qeb qebVar, ot2 ot2Var) {
-        fse.b(j(i, i2, bArr), qebVar, ot2Var);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(hm.L(78.0f), 1073741824));
     }
 
     @Override
-    public final int s() {
-        return 1;
-    }
-
-    @Override
-    public final void reset() {
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        float a = owe.a((f - hm.m) / hm.L(64.0f), 0.0f, 1.0f);
+        if (!this.n.J0()) {
+            a = 1.0f;
+        }
+        float interpolation = r53.g.getInterpolation(a);
+        float R1 = hm.R1(0.85f, 1.0f, interpolation);
+        ey0 ey0Var = this.b;
+        ey0Var.setScaleX(R1);
+        ey0Var.setScaleY(hm.R1(0.85f, 1.0f, interpolation));
+        ey0Var.setTranslationY(hm.R1(hm.N(-12.0f), 0.0f, interpolation));
+        boolean z = nd6.a0;
+        qrb qrbVar = this.c;
+        if (!z) {
+            ey0Var.setTranslationX(hm.R1(hm.N(50.0f), 0.0f, interpolation));
+            qrbVar.setTranslationX(hm.R1(hm.N(50.0f), 0.0f, interpolation));
+        }
+        qrbVar.setTranslationY(hm.R1(hm.N(-22.0f), 0.0f, interpolation));
+        float R12 = hm.R1(0.0f, hm.N(-25.0f), interpolation);
+        ImageView imageView = this.a;
+        imageView.setTranslationX(R12);
+        float f2 = 1.0f - interpolation;
+        imageView.setAlpha(f2);
+        float R13 = hm.R1(0.0f, hm.N(22.0f), interpolation);
+        View view = this.h;
+        view.setTranslationY(R13);
+        view.setAlpha(f2);
     }
 }

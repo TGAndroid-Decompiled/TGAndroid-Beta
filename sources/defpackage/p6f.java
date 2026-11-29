@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class p6f {
-    public static int a(int i, int i2) {
-        if (i2 >= 0) {
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
-            }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
+public final class p6f implements et7 {
+    public static final p6f a = new Object();
+
+    static {
+        yqb.y(yqb.p(gqd.class, yqb.t(yqb.p(gqd.class, new bod(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        hz6.e("cannot store more than MAX_VALUE elements");
-        return 0;
+        throw new ClassCastException();
     }
 }

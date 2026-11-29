@@ -1,29 +1,34 @@
 package defpackage;
-public final class cdd extends jp2 {
-    public final byte f;
-    public final lp2 h;
 
-    public cdd(lp2 lp2Var, byte b) {
-        super(lp2Var, (char) 0);
-        this.f = b;
-        this.h = lp2Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class cdd extends c4 {
+    public static final Parcelable.Creator<cdd> CREATOR = new lhd((byte) 16);
+    public final String a;
+
+    public cdd(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof cdd)) {
+            return false;
+        }
+        return re1.d(this.a, ((cdd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        lp2 lp2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = lp2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new bed(lp2Var, i);
-            default:
-                Object[] objArr2 = lp2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.l(parcel, 2, this.a);
+        m1f.s(parcel, r);
     }
 }

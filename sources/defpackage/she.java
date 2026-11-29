@@ -1,17 +1,30 @@
 package defpackage;
-public final class she implements zq7 {
-    public static final she a = new Object();
+public abstract class she {
+    public static tma a;
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
+    public static final void a() {
+        try {
+            tma tmaVar = a;
+            if (tmaVar == null) {
+                tmaVar = (tma) ((a73) ((ok4) oj4.c().b(ok4.class))).o.mo4get();
+                tmaVar.getClass();
+                a = tmaVar;
+            }
+            if (tmaVar != null) {
+                if (tmaVar.i) {
+                    if (tmaVar != null) {
+                        tmaVar.a();
+                        return;
+                    } else {
+                        pt5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            pt5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

@@ -1,57 +1,61 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public abstract class ii0 {
-    public static void a(HashMap hashMap) {
-        if (!hashMap.isEmpty()) {
-            return;
-        }
-        try {
-            InputStream open = a.b.getAssets().open("currencies.json");
-            String str = gcc.a;
-            JSONObject jSONObject = new JSONObject(new String(j51.b(open), lk1.a));
-            Iterator<String> keys = jSONObject.keys();
-            while (keys.hasNext()) {
-                String next = keys.next();
-                hashMap.put(next, Integer.valueOf(jSONObject.optJSONObject(next).optInt("exp")));
-            }
-            open.close();
-        } catch (Exception e) {
-            cc4.g(e, true);
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ii0 extends c4 {
+    public static final Parcelable.Creator<ii0> CREATOR = new b9d((byte) 17);
+    public final hi0 a;
+    public final ei0 b;
+    public final String c;
+    public final boolean d;
+    public final int e;
+    public final gi0 f;
+    public final fi0 h;
+    public final boolean n;
+
+    public ii0(hi0 hi0Var, ei0 ei0Var, String str, boolean z, int i, gi0 gi0Var, fi0 fi0Var, boolean z2) {
+        hze.h(hi0Var);
+        this.a = hi0Var;
+        hze.h(ei0Var);
+        this.b = ei0Var;
+        this.c = str;
+        this.d = z;
+        this.e = i;
+        this.f = gi0Var == null ? new gi0(false, null, null) : gi0Var;
+        this.h = fi0Var == null ? new fi0(null, false) : fi0Var;
+        this.n = z2;
     }
 
-    public static TLRPC.InputStorePaymentPurpose b(String str) {
-        cc4.b("BillingUtilities.getPurpose " + str);
-        SerializedData serializedData = new SerializedData(Utilities.v(str));
-        hi0 a = hi0.a(serializedData.readInt32(true), serializedData);
-        serializedData.cleanup();
-        if (a.c != null) {
-            cc4.b("BillingUtilities.getPurpose: got purpose from received obfuscated profile id");
-            return a.c;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ii0)) {
+            return false;
         }
-        SerializedData serializedData2 = new SerializedData(8);
-        serializedData2.writeInt64(a.b);
-        String f = Utilities.f(serializedData2.toByteArray());
-        serializedData2.cleanup();
-        cc4.b("BillingUtilities.getPurpose: searching purpose under ".concat(f));
-        String string = a.b.getSharedPreferences("purchases", 0).getString(f, null);
-        if (string != null) {
-            cc4.b("BillingUtilities.getPurpose: got {" + string + "} under " + f);
-            SerializedData serializedData3 = new SerializedData(Utilities.v(string));
-            hi0 a2 = hi0.a(serializedData3.readInt32(true), serializedData3);
-            serializedData3.cleanup();
-            return a2.c;
+        ii0 ii0Var = (ii0) obj;
+        if (!fye.a(this.a, ii0Var.a) || !fye.a(this.b, ii0Var.b) || !fye.a(this.f, ii0Var.f) || !fye.a(this.h, ii0Var.h) || !fye.a(this.c, ii0Var.c) || this.d != ii0Var.d || this.e != ii0Var.e || this.n != ii0Var.n) {
+            return false;
         }
-        cc4.b("BillingUtilities.getPurpose: purpose under " + f + " not found");
-        xi4.l(qd4.y("no purpose under ", f, " found :("));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.f, this.h, this.c, Boolean.valueOf(this.d), Integer.valueOf(this.e), Boolean.valueOf(this.n)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.k(parcel, 1, this.a, i);
+        m1f.k(parcel, 2, this.b, i);
+        m1f.l(parcel, 3, this.c);
+        m1f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m1f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        m1f.k(parcel, 6, this.f, i);
+        m1f.k(parcel, 7, this.h, i);
+        m1f.q(parcel, 8, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        m1f.s(parcel, r);
     }
 }

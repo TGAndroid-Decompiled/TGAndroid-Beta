@@ -1,65 +1,38 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.view.View;
-public final class h3b {
-    public boolean b;
-    public int c;
-    public Bitmap d;
-    public Bitmap e;
-    public Bitmap f;
-    public Bitmap g;
-    public float j;
-    public float k;
-    public int n;
-    public float[] o;
-    public final Paint r;
-    public final Paint s;
-    public final k3b t;
-    public final mm a = new mm(0.0f, (View) null, 0, 320, k43.h);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final Path l = new Path();
-    public final Path m = new Path();
-    public final Paint p = new Paint(1);
-    public final Paint q = new Paint(1);
+import java.nio.ByteBuffer;
+public final class h3b extends aj2 {
+    public static final tk3 h;
+    public static final tk3 n;
+    public long[] f;
 
-    public h3b(k3b k3bVar) {
-        this.t = k3bVar;
-        new Paint(1);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
+    static {
+        x94 x94Var = new x94(h3b.class, "StaticChunkOffsetBox.java");
+        h = x94Var.e(x94Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = x94Var.e(x94Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
     }
 
-    public final Bitmap a() {
-        Bitmap bitmap = this.g;
-        if (bitmap != null) {
-            return bitmap;
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = syd.a(jte.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = jte.g(byteBuffer);
         }
-        return this.f;
     }
 
-    public final Bitmap b() {
-        Bitmap bitmap = this.e;
-        if (bitmap != null) {
-            return bitmap;
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
         }
-        return this.d;
     }
 
-    public final Bitmap c() {
-        Bitmap createBitmap = Bitmap.createBitmap(b().getWidth(), b().getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-16777216);
-        Paint paint = new Paint(3);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        canvas.drawBitmap(b(), 0.0f, 0.0f, paint);
-        return createBitmap;
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

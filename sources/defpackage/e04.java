@@ -1,35 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-public final class e04 extends ImageView {
-    public final o24 a;
+import android.text.InputFilter;
+import android.widget.TextView;
+public final class e04 extends kne {
+    public final d04 a;
 
-    public e04(o24 o24Var, Context context) {
-        super(context);
-        this.a = o24Var;
+    public e04(TextView textView) {
+        this.a = new d04(textView);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        p14 p14Var;
-        int action = motionEvent.getAction();
-        o24 o24Var = this.a;
-        if (action == 0) {
-            o24Var.Q1 = true;
-            o24Var.R1 = false;
-            hl.d3(new hl3(o24Var, 350, (byte) 4), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            o24Var.Q1 = false;
-            if (!o24Var.R1 && (p14Var = o24Var.u1) != null && p14Var.l()) {
-                try {
-                    o24Var.y.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        boolean z;
+        if (my3.j != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+        if (!z) {
+            return inputFilterArr;
+        }
+        return this.a.a(inputFilterArr);
+    }
+
+    @Override
+    public final void b(boolean z) {
+        boolean z2;
+        if (my3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            return;
+        }
+        this.a.b(z);
+    }
+
+    @Override
+    public final void c(boolean z) {
+        boolean z2;
+        if (my3.j != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        d04 d04Var = this.a;
+        if (!z2) {
+            d04Var.c = z;
+        } else {
+            d04Var.c(z);
+        }
     }
 }

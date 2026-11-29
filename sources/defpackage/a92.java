@@ -1,83 +1,49 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class a92 implements fd, ff7, qc6, cf7 {
+import java.util.concurrent.atomic.AtomicReference;
+public final class a92 implements Runnable {
     public final byte a;
-    public final g92 b;
+    public final i92 b;
 
-    public a92(g92 g92Var, byte b) {
+    public a92(i92 i92Var, byte b) {
         this.a = b;
-        this.b = g92Var;
+        this.b = i92Var;
     }
 
     @Override
-    public final void A(boolean z) {
-        boolean O1 = hl.O1();
-        int i = jn7.s;
-        g92 g92Var = this.b;
-        if (O1) {
-            g92Var.getNotificationCenter().k(i, Long.valueOf(-g92Var.w0));
-        } else {
-            g92Var.getNotificationCenter().k(i, new Object[0]);
-        }
-        g92Var.finishFragment();
-        g92Var.getNotificationCenter().k(jn7.K2, Long.valueOf(-g92Var.x0.id), null, g92Var.x0, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-        tL_channelLocation.address = messageMedia.address;
-        tL_channelLocation.geo_point = messageMedia.geo;
-        g92 g92Var = this.b;
-        TLRPC.ChatFull chatFull = g92Var.y0;
-        chatFull.location = tL_channelLocation;
-        chatFull.flags |= 32768;
-        g92Var.t0(false, true);
-        g92Var.getMessagesController().e3(0, g92Var.w0, true);
-    }
-
-    @Override
-    public final void run(long j) {
+    public final void run() {
         byte b = this.a;
-        g92 g92Var = this.b;
-        switch (b) {
-            case 4:
-                g92Var.y0(Long.valueOf(j));
-                return;
-            default:
-                if (j == 0) {
-                    g92Var.O0 = false;
-                    return;
-                }
-                g92Var.w0 = j;
-                g92Var.x0 = g92Var.getMessagesController().M0(Long.valueOf(j));
-                g92Var.O0 = false;
-                TLRPC.ChatFull chatFull = g92Var.y0;
-                if (chatFull != null) {
-                    chatFull.hidden_prehistory = true;
-                }
-                g92Var.n0();
-                return;
-        }
-    }
-
-    @Override
-    public final void w(id idVar, int i) {
-        byte b = this.a;
-        g92 g92Var = this.b;
+        i92 i92Var = this.b;
         switch (b) {
             case 0:
-                g92Var.n0();
+                AtomicReference atomicReference = i92Var.n;
+                yoa yoaVar = (yoa) atomicReference.get();
+                if (yoaVar != null) {
+                    i92Var.removeView(yoaVar);
+                    atomicReference.set(null);
+                    return;
+                }
                 return;
             case 1:
-                g92Var.finishFragment();
-                return;
-            case 2:
-                g92Var.n0();
+                AtomicReference atomicReference2 = i92Var.w;
+                yoa yoaVar2 = (yoa) atomicReference2.get();
+                if (yoaVar2 != null) {
+                    i92Var.removeView(yoaVar2);
+                    atomicReference2.set(null);
+                    if (!i92Var.b) {
+                        i92Var.setClipChildren(true);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                g92Var.finishFragment();
+                i92Var.k0 = false;
+                i92Var.i0.c(false);
+                if (i92Var.a()) {
+                    i92Var.f();
+                    return;
+                }
                 return;
         }
     }

@@ -1,25 +1,20 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class hnc extends CharacterStyle implements UpdateAppearance {
-    public final byte a;
+import org.webrtc.RendererCommon;
+public final class hnc implements RendererCommon.RendererEvents {
+    public final pnc a;
+
+    public hnc(pnc pncVar) {
+        this.a = pncVar;
+    }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(knc.L3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
-                return;
-            default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(vnc.Z1);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
-                return;
-        }
+    public final void onFirstFrameRendered() {
+        hm.c3(new l0c(this, (byte) 27));
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        hm.c3(new jva((byte) 11));
     }
 }

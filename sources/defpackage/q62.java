@@ -1,16 +1,28 @@
 package defpackage;
-public final class q62 extends zb3 {
-    public final a72 F;
 
-    public q62(a72 a72Var) {
-        this.F = a72Var;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class q62 extends w66 {
+    public final as0 r;
+
+    public q62(as0 as0Var, Context context) {
+        super(context);
+        this.r = as0Var;
     }
 
     @Override
-    public final void P(f89 f89Var) {
-        if (f89Var.b() == 0) {
-            a72 a72Var = this.F;
-            a72Var.b.I1(a72Var, 0);
-        }
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.F.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

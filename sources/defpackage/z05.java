@@ -1,10 +1,14 @@
 package defpackage;
 public final class z05 {
-    public final am2 a;
-    public final pt2 b;
+    public static final z05 b = new z05(Float.POSITIVE_INFINITY);
+    public final float a;
 
-    public z05(am2 am2Var, pt2 pt2Var) {
-        this.a = am2Var;
-        this.b = pt2Var;
+    public z05(float f) {
+        if (!Float.isNaN(f) && f >= 0.0f) {
+            this.a = f;
+        } else {
+            no5.i("epsY must be >= 0");
+            throw null;
+        }
     }
 }

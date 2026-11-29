@@ -1,6 +1,4 @@
 package defpackage;
-public interface es4 {
-    Object apply(Object obj);
-
-    boolean equals(Object obj);
+public abstract class es4 implements ig5, ow9, vkc {
+    public abstract void a();
 }

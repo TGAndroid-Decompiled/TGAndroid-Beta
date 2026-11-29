@@ -1,63 +1,42 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public abstract class bke {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+public final class bke extends kh0 {
+    public final m1e q;
+
+    public bke(m1e m1eVar, x9d x9dVar) {
+        super(ik2.j, x9dVar);
+        this.q = m1eVar;
+    }
+
+    @Override
+    public final void n(w15 w15Var) {
+        m1e m1eVar = this.q;
+        zue zueVar = (zue) w15Var;
+        upe upeVar = new upe(this);
         try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr);
-            deflaterOutputStream.close();
-            deflater.end();
-            return byteArrayOutputStream.toByteArray();
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
-        }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read >= 0) {
-                i2 += read;
-            } else {
-                grb.i(uh9.k(i, "Not enough bytes to read: "));
-                return null;
+            tke tkeVar = m1eVar.r;
+            int c = tkeVar.c();
+            byte[] bArr = new byte[c];
+            mce.b(tkeVar, bArr, c);
+            m1eVar.b = bArr;
+            jdf jdfVar = (jdf) zueVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = kod.a;
+            obtain.writeStrongBinder(upeVar);
+            obtain.writeInt(1);
+            m1eVar.writeToParcel(obtain, 0);
+            try {
+                jdfVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
             }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-        return bArr;
-    }
-
-    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bke.c(java.io.FileInputStream, int, int):byte[]");
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
     }
 }

@@ -1,44 +1,41 @@
 package defpackage;
+public final class qhf extends umf {
+    private static final qhf zzb;
+    private int zzd;
+    private cnf zze;
+    private cnf zzf;
+    private fif zzg;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class qhf extends dhf implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+    static {
+        qhf qhfVar = new qhf();
+        zzb = qhfVar;
+        umf.e(qhf.class, qhfVar);
+    }
 
-    public qhf(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public qhf() {
+        qof qofVar = qof.d;
+        this.zze = qofVar;
+        this.zzf = qofVar;
     }
 
     @Override
-    public final void close() {
-        a3.j(this);
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        uhf uhfVar = new uhf(Executors.callable(runnable, null));
-        return new fhf(uhfVar, this.b.schedule(uhfVar, j, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        phf phfVar = new phf(runnable);
-        return new fhf(phfVar, this.b.scheduleAtFixedRate(phfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        phf phfVar = new phf(runnable);
-        return new fhf(phfVar, this.b.scheduleWithFixedDelay(phfVar, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        uhf uhfVar = new uhf(callable);
-        return new fhf(uhfVar, this.b.schedule(uhfVar, j, timeUnit));
+    public final Object h(int i, umf umfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new tmf(zzb);
+                }
+                return new qhf();
+            }
+            return new rof(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", oif.class, "zzf", cef.class, "zzg"});
+        }
+        return (byte) 1;
     }
 }

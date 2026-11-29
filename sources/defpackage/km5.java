@@ -1,16 +1,17 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class km5 extends pg7 implements jm5 {
-    public final a94 f;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+public final class km5 extends ActionBarLayout {
+    public final zg0 z1;
 
-    public km5(qi6 qi6Var, Executor executor, a94 a94Var) {
-        super(qi6Var, executor);
-        this.f = a94Var;
+    public km5(Activity activity, zg0 zg0Var) {
+        super(activity, false);
+        this.z1 = zg0Var;
     }
 
     @Override
-    public final a94[] a() {
-        return new a94[]{this.f};
+    public final my0 getBottomSheet() {
+        return ((my0[]) this.z1.b)[0];
     }
 }

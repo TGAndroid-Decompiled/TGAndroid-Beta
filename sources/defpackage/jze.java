@@ -1,32 +1,56 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-public abstract class jze {
-    public static HashMap a(zc1 zc1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", lze.e((String) zc1Var.a));
-        hashMap2.put("cvc", lze.e((String) zc1Var.b));
-        hashMap2.put("exp_month", (Integer) zc1Var.m);
-        hashMap2.put("exp_year", (Integer) zc1Var.n);
-        hashMap2.put("name", lze.e((String) zc1Var.c));
-        hashMap2.put("currency", lze.e((String) zc1Var.l));
-        hashMap2.put("address_line1", lze.e((String) zc1Var.d));
-        hashMap2.put("address_line2", lze.e((String) zc1Var.e));
-        hashMap2.put("address_city", lze.e((String) zc1Var.f));
-        hashMap2.put("address_zip", lze.e((String) zc1Var.h));
-        hashMap2.put("address_state", lze.e((String) zc1Var.g));
-        hashMap2.put("address_country", lze.e((String) zc1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class jze extends zye {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+
+    @Override
+    public final void a(nve nveVar, nve nveVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) j8f.l(nveVar2, j);
+        int size = list.size();
+        List list2 = (List) j8f.l(nveVar, j);
+        if (list2.isEmpty()) {
+            if (list2 instanceof eze) {
+                list2 = new pye(size);
+            } else if ((list2 instanceof y3f) && (list2 instanceof kxe)) {
+                list2 = ((kxe) list2).zza(size);
+            } else {
+                list2 = new ArrayList(size);
             }
+            j8f.d(j, nveVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                j8f.d(j, nveVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof u7f) {
+                u7f u7fVar = (u7f) list2;
+                List pyeVar = new pye(u7fVar.a.size() + size);
+                pyeVar.addAll(u7fVar);
+                j8f.d(j, nveVar, pyeVar);
+                arrayList = pyeVar;
+            } else if ((list2 instanceof y3f) && (list2 instanceof kxe)) {
+                kxe kxeVar = (kxe) list2;
+                if (!kxeVar.zza()) {
+                    list2 = kxeVar.zza(list2.size() + size);
+                    j8f.d(j, nveVar, list2);
+                }
+            }
+            list2 = arrayList;
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        j8f.d(j, nveVar, list);
     }
 }

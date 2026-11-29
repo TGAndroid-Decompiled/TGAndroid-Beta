@@ -1,25 +1,44 @@
 package defpackage;
+public final class vq8 {
+    public static final uq8 Companion = new Object();
+    public final int a;
+    public final String b;
 
-import org.telegram.ui.ProfileActivity;
-public final class vq8 extends yc8 {
-    public final ProfileActivity a;
-
-    public vq8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public vq8(int i, int i2, String str) {
+        if (3 == (i & 3)) {
+            this.a = i2;
+            this.b = str;
+            return;
+        }
+        fze.a(i, 3, tq8.a.d());
+        throw null;
     }
 
-    @Override
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vq8)) {
+            return false;
+        }
+        vq8 vq8Var = (vq8) obj;
+        if (this.a == vq8Var.a && pt5.a(this.b, vq8Var.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final defpackage.fd8 M(defpackage.r47 r11, org.telegram.tgnet.TLRPC.FileLocation r12, int r13, boolean r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vq8.M(r47, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):fd8");
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
     }
 
-    @Override
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public vq8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

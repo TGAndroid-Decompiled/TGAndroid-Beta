@@ -1,10 +1,8 @@
 package defpackage;
-public final class lod {
-    public static final lod c = new Object();
-    public volatile Thread a;
-    public volatile lod b;
+public abstract class lod {
+    public static final int a = 0;
 
-    public lod() {
-        rod.h.d(this, Thread.currentThread());
+    static {
+        lod.class.getClassLoader();
     }
 }

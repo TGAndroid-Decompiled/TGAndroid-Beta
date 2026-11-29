@@ -1,6 +1,61 @@
 package defpackage;
 
-import android.view.View;
-public interface cl7 extends bl7 {
-    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
+public final class cl7 extends x06 implements us4 {
+    public final byte b;
+    public final fl7 c;
+
+    public cl7(fl7 fl7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = fl7Var;
+    }
+
+    @Override
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        fl7 fl7Var = this.c;
+        switch (b) {
+            case 0:
+                System.loadLibrary("datastore_shared_counter");
+                String str = fl7Var.e;
+                File file = new File(fl7Var.b.getAbsolutePath() + str);
+                fl7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = sha.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
+                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                            if (nativeCreateSharedCounter >= 0) {
+                                sha shaVar = new sha(nativeCreateSharedCounter);
+                                parcelFileDescriptor.close();
+                                return shaVar;
+                            }
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        throw new IOException("Failed to truncate counter file");
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
+                }
+            default:
+                String str2 = fl7Var.d;
+                File file2 = new File(fl7Var.b.getAbsolutePath() + str2);
+                fl7.f(file2);
+                return file2;
+        }
+    }
 }

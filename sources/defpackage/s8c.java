@@ -1,69 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class s8c implements Runnable {
-    public final byte a;
-    public final t8c b;
-    public final TLObject c;
-    public final i61 d;
-    public final TLRPC.TL_error e;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class s8c extends uy9 {
+    public final e9c f;
 
-    public s8c(t8c t8cVar, TLObject tLObject, i61 i61Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = t8cVar;
-        this.c = tLObject;
-        this.d = i61Var;
-        this.e = tL_error;
+    public s8c(e9c e9cVar, Context context, wqb wqbVar) {
+        super(context, 14.0f, wqbVar);
+        this.f = e9cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        i61 i61Var = this.d;
-        t8c t8cVar = this.b;
-        switch (b) {
-            case 0:
-                u8c u8cVar = t8cVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    u8cVar.getClass();
-                    z = false;
-                }
-                i61Var.a(Boolean.valueOf(z));
-                u8cVar.getClass();
-                return;
-            case 1:
-                u8c u8cVar2 = t8cVar.i;
-                boolean z2 = tLObject instanceof TLRPC.Updates;
-                if (z2) {
-                    uc7.s1(u8cVar2.a).Y3((TLRPC.Updates) tLObject, false);
-                }
-                y31.a(u8cVar2.a).b();
-                if (!z2 || tL_error != null) {
-                    z = false;
-                }
-                i61Var.a(Boolean.valueOf(z));
-                return;
-            default:
-                u8c u8cVar3 = t8cVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    u8cVar3.getClass();
-                    z = false;
-                }
-                i61Var.a(Boolean.valueOf(z));
-                u8cVar3.getClass();
-                return;
+    public final void a(String str) {
+        w7b w7bVar = this.f.w;
+        v7b v7bVar = w7bVar.T;
+        int i = w7bVar.c;
+        if (w7bVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(w7bVar.O, true);
+            w7bVar.O = 0;
         }
-    }
-
-    public s8c(t8c t8cVar, i61 i61Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = t8cVar;
-        this.d = i61Var;
-        this.c = tLObject;
-        this.e = tL_error;
+        if (w7bVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(w7bVar.P, true);
+            w7bVar.P = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            w7bVar.S = null;
+            w7bVar.G.clear();
+            w7bVar.J.clear();
+            w7bVar.F.clear();
+            w7bVar.e.b(false);
+            w7bVar.f();
+        } else {
+            w7bVar.S = str.toLowerCase();
+        }
+        hm.r(v7bVar);
+        hm.d3(v7bVar, 300L);
     }
 }

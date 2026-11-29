@@ -1,39 +1,50 @@
 package defpackage;
-public enum dwb extends rwb {
-    public dwb() {
-        super("AfterDoctypePublicIdentifier", 58);
+
+import java.nio.ByteBuffer;
+public final class dwb extends eg0 {
+    public final byte i;
+
+    public dwb(byte b) {
+        this.i = b;
+    }
+
+    public static void m(int i, ByteBuffer byteBuffer) {
+        int floatToIntBits;
+        float f = (float) (i * 4.656612875245797E-10d);
+        if (Float.isNaN(f)) {
+            floatToIntBits = 0;
+        } else {
+            floatToIntBits = Float.floatToIntBits(f);
+        }
+        byteBuffer.putInt(floatToIntBits);
     }
 
     @Override
-    public final void c(bub bubVar, ik1 ik1Var) {
-        char d = ik1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    mub mubVar = rwb.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            bubVar.m(this);
-                            bubVar.c = rwb.D0;
-                            return;
-                        }
-                        bubVar.l(this);
-                        bubVar.j();
-                        bubVar.c = mubVar;
-                        return;
+    public final void d(java.nio.ByteBuffer r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dwb.d(java.nio.ByteBuffer):void");
+    }
+
+    @Override
+    public final l30 h(l30 l30Var) {
+        switch (this.i) {
+            case 0:
+                int i = l30Var.c;
+                if (ifc.N(i)) {
+                    if (i != 4) {
+                        return new l30(l30Var.a, l30Var.b, 4);
                     }
-                    bubVar.j();
-                    bubVar.c = mubVar;
-                    return;
+                    return l30.e;
                 }
-                bubVar.m(this);
-                bubVar.c = rwb.B0;
-                return;
-            }
-            bubVar.m(this);
-            bubVar.c = rwb.A0;
-            return;
+                throw new o30(l30Var);
+            default:
+                int i2 = l30Var.c;
+                if (ifc.N(i2)) {
+                    if (i2 != 2) {
+                        return new l30(l30Var.a, l30Var.b, 2);
+                    }
+                    return l30.e;
+                }
+                throw new o30(l30Var);
         }
-        bubVar.c = rwb.x0;
     }
 }

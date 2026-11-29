@@ -1,9 +1,11 @@
 package defpackage;
 
-import android.graphics.ImageDecoder;
-public final class zo7 implements ImageDecoder.OnHeaderDecodedListener {
-    @Override
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new Object());
-    }
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class zo7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

@@ -1,25 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class uc9 extends a8c {
-    static {
-        a8c.h(new a8c());
+import android.net.Uri;
+import java.net.URL;
+public final class uc9 {
+    public final ss a;
+    public final sy2 b;
+
+    public uc9(ss ssVar, sy2 sy2Var) {
+        ssVar.getClass();
+        sy2Var.getClass();
+        this.a = ssVar;
+        this.b = sy2Var;
     }
 
-    public static b8c i(String str) {
-        b8c K = b8c.K(uc9.class);
-        K.m = str;
-        return K;
-    }
-
-    @Override
-    public final void b(View view, b8c b8cVar, boolean z, l9c l9cVar, q9c q9cVar) {
-        ((vc9) view).set(b8cVar.m);
-    }
-
-    @Override
-    public final View d(Context context, d79 d79Var, int i, vnb vnbVar) {
-        return new vc9(context, vnbVar);
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        ss ssVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(ssVar.a).appendPath("settings");
+        yk ykVar = ssVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", ykVar.c).appendQueryParameter("display_version", ykVar.b).build().toString());
     }
 }

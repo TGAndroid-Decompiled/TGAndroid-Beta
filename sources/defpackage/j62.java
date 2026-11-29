@@ -1,31 +1,69 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class j62 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final a72 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
+public final class j62 extends u99 {
+    public final byte f3;
+    public final ChatAttachAlertPhotoLayout g3;
 
-    public j62(a72 a72Var, byte b) {
-        this.a = b;
-        this.b = a72Var;
+    public j62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, wqb wqbVar, byte b) {
+        super(context, wqbVar);
+        this.f3 = b;
+        this.g3 = chatAttachAlertPhotoLayout;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a72 a72Var = this.b;
-        switch (b) {
-            case 0:
-                a72Var.F.setTranslationY(0.0f);
-                return;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
             case 1:
-                a72Var.F.setTranslationY(0.0f);
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.g3.b.Y3[0] - hm.L(80.0f)) {
+                    return false;
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.f3) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                PhotoViewer.r0().r();
                 return;
             default:
-                a72Var.g1 = false;
-                a72Var.F.setTranslationY(0.0f);
-                a72Var.Z();
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < this.g3.b.Y3[0] - hm.L(80.0f)) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.f3) {
+            case 0:
+                if (!this.g3.K0) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
                 return;
         }
     }

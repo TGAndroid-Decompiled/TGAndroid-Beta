@@ -66,7 +66,7 @@ class MediaCodecUtils {
             if (i == 5) {
                 return H264Utils.getDefaultH264Params(z);
             }
-            lq5.q(videoCodecMimeType, "Unsupported codec: ");
+            mo6.f(videoCodecMimeType, "Unsupported codec: ");
             return null;
         }
         return new HashMap();

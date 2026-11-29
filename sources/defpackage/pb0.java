@@ -1,45 +1,57 @@
 package defpackage;
+public final class pb0 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte e;
+    public final si2 f;
 
-import org.telegram.tgnet.TLRPC;
-public final class pb0 implements Runnable {
-    public final t52 a;
-
-    public pb0(t52 t52Var) {
-        this.a = t52Var;
+    public pb0(String str, String str2, String str3, String str4, int i, si2 si2Var) {
+        if (str != null) {
+            this.a = str;
+            if (str2 != null) {
+                this.b = str2;
+                if (str3 != null) {
+                    this.c = str3;
+                    if (str4 != null) {
+                        this.d = str4;
+                        this.e = i;
+                        this.f = si2Var;
+                        return;
+                    }
+                    w3d.j("Null installUuid");
+                    throw null;
+                }
+                w3d.j("Null versionName");
+                throw null;
+            }
+            w3d.j("Null versionCode");
+            throw null;
+        }
+        w3d.j("Null appIdentifier");
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        nl nlVar;
-        t52 t52Var = this.a;
-        hl.d3(t52Var.E, 1000L);
-        TLRPC.TL_emojiList tL_emojiList = t52Var.n;
-        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty() && t52Var.x == 1.0f) {
-            if (t52Var.y || ((nlVar = t52Var.b.k) != null && nlVar.C())) {
-                int i = t52Var.w + 1;
-                t52Var.w = i;
-                t52Var.s++;
-                if (i > tL_emojiList.document_id.size() - 1) {
-                    t52Var.w = 0;
-                }
-                if (t52Var.s > 6) {
-                    t52Var.s = 0;
-                }
-                wl wlVar = new wl(4, t52Var.r, tL_emojiList.document_id.get(t52Var.w).longValue());
-                t52Var.a = wlVar;
-                t52Var.d.setAnimatedEmojiDrawable(wlVar);
-                int[] iArr = ob0.d0[t52Var.s];
-                int i2 = iArr[0];
-                int i3 = iArr[1];
-                int i4 = iArr[2];
-                int i5 = iArr[3];
-                o15 o15Var = new o15();
-                t52Var.f = o15Var;
-                o15Var.d(i2, i3, i4, i5);
-                t52Var.x = 0.0f;
-                t52Var.b();
-                t52Var.invalidate();
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof pb0) {
+            pb0 pb0Var = (pb0) obj;
+            if (this.a.equals(pb0Var.a) && this.b.equals(pb0Var.b) && this.c.equals(pb0Var.c) && this.d.equals(pb0Var.d) && this.e == pb0Var.e && this.f == pb0Var.f) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e) * 1000003) ^ this.f.hashCode();
+    }
+
+    public final String toString() {
+        return "AppData{appIdentifier=" + this.a + ", versionCode=" + this.b + ", versionName=" + this.c + ", installUuid=" + this.d + ", deliveryMechanism=" + ((int) this.e) + ", developmentPlatformProvider=" + this.f + "}";
     }
 }

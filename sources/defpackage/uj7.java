@@ -1,153 +1,167 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class uj7 extends FrameLayout {
-    public final FrameLayout a;
-    public final View b;
-    public final ImageView c;
-    public final fo0 d;
-    public boolean e;
-    public ValueAnimator f;
-    public boolean h;
-    public float n;
-    public ValueAnimator r;
+import java.nio.ByteBuffer;
+import java.util.Date;
+public final class uj7 extends h2 {
+    public static final tk3 J;
+    public static final tk3 K;
+    public static final tk3 L;
+    public static final tk3 M;
+    public static final tk3 N;
+    public static final tk3 O;
+    public static final tk3 P;
+    public static final tk3 Q;
+    public static final tk3 R;
+    public static final tk3 S;
+    public static final tk3 T;
+    public static final tk3 U;
+    public static final tk3 V;
+    public static final tk3 W;
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public Date e;
+    public Date f;
+    public long h;
+    public long n;
+    public double r;
+    public float s;
+    public nn6 w;
+    public long x;
+    public int y;
 
-    public uj7(Context context, cl0 cl0Var) {
-        super(context);
-        iye.a(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        sdb sdbVar = new sdb();
-        sdbVar.a = cl0Var;
-        sdbVar.a();
-        sdbVar.g.setColor(-14670806);
-        sdbVar.invalidateSelf();
-        sdbVar.f = hl.L(1.0f);
-        frameLayout.setBackground(sdbVar);
-        addView(frameLayout, tre.e(40, 40, 17));
-        View view = new View(context);
-        this.b = view;
-        view.setBackground(aob.K(hl.L(40.0f), -13522392));
-        frameLayout.addView(view, tre.e(38, 38, 17));
-        view.setAlpha(0.0f);
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
-        fo0 fo0Var = new fo0(context);
-        this.d = fo0Var;
-        addView(fo0Var, tre.e(42, 42, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.75f);
-        imageView.setScaleY(0.75f);
-        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, tre.e(40, 40, 17));
-        b(false, false);
+    static {
+        x94 x94Var = new x94(uj7.class, "MovieHeaderBox.java");
+        J = x94Var.e(x94Var.d("getCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
+        K = x94Var.e(x94Var.d("getModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
+        S = x94Var.e(x94Var.d("setModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "modificationTime", "void"));
+        T = x94Var.e(x94Var.d("setTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "timescale", "void"));
+        U = x94Var.e(x94Var.d("setDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "duration", "void"));
+        x94Var.e(x94Var.d("setRate", "com.coremedia.iso.boxes.MovieHeaderBox", "double", "rate", "void"));
+        x94Var.e(x94Var.d("setVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "float", "volume", "void"));
+        V = x94Var.e(x94Var.d("setMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
+        W = x94Var.e(x94Var.d("setNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "nextTrackId", "void"));
+        x94Var.e(x94Var.d("getPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        x94Var.e(x94Var.d("setPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewTime", "void"));
+        x94Var.e(x94Var.d("getPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        L = x94Var.e(x94Var.d("getTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        x94Var.e(x94Var.d("setPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewDuration", "void"));
+        x94Var.e(x94Var.d("getPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        x94Var.e(x94Var.d("setPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "posterTime", "void"));
+        x94Var.e(x94Var.d("getSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        x94Var.e(x94Var.d("setSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionTime", "void"));
+        x94Var.e(x94Var.d("getSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        x94Var.e(x94Var.d("setSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionDuration", "void"));
+        x94Var.e(x94Var.d("getCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        x94Var.e(x94Var.d("setCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "currentTime", "void"));
+        M = x94Var.e(x94Var.d("getDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        N = x94Var.e(x94Var.d("getRate", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "double"));
+        O = x94Var.e(x94Var.d("getVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "float"));
+        x94Var.e(x94Var.d("getMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
+        P = x94Var.e(x94Var.d("getNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        Q = x94Var.e(x94Var.d("toString", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.lang.String"));
+        R = x94Var.e(x94Var.d("setCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "creationTime", "void"));
     }
 
-    public final void a(boolean z, boolean z2) {
-        int i;
-        if (this.e == z && z2) {
-            return;
-        }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        boolean z3 = true;
-        float f = 1.0f;
-        fo0 fo0Var = this.d;
-        if (!z2) {
-            if (z) {
-                f = 0.0f;
-            }
-            fo0Var.setAlpha(f);
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
-            }
-            fo0Var.setVisibility(i);
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = uke.b(jte.h(byteBuffer));
+            this.f = uke.b(jte.h(byteBuffer));
+            this.h = jte.g(byteBuffer);
+            this.n = jte.h(byteBuffer);
         } else {
-            fo0Var.setVisibility(0);
-            float alpha = fo0Var.getAlpha();
-            if (z) {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new tj7(this, (byte) 0));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(k43.h);
-            this.f.start();
+            this.e = uke.b(jte.g(byteBuffer));
+            this.f = uke.b(jte.g(byteBuffer));
+            this.h = jte.g(byteBuffer);
+            this.n = jte.g(byteBuffer);
         }
-        if (!this.h && z) {
-            z3 = false;
-        }
-        c(z3, z2);
+        this.r = jte.d(byteBuffer);
+        this.s = jte.e(byteBuffer);
+        jte.f(byteBuffer);
+        jte.g(byteBuffer);
+        jte.g(byteBuffer);
+        this.w = nn6.a(byteBuffer);
+        this.y = byteBuffer.getInt();
+        this.E = byteBuffer.getInt();
+        this.F = byteBuffer.getInt();
+        this.G = byteBuffer.getInt();
+        this.H = byteBuffer.getInt();
+        this.I = byteBuffer.getInt();
+        this.x = jte.g(byteBuffer);
     }
 
-    public final void b(boolean z, boolean z2) {
-        boolean z3;
-        this.h = z;
-        int i = 2131232436;
-        ImageView imageView = this.c;
-        if (!z2) {
-            if (z) {
-                i = 2131232432;
-            }
-            hl.L3(imageView, i);
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(uke.a(date));
+            byteBuffer.putLong(uke.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putLong(this.n);
         } else {
-            if (z) {
-                i = 2131232432;
-            }
-            imageView.setImageResource(i);
+            byteBuffer.putInt((int) uke.a(date));
+            byteBuffer.putInt((int) uke.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt((int) this.n);
         }
-        if (!z && this.e) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        c(z3, z2);
+        mte.b(byteBuffer, this.r);
+        mte.c(byteBuffer, this.s);
+        mte.d(0, byteBuffer);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(0);
+        this.w.b(byteBuffer);
+        byteBuffer.putInt(this.y);
+        byteBuffer.putInt(this.E);
+        byteBuffer.putInt(this.F);
+        byteBuffer.putInt(this.G);
+        byteBuffer.putInt(this.H);
+        byteBuffer.putInt(this.I);
+        byteBuffer.putInt((int) this.x);
     }
 
-    public final void c(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
+    @Override
+    public final long getContentSize() {
+        long j;
+        if (e() == 1) {
+            j = 32;
+        } else {
+            j = 20;
         }
-        float f = 0.0f;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
-            }
-            this.n = f;
-            View view = this.b;
-            view.setAlpha(1.0f - f);
-            view.setScaleX(1.0f - this.n);
-            view.setScaleY(1.0f - this.n);
-            this.c.setColorFilter(new PorterDuffColorFilter(vm2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-            return;
-        }
-        float f2 = this.n;
-        if (z) {
-            f = 1.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new tj7(this, (byte) 1));
-        this.r.setInterpolator(k43.h);
-        this.r.setDuration(420L);
-        this.r.start();
+        return j + 80;
+    }
+
+    public final String toString() {
+        t1d b = x94.b(Q, this, this);
+        te9.a().getClass();
+        te9.b(b);
+        StringBuilder sb = new StringBuilder("MovieHeaderBox[creationTime=");
+        bq1.r(x94.b(J, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        bq1.r(x94.b(K, this, this));
+        sb.append(this.f);
+        sb.append(";timescale=");
+        bq1.r(x94.b(L, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        bq1.r(x94.b(M, this, this));
+        sb.append(this.n);
+        sb.append(";rate=");
+        bq1.r(x94.b(N, this, this));
+        sb.append(this.r);
+        sb.append(";volume=");
+        bq1.r(x94.b(O, this, this));
+        sb.append(this.s);
+        sb.append(";matrix=");
+        sb.append(this.w);
+        sb.append(";nextTrackId=");
+        bq1.r(x94.b(P, this, this));
+        return ow6.p(sb, this.x, "]");
     }
 }

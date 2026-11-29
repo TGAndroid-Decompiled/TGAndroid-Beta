@@ -1,20 +1,27 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class oy4 implements s79 {
-    public final vy4 a;
+import org.telegram.tgnet.TLRPC;
+public final class oy4 extends dbc {
+    public static final int b = 0;
 
-    public oy4(vy4 vy4Var) {
-        this.a = vy4Var;
+    static {
+        dbc.h(new dbc());
     }
 
     @Override
-    public final void b(View view) {
-        this.a.i++;
+    public final void b(View view, ebc ebcVar, boolean z, ncc nccVar, scc sccVar) {
+        w5a w5aVar = (w5a) view;
+        TLRPC.Chat chat = (TLRPC.Chat) ebcVar.H;
+        w5aVar.h(chat.participants_count, chat);
+        w5aVar.setDivider(z);
     }
 
     @Override
-    public final void c() {
-        this.a.i++;
+    public final View d(Context context, u99 u99Var, int i, wqb wqbVar) {
+        w5a w5aVar = new w5a(context, false, false, wqbVar, false);
+        w5aVar.setCellBackgroundVisible(false);
+        return w5aVar;
     }
 }

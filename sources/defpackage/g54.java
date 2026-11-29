@@ -1,38 +1,20 @@
 package defpackage;
 
-import java.util.Map;
-public final class g54 {
-    public final String a;
-    public final long b;
-    public final Map c;
+import java.util.regex.Pattern;
+public final class g54 extends rr5 {
+    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    public g54(String str, long j, Map map) {
-        map.getClass();
-        this.a = str;
-        this.b = j;
-        this.c = map;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof g54) {
-                g54 g54Var = (g54) obj;
-                if (!this.a.equals(g54Var.a) || this.b != g54Var.b || !ur5.a(this.c, g54Var.c)) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
+    @Override
+    public final yk6 b() {
+        String a = a(e);
+        if (a != null) {
+            return e(xj5.a(a));
         }
-        return true;
+        return null;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return this.c.hashCode() + (((this.a.hashCode() * 31) + ((int) (j ^ (j >>> 32)))) * 31);
-    }
-
-    public final String toString() {
-        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
+    @Override
+    public final char c() {
+        return '&';
     }
 }

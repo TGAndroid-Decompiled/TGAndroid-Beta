@@ -1,8 +1,7 @@
 package defpackage;
 
-import android.content.Context;
-public interface ts3 {
-    int a(Context context, String str, boolean z);
-
-    int b(Context context, String str);
+import android.os.Handler;
+public final class ts3 {
+    public Handler a;
+    public vs3 b;
 }

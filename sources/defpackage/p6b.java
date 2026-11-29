@@ -1,26 +1,20 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class p6b extends ImageReceiver {
-    public final Runnable[] K1;
-    public final pv0 L1;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class p6b extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final wqb b;
 
-    public p6b(Runnable[] runnableArr, pv0 pv0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = pv0Var;
+    public p6b(int i, wqb wqbVar) {
+        this.a = i;
+        this.b = wqbVar;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            hl.r(runnable);
-            ((n3b) this.L1.d).run();
-        }
-        hl.c3(new uoa(this, (byte) 25));
-        return h0;
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(brb.v0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

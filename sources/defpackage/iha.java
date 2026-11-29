@@ -1,40 +1,91 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class iha implements bfa {
-    public final eja a;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class iha extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    public iha(eja ejaVar) {
-        this.a = ejaVar;
-    }
-
-    @Override
-    public final void a(TLRPC.WebPage webPage, r47 r47Var) {
-        eja ejaVar = this.a;
-        iv3.J0(ejaVar.y1, r47Var, ejaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
-    }
-
-    @Override
-    public final boolean b() {
-        return !this.a.F1;
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        eja ejaVar = this.a;
-        e eVar = ejaVar.y1;
-        if (z) {
-            nx0 i = ik8.i(eVar.getParentActivity(), false, 1, null);
-            i.P = str;
-            i.Q = false;
-            CharSequence[] charSequenceArr = {ob6.M0(2131747544, "Open"), ob6.M0(2131751732, "Copy")};
-            oh ohVar = new oh(this, str, (byte) 13);
-            i.M = charSequenceArr;
-            i.L = ohVar;
-            eVar.showDialog(i);
-            return;
+    public iha(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = b10.e(context, 2131231109);
+            this.d = b10.e(context, 2131232751);
+            this.e = b10.e(context, 2131232752);
+        } else if (i == 5) {
+            this.c = b10.e(context, 2131231176);
+            this.d = b10.e(context, 2131232751);
+            this.e = b10.e(context, 2131232752);
+        } else if (i == 1) {
+            this.c = b10.e(context, 2131232750);
+            this.d = b10.e(context, 2131232751);
+            this.e = b10.e(context, 2131232752);
+        } else {
+            this.c = b10.e(context, 2131230869);
+            this.d = b10.e(context, 2131230870);
+            this.e = b10.e(context, 2131230871);
         }
-        ejaVar.Y0(str);
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iha.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        if (b != 4 && b != 5) {
+            if (b == 3) {
+                return hm.L(100.0f);
+            }
+            if (b == 2) {
+                return hm.L(74.0f);
+            }
+            if (b == 1) {
+                return hm.L(40.0f);
+            }
+            return hm.L(180.0f);
+        }
+        return hm.L(42.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        if (b != 4 && b != 5) {
+            if (b == 3) {
+                return hm.L(100.0f);
+            }
+            if (b == 2) {
+                return hm.L(74.0f);
+            }
+            if (b == 1) {
+                return hm.L(40.0f);
+            }
+            return hm.L(120.0f);
+        }
+        return hm.L(42.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

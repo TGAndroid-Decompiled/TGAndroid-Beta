@@ -1,141 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class c39 extends FrameLayout {
-    public final tk4 a;
-    public final TextView b;
-    public final jc0 c;
-    public final ImageView d;
-    public final de0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final r47 s;
-    public int w;
-    public pt2 x;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class c39 extends InputStream {
+    public int a;
+    public int b;
+    public final e39 c;
 
-    public c39(Context context, int i, r47 r47Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = r47Var;
-        tk4 tk4Var = new tk4(context, null);
-        this.a = tk4Var;
-        tk4Var.e(aob.G8, aob.i6, -1);
-        tk4Var.setViewType(13);
-        tk4Var.setIsSingleCell(false);
-        addView(tk4Var, tre.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        yob.X(textView, aob.E8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, tre.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        jc0 jc0Var = new jc0(context, false);
-        this.c = jc0Var;
-        jc0Var.setStyle(11);
-        jc0Var.setAvatarsTextSize(hl.L(22.0f));
-        addView(jc0Var, tre.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, tre.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(2131232328).mutate();
-        yob.x(this, mutate, aob.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        de0 de0Var = new de0(context);
-        this.e = de0Var;
-        addView(de0Var, tre.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        jc0Var.setAlpha(0.0f);
-        setBackground(aob.L0(false));
-    }
-
-    public final void a() {
-        int i = this.f;
-        uc7 s1 = uc7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        r47 r47Var = this.s;
-        tL_messages_getMessageReactionsList.peer = s1.j1(r47.B0(r47Var.k));
-        tL_messages_getMessageReactionsList.id = r47Var.e1();
-        tL_messages_getMessageReactionsList.limit = 3;
-        tL_messages_getMessageReactionsList.reaction = null;
-        tL_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new w15(this, (byte) 24), 64);
-    }
-
-    public List<b39> getSeenUsers() {
-        return this.n;
+    public c39(e39 e39Var, b39 b39Var) {
+        this.c = e39Var;
+        this.a = e39Var.d(b39Var.b + 4);
+        this.b = b39Var.c;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        long j;
-        super.onAttachedToWindow();
-        int i = this.f;
-        uc7 s1 = uc7.s1(i);
-        r47 r47Var = this.s;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(r47Var.x0()));
-        TLRPC.ChatFull N0 = s1.N0(r47Var.x0());
-        if (M0 != null && r47Var.O3() && r47Var.p4() && !r47Var.Y2() && !r47Var.n4() && !r47Var.m4() && !r47Var.k.media_unread && !r47Var.E4() && ConnectionsManager.getInstance(i).getCurrentTime() - r47Var.k.date < 604800 && ((xc2.n0(M0) || !xc2.T(M0)) && N0 != null && N0.participants_count <= uc7.s1(i).l4.V0.f() && !(r47Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-            tL_messages_getMessageReadParticipants.msg_id = r47Var.e1();
-            tL_messages_getMessageReadParticipants.peer = uc7.s1(i).j1(r47.B0(r47Var.k));
-            TLRPC.Peer peer = r47Var.k.from_id;
-            if (peer != null) {
-                j = peer.user_id;
-            } else {
-                j = 0;
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    e39 e39Var = this.c;
+                    int d = e39Var.d(i4);
+                    int i5 = d + i2;
+                    int i6 = e39Var.b;
+                    RandomAccessFile randomAccessFile = e39Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - d;
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = e39Var.d(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
             }
-            ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new p87(this, j, M0, (byte) 14), 64);
-            return;
+            throw new ArrayIndexOutOfBoundsException();
         }
-        a();
+        w3d.j("buffer");
+        return 0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
+    public final int read() {
+        e39 e39Var = this.c;
+        RandomAccessFile randomAccessFile = e39Var.a;
+        if (this.b == 0) {
+            return -1;
         }
-        tk4 tk4Var = this.a;
-        if (tk4Var.getVisibility() == 0) {
-            this.h = true;
-            tk4Var.setVisibility(8);
-            super.onMeasure(i, i2);
-            tk4Var.getLayoutParams().width = getMeasuredWidth();
-            tk4Var.setVisibility(0);
-            this.h = false;
-            super.onMeasure(i, i2);
-            return;
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(pt2 pt2Var) {
-        this.x = pt2Var;
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = e39Var.d(this.a + 1);
+        this.b--;
+        return read;
     }
 }

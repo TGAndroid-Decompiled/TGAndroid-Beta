@@ -1,20 +1,24 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gq4 implements Parcelable {
-    public static final Parcelable.Creator<gq4> CREATOR = new g31((byte) 18);
-    public String a;
-    public int b;
+import android.os.Bundle;
+public final class gq4 {
+    public final jq4 a;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public gq4(jq4 jq4Var) {
+        this.a = jq4Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    public final void a() {
+        Bundle bundle;
+        jq4 jq4Var = this.a;
+        jq4Var.h0.f();
+        tkd.b(jq4Var);
+        Bundle bundle2 = jq4Var.b;
+        if (bundle2 != null) {
+            bundle = bundle2.getBundle("registryState");
+        } else {
+            bundle = null;
+        }
+        jq4Var.h0.g(bundle);
     }
 }

@@ -1,14 +1,8 @@
 package defpackage;
+public final class fp4 implements ep4 {
+    public final gp4[] a;
 
-import android.view.View;
-public final class fp4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+    public fp4(gp4[] gp4VarArr) {
+        this.a = gp4VarArr;
+    }
 }

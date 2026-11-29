@@ -1,74 +1,86 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class k52 implements CameraView.CameraViewDelegate {
-    public final ChatAttachAlertPhotoLayout a;
+import org.telegram.messenger.a;
+public final class k52 implements m7, tl5, vl5, fe, oh0 {
+    public final t52 a;
 
-    public k52(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    public k52(t52 t52Var) {
+        this.a = t52Var;
     }
 
     @Override
-    public final void onCameraInit() {
-        int i;
-        float f;
-        int i2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        ImageView imageView = chatAttachAlertPhotoLayout.s0;
-        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.T;
-        String currentFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode();
-        String nextFlashMode = chatAttachAlertPhotoLayout.Q.getCameraSession().getNextFlashMode();
-        if (currentFlashMode != null && nextFlashMode != null) {
-            int i3 = 4;
-            if (currentFlashMode.equals(nextFlashMode)) {
-                for (int i4 = 0; i4 < 2; i4++) {
-                    imageViewArr[i4].setVisibility(4);
-                    imageViewArr[i4].setAlpha(0.0f);
-                    imageViewArr[i4].setTranslationY(0.0f);
-                }
+    public final boolean a(MotionEvent motionEvent, s25 s25Var) {
+        MotionEvent motionEvent2;
+        t52 t52Var = this.a;
+        if (t52Var.H != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-t52Var.H) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
+        }
+        boolean booleanValue = s25Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override
+    public final void b() {
+        t52 t52Var = this.a;
+        t52Var.f0 = false;
+        t52Var.i0();
+    }
+
+    @Override
+    public final void c(int i) {
+        View childAt;
+        xa9 U;
+        int L;
+        t52 t52Var = this.a;
+        fv fvVar = t52Var.M;
+        if (i == 1 && !t52Var.I && fvVar.getChildCount() > 0 && (childAt = fvVar.getChildAt(0)) != null) {
+            View G = fvVar.G(childAt);
+            if (G == null) {
+                U = null;
             } else {
-                ChatAttachAlertPhotoLayout.q0(imageViewArr[0], chatAttachAlertPhotoLayout.Q.getCameraSession().getCurrentFlashMode());
-                for (int i5 = 0; i5 < 2; i5++) {
-                    ImageView imageView2 = imageViewArr[i5];
-                    if (i5 == 0) {
-                        i = 0;
-                    } else {
-                        i = 4;
-                    }
-                    imageView2.setVisibility(i);
-                    ImageView imageView3 = imageViewArr[i5];
-                    if (i5 == 0 && chatAttachAlertPhotoLayout.c0) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    imageView3.setAlpha(f);
-                    imageViewArr[i5].setTranslationY(0.0f);
+                U = fvVar.U(G);
+            }
+            if (U != null && U.b() == 0) {
+                if (t52Var.p0 == 0) {
+                    L = 0;
+                } else {
+                    L = hm.L(66.0f);
                 }
-            }
-            if (chatAttachAlertPhotoLayout.Q.isFrontface()) {
-                i2 = 2131230929;
-            } else {
-                i2 = 2131230930;
-            }
-            imageView.setImageResource(i2);
-            if (chatAttachAlertPhotoLayout.Q.hasFrontFaceCamera()) {
-                i3 = 0;
-            }
-            imageView.setVisibility(i3);
-            if (!chatAttachAlertPhotoLayout.c0) {
-                AnimatorSet animatorSet = new AnimatorSet();
-                chatAttachAlertPhotoLayout.P = animatorSet;
-                animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.Q, View.ALPHA, 0.0f, 1.0f));
-                chatAttachAlertPhotoLayout.P.setDuration(180L);
-                chatAttachAlertPhotoLayout.P.addListener(new jb1(this, (byte) 17));
-                chatAttachAlertPhotoLayout.P.start();
+                int top = childAt.getTop();
+                if (top < (-L)) {
+                    g06 d = t52Var.E.d();
+                    t52Var.G = ((i7f) a.j()).newCameraUpdateLatLngZoom((ul5) d.b, d.c);
+                    fvVar.y0(0, top + L, null);
+                }
             }
         }
+    }
+
+    @Override
+    public final void j(int i) {
+        p25 p25Var = this.a.E;
+        if (p25Var != null) {
+            if (i == 2) {
+                p25Var.j(0);
+            } else if (i == 3) {
+                p25Var.j(1);
+            } else if (i == 4) {
+                p25Var.j(2);
+            }
+        }
+    }
+
+    @Override
+    public final void v(ie ieVar, int i) {
+        this.a.b0();
     }
 }

@@ -1,23 +1,78 @@
 package defpackage;
 
-import java.util.ArrayDeque;
+import android.os.SystemClock;
 public final class us2 {
-    public final Object a;
-    public final vy0 b;
-    public i9a d;
-    public zf8 e;
-    public boolean f;
-    public asb h;
-    public f2c i;
-    public final ArrayDeque c = new ArrayDeque();
-    public zf8 g = zf8.b;
+    public final vjb a;
+    public boolean b;
 
-    public us2(Object obj, vy0 vy0Var, i9a i9aVar, zf8 zf8Var, asb asbVar, f2c f2cVar) {
-        this.a = obj;
-        this.b = vy0Var;
-        this.d = i9aVar;
-        this.e = zf8Var;
-        this.h = asbVar;
-        this.i = f2cVar;
+    public us2() {
+        this(vjb.a);
+    }
+
+    public final synchronized void a() {
+        while (!this.b) {
+            this.a.getClass();
+            wait();
+        }
+    }
+
+    public final synchronized void b() {
+        boolean z = false;
+        while (!this.b) {
+            try {
+                this.a.getClass();
+                wait();
+            } catch (InterruptedException unused) {
+                z = true;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final synchronized boolean c(long j) {
+        if (j <= 0) {
+            return this.b;
+        }
+        this.a.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = j + elapsedRealtime;
+        if (j2 < elapsedRealtime) {
+            b();
+        } else {
+            boolean z = false;
+            while (!this.b && elapsedRealtime < j2) {
+                try {
+                    this.a.getClass();
+                    wait(j2 - elapsedRealtime);
+                } catch (InterruptedException unused) {
+                    z = true;
+                }
+                this.a.getClass();
+                elapsedRealtime = SystemClock.elapsedRealtime();
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        return this.b;
+    }
+
+    public final synchronized void d() {
+        this.b = false;
+    }
+
+    public final synchronized boolean e() {
+        if (this.b) {
+            return false;
+        }
+        this.b = true;
+        notifyAll();
+        return true;
+    }
+
+    public us2(vjb vjbVar) {
+        this.a = vjbVar;
     }
 }

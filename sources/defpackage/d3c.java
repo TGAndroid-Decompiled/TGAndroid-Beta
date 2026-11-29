@@ -1,49 +1,39 @@
 package defpackage;
+public final class d3c implements Runnable {
+    public final byte a;
+    public final o3c b;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class d3c extends v79 {
-    public final r3c a;
-
-    public d3c(r3c r3cVar) {
-        this.a = r3cVar;
+    public d3c(o3c o3cVar, byte b) {
+        this.a = b;
+        this.b = o3cVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        r3c r3cVar = this.a;
-        c3c c3cVar = r3cVar.G1;
-        if (i == 0) {
-            r3cVar.F1 = false;
-        } else if (i != 2) {
-            return;
+    public final void run() {
+        v66 v66Var;
+        byte b = this.a;
+        o3c o3cVar = this.b;
+        switch (b) {
+            case 0:
+                o3cVar.P = null;
+                o3cVar.j();
+                return;
+            default:
+                long j = o3cVar.b;
+                if (!o3cVar.d && o3cVar.y > 0.0f && (v66Var = (v66) o3cVar.r.getLayoutManager()) != null && v66Var.M0() >= o3cVar.s.c.size() - 3) {
+                    if (o3cVar.i()) {
+                        o3cVar.j();
+                        return;
+                    }
+                    s1c s1cVar = ye7.t1(o3cVar.a).h4;
+                    long j2 = -j;
+                    if (!s1cVar.e(j2)) {
+                        s1cVar.o(j2);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        if (r3cVar.G0(false) > 0.0f && r3cVar.G0(false) < hl.L(96.0f) && c3cVar.canScrollVertically(1) && r3cVar.J0()) {
-            r3cVar.F1 = true;
-            c3cVar.y0(0, (int) r3cVar.G0(false), null);
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        float f;
-        r3c r3cVar = this.a;
-        r3cVar.b.invalidate();
-        boolean canScrollVertically = r3cVar.G1.canScrollVertically(1);
-        View view = r3cVar.K1;
-        Boolean bool = r3cVar.Q1;
-        if (bool != null && bool.booleanValue() == canScrollVertically) {
-            return;
-        }
-        r3cVar.Q1 = Boolean.valueOf(canScrollVertically);
-        view.animate().cancel();
-        ViewPropertyAnimator animate = view.animate();
-        if (canScrollVertically) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ik8.t(animate.alpha(f), k43.h, 320L);
     }
 }

@@ -1,51 +1,113 @@
 package defpackage;
-public final class tja extends yfb implements ks4 {
-    public boolean a;
-    public nm4 b;
-    public Throwable c;
-    public final yja d;
 
-    public tja(yja yjaVar, zw2 zw2Var) {
-        super(3, zw2Var);
-        this.d = yjaVar;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
+public final class tja extends iz9 {
+    public final zla J;
+
+    public tja(zla zlaVar, Context context, e eVar, int i, long j, wqb wqbVar) {
+        super(context, eVar, i, j, wqbVar);
+        this.J = zlaVar;
     }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        tja tjaVar = new tja(this.d, (zw2) obj3);
-        tjaVar.b = (nm4) obj;
-        tjaVar.c = (Throwable) obj2;
-        return tjaVar.invokeSuspend(g9c.a);
+    public final void b(boolean z) {
+        wja wjaVar = this.J.L0;
+        wjaVar.setAlpha(1.0f - this.F);
+        wjaVar.setPivotX(wjaVar.getWidth() / 2.0f);
+        wjaVar.setScaleX(((1.0f - this.F) * 0.2f) + 0.8f);
+        wjaVar.setPivotY(hm.L(48.0f));
+        wjaVar.setScaleY(((1.0f - this.F) * 0.2f) + 0.8f);
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        boolean z = this.a;
-        if (z) {
-            if (z) {
-                ixe.b(obj);
-            } else {
-                grb.i("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
+    public final boolean f(l79 l79Var) {
+        boolean z;
+        hka hkaVar;
+        boolean z2;
+        zla zlaVar = this.J;
+        r7 r7Var = zlaVar.q0;
+        if (r7Var == null) {
+            return false;
+        }
+        zlaVar.Z0 = l79Var;
+        String obj = r7Var.getSearchField().getText().toString();
+        if (obj.length() == 0 && zlaVar.Z0 == null) {
+            z = false;
         } else {
-            ixe.b(obj);
-            nm4 nm4Var = this.b;
-            Throwable th = this.c;
-            s9a a = this.d.b.a(null);
-            o9a o9aVar = new o9a(a, null, null);
-            StringBuilder sb = new StringBuilder("Init session datastore failed with exception message: ");
-            sb.append(th.getMessage());
-            sb.append(". Emit fallback session ");
-            bs2.x(sb, a.a, "FirebaseSessions");
-            this.b = null;
-            this.a = true;
-            Object c = nm4Var.c(o9aVar, this);
-            vx2 vx2Var = vx2.a;
-            if (c == vx2Var) {
-                return vx2Var;
+            z = true;
+        }
+        zlaVar.X0 = z;
+        zlaVar.z1(false);
+        int i = zlaVar.n0[0].F;
+        if (i == 11) {
+            lla llaVar = zlaVar.V;
+            if (llaVar != null) {
+                llaVar.E(zlaVar.Z0, obj);
+            }
+            hm.t1(r7Var.getSearchField());
+            return true;
+        }
+        if (i == 12 && (hkaVar = zlaVar.W) != null) {
+            gw1 gw1Var = hkaVar.a;
+            zs1 zs1Var = gw1Var.D1;
+            if (zs1Var != null) {
+                zs1Var.e(l79Var, true);
+            }
+            if (TextUtils.isEmpty(gw1Var.I3) && gw1Var.F3 == null) {
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            gw1Var.H3 = z2;
+            gw1Var.r0 = z2;
+            gw1Var.Qc(false);
+            gw1Var.rd();
+        }
+        return true;
+    }
+
+    @Override
+    public final void h(boolean z) {
+        boolean z2;
+        int i;
+        int i2;
+        super.h(z);
+        zla zlaVar = this.J;
+        tja tjaVar = zlaVar.M0;
+        if (zlaVar.Y0 && ((zlaVar.getSelectedTab() == 11 || zlaVar.getSelectedTab() == 12) && tjaVar.a())) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        g(z2);
+        r7 r7Var = zlaVar.p0;
+        if (r7Var != null) {
+            if (a() && zlaVar.y1.getUserConfig().p()) {
+                i2 = 2131232449;
+            } else {
+                i2 = 2131232503;
+            }
+            t49 t49Var = r7Var.y;
+            if (t49Var != null && r7Var.E != i2) {
+                if (z) {
+                    r7Var.E = i2;
+                    hm.L3(t49Var, i2);
+                } else {
+                    r7Var.E = i2;
+                    t49Var.setImageResource(i2);
+                }
             }
         }
-        return g9c.a;
+        r7 r7Var2 = zlaVar.q0;
+        if (r7Var2 != null) {
+            if (tjaVar != null && tjaVar.a() && zlaVar.getSelectedTab() == 11) {
+                i = 2131745564;
+            } else {
+                i = 2131745532;
+            }
+            r7Var2.setSearchFieldHint(nd6.M0(i, null));
+        }
     }
 }

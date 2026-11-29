@@ -1,49 +1,31 @@
 package defpackage;
 
+import android.view.View;
+import android.view.WindowInsets;
 import org.telegram.ui.o;
-public final class ut extends itd {
+public final class ut implements View.OnApplyWindowInsetsListener {
     public final byte a;
-    public final Object b;
 
-    public ut(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ut(v2a v2aVar) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final void x() {
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
         switch (this.a) {
-            case 3:
-                ((kea) this.b).T1 = true;
-                return;
+            case 0:
+                return o.J(windowInsets);
+            case 1:
+                return sy0.c(view, windowInsets);
+            case 2:
+                view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+                return windowInsets;
             default:
-                return;
+                return c4a.e(view, windowInsets);
         }
     }
 
-    @Override
-    public final boolean y() {
-        boolean z;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                o oVar = (o) obj;
-                amb ambVar = oVar.R0;
-                if (ambVar == null || !ambVar.w()) {
-                    return true;
-                }
-                oVar.R0.e(false);
-                return false;
-            case 1:
-                z = ((w45) obj).m;
-                break;
-            case 2:
-                z = ((n55) obj).d;
-                break;
-            default:
-                return super.y();
-        }
-        return !z;
+    public ut(byte b) {
+        this.a = b;
     }
 }

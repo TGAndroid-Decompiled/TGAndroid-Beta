@@ -1,41 +1,57 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class g5c {
-    public final ta0 a;
-    public final String b;
-    public final n34 c;
-    public final y2c d;
-    public final h5c e;
+    public static final g5c b;
+    public static final String c;
+    public final kq5 a;
 
-    public g5c(ta0 ta0Var, String str, n34 n34Var, y2c y2cVar, h5c h5cVar) {
-        this.a = ta0Var;
-        this.b = str;
-        this.c = n34Var;
-        this.d = y2cVar;
-        this.e = h5cVar;
+    static {
+        iq5 iq5Var = kq5.b;
+        b = new g5c(bc9.e);
+        String str = ifc.a;
+        c = "0";
     }
 
-    public final void a(p90 p90Var, i5c i5cVar) {
-        y2c y2cVar = this.d;
-        if (y2cVar != null) {
-            h5c h5cVar = this.e;
-            rc3 rc3Var = h5cVar.c;
-            ta0 b = this.a.b(p90Var.c);
-            ?? obj = new Object();
-            obj.h = new HashMap();
-            obj.f = Long.valueOf(h5cVar.a.e());
-            obj.g = Long.valueOf(h5cVar.b.e());
-            obj.a = this.b;
-            obj.e = new j34(this.c, (byte[]) y2cVar.apply(p90Var.b));
-            obj.c = p90Var.a;
-            ja0 ja0Var = p90Var.d;
-            if (ja0Var != null) {
-                obj.d = ja0Var.a;
+    public g5c(bc9 bc9Var) {
+        this.a = kq5.q(bc9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            kq5 kq5Var = this.a;
+            if (i2 >= kq5Var.size()) {
+                return false;
             }
-            rc3Var.b.execute(new ao1(rc3Var, b, i5cVar, obj.b(), (byte) 12));
-            return;
+            f5c f5cVar = (f5c) kq5Var.get(i2);
+            boolean[] zArr = f5cVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                } else if (zArr[i3]) {
+                    if (f5cVar.b.c == i) {
+                        return true;
+                    }
+                } else {
+                    i3++;
+                }
+            }
+            i2++;
         }
-        p3d.h("Null transformer");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && g5c.class == obj.getClass()) {
+            return this.a.equals(((g5c) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

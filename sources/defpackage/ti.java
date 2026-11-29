@@ -1,7 +1,9 @@
 package defpackage;
-public final class ti extends hq7 {
+
+import android.widget.TextView;
+public final class ti extends TextView {
     @Override
-    public final CharSequence d(int i) {
-        return ob6.G(i + 1, "Times", new Object[0]);
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(uw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

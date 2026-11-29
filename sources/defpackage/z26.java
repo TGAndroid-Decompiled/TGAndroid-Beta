@@ -1,31 +1,35 @@
 package defpackage;
-public final class z26 {
-    public static final z26 a;
-    public static final z26 b;
-    public static final z26 c;
-    public static final z26 d;
-    public static final z26 e;
-    public static final z26[] f;
 
-    static {
-        ?? r0 = new Enum("DESTROYED", 0);
-        a = r0;
-        ?? r1 = new Enum("INITIALIZED", 1);
-        b = r1;
-        ?? r3 = new Enum("CREATED", 2);
-        c = r3;
-        ?? r5 = new Enum("STARTED", 3);
-        d = r5;
-        ?? r7 = new Enum("RESUMED", 4);
-        e = r7;
-        f = new z26[]{r0, r1, r3, r5, r7};
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.LaunchActivity;
+public final class z26 implements RequestDelegate {
+    public final byte a;
+    public final LaunchActivity b;
+
+    public z26(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public static z26 valueOf(String str) {
-        return (z26) Enum.valueOf(z26.class, str);
-    }
-
-    public static z26[] values() {
-        return (z26[]) f.clone();
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                if (tLObject != null) {
+                    hm.c3(new hi5(launchActivity, (TL_account.Password) tLObject, (byte) 22));
+                    return;
+                }
+                return;
+            default:
+                String str2 = LaunchActivity.C1;
+                hm.c3(new hi5(launchActivity, tLObject, (byte) 28));
+                return;
+        }
     }
 }

@@ -1,17 +1,28 @@
 package defpackage;
-public final class wce implements zq7 {
-    public static final wce a = new Object();
+public final class wce extends xcc {
+    public boolean b;
+    public final Object c;
 
-    static {
-        xnb.y(xnb.o(bdd.class, xnb.s(xnb.o(bdd.class, new ubd(1)), 2)));
+    public wce(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (!this.b) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (!this.b) {
+            this.b = true;
+            return this.c;
+        }
+        no5.n();
+        return null;
     }
 }

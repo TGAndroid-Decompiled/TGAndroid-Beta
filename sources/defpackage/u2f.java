@@ -1,59 +1,32 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
 public abstract class u2f {
-    public static boolean a(int i, byte[] bArr) {
-        if (((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static int b(byte[] bArr, int[] iArr) {
-        int i = 0;
-        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
-            int i2 = 271;
-            int i3 = 0;
-            while (i < 4) {
-                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
-                i++;
-                i2++;
-            }
-            int i4 = i2 + (i3 << 3);
-            int i5 = i4 + 1;
-            if (a(i4, bArr)) {
-                int i6 = i4 + 2;
-                if (!a(i5, bArr)) {
-                    int i7 = i4 + 3;
-                    if (a(i6, bArr)) {
-                        i7 = i4 + 8;
-                    }
-                    int i8 = i7 + 1;
-                    if (a(i7, bArr)) {
-                        i8 = i7 + 3;
-                    }
-                    i5 = i8 + 3;
-                } else {
-                    i5 = i6;
-                }
-            }
-            if (a(i5, bArr) && iArr.length > 0) {
-                return iArr[iArr.length - 1];
+    public static HashMap a(ae1 ae1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", v2f.e((String) ae1Var.a));
+        hashMap2.put("cvc", v2f.e((String) ae1Var.b));
+        hashMap2.put("exp_month", (Integer) ae1Var.m);
+        hashMap2.put("exp_year", (Integer) ae1Var.n);
+        hashMap2.put("name", v2f.e((String) ae1Var.c));
+        hashMap2.put("currency", v2f.e((String) ae1Var.l));
+        hashMap2.put("address_line1", v2f.e((String) ae1Var.d));
+        hashMap2.put("address_line2", v2f.e((String) ae1Var.e));
+        hashMap2.put("address_city", v2f.e((String) ae1Var.f));
+        hashMap2.put("address_zip", v2f.e((String) ae1Var.h));
+        hashMap2.put("address_state", v2f.e((String) ae1Var.g));
+        hashMap2.put("address_country", v2f.e((String) ae1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
             }
         }
-        return -1;
-    }
-
-    public static void c(int i, byte[] bArr) {
-        int i2 = i / 8;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
-    }
-
-    public static long d(int i, ByteBuffer byteBuffer) {
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (byteBuffer.get() & 255);
-        }
-        return j;
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

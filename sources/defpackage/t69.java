@@ -1,6 +1,32 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-public interface t69 {
-    boolean e(int i, View view);
+import org.telegram.messenger.ImageReceiver;
+public final class t69 extends ImageReceiver {
+    public final byte K1;
+
+    public t69(View view, byte b) {
+        super(view);
+        this.K1 = b;
+    }
+
+    @Override
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
+            case 0:
+                if (drawable instanceof q49) {
+                    ((q49) drawable).I(0, false, true);
+                }
+                return super.h0(drawable, str, i, z, i2);
+            default:
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof q49)) {
+                    q49 q49Var = (q49) drawable;
+                    q49Var.I(0, false, true);
+                    q49Var.stop();
+                }
+                return h0;
+        }
+    }
 }

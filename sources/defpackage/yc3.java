@@ -1,45 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.view.View;
-public final class yc3 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import java.util.concurrent.Executor;
+public final class yc3 extends s64 implements Executor {
+    public static final yc3 c = new vy2();
+    public static final vy2 d;
 
-    public yc3(jxb jxbVar) {
-        this.a = (byte) 2;
-        this.c = jxbVar;
-        Context context = jxbVar.a.getContext();
-        CharSequence charSequence = jxbVar.h;
-        ?? obj = new Object();
-        obj.e = 4096;
-        obj.g = 4096;
-        obj.l = null;
-        obj.m = null;
-        obj.n = false;
-        obj.o = false;
-        obj.p = 16;
-        obj.i = context;
-        obj.a = charSequence;
-        this.b = obj;
+    static {
+        wcc wccVar = wcc.c;
+        int i = ckb.a;
+        if (64 >= i) {
+            i = 64;
+        }
+        d = wccVar.e(b3f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override
-    public final void onClick(android.view.View r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yc3.onClick(android.view.View):void");
+    public final void close() {
+        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
     }
 
-    public yc3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    @Override
+    public final void execute(Runnable runnable) {
+        c(z34.a, runnable);
     }
 
-    public yc3(Context context, Intent intent) {
-        this.a = (byte) 3;
-        this.b = context;
-        this.c = intent;
+    @Override
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

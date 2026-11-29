@@ -1,40 +1,26 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class gr2 extends h2 {
-    public static final xh4 f;
-    public List e;
+import android.util.SparseArray;
+public final class gr2 {
+    public static final gr2 a;
+    public static final gr2[] b;
+    gr2 EF0;
 
     static {
-        u84 u84Var = new u84(gr2.class, "CompositionTimeToSample.java");
-        u84Var.e(u84Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = u84Var.e(u84Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+        Enum r0 = new Enum("NOT_SET", 0);
+        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
+        a = r1;
+        b = new gr2[]{r0, r1};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(5, r1);
     }
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = cvd.a(zpe.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new fr2(cvd.a(zpe.g(byteBuffer)), byteBuffer.getInt()));
-        }
+    public static gr2 valueOf(String str) {
+        return (gr2) Enum.valueOf(gr2.class, str);
     }
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (fr2 fr2Var : this.e) {
-            byteBuffer.putInt(fr2Var.a);
-            byteBuffer.putInt(fr2Var.b);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() << 3) + 8;
+    public static gr2[] values() {
+        return (gr2[]) b.clone();
     }
 }

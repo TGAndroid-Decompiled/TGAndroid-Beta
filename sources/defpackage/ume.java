@@ -1,17 +1,55 @@
 package defpackage;
-public final class ume implements zq7 {
-    public static final ume a = new Object();
 
-    static {
-        xnb.y(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, xnb.u(xnb.q(bpd.class, new tnd(1)), 2)), 3)), 4)), 5)), 6)));
+import java.util.Arrays;
+public final class ume extends sne {
+    public final long a;
+
+    public ume(long j) {
+        this.a = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
+    public final int compareTo(Object obj) {
+        sne sneVar = (sne) obj;
+        if (zza() != sneVar.zza()) {
+            return zza() - sneVar.zza();
         }
-        throw new ClassCastException();
+        int i = (Math.abs(this.a) > Math.abs(((ume) sneVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((ume) sneVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ume.class == obj.getClass() && this.a == ((ume) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
+        }
+        return sne.c(b);
     }
 }

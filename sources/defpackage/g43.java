@@ -1,28 +1,33 @@
 package defpackage;
+public final class g43 implements Runnable {
+    public final byte a;
+    public final o33 b;
+    public final qw4 c;
 
-import android.media.MediaCodec;
-import android.os.Build;
-public final class g43 {
-    public byte[] a;
-    public byte[] b;
-    public byte c;
-    public int[] d;
-    public int[] e;
-    public int f;
-    public int g;
-    public int h;
-    public final MediaCodec.CryptoInfo i;
-    public final f43 j;
+    public g43(o33 o33Var, qw4 qw4Var, byte b) {
+        this.a = b;
+        this.b = o33Var;
+        this.c = qw4Var;
+    }
 
-    public g43() {
-        f43 f43Var;
-        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
-        this.i = cryptoInfo;
-        if (Build.VERSION.SDK_INT >= 24) {
-            f43Var = new f43(cryptoInfo);
-        } else {
-            f43Var = null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        o33 o33Var = this.b;
+        switch (b) {
+            case 0:
+                o33Var.a(obj);
+                return;
+            case 1:
+                if (obj == null) {
+                    obj = new pw4("No provider data returned", (byte) 2);
+                }
+                o33Var.a(obj);
+                return;
+            default:
+                o33Var.a(obj);
+                return;
         }
-        this.j = f43Var;
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface o8f {
-    void a(rx rxVar);
+    void a(nmb nmbVar);
 }

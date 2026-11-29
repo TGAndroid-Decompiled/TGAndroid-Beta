@@ -1,49 +1,42 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ew9 extends FrameLayout implements snb {
-    public final Path a;
-    public jl0 b;
+import java.util.ArrayList;
+public final class ew9 implements Runnable {
+    public final byte a;
+    public final gw9 b;
 
-    public ew9(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public ew9(gw9 gw9Var, byte b) {
+        this.a = b;
+        this.b = gw9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        path.rewind();
-        path.addRoundRect(hl.L(9.0f), hl.L(9.0f), i - hl.L(9.0f), i2 - hl.L(9.0f), hl.L(16.0f), hl.L(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(jl0 jl0Var) {
-        this.b = jl0Var;
-        setBackground(jl0Var);
-    }
-
-    @Override
-    public final void updateColors() {
-        jl0 jl0Var = this.b;
-        if (jl0Var != null) {
-            jl0Var.updateColors();
+    public final void run() {
+        byte b = this.a;
+        gw9 gw9Var = this.b;
+        switch (b) {
+            case 0:
+                gw9Var.o = false;
+                gw9Var.l = false;
+                return;
+            case 1:
+                gw9Var.o = false;
+                return;
+            case 2:
+                gw9Var.k();
+                return;
+            case 3:
+                gw9Var.g(false);
+                return;
+            default:
+                if (!gw9Var.o) {
+                    gw9Var.o = true;
+                    ArrayList arrayList = new ArrayList(gw9Var.j);
+                    nh7 a0 = nh7.a0(gw9Var.a);
+                    a0.a.c(new cu9(gw9Var, a0, arrayList, (byte) 1));
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,50 +1,24 @@
 package defpackage;
-public final class jnb implements pcc {
-    public final byte a;
-    public final boolean b;
-    public final String c;
 
-    public jnb(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
+public final class jnb extends c4 {
+    public static final Parcelable.Creator<jnb> CREATOR = new b9d((byte) 0);
+    public final int a;
+    public List b;
+
+    public jnb(int i, List list) {
+        this.a = i;
+        this.b = list;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ynb ynbVar = null;
-        unb unbVar = null;
-        String str = this.c;
-        boolean z = this.b;
-        avc avcVar = (avc) obj;
-        switch (b) {
-            case 0:
-                if (avcVar != null && z && aob.Dm.add(str)) {
-                    znb znbVar = aob.I;
-                    if (znbVar != null) {
-                        ynbVar = znbVar.i(false);
-                    }
-                    if (ynbVar != null && str.equals(ynbVar.o)) {
-                        aob.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (avcVar != null && z && aob.Dm.add(str)) {
-                    znb znbVar2 = aob.I;
-                    if (znbVar2 != null) {
-                        unbVar = znbVar2.j0;
-                    }
-                    if (unbVar != null && str.equals(unbVar.c)) {
-                        aob.s1(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m1f.r(parcel, 20293);
+        m1f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m1f.p(parcel, 2, this.b);
+        m1f.s(parcel, r);
     }
 }

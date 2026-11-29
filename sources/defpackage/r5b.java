@@ -1,113 +1,141 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
-public final class r5b {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final c6b j;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+public abstract class r5b extends c61 {
+    public final xm0 m0;
+    public final RectF n0;
+    public byte o0;
+    public final h6b p0;
+    public final wqb q0;
+    public int r0;
+    public boolean s0;
 
-    public r5b(int i, long j, c6b c6bVar) {
-        boolean z;
-        this.j = c6bVar;
-        this.a = i;
-        this.b = j;
-        if (j == yac.h(i).e()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-        d();
+    public r5b(h6b h6bVar, ContextThemeWrapper contextThemeWrapper, wqb wqbVar, tm0 tm0Var) {
+        super(wqbVar, contextThemeWrapper, false);
+        this.n0 = new RectF();
+        this.r0 = 8;
+        this.q0 = wqbVar;
+        this.p0 = h6bVar;
+        this.m0 = new xm0(tm0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(hm.o());
+        removeView(this.r);
+        setForeground(brb.Y(brb.p1(0.08f, -1), 8, 8));
+        setPadding(hm.L(24.0f), 0, hm.L(24.0f), 0);
     }
 
-    public final boolean a() {
-        if ((this.c || this.j.h(this.b)) && this.f && this.h.size() < uc7.s1(this.a).l4.A.f()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final w5b b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                w5b w5bVar = (w5b) arrayList.get(i2);
-                if (i == w5bVar.a) {
-                    return w5bVar;
-                }
-                i2++;
-            } else {
-                return null;
-            }
-        }
-    }
-
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 < arrayList.size()) {
-                if (i == ((w5b) arrayList.get(i2)).a) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
-            }
-        }
-    }
-
-    public final void d() {
-        if (!this.e && !this.f) {
-            this.e = true;
-            boolean z = this.d;
-            long j = this.b;
-            int i = this.a;
-            if (!z) {
-                kf7 a0 = kf7.a0(i);
-                a0.a.c(new cq6(a0, j, new tp8(this, (byte) 1), (byte) 15));
-                return;
-            }
-            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
-            tL_getAlbums.peer = uc7.s1(i).j1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new yp9(this, (byte) 11));
-        }
-    }
-
-    public final void e() {
-        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
-        int i = this.a;
-        tL_reorderAlbums.peer = uc7.s1(i).j1(this.b);
-        tL_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tL_reorderAlbums.order.add(Integer.valueOf(((w5b) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
-    }
-
-    public final void f(boolean z) {
-        int i = this.a;
-        kf7 a0 = kf7.a0(i);
-        to3 to3Var = a0.a;
-        long j = this.b;
-        to3Var.c(new te7(a0, j, this.h, (byte) 3));
+    @Override
+    public void onDraw(Canvas canvas) {
+        boolean z = this.i0;
+        RectF rectF = this.n0;
         if (z) {
-            jn7.f(i).k(jn7.l3, Long.valueOf(j), this);
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+        } else {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        if (this.s0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        e6b[] e6bVarArr;
+        h6b h6bVar = this.p0;
+        super.setAlpha((!h6bVar.E || (e6bVarArr = h6bVar.I) == null || e6bVarArr.length <= 0) ? 0.0f : 0.0f);
+    }
+
+    public void setCancelState(boolean z) {
+        this.o0 = (byte) 2;
+        i(nd6.M0(2131752538, null), z, true);
+    }
+
+    public void setCutOutState(boolean z) {
+        this.o0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        do2 do2Var = new do2(2131231753, 0);
+        do2Var.c(hm.L(22.0f));
+        do2Var.r = hm.L(1.0f);
+        do2Var.s = hm.L(2.0f);
+        do2Var.H = 1.2f;
+        spannableStringBuilder.setSpan(do2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) nd6.M0(2131745376, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setEraseState(boolean z) {
+        this.o0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        do2 do2Var = new do2(2131231732, 0);
+        do2Var.c(hm.L(20.0f));
+        do2Var.r = hm.L(-3.0f);
+        spannableStringBuilder.setSpan(do2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) nd6.M0(2131745374, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setOutlineState(boolean z) {
+        this.o0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        do2 do2Var = new do2(2131231763, 0);
+        do2Var.c(hm.L(20.0f));
+        do2Var.r = hm.L(-3.0f);
+        spannableStringBuilder.setSpan(do2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) nd6.M0(2131745373, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setRad(int i) {
+        this.r0 = i;
+        setForeground(brb.Y(brb.v0(brb.i6, this.q0), i, i));
+    }
+
+    public void setRestoreState(boolean z) {
+        this.o0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        do2 do2Var = new do2(2131231733, 0);
+        do2Var.c(hm.L(20.0f));
+        do2Var.r = hm.L(-3.0f);
+        spannableStringBuilder.setSpan(do2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) nd6.M0(2131745372, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    public void setUndoCutState(boolean z) {
+        this.o0 = (byte) 1;
+    }
+
+    public void setUndoState(boolean z) {
+        this.o0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        do2 do2Var = new do2(2131232548, 0);
+        do2Var.c(hm.L(20.0f));
+        do2Var.r = hm.L(-3.0f);
+        spannableStringBuilder.setSpan(do2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) nd6.M0(2131745370, null));
+        i(spannableStringBuilder, z, true);
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
         }
     }
 }

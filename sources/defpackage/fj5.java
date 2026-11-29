@@ -1,4 +1,5 @@
 package defpackage;
-public final class fj5 {
-    public byte[] a;
+
+import java.io.IOException;
+public final class fj5 extends IOException {
 }

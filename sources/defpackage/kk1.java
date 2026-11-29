@@ -1,17 +1,36 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public abstract class kk1 {
-    public static final Charset a;
+import android.view.View;
+public final class kk1 extends v51 {
+    public final byte k;
+    public final Object l;
 
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    public kk1(vu8 vu8Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = vu8Var;
+    }
+
+    @Override
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((bd2) obj).r2();
+                return;
+            case 1:
+                ((bd2) obj).r2();
+                return;
+            default:
+                ((vu8) obj).invalidateSelf();
+                return;
+        }
+    }
+
+    public kk1(bd2 bd2Var, bd2 bd2Var2, byte b) {
+        super(bd2Var);
+        this.k = b;
+        this.l = bd2Var2;
     }
 }

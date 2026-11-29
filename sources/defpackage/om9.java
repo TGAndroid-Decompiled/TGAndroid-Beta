@@ -1,28 +1,25 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class om9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final rm9 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class om9 implements jp5 {
+    public final pm9 a;
 
-    public om9(rm9 rm9Var, byte b) {
-        this.a = b;
-        this.b = rm9Var;
+    public om9(pm9 pm9Var) {
+        this.a = pm9Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        rm9 rm9Var = this.b;
-        switch (b) {
-            case 0:
-                rm9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rm9Var.g();
-                return;
-            default:
-                rm9Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rm9Var.g();
-                return;
-        }
+    public final void t(ImageReceiver imageReceiver) {
+        pm9 pm9Var = this.a;
+        pm9Var.n(pm9Var.T, true);
+    }
+
+    @Override
+    public final void G(int i, Drawable drawable) {
+    }
+
+    @Override
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

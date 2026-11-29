@@ -1,59 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class sh1 extends c79 {
-    public final int c;
-    public final vnb d;
-    public final uh1 e;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public final class sh1 extends ka {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public sh1(uh1 uh1Var, int i, vnb vnbVar) {
-        this.e = uh1Var;
-        this.c = i;
-        this.d = vnbVar;
+    public sh1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override
-    public final boolean D(f89 f89Var) {
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && sh1.class == obj.getClass()) {
+                sh1 sh1Var = (sh1) obj;
+                TL_stories.Boost boost = sh1Var.d;
+                boolean z2 = sh1Var.f;
+                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+                if (prepaidGiveaway2 != null && (prepaidGiveaway = sh1Var.e) != null) {
+                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
+                        return true;
+                    }
+                    return false;
+                }
+                TL_stories.Boost boost2 = this.d;
+                if (boost2 != null && boost != null) {
+                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == sh1Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final int b() {
-        return this.e.c.size();
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
     }
 
-    @Override
-    public final void t(defpackage.f89 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh1.t(f89, int):void");
-    }
-
-    @Override
-    public final f89 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        return new f89(new zqb(this.c, 3, this.d, context));
-    }
-
-    @Override
-    public final void y(f89 f89Var) {
-        TLRPC.WallPaper wallPaper;
-        uh1 uh1Var = this.e;
-        ArrayList arrayList = uh1Var.c;
-        int b = f89Var.b();
-        View view = f89Var.a;
-        if (b >= 0 && b < arrayList.size()) {
-            ne2 ne2Var = (ne2) arrayList.get(b);
-            zqb zqbVar = (zqb) view;
-            zqbVar.g(ne2Var.d, false);
-            if (ne2Var.a.b) {
-                wallPaper = null;
-            } else {
-                wallPaper = uh1Var.w;
-            }
-            zqbVar.setFallbackWallpaper(wallPaper);
-        }
+    public sh1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

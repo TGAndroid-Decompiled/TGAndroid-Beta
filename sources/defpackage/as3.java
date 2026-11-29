@@ -1,356 +1,293 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.graphics.SurfaceTexture;
-import android.hardware.Camera;
-import android.os.Build;
-import android.view.MotionEvent;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class as3 extends CameraView {
-    public static final int[] b0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
-    public final Matrix E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public float J;
-    public float K;
-    public long L;
-    public final Matrix M;
-    public zr3 N;
-    public zr3 O;
-    public final float[] P;
-    public float Q;
-    public float R;
-    public float S;
-    public float T;
-    public float U;
-    public final float[] V;
-    public float[] W;
-    public boolean a;
-    public float[] a0;
-    public final PointF b;
-    public final PointF c;
-    public float d;
-    public double e;
-    public boolean f;
-    public boolean h;
-    public final Matrix n;
-    public final Matrix r;
-    public boolean s;
-    public float w;
-    public boolean x;
-    public final Matrix y;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import java.util.ArrayList;
+public final class as3 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final byte d;
+    public boolean e;
+    public final RenderNode[] f;
+    public long g;
+    public final RectF h = new RectF();
+    public final rhb i = new Object();
+    public final ArrayList j = new ArrayList();
+    public int k;
+    public int l;
+    public Rect m;
 
-    public as3(Context context, boolean z) {
-        super(context, z, false);
-        this.b = new PointF();
-        this.c = new PointF();
-        this.n = new Matrix();
-        this.r = new Matrix();
-        this.y = new Matrix();
-        this.E = new Matrix();
-        this.F = true;
-        this.M = new Matrix();
-        this.P = new float[2];
-        this.V = new float[2];
-        this.a = g0(context);
-    }
-
-    public static boolean f0(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
+    public as3(boolean z) {
+        byte b;
+        boolean e = ga6.e(262144);
+        this.a = e;
+        this.c = true;
+        if (!e && !z) {
+            b = 8;
+        } else {
+            b = 1;
+        }
+        this.d = b;
+        this.b = z;
+        this.f = new RenderNode[e ? 2 : 1];
         int i = 0;
-        boolean z4 = true;
-        if (xea.o() >= 1 && Camera.getNumberOfCameras() > 1 && xea.b()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z2) {
-            if (context != null && context.getPackageManager().hasSystemFeature("android.hardware.camera.concurrent")) {
-                z3 = true;
+        while (true) {
+            RenderNode[] renderNodeArr = this.f;
+            if (i < renderNodeArr.length) {
+                renderNodeArr[i] = vl1.k();
+                i++;
             } else {
-                z3 = false;
-            }
-            if (!z3 && z) {
-                int hashCode = (Build.MANUFACTURER + " " + Build.DEVICE).toUpperCase().hashCode();
-                while (true) {
-                    if (i < 32) {
-                        if (b0[i] == hashCode) {
-                            break;
-                        }
-                        i++;
-                    } else {
-                        z4 = z3;
-                        break;
-                    }
-                }
-                if (!z4) {
-                    (Build.MANUFACTURER + Build.MODEL).toUpperCase().getClass();
-                }
-                return z4;
-            }
-            return z3;
-        }
-        return z2;
-    }
-
-    public static boolean g0(Context context) {
-        return uc7.e1().getBoolean("dual_available", f0(context, true));
-    }
-
-    private Matrix getSavedDualMatrix() {
-        String string = uc7.e1().getString("dualmatrix", null);
-        if (string != null) {
-            String[] split = string.split(";");
-            if (split.length == 9) {
-                float[] fArr = new float[9];
-                for (int i = 0; i < split.length; i++) {
-                    try {
-                        fArr[i] = Float.parseFloat(split[i]);
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return null;
-                    }
-                }
-                Matrix matrix = new Matrix();
-                matrix.setValues(fArr);
-                return matrix;
+                return;
             }
         }
-        return null;
     }
 
-    public static void j0(boolean z) {
-        int i;
-        boolean f0 = f0(a.b, false);
-        if (uc7.s1(yac.t0).l4.s3.f) {
-            try {
-                TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
-                TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(yac.t0).getCurrentTime();
-                tL_inputAppEvent.type = "android_dual_camera";
-                TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
-                TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
-                tL_jsonObjectValue.key = "device";
-                TLRPC.TL_jsonString tL_jsonString = new TLRPC.TL_jsonString();
-                tL_jsonString.value = "" + Build.MANUFACTURER + Build.MODEL;
-                tL_jsonObjectValue.value = tL_jsonString;
-                tL_jsonObject.value.add(tL_jsonObjectValue);
-                tL_inputAppEvent.data = tL_jsonObject;
-                if (f0) {
-                    i = 2;
-                } else {
-                    i = 0;
-                }
-                tL_inputAppEvent.peer = (z ? 1 : 0) | i;
-                tL_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(yac.t0).sendRequest(tL_help_saveAppLog, new xe2((byte) 0));
-            } catch (Exception unused) {
-            }
-        }
-        a.a.getClass();
-    }
-
-    @Override
-    public final void destroy(boolean z, Runnable runnable) {
-        l0();
-        super.destroy(z, runnable);
-    }
-
-    public final void h0(Matrix matrix) {
-        float[] fArr = this.P;
-        fArr[0] = 0.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.Q = fArr[0];
-        this.R = fArr[1];
-        fArr[0] = 1.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = dte.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
-        fArr[0] = 0.0f;
-        fArr[1] = 1.0f;
-        matrix.mapPoints(fArr);
-        this.U = dte.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
-    }
-
-    public final boolean i0(float f, float f2) {
+    public static float a(float f, float f2) {
         float f3;
-        if (!isDual()) {
-            return false;
-        }
-        float[] fArr = this.V;
-        fArr[0] = f;
-        fArr[1] = f2;
-        this.E.mapPoints(fArr);
-        Matrix dualPosition = getDualPosition();
-        Matrix matrix = this.M;
-        dualPosition.invert(matrix);
-        matrix.mapPoints(fArr);
-        int dualShape = getDualShape() % 3;
-        if (dualShape != 0 && dualShape != 1 && dualShape != 3) {
-            f3 = 1.0f;
+        float f4 = 0.0f;
+        if (f > 0.0f) {
+            f3 = (f * 0.57735f) + 0.5f;
         } else {
-            f3 = 0.5625f;
+            f3 = 0.0f;
         }
-        float f4 = fArr[0];
-        if (f4 >= -1.0f && f4 <= 1.0f) {
-            float f5 = fArr[1];
-            if (f5 >= (-f3) && f5 <= f3) {
-                return true;
-            }
+        float f5 = f3 / f2;
+        if (f5 > 0.5f) {
+            f4 = (f5 - 0.5f) / 0.57735f;
         }
-        return false;
+        return Math.max(1.0f, f4);
     }
 
-    public abstract void k0(boolean z);
-
-    public final void l0() {
-        SharedPreferences.Editor edit = uc7.e1().edit();
-        edit.putBoolean("dualcam", isDual());
-        if (isDual()) {
-            float[] fArr = new float[9];
-            getDualPosition().getValues(fArr);
-            StringBuilder sb = new StringBuilder(108);
-            sb.append(fArr[0]);
-            for (int i = 1; i < 9; i++) {
-                sb.append(";");
-                sb.append(fArr[i]);
-            }
-            edit.putString("dualmatrix", sb.toString());
-        } else {
-            edit.remove("dualmatrix");
-        }
-        edit.apply();
-    }
-
-    public final void m0() {
-        Matrix dualPosition = getDualPosition();
-        dualPosition.reset();
-        Matrix savedDualMatrix = getSavedDualMatrix();
-        if (savedDualMatrix != null) {
-            dualPosition.set(savedDualMatrix);
-        } else {
-            dualPosition.postConcat(this.y);
-            float measuredWidth = getMeasuredWidth() * 0.43f;
-            float min = Math.min(getMeasuredWidth(), getMeasuredWidth()) * 0.025f;
-            dualPosition.postScale(measuredWidth / getMeasuredWidth(), (getMeasuredHeight() * 0.43f) / getMeasuredHeight());
-            dualPosition.postTranslate((getMeasuredWidth() - min) - measuredWidth, min);
-            dualPosition.postConcat(this.E);
-        }
-        updateDualPosition();
-    }
-
-    public final boolean n0(android.view.MotionEvent r52) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.as3.n0(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDualCameraSuccess() {
-        int i;
-        l0();
-        if (this.I) {
-            xab xabVar = (xab) this;
-            if (uc7.e1().getInt("storysvddualhint", 0) < 2) {
-                hl.d3(new s8b(xabVar, (byte) 5), 340L);
-            }
-            sbb sbbVar = xabVar.c0;
-            sbbVar.G0.setValue(xabVar.isDual());
-            otb otbVar = sbbVar.G0;
-            if (xabVar.isDual()) {
-                i = 2131754882;
+    public final void b(Canvas canvas, int i) {
+        if (canvas.isHardwareAccelerated()) {
+            boolean z = this.a;
+            if (!z && this.c) {
+                canvas.drawRenderNode(this.f[0]);
+                return;
+            } else if (i == -2) {
+                canvas.drawRenderNode(this.f[!z ? 1 : 0]);
+                return;
+            } else if (i == -4) {
+                canvas.drawRenderNode(this.f[0]);
+                return;
+            } else if (i == -3) {
+                canvas.drawRenderNode(this.f[1]);
+                return;
             } else {
-                i = 2131754883;
+                return;
             }
-            otbVar.setContentDescription(ob6.M0(i, null));
         }
-        j0(true);
+        okb.c();
     }
 
-    @Override
-    public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
-        if (isDual()) {
-            if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = uc7.e1().edit();
-                this.a = false;
-                edit.putBoolean("dual_available", false).apply();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = ob6.M0(2131751305, null);
-                id idVar = alertDialog$Builder.a;
-                idVar.S = M0;
-                idVar.U = ob6.M0(2131751306, null);
-                c00.u(null, 2131747558, alertDialog$Builder, null);
-            }
-            j0(false);
-            toggleDual();
-        }
-        if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
-            resetCamera();
-        }
-        uc7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && i0(motionEvent.getX(), motionEvent.getY())) {
-            return n0(motionEvent);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(1.0f, -1.0f);
-        matrix.postScale(getMeasuredWidth() / 2.0f, (-getMeasuredHeight()) / 2.0f);
-        matrix.invert(this.E);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.F) {
-            if (g0(getContext()) && uc7.e1().getBoolean("dualcam", f0(a.b, false))) {
-                this.I = true;
-                m0();
-                this.dual = true;
-            }
-            this.F = false;
-        }
-        super.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean n0 = n0(motionEvent);
-        if (!super.onTouchEvent(motionEvent) && !n0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public void toggleDual() {
-        if (!isDual() && !this.a) {
+    public final void c(Canvas canvas, int i) {
+        int i2;
+        boolean z = this.a;
+        if (!z && this.c) {
+            i2 = 0;
+        } else if (i == -2) {
+            i2 = !z ? 1 : 0;
+        } else if (i == -4) {
+            i2 = 3;
+        } else if (i == -3) {
+            i2 = 1;
+        } else {
             return;
         }
-        if (!isDual()) {
-            m0();
-        } else {
-            uc7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+        for (int i3 = 0; i3 < this.k; i3++) {
+            zr3 zr3Var = (zr3) this.j.get(i3);
+            Rect rect = zr3Var.d;
+            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
+                canvas.save();
+                Rect rect2 = zr3Var.d;
+                canvas.translate(rect2.left, rect2.top);
+                RenderNode d = d(i2, i3);
+                if (!d.hasDisplayList()) {
+                    this.e = true;
+                }
+                canvas.drawRenderNode(d);
+                canvas.restore();
+            }
         }
-        super.toggleDual();
+    }
+
+    public final RenderNode d(int i, int i2) {
+        yr3 yr3Var;
+        zr3 zr3Var = (zr3) this.j.get(i2);
+        if (this.a && (yr3Var = zr3Var.c) != null) {
+            if (i == 3) {
+                return yr3Var.c[0];
+            }
+            if (i == 0) {
+                RenderNode[] renderNodeArr = yr3Var.c;
+                return renderNodeArr[renderNodeArr.length - 1];
+            }
+            return zr3Var.b.c[0];
+        }
+        RenderNode[] renderNodeArr2 = zr3Var.b.c;
+        return renderNodeArr2[Math.min(i, renderNodeArr2.length - 1)];
+    }
+
+    public final void e(sk5 sk5Var, int i, int i2) {
+        long j;
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            int i5 = this.k;
+            ArrayList arrayList = this.j;
+            if (i3 < i5) {
+                zr3 zr3Var = (zr3) arrayList.get(i3);
+                Rect rect = zr3Var.d;
+                RectF rectF = this.h;
+                rectF.set(rect);
+                rhb rhbVar = this.i;
+                rhbVar.a = 0L;
+                rhbVar.b = false;
+                sk5Var.a(rhbVar, rectF);
+                boolean z = rhbVar.b;
+                if (z) {
+                    j = -1;
+                } else {
+                    j = rhbVar.a;
+                }
+                if (z || zr3Var.e != j || !zr3Var.a.hasDisplayList()) {
+                    zr3Var.e = j;
+                    if (this.m == null) {
+                        zr3 zr3Var2 = (zr3) arrayList.get(i3);
+                        Rect rect2 = zr3Var2.d;
+                        this.m = rect2;
+                        this.l = i3;
+                        int width = rect2.width();
+                        byte b = this.d;
+                        int i6 = width / b;
+                        int height = rect2.height() / b;
+                        zr3Var2.a.setPosition(0, 0, i6, height);
+                        RecordingCanvas beginRecording = zr3Var2.a.beginRecording(i6, height);
+                        float f = 1.0f / b;
+                        beginRecording.scale(f, f);
+                        beginRecording.save();
+                        beginRecording.translate(-rect.left, -rect.top);
+                        sk5Var.g(beginRecording, rectF);
+                        beginRecording.restore();
+                        if (this.m != null) {
+                            zr3 zr3Var3 = (zr3) arrayList.get(this.l);
+                            zr3Var3.a.endRecording();
+                            yr3 yr3Var = zr3Var3.b;
+                            yr3 yr3Var2 = zr3Var3.c;
+                            RenderNode renderNode = zr3Var3.a;
+                            if (yr3Var2 != null) {
+                                yr3Var2.a(renderNode);
+                                yr3Var.a(yr3Var2.c[0]);
+                            } else {
+                                yr3Var.a(renderNode);
+                            }
+                            this.m = null;
+                            i4++;
+                        } else {
+                            okb.c();
+                            return;
+                        }
+                    } else {
+                        okb.c();
+                        return;
+                    }
+                }
+                i3++;
+            } else if (i4 > 0) {
+                long r = iu6.r(iu6.r(0L, i), i2);
+                int i7 = 0;
+                boolean z2 = false;
+                while (true) {
+                    RenderNode[] renderNodeArr = this.f;
+                    if (i7 >= renderNodeArr.length) {
+                        break;
+                    }
+                    RenderNode renderNode2 = renderNodeArr[i7];
+                    r = iu6.r(r, renderNode2.getUniqueId());
+                    for (int i8 = 0; i8 < this.k; i8++) {
+                        RenderNode d = d(i7, i8);
+                        Rect rect3 = ((zr3) arrayList.get(i8)).d;
+                        r = iu6.r(iu6.r(iu6.r(iu6.r(iu6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                    }
+                    if (!renderNode2.hasDisplayList()) {
+                        z2 = true;
+                    }
+                    i7++;
+                }
+                if (r != this.g || z2) {
+                    this.g = r;
+                    int i9 = 0;
+                    while (true) {
+                        RenderNode[] renderNodeArr2 = this.f;
+                        if (i9 < renderNodeArr2.length) {
+                            RenderNode renderNode3 = renderNodeArr2[i9];
+                            renderNode3.setPosition(0, 0, i, i2);
+                            RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
+                            for (int i10 = 0; i10 < this.k; i10++) {
+                                beginRecording2.save();
+                                Rect rect4 = ((zr3) arrayList.get(i10)).d;
+                                beginRecording2.translate(rect4.left, rect4.top);
+                                beginRecording2.drawRenderNode(d(i9, i10));
+                                beginRecording2.restore();
+                            }
+                            renderNode3.endRecording();
+                            i9++;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void f(float f, float f2) {
+        for (int i = 0; i < this.k; i++) {
+            zr3 zr3Var = (zr3) this.j.get(i);
+            zr3Var.b.b(f, f2);
+            yr3 yr3Var = zr3Var.c;
+            if (yr3Var != null) {
+                yr3Var.b(f, f2);
+            }
+        }
+    }
+
+    public final void g(int i, ArrayList arrayList) {
+        ArrayList arrayList2;
+        this.k = i;
+        while (true) {
+            int i2 = this.k;
+            arrayList2 = this.j;
+            if (i2 <= arrayList2.size()) {
+                break;
+            }
+            arrayList2.add(new zr3(this));
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            ((zr3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
+        }
+    }
+
+    public final void h(y05 y05Var) {
+        ArrayList arrayList;
+        this.k = y05Var.b;
+        while (true) {
+            int i = this.k;
+            arrayList = this.j;
+            if (i <= arrayList.size()) {
+                break;
+            }
+            arrayList.add(new zr3(this));
+        }
+        for (int i2 = 0; i2 < this.k; i2++) {
+            ((zr3) arrayList.get(i2)).a(y05Var.c(i2));
+        }
     }
 }

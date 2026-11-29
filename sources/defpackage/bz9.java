@@ -1,35 +1,41 @@
 package defpackage;
-public final class bz9 {
-    public static final bz9 c = new bz9(0, 0);
-    public final long a;
-    public final long b;
 
-    public bz9(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+import android.view.View;
+public final class bz9 extends hd3 {
+    @Override
+    public final boolean r(xa9 xa9Var, b39 b39Var, int i, int i2, int i3, int i4) {
+        hz9 hz9Var;
+        gz9 gz9Var;
+        View view = xa9Var.a;
+        if ((view instanceof hz9) && (gz9Var = (hz9Var = (hz9) view).a) != null) {
+            gz9Var.h = gz9Var.M;
+            gz9Var.f = gz9Var.N;
+            gz9Var.g = gz9Var.O;
+            hz9Var.b.e(true, 0.0f);
+            hz9Var.invalidate();
         }
-        if (obj != null && bz9.class == obj.getClass()) {
-            bz9 bz9Var = (bz9) obj;
-            if (this.a == bz9Var.a && this.b == bz9Var.b) {
-                return true;
+        int translationX = i + ((int) view.getTranslationX());
+        int translationY = i2 + ((int) view.getTranslationY());
+        R(xa9Var);
+        int i5 = i3 - translationX;
+        int i6 = i4 - translationY;
+        if (i5 == 0) {
+            if (i6 == 0) {
+                v(xa9Var);
+                return false;
             }
+        } else {
+            view.setTranslationX(-i5);
         }
-        return false;
+        if (i6 != 0) {
+            view.setTranslationY(-i6);
+        }
+        this.r.add(new gd3(xa9Var, translationX, translationY, i3, i4));
+        return true;
     }
 
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return qu6.p(sb, this.b, "]");
+    @Override
+    public final boolean t(xa9 xa9Var) {
+        return true;
     }
 }

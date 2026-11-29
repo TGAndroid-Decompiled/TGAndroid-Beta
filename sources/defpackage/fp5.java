@@ -1,6 +1,4 @@
 package defpackage;
-public interface fp5 {
-    void a(int i);
-
-    void b(float f);
+public final class fp5 {
+    public static final fp5 a = new Object();
 }

@@ -1,17 +1,42 @@
 package defpackage;
-public final class avd implements zq7 {
-    public static final avd a = new Object();
 
-    static {
-        xnb.y(xnb.n(zbd.class, xnb.r(xnb.n(zbd.class, new wad(1)), 2)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class avd extends w15 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        if (queryLocalInterface instanceof c1e) {
+            return (c1e) queryLocalInterface;
+        }
+        return new c1e(iBinder);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ar7 ar7Var = (ar7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final da4[] f() {
+        return zrd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 261200000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

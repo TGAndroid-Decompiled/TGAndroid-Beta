@@ -1,20 +1,29 @@
 package defpackage;
-public final class cn4 extends ax2 {
-    public xm4 a;
-    public Object b;
-    public int c;
-    public final xm4 d;
-    public Object e;
 
-    public cn4(xm4 xm4Var, zw2 zw2Var) {
-        super(zw2Var);
-        this.d = xm4Var;
+import android.view.View;
+public final class cn4 implements View.OnClickListener {
+    public final byte a;
+    public final mn4 b;
+
+    public cn4(mn4 mn4Var, byte b) {
+        this.a = b;
+        this.b = mn4Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final void onClick(View view) {
+        byte b = this.a;
+        mn4 mn4Var = this.b;
+        switch (b) {
+            case 0:
+                mn4Var.f();
+                return;
+            case 1:
+                mn4Var.f();
+                return;
+            default:
+                mn4Var.f();
+                return;
+        }
     }
 }

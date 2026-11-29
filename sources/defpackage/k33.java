@@ -1,66 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class k33 extends View {
-    public final Paint a;
-    public final Path b;
-    public final RectF c;
-    public final Matrix d;
-    public final Matrix e;
-    public final Matrix f;
-    public final Matrix h;
-    public final Matrix n;
-    public final Matrix r;
-    public final l33 s;
+import android.os.Bundle;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+public abstract class k33 {
+    public Object a;
 
-    public k33(l33 l33Var, Context context) {
-        super(context);
-        this.s = l33Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = new Matrix();
-        this.e = new Matrix();
-        this.f = new Matrix();
-        this.h = new Matrix();
-        this.n = new Matrix();
-        this.r = new Matrix();
-    }
-
-    private float getContainerHeight() {
-        float f;
-        if (!(getContext() instanceof BubbleActivity)) {
-            f = hl.m;
-        } else {
-            f = 0.0f;
+    public k33(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new Object();
+                return;
+            case 3:
+            default:
+                this.a = new LinkedHashMap();
+                return;
+            case 4:
+                this.a = new HashMap();
+                return;
         }
-        return ((getHeight() - f) - this.s.f.E) - hl.L(32.0f);
     }
 
-    private float getContainerWidth() {
-        return getWidth() - hl.L(32.0f);
+    public abstract Object a(Object obj);
+
+    public Object b(j33 j33Var) {
+        return null;
     }
 
-    public final void a(android.graphics.Matrix r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k33.a(android.graphics.Matrix, boolean):void");
-    }
-
-    public final void b(android.graphics.Canvas r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k33.b(android.graphics.Canvas, boolean):void");
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.s.y == null) {
-            return;
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
         }
-        b(canvas, false);
+    }
+
+    public void d() {
+        synchronized (this.a) {
+        }
+    }
+
+    public final void e() {
+        synchronized (this) {
+        }
+    }
+
+    public final void f() {
+        synchronized (this) {
+        }
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public k33(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public k33(y1d y1dVar, String str, jh5 jh5Var) {
+        this.a = y1dVar;
     }
 }

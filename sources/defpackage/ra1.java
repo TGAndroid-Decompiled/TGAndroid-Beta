@@ -1,4 +1,6 @@
 package defpackage;
-public interface ra1 extends sm7 {
-    void a(Throwable th);
+
+import android.view.View;
+public abstract class ra1 extends View {
+    public static final int a = 0;
 }

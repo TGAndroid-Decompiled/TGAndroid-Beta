@@ -1,53 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class pnb extends Drawable {
-    public final RectF a = new RectF();
-    public final View b;
-    public final View c;
-    public final int d;
-    public final Paint e;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class pnb extends FrameLayout {
+    public TextView a;
+    public onb b;
+    public TLRPC.TL_help_termsOfService c;
+    public int d;
 
-    public pnb(View view, View view2, int i, Paint paint) {
-        this.b = view;
-        this.c = view2;
-        this.d = i;
-        this.e = paint;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-        aob.s(this.b, this.c, null);
-        float f = this.d;
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = aob.T0("paintChatActionBackground");
+    public final void a() {
+        onb onbVar = this.b;
+        int i = this.d;
+        o36 o36Var = (o36) onbVar;
+        o36Var.getClass();
+        aec.h(i).a0 = null;
+        aec.h(i).u(false);
+        LaunchActivity launchActivity = o36Var.a;
+        ArrayList arrayList = launchActivity.e0;
+        if (!arrayList.isEmpty()) {
+            ((e) b10.g(1, arrayList)).onResume();
         }
-        canvas.drawRoundRect(rectF, f, f, paint);
-        if (aob.b1()) {
-            canvas.drawRoundRect(rectF, f, f, aob.T0("paintChatActionBackgroundDarken"));
-        }
+        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(hm.G).withEndAction(new na5(o36Var, (byte) 27)).start();
+        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
+        tL_help_acceptTermsOfService.id = this.c.id;
+        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new dg2((byte) 0));
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setDelegate(onb onbVar) {
+        this.b = onbVar;
     }
 }

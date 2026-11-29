@@ -1,36 +1,17 @@
 package defpackage;
+public final class ebe implements et7 {
+    public static final ebe a = new Object();
 
-import java.util.Iterator;
-public final class ebe extends g9e {
-    public final transient qbe s;
-    public final transient kbe w;
-
-    public ebe(qbe qbeVar, kbe kbeVar) {
-        super((byte) 5);
-        this.s = qbeVar;
-        this.w = kbeVar;
+    static {
+        yqb.y(yqb.o(kgd.class, new dfd(1)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

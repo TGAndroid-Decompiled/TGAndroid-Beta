@@ -1,34 +1,56 @@
 package defpackage;
-public final class qg3 implements ef7 {
-    public final byte a;
-    public final uj3 b;
 
-    public qg3(uj3 uj3Var, byte b) {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class qg3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xg3 b;
+
+    public qg3(xg3 xg3Var, byte b) {
         this.a = b;
-        this.b = uj3Var;
+        this.b = xg3Var;
     }
 
     @Override
-    public final void a(int i) {
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
         byte b = this.a;
-        boolean z = true;
-        uj3 uj3Var = this.b;
+        xg3 xg3Var = this.b;
         switch (b) {
             case 0:
-                if (i == 0) {
-                    z = false;
-                }
-                uj3Var.W1 = z;
-                uc7.f1().edit().putBoolean("askAboutContacts", uj3Var.W1).apply();
-                uj3Var.C2(false);
+                xg3Var.W3 = 1.0f;
+                xg3Var.Z3 = null;
+                xg3Var.a4 = null;
+                xg3Var.b4 = null;
+                xg3Var.invalidate();
+                return;
+            case 1:
+                xg3Var.X3 = 1.0f;
+                xg3Var.invalidate();
                 return;
             default:
-                if (i == 0) {
-                    z = false;
+                boolean z = xg3Var.T2;
+                if (xg3Var.R2) {
+                    i = 2;
+                } else {
+                    i = 0;
                 }
-                uj3Var.W1 = z;
-                uc7.f1().edit().putBoolean("askAboutContacts", uj3Var.W1).commit();
-                uj3Var.C2(false);
+                int i3 = (z ? 1 : 0) + i;
+                if (xg3Var.S2) {
+                    i2 = 4;
+                } else {
+                    i2 = 0;
+                }
+                int i4 = i3 + i2;
+                int i5 = xg3Var.w4;
+                if (i5 != i4) {
+                    xg3Var.I(i5, i4);
+                } else {
+                    xg3Var.A4 = false;
+                    xg3Var.y4 = i5;
+                }
+                xg3Var.invalidate();
                 return;
         }
     }

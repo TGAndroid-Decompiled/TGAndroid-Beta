@@ -1,15 +1,33 @@
 package defpackage;
-public final class woc extends vx4 {
-    public final dl1 E;
 
-    public woc(dl1 dl1Var, dl1 dl1Var2) {
-        super(dl1Var, 1.0f);
-        this.E = dl1Var2;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+public final class woc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final HashSet c;
+    public final String d;
+
+    public woc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
     @Override
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.E.invalidate();
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                return;
+        }
     }
 }

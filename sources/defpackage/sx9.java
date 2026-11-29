@@ -1,57 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class sx9 implements Runnable {
-    public final byte a;
-    public final wx9 b;
-    public final Activity c;
-    public final id d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class sx9 extends gn {
+    public final mn d;
+    public final int e;
+    public final ScrollSlidingTextTabStrip f;
 
-    public sx9(wx9 wx9Var, Activity activity, id idVar, byte b) {
-        this.a = b;
-        this.b = wx9Var;
-        this.c = activity;
-        this.d = idVar;
+    public sx9(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
+        super(context);
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new mn(360L, this, r53.h);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        id idVar = this.d;
-        Activity activity = this.c;
-        wx9 wx9Var = this.b;
-        switch (b) {
-            case 0:
-                wx9Var.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        idVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        cc4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (!activity.isFinishing()) {
-                    wx9Var.n = false;
-                    try {
-                        idVar.dismiss();
-                    } catch (Exception e2) {
-                        cc4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ob6.M0(2131689472, null);
-                    id idVar2 = alertDialog$Builder.a;
-                    idVar2.S = M0;
-                    idVar2.U = ob6.M0(2131751715, null);
-                    alertDialog$Builder.j(ob6.M0(2131747558, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (hm.R1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
+        super.onDraw(canvas2);
+        if (i > 0) {
+            canvas2.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f.r == this.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
     }
 }

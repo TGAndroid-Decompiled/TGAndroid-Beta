@@ -1,21 +1,17 @@
 package defpackage;
+public final class q2f implements et7 {
+    public static final q2f a = new Object();
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class q2f {
-    public final qa4 a;
-    public final AtomicLong b;
+    static {
+        yqb.y(yqb.p(gqd.class, new bod(1)));
+    }
 
-    public q2f(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new h05(context, qa4.o, new jkb("mlkit:vision"), g05.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new h05(context, qa4.o, new jkb("mlkit:natural_language"), g05.c);
-                return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

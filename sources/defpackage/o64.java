@@ -1,45 +1,27 @@
 package defpackage;
+public final class o64 {
+    public final double a;
+    public double b;
+    public double c;
 
-import android.media.MediaFormat;
-public final class o64 implements sec, lg8 {
-    public sec a;
-    public o64 b;
-
-    public final void a() {
-        o64 o64Var = this.b;
-        if (o64Var != null) {
-            o64Var.a();
-        }
+    public o64(double d) {
+        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
     }
 
-    @Override
-    public final void b(long j, long j2, ko4 ko4Var, MediaFormat mediaFormat) {
-        sec secVar = this.a;
-        if (secVar != null) {
-            secVar.b(j, j2, ko4Var, mediaFormat);
-        }
-    }
-
-    public final void c() {
-        o64 o64Var = this.b;
-        if (o64Var != null) {
-            o64Var.c();
-        }
-    }
-
-    @Override
-    public final void d(int i, Object obj) {
-        if (i != 7) {
-            if (i != 8) {
-                if (i != 10000 || obj == null) {
-                    return;
-                }
-                grb.o();
-                return;
+    public final double a() {
+        double d = this.a;
+        if (d != 0.0d) {
+            double pow = 1.0d - Math.pow(d, this.c);
+            if (pow != 0.0d) {
+                return this.b / pow;
             }
-            this.b = (o64) obj;
-            return;
         }
-        this.a = (sec) obj;
+        return this.b;
+    }
+
+    public final void b(double d, double d2) {
+        double pow = Math.pow(this.a, d);
+        this.b = (pow * this.b) + ((1.0d - pow) * d2);
+        this.c += d;
     }
 }

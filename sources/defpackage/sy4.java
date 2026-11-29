@@ -1,4 +1,8 @@
 package defpackage;
-public interface sy4 {
-    int h();
+public final class sy4 {
+    public String a;
+    public boolean b;
+    public boolean c;
+    public int d;
+    public rfc e;
 }

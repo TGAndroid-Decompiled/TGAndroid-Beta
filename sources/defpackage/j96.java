@@ -1,53 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.TextView;
-public final class j96 extends TextView {
-    public int a;
-    public final pm3 b;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+public final class j96 extends BaseAdapter {
+    public int a = -1;
+    public final k96 b;
 
-    public j96(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new pm3((byte) 7);
+    public j96(k96 k96Var) {
+        this.b = k96Var;
+        a();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            if (getLayout() == null) {
-                i = 0;
-            } else {
-                i = (int) getLayout().getLineWidth(0);
+    public final void a() {
+        d47 d47Var = this.b.c;
+        h47 h47Var = d47Var.v;
+        if (h47Var != null) {
+            d47Var.i();
+            ArrayList arrayList = d47Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((h47) arrayList.get(i)) == h47Var) {
+                    this.a = i;
+                    return;
+                }
             }
-            this.a = i;
         }
-        if (i > hl.L(100.0f)) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            super.onDraw(canvas);
-            canvas.save();
-            RectF rectF = hl.P;
-            rectF.set(getWidth() - hl.L(15.0f), 0.0f, getWidth(), getHeight());
-            this.b.r(canvas, rectF, 2, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            return;
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(hl.L(100.0f), Integer.MIN_VALUE), i2);
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
         this.a = -1;
+    }
+
+    @Override
+    public final h47 getItem(int i) {
+        d47 d47Var = this.b.c;
+        d47Var.i();
+        ArrayList arrayList = d47Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (h47) arrayList.get(i);
+    }
+
+    @Override
+    public final int getCount() {
+        d47 d47Var = this.b.c;
+        d47Var.i();
+        int size = d47Var.j.size();
+        if (this.a < 0) {
+            return size;
+        }
+        return size - 1;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(2131492880, viewGroup, false);
+        }
+        ((z47) view).a(getItem(i));
+        return view;
+    }
+
+    @Override
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

@@ -1,26 +1,52 @@
 package defpackage;
-public final class q6c {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
 
-    public q6c(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class q6c extends View {
+    public final byte a;
+
+    public q6c(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float L;
+        int i;
+        switch (this.a) {
+            case 1:
+                if (nd6.a0) {
+                    L = 0.0f;
+                } else {
+                    L = hm.L(20.0f);
+                }
+                float f = L;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (nd6.a0) {
+                    i = hm.L(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, brb.j0);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (hm.q.y * 0.4f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 }

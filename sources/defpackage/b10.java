@@ -1,61 +1,185 @@
 package defpackage;
 
-import android.net.Uri;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class b10 implements pcc {
-    public final byte a;
-    public final j20 b;
-
-    public b10(j20 j20Var, byte b) {
-        this.a = b;
-        this.b = j20Var;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLUtils;
+import android.view.WindowManager;
+import android.view.animation.OvershootInterpolator;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import javax.microedition.khronos.egl.EGL10;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.webrtc.TextureBufferImpl;
+public abstract class b10 {
+    public static int A(float f, int i, int i2) {
+        return (i - hm.L(f)) + i2;
     }
 
-    @Override
-    public final void a(Object obj) {
-        TLRPC.Document F0;
-        byte b = this.a;
-        j20 j20Var = this.b;
-        switch (b) {
-            case 0:
-                r47 r47Var = (r47) obj;
-                if (r47Var != null && j20Var.p2 != null && (F0 = r47Var.F0()) != null) {
-                    if (F0.id != 0) {
-                        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-                        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                        tL_account_saveMusic.id = tL_inputDocument;
-                        tL_inputDocument.id = F0.id;
-                        tL_inputDocument.access_hash = F0.access_hash;
-                        tL_inputDocument.file_reference = F0.file_reference;
-                        pc7 pc7Var = j20Var.p2;
-                        if (pc7Var != null) {
-                            pc7Var.c.add(0, pc7Var.d(F0));
-                            pc7Var.e();
-                        }
-                        j20Var.q2.clear();
-                        j20Var.q2.addAll(j20Var.p2.c);
-                        j20Var.t1.f();
-                        ConnectionsManager.getInstance(j20Var.a).sendRequest(tL_account_saveMusic, null);
-                        return;
-                    }
-                    id idVar = new id(3, null, j20Var.getContext());
-                    idVar.q(180L);
-                    File file = new File(r47Var.k.attachPath);
-                    if (file.exists()) {
-                        xb4.G(j20Var.a).f0(new gt(j20Var, idVar, F0, (byte) 4), file.getAbsolutePath());
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public static float B(float f, float f2, float f3, float f4) {
+        return ((f / f2) * f3) + f4;
+    }
+
+    public static String C(int i) {
+        switch (i) {
+            case 1:
+                return "IDLE";
+            case 2:
+                return "STARTING";
+            case 3:
+                return "RECORDING";
+            case 4:
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
             default:
-                Uri uri = (Uri) obj;
-                vnb vnbVar = j20Var.J0;
-                new d31((FrameLayout) j20Var.b, vnbVar).o(c31.G, vnbVar).j();
-                return;
+                return "null";
         }
+    }
+
+    public static TextureBufferImpl a(TextureBufferImpl textureBufferImpl, boolean z, int i) {
+        Matrix matrix = new Matrix();
+        matrix.preTranslate(0.5f, 0.5f);
+        if (z) {
+            matrix.preScale(-1.0f, 1.0f);
+        }
+        matrix.preRotate(i);
+        matrix.preTranslate(-0.5f, -0.5f);
+        return textureBufferImpl.applyTransformMatrix(matrix, textureBufferImpl.getWidth(), textureBufferImpl.getHeight());
+    }
+
+    public static int b(Context context) {
+        int rotation = ((WindowManager) context.getSystemService("window")).getDefaultDisplay().getRotation();
+        if (rotation != 1) {
+            if (rotation != 2) {
+                if (rotation != 3) {
+                    return 0;
+                }
+                return 270;
+            }
+            return 180;
+        }
+        return 90;
+    }
+
+    public static float c(float f, float f2, float f3, float f4) {
+        return (f3 - (f * f2)) / f4;
+    }
+
+    public static int d(float f, int i, int i2) {
+        return Math.max(i2, i - hm.L(f));
+    }
+
+    public static Drawable e(Context context, int i) {
+        return context.getResources().getDrawable(i).mutate();
+    }
+
+    public static CharSequence f(yoa yoaVar, String str, boolean z, int[] iArr, int i) {
+        return uw3.m(str, yoaVar.getPaint().getFontMetricsInt(), z, iArr, i);
+    }
+
+    public static Object g(int i, ArrayList arrayList) {
+        return arrayList.get(arrayList.size() - i);
+    }
+
+    public static String h(int i, int i2, String str, String str2) {
+        return str + i + str2 + i2;
+    }
+
+    public static String i(String str, String str2) {
+        return str + str2;
+    }
+
+    public static String j(String str, String str2, String str3, String str4, String str5) {
+        return str + str2 + str3 + str4 + str5;
+    }
+
+    public static String k(StringBuilder sb, String str, String str2) {
+        sb.append(str);
+        sb.append(str2);
+        return sb.toString();
+    }
+
+    public static StringBuilder l(String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static HashMap m(Class cls, wy wyVar) {
+        HashMap hashMap = new HashMap();
+        hashMap.put(cls, wyVar);
+        return hashMap;
+    }
+
+    public static Map n(HashMap hashMap) {
+        return DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+    }
+
+    public static void o(float f, ValueAnimator valueAnimator) {
+        valueAnimator.setInterpolator(new OvershootInterpolator(f));
+    }
+
+    public static void p(int i, String str, String str2) {
+        rid.f(str2, str + i);
+    }
+
+    public static void q(int i, StringBuilder sb) {
+        sb.append(i);
+        fd4.b(sb.toString());
+    }
+
+    public static void r(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(Integer.valueOf(i), str);
+        hashMap.put(Integer.valueOf(i2), str2);
+    }
+
+    public static void s(String str, int i, ArrayList arrayList, int i2, ArrayList arrayList2) {
+        arrayList.add(nd6.M0(i, str));
+        arrayList2.add(Integer.valueOf(i2));
+    }
+
+    public static void t(String str, int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
+        arrayList.add(nd6.M0(i, str));
+        arrayList2.add(num);
+    }
+
+    public static void u(String str, int i, AlertDialog$Builder alertDialog$Builder, fe feVar) {
+        alertDialog$Builder.j(nd6.M0(i, str), feVar);
+        alertDialog$Builder.o();
+    }
+
+    public static void v(String str, d41 d41Var, int i, int i2) {
+        d41Var.Q(i, i2, hm.S2(str)).j();
+    }
+
+    public static void w(EGL10 egl10, StringBuilder sb) {
+        sb.append(GLUtils.getEGLErrorString(egl10.eglGetError()));
+        fd4.d(sb.toString());
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return (f * f2 * f3) + f4;
+    }
+
+    public static int y(float f, int i, int i2) {
+        return Math.min(i2, i - hm.L(f));
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return ((f * f2) + f3) / f4;
     }
 }

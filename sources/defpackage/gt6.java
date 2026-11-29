@@ -1,23 +1,31 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class gt6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class gt6 implements rfc {
+    public final byte a;
+    public final iu6 b;
+    public final TLRPC.StickerSet c;
 
-    public static synchronized void a(String str) {
-        synchronized (gt6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public gt6(iu6 iu6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = iu6Var;
+        this.c = stickerSet;
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (gt6.class) {
-            str = b;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        iu6 iu6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
+        switch (b) {
+            case 0:
+                iu6Var.h1(stickerSet.id, false);
+                return;
+            default:
+                iu6Var.i1(stickerSet.id, false);
+                return;
         }
-        return str;
     }
 }

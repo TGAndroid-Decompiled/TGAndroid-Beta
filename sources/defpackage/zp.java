@@ -1,121 +1,40 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
-public final class zp implements fq, DialogInterface.OnClickListener {
-    public jd a;
-    public aq b;
-    public CharSequence c;
-    public final gq d;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import androidx.appcompat.widget.ContentFrameLayout;
+public final class zp extends ContentFrameLayout {
+    public final bq r;
 
-    public zp(gq gqVar) {
-        this.d = gqVar;
+    public zp(bq bqVar, ey2 ey2Var) {
+        super(ey2Var);
+        this.r = bqVar;
     }
 
     @Override
-    public final boolean a() {
-        jd jdVar = this.a;
-        if (jdVar != null) {
-            return jdVar.isShowing();
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        if (!this.r.i(keyEvent) && !super.dispatchKeyEvent(keyEvent)) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final int b() {
-        return 0;
-    }
-
-    @Override
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void dismiss() {
-        jd jdVar = this.a;
-        if (jdVar != null) {
-            jdVar.dismiss();
-            this.a = null;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            if (x < -5 || y < -5 || x > getWidth() + 5 || y > getHeight() + 5) {
+                bq bqVar = this.r;
+                bqVar.h(bqVar.o(0), true);
+                return true;
+            }
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
     @Override
-    public final CharSequence e() {
-        return this.c;
-    }
-
-    @Override
-    public final Drawable f() {
-        return null;
-    }
-
-    @Override
-    public final void h(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override
-    public final void i(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void j(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void l(int i, int i2) {
-        if (this.b == null) {
-            return;
-        }
-        gq gqVar = this.d;
-        ed edVar = new ed(gqVar.getPopupContext(), (byte) 0);
-        qc qcVar = (qc) edVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            qcVar.f = charSequence;
-        }
-        aq aqVar = this.b;
-        int selectedItemPosition = gqVar.getSelectedItemPosition();
-        qcVar.l = aqVar;
-        qcVar.m = this;
-        qcVar.b = selectedItemPosition;
-        qcVar.a = true;
-        jd a0 = edVar.a0();
-        this.a = a0;
-        AlertController$RecycleListView alertController$RecycleListView = a0.f.e;
-        xp.d(alertController$RecycleListView, i);
-        xp.c(alertController$RecycleListView, i2);
-        this.a.show();
-    }
-
-    @Override
-    public final int m() {
-        return 0;
-    }
-
-    @Override
-    public final void n(ListAdapter listAdapter) {
-        this.b = (aq) listAdapter;
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        gq gqVar = this.d;
-        gqVar.setSelection(i);
-        if (gqVar.getOnItemClickListener() != null) {
-            gqVar.performItemClick(null, i, this.b.getItemId(i));
-        }
-        dismiss();
+    public final void setBackgroundResource(int i) {
+        setBackgroundDrawable(lud.a(getContext(), i));
     }
 }

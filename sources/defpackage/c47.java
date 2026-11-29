@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class c47 {
+public interface c47 {
+    boolean a(h47 h47Var);
 }

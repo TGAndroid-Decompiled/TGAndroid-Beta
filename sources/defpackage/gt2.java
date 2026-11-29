@@ -1,39 +1,67 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
-public final class gt2 implements Runnable {
-    public final byte a;
-    public final icc b;
-    public final TLObject c;
-    public final TLRPC.TL_error d;
+public final class gt2 extends et2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
 
-    public gt2(icc iccVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = iccVar;
-        this.c = tLObject;
-        this.d = tL_error;
+    public gt2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
     }
 
     @Override
-    public final void run() {
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.d;
-        TLObject tLObject = this.c;
-        icc iccVar = this.b;
-        switch (b) {
-            case 0:
-                iccVar.a(tLObject, tL_error);
-                return;
-            default:
-                if (tLObject instanceof TLRPC.TL_payments_starsRevenueStats) {
-                    tL_starsRevenueStatus = ((TLRPC.TL_payments_starsRevenueStats) tLObject).status;
-                } else {
-                    tL_starsRevenueStatus = null;
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
+                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+                if (max != this.f) {
+                    this.f = max;
+                    editor.putFloat(e(), max);
+                    return true;
                 }
-                iccVar.a(tL_starsRevenueStatus, tL_error);
-                return;
+                return false;
+            }
+            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e == 2) {
+            float f = this.f;
+            float f2 = this.d;
+            if (f != f2) {
+                this.f = f2;
+                editor.remove(e());
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            fd4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final float f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

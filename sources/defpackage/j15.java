@@ -1,19 +1,10 @@
 package defpackage;
-public final class j15 extends al8 {
-    public final byte r;
 
-    public j15(int i, int i2, int i3, int i4, vnb vnbVar, byte b) {
-        super(i, i2, i3, i4, vnbVar);
-        this.r = b;
-    }
+import android.graphics.Canvas;
+public final class j15 implements f15 {
+    public static final j15 a = new Object();
 
     @Override
-    public final int c(int i) {
-        switch (this.r) {
-            case 0:
-                return aob.D0(i);
-            default:
-                return aob.D0(i);
-        }
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
     }
 }

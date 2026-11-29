@@ -1,25 +1,17 @@
 package defpackage;
+public final class ayd implements et7 {
+    public static final ayd a = new Object();
 
-import android.content.Context;
-public final class ayd extends e23 {
-    public final kg7 b;
-
-    public ayd(kg7 kg7Var) {
-        super((byte) 4);
-        this.b = kg7Var;
+    static {
+        yqb.y(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, yqb.r(yqb.n(ifd.class, new fed(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        ggd q31Var;
-        lm5 lm5Var = (lm5) obj;
-        Context b = this.b.b();
-        j05.b.getClass();
-        if (c15.a(b) >= 204700000) {
-            q31Var = new qoc(b, lm5Var);
-        } else {
-            q31Var = new q31(b, lm5Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            ft7 ft7Var = (ft7) obj2;
+            throw null;
         }
-        return new ahe(lm5Var, q31Var, caf.c());
+        throw new ClassCastException();
     }
 }

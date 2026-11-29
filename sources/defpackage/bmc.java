@@ -1,38 +1,50 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class bmc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class bmc {
+    public final WeakReference a;
 
-    public bmc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public bmc(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.z(voIPService);
-                return;
-            case 1:
-                VoIPService.h(voIPService);
-                return;
-            case 2:
-                VoIPService.e1(voIPService);
-                return;
-            case 3:
-                VoIPService.r1(voIPService);
-                return;
-            case 4:
-                VoIPService.H0(voIPService);
-                return;
-            default:
-                VoIPService.m0(voIPService);
-                return;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(emc emcVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (emcVar != null) {
+                view.animate().setListener(new gg8((Object) emcVar, view, (byte) 21));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

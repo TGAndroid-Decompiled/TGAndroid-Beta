@@ -1,9 +1,54 @@
 package defpackage;
-public final class xa1 extends yp2 {
-    public static final long c = fx.a.objectFieldOffset(xa1.class.getDeclaredField("_resumed$volatile"));
-    private volatile int _resumed$volatile;
 
-    public xa1(defpackage.va1 r3, java.lang.Throwable r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xa1.<init>(va1, java.lang.Throwable, boolean):void");
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class xa1 implements v96 {
+    public final WeakReference a;
+    public final wa1 b = new wa1(this);
+
+    public xa1(va1 va1Var) {
+        this.a = new WeakReference(va1Var);
+    }
+
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        va1 va1Var = (va1) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && va1Var != null) {
+            va1Var.a = null;
+            va1Var.b = null;
+            va1Var.c.k(null);
+        }
+        return cancel;
+    }
+
+    @Override
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
+    }
+
+    @Override
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

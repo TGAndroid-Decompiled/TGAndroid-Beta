@@ -1,50 +1,162 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class ns2 extends vr2 {
-    public int d;
-    public gr e;
-    public TimeUnit f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.SparseArray;
+public final class ns2 extends qw3 {
+    public static final Paint i = new Paint(2);
+    public static final Rect j = new Rect();
+    public os2 c;
+    public os2 d;
+    public mn e;
+    public mn f;
+    public os2 g;
+    public os2 h;
 
-    public final os2 u(js2 js2Var) {
-        boolean z;
-        if (this.e == null) {
-            long j = this.d;
-            if (j >= 0 && j <= Long.MAX_VALUE) {
-                z = true;
+    public static void c(Canvas canvas, os2 os2Var, Rect rect, float f) {
+        Paint paint;
+        int i2;
+        Bitmap bitmap = (Bitmap) os2.e.get(os2Var.c);
+        if (bitmap != null) {
+            if (os2Var.d) {
+                paint = ps2.b;
             } else {
-                z = false;
+                paint = i;
             }
-            r(z, Long.valueOf(j));
-        }
-        if (this.f != null) {
-            String s = s();
-            gr grVar = this.e;
-            if (grVar == null) {
-                final long j2 = this.d;
-                grVar = new LongSupplier(j2) {
-                    public final int a;
-
-                    {
-                        this.a = (int) j2;
-                    }
-
-                    @Override
-                    public final long getAsLong() {
-                        return this.a;
-                    }
-                };
+            int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+            if (i3 < 0) {
+                i2 = paint.getAlpha();
+                paint.setAlpha((int) (i2 * f));
+            } else {
+                i2 = 255;
             }
-            os2 os2Var = new os2(s, grVar, this.f, this.a);
-            q(js2Var, os2Var);
-            return os2Var;
+            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
+            if (i3 < 0) {
+                paint.setAlpha(i2);
+            }
         }
-        throw new IllegalStateException("ConfigTime " + s() + " without a unit");
     }
 
-    public final void v(long j) {
-        this.d = (int) j;
-        this.e = null;
+    @Override
+    public final boolean a() {
+        os2 os2Var = this.c;
+        SparseArray sparseArray = os2.e;
+        if (sparseArray.indexOfKey(os2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void b() {
+        if (!a()) {
+            this.c.a();
+            this.d.a();
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if (!a()) {
+            b();
+            Paint paint = uw3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z = this.a;
+            if (z) {
+                i2 = uw3.c;
+            } else {
+                i2 = uw3.b;
+            }
+            bounds = j;
+            bounds.left = centerX - (i2 / 2);
+            if (z) {
+                i3 = uw3.c;
+            } else {
+                i3 = uw3.b;
+            }
+            bounds.right = (i3 / 2) + centerX;
+            if (z) {
+                i4 = uw3.c;
+            } else {
+                i4 = uw3.b;
+            }
+            bounds.top = centerY - (i4 / 2);
+            if (z) {
+                i5 = uw3.c;
+            } else {
+                i5 = uw3.b;
+            }
+            bounds.bottom = (i5 / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        Rect rect = bounds;
+        if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
+            if (this.g != null) {
+                mn mnVar = this.e;
+                if (mnVar == null) {
+                    mn mnVar2 = new mn(0.0f, new rd2(this, (byte) 15), 0L, 320L, r53.g);
+                    this.e = mnVar2;
+                    mnVar = mnVar2;
+                }
+                float e = mnVar.e(false, 1.0f);
+                c(canvas, this.g, rect, Math.min(1.0f, e * 1.5f));
+                c(canvas, this.c, rect, 1.0f - e);
+                if (e >= 1.0f) {
+                    this.c = this.g;
+                    this.g = null;
+                }
+            } else {
+                c(canvas, this.c, rect, 1.0f);
+            }
+            if (this.h != null) {
+                mn mnVar3 = this.f;
+                if (mnVar3 == null) {
+                    mn mnVar4 = new mn(0.0f, new rd2(this, (byte) 15), 0L, 320L, r53.g);
+                    this.f = mnVar4;
+                    mnVar3 = mnVar4;
+                }
+                float e2 = mnVar3.e(false, 1.0f);
+                c(canvas, this.h, rect, Math.min(1.0f, 1.5f * e2));
+                c(canvas, this.d, rect, 1.0f - e2);
+                if (e2 >= 1.0f) {
+                    this.d = this.h;
+                    this.h = null;
+                    return;
+                }
+                return;
+            }
+            c(canvas, this.d, rect, 1.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i2) {
+        i.setAlpha(i2);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }
